@@ -42,7 +42,7 @@ doorbell = "0.1.0"
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6.2"
 objc2 = "0.6.5"
-objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSApplication", "NSButton", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSLayoutManager", "NSResponder", "NSRunningApplication", "NSScrollView", "NSText", "NSTextView", "NSView", "NSWindow", "objc2-core-foundation"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSAccessibility", "NSApplication", "NSButton", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSLayoutManager", "NSResponder", "NSRunningApplication", "NSScrollView", "NSText", "NSTextView", "NSView", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
 objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std", "block2", "AVAudioBuffer", "AVAudioFormat", "AVAudioTypes", "AVSpeechSynthesis"] }
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString"] }
 

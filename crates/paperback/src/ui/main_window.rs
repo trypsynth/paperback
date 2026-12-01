@@ -129,9 +129,18 @@ impl MainWindow {
 		#[cfg(target_os = "macos")]
 		{
 			let dm = Rc::clone(&doc_manager);
-			super::mac_shortcuts::install(frame, Rc::clone(&config), Rc::clone(&from_keyboard), move || {
-				dm.try_lock().is_ok_and(|dm| dm.active_tab().is_some_and(|tab| tab.text_ctrl.has_focus()))
-			});
+			let dm_for_key = Rc::clone(&doc_manager);
+			super::mac_shortcuts::install(
+				frame,
+				Rc::clone(&config),
+				Rc::clone(&from_keyboard),
+				move || dm.try_lock().is_ok_and(|dm| dm.active_tab().is_some_and(|tab| tab.text_ctrl.has_focus())),
+				move || {
+					if let Ok(mut dm) = dm_for_key.try_lock() {
+						dm.catch_caret_up();
+					}
+				},
+			);
 		}
 		#[cfg(not(target_os = "windows"))]
 		window_events::bind_tab_cycling(&frame, &doc_manager);

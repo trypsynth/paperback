@@ -118,6 +118,8 @@ pub struct DocumentManager {
 	speaker: Option<crate::read_aloud::Speaker>,
 	/// The document being read aloud, so reading stops when another becomes active.
 	speaker_tab: Option<PathBuf>,
+	/// The word being read while the caret stays behind it, since `VoiceOver` reads every caret move over the reading voice.
+	caret_behind: Option<DocPos>,
 }
 
 impl DocumentManager {
@@ -146,6 +148,7 @@ impl DocumentManager {
 			image_ocr_job: None,
 			speaker: None,
 			speaker_tab: None,
+			caret_behind: None,
 		}
 	}
 

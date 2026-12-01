@@ -39,6 +39,7 @@ impl DocumentManager {
 				speaker.resume();
 			} else {
 				speaker.pause();
+				self.catch_caret_up();
 			}
 			return Ok(());
 		}
@@ -167,6 +168,7 @@ impl DocumentManager {
 		}
 		let Some(speaker) = self.speaker.as_mut().filter(|speaker| !speaker.is_paused()) else { return false };
 		speaker.pause();
+		self.catch_caret_up();
 		true
 	}
 
@@ -228,6 +230,11 @@ impl DocumentManager {
 		else {
 			return;
 		};
+		// Paused, or with VoiceOver turned off, the caret has nothing to wait for.
+		if self.caret_behind.is_some() && (self.speaker.as_ref().is_none_or(Speaker::is_paused) || !voiceover_running())
+		{
+			self.catch_caret_up();
+		}
 		let tab = &mut self.tabs[index];
 		let Some(speaker) = self.speaker.as_mut() else { return };
 		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
@@ -235,13 +242,19 @@ impl DocumentManager {
 		if let Some(moved_to) = speaker.caret_moved_to(caret)
 			&& let Ok(config) = self.config.try_lock()
 		{
+			self.caret_behind = None;
 			let paused = speaker.is_paused();
 			speaker.read_from_caret(&tab.session, moved_to, &config, &tab.file_path.to_string_lossy(), paused);
 		}
 		match speaker.pump(&tab.session) {
 			Some(Followed::Words(words)) => {
 				let Some(&(last, _)) = words.last() else { return };
-				if last != caret {
+				let before = self.caret_behind.unwrap_or(caret);
+				if voiceover_running() {
+					// The view still keeps the word in sight; the caret catches up on a pause, a key or a menu.
+					self.caret_behind = Some(last);
+					tab.text_ctrl.show_position(tab.window.to_local(last));
+				} else if last != caret {
 					let local = tab.window.to_local(last);
 					tab.text_ctrl.set_insertion_point(local);
 					tab.text_ctrl.show_position(local);
@@ -249,17 +262,36 @@ impl DocumentManager {
 				}
 				self.sound_moves(
 					sound_for_move,
-					caret,
+					before,
 					words.into_iter().map(|(start, end)| (start, Some(Unit { start, end }))),
 				);
 			}
-			Some(Followed::End) => set_caret_to_doc_offset(tab, tab.session.document_len().as_pos()),
+			Some(Followed::End) => {
+				self.caret_behind = None;
+				set_caret_to_doc_offset(tab, tab.session.document_len().as_pos());
+			}
 			None => {}
+		}
+	}
+
+	/// Moves the caret to the word being read, where it was left behind for `VoiceOver`, so a key, a menu command or starting again acts from there.
+	pub fn catch_caret_up(&mut self) {
+		let Some(word) = self.caret_behind.take() else { return };
+		let Some(tab) = self.speaker_tab.as_ref().and_then(|path| self.tabs.iter().find(|tab| &tab.file_path == path))
+		else {
+			return;
+		};
+		let local = tab.window.to_local(word);
+		tab.text_ctrl.set_insertion_point(local);
+		tab.text_ctrl.show_position(local);
+		if let Some(speaker) = self.speaker.as_mut() {
+			speaker.caret_followed(tab.window.to_doc(tab.text_ctrl.get_insertion_point()));
 		}
 	}
 
 	/// Stops reading, such as when its document is closed or another becomes active.
 	pub(super) fn stop_read_aloud(&mut self) {
+		self.catch_caret_up();
 		if let Some(speaker) = self.speaker.as_mut() {
 			speaker.stop();
 		}
@@ -286,4 +318,15 @@ impl DocumentManager {
 		}
 		Ok(self.speaker.as_mut().expect("set above"))
 	}
+}
+
+/// `VoiceOver` reads every caret move, so a caret following each spoken word talks over the reading voice.
+#[cfg(target_os = "macos")]
+fn voiceover_running() -> bool {
+	objc2_app_kit::NSWorkspace::sharedWorkspace().isVoiceOverEnabled()
+}
+
+#[cfg(not(target_os = "macos"))]
+const fn voiceover_running() -> bool {
+	false
 }
