@@ -6,6 +6,12 @@ use encoding_rs::{Encoding, UTF_8, UTF_16BE, UTF_16LE, WINDOWS_1252};
 /// A file doesn't change encoding part-way, so a prefix answers as well as the whole; scanning all of a 60 MB GB18030 book made it open several times slower than in UTF-8 (#886).
 const DETECTION_SAMPLE_BYTES: usize = 64 * 1024;
 
+/// A GBK character whose two bytes match, such as 妹 (`C3 C3`), makes a run of four when doubled, so in mostly non-ASCII text a box line has to be longer than that (#1359).
+const BOX_DRAWING_RUN_BYTES: usize = 8;
+
+/// Chinese text is mostly non-ASCII, so in mostly ASCII text a short box line, as DOS help screens draw, is still box drawing.
+const SHORT_BOX_DRAWING_RUN_BYTES: usize = 4;
+
 #[must_use]
 pub fn convert_to_utf8(input: &[u8]) -> String {
 	if input.len() >= 4 {
@@ -163,13 +169,14 @@ fn looks_like_cp437(bytes: &[u8]) -> bool {
 	if str::from_utf8(bytes).is_ok() {
 		return false;
 	}
+	let non_ascii = bytes.iter().filter(|byte| !byte.is_ascii()).count();
+	let run_bytes = if non_ascii * 2 < bytes.len() { SHORT_BOX_DRAWING_RUN_BYTES } else { BOX_DRAWING_RUN_BYTES };
 	let box_drawing_run = bytes
-		.windows(4)
+		.windows(run_bytes)
 		.any(|run| matches!(run[0], 0xB0..=0xDF | 0xF9 | 0xFA | 0xFE) && run.iter().all(|&byte| byte == run[0]));
 	if box_drawing_run {
 		return true;
 	}
-	let non_ascii = bytes.iter().filter(|byte| !byte.is_ascii()).count();
 	non_ascii * 100 < bytes.len() * 15
 		&& bytes.windows(3).any(|around| {
 			around[0].is_ascii_alphabetic()
@@ -276,7 +283,10 @@ mod tests {
 	}
 
 	#[rstest]
-	#[case(b"\xC9\xCD\xCD\xCD\xCD\xBB Help", true)]
+	#[case(b"\xC9\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xBB Help", true)]
+	#[case(b"\xC9\xCD\xCD\xCD\xCD\xBB\r\nPress any key to go on.", true)]
+	// GBK for 她的妹妹, whose 妹妹 is one byte four times.
+	#[case(b"\xCB\xFD\xB5\xC4\xC3\xC3\xC3\xC3", false)]
 	#[case(b"f\x81r die Hilfe", true)]
 	// Windows-1252 French, with its accents above the punctuation range.
 	#[case(b"Le caf\xE9 est pr\xEAt.", false)]
@@ -457,9 +467,15 @@ mod tests {
 	#[test]
 	fn a_dos_text_file_is_read_as_code_page_437() {
 		assert_eq!(
-			convert_to_utf8(b"\xC9\xCD\xCD\xCD\xCD\xBB\r\nHilfetext f\x81r FILEMAN"),
-			"\u{2554}\u{2550}\u{2550}\u{2550}\u{2550}\u{2557}\r\nHilfetext f\u{FC}r FILEMAN"
+			convert_to_utf8(b"\xC9\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xBB\r\nHilfetext f\x81r FILEMAN"),
+			"\u{2554}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2550}\u{2557}\r\nHilfetext f\u{FC}r FILEMAN"
 		);
+	}
+
+	#[test]
+	fn a_gbk_text_file_with_a_doubled_character_is_read_as_gbk() {
+		let text = "她的妹妹在学校里读书，每天放学以后都会回家帮妈妈做饭。";
+		assert_eq!(convert_to_utf8(&encoding_rs::GBK.encode(text).0), text);
 	}
 
 	#[test]
