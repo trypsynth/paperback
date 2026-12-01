@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 16:45+0000\n"
-"PO-Revision-Date: 2026-12-01 22:38+0200\n"
+"PO-Revision-Date: 2026-12-01 23:56+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -1661,7 +1661,7 @@ msgstr "kappaleet"
 
 #. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
 msgid "all voices"
-msgstr "kaikkiin puheääniin"
+msgstr "kaikki puheäänet"
 
 #. TRANSLATORS: Title of the dialog that adds a speech dictionary rule
 msgid "Add Rule"
