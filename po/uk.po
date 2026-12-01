@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 15:05+0000\n"
-"PO-Revision-Date: 2026-11-23 13:59+0200\n"
+"POT-Creation-Date: 2026-11-25 16:45+0000\n"
+"PO-Revision-Date: 2026-11-29 22:54+0200\n"
 "Last-Translator: Ivan Shtefuriak <ip0877@gmail.com>\n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -156,6 +156,29 @@ msgstr "Звіт збережено."
 msgid "The report couldn't be saved: %s"
 msgstr "Не вдалося зберегти звіт: %s"
 
+#. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
+msgid "Create a &Start Menu shortcut"
+msgstr "Створити ярлик у &меню «Пуск»"
+
+#. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+msgid "Make Paperback the default app for EPUB books (*.epub)"
+msgstr ""
+"Встановити Paperback як програму за замовчуванням для книг у форматі EPUB "
+"(*.epub)"
+
+#. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+msgid "Make Paperback the default app for PDF files (*.pdf)"
+msgstr ""
+"Встановити Paperback як програму за замовчуванням для файлів PDF (*.pdf)"
+
+#. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
+msgid "Add Paperback's folder to PATH, for the pb command"
+msgstr "Додати папку Paperback до змінної PATH для команди pb"
+
+#. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
+msgid "Paperback Document"
+msgstr "Документ Paperback"
+
 #. TRANSLATORS: Download window message while Paperback asks a web server about a link; %s is the link
 msgid "Checking %s"
 msgstr "Перевірка %s"
@@ -180,7 +203,7 @@ msgstr "Додати інструмент командного рядка pb д�
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format, same as the Windows installer's "assoc_zip" task.
+#. than tied to one format.
 msgid "ZIP Archives (.zip)"
 msgstr "Архіви ZIP (.zip)"
 
@@ -1467,6 +1490,18 @@ msgstr "Словник &вимови..."
 msgid "System default"
 msgstr "Системний за замовчуванням"
 
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+msgid "Automatic"
+msgstr "Автоматично"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
+msgid "By columns, ignoring the document's own order"
+msgstr "За стовпцями, ігноруючи власний порядок документа"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
+msgid "By columns, keeping every line apart"
+msgstr "За стовпцями, відокремлюючи кожен рядок"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr ""
@@ -1477,9 +1512,9 @@ msgstr ""
 msgid "Render tables &inline"
 msgstr "Відображати &таблиці у тексті"
 
-#. TRANSLATORS: Option to join the wrapped lines of a page back into paragraphs, in documents laid out as pages, such as PDFs, taking away the hyphen at a line break that split a word. Turning it off keeps every line and every hyphen as they are, which suits poetry and anything whose line breaks are the content.
-msgid "&Join wrapped lines into paragraphs"
-msgstr "&Об'єднувати перенесені рядки в абзаци"
+#. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
+msgid "Page &layout of PDF and XPS documents:"
+msgstr "&Макет сторінки документів PDF та XPS:"
 
 #. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 msgid "Remove repeated page &headers and footers"
@@ -1492,6 +1527,12 @@ msgstr "У Markdown Текст між знаками долара слід чи�
 #. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 msgid "&Braille code of BRF and PEF books:"
 msgstr "&Таблиця Брайля для книг BRF та PEF:"
+
+#. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
+msgid "&Keep braille books in braille, for reading on a braille display"
+msgstr ""
+"&Зберігати брайлівські книги у брайлівському форматі для читання на "
+"брайлівському дисплеї"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1592,14 +1633,6 @@ msgstr "Словник вимови"
 #. TRANSLATORS: Label of the list of speech dictionary rules, which are applied in order and can each be turned on or off
 msgid "&Rules:"
 msgstr "&Правила:"
-
-#. TRANSLATORS: Said of a speech dictionary rule that is on
-msgid "on"
-msgstr "увімкнено"
-
-#. TRANSLATORS: Said of a speech dictionary rule that is off
-msgid "off"
-msgstr "вимкнено"
 
 #. TRANSLATORS: Button in the speech dictionary dialog that adds a rule
 msgid "&Add..."
@@ -2540,6 +2573,49 @@ msgstr "Переглянути &джерело"
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 msgid "Open the document source in a new tab"
 msgstr "Відкрити джерело документа в новій вкладці"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+msgid "&Same as Other Documents"
+msgstr "Як для &інших документів"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
+msgid "Read this document with the page layout set in Settings"
+msgstr "Читати цей документ із макетом сторінки, заданим у Налаштуваннях"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+msgid "&Automatic"
+msgstr "&Автоматично"
+
+#. TRANSLATORS: Status-bar help text for the Automatic page layout item
+msgid "Read this document in its own order, joining wrapped lines"
+msgstr ""
+"Читати цей документ у його власному порядку, об'єднуючи перенесені рядки"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+msgid "By &Columns"
+msgstr "За &стовпцями"
+
+#. TRANSLATORS: Status-bar help text for the By Columns page layout item
+msgid ""
+"Find the columns of each page instead of following the document's own order"
+msgstr ""
+"Визначати стовпці на кожній сторінці замість дотримання власного порядку "
+"документа"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+msgid "By Columns, &Every Line Apart"
+msgstr "За стовпцями, &кожен рядок окремо"
+
+#. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
+msgid "Find the columns of each page and keep every line separate"
+msgstr "Визначати стовпці на кожній сторінці та зберігати кожен рядок окремо"
+
+#. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+msgid "Page &Layout"
+msgstr "&Макет сторінки"
+
+msgid "How this document's pages are read"
+msgstr "Як читаються сторінки цього документа"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -4373,27 +4449,27 @@ msgid "Pattern & Replacement"
 msgstr "Шаблон та заміна"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
-#: swift
+#: kt swift
 msgid "Pattern"
 msgstr "Шаблон"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
-#: swift
+#: kt swift
 msgid "Replacement"
 msgstr "Заміна"
 
 #. TRANSLATORS: Toggle limiting a word-scope rule to whole-word matches only (no partial-word matches)
-#: swift
+#: kt swift
 msgid "Whole word only"
 msgstr "Тільки ціле слово"
 
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
-#: swift
+#: kt swift
 msgid "Regular expression (\\1 = first capture group)"
 msgstr "Регулярний вираз (\\1 = перша група захоплення)"
 
 #. TRANSLATORS: Toggle for whether this text-substitution rule is currently active
-#: swift
+#: kt swift
 msgid "Enabled"
 msgstr "Увімкнено"
 
@@ -4403,7 +4479,7 @@ msgid "Apply to"
 msgstr "Застосувати до"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
-#: swift
+#: kt swift
 msgid "Voices"
 msgstr "Голоси"
 
@@ -4466,7 +4542,7 @@ msgid "Start Timer"
 msgstr "Запустити таймер"
 
 #. TRANSLATORS: Message shown when no speech dictionary rules have been created yet
-#: swift
+#: kt swift
 msgid "No Rules"
 msgstr "Немає правил"
 
@@ -5131,7 +5207,7 @@ msgstr "Висококонтрастний текст"
 #. TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
 #: kt swift
 msgid "Hide previous and next buttons"
-msgstr "Приховувати кнопки «Назад» і «Далі»"
+msgstr "Приховувати кнопки попереднього та наступного елемента"
 
 #. TRANSLATORS: Body of the dialog confirming that the recent documents list should be emptied
 #: kt swift
@@ -5442,6 +5518,96 @@ msgstr "показати параметри нотаток і закладок"
 #: kt
 msgid "go to bookmark"
 msgstr "перейти до закладки"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+#: kt swift
+msgid "Same as Other Documents"
+msgstr "Як для інших документів"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+#: kt swift
+msgid "By Columns"
+msgstr "За стовпцями"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+#: kt swift
+msgid "By Columns, Every Line Apart"
+msgstr "За стовпцями, кожен рядок окремо"
+
+#. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+#: kt swift
+msgid "Page Layout"
+msgstr "Макет сторінки"
+
+#. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
+#: kt swift
+msgid "Page layout of PDF and XPS documents"
+msgstr "&Макет сторінки документів PDF та XPS"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+#: kt
+msgid "Applies to"
+msgstr "&Застосувати до"
+
+#. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
+#: kt
+msgid "Change how words are read aloud, without changing the document."
+msgstr "Змінює спосіб озвучування слів без зміни самого документа."
+
+#: kt
+msgid "Moved to {} of {}"
+msgstr "Перенесено до {} з {}"
+
+#. TRANSLATORS: Announced after a speech dictionary rule is deleted
+#: kt
+msgid "Rule deleted"
+msgstr "Правило видалено"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
+#: kt
+msgid "Move Up"
+msgstr "Перемістити вгору"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
+#: kt
+msgid "Move Down"
+msgstr "Перемістити вниз"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
+#: kt
+msgid "Turn Off"
+msgstr "Вимкнути"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
+#: kt
+msgid "Turn On"
+msgstr "Увімкнути"
+
+#. TRANSLATORS: TalkBack state of a speech dictionary rule that is on
+#: kt
+msgid "On"
+msgstr "Увімкнено"
+
+#. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
+#: kt
+msgid "edit rule"
+msgstr "редагувати правило"
+
+#. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
+#: kt
+msgid "Use Add Rule to change how a word or pattern is read aloud."
+msgstr ""
+"Скористайтеся кнопкою «Додати правило», щоб змінити спосіб озвучування слова "
+"або шаблону."
+
+#~ msgid "&Join wrapped lines into paragraphs"
+#~ msgstr "&Об'єднувати перенесені рядки в абзаци"
+
+#~ msgid "on"
+#~ msgstr "увімкнено"
+
+#~ msgid "off"
+#~ msgstr "вимкнено"
 
 #~ msgid "Exit Paperback"
 #~ msgstr "Вийти з Paperback"
