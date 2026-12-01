@@ -656,23 +656,37 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 	private final class Pending {
 		let utterance: AVSpeechUtterance
 		let synthesizer: ObjectIdentifier
+		weak var speaker: AVSpeechSynthesizer?
 		let done: @MainActor ([AVAudioPCMBuffer]) -> Void
 		var buffers: [AVAudioPCMBuffer] = []
 		var ended = false
 		init(utterance: AVSpeechUtterance, synthesizer: AVSpeechSynthesizer, done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void) {
 			self.utterance = utterance
 			self.synthesizer = ObjectIdentifier(synthesizer)
+			self.speaker = synthesizer
 			self.done = done
 		}
 	}
 	private let lock = NSLock()
 	// Each entry holds its utterance, so no other utterance can take its address and match a delegate call meant for it.
 	private var pending: [ObjectIdentifier: Pending] = [:]
+	/// Synthesizers with a write in progress, and the writes waiting behind each.
+	private var busy: Set<ObjectIdentifier> = []
+	private var waiting: [ObjectIdentifier: [Pending]] = [:]
 	/// `done` runs once on the main queue with the utterance's audio, and never if the synthesizer is stopped first.
+	/// Writes to one synthesizer go one at a time: on iOS 27.3 a second write queued behind the first cancels a third-party voice's first after its first buffer, and the cut-short paragraph is still reported finished.
 	func write(_ utterance: AVSpeechUtterance, on synthesizer: AVSpeechSynthesizer, done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void) {
 		let entry = Pending(utterance: utterance, synthesizer: synthesizer, done: done)
-		lock.withLock { pending[ObjectIdentifier(utterance)] = entry }
-		synthesizer.write(utterance) { [self] buffer in
+		let startNow: Bool = lock.withLock {
+			pending[ObjectIdentifier(utterance)] = entry
+			if busy.insert(entry.synthesizer).inserted { return true }
+			waiting[entry.synthesizer, default: []].append(entry)
+			return false
+		}
+		if startNow { start(entry, on: synthesizer) }
+	}
+	private func start(_ entry: Pending, on synthesizer: AVSpeechSynthesizer) {
+		synthesizer.write(entry.utterance) { [self] buffer in
 			guard let pcm = buffer as? AVAudioPCMBuffer else { return }
 			if pcm.frameLength > 0 {
 				lock.withLock {
@@ -691,8 +705,26 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 			return entry.buffers
 		}
 		guard let buffers else { return }
+		startNext(after: entry)
 		let done = entry.done
 		DispatchQueue.main.async { done(buffers) }
+	}
+	private func startNext(after entry: Pending) {
+		let next: Pending? = lock.withLock {
+			guard var queue = waiting[entry.synthesizer], !queue.isEmpty else {
+				busy.remove(entry.synthesizer)
+				return nil
+			}
+			let next = queue.removeFirst()
+			waiting[entry.synthesizer] = queue.isEmpty ? nil : queue
+			return next
+		}
+		guard let next else { return }
+		DispatchQueue.main.async { [self] in
+			// A stop since has already reset this synthesizer's queue, and may have started a newer write on it.
+			guard let synthesizer = next.speaker, !lock.withLock({ next.ended }) else { return }
+			start(next, on: synthesizer)
+		}
 	}
 	func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
 		if let entry = lock.withLock({ pending[ObjectIdentifier(utterance)] }) { end(entry) }
@@ -706,6 +738,8 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 				entry.ended = true
 				pending.removeValue(forKey: key)
 			}
+			waiting[id] = nil
+			busy.remove(id)
 		}
 	}
 }
