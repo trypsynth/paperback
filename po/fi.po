@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-25 16:45+0000\n"
-"PO-Revision-Date: 2026-11-26 18:22+0200\n"
+"PO-Revision-Date: 2026-12-01 22:38+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -1645,19 +1645,19 @@ msgstr "poistettu"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
 msgid "whole words"
-msgstr "kokonaisiin sanoihin"
+msgstr "kokonaiset sanat"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
 msgid "words"
-msgstr "sanaa"
+msgstr "sanat"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
 msgid "paragraphs, regular expression"
-msgstr "kappaleisiin, säännöllinen lauseke"
+msgstr "kappaleet, säännöllinen lauseke"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches text across a paragraph
 msgid "paragraphs"
-msgstr "kappaleisiin"
+msgstr "kappaleet"
 
 #. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
 msgid "all voices"
@@ -1665,7 +1665,7 @@ msgstr "kaikkiin puheääniin"
 
 #. TRANSLATORS: Title of the dialog that adds a speech dictionary rule
 msgid "Add Rule"
-msgstr "Säännön lisäys"
+msgstr "Lisää sääntö"
 
 #. TRANSLATORS: Title of the dialog that edits a speech dictionary rule
 msgid "Edit Rule"
@@ -4435,12 +4435,12 @@ msgstr "Kappale"
 #. TRANSLATORS: Section header grouping the find/replace pattern fields for a text-substitution rule
 #: swift
 msgid "Pattern & Replacement"
-msgstr "Etsittävä ja korvaava teksti"
+msgstr "Korvattava ja korvaava teksti"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
 #: kt swift
 msgid "Pattern"
-msgstr "Etsittävä teksti"
+msgstr "Korvattava teksti"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
 #: kt swift
@@ -4455,7 +4455,7 @@ msgstr "Koko sana"
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
 #: kt swift
 msgid "Regular expression (\\1 = first capture group)"
-msgstr "Säännöllinen lauseke (\\1 = ensimmäinen sieppausryhmä)"
+msgstr "Säännöllinen lauseke (\\1 = ensimmäinen kaappausryhmä)"
 
 #. TRANSLATORS: Toggle for whether this text-substitution rule is currently active
 #: kt swift
@@ -4465,7 +4465,7 @@ msgstr "Käytössä"
 #. TRANSLATORS: Section header for choosing which TTS voices a rule applies to
 #: swift
 msgid "Apply to"
-msgstr "Käytä kohteessa"
+msgstr "Käytä sääntöä seuraaville puheäänille"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
 #: kt swift
@@ -4485,7 +4485,7 @@ msgstr "Tallenna"
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 msgid "Apply To"
-msgstr "Käytä kohteessa"
+msgstr "Käytä sääntöä seuraaville puheäänille"
 
 #: swift
 msgid "Sleep timer running, {} remaining"
@@ -5478,7 +5478,7 @@ msgstr "Kirjanmerkkejä ei ole"
 #. TRANSLATORS: Description shown under the "No Bookmarks" title
 #: kt swift
 msgid "Tap the bookmark button while reading to mark your place."
-msgstr "Lisää kirjanmerkki napauttamalla kirjanmerkkipainiketta."
+msgstr "Merkitse lukukohtasi napauttamalla kirjanmerkkipainiketta."
 
 #. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
 #: swift
@@ -5588,5 +5588,5 @@ msgstr "muokataksesi sääntöä"
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr ""
-"Lisää-painikkeella voit lisätä säännön, joka määrittää, miten sana tai muu "
-"korvattava teksti puhutaan."
+"Lisää sääntö -painikkeella voit lisätä säännön, joka määrittää, miten sana "
+"tai muu korvattava teksti puhutaan."
