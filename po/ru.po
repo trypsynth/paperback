@@ -1860,8 +1860,9 @@ msgid "&Reading speed (words per minute):"
 msgstr "&Скорость чтения (слов в минуту):"
 
 #. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+#, fuzzy
 msgid "Conversion &language:"
-msgstr ""
+msgstr "Язык &преобразования:"
 
 #. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
 #, fuzzy
@@ -1884,8 +1885,9 @@ msgid "Neutral"
 msgstr "Нейтральный"
 
 #. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+#, fuzzy
 msgid "Voice &gender:"
-msgstr ""
+msgstr "&Пол голоса:"
 
 #, fuzzy
 msgid "%s times"
