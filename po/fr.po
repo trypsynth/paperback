@@ -1638,8 +1638,9 @@ msgstr "Quand le curseur est sur un signet"
 msgid "When the word, line or paragraph you move to has a bookmark"
 msgstr "Quand le mot, la ligne ou le paragraphe vers lequel vous vous déplacez contient un signet"
 
+#, fuzzy
 msgid "Bookmark and note &sounds:"
-msgstr ""
+msgstr "Bruits des &signets et notes :"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 #, fuzzy

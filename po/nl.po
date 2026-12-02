@@ -1649,8 +1649,9 @@ msgid "Braille cells per li&ne:"
 msgstr "Braillecellen per li&jn:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings
+#, fuzzy
 msgid "Spli&t braille into pages"
-msgstr ""
+msgstr "Braille in pagi&na's splitsen"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
 #, fuzzy
