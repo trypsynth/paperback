@@ -341,7 +341,7 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Minkä tahansa asiakirjan voi luettaa tekstistä puheeksi -toiminnolla Windowsissa OneCore- tai SAPI 5 -puheäänillä ja macOSissa järjestelmän omilla puheäänillä. `Ctrl+Välilyönti` aloittaa ja keskeyttää lukemisen, kelausnäppäimillä voi siirtyä kappaleiden välillä, ja nopeuden sekä äänenvoimakkuuden säätönäppäimet toimivat samoin kuin äänikirjoissa.
 * Valitse puheääni, puhenopeus, äänenkorkeus ja kappaleiden välinen tauko Asetusten Ääni-välilehdellä. Voit kokeilla asetuksia Toista näyte -painikkeella ja määrittää yksittäiselle kirjalle oman puheäänen.
 * Lukeminen alkaa kohdistimen kohdalta ja jatkuu uudesta kohdasta aina kohdistinta siirtäessäsi. Kohdistin siirtyy lukemisen aikana sanasta toiseen sitä mukaa kuin ne luetaan.
-* Asetusten Ääni-välilehdellä olevan käyttäjän sanaston avulla voi muuttaa sanojen lukutapaa. Kukin sääntö korvaa sanan tai hakuehtoa vastaavan tekstin. Sääntö voi kohdistua vain kokonaisiin sanoihin tai käyttää säännöllistä lauseketta, ja sen voi ottaa käyttöön tai poistaa käytöstä.
+* Asetusten Ääni-välilehdellä olevan käyttäjän sanaston avulla voi muuttaa sanojen lukutapaa. Kukin sääntö korvaa tietyn sanan tai muun tekstin. Säännöt voivat kohdistua kokonaisiin sanoihin tai niissä voidaan käyttää säännöllisiä lausekkeita. Sääntöjä on myös mahdollista ottaa käyttöön tai poistaa käytöstä.
 
 ##### Pistekirjoitus
 * Braille Ready File -tiedostojen (`.brf`) ja PEF-kirjojen pistekirjoitus muunnetaan avattaessa tavalliseksi tekstiksi Asetuksissa valitun pistetaulukon avulla.
