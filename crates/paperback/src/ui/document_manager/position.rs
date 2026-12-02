@@ -18,10 +18,16 @@ impl DocumentManager {
 			.is_some_and(|tab| tab.session.is_on_link(tab.window.to_doc(tab.text_ctrl.get_insertion_point())))
 	}
 
+	/// Where the user is in the active document: the word being read while read aloud leaves the caret behind it for `VoiceOver`, else the caret. Code asking where the user is should ask this rather than the caret.
+	pub fn reading_position(&self) -> Option<DocPos> {
+		let tab = self.active_tab()?;
+		let reading = self.caret_behind.filter(|_| self.speaker_tab.as_ref() == Some(&tab.file_path));
+		Some(reading.unwrap_or_else(|| navigation::doc_caret(tab)))
+	}
+
 	pub fn update_status_bar(&self) {
-		let status_text = match self.active_tab() {
-			Some(tab) => {
-				let position = navigation::doc_caret(tab);
+		let status_text = match self.active_tab().zip(self.reading_position()) {
+			Some((tab, position)) => {
 				let mut info = tab.session.get_status_info(position);
 				if let Some(percent) = navigation::audio_percent(tab) {
 					info.percentage = percent;

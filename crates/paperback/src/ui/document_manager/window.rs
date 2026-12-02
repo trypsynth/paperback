@@ -12,12 +12,12 @@ impl DocumentManager {
 	///
 	/// It only ever appends. Say-All keeps its own offsets into the control, and recentring or compacting here once walked a Say-All back to the top of a large file. Compaction happens where the user moves instead (see [`Self::compact_window_after_user_move`]).
 	pub fn pump_window_extend(&mut self) {
-		// While read aloud leaves the caret behind for VoiceOver, the text is loaded ahead of the word being read.
-		let reading = self.caret_behind;
+		let Some(doc_pos) = self.reading_position() else {
+			return;
+		};
 		let Some(tab) = self.active_tab_mut() else {
 			return;
 		};
-		let doc_pos = reading.unwrap_or_else(|| tab.window.to_doc(tab.text_ctrl.get_insertion_point()));
 		let doc_len = tab.session.document_len();
 		if !tab.window.wants_extension_for(doc_pos, doc_len) {
 			return;
