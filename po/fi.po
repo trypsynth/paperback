@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 16:45+0000\n"
-"PO-Revision-Date: 2026-12-01 23:56+0200\n"
+"POT-Creation-Date: 2026-12-01 17:17+0000\n"
+"PO-Revision-Date: 2026-12-02 21:19+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -87,6 +87,8 @@ msgstr "Peruuta"
 msgid "Report Preview"
 msgstr "Raportin sisältö"
 
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
 #. TRANSLATORS: Title of an error message
 #. TRANSLATORS: Generic error dialog title
 msgid "Error"
@@ -1129,6 +1131,7 @@ msgid "Links"
 msgstr "Linkit"
 
 #. TRANSLATORS: Choice option in the view dropdown to show the list of pages
+#. TRANSLATORS: Column of the My Scribe Documents list: how many pages the document has
 msgid "Pages"
 msgstr "Sivut"
 
@@ -1143,6 +1146,7 @@ msgstr "Luettelot"
 #. TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 #. TRANSLATORS: Placeholder text shown in the table of contents tree when an entry has no title
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
+#. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
 msgstr "Nimetön"
 
@@ -1427,9 +1431,20 @@ msgstr "Molemmissa reunoissa"
 msgid "Choose a colour"
 msgstr "Valitse väri"
 
-#. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "I&lmaise kirjanmerkit ja muistiinpanot merkkiäänellä"
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "Ei koskaan"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "Kun kohdistin on kirjanmerkin kohdalla"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "When the word, line or paragraph you move to has a bookmark"
+
+msgid "Bookmark and note &sounds:"
+msgstr "Kirjanmerkkien ja muistiinpanojen &merkkiäänet:"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 msgid "&Sync caret to audio playback"
@@ -1454,6 +1469,7 @@ msgid "&Engine:"
 msgstr "&Moottori:"
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
+#. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
 msgid "&Voice:"
 msgstr "&Puheääni:"
 
@@ -1484,6 +1500,7 @@ msgid "System default"
 msgstr "Järjestelmän oletus"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+#. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
 msgid "Automatic"
 msgstr "Automaattinen"
 
@@ -1619,6 +1636,149 @@ msgstr "&Korosta löydetty teksti"
 msgid "&Reading speed (words per minute):"
 msgstr "&Lukunopeus (sanaa minuutissa):"
 
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "Muunnoksen &kieli:"
+
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "&Murre:"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "Nainen"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "Mies"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "Neutraali"
+
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "Puheäänen &sukupuoli:"
+
+msgid "%s times"
+msgstr "%s kertaa"
+
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "Puhe&nopeus:"
+
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "&Pistetaulukko:"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "Rivin pisteso&lujen määrä:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "&Jaa pistekirjoitus sivuiksi"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "Sivun &pistekirjoitusrivien määrä:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "S&uurikokoinen teksti"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "&Lisää kuvien kuvaukset"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "Käsittele &matemaattiset merkinnät (beeta)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr "&Ilmoita muunnoksen valmistumisesta sähköpostitse"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "Tilin &hallinta..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "Scribe-tiliä tarkistetaan..."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "Kirjaudu &ulos"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "&Kirjaudu sisään..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr "Paperback ei voinut aloittaa kirjautumista. Yritä uudelleen."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr "Paperback ei voinut avata selainta kirjautumista varten."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr "Kirjaudu Scribeen selaimessa ja palaa sitten Paperbackiin."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+#| msgid "&Cancel"
+msgid "&Cancel Sign-In"
+msgstr "&Keskeytä kirjautuminen"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "Voit nyt sulkea tämän sivun ja palata Paperbackiin."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+#| msgid "Sleep timer cancelled."
+msgid "Sign-in cancelled."
+msgstr "Kirjautuminen keskeytetty."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "Kirjautuminen aikakatkaistiin. Yritä uudelleen."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "Kirjaudutaan sisään..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr "Paperback ei voinut ladata muunnosasetuksia: %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr "Paperback ei voinut tallentaa Scribe-palvelun muunnosasetuksia: %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+#| msgid "Line out of range."
+msgid "You've signed out of Scribe."
+msgstr "Olet kirjautunut ulos Scribe-palvelusta."
+
+msgid "Paperback couldn't open your browser."
+msgstr "Paperback ei voinut avata selainta."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "Et ole kirjautunut Scribe-palveluun."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "Olet kirjautunut käyttäjänä %s. %d sivu jäljellä."
+msgstr[1] "Olet kirjautunut käyttäjänä %s. %d sivua jäljellä."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "Kirjautumista ei voitu viimeistellä. Yritä uudelleen."
+
 #. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
 msgid "Speech Dictionary"
 msgstr "Käyttäjän sanasto"
@@ -1742,9 +1902,54 @@ msgstr "Ulkoasu"
 msgid "Documents"
 msgstr "Asiakirjat"
 
+msgid "Scribe"
+msgstr "Scribe"
+
 #. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 msgid "Advanced"
 msgstr "Lisäasetukset"
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+#| msgid "Recent Documents"
+msgid "My Scribe Documents"
+msgstr "Omat Scribe-asiakirjat"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "Scribe-tililläsi ei ole vielä asiakirjoja."
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+#| msgid "Documents"
+msgid "&Documents:"
+msgstr "&Asiakirjat:"
+
+#. TRANSLATORS: Column of the My Scribe Documents list
+msgid "Title"
+msgstr "Nimi"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "Lisätty"
+
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+#| msgid "&End page:"
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d sivu"
+msgstr[1] "%d sivua"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "Siirrä r&oskakoriin"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "Roskakoriin siirtäminen"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr ""
+"Asiakirja on siirretty roskakoriin. Scribe poistaa sen pysyvästi 7 päivän "
+"kuluttua."
 
 msgid "System-Wide"
 msgstr "Järjestelmänlaajuiset"
@@ -2497,6 +2702,20 @@ msgstr "&Lahjoita"
 msgid "Support Paperback development"
 msgstr "Tue Paperbackin kehitystä"
 
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+#| msgid "&Import Document Data..."
+msgid "&Convert Document..."
+msgstr "&Muunna asiakirja..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+#| msgid "Documents"
+msgid "&My Documents..."
+msgstr "&Omat asiakirjat..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "&Scribe"
+
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 msgid "&Word Count..."
 msgstr "&Sanamäärä..."
@@ -2604,6 +2823,10 @@ msgstr "&Lukemisjärjestys"
 
 msgid "How this document's pages are read"
 msgstr "Miten tämän asiakirjan sivut luetaan"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "&Palvelut"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -2883,6 +3106,124 @@ msgstr "Siirry &prosenttiin"
 
 msgid "Go to percent"
 msgstr "Siirry prosenttiin"
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "Muunna Scribe-palvelulla"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr "Kirjaudu ensin Scribe-palveluun Asetukset-ikkunan Scribe-välilehdellä."
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "Muunnetaanko %s Scribe-palvelulla?"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+#| msgid "&Containers"
+msgid "&Convert"
+msgstr "&Muunna"
+
+#| msgid "Choose &Font..."
+msgid "C&hoose Another File..."
+msgstr "Va&litse toinen tiedosto..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "Muunnoskiintiötä on jäljellä %d sivu."
+msgstr[1] "Muunnoskiintiötä on jäljellä %d sivua."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "Koko asiakirjan muuntamiseen tarvitaan %d sivu."
+msgstr[1] "Koko asiakirjan muuntamiseen tarvitaan %d sivua."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr "Scribe muuntaa maksutta vain asiakirjan ensimmäiset sivut."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "Muuntamiseen käytetään %d sivu muunnoskiintiöstäsi."
+msgstr[1] "Muuntamiseen käytetään %d sivua muunnoskiintiöstäsi."
+
+msgid ""
+"Scribe counts its pages as it lays the document out, and uses one of yours "
+"for each."
+msgstr ""
+"Scribe laskee asiakirjan sivumäärän sen asettelun perusteella. Jokainen sivu "
+"vähentää muunnoskiintiötäsi yhden sivun verran."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr ""
+"Asiakirjan jokainen sivu vähentää Scribe-muunnoskiintiötäsi yhden sivun "
+"verran."
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "Valitse Scribe-palvelulla muunnettava asiakirja"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s (Scribe)"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+#| msgid "Downloading update..."
+msgid "Uploading to Scribe..."
+msgstr "Lähetetään Scribe-palveluun..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+#| msgid "Open from URL..."
+msgid "Opening from Scribe..."
+msgstr "Avataan Scribe-palvelusta..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid ""
+"Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr ""
+"Paperback ei voinut luoda väliaikaista kopiota muunnetun asiakirjan "
+"lukemista varten: %s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr ""
+"Asiakirjan alku on jo luettavissa. Lisää sivuja tulee luettavaksi sitä mukaa "
+"kuin niiden muunnos valmistuu."
+
+#| msgid "This document has no table of contents."
+msgid "This document needs a password to convert."
+msgstr "Tämän asiakirjan muuntamiseen tarvitaan salasana."
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "%s on valmis."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "Odotetaan Scribe-palvelun muunnosvuoroa..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Scribe-palvelu aloittaa muunnoksen..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "Muunnetaan: %s %"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "Kuvaillaan kuvia: %s %"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr ""
+"Kirjaudu uudelleen Scribe-palveluun Asetukset-ikkunan Scribe-välilehdellä."
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+#| msgid "Could not load the document source."
+msgid "Scribe couldn't convert the document."
+msgstr "Scribe-palvelu ei voinut muuntaa asiakirjaa."
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
@@ -3909,15 +4250,15 @@ msgstr "Loki:"
 msgid "Update cancelled."
 msgstr "Päivitys peruutettu."
 
+msgid ""
+"%s will quit and open the update's disk image. Drag the new version into "
+"Applications to finish installing."
+msgstr ""
+"%s sulkeutuu, minkä jälkeen päivityksen levykuva avataan. Viimeistele "
+"asennus vetämällä uusi versio Apit-kansioon."
+
 msgid "Failed to open disk image"
 msgstr "Levykuvan avaaminen epäonnistui"
-
-msgid ""
-"The update has been downloaded and its disk image opened. Quit %s and drag "
-"the new version into Applications to finish installing."
-msgstr ""
-"Päivitys on ladattu ja sen levykuva avattu. Sulje %s ja viimeistele asennus "
-"raahaamalla uusi versio Ohjelmat-kansioon."
 
 msgid "Invalid application metadata"
 msgstr "Sovelluksen metatiedot ovat virheellisiä"
@@ -3998,8 +4339,12 @@ msgstr "Suojausvirhe"
 msgid "The update server returned HTTP error %s."
 msgstr "Päivityspalvelin palautti HTTP-virheen %s."
 
-msgid "Could not reach the update server: %s"
-msgstr "Päivityspalvelimeen ei saatu yhteyttä: %s"
+msgid ""
+"Could not reach the update server. Check your internet connection and try "
+"again."
+msgstr ""
+"Päivityspalvelimeen ei saatu yhteyttä. Tarkista internet-yhteytesi toimivuus "
+"ja yritä uudelleen."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -4337,11 +4682,6 @@ msgstr "Palauta viimeksi avatut asiakirjat"
 #: kt swift
 msgid "Swipe up moves forward"
 msgstr "Ylöspäin pyyhkäisy siirtää eteenpäin"
-
-#. TRANSLATORS: Row label for the document's title in the Document Info sheet
-#: kt swift
-msgid "Title"
-msgstr "Nimi"
 
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
