@@ -152,6 +152,21 @@ fn other_requests_are_turned_away_while_waiting() {
 }
 
 #[test]
+fn a_request_that_arrives_in_pieces_is_read_whole() {
+	let loopback = Loopback::bind().unwrap();
+	let port = Url::parse(&loopback.redirect_uri()).unwrap().port().unwrap();
+	let waiting = wait_in_background(loopback);
+	let mut stream = TcpStream::connect(("127.0.0.1", port)).unwrap();
+	stream.write_all(b"GET ").unwrap();
+	std::thread::sleep(Duration::from_millis(200));
+	write!(stream, "/oauth/scribe?code=abc HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n").unwrap();
+	let mut response = String::new();
+	stream.read_to_string(&mut response).unwrap();
+	assert!(response.starts_with("HTTP/1.1 200 OK\r\n"), "{response}");
+	assert!(waiting.join().unwrap().is_some());
+}
+
+#[test]
 fn a_cancelled_or_timed_out_wait_gives_nothing() {
 	assert!(Loopback::bind().unwrap().wait(&AtomicBool::new(true), Duration::from_secs(10), "en", "").is_none());
 	assert!(Loopback::bind().unwrap().wait(&AtomicBool::new(false), Duration::ZERO, "en", "").is_none());

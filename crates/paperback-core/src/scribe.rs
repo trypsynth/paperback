@@ -28,6 +28,8 @@ const BASE_URL: &str = "https://scribeit.io";
 const ACCOUNT_PATH: &str = "/settings";
 /// Scribe registered `http://127.0.0.1/oauth/scribe` for Paperback, on any port.
 const LOOPBACK_PATH: &str = "/oauth/scribe";
+/// More than a browser's request headers come to, so a stray connection can't keep the listener reading.
+const MAX_REQUEST_BYTES: usize = 8192;
 
 /// Where an app keeps the refresh token between runs, such as Credential Manager on Windows.
 pub trait TokenStore: Send + Sync {
@@ -431,9 +433,16 @@ impl Loopback {
 		// On Windows an accepted socket is nonblocking like its listener, and the request may not have arrived yet.
 		let _ = stream.set_nonblocking(false);
 		let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
-		let mut request = [0; 8192];
-		let read = stream.read(&mut request).unwrap_or(0);
-		let request = String::from_utf8_lossy(&request[..read]);
+		// A request can arrive in several pieces, and Windows resets a connection closed with some of it unread, so the browser could miss the reply.
+		let mut request = Vec::new();
+		let mut chunk = [0; 1024];
+		while request.len() < MAX_REQUEST_BYTES && !request.windows(4).any(|end| end == b"\r\n\r\n") {
+			match stream.read(&mut chunk) {
+				Ok(0) | Err(_) => break,
+				Ok(read) => request.extend_from_slice(&chunk[..read]),
+			}
+		}
+		let request = String::from_utf8_lossy(&request);
 		let target = request.lines().next().and_then(|line| line.strip_prefix("GET ")?.split(' ').next());
 		let redirect = target
 			.and_then(|target| Url::parse(&format!("http://127.0.0.1:{}{target}", self.port)).ok())
