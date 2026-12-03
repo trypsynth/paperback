@@ -23,6 +23,7 @@ English → Dutch. Use these consistently.
 - announce → melden
 - appearance (iOS setting) → uiterlijk
 - application → applicatie on desktop; app on iOS and Android
+- applies to (speech dictionary rule) → geldt voor
 - audio narration → audio
 - audio seek amount → audiospoelstap; seek (audio) → spoelen; seek forward/backward → vooruitspoelen/terugspoelen
 - audio speed → audiosnelheid
@@ -32,7 +33,7 @@ English → Dutch. Use these consistently.
 - braille display → brailleleesregel
 - braille code → braillecode; braille table → brailletabel; back-translate → terugvertalen; print (as opposed to braille) → zwartschrift
 - volume (of a braille book) → band
-- command line, command-line tool → terminal, terminalprogramma
+- command line, command-line tool → terminal, terminalprogramma; the pb command → het commando pb
 - comic archive → comicarchief; comic book page → comicpagina; front cover → voorkaft; inside cover → binnenkant kaft; back cover → achterkaft
 - comment (in a document) → opmerking; speaker notes → sprekersnotities
 - container → container; list → lijst; list item → lijstitem; bulleted list → lijst met opsommingstekens; table → tabel; figure → figuur; image, picture → afbeelding
@@ -46,14 +47,15 @@ English → Dutch. Use these consistently.
 - file manager → bestandsbeheerder; in-app file browser → bestandsbrowser in de app; file picker → bestandskiezer
 - front matter (Markdown) → frontmatter
 - find → zoeken; find next/previous → volgende/vorige zoeken; match (search result) → overeenkomst; search match → zoekovereenkomst; match case → hoofdlettergevoelig; whole word → heel woord
-- File menu → Bestand; Edit menu → Bewerken; View menu → Beeld; Go menu → Ga; Bookmarks menu → Bladwijzers; Audio menu → Audio; Tools menu → Extra; Help menu → Help
-- menu bar access keys: `&Bestand`, `Be&werken`, `Bee&ld`, `&Ga`, `Bla&dwijzers`, `&Audio`, `E&xtra`, `&Help`
+- File menu → Bestand; Edit menu → Bewerken; View menu → Beeld; Go menu → Ga; Bookmarks menu → Bladwijzers; Audio menu → Audio; Tools menu → Extra; Services menu → Diensten; Help menu → Help
+- menu bar access keys: `&Bestand`, `Be&werken`, `Bee&ld`, `&Ga`, `Bla&dwijzers`, `&Audio`, `E&xtra`, `Dien&sten`, `&Help`
 - menu command → menuopdracht
 - metadata → metadata, never metagegevens
 - headers and footers (of a page) → kop- en voetteksten
 - heading → kop (plural koppen); heading level 2 → kop niveau 2
 - help file → helpbestand
 - keyboard shortcut → toetsenbordsneltoets; shortcut (on its own) → sneltoets; customize keyboard shortcuts → toetsenbordsneltoetsen aanpassen; window hotkey → venstersneltoets
+- large print → grootletter
 - legacy (file format) → klassiek; legacy (encoding) → verouderd
 - link → link, never koppeling; web link → weblink; from a link → via een link
 - locate (a missing file) → terugvinden
@@ -61,6 +63,7 @@ English → Dutch. Use these consistently.
 - monospaced font → monospacelettertype
 - open from URL → URL openen; open from archive → uit archief openen
 - page → pagina; line → regel; character → teken; word count → woordenaantal
+- page layout (of PDF and XPS documents) → pagina-indeling; by columns → per kolom
 - parse, parser → verwerken, verwerker
 - permission → toestemming; grant → toestaan
 - package manager → pakketbeheerder
@@ -71,6 +74,7 @@ English → Dutch. Use these consistently.
 - render tables inline → tabellen in de tekst weergeven
 - restore (open documents at startup) → heropenen; restore (a window from the tray) → herstellen
 - reveal file in folder → bestandslocatie openen
+- rotor item (VoiceOver) → rotoronderdeel; "the Bookmarks rotor" is `het rotoronderdeel Bladwijzers`
 - sample (of a voice) → voorbeeld, never monster; play sample → voorbeeld afspelen
 - screen reader → schermlezer; browse mode → bladermodus
 - section → sectie; separator → scheiding
@@ -78,14 +82,17 @@ English → Dutch. Use these consistently.
 - settings → instellingen; option → optie
 - share sheet (iOS) → deelmenu
 - show → tonen; view (a note) → bekijken; view source → bron weergeven
+- sign in, sign out → aanmelden, afmelden
 - sleep timer → slaaptimer
 - speech engine → spraakengine; speech dictionary → uitspraakwoordenboek; speech rate → spraaksnelheid, never spreeksnelheid (that can mean the pace of recorded speech); rate (of speech) → snelheid; pitch → toonhoogte; text to speech → tekst-naar-spraak
+- Start Menu → startmenu
 - system tray → systeemvak
 - system-wide → systeembreed
 - table of contents → inhoudsopgave
 - text mode → tekstmodus
 - go to time (the command) → ga naar tijd; time (the Go To mode) → tijd; a time in a recording → tijdstip
 - toggle bookmark → bladwijzer plaatsen/verwijderen; toggle word wrap → automatische terugloop in-/uitschakelen
+- trash (of an online account, such as Scribe's) → prullenbak, in lower case
 - web view → webweergave; table view → tabelweergave; formula view → formuleweergave
 - word wrap → automatische terugloop
 - wrap around (navigation) → rondlopen

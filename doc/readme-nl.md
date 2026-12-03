@@ -69,7 +69,7 @@ Paperback ondersteunt de volgende indelingen en extensies:
 * OS/2-helpbestanden en -boeken, met hun afbeeldingen (`.inf`, `.hlp`)
 * PDF-documenten (`.pdf`)
 * Qt-helpbestanden, de documentatie die Qt Assistant en Qt Creator lezen, zoals die van Qt en CMake zelf (`.qch`)
-* QRead-boeken, de kopieën die QRead van elk geopend boek opslaat (`.qrd`)
+* QRead-boeken, de kopieën die QRead van elk geopend boek opsloeg (`.qrd`)
 * PowerPoint-presentaties (`.pptx`, `.pptm`, `.ppt`)
 * RAR-archieven van boeken, die net als een ZIP-bestand worden geopend, met een lijst om uit te kiezen als er meerdere in zitten (`.rar`)
 * reStructuredText-documenten (`.rst`, `.rest`)
@@ -242,17 +242,17 @@ Je kunt ook omhoog of omlaag vegen op de afspeelknop om per navigatie-eenheid te
 
 ### Bladwijzers en notities
 
-De bladwijzerknop bovenaan het scherm markeert je plaats. Tik erop om de alinea waar je bent in een bladwijzer om te zetten, en tik nogmaals om de bladwijzer te verwijderen. Je schermlezer zegt Geselecteerd als de alinea er al een heeft. Als je een bladwijzer met een notitie verwijdert, wordt je eerst om bevestiging gevraagd.
+De bladwijzerknop bovenaan het scherm markeert je plaats. Tik erop om een bladwijzer te plaatsen bij de alinea waar je bent, en tik nogmaals om de bladwijzer te verwijderen. Je schermlezer zegt Geselecteerd als de alinea er al een heeft. Als je een bladwijzer met een notitie verwijdert, word je eerst om bevestiging gevraagd.
 
-* In de voorleesmodus gaat de bladwijzer aan het begin van de alinea die wordt voorgelezen, zodat je er opnieuw naartoe gaat en die alinea weer van het begin wordt voorgelezen. In de tekstmodus gaat het op de alinea waar je bent.
+* In de voorleesmodus komt de bladwijzer aan het begin van de alinea die wordt voorgelezen, zodat die alinea weer vanaf het begin wordt voorgelezen als je ernaar terugkeert. In de tekstmodus komt hij op de alinea waar je bent.
 * Bij een audioboek zonder tekst, zoals een MP3-boek, onthoudt de bladwijzer in plaats daarvan het exacte tijdstip, net zoals op de desktopversie.
-* Houd de bladwijzerknop lang ingedrukt, of gebruik zijn schermlezeracties, om een notitie toe te voegen of te bewerken, of om de list Bladwijzers te openen. Terwijl je een notitie schrijft, pauzeert het voorlezen en begint het opnieuw wanneer je de notitie sluit.
+* Houd de bladwijzerknop lang ingedrukt, of gebruik de schermlezeracties ervan, om een notitie toe te voegen of te bewerken, of om de lijst Bladwijzers te openen. Terwijl je een notitie schrijft, pauzeert het voorlezen en begint het opnieuw wanneer je de notitie sluit.
 * In de voorleesmodus verschijnt de notitie van een alinea eronder. Tik op de notitie om deze te bewerken.
-* In de tekstmodus heeft elke alinea schermlezeracties om een bladwijzer toe te voegen of te verwijderen en om een notitie toe te voegen of te bewerken. Op iOS zegt een alinea met een bladwijzer Bladwijzer, of de notitie ervan, na de tekst, en de rotor Bladwijzers beweegt ertussen.
-* **Bladwijzers** in het menu Meer opties toont elke bladwijzer en notitie, met Alle, Bladwijzers en Notities om ze te filteren. Het opent op degene die het dichtst bij je huidige plaats staat. Kies er een om er naartoe te gaan. Veeg op iOS op een bladwijzer, of houd deze op Android lang ingedrukt, of gebruik de schermlezeracties, om de notitie ervan te bewerken of te verwijderen.
-* Zodra een document bladwijzers heeft, voegt Bladwijzer zich bij de navigatie-eenheden op de leesbalk, zodat Vorige en Volgende ertussen navigeren.
+* In de tekstmodus heeft elke alinea schermlezeracties om een bladwijzer toe te voegen of te verwijderen en om een notitie toe te voegen of te bewerken. Op iOS zegt een alinea met een bladwijzer na de tekst Bladwijzer, of de notitie ervan, en met het rotoronderdeel Bladwijzers ga je van de ene naar de andere.
+* **Bladwijzers** in het menu Meer opties toont elke bladwijzer en notitie, met Alle, Bladwijzers en Notities om ze te filteren. De lijst opent bij de bladwijzer die het dichtst bij je huidige plaats staat. Kies er een om ernaartoe te gaan. Veeg op iOS over een bladwijzer, houd hem op Android lang ingedrukt, of gebruik de schermlezeracties, om de notitie te bewerken of de bladwijzer te verwijderen.
+* Zodra een document bladwijzers heeft, staat Bladwijzer ook bij de navigatie-eenheden op de leesbalk, zodat je met Vorige en Volgende van bladwijzer naar bladwijzer gaat.
 
-Bladwijzers en notities zijn dezelfde als die welke de desktopversie gebruikt, dus ze reizen ertussen mee in het `.paperback`-bestand van een document.
+Het zijn dezelfde bladwijzers en notities als in de desktopversie, dus je kunt ze tussen beide uitwisselen via het `.paperback`-bestand van een document.
 
 ### Meer opties
 
@@ -277,7 +277,7 @@ In het menu Meer opties vind je al het andere. Sommige items werken in elke app 
 
 ### Toetsenborden en headsets
 
-Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal, documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Space` speelt af en pauzeert. De bladwijzertoetsen komen overeen met die van de desktopversie: `B` en `Shift+B` navigeren naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` voegt een bladwijzer toe of verwijdert deze, `Ctrl+Shift+N` voegt een notitie toe of bewerkt deze, en `Ctrl+B` opent de list Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
+Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal, documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Spatie` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
 
 Op Android speelt een headsetknop af en pauzeert met één druk, gaat vooruit met twee en terug met drie.
 
@@ -340,51 +340,51 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 #### Toegevoegd
 
 ##### Voorlezen
-* Elk document voorlezen met OneCore- of SAPI 5-stemmen op Windows en de eigen stemmen van het systeem op macOS. `Ctrl+Space` starten en stoppen het voorlezen, de spoeltoetsen slaan alinea's over, en de snelheids- en volumeregeling werken zoals bij audioboeken.
+* Elk document voorlezen met OneCore- of SAPI 5-stemmen op Windows en de eigen stemmen van het systeem op macOS. `Ctrl+Spatie` start en stopt het voorlezen, de spoeltoetsen slaan alinea's over, en de toetsen voor snelheid en volume werken zoals bij audioboeken.
 * Kies de stem, snelheid, toonhoogte en pauze tussen alinea's op het tabblad Audio van Instellingen, probeer ze met een voorbeeldknop uit, en geef één boek zijn eigen stem.
-* Het voorlezen begint bij de cursor, begint opnieuw waar je die ook verplaatst, en verplaatst de cursor mee naar elk woord dat wordt gesproken.
-* Een uitspraakwoordenboek van het tabblad Audio van Instellingen bepaalt hoe woorden worden voorgelezen: elke regel vervangt een woord of patroon, kan alleen heel woorden matchen of een reguliere expressie zijn, en kan aan- en uitgezet worden.
+* Het voorlezen begint bij de cursor, begint opnieuw waar je die ook naartoe verplaatst, en verplaatst de cursor mee naar elk woord dat wordt gesproken.
+* Een uitspraakwoordenboek, op het tabblad Audio van Instellingen, bepaalt hoe woorden worden voorgelezen: elke regel vervangt een woord of een patroon, kan alleen hele woorden vinden of een reguliere expressie zijn, en kan in- en uitgeschakeld worden.
 
 ##### Braille
 * Braille Ready Files (`.brf`) en PEF-boeken openen terugvertaald naar zwartschrift, in de braillecode die je kiest in Instellingen.
-* eBraille-boeken (`.ebrl`) openen in zwartschrift wanneer dat hebben, en worden anders terugvertaald met de braillecode die ze opgeven.
-* NLS BARD-brailleboeken, uit het ZIP-bestand of de `.bopf`, openen als één boek met al hun banden, in de braillecode uit hun pakketnamen.
-* Om brailleboeken op een brailleleesregel te lezen, houdt een instelling op het tabblad Documenten van Instellingen ze in braille, als Unicode-braille, zodat de schermlezer de braille van de transcriber toont in plaats van zwartschrift terug naar braille te vertalen. `pb --keep-braille` doet hetzelfde.
+* eBraille-boeken (`.ebrl`) openen in zwartschrift als ze dat bevatten, en worden anders terugvertaald met de braillecode die ze opgeven.
+* NLS BARD-brailleboeken, uit het ZIP-bestand of de `.bopf`, openen als één boek met al hun banden, in de braillecode die hun pakket opgeeft.
+* Om brailleboeken op een brailleleesregel te lezen, laat een instelling op het tabblad Documenten van Instellingen ze in braille, als Unicode-braille, zodat de schermlezer de braille van de transcribent toont in plaats van het zwartschrift weer naar braille te vertalen. `pb --keep-braille` doet hetzelfde.
 * Braillebestanden geschreven in het braille-ASCII van een ander land, zoals Noors, Deens, Frans, Spaans, Slowaaks, Tsjechisch of Hongaars, worden herkend.
 
 ##### Nieuwe indelingen
 * XPS- en OpenXPS-documenten.
 * RAR-archieven en RAR-comics (`.cbr`).
-* GNU Info-handleidingen, gecomprimeerd of opgesplitst, met hun menu's, verwijzingen en index.
+* GNU Info-handleidingen, gecomprimeerd of opgesplitst, met hun menu's, kruisverwijzingen en index.
 * OS/2-helpbestanden en -boeken (`.inf`, `.hlp`) met hun afbeeldingen en links.
 * PalmDOC-boeken.
 * `.shtml`-pagina's en EPUB-boeken die niet gecomprimeerd zijn, geopend via hun `.opf`.
-* Een ZIP met MP3- of M4B-onderdelen opent als één audioboek.
+* Een ZIP-bestand met MP3- of M4B-onderdelen opent als één audioboek.
 * Qt-helpbestanden (`.qch`), de documentatie die Qt Assistant en Qt Creator lezen, zoals die van Qt en CMake zelf.
-* QRead-boeken (`.qrd`), de kopieën die QRead van elk boek opgeslagen had, die openen waar QRead de eerste keer was gestopt.
+* QRead-boeken (`.qrd`), de kopieën die QRead van elk geopend boek opsloeg, en die openen waar QRead de eerste keer was gebleven.
 
 ##### Audioboeken
-* Ga naar tijd (`Ctrl+J`) springt naar een moment, zoals `1:23:45` of `+5:00`.
-* `=` meldt ook hoe ver je in het boek bent en hoe lang het duurt, en `Shift+=` doet hetzelfde voor het hoofdstuk, ook in het menu Audio als Meld hoofdstuktijd.
-* Ga naar percentage speelt van dat punt af, niet van het begin van het hoofdstuk waarin dat valt.
-* De afspeelknoppen van een koptelefoon bedienen het boek, en afspelen gaat naar een nieuw standaarduitvoerapparaat wanneer dat verandert.
+* Ga naar tijd (`Ctrl+J`) springt naar een tijdstip, zoals `1:23:45` of `+5:00`.
+* `=` meldt ook hoe ver je in het boek bent en hoe lang het duurt, en `Shift+=` doet hetzelfde voor het hoofdstuk, ook in het menu Audio als Voortgang in hoofdstuk melden.
+* Ga naar percentage speelt af vanaf dat punt, niet vanaf het begin van het hoofdstuk waarin het valt.
+* De knoppen voor afspelen, pauzeren en overslaan op een headset bedienen het boek, en het afspelen gaat over naar een nieuw standaarduitvoerapparaat als dat verandert.
 
 ##### Algemeen
-* Probleem melden, in het menu Help, stuurt een rapport van wat fout ging, en wordt aangeboden bij de volgende start nadat Paperback onverwacht sluit.
+* Probleem melden, in het menu Help, stuurt een rapport over wat er misging, en wordt bij de volgende start aangeboden als Paperback onverwacht is afgesloten.
 * `Shift+=` in een tekstboek meldt hoe ver je in het hoofdstuk bent en hoeveel woorden er nog over zijn.
-* Afbeeldingen zonder beschrijving in EPUB- en HTML-boeken worden getoond wanneer ze groot genoeg zijn om inhoud te zijn, zoals gescande brieven en figuren.
-* Formules in links en tabelcellen kunnen worden aangenavigeerd.
-* HTML-export behoudt citaatblokken, figuren, definitielijsten, opzijgestelde opmerkingen, regeleinden, superscripts en subscripts.
-* Op Windows zeggen schermlezers "link" op de links in een document terwijl je leest, en klikken op een link volgt het, net als `Enter`.
-* Een instelling voor paginaindeling voor PDF's die niet in volgorde worden gelezen, op het tabblad Documenten van Instellingen en voor één document in Beeld > Pagina-indeling: per kolommen vindt de kolommen op basis van waar de tekst zit in plaats van het document te volgen, en kan elke regel apart houden. Dit vervangt de instelling die regels apart hield. `pb --layout` doet hetzelfde.
+* Afbeeldingen met een lege beschrijving in EPUB- en HTML-boeken worden getoond wanneer ze groot genoeg zijn om inhoud te zijn, zoals gescande brieven en figuren.
+* Je kunt naar formules in links en tabelcellen navigeren.
+* HTML-export behoudt citaatblokken, figuren, definitielijsten, kaders, regeleinden, superscripts en subscripts.
+* Op Windows zeggen schermlezers "link" bij de links in een document terwijl je leest, en een klik op een link volgt die, net als `Enter`.
+* Een instelling voor de pagina-indeling van PDF's die in de verkeerde volgorde worden gelezen, op het tabblad Documenten van Instellingen en voor één document in Beeld > Pagina-indeling: Per kolom zoekt de kolommen op basis van waar de tekst staat in plaats van het document te volgen, en kan elke regel apart houden. Dit vervangt de instelling die regels apart hield. `pb --layout` doet hetzelfde.
 
 ##### iOS en Android
-* Ga naar heeft voor audioboeken een Tijd-modus, met `Cmd+J` op een iPad-toetsenbord, en het afspeelscherm toont hoe ver je bent en hoe lang het boek duurt.
-* Elk boek onthouden zijn navigatie-eenheid.
-* Bladwijzers en notities, via een knop in de bovenbalk van de lezer: houd deze ingedrukt of gebruik de acties van de schermlezer om een notitie toe te voegen of de bladwijzerlijst te openen. Het zijn dezelfde bladwijzers die de desktopversie behoudt, dus ze reizen mee in `.paperback`-bestanden, en de sneltoetsen van de desktop werken met een toetsenbord.
-* Door op de voortgang onder de voorlezesbalk te tikken, schakel je naar die van het hoofdstuk: zijn naam, percentage en woorden over, of zijn tijden in een audioboek.
-* De instelling voor paginaindeling voor PDF's die niet in volgorde worden gelezen, staat in Instellingen en in het menu Meer opties voor één PDF- of XPS-document.
-* Android heeft een uitspraakwoordenboek in Instellingen, en beide apps lezen hun regels nu precies als de desktop. Op iOS opgeslagen regels worden overgenomen de eerste keer dat het opent.
+* Ga naar heeft voor audioboeken een modus Tijd, met `Cmd+J` op een iPad-toetsenbord, en het afspeelscherm toont hoe ver je bent en hoe lang het boek duurt.
+* Elk boek onthoudt zijn navigatie-eenheid.
+* Bladwijzers en notities, via een knop in de bovenbalk van de lezer: houd die ingedrukt of gebruik de acties van de schermlezer om een notitie toe te voegen of de lijst Bladwijzers te openen. Het zijn dezelfde bladwijzers die de desktopversie bewaart, dus je kunt ze uitwisselen via `.paperback`-bestanden, en de bladwijzertoetsen van de desktopversie werken met een toetsenbord.
+* Tikken op de voortgang onder de voorleesbalk schakelt naar die van het hoofdstuk: de naam, het percentage en de resterende woorden, of de tijden in een audioboek.
+* De instelling voor de pagina-indeling van PDF's die in de verkeerde volgorde worden gelezen, staat in Instellingen, en in het menu Meer opties voor één PDF- of XPS-document.
+* Android heeft een uitspraakwoordenboek in Instellingen, en beide apps lezen hun regels nu precies zoals de desktopversie. Regels die op iOS zijn opgeslagen, worden overgenomen de eerste keer dat de app opent.
 
 ##### pb
 * pb is twee tot vier keer sneller bij de meeste tekstindelingen en converteert net zoveel documenten tegelijk als processoren aanwezig zijn, of zoveel als `--jobs` zegt.
@@ -392,45 +392,45 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 
 #### Gewijzigd
 * Instellingen is opgesplitst in zes tabbladen, één voor elk soort instelling.
-* PDF's, grote CHM-referenties en MOBI-boeken openen sneller.
-* Het Windows-installatieprogramma vraagt minder: Paperback verschijnt in Openen met voor elke indeling die het leest, en setup biedt alleen aan het als standaardapp voor EPUB-boeken en PDF's in te stellen. De snelkoppeling naar het menu Start is nu standaard ingeschakeld.
-* Het Windows-installatieprogramma opent in je Windows-scherminstellingentaal wanneer Paperback daarin is vertaald, en vraagt welke taal je wilt gebruiken wanneer dat niet het geval is.
+* PDF's, grote CHM-helpbestanden en MOBI-boeken openen sneller.
+* Het Windows-installatieprogramma vraagt minder: Paperback verschijnt in Openen met voor elke indeling die het leest, en het installatieprogramma biedt alleen aan het als standaardapp voor EPUB-boeken en PDF's in te stellen. De snelkoppeling in het startmenu staat nu standaard aan.
+* Het Windows-installatieprogramma opent in de weergavetaal van Windows als Paperback in die taal is vertaald, en vraagt welke taal je wilt gebruiken als dat niet zo is.
 
 #### Opgelost
 
 ##### Algemeen
 * Het voorlezen met een SAPI 5-stem die in de Windows-codetabel werkt, zoals Mikropuhe, vervormt letters als ä en ö niet langer.
-* Leestekenshortcuts werken op elke toetsenborindeling, afgestemd op de plaats van de toets op een US-toetsenbord.
-* Paperback loopt niet langer vast wanneer een sneltoets met `Shift` en leestekens Instellingen opent, wanneer een bestand dat niet kan worden gelezen vanuit de terminal wordt geopend, of wanneer OCR-resultaten, een bestand van een ander exemplaar of de slaaptimer binnenkomt terwijl een venster open is.
+* Sneltoetsen met leestekens werken op elke toetsenbordindeling, op basis van de plaats van de toets op een Amerikaans toetsenbord.
+* Paperback loopt niet langer vast wanneer een sneltoets met `Shift` en een leesteken Instellingen opent, wanneer een bestand dat niet kan worden gelezen vanuit de terminal wordt geopend, of wanneer OCR-resultaten, een bestand van een ander exemplaar of de slaaptimer binnenkomen terwijl een venster open is.
 * Zeer diep geneste HTML- en XML-documenten crashen niet langer.
 * Een configuratie die niet kan worden geladen, wordt als `.bad`-bestand behouden in plaats van overschreven te worden, en opslaan kan dit niet meer half geschreven achterlaten.
 * Bestand > Afsluiten slaat de grootte en het geopende tabblad van het venster op en verwijdert het systeemvakpictogram.
-* Paperback verborgen in het systeemvak houdt niet langer een processorkern bezet, en gesloten vensters blijven niet langer in het geheugen.
+* Als Paperback in het systeemvak verborgen is, houdt het niet langer een processorkern bezig, en gesloten vensters blijven niet langer in het geheugen.
 * Het openen van meerdere bestanden terwijl Paperback draait, opent ze allemaal.
-* De documenttitel wordt aangekondigd wanneer het opent zonder dat eerst een venster sluit.
-* Het hoofdstuknummer van een inhoudsopgave-item wordt met zijn titel aangekondigd.
-* Op macOS en Linux loopt een document dat tegelijk niet kan worden geladen niet langer door naar het einde en slaat dat als leespositie op.
+* De titel van een document wordt gemeld als het opent zonder dat eerst een venster sluit.
+* Het hoofdstuknummer van een inhoudsopgave-item wordt samen met de titel gemeld.
+* Op macOS en Linux loopt een document dat te lang is om in één keer te laden niet langer door tot het einde, en wordt dat niet langer als leespositie opgeslagen.
 
 ##### Documenten
 * Pagina's die een tabel voor hun indeling gebruiken, worden als tekst gelezen, zodat Zoeken, `Enter` en koppen erin werken.
-* Woordlijsten die hun nummering herstarten, nummeren elke keer hetzelfde, vanaf hun beginwaarde.
-* OpenDocument-tabelrijen binnen kop- en rijgroepen rijen worden niet langer weggelaten.
+* Lijsten in Word die hun nummering opnieuw beginnen, nummeren elke keer hetzelfde, vanaf hun startwaarde.
+* OpenDocument-tabelrijen binnen koprijen en rijgroepen worden niet langer weggelaten.
 * Geneste lijsten in DTBook-boeken behouden hun niveaus.
 * Beschadigde MOBI-bestanden crashen niet langer.
-* Een manual page die naar één omleiden die niet is geïnstalleerd, zegt welk.
+* Een manual page die doorverwijst naar een pagina die niet is geïnstalleerd, zegt welke pagina dat is.
 * Tekstbestanden in een Centraal-Europese of andere nationale codetabel, en DOS-tekstbestanden, openen met de juiste tekens in plaats van symbolen in woorden.
-* Een inhoudsopgave-item waarvan het anker in zijn titellijn valt, zoals na een initiaal, landt aan het begin van die regel, en zijn kop wordt gelezen zoals de regel geschreven staat.
-* Markdown-export schrijft niet langer lege vet- of cursief-markers.
+* Een inhoudsopgave-item waarvan het anker in de titelregel valt, zoals na een initiaal, komt uit aan het begin van die regel, en de kop wordt gelezen zoals de regel geschreven staat.
+* Markdown-export schrijft niet langer lege markeringen voor vet of cursief.
 
 ##### iOS en Android
 * iOS: het voorlezen stopt niet langer na de eerste alinea op iOS 27.3.
-* iOS: een gedownload boek sluiten houdt het gesloten.
+* iOS: een gedownload boek dat je sluit, blijft gesloten.
 * Android: links, afbeeldingen en tabellen worden niet langer verkeerd geplaatst na een emoji in dezelfde regel.
 * Een geopend document uit Recente documenten verwijderen sluit het, zoals op Windows.
 * iOS: VoiceOver biedt Verwijderen niet langer twee keer in Recente documenten aan, en Tekstgrootte en Alineapauze in Instellingen zijn elk één regelbaar besturingselement.
 
 ##### Linux
-* De Linux-build draait opnieuw op Ubuntu 24.04 en andere systemen met zijn glibc.
+* De Linux-build draait weer op Ubuntu 24.04 en andere systemen met dezelfde glibc.
 * Een bestand dat naar een draaiend exemplaar wordt verzonden, opent meteen.
 
 ### Versie 1.1
@@ -709,7 +709,7 @@ De iOS- en Android-apps openen elke indeling die de desktopversie ondersteunt, e
 * Opgelost dat het submenu Recente documenten verouderde items behield totdat iets anders het toevallig opnieuw opbouwde.
 * De sneltoetsletters zijn terug in elke vertaling, zodat de Russische menu's weer met het toetsenbord te bedienen zijn.
 * Grote CHM-documenten worden nu tot zeven keer sneller geopend.
-* Geopende documenten worden nu bij Windows geregistreerd, zodat ze verschijnen in de jumplist van de taakbalk en in de lijst met recente items van het menu Start.
+* Geopende documenten worden nu bij Windows geregistreerd, zodat ze verschijnen in de jumplist van de taakbalk en in de lijst met recente items van het startmenu.
 * Opties is hernoemd naar Instellingen, in lijn met de mobiele apps en, op macOS, de platformconventie.
 * Paperback onthoudt nu de positie, grootte en gemaximaliseerde staat van het venster tussen sessies.
 * Meervoudsvormen worden nu vertaald, zodat berichten die dingen tellen goed leesbaar zijn in talen die meer dan één vorm nodig hebben.
