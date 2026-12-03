@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 16:45+0000\n"
-"PO-Revision-Date: 2026-11-29 22:54+0200\n"
+"POT-Creation-Date: 2026-12-01 17:17+0000\n"
+"PO-Revision-Date: 2026-12-03 15:56+0200\n"
 "Last-Translator: Ivan Shtefuriak <ip0877@gmail.com>\n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -87,6 +87,8 @@ msgstr "Скасувати"
 msgid "Report Preview"
 msgstr "Попередній перегляд звіту"
 
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
 #. TRANSLATORS: Title of an error message
 #. TRANSLATORS: Generic error dialog title
 msgid "Error"
@@ -1138,6 +1140,7 @@ msgid "Links"
 msgstr "Посилання"
 
 #. TRANSLATORS: Choice option in the view dropdown to show the list of pages
+#. TRANSLATORS: Column of the My Scribe Documents list: how many pages the document has
 msgid "Pages"
 msgstr "Сторінки"
 
@@ -1152,6 +1155,7 @@ msgstr "Списки"
 #. TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 #. TRANSLATORS: Placeholder text shown in the table of contents tree when an entry has no title
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
+#. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
 msgstr "Без назви"
 
@@ -1436,9 +1440,20 @@ msgstr "По ширині"
 msgid "Choose a colour"
 msgstr "Виберіть колір"
 
-#. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "Відтворювати &звуки для закладок і нотаток"
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "Ніколи"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "Коли текстовий курсор розташований на закладці"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "Коли слово, рядок або абзац, до якого ви переходите, містить закладку"
+
+msgid "Bookmark and note &sounds:"
+msgstr "&Звукові сигнали закладок і нотаток:"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 msgid "&Sync caret to audio playback"
@@ -1461,6 +1476,7 @@ msgid "&Engine:"
 msgstr "&Синтезатор:"
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
+#. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
 msgid "&Voice:"
 msgstr "&Голос:"
 
@@ -1491,6 +1507,7 @@ msgid "System default"
 msgstr "Системний за замовчуванням"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+#. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
 msgid "Automatic"
 msgstr "Автоматично"
 
@@ -1626,6 +1643,155 @@ msgstr "&Виділяти знайдений текст"
 msgid "&Reading speed (words per minute):"
 msgstr "&Швидкість читання (слів за хвилину):"
 
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "&Мова перетворення:"
+
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "&Діалект:"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "Жіночий"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "Чоловічий"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "Нейтральний"
+
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "&Стать голосу:"
+
+msgid "%s times"
+msgstr "%s ×"
+
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "&Темп мовлення:"
+
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "Таблиця &Брайля:"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "Брайлівських &клітинок у рядку:)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "&Розділяти брайлівський текст на сторінки"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "Брайлівських рядків на &сторінці:)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "Великий &шрифт"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "&Додавати описи зображень"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "Обробляти &математичні позначення (бета-версія)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr ""
+"&Надсилати сповіщення на електронну пошту після завершення перетворення"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "&Керувати обліковим записом..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "Перевірка облікового запису Scribe..."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "&Вийти"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "&Увійти..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr ""
+"Програмі Paperback не вдалося розпочати вхід в обліковий запис. Спробуйте ще "
+"раз."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr ""
+"Програмі Paperback не вдалося відкрити браузер для входу в обліковий запис."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr ""
+"Увійдіть в обліковий запис Scribe у браузері, а потім поверніться до "
+"програми Paperback."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+msgid "&Cancel Sign-In"
+msgstr "&Скасувати вхід"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "Ви можете закрити цю сторінку та повернутися до програми Paperback."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+msgid "Sign-in cancelled."
+msgstr "Вхід скасовано."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "Час очікування входу в обліковий запис вичерпано. Спробуйте ще раз."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "Виконується вхід..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr ""
+"Програмі Paperback не вдалося завантажити налаштування перетворення: %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr ""
+"Програмі Paperback не вдалося зберегти налаштування перетворення Scribe: %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+msgid "You've signed out of Scribe."
+msgstr "Ви вийшли з облікового запису Scribe."
+
+msgid "Paperback couldn't open your browser."
+msgstr "Програмі Paperback не вдалося відкрити браузер."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "Ви не ввійшли в обліковий запис Scribe."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "Ви ввійшли як %s. Залишилася %d сторінка."
+msgstr[1] "Ви ввійшли як %s. Залишилося %d сторінки."
+msgstr[2] "Ви ввійшли як %s. Залишилося %d сторінок."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "Вхід в обліковий запис не завершено. Спробуйте ще раз."
+
 #. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
 msgid "Speech Dictionary"
 msgstr "Словник вимови"
@@ -1749,9 +1915,50 @@ msgstr "Зовнішній вигляд"
 msgid "Documents"
 msgstr "Документи"
 
+msgid "Scribe"
+msgstr "Scribe"
+
 #. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 msgid "Advanced"
 msgstr "Розширені налаштування"
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+msgid "My Scribe Documents"
+msgstr "Мої документи Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "У вас ще немає документів у Scribe."
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+msgid "&Documents:"
+msgstr "&Документи:"
+
+#. TRANSLATORS: Column of the My Scribe Documents list
+msgid "Title"
+msgstr "Назва"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "Додано"
+
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d сторінка"
+msgstr[1] "%d сторінки"
+msgstr[2] "%d сторінок"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "Перемістити до &Кошика"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "Переміщення до кошика"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr "Переміщено до кошика. Scribe остаточно видалить його через 7 днів."
 
 msgid "System-Wide"
 msgstr "Загальносистемні"
@@ -2510,6 +2717,18 @@ msgstr "Зробити &внесок"
 msgid "Support Paperback development"
 msgstr "Підтримати розробку Paperback"
 
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+msgid "&Convert Document..."
+msgstr "&Перетворити документ..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+msgid "&My Documents..."
+msgstr "&Мої документи..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "&Scribe"
+
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 msgid "&Word Count..."
 msgstr "&Кількість слів..."
@@ -2616,6 +2835,10 @@ msgstr "&Макет сторінки"
 
 msgid "How this document's pages are read"
 msgstr "Як читаються сторінки цього документа"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "&Сервіси"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -2895,6 +3118,123 @@ msgstr "Перейти до &відсотка"
 
 msgid "Go to percent"
 msgstr "Перейти до відсотка"
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "Перетворення за допомогою Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr ""
+"Спочатку ввійдіть в обліковий запис Scribe на вкладці «Scribe» у "
+"Налаштуваннях."
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "Перетворити %s за допомогою Scribe?"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+msgid "&Convert"
+msgstr "&Перетворити"
+
+msgid "C&hoose Another File..."
+msgstr "Вибрати &інший файл..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "У вас залишилася %d сторінка."
+msgstr[1] "У вас залишилося %d сторінки."
+msgstr[2] "У вас залишилося %d сторінок."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "Повне перетворення потребує %d сторінку."
+msgstr[1] "Повне перетворення потребує %d сторінки."
+msgstr[2] "Повне перетворення потребує %d сторінок."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr ""
+"Scribe перетворить лише перші сторінки для безкоштовного попереднього "
+"перегляду."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "Перетворення використає %d сторінку."
+msgstr[1] "Перетворення використає %d сторінки."
+msgstr[2] "Перетворення використає %d сторінок."
+
+msgid ""
+"Scribe counts its pages as it lays the document out, and uses one of yours "
+"for each."
+msgstr ""
+"Сервіс Scribe підраховує сторінки під час верстання документа та списує по "
+"одній вашій сторінці за кожну з них."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr ""
+"Під час перетворення списується одна ваша сторінка Scribe за кожну сторінку "
+"документа."
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "Виберіть документ для перетворення за допомогою Scribe"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s (Scribe)"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+msgid "Uploading to Scribe..."
+msgstr "Вивантаження до Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+msgid "Opening from Scribe..."
+msgstr "Відкривання зі Scribe..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid ""
+"Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr ""
+"Програмі Paperback не вдалося створити тимчасову копію для читання "
+"результату перетворення: %s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr "Готово до читання. Наступні сторінки ще завантажуються."
+
+msgid "This document needs a password to convert."
+msgstr "Для перетворення цього документа потрібен пароль."
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "Документ «%s» готовий."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "Очікування в черзі Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Scribe розпочинає перетворення..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "Перетворення: %s%"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "Опис зображень: %s%"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr ""
+"Знову ввійдіть в обліковий запис Scribe на вкладці «Scribe» у Налаштуваннях."
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+msgid "Scribe couldn't convert the document."
+msgstr "Сервісу Scribe не вдалося перетворити документ."
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
@@ -3508,7 +3848,7 @@ msgstr "не знайдено доступних для читання елем�
 
 #. TRANSLATORS: Reason given when EPUB spine items failed to convert; {} is a comma-separated list of underlying errors
 msgid "failed to convert spine items: {}"
-msgstr "не вдалося конвертувати елементи структури книги: {}"
+msgstr "не вдалося перетворити елементи структури книги: {}"
 
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
@@ -3520,7 +3860,7 @@ msgstr "У ZIP-архіві не знайдено вмісту, придатно
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 msgid "Failed to convert FB2 XML to text"
-msgstr "Не вдалося конвертувати FB2 XML у текст"
+msgstr "Не вдалося перетворити FB2 XML у текст"
 
 #. TRANSLATORS: Error shown when a WinHelp (.hlp) file cannot be read; {} is the underlying error
 msgid "Failed to parse WinHelp file: {}"
@@ -3920,15 +4260,15 @@ msgstr "Журнал:"
 msgid "Update cancelled."
 msgstr "Оновлення скасовано."
 
+msgid ""
+"%s will quit and open the update's disk image. Drag the new version into "
+"Applications to finish installing."
+msgstr ""
+"Програма %s завершить роботу та відкриє образ диска з оновленням. "
+"Перемістіть нову версію до папки «Програми», щоб завершити встановлення."
+
 msgid "Failed to open disk image"
 msgstr "Не вдалося відкрити образ диска"
-
-msgid ""
-"The update has been downloaded and its disk image opened. Quit %s and drag "
-"the new version into Applications to finish installing."
-msgstr ""
-"Оновлення завантажено, а його образ диска відкрито. Закрийте %s і "
-"перетягніть нову версію до теки «Програми», щоб завершити встановлення."
 
 msgid "Invalid application metadata"
 msgstr "Недійсні метадані програми"
@@ -4009,8 +4349,12 @@ msgstr "Помилка безпеки"
 msgid "The update server returned HTTP error %s."
 msgstr "Сервер оновлень повернув HTTP-помилку %s."
 
-msgid "Could not reach the update server: %s"
-msgstr "Не вдалося підключитися до сервера оновлень: %s"
+msgid ""
+"Could not reach the update server. Check your internet connection and try "
+"again."
+msgstr ""
+"Не вдалося встановити з’єднання з сервером оновлень. Перевірте підключення "
+"до інтернету та спробуйте ще раз."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -4348,11 +4692,6 @@ msgstr "Відновлювати останні відкриті докумен�
 #: kt swift
 msgid "Swipe up moves forward"
 msgstr "Проведення вгору: перехід далі"
-
-#. TRANSLATORS: Row label for the document's title in the Document Info sheet
-#: kt swift
-msgid "Title"
-msgstr "Назва"
 
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
@@ -5599,6 +5938,12 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr ""
 "Скористайтеся кнопкою «Додати правило», щоб змінити спосіб озвучування слова "
 "або шаблону."
+
+#~ msgid "Play &sounds on bookmarks and notes"
+#~ msgstr "Відтворювати &звуки для закладок і нотаток"
+
+#~ msgid "Could not reach the update server: %s"
+#~ msgstr "Не вдалося підключитися до сервера оновлень: %s"
 
 #~ msgid "&Join wrapped lines into paragraphs"
 #~ msgstr "&Об'єднувати перенесені рядки в абзаци"
