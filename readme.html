@@ -51,6 +51,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#currently-supported-file-types">Currently supported file types</a></li>
+<li><a href="#scanning-documents">Scanning documents</a><ul>
+<li><a href="#choosing-a-scanner">Choosing a scanner</a></li>
+<li><a href="#scanning-from-the-flatbed">Scanning from the flatbed</a></li>
+<li><a href="#scanning-from-the-document-feeder">Scanning from the document feeder</a></li>
+<li><a href="#when-a-page-needs-attention">When a page needs attention</a></li>
+<li><a href="#saving-what-you-scanned">Saving what you scanned</a></li>
+</ul>
+</li>
 <li><a href="#keyboard-shortcuts">Keyboard shortcuts</a><ul>
 <li><a href="#file-menu">File menu</a></li>
 <li><a href="#edit-menu">Edit menu</a></li>
@@ -133,6 +141,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Supports a massive array of common file formats.</li>
 <li>Plays audio books, with adjustable speed and bookmarks that remember the exact time.</li>
 <li>Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.</li>
+<li>Scans paper documents from a flatbed or document feeder scanner, saying each step out loud, and reads them with OCR.</li>
 <li>Bookmarks and notes, so you can mark your place and come back to it.</li>
 <li>Every keyboard shortcut can be changed.</li>
 <li>Opens documents straight from http and https links, and downloads them again when you reopen them or press <code>F5</code>, keeping your reading position and bookmarks. When restoring the documents you had open, it downloads again the ones from links that were 2 MB or smaller.</li>
@@ -180,6 +189,39 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>XPS and OpenXPS documents (<code>.xps</code>, <code>.oxps</code>)</li>
 <li>Plain text and log files (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
+<h2 id="scanning-documents">Scanning documents</h2>
+<p>File &gt; Scan Document scans paper with your scanner and opens it as a document you can read, search and export. Paperback uses your system’s own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system’s own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.</p>
+<h3 id="choosing-a-scanner">Choosing a scanner</h3>
+<p>The first time, Paperback looks for scanners, which can take a few seconds, and lists them. After that it uses the scanner you used last, so a scan is one menu item and one press of Enter. To use a different scanner, choose Find Other Scanners in the Scan Document dialog.</p>
+<p>In the Scan Document dialog you choose:</p>
+<ul>
+<li>Source: Flatbed (the glass), Document feeder, one side, or Document feeder, both sides. Only the sources your scanner has are listed.</li>
+<li>Color: Grayscale, the default, or Color. OCR reads grayscale as well as color, and grayscale pages are a third of the size.</li>
+<li>Resolution: 300 DPI by default, which is what OCR works best at. Not every scanner offers every resolution; if yours doesn’t, Paperback says so.</li>
+<li>Skip blank pages, for the document feeder. It’s off unless you turn it on. See below.</li>
+</ul>
+<p>Paperback remembers these settings for each scanner separately.</p>
+<h3 id="scanning-from-the-flatbed">Scanning from the flatbed</h3>
+<p>Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document and tells you the page number and how many words it found, for example “Page 1: 245 words.” For languages written without spaces between words, such as Chinese, Japanese or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you’re taken to the document, at the first page.</p>
+<h3 id="scanning-from-the-document-feeder">Scanning from the document feeder</h3>
+<p>Load the pages and choose Scan. Paperback scans them all, announces the first page as its text is read, and then says how many pages it has so far every few seconds, so speech doesn’t fall behind the feeder. Every page is kept; one with nothing on it is noted as looking blank, since it might be face down. When the feeder is empty it tells you how many pages it scanned, followed by anything it noticed about particular pages (turned, blank, not lined up). To scan more pages into the same document, load them and press Enter; press Escape to finish. If you press Escape while the feeder is still scanning, Paperback asks before stopping it.</p>
+<p>Document feeder, both sides, scans the front and back of every sheet and keeps both.</p>
+<p>If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can’t read, such as a photo, handwriting, a table of figures or a language the OCR isn’t set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example “5 sheets, 7 pages, 3 blank sides skipped.” If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.</p>
+<p>The document opens after the first page has been read, and later pages appear in it as they’re read, so you can look at what’s there while the rest are scanned. While the Scanning window is open the document catches up every second or so; after you close it, the pages still being read are added once they’re all done, so the text under your cursor doesn’t change while you read, and Paperback tells you the final page count then. Until that point you can’t save or close the scan, and quitting asks first, since the last pages would be lost.</p>
+<p>If a page can’t be saved, for example because the disk is full, Paperback stops the scan and says so; the pages before it are safe.</p>
+<h3 id="when-a-page-needs-attention">When a page needs attention</h3>
+<p>Paperback tells you, in plain words, when something about a page looks wrong:</p>
+<ul>
+<li>A page upside down or sideways is turned the right way up automatically, and Paperback says so briefly, for example “Page 3 was upside down; corrected.” You don’t need to do anything.</li>
+<li>A blank page is usually one placed face down. On the flatbed, Paperback stops and asks: turn the page over and choose Rescan, or choose Skip to leave it out. From the document feeder, a blank page is kept and announced as looking blank, unless Skip blank pages is on, in which case it’s left out and counted.</li>
+<li>Very little text, or text that touches the edge of the scan, can mean the page isn’t lined up. Paperback says so but doesn’t stop: on the flatbed, a Rescan button appears beside Scan Next Page. Straighten the page and choose Rescan to scan it again in its place, or just press Enter to go on to the next page. From the document feeder it tells you which page it was.</li>
+</ul>
+<h3 id="saving-what-you-scanned">Saving what you scanned</h3>
+<p>A new scan is a work in progress, kept in the <code>scans</code> folder in Paperback’s settings folder until you save it. To keep it, choose File &gt; Save Scan As and pick where it goes. It’s saved as a comic book archive (<code>.cbz</code>) of the page images, which Paperback and other comic book readers open. The text Paperback read is stored inside the archive, beside each page, so reopening it, even on another computer, doesn’t run OCR again; other comic readers simply ignore it. After saving, the saved copy is the one open in Paperback.</p>
+<p>When you close a scan you haven’t saved, Paperback asks whether to save it first. If you choose Don’t Save, the scan is deleted.</p>
+<p>Paperback never deletes a scan you haven’t chosen to delete. A scan still open when you quit comes back the next time if Paperback is set to reopen your documents. Otherwise, or if it wasn’t reopened, Paperback tells you at start how many unsaved scans it found from last time and offers to open them: choose Open, Delete (which asks you to confirm), or Keep for Later to be asked again next time. If Paperback closed unexpectedly while adding a page, the scan is repaired at the next start: every page that was complete is kept, and Paperback tells you so.</p>
+<p>To save just the text, use File &gt; Export to Plain Text or Export to Markdown. To read a page again, use Recognize Current Page (<code>Ctrl+Shift+R</code>).</p>
+<p>On Linux, scanning needs SANE: install <code>sane-utils</code>, and <code>sane-airscan</code> for network scanners, from your package manager. If SANE isn’t installed, Paperback says so.</p>
 <h2 id="keyboard-shortcuts">Keyboard shortcuts</h2>
 <p>Paperback is designed for keyboard-first use. Here are the current shortcuts.</p>
 <p>Shortcuts below are for Windows. Where macOS differs, the equivalent is noted in parentheses — mainly because Ctrl+G, Ctrl+W, and Alt+Left/Right are already claimed by other system or app conventions on that platform.</p>
@@ -188,6 +230,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><code>Ctrl+O</code>: Open a document.</li>
 <li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Open a document from a web link.</li>
+<li>Scan Document and Save Scan As have no shortcuts of their own; you can give them one in Customize Keyboard Shortcuts.</li>
 <li><code>Ctrl+F4</code> (macOS: <code>Cmd+W</code>): Close the current document.</li>
 <li><code>Ctrl+Shift+F4</code> (macOS: <code>Cmd+Shift+W</code>): Close all open documents.</li>
 <li><code>Ctrl+Shift+T</code>: Reopen the last closed document.</li>
