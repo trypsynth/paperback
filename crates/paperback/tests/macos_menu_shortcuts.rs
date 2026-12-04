@@ -216,9 +216,13 @@ fn main() {
 			.build();
 		frame.set_menu_bar(MenuBar::builder().append(menu, "Commands").build());
 		let reader_focused_for_shortcuts = Rc::clone(&reader_focused);
-		mac_shortcuts::install(frame, Rc::clone(&config), Rc::clone(&from_keyboard), move || {
-			reader_focused_for_shortcuts.get()
-		});
+		mac_shortcuts::install(
+			frame,
+			Rc::clone(&config),
+			Rc::clone(&from_keyboard),
+			move || reader_focused_for_shortcuts.get(),
+			|| {},
+		);
 		frame.show(true);
 		text.set_focus();
 		expect_command(&received, frame, "g", COMMAND, 5, menu_ids::FIND_NEXT);
