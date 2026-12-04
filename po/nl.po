@@ -141,27 +141,22 @@ msgid "The report couldn't be saved: %s"
 msgstr "Kan het rapport niet opslaan: %s"
 
 #. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
-#, fuzzy
 msgid "Create a &Start Menu shortcut"
-msgstr "Create a &Start Menu shortcut"
+msgstr "Maak een snelkoppeling in het &startmenu"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
-#, fuzzy
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "Maak Paperback de standaardapp voor EPUB-boeken (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
-#, fuzzy
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "Maak Paperback de standaardapp voor PDF-bestanden (*.pdf)"
 
 #. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
-#, fuzzy
 msgid "Add Paperback's folder to PATH, for the pb command"
-msgstr "Voeg Paperbacks map toe aan PATH, voor de pb-opdracht"
+msgstr "Voeg Paperbacks map toe aan PATH, voor het commando pb"
 
 #. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
-#, fuzzy
 msgid "Paperback Document"
 msgstr "Paperback-document"
 
@@ -1391,21 +1386,17 @@ msgid "Choose a colour"
 msgstr "Kleur kiezen"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
-#, fuzzy
 msgid "Never"
 msgstr "Nooit"
 
 #. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
-#, fuzzy
 msgid "When the caret is on a bookmark"
 msgstr "Wanneer de cursor op een bladwijzer staat"
 
 #. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
-#, fuzzy
 msgid "When the word, line or paragraph you move to has a bookmark"
-msgstr "Wanneer het woord, de regel of alinea waarnaar je gaat een bladwijzer bevat"
+msgstr "Wanneer het woord, de regel of de alinea waarnaar je gaat een bladwijzer heeft"
 
-#, fuzzy
 msgid "Bookmark and note &sounds:"
 msgstr "Bladwijzer- en notitie&geluiden:"
 
@@ -1453,9 +1444,8 @@ msgid "Play Sa&mple"
 msgstr "V&oorbeeld afspelen"
 
 #. TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
-#, fuzzy
 msgid "Speech &Dictionary..."
-msgstr "Uitspraakwoordenboek &openen..."
+msgstr "&Uitspraakwoordenboek openen..."
 
 #. TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
 msgid "System default"
@@ -1463,17 +1453,14 @@ msgstr "Systeemstandaard"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 #. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
-#, fuzzy
 msgid "Automatic"
 msgstr "Automatisch"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
-#, fuzzy
 msgid "By columns, ignoring the document's own order"
 msgstr "Per kolom, volgorde van document negeren"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
-#, fuzzy
 msgid "By columns, keeping every line apart"
 msgstr "Per kolom, elke regel apart"
 
@@ -1486,9 +1473,8 @@ msgid "Render tables &inline"
 msgstr "Tabellen &in de tekst weergeven"
 
 #. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
-#, fuzzy
 msgid "Page &layout of PDF and XPS documents:"
-msgstr "Pagina-&indeling van PDF- en XPS-documenten:"
+msgstr "&Pagina-indeling van PDF- en XPS-documenten:"
 
 #. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 msgid "Remove repeated page &headers and footers"
@@ -1503,9 +1489,8 @@ msgid "&Braille code of BRF and PEF books:"
 msgstr "&Braillecode voor BRF- en PEF-boeken:"
 
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
-#, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
-msgstr "&Houd braillebeken in braille voor het lezen op een brailleleesregel"
+msgstr "Brailleboeken in braille &laten, om te lezen op een brailleleesregel"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1600,176 +1585,142 @@ msgid "&Reading speed (words per minute):"
 msgstr "&Leessnelheid (woorden per minuut):"
 
 #. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
-#, fuzzy
 msgid "Conversion &language:"
-msgstr "Conversie&taal:"
+msgstr "&Conversietaal:"
 
 #. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
-#, fuzzy
 msgid "&Dialect:"
 msgstr "&Dialect:"
 
 #. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
-#, fuzzy
 msgid "Female"
 msgstr "Vrouwelijk"
 
 #. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
-#, fuzzy
 msgid "Male"
 msgstr "Mannelijk"
 
 #. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
-#, fuzzy
 msgid "Neutral"
 msgstr "Neutraal"
 
 #. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
-#, fuzzy
 msgid "Voice &gender:"
 msgstr "Stem&geslacht:"
 
-#, fuzzy
 msgid "%s times"
 msgstr "%s keer"
 
 #. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
-#, fuzzy
 msgid "Speaking &rate:"
 msgstr "Spraak&snelheid:"
 
 #. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
-#, fuzzy
 msgid "&Braille table:"
 msgstr "&Brailletabel:"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
-#, fuzzy
 msgid "Braille cells per li&ne:"
-msgstr "Braillecellen per li&jn:"
+msgstr "Braillecellen per &regel:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings
-#, fuzzy
 msgid "Spli&t braille into pages"
 msgstr "Braille in pagi&na's splitsen"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
-#, fuzzy
 msgid "Braille lines &per page:"
 msgstr "Brailleregels &per pagina:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
-#, fuzzy
 msgid "Large pr&int"
-msgstr "Grote dr&uk"
+msgstr "Groot&letter"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
-#, fuzzy
 msgid "&Add image descriptions"
 msgstr "&Afbeeldingsbeschrijvingen toevoegen"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
 msgid "Process mat&hematical notation (beta)"
-msgstr ""
+msgstr "&Wiskundenotatie verwerken (bèta)"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
-#, fuzzy
 msgid "&Email me when a conversion is complete"
-msgstr "&Stuur me een e-mail wanneer een conversie klaar is"
+msgstr "Me een &e-mail sturen wanneer een conversie klaar is"
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
-#, fuzzy
 msgid "&Manage Account..."
-msgstr "&Account beheren..."
+msgstr "Account be&heren..."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
-#, fuzzy
 msgid "Checking your Scribe account..."
 msgstr "Je Scribe-account wordt gecontroleerd..."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings
-#, fuzzy
 msgid "Sign &Out"
-msgstr "&Afmelden"
+msgstr "Af&melden"
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
-#, fuzzy
 msgid "&Sign In..."
 msgstr "&Aanmelden..."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
-#, fuzzy
 msgid "Paperback couldn't start the sign-in. Please try again."
-msgstr "Paperback kon het aanmelden niet starten. Probeer het opnieuw."
+msgstr "Paperback kan het aanmelden niet starten. Probeer het opnieuw."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
-#, fuzzy
 msgid "Paperback couldn't open your browser to sign in."
-msgstr "Paperback kon je browser niet openen om je aan te melden."
+msgstr "Paperback kan je browser niet openen om je aan te melden."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
-#, fuzzy
 msgid "Sign in to Scribe in your browser, then come back to Paperback."
 msgstr "Meld je aan bij Scribe in je browser en kom dan terug naar Paperback."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
-#, fuzzy
 msgid "&Cancel Sign-In"
 msgstr "&Aanmelden annuleren"
 
 #. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
-#, fuzzy
 msgid "You can close this page and go back to Paperback."
 msgstr "Je kunt deze pagina sluiten en teruggaan naar Paperback."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
-#, fuzzy
 msgid "Sign-in cancelled."
 msgstr "Aanmelden geannuleerd."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
-#, fuzzy
 msgid "The sign-in took too long. Please try again."
 msgstr "Het aanmelden duurde te lang. Probeer het opnieuw."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
-#, fuzzy
 msgid "Signing in..."
 msgstr "Aanmelden..."
 
-#, fuzzy
 msgid "Paperback couldn't load your conversion settings: %s"
-msgstr "Paperback kon je conversie-instellingen niet laden: %s"
+msgstr "Paperback kan je conversie-instellingen niet laden: %s"
 
 #. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
-#, fuzzy
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
-msgstr "Paperback kon je Scribe-conversie-instellingen niet opslaan: %s"
+msgstr "Paperback kan je conversie-instellingen voor Scribe niet opslaan: %s"
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
-#, fuzzy
 msgid "You've signed out of Scribe."
 msgstr "Je bent afgemeld bij Scribe."
 
-#, fuzzy
 msgid "Paperback couldn't open your browser."
-msgstr "Paperback kon je browser niet openen."
+msgstr "Paperback kan je browser niet openen."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
-#, fuzzy
 msgid "You're not signed in to Scribe."
 msgstr "Je bent niet aangemeld bij Scribe."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
-#, fuzzy
 msgid "Signed in as %s. %d page left."
 msgid_plural "Signed in as %s. %d pages left."
 msgstr[0] "Aangemeld als %s. %d pagina over."
 msgstr[1] "Aangemeld als %s. %d pagina's over."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
-#, fuzzy
 msgid "The sign-in didn't finish. Please try again."
 msgstr "Het aanmelden is niet voltooid. Probeer het opnieuw."
 
@@ -1778,51 +1729,42 @@ msgid "Speech Dictionary"
 msgstr "Uitspraakwoordenboek"
 
 #. TRANSLATORS: Label of the list of speech dictionary rules, which are applied in order and can each be turned on or off
-#, fuzzy
 msgid "&Rules:"
 msgstr "&Regels:"
 
 #. TRANSLATORS: Button in the speech dictionary dialog that adds a rule
-#, fuzzy
 msgid "&Add..."
 msgstr "&Toevoegen..."
 
 #. TRANSLATORS: Button in the speech dictionary dialog that edits the current rule
-#, fuzzy
 msgid "&Edit..."
 msgstr "&Bewerken..."
 
 #. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
-#, fuzzy
 msgid "Re&move"
-msgstr "Ve&rwijderen"
+msgstr "&Verwijderen"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
-#, fuzzy
 msgid "removed"
 msgstr "verwijderd"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
-#, fuzzy
 msgid "whole words"
-msgstr "heel woord"
+msgstr "hele woorden"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
 msgid "words"
 msgstr "woorden"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
-#, fuzzy
 msgid "paragraphs, regular expression"
 msgstr "alinea's, reguliere expressie"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches text across a paragraph
-#, fuzzy
 msgid "paragraphs"
 msgstr "alinea's"
 
 #. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
-#, fuzzy
 msgid "all voices"
 msgstr "alle stemmen"
 
@@ -1835,30 +1777,25 @@ msgid "Edit Rule"
 msgstr "Regel bewerken"
 
 #. TRANSLATORS: Label of the text a speech dictionary rule matches, or its regular expression
-#, fuzzy
 msgid "&Pattern:"
 msgstr "&Patroon:"
 
-#, fuzzy
 msgid "&Replacement:"
 msgstr "&Vervanging:"
 
 #. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
-#, fuzzy
 msgid "&Applies to:"
-msgstr "&Van toepassing op:"
+msgstr "&Geldt voor:"
 
 #. TRANSLATORS: Speech dictionary rule scope: the rule matches words
 msgid "Words"
 msgstr "Woorden"
 
 #. TRANSLATORS: Speech dictionary rule scope: the rule matches across a whole paragraph, and can be a regular expression
-#, fuzzy
 msgid "Whole paragraphs"
 msgstr "Hele alinea's"
 
 #. TRANSLATORS: Label of the choice of voices a speech dictionary rule applies to
-#, fuzzy
 msgid "&Voices:"
 msgstr "&Stemmen:"
 
@@ -1867,26 +1804,21 @@ msgid "All voices"
 msgstr "Alle stemmen"
 
 #. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
-#, fuzzy
 msgid "Voices in %s"
 msgstr "Stemmen in %s"
 
 #. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
-#, fuzzy
 msgid "Match &whole words only"
-msgstr "Alleen &hele woorden zoeken"
+msgstr "Alleen &hele woorden"
 
 #. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
-#, fuzzy
 msgid "Regular e&xpression"
 msgstr "Reguliere e&xpressie"
 
 #. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
-#, fuzzy
 msgid "Type a pattern for the rule."
 msgstr "Typ een patroon voor de regel."
 
-#, fuzzy
 msgid "The regular expression isn't valid: %s"
 msgstr "De reguliere expressie is ongeldig: %s"
 
@@ -1915,7 +1847,6 @@ msgstr "Uiterlijk"
 msgid "Documents"
 msgstr "Documenten"
 
-#, fuzzy
 msgid "Scribe"
 msgstr "Scribe"
 
@@ -1924,17 +1855,14 @@ msgid "Advanced"
 msgstr "Geavanceerd"
 
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
-#, fuzzy
 msgid "My Scribe Documents"
 msgstr "Mijn Scribe-documenten"
 
 #. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
-#, fuzzy
 msgid "You have no documents in Scribe yet."
 msgstr "Je hebt nog geen documenten in Scribe."
 
 #. TRANSLATORS: Label of the list of documents in the reader's Scribe account
-#, fuzzy
 msgid "&Documents:"
 msgstr "&Documenten:"
 
@@ -1943,28 +1871,23 @@ msgid "Title"
 msgstr "Titel"
 
 #. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
-#, fuzzy
 msgid "Added"
 msgstr "Toegevoegd"
 
 #. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
-#, fuzzy
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] "%d pagina"
 msgstr[1] "%d pagina's"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
-#, fuzzy
 msgid "Move to &Trash"
-msgstr "Naar &Prullenbak verplaatsen"
+msgstr "Naar &prullenbak verplaatsen"
 
 #. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
-#, fuzzy
 msgid "Move to Trash"
-msgstr "Naar Prullenbak verplaatsen"
+msgstr "Naar prullenbak verplaatsen"
 
-#, fuzzy
 msgid "Moved to the trash. Scribe deletes it for good in 7 days."
 msgstr "Naar de prullenbak verplaatst. Scribe verwijdert het over 7 dagen permanent."
 
@@ -2713,17 +2636,14 @@ msgid "Support Paperback development"
 msgstr "Ontwikkeling van Paperback steunen"
 
 #. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
-#, fuzzy
 msgid "&Convert Document..."
 msgstr "&Document converteren..."
 
 #. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
-#, fuzzy
 msgid "&My Documents..."
 msgstr "&Mijn documenten..."
 
 #. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
-#, fuzzy
 msgid "&Scribe"
 msgstr "&Scribe"
 
@@ -2792,58 +2712,47 @@ msgid "Open the document source in a new tab"
 msgstr "Documentbron openen in een nieuw tabblad"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
-#, fuzzy
 msgid "&Same as Other Documents"
-msgstr "&Zelfde als andere documenten"
+msgstr "&Zoals andere documenten"
 
 #. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
-#, fuzzy
 msgid "Read this document with the page layout set in Settings"
 msgstr "Dit document lezen met de pagina-indeling uit Instellingen"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
-#, fuzzy
 msgid "&Automatic"
 msgstr "&Automatisch"
 
 #. TRANSLATORS: Status-bar help text for the Automatic page layout item
-#, fuzzy
 msgid "Read this document in its own order, joining wrapped lines"
-msgstr "Dit document in de eigen volgorde lezen, ingebroken regels samenvoegen"
+msgstr "Dit document in zijn eigen volgorde lezen en afgebroken regels samenvoegen"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
-#, fuzzy
 msgid "By &Columns"
 msgstr "Per &kolom"
 
 #. TRANSLATORS: Status-bar help text for the By Columns page layout item
-#, fuzzy
 msgid "Find the columns of each page instead of following the document's own order"
 msgstr "De kolommen van elke pagina zoeken in plaats van de volgorde van het document volgen"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
-#, fuzzy
 msgid "By Columns, &Every Line Apart"
 msgstr "Per kolom, &elke regel apart"
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
-#, fuzzy
 msgid "Find the columns of each page and keep every line separate"
 msgstr "De kolommen van elke pagina zoeken en elke regel apart houden"
 
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
-#, fuzzy
 msgid "Page &Layout"
 msgstr "Pagina-&indeling"
 
-#, fuzzy
 msgid "How this document's pages are read"
 msgstr "Hoe de pagina's van dit document worden gelezen"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
-#, fuzzy
 msgid "&Services"
-msgstr "&Services"
+msgstr "Dien&sten"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -3125,129 +3034,104 @@ msgid "Go to percent"
 msgstr "Ga naar percentage"
 
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
-#, fuzzy
 msgid "Convert with Scribe"
-msgstr "Converteren met Scribe"
+msgstr "Met Scribe converteren"
 
 #. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
-#, fuzzy
 msgid "Sign in to Scribe first, on the Scribe tab of Settings."
-msgstr "Meld je eerst aan bij Scribe, op het Scribe-tabblad van Instellingen."
+msgstr "Meld je eerst aan bij Scribe, op het tabblad Scribe van Instellingen."
 
 #. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
-#, fuzzy
 msgid "Convert %s with Scribe?"
 msgstr "%s met Scribe converteren?"
 
 #. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
-#, fuzzy
 msgid "&Convert"
 msgstr "&Converteren"
 
-#, fuzzy
 msgid "C&hoose Another File..."
 msgstr "&Ander bestand kiezen..."
 
-#, fuzzy
 msgid "You have %d page left."
 msgid_plural "You have %d pages left."
 msgstr[0] "Je hebt %d pagina over."
 msgstr[1] "Je hebt %d pagina's over."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
-#, fuzzy
 msgid "Converting it all takes %d page."
 msgid_plural "Converting it all takes %d pages."
-msgstr[0] "Dit converteren kost %d pagina."
-msgstr[1] "Dit converteren kost %d pagina's."
+msgstr[0] "Het converteren van dit alles kost %d pagina."
+msgstr[1] "Het converteren van dit alles kost %d pagina's."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
-#, fuzzy
 msgid "Scribe will convert only a free preview of its first pages."
 msgstr "Scribe converteert alleen een gratis voorbeeld van de eerste pagina's."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
-#, fuzzy
 msgid "Converting it uses %d page."
 msgid_plural "Converting it uses %d pages."
-msgstr[0] "Dit converteren gebruikt %d pagina."
-msgstr[1] "Dit converteren gebruikt %d pagina's."
+msgstr[0] "Het converteren hiervan gebruikt %d pagina."
+msgstr[1] "Het converteren hiervan gebruikt %d pagina's."
 
-#, fuzzy
 msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
-msgstr "Scribe telt de pagina's terwijl het document wordt opgemaakt en gebruikt er één van jou voor elk pagina."
+msgstr "Scribe telt de pagina's tijdens het opmaken van het document en gebruikt er voor elke pagina één van jou."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
-#, fuzzy
 msgid "Converting uses one of your Scribe pages for each page of the document."
 msgstr "Converteren gebruikt één van je Scribe-pagina's voor elke pagina van het document."
 
-#, fuzzy
 msgid "Choose a Document to Convert with Scribe"
-msgstr "Kies een document om met Scribe te converteren"
+msgstr "Document kiezen om met Scribe te converteren"
 
 #. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
-#, fuzzy
 msgid "%s (Scribe)"
 msgstr "%s (Scribe)"
 
 #. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
-#, fuzzy
 msgid "Uploading to Scribe..."
 msgstr "Uploaden naar Scribe..."
 
 #. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
-#, fuzzy
 msgid "Opening from Scribe..."
 msgstr "Openen vanuit Scribe..."
 
 #. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
-#, fuzzy
 msgid "Paperback couldn't make a temporary copy to read the conversion from: %s"
-msgstr "Paperback kon geen tijdelijk bestand maken om de conversie uit te lezen: %s"
+msgstr "Paperback kan geen tijdelijke kopie maken om de conversie uit te lezen: %s"
 
-#, fuzzy
 msgid "Ready for reading. More pages are on the way."
 msgstr "Klaar om te lezen. Meer pagina's volgen nog."
 
-#, fuzzy
 msgid "This document needs a password to convert."
 msgstr "Dit document heeft een wachtwoord nodig om te converteren."
 
 #. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
-#, fuzzy
 msgid "%s is ready."
 msgstr "%s is klaar."
 
 #. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
-#, fuzzy
 msgid "Waiting in line at Scribe..."
-msgstr "Wacht in rij bij Scribe..."
+msgstr "In de wachtrij bij Scribe..."
 
 #. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
-#, fuzzy
 msgid "Scribe is starting the conversion..."
 msgstr "Scribe begint de conversie..."
 
 #. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
-#, fuzzy
 msgid "Converting: %s%"
 msgstr "Converteren: %s%"
 
 #. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
-#, fuzzy
 msgid "Describing images: %s%"
 msgstr "Afbeeldingen beschrijven: %s%"
 
 #. TRANSLATORS: Shown when Scribe finds the reader signed out
-#, fuzzy
 msgid "Sign in to Scribe again, on the Scribe tab of Settings."
-msgstr "Meld je opnieuw aan bij Scribe, op het Scribe-tabblad van Instellingen."
+msgstr "Meld je opnieuw aan bij Scribe, op het tabblad Scribe van Instellingen."
 
 #. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
-#, fuzzy
 msgid "Scribe couldn't convert the document."
-msgstr "Scribe kon het document niet converteren."
+msgstr "Scribe kan het document niet converteren."
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
@@ -4242,7 +4126,6 @@ msgstr "Logboek:"
 msgid "Update cancelled."
 msgstr "Update geannuleerd."
 
-#, fuzzy
 msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
 msgstr "%s sluit af en opent de schijfkopie van de update. Sleep de nieuwe versie naar Programma's om de installatie af te ronden."
 
@@ -4327,9 +4210,8 @@ msgstr "Veiligheidsfout"
 msgid "The update server returned HTTP error %s."
 msgstr "De updateserver heeft HTTP-fout %s teruggestuurd."
 
-#, fuzzy
 msgid "Could not reach the update server. Check your internet connection and try again."
-msgstr "Kan de updateserver niet bereiken. Controleer je internetverbinding en probeer opnieuw."
+msgstr "Kan de updateserver niet bereiken. Controleer je internetverbinding en probeer het opnieuw."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -4457,15 +4339,12 @@ msgstr "Sneltoetsen herstellen"
 msgid "{} (not on this keyboard layout)"
 msgstr "{} (niet op deze toetsenbordindeling)"
 
-#, fuzzy
 msgid "&Show/Hide"
 msgstr "&Tonen/verbergen"
 
-#, fuzzy
 msgid "Show or hide the window"
 msgstr "Venster tonen of verbergen"
 
-#, fuzzy
 msgid "Close the app"
 msgstr "Applicatie sluiten"
 
@@ -5665,238 +5544,198 @@ msgstr "Tijd"
 
 #. TRANSLATORS: Shown and announced with how far through a book's chapter the reader is: the number of words left in it; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
 #: kt swift
-#, fuzzy
 msgid "{} word left"
 msgstr "{} woord resterend"
 
 #: kt swift
-#, fuzzy
 msgid "{} words left"
 msgstr "{} woorden resterend"
 
 #: kt swift
-#, fuzzy
 msgid "{} words left⁣"
 msgstr "{} woorden resterend⁣"
 
 #. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
 #: kt swift
-#, fuzzy
 msgid "Show book progress"
-msgstr "Voortgang van boek tonen"
+msgstr "Voortgang in boek tonen"
 
 #. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
 #: kt swift
-#, fuzzy
 msgid "Show chapter progress"
-msgstr "Voortgang van hoofdstuk tonen"
+msgstr "Voortgang in hoofdstuk tonen"
 
 #. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
 #: kt swift
-#, fuzzy
 msgid "Bookmark"
 msgstr "Bladwijzer"
 
 #. TRANSLATORS: Announced after clearing a bookmark's note, which keeps the bookmark
 #: kt swift
-#, fuzzy
 msgid "Note deleted."
 msgstr "Notitie verwijderd."
 
 #. TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
 #: kt swift
-#, fuzzy
 msgid "Note: {}"
 msgstr "Notitie: {}"
 
 #. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
 #: kt swift
-#, fuzzy
 msgid "Add Bookmark"
-msgstr "bladwijzer plaatsen"
+msgstr "Bladwijzer plaatsen"
 
 #. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
 #: kt swift
-#, fuzzy
 msgid "Remove Bookmark"
-msgstr "bladwijzer verwijderen"
+msgstr "Bladwijzer verwijderen"
 
 #. TRANSLATORS: VoiceOver value of the bookmark button when the bookmark at the current paragraph has a note
 #: kt swift
-#, fuzzy
 msgid "Has note"
-msgstr "heeft notitie"
+msgstr "Met notitie"
 
 #. TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
 #: kt swift
-#, fuzzy
 msgid "Remove this bookmark and its note?"
 msgstr "Deze bladwijzer en bijbehorende notitie verwijderen?"
 
 #. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
 #: kt swift
-#, fuzzy
 msgid "Edit Note..."
 msgstr "Notitie bewerken..."
 
 #. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
 #: kt swift
-#, fuzzy
 msgid "Add Note..."
 msgstr "Notitie toevoegen..."
 
 #. TRANSLATORS: Label for the picker choosing whether the Bookmarks screen shows everything, only bookmarks, or only notes
 #: swift
-#, fuzzy
 msgid "Show"
 msgstr "Tonen"
 
 #. TRANSLATORS: Swipe / accessibility action deleting a bookmark from the Bookmarks screen
 #: kt swift
-#, fuzzy
 msgid "Delete"
 msgstr "Verwijderen"
 
 #. TRANSLATORS: Title shown when the current document has no bookmarks or notes
 #: kt swift
-#, fuzzy
 msgid "No Bookmarks"
 msgstr "Geen bladwijzers"
 
 #. TRANSLATORS: Description shown under the "No Bookmarks" title
 #: kt swift
-#, fuzzy
 msgid "Tap the bookmark button while reading to mark your place."
-msgstr "Tik de bladwijzerknop aan terwijl je leest om je plaats op te slaan."
+msgstr "Tik tijdens het lezen op de bladwijzerknop om je plaats te markeren."
 
 #. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
 #: swift
-#, fuzzy
 msgid "Double-tap to edit."
 msgstr "Dubbeltik om te bewerken."
 
 #. TRANSLATORS: Heading over the passage (or audiobook time) a bookmark note is attached to
 #: swift
-#, fuzzy
 msgid "Bookmarked"
-msgstr "Gemarkeerd"
+msgstr "Bladwijzer bij"
 
 #. TRANSLATORS: Heading over the text field where a bookmark's note is typed
 #: swift
-#, fuzzy
 msgid "Note"
 msgstr "Notitie"
 
 #. TRANSLATORS: Button that clears a bookmark's note but keeps the bookmark
 #: kt swift
-#, fuzzy
 msgid "Delete Note"
 msgstr "Notitie verwijderen"
 
 #. TRANSLATORS: TalkBack action label for a long press on the bookmark button, which opens its note and list options
 #: kt
-#, fuzzy
 msgid "show note and bookmark options"
-msgstr "notitie en bladwijzeropties tonen"
+msgstr "notitie- en bladwijzeropties tonen"
 
 #. TRANSLATORS: TalkBack action label for a bookmark in the Bookmarks screen, read as "double tap to go to bookmark"
 #: kt
-#, fuzzy
 msgid "go to bookmark"
 msgstr "gaan naar bladwijzer"
 
 #. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
 #: kt swift
-#, fuzzy
 msgid "Same as Other Documents"
-msgstr "Zelfde als andere documenten"
+msgstr "Zoals andere documenten"
 
 #. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
 #: kt swift
-#, fuzzy
 msgid "By Columns"
 msgstr "Per kolom"
 
 #. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 #: kt swift
-#, fuzzy
 msgid "By Columns, Every Line Apart"
 msgstr "Per kolom, elke regel apart"
 
 #. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #: kt swift
-#, fuzzy
 msgid "Page Layout"
 msgstr "Pagina-indeling"
 
 #. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
 #: kt swift
-#, fuzzy
 msgid "Page layout of PDF and XPS documents"
 msgstr "Pagina-indeling van PDF- en XPS-documenten"
 
 #. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
 #: kt
-#, fuzzy
 msgid "Applies to"
-msgstr "Van toepassing op"
+msgstr "Geldt voor"
 
 #. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
 #: kt
-#, fuzzy
 msgid "Change how words are read aloud, without changing the document."
 msgstr "Wijzig hoe woorden worden voorgelezen, zonder het document te wijzigen."
 
 #: kt
-#, fuzzy
 msgid "Moved to {} of {}"
 msgstr "Verplaatst naar {} van {}"
 
 #. TRANSLATORS: Announced after a speech dictionary rule is deleted
 #: kt
-#, fuzzy
 msgid "Rule deleted"
 msgstr "Regel verwijderd"
 
 #. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
 #: kt
-#, fuzzy
 msgid "Move Up"
 msgstr "Omhoog verplaatsen"
 
 #. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
 #: kt
-#, fuzzy
 msgid "Move Down"
 msgstr "Omlaag verplaatsen"
 
 #. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
 #: kt
-#, fuzzy
 msgid "Turn Off"
 msgstr "Uitschakelen"
 
 #. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
 #: kt
-#, fuzzy
 msgid "Turn On"
 msgstr "Inschakelen"
 
 #. TRANSLATORS: TalkBack state of a speech dictionary rule that is on
 #: kt
-#, fuzzy
 msgid "On"
-msgstr "aan"
+msgstr "Aan"
 
 #. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
 #: kt
-#, fuzzy
 msgid "edit rule"
 msgstr "regel bewerken"
 
 #. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
 #: kt
-#, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Gebruik Regel toevoegen om te wijzigen hoe een woord of patroon wordt voorgelezen."
 
