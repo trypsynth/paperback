@@ -46,7 +46,7 @@ impl DocumentManager {
 	}
 
 	/// A document Paperback writes and doesn't keep, such as a Scribe conversion, so it stays out of recent documents and the next session. `at` is the tab it goes in front of, or the end when `None`.
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	pub fn open_untracked_copy(
 		&mut self,
 		self_rc: &Rc<Mutex<Self>>,

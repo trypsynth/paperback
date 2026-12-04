@@ -135,7 +135,7 @@ impl DocumentManager {
 	}
 
 	/// For an untracked document Paperback writes itself, such as a Scribe conversion still arriving.
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	pub fn refresh_tab(&mut self, index: usize) -> bool {
 		index < self.tabs.len() && self.reparse(index, true)
 	}

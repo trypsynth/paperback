@@ -3401,6 +3401,7 @@ dependencies = [
  "rodio-wsola",
  "rstest",
  "rubato",
+ "security-framework",
  "serde_json",
  "ship-shape",
  "shipfitter",

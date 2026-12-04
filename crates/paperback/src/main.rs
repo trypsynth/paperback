@@ -16,7 +16,7 @@ mod read_aloud;
 #[cfg(any(target_os = "windows", test))]
 mod rtf;
 mod scanning;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe;
 mod shell;
 #[cfg(test)]

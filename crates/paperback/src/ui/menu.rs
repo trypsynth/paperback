@@ -13,7 +13,7 @@ mod edit_menu;
 mod file_menu;
 mod go_menu;
 mod help_menu;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 mod services_menu;
 mod state;
 mod tools_menu;
@@ -39,7 +39,7 @@ pub fn menus(config: &ConfigManager, compact_go: bool) -> Vec<TopMenu> {
 		TopMenu { category: Some(ShortcutCategory::Bookmarks), entries: bookmarks_menu::entries(config) },
 		TopMenu { category: Some(ShortcutCategory::Audio), entries: audio_menu::entries(config) },
 		TopMenu { category: Some(ShortcutCategory::Tools), entries: tools_menu::entries(config) },
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "macos"))]
 		TopMenu { category: None, entries: services_menu::entries() },
 		TopMenu { category: Some(ShortcutCategory::Help), entries: help_menu::entries(config) },
 	];
