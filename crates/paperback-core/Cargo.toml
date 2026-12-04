@@ -23,6 +23,7 @@ required-features = ["uniffi"]
 
 [features]
 fetch = ["dep:ureq"]
+scribe = ["dep:scribe-client", "dep:rustls", "dep:futures-util", "dep:tokio"]
 uniffi = ["dep:uniffi"]
 
 [dependencies]
@@ -50,8 +51,8 @@ libhlp = "0.3.0"
 libinf = "0.1.0"
 # Qt help files are SQLite databases. Bundled, so desktop and mobile builds read them without a system SQLite.
 rusqlite = { version = "0.43.0", default-features = false, features = ["bundled"] }
-# The 0.4.0 release plus the back-translation fixes BRF and PEF books still need, until they are merged (liblouis/louis-rs#44, #45 and #51).
-louis-rs = { git = "https://github.com/trypsynth/louis-rs", branch = "paperback-next" }
+# Upstream main, which has the back-translation fixes BRF and PEF books need since the 0.4.0 release, until a release has them.
+louis-rs = { git = "https://github.com/liblouis/louis-rs", rev = "53ee962" }
 lofty = "0.25.5"
 math-core = "0.9.0"
 mathcat = { version = "0.7.7", features = ["include-zip"] }
@@ -71,6 +72,14 @@ roman = "0.2.2"
 roxmltree = "0.21.2"
 rtf-parser = "0.5.0"
 rustc-hash = "2.1.3"
+# Only to choose ring as the process-wide crypto provider for the Scribe feature, see `scribe::Scribe::with_base_url`.
+rustls = { version = "0.23.46", default-features = false, features = ["ring", "std"], optional = true }
+# Pneuma Solutions' Scribe for Documents. Async, on reqwest and Tokio, which only this feature pulls in. Without a crypto provider of its own, so it shares ureq's ring rather than adding aws-lc.
+scribe-client = { version = "0.4.1", default-features = false, features = ["rustls-no-provider"], optional = true }
+# To load the lists the Scribe settings choose from at once.
+futures-util = { version = "0.3.34", default-features = false, optional = true }
+# To wait before reconnecting a dropped conversion channel.
+tokio = { version = "1.54.1", default-features = false, features = ["time"], optional = true }
 scraper = "0.29.0"
 serde = { version = "1.0.229", default-features = false, features = ["derive", "std"] }
 serde_json = { workspace = true }
@@ -100,6 +109,8 @@ lzma-rust2 = { version = "0.25.0", default-features = false, features = ["std", 
 rars = { version = "=0.12.4", default-features = false, features = ["encryption", "write"] }
 rstest = { workspace = true }
 tar = { version = "0.4.46", default-features = false }
+# Runs the Scribe module's async calls in its tests.
+tokio = { version = "1.54.1", features = ["rt", "macros"] }
 # The same client as the fetch feature, for the tests that download documents.
 ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
 zip = { workspace = true, features = ["aes-crypto"] }

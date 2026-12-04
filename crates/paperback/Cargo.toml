@@ -22,9 +22,8 @@ logkeeper = "0.1.0"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }
 # pagescan is Pneuma Solutions' scanner library: WIA on Windows, ImageCaptureCore on macOS, SANE (loaded at run time) on Linux.
-# TODO: switch to the crates.io release once pagescan is published; the repository is private until then.
-pagescan = { git = "https://github.com/PneumaSolutions/pagescan", rev = "0d116aaa5a02c1ae8503aaf5775e71cac60eb4d6" }
-paperback-core = { workspace = true, features = ["fetch"] }
+pagescan = "0.1.0"
+paperback-core = { workspace = true, features = ["fetch", "scribe"] }
 paperback-formats = { workspace = true }
 patois = { workspace = true, features = ["wx"] }
 rodio = { version = "0.22.2", default-features = false, features = ["playback", "tracing", "flac", "mp3", "mp4", "vorbis", "wav", "symphonia-adpcm", "symphonia-aiff", "symphonia-alac", "symphonia-mp2"] }
@@ -35,7 +34,7 @@ ship-shape = "0.6.1"
 tempfile = { workspace = true }
 toml = { workspace = true }
 tracing = { workspace = true }
-wx-utils = { version = "0.5.3", features = ["global-hotkeys", "shortcuts", "tray"] }
+wx-utils = { version = "0.5.3", features = ["global-hotkeys", "shortcuts", "tasks", "tray"] }
 wxdragon = { version = "0.9.25", default-features = false, features = ["webview"] }
 zip = { workspace = true }
 
@@ -51,7 +50,9 @@ objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["st
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString"] }
 
 [target.'cfg(windows)'.dependencies]
-windows = { workspace = true, features = ["Foundation", "Foundation_Collections", "Media", "Media_Core", "Media_SpeechSynthesis", "Storage_Streams", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_Speech", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_IO", "Win32_System_LibraryLoader", "Win32_System_Ole", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_WinRT", "Win32_UI_Accessibility", "Win32_UI_Controls_RichEdit", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# The Scribe tab compares conversion settings by their JSON.
+serde_json = { workspace = true }
+windows = { workspace = true, features = ["Foundation", "Foundation_Collections", "Media", "Media_Core", "Media_SpeechSynthesis", "Storage_Streams", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_Speech", "Win32_Security", "Win32_Security_Credentials", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_IO", "Win32_System_LibraryLoader", "Win32_System_Ole", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_WinRT", "Win32_UI_Accessibility", "Win32_UI_Controls_RichEdit", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
 
 windows-core = { workspace = true }
 
@@ -93,4 +94,8 @@ harness = false
 
 [[test]]
 name = "windows_reader_formats"
+harness = false
+
+[[test]]
+name = "windows_external_caret"
 harness = false

@@ -10,10 +10,10 @@ use super::{
 };
 use crate::ui::readability::readability_style;
 
-/// The settings a scan is parsed with, read on the UI thread.
+/// The settings a scan is parsed with, read on the UI thread. A scan's page layout is kept under its own path, as any document's is.
 #[must_use]
-pub fn scan_parse_settings(config: &ConfigManager) -> ParseSettings {
-	parse_settings(config)
+pub fn scan_parse_settings(config: &ConfigManager, path: &Path) -> ParseSettings {
+	parse_settings(config, &path.to_string_lossy())
 }
 
 /// Safe on any thread: the scan's pages and the text stored with them.

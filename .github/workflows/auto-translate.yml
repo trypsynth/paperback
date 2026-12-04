@@ -31,6 +31,8 @@ permissions:
   pull-requests: write
 jobs:
   translate:
+    # Merging this workflow's own pull request changes po files, which would start it again and open another one.
+    if: "!startsWith(github.event.head_commit.message, 'chore: machine-translate')"
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

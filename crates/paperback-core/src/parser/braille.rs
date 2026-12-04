@@ -15,7 +15,7 @@ use louis::{TranslationOptions, Translator};
 use rayon::prelude::*;
 use roxmltree::{Document as XmlDocument, Node};
 
-pub(crate) use self::document::back_translate_document;
+pub(crate) use self::document::{back_translate_document, keep_braille_document};
 use self::national_ascii::NationalAscii;
 pub use self::{
 	bopf::BopfParser,
@@ -329,8 +329,15 @@ fn is_blank(line: &str) -> bool {
 /// The pages as print, a paragraph to a line, with a marker where each page begins.
 fn back_translate(pages: &[Page], translator: &Translator, context: &ParserContext) -> DocumentBuffer {
 	let layout = Layout::of(pages, context.strip_running_text);
-	let translated: Vec<(String, Vec<usize>)> =
-		layout.paragraphs.par_iter().map(|paragraph| translate_paragraph(translator, paragraph)).collect();
+	let translated: Vec<(String, Vec<usize>)> = layout
+		.paragraphs
+		.par_iter()
+		.map(
+			|paragraph| {
+				if context.keep_braille { as_braille(paragraph) } else { translate_paragraph(translator, paragraph) }
+			},
+		)
+		.collect();
 	let mut buffer = DocumentBuffer::new();
 	let mut paragraph_starts = Vec::with_capacity(translated.len());
 	for (text, _) in &translated {
@@ -350,6 +357,13 @@ fn back_translate(pages: &[Page], translator: &Translator, context: &ParserConte
 		buffer.add_marker(Marker::new(MarkerType::PageBreak, position).with_text(format!("Page {}", index + 1)));
 	}
 	buffer
+}
+
+/// The paragraph as its cells, with each blank cell a space so the text wraps and moves by word as print does; a braille display shows a space as a blank cell.
+fn as_braille(paragraph: &str) -> (String, Vec<usize>) {
+	let text: String = paragraph.chars().map(|cell| if cell == BLANK { ' ' } else { cell }).collect();
+	let positions = (0..text.chars().count()).collect();
+	(text, positions)
 }
 
 /// The paragraph's print, and for each of its cells where that cell's print begins.
@@ -657,10 +671,14 @@ fn entry_runs_over<'a>(mut lines: impl Iterator<Item = &'a String>, entry_indent
 /// Dot 5, which guide dots are made of.
 const GUIDE_DOT: char = '\u{2810}';
 
-/// A line ends in a word broken at its hyphen when its last cell is the hyphen and the one before isn't dot 6 or another hyphen, which make it a dash: UEB and German write a dash as ⠠⠤, and some codes as ⠤⠤. The next line goes on that word, so no space joins them.
+/// A line ends in a word broken at its hyphen when its last cell is the hyphen and it isn't a dash. UEB and German write a dash as ⠠⠤, and most codes as ⠤⠤. French and Italian write one as ⠸⠤, and Polish and Czech as ⠤, standing as a word of their own: French ⠃⠸⠤ is "belle-" broken. A word that starts with a hyphen too, as a page number written "-15-" does, isn't broken either. The next line goes on a broken word, so no space joins them.
 fn ends_in_broken_word(line: &str) -> bool {
-	let mut cells = line.chars().rev();
-	cells.next() == Some(HYPHEN) && !matches!(cells.next(), Some(HYPHEN | '\u{2820}'))
+	let word: Vec<char> = line.chars().rev().take_while(|&cell| cell != BLANK).collect();
+	match word.as_slice() {
+		[HYPHEN] | [HYPHEN, HYPHEN | '\u{2820}', ..] | [HYPHEN, '\u{2838}'] | [HYPHEN, .., HYPHEN] => false,
+		[HYPHEN, ..] => true,
+		_ => false,
+	}
 }
 
 /// A page's lines without the blank cells padding them, their page numbers, or the blank lines at the page's end.

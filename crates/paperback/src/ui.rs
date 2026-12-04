@@ -1,10 +1,13 @@
 mod app;
 mod audio;
 mod background;
+mod bookmark_sounds;
 mod bookmarks;
 mod commands;
 mod dialogs;
 mod document_manager;
+#[cfg(target_os = "windows")]
+mod external_caret;
 mod find;
 mod help;
 mod icon;
@@ -22,8 +25,12 @@ mod readability;
 mod reader_ctrl;
 mod reader_input;
 #[cfg(target_os = "windows")]
+mod reader_units;
+#[cfg(target_os = "windows")]
 mod rtf_stream;
 mod scan_session;
+#[cfg(target_os = "windows")]
+mod scribe_conversion;
 mod selection;
 mod sleep_timer;
 mod sounds;

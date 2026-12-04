@@ -18,7 +18,7 @@ native-ocr = "0.2.1"
 paperback-core = { path = "crates/paperback-core" }
 paperback-formats = { path = "crates/paperback-formats" }
 patois = "0.3.3"
-patois-build = "0.1.19"
+patois-build = "0.1.21"
 rayon = "1.12.0"
 rstest = "0.28.0"
 serde_json = "1.0.154"
@@ -156,3 +156,8 @@ opt-level = 3
 [profile.release.package.cfb]
 opt-level = 3
 
+
+# Until releases log the update and its progress window (#1344).
+[patch.crates-io]
+ship-shape = { git = "https://github.com/accessware/ship-shape", rev = "72541bdff1525d8291f25f4ac402a8b75261f5d1" }
+wx-utils = { git = "https://github.com/accessware/wx-utils", rev = "0ce7b5f78e7dee99ac6598008203fd3cb0bdc877" }

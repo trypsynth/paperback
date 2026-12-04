@@ -1101,8 +1101,8 @@ impl Session {
 		}
 		self.dirty = false;
 		self.parsing = true;
-		let settings = scan_parse_settings(&self.shared.config.lock().unwrap());
 		let (archive, path) = (Arc::clone(&self.archive), self.path.clone());
+		let settings = scan_parse_settings(&self.shared.config.lock().unwrap(), &path);
 		let spawned = thread::Builder::new().name("paperback-scan-reread".into()).spawn(move || {
 			let parsed = {
 				let _writing = archive.lock().unwrap();

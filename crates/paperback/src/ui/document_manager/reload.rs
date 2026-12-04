@@ -2,7 +2,7 @@ use std::{fs, path::Path, time::SystemTime};
 
 use paperback_core::{
 	config::ConfigManager,
-	document::{DocPos, ParseSettings},
+	document::{DocPos, PageLayout, ParseSettings},
 	parser::{PASSWORD_REQUIRED_ERROR_PREFIX, braille},
 	session::DocumentSession,
 };
@@ -43,21 +43,53 @@ pub(super) fn read_fingerprint(path: &Path) -> Option<FileFingerprint> {
 
 impl DocumentManager {
 	/// Re-parses rather than transforming in place so every format's table rendering stays identical via the shared parse-time helper.
-	pub fn apply_parse_settings(&mut self, settings: ParseSettings) {
+	/// Each document is read with its own settings, since it can keep a page layout of its own.
+	pub fn apply_parse_settings(&mut self) {
 		let (style, parse_inputs) = {
 			let cfg = self.config.lock().unwrap();
-			let parse_inputs: Vec<(String, String)> = self
+			let parse_inputs: Vec<(String, String, ParseSettings)> = self
 				.tabs
 				.iter()
 				.map(|tab| {
 					let path_str = tab.file_path.to_string_lossy();
-					(cfg.get_document_password(&path_str), cfg.get_document_format(&path_str))
+					(
+						cfg.get_document_password(&path_str),
+						cfg.get_document_format(&path_str),
+						parse_settings(&cfg, &path_str),
+					)
 				})
 				.collect();
 			(readability_style(&cfg), parse_inputs)
 		};
-		for (tab, (password, forced_extension)) in self.tabs.iter_mut().zip(parse_inputs) {
+		for (tab, (password, forced_extension, settings)) in self.tabs.iter_mut().zip(parse_inputs) {
 			let _ = reparse_tab_in_place(tab, &password, &forced_extension, settings, &style);
+		}
+	}
+
+	/// The open document's key in the config, when it is laid out as pages and so can have a page layout of its own.
+	pub fn active_paged_document(&self) -> Option<String> {
+		let tab = self.active_tab()?;
+		PageLayout::applies_to(&tab.local_path().to_string_lossy())
+			.then(|| tab.file_path.to_string_lossy().into_owned())
+	}
+
+	/// `None` hands the open document back to the app's page layout; it is read again only if that changes how it reads.
+	pub fn set_active_page_layout(&mut self, layout: Option<PageLayout>) {
+		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_paged_document()) else {
+			return;
+		};
+		let (inputs, style) = {
+			let cfg = self.config.lock().unwrap();
+			let before = cfg.page_layout_for(&path);
+			cfg.set_document_page_layout(&path, layout);
+			cfg.flush();
+			let inputs = (cfg.page_layout_for(&path) != before).then(|| {
+				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path))
+			});
+			(inputs, readability_style(&cfg))
+		};
+		if let Some((password, forced_extension, settings)) = inputs {
+			let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, &style);
 		}
 	}
 
@@ -99,6 +131,17 @@ impl DocumentManager {
 		if !tab.track {
 			return false;
 		}
+		self.reparse(index, forced)
+	}
+
+	/// For an untracked document Paperback writes itself, such as a Scribe conversion still arriving.
+	#[cfg(target_os = "windows")]
+	pub fn refresh_tab(&mut self, index: usize) -> bool {
+		index < self.tabs.len() && self.reparse(index, true)
+	}
+
+	fn reparse(&mut self, index: usize, forced: bool) -> bool {
+		let tab = &self.tabs[index];
 		let Some(current) = read_fingerprint(tab.local_path()) else {
 			return false;
 		};
@@ -119,7 +162,7 @@ impl DocumentManager {
 		}
 		let password = cfg.get_document_password(&path_str);
 		let forced_extension = cfg.get_document_format(&path_str);
-		let settings = parse_settings(&cfg);
+		let settings = parse_settings(&cfg, &path_str);
 		let style = readability_style(&cfg);
 		drop(cfg);
 		let tab = &mut self.tabs[index];
@@ -179,13 +222,15 @@ impl DocumentManager {
 	}
 }
 
-pub(super) fn parse_settings(cfg: &ConfigManager) -> ParseSettings {
+/// `path` is the document's key in the config, which for a link is the link.
+pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 	ParseSettings {
 		render_tables_inline: cfg.get_app_bool("render_tables_inline", true),
-		join_pdf_paragraphs: cfg.get_app_bool("join_pdf_paragraphs", true),
+		page_layout: cfg.page_layout_for(path),
 		strip_running_text: cfg.get_app_bool("strip_running_text", true),
 		markdown_dollar_math: cfg.get_app_bool("markdown_dollar_math", true),
 		braille_table: braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE)),
+		keep_braille: cfg.get_app_bool("keep_braille", false),
 	}
 }
 
@@ -206,7 +251,7 @@ pub(super) fn reparse_tab_in_place(
 	};
 	let unchanged = new_session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 	let local_path = tab.local_path().to_path_buf();
-	restore_recognized(&mut new_session, &local_path, joins_lines(&local_path) && settings.join_pdf_paragraphs);
+	restore_recognized(&mut new_session, &local_path, joins_lines(&local_path) && settings.page_layout.joins_lines());
 	install_session(tab, new_session, unchanged, style);
 	Ok(())
 }
@@ -215,7 +260,7 @@ pub(super) fn reparse_tab_in_place(
 pub(super) fn parse_with_text(path: &Path, settings: ParseSettings) -> Result<DocumentSession, String> {
 	let parse_path = path.to_string_lossy().into_owned();
 	let mut session = DocumentSession::new(&parse_path, "", "", settings)?;
-	restore_recognized(&mut session, path, joins_lines(path) && settings.join_pdf_paragraphs);
+	restore_recognized(&mut session, path, joins_lines(path) && settings.page_layout.joins_lines());
 	Ok(session)
 }
 
@@ -239,11 +284,17 @@ pub(super) fn install_session(
 			.map(|(key, &anchor_off)| (key.clone(), pos - anchor_off))
 	};
 	let old_len = tab.session.document_len().get().max(1);
+	// Text that only changed after the caret, as a document still arriving does, keeps the reader where they were rather than moving them in proportion.
+	let unmoved = unchanged || {
+		let (old, new) =
+			(&tab.session.handle().document().buffer.content, &new_session.handle().document().buffer.content);
+		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count() >= pos.get()
+	};
 	tab.session = new_session;
 	// Scaled by length rather than through the whole-number percentage, which in a book of millions of characters is tens of thousands off.
 	let doc_len = tab.session.document_len();
 	let proportional = || DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len);
-	let restored_pos = if unchanged {
+	let restored_pos = if unmoved {
 		pos
 	} else if let Some((ref key, within)) = stable_anchor {
 		tab.session

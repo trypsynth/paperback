@@ -15,6 +15,8 @@ mod documents;
 mod font;
 mod general;
 mod reading;
+#[cfg(target_os = "windows")]
+mod scribe;
 mod speech_dictionary;
 
 pub use advanced::AdvancedSettings;
@@ -69,12 +71,12 @@ pub struct OptionsContext {
 	pub play_sample: PlaySample,
 }
 
+/// `initial` is loaded by the caller, so the config needn't stay locked while Settings is open.
 pub fn show_options_dialog(
 	parent: &Frame,
-	config: &ConfigManager,
+	initial: &OptionsDialogResult,
 	context: OptionsContext,
 ) -> Option<OptionsDialogResult> {
-	let initial = OptionsDialogResult::load(config, context.book.as_deref());
 	// TRANSLATORS: Title of the Settings dialog
 	let dialog = Dialog::builder(parent, &t("Settings")).build();
 	let padding = dialog_padding(&dialog);
@@ -88,7 +90,11 @@ pub fn show_options_dialog(
 	let appearance = appearance::AppearanceTab::new(appearance_panel, dialog, &initial.appearance, padding);
 	let documents = documents::DocumentsTab::new(documents_panel, &initial.documents, padding);
 	let advanced = advanced::AdvancedTab::new(advanced_panel, initial.advanced, padding);
-	let tabs = [
+	#[cfg(target_os = "windows")]
+	let scribe_panel = page();
+	#[cfg(target_os = "windows")]
+	let scribe = scribe::ScribeTab::new(scribe_panel, padding);
+	let mut tabs = vec![
 		// TRANSLATORS: Tab label for the General options panel
 		(general_panel, t("General")),
 		// TRANSLATORS: Tab label for the Reading options panel, about moving through and searching a document
@@ -99,9 +105,12 @@ pub fn show_options_dialog(
 		(appearance_panel, t("Appearance")),
 		// TRANSLATORS: Tab label for the Settings panel about how a file is read, such as whether tables are shown inline
 		(documents_panel, t("Documents")),
-		// TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
-		(advanced_panel, t("Advanced")),
 	];
+	// TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
+	#[cfg(target_os = "windows")]
+	tabs.push((scribe_panel, t("Scribe")));
+	// TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
+	tabs.push((advanced_panel, t("Advanced")));
 	for (index, (panel, label)) in tabs.iter().enumerate() {
 		panel.set_accessibility_label(label);
 		#[cfg(target_os = "windows")]
@@ -123,8 +132,24 @@ pub fn show_options_dialog(
 		documents: documents.values(),
 		advanced: advanced.values(),
 	});
+	#[cfg(target_os = "windows")]
+	if result.is_some() {
+		scribe.save(*parent);
+	}
 	dialog.destroy();
 	result
+}
+
+/// A label and a dropdown of `options`, created in that order so the label names the dropdown.
+fn labeled_choice(panel: Panel, label_text: &str, options: &[String]) -> (StaticText, Choice) {
+	let label = StaticText::builder(&panel).with_label(label_text).build();
+	let choice = Choice::builder(&panel).build();
+	for option in options {
+		choice.append(option);
+	}
+	#[cfg(target_os = "macos")]
+	choice.set_accessibility_label(label_text.replace('&', "").trim_end_matches(':').trim());
+	(label, choice)
 }
 
 /// A label and the control it names, side by side.

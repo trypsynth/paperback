@@ -4,7 +4,10 @@ use patois::t;
 use super::DocumentManager;
 use crate::{
 	read_aloud::{Followed, RATE_STEP, Speaker},
-	ui::navigation::set_caret_to_doc_offset,
+	ui::{
+		bookmark_sounds::{Unit, sound_for_move},
+		navigation::set_caret_to_doc_offset,
+	},
 };
 
 impl DocumentManager {
@@ -175,7 +178,7 @@ impl DocumentManager {
 		}
 	}
 
-	/// Speaks Settings' sample with the engine, voice, rate and pitch it shows. `configured_engine` is the one in the config, which a speaker made here starts with: Settings holds the config while it's open, so this can't read it.
+	/// Speaks Settings' sample with the engine, voice, rate and pitch it shows. `configured_engine` is the one in the config when Settings opened, which a speaker made here starts with.
 	pub fn play_speech_sample(
 		&mut self,
 		configured_engine: &str,
@@ -228,7 +231,7 @@ impl DocumentManager {
 		let tab = &mut self.tabs[index];
 		let Some(speaker) = self.speaker.as_mut() else { return };
 		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
-		// `try_lock` because Settings holds the config while it's open; the move is still there to read from on a later tick.
+		// `try_lock` because a dialog may have been opened with the config locked; the move is still there to read from on a later tick.
 		if let Some(moved_to) = speaker.caret_moved_to(caret)
 			&& let Ok(config) = self.config.try_lock()
 		{
@@ -236,13 +239,19 @@ impl DocumentManager {
 			speaker.read_from_caret(&tab.session, moved_to, &config, &tab.file_path.to_string_lossy(), paused);
 		}
 		match speaker.pump(&tab.session) {
-			Some(Followed::Word(position)) => {
-				if position != caret {
-					let local = tab.window.to_local(position);
+			Some(Followed::Words(words)) => {
+				let Some(&(last, _)) = words.last() else { return };
+				if last != caret {
+					let local = tab.window.to_local(last);
 					tab.text_ctrl.set_insertion_point(local);
 					tab.text_ctrl.show_position(local);
 					speaker.caret_followed(tab.window.to_doc(tab.text_ctrl.get_insertion_point()));
 				}
+				self.sound_moves(
+					sound_for_move,
+					caret,
+					words.into_iter().map(|(start, end)| (start, Some(Unit { start, end }))),
+				);
 			}
 			Some(Followed::End) => set_caret_to_doc_offset(tab, tab.session.document_len().as_pos()),
 			None => {}

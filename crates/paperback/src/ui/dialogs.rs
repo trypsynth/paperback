@@ -34,13 +34,13 @@ pub use batch_ocr::show_batch_ocr_dialog;
 mod all_documents;
 pub use all_documents::show_all_documents_dialog;
 mod bookmark;
-pub use bookmark::show_bookmark_dialog;
+pub use bookmark::{show_bookmark_dialog, text_snippets};
 mod document_info;
 mod export_annotations;
 pub use document_info::show_document_info_dialog;
 pub use export_annotations::show_export_annotations_dialog;
 mod elements;
-pub use elements::{ElementsKind, show_elements_dialog};
+pub use elements::{ElementsData, ElementsKind, show_elements_dialog};
 mod go_to;
 mod go_to_line;
 pub use go_to_line::show_go_to_line_dialog;
@@ -66,6 +66,10 @@ pub use open_url::{confirm_download, show_open_url_dialog};
 mod options;
 pub(crate) use options::AUDIO_SEEK_AMOUNTS_SECONDS;
 pub use options::{OptionsContext, OptionsDialogResult, PlaySample, show_options_dialog};
+#[cfg(target_os = "windows")]
+mod scribe_documents;
+#[cfg(target_os = "windows")]
+pub use scribe_documents::show_scribe_documents;
 mod shortcuts;
 pub use shortcuts::{Keymap, prompt_for_shortcuts};
 mod sleep_timer;
