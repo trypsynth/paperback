@@ -392,6 +392,10 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 #### Added
 
+##### Scanning
+* File > Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system's own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search and export.
+* Rescan replaces a page that came out badly, blank sides can be left out of two-sided scans, and Save Scan As keeps the scan, with its text, where you choose. A scan cut short by a crash is recovered up to its last complete page.
+
 ##### Read Aloud
 * Read any document aloud, with OneCore or SAPI 5 voices on Windows and the system's own voices on macOS. `Ctrl+Space` starts and stops reading, the seek keys skip paragraphs, and the speed and volume keys work as they do for audio books.
 * Choose the voice, rate, pitch, and pause between paragraphs in the Audio tab of Settings, try them with a sample button, and give one book its own voice.
