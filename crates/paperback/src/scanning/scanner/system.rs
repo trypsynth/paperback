@@ -1,15 +1,22 @@
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
-use pagescan::{ScanOptions, SourceChoice, SourceKind};
+use pagescan::{ScanHandle, ScanOptions, SourceChoice, SourceKind};
 
 use super::{
-	ColorMode, DynamicImage, ErrorKind, ScanError, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source, TIMEOUT,
+	ColorMode, ErrorKind, ScanError, ScanEvent, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source, TIMEOUT,
 };
 
 /// The platform's own scanners, through pagescan.
 #[derive(Default)]
 pub struct SystemScanner {
-	cancelled: AtomicBool,
+	current: Arc<Mutex<Current>>,
+}
+
+/// The scan started since the last [`Scanner::prepare`], if any, and whether it has been asked to stop. Kept together so a cancel and a start can't miss each other.
+#[derive(Default)]
+struct Current {
+	cancelled: bool,
+	handle: Option<ScanHandle>,
 }
 
 impl SystemScanner {
@@ -25,39 +32,52 @@ impl Scanner for SystemScanner {
 		Ok(devices.into_iter().map(info).collect())
 	}
 
-	fn scan(&self, scanner: &str, settings: ScanSettings, on_page: &mut dyn FnMut(DynamicImage)) -> ScanSummary {
-		let options = options(scanner, settings);
-		let mut pages = 0;
-		// pagescan forgets a cancel made just before its scan starts, so one made since `prepare` is passed on again as soon as the scan reports anything.
-		let pass_on_cancel = || {
-			if self.cancelled.load(Ordering::Acquire) {
-				pagescan::cancel();
-			}
-		};
+	fn start(&self, scanner: &str, settings: ScanSettings, on_event: Box<dyn FnMut(ScanEvent) + Send>) {
+		// Shared with pagescan's callback, so a scan pagescan refuses can still report its end.
+		let on_event = Arc::new(Mutex::new(on_event));
+		let (sink, current) = (Arc::clone(&on_event), Arc::clone(&self.current));
 		// Streamed: each page is handed over by value and pagescan keeps none of them.
-		let outcome = pagescan::scan_with_pages(
-			&options,
-			|_| pass_on_cancel(),
-			|_, page| {
-				pages += 1;
-				on_page(page);
-				pass_on_cancel();
-			},
-		);
-		let error = outcome.error.map(|error| convert(&error, self.cancelled.load(Ordering::Acquire)));
-		ScanSummary { pages, error }
+		let started = pagescan::start_scan(&options(scanner, settings), move |_, event| {
+			let event = match event {
+				pagescan::ScanEvent::Page { image, .. } => ScanEvent::Page(image),
+				pagescan::ScanEvent::Done(outcome) => {
+					let cancelled = current.lock().unwrap().cancelled;
+					let error = outcome.error.map(|error| convert(&error, cancelled));
+					ScanEvent::Done(ScanSummary { pages: outcome.delivered, error })
+				}
+				_ => return,
+			};
+			(sink.lock().unwrap())(event);
+		});
+		match started {
+			Ok(handle) => {
+				let mut current = self.current.lock().unwrap();
+				// A Stop pressed since `prepare`, before there was a scan to stop.
+				if current.cancelled {
+					handle.cancel();
+				}
+				current.handle = Some(handle);
+			}
+			Err(error) => {
+				let error = convert(&error, false);
+				(on_event.lock().unwrap())(ScanEvent::Done(ScanSummary { pages: 0, error: Some(error) }));
+			}
+		}
 	}
 
 	fn cancel(&self) {
-		self.cancelled.store(true, Ordering::Release);
-		pagescan::cancel();
+		let mut current = self.current.lock().unwrap();
+		current.cancelled = true;
+		if let Some(handle) = &current.handle {
+			handle.cancel();
+		}
 	}
 
 	fn prepare(&self) {
-		self.cancelled.store(false, Ordering::Release);
+		*self.current.lock().unwrap() = Current::default();
 	}
 
-	fn needs_main_thread(&self) -> bool {
+	fn events_on_main_thread(&self) -> bool {
 		cfg!(target_os = "macos")
 	}
 }
@@ -72,8 +92,6 @@ fn options(scanner: &str, settings: ScanSettings) -> ScanOptions {
 		ColorMode::Color => pagescan::ColorMode::Color,
 	};
 	options.timeout = TIMEOUT;
-	// On macOS the scan runs on the main thread; this keeps the Scanning window answering, so Stop can be pressed.
-	options.app_events = cfg!(target_os = "macos");
 	options
 }
 
@@ -91,13 +109,14 @@ fn info(device: pagescan::Device) -> ScannerInfo {
 	ScannerInfo { id: device.id, name: device.name, sources, problem: device.error }
 }
 
+/// `cancelled` says Paperback asked the scan to stop, so whatever error it ended with is taken as that stop: a driver may report its own error for a scan cut short.
 fn convert(error: &pagescan::ScanError, cancelled: bool) -> ScanError {
-	let kind = if error.kind == pagescan::ErrorKind::SaneMissing {
-		ErrorKind::SaneMissing
-	} else if cancelled {
-		ErrorKind::Cancelled
-	} else {
-		ErrorKind::Other
+	let kind = match error.kind {
+		pagescan::ErrorKind::SaneMissing => ErrorKind::SaneMissing,
+		pagescan::ErrorKind::Cancelled => ErrorKind::Cancelled,
+		_ if cancelled => ErrorKind::Cancelled,
+		// An empty or jammed feeder, among others, is told in pagescan's own message.
+		_ => ErrorKind::Other,
 	};
 	ScanError { kind, message: error.message.clone() }
 }
@@ -147,9 +166,13 @@ mod tests {
 	fn missing_sane_keeps_its_kind_and_a_cancel_is_recognized() {
 		let missing = pagescan::ScanError::new("no sane").with_kind(pagescan::ErrorKind::SaneMissing);
 		assert_eq!(convert(&missing, false).kind, ErrorKind::SaneMissing);
-		let stopped = pagescan::ScanError::new("The scan was cancelled.");
-		assert_eq!(convert(&stopped, true).kind, ErrorKind::Cancelled);
-		assert_eq!(convert(&stopped, false).kind, ErrorKind::Other);
+		let stopped = pagescan::ScanError::new("The scan was cancelled.").with_kind(pagescan::ErrorKind::Cancelled);
+		assert_eq!(convert(&stopped, false).kind, ErrorKind::Cancelled);
+		let after_stop = pagescan::ScanError::new("The device is busy.");
+		assert_eq!(convert(&after_stop, true).kind, ErrorKind::Cancelled);
+		assert_eq!(convert(&after_stop, false).kind, ErrorKind::Other);
+		let jammed = pagescan::ScanError::new("Paper jam.").with_kind(pagescan::ErrorKind::FeederJam);
+		assert_eq!(convert(&jammed, false).kind, ErrorKind::Other);
 	}
 }
 
@@ -157,6 +180,8 @@ mod tests {
 #[cfg(all(test, target_os = "linux"))]
 mod sane_test_backend {
 	use super::*;
+	use crate::scanning::scanner::{DynamicImage, scan_blocking};
+
 	fn enabled() -> bool {
 		std::env::var_os("PAPERBACK_SANE_TEST").is_some()
 	}
@@ -182,16 +207,33 @@ mod sane_test_backend {
 		}
 		let scanner = SystemScanner::new();
 		let mut widths = Vec::new();
-		let summary = scanner.scan("test:0", settings(Source::Flatbed), &mut |page| widths.push(page.width()));
+		let summary =
+			scan_blocking(&scanner, "test:0", settings(Source::Flatbed), &mut |page| widths.push(page.width()));
 		assert!(summary.error.is_none(), "{:?}", summary.error);
 		assert_eq!(summary.pages, 1);
 		assert_eq!(widths.len(), 1);
 		let mut pages = 0;
-		let summary = scanner.scan("test:0", settings(Source::Feeder), &mut |page| {
+		let summary = scan_blocking(&scanner, "test:0", settings(Source::Feeder), &mut |page| {
 			assert!(matches!(page, DynamicImage::ImageLuma8(_)));
 			pages += 1;
 		});
 		assert!(summary.error.is_none(), "{:?}", summary.error);
 		assert_eq!((summary.pages, pages), (10, 10));
+	}
+
+	#[test]
+	fn a_stop_pressed_before_the_scan_starts_reaches_it() {
+		if !enabled() {
+			return;
+		}
+		let scanner = SystemScanner::new();
+		scanner.prepare();
+		scanner.cancel();
+		let summary = scan_blocking(&scanner, "test:0", settings(Source::Feeder), &mut |_| {});
+		assert_eq!(summary.error.map(|error| error.kind), Some(ErrorKind::Cancelled));
+		assert!(summary.pages < 10, "the whole feeder was scanned after a Stop");
+		scanner.prepare();
+		let summary = scan_blocking(&scanner, "test:0", settings(Source::Flatbed), &mut |_| {});
+		assert!(summary.error.is_none(), "a Stop meant for the last scan reached this one: {:?}", summary.error);
 	}
 }

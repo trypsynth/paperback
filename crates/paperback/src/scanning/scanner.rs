@@ -107,22 +107,55 @@ pub struct ScanSummary {
 	pub error: Option<ScanError>,
 }
 
+/// What a scan started with [`Scanner::start`] reports: each page as soon as it is scanned, in order, then one `Done`.
+#[derive(Debug)]
+pub enum ScanEvent {
+	Page(DynamicImage),
+	/// The last event of every scan, also of one that could not start.
+	Done(ScanSummary),
+}
+
 pub trait Scanner: Send + Sync {
 	fn list(&self) -> Result<Vec<ScannerInfo>, ScanError>;
 
-	/// Calls `on_page` with each page as soon as it is scanned, in order.
-	fn scan(&self, scanner: &str, settings: ScanSettings, on_page: &mut dyn FnMut(DynamicImage)) -> ScanSummary;
+	/// Starts a scan and returns at once; `on_event` gets the pages and then exactly one [`ScanEvent::Done`]. A scan that cannot start reports so through `Done`, which may then come before this returns. Where `on_event` runs is up to the scanner: see [`Self::events_on_main_thread`].
+	fn start(&self, scanner: &str, settings: ScanSettings, on_event: Box<dyn FnMut(ScanEvent) + Send>);
 
 	/// Stops a running scan at the next point the scanner allows. Safe from any thread. A cancel made after [`Self::prepare`] reaches the next scan even if it comes before that scan has started.
 	fn cancel(&self);
 
-	/// Called before a scan's thread starts: forgets a cancel meant for an earlier scan.
+	/// Called before a scan is started: forgets a cancel meant for an earlier scan.
 	fn prepare(&self) {}
 
-	/// macOS's ImageCaptureCore delivers to the main thread, so there a scan must run on it; elsewhere it runs on a worker.
-	fn needs_main_thread(&self) -> bool {
+	/// macOS's ImageCaptureCore drives a scan from the main thread's run loop, so there `on_event` runs on the main thread and must not block; elsewhere it runs on a thread of the scan's own, where waiting makes the scanner wait.
+	fn events_on_main_thread(&self) -> bool {
 		false
 	}
+}
+
+/// Starts a scan and waits for it, for tests.
+#[cfg(test)]
+pub fn scan_blocking(
+	scanner: &dyn Scanner,
+	id: &str,
+	settings: ScanSettings,
+	on_page: &mut dyn FnMut(DynamicImage),
+) -> ScanSummary {
+	let (events, received) = std::sync::mpsc::channel();
+	scanner.start(
+		id,
+		settings,
+		Box::new(move |event| {
+			let _ = events.send(event);
+		}),
+	);
+	for event in received {
+		match event {
+			ScanEvent::Page(page) => on_page(page),
+			ScanEvent::Done(summary) => return summary,
+		}
+	}
+	panic!("the scanner ended without saying it was done");
 }
 
 /// How long a driver may go without delivering anything before the scan ends; time Paperback spends on a page doesn't count. pagescan gives up on a silent driver about 30 seconds after this, keeping the pages so far, and Paperback's own watchdog ends the run if even that doesn't happen.

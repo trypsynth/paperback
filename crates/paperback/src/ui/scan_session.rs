@@ -43,7 +43,8 @@ use crate::{
 		pages::{self, Mode},
 		remembered::Remembered,
 		scanner::{
-			DynamicImage, ErrorKind, ScanError, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source, SystemScanner,
+			DynamicImage, ErrorKind, ScanError, ScanEvent, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source,
+			SystemScanner,
 		},
 		store::{self, Recovery},
 	},
@@ -94,13 +95,13 @@ struct Run {
 	scanned: AtomicUsize,
 	/// When Stop or Done was chosen.
 	cancelled_at: Mutex<Option<Instant>>,
-	/// The scanner thread has returned.
+	/// The scanner has said the scan is done.
 	scanner_ended: AtomicBool,
 	/// When the scanner last handed over a page or got one back, or the run started.
 	last_heard: Mutex<Option<Instant>>,
-	/// A page is with Paperback, which may wait on OCR: the scanner can't be blamed for that time.
-	in_page: AtomicBool,
-	/// The watchdog gave up on a scanner thread that never returned.
+	/// Pages the scanner has handed over that Paperback hasn't passed to OCR yet, which may wait on it: the scanner can't be blamed for that time.
+	held: AtomicUsize,
+	/// The watchdog gave up on a scanner that never said it was done.
 	abandoned: AtomicBool,
 }
 
@@ -113,7 +114,7 @@ impl Run {
 		*self.last_heard.lock().unwrap() = Some(Instant::now());
 	}
 
-	/// Whether the run should be ended without its scanner thread: it hasn't returned long after a cancel, or the scanner has been silent, outside a page Paperback is holding, long past pagescan's own inactivity timeout.
+	/// Whether the run should be ended without its scanner: it hasn't said it was done long after a cancel, or the scanner has been silent, outside a page Paperback is holding, long past pagescan's own inactivity timeout.
 	fn overdue(&self) -> bool {
 		let silent = self
 			.last_heard
@@ -122,7 +123,7 @@ impl Run {
 			.is_some_and(|at| at.elapsed() > crate::scanning::scanner::TIMEOUT + GIVE_UP_AFTER_CANCEL);
 		!self.scanner_ended.load(Ordering::Acquire)
 			&& (self.cancelled_at.lock().unwrap().is_some_and(|at| at.elapsed() > GIVE_UP_AFTER_CANCEL)
-				|| (!self.in_page.load(Ordering::Acquire) && silent))
+				|| (self.held.load(Ordering::Acquire) == 0 && silent))
 	}
 }
 
@@ -551,34 +552,66 @@ fn start_run() {
 			tracing::warn!(%error, "could not start the scan's watchdog");
 		}
 	}
-	let main_thread = scanner.needs_main_thread();
-	let scan = move || {
-		let summary = scanner.scan(&scanner_id, settings, &mut |page| {
-			run.in_page.store(true, Ordering::Release);
-			run.scanned.fetch_add(1, Ordering::AcqRel);
-			// Encoded here, while the driver goes on with the next page in its own thread (or its own buffers, for SANE).
-			let message = match encode_png(&page) {
-				Ok(png) => ToOcr::Page(png),
-				Err(error) => {
-					tracing::warn!(%error, "a scanned page could not be encoded");
-					ToOcr::Unreadable
-				}
-			};
-			drop(page);
-			// Waits while OCR is behind, which makes the scanner wait too.
-			let _ = to_ocr.send(message);
-			run.heard();
-			run.in_page.store(false, Ordering::Release);
-		});
-		run.scanner_ended.store(true, Ordering::Release);
-		let _ = to_ocr.send(ToOcr::End(summary));
+	let events_on_main_thread = scanner.events_on_main_thread();
+	let end_early = to_ocr.clone();
+	// Passes each page on to OCR, encoded here while the driver goes on with the next one; waits while OCR is behind, which makes the scanner wait too where it can.
+	let deliver = {
+		let run = Arc::clone(&run);
+		move |event: ScanEvent| match event {
+			ScanEvent::Page(page) => {
+				let message = match encode_png(&page) {
+					Ok(png) => ToOcr::Page(png),
+					Err(error) => {
+						tracing::warn!(%error, "a scanned page could not be encoded");
+						ToOcr::Unreadable
+					}
+				};
+				drop(page);
+				let _ = to_ocr.send(message);
+				run.heard();
+				run.held.fetch_sub(1, Ordering::AcqRel);
+			}
+			ScanEvent::Done(summary) => {
+				let _ = to_ocr.send(ToOcr::End(summary));
+			}
+		}
 	};
-	if main_thread {
-		// macOS: ImageCaptureCore calls back only on the main thread, so the scan runs there, after the window is up; pagescan keeps the window answering meanwhile, so Stop works.
-		wx_utils::post_to_ui(scan);
-	} else if let Err(error) = thread::Builder::new().name("paperback-scan".into()).spawn(scan) {
-		tracing::warn!(%error, "could not start the scan thread");
-	}
+	// What every event does first, wherever it arrives.
+	let note = move |event: &ScanEvent| {
+		run.heard();
+		match event {
+			ScanEvent::Page(_) => {
+				run.held.fetch_add(1, Ordering::AcqRel);
+				run.scanned.fetch_add(1, Ordering::AcqRel);
+			}
+			ScanEvent::Done(_) => run.scanner_ended.store(true, Ordering::Release),
+		}
+	};
+	let on_event: Box<dyn FnMut(ScanEvent) + Send> = if events_on_main_thread {
+		// macOS: events come on the main thread, which must not wait for OCR, so a thread of Paperback's own takes them from there. The scanner doesn't wait for OCR here; the pages wait in this queue instead.
+		let (to_pages, from_main) = mpsc::channel::<ScanEvent>();
+		let pages = thread::Builder::new().name("paperback-scan-pages".into()).spawn(move || {
+			for event in from_main {
+				deliver(event);
+			}
+		});
+		if let Err(error) = pages {
+			tracing::warn!(%error, "could not start the scan's page thread");
+			let error = Some(ScanError { kind: ErrorKind::Other, message: error.to_string() });
+			let _ = end_early.send(ToOcr::End(ScanSummary { pages: 0, error }));
+			return;
+		}
+		Box::new(move |event| {
+			note(&event);
+			let _ = to_pages.send(event);
+		})
+	} else {
+		Box::new(move |event| {
+			note(&event);
+			deliver(event);
+		})
+	};
+	scanner.start(&scanner_id, settings, on_event);
 }
 
 type Recognize<'a> = dyn FnMut(&DynamicImage) -> Result<pages::Reading, OcrError> + 'a;
@@ -1307,8 +1340,9 @@ mod tests {
 
 	use super::*;
 	use crate::scanning::scanner::{
-		ScanSettings, Scanner, ScannerInfo, Source,
+		ScanSettings, ScannerInfo, Source,
 		fake::{FakeScanner, Script},
+		scan_blocking,
 	};
 
 	const TEXT: &str = "The committee met on Tuesday to review the proposal and agreed that the plan should move forward after small changes were made to the budget section";
@@ -1410,7 +1444,7 @@ mod tests {
 		let mut events = Vec::new();
 		thread::scope(|scope| {
 			scope.spawn(|| {
-				let summary = scanner.scan("fake", settings, &mut |page| {
+				let summary = scan_blocking(&scanner, "fake", settings, &mut |page| {
 					run.scanned.fetch_add(1, Ordering::AcqRel);
 					to_ocr.send(ToOcr::Page(encode_png(&page).unwrap())).unwrap();
 				});
@@ -1624,9 +1658,9 @@ mod tests {
 		let long_ago = Instant::now()
 			.checked_sub(crate::scanning::scanner::TIMEOUT + GIVE_UP_AFTER_CANCEL + Duration::from_secs(1));
 		*run.last_heard.lock().unwrap() = long_ago;
-		run.in_page.store(true, Ordering::Release);
+		run.held.store(1, Ordering::Release);
 		assert!(!run.overdue(), "time a page spends waiting on OCR isn't the scanner's");
-		run.in_page.store(false, Ordering::Release);
+		run.held.store(0, Ordering::Release);
 		assert!(run.overdue(), "a scanner silent past the timeout is given up on");
 		run.heard();
 		assert!(!run.overdue(), "a page just handed over starts the count again");

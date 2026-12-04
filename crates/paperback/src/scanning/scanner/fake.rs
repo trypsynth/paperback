@@ -3,12 +3,13 @@
 use std::{
 	collections::VecDeque,
 	sync::{
-		Mutex,
+		Arc, Mutex,
 		atomic::{AtomicBool, Ordering},
 	},
+	thread,
 };
 
-use super::{DynamicImage, ErrorKind, ScanError, ScanSettings, ScanSummary, Scanner, ScannerInfo};
+use super::{DynamicImage, ErrorKind, ScanError, ScanEvent, ScanSettings, ScanSummary, Scanner, ScannerInfo};
 
 /// What one call to [`Scanner::scan`] produces.
 #[derive(Debug, Clone, Default)]
@@ -34,7 +35,7 @@ pub struct FakeScanner {
 	scanners: Result<Vec<ScannerInfo>, ScanError>,
 	scripts: Mutex<VecDeque<Script>>,
 	calls: Mutex<Vec<(String, ScanSettings)>>,
-	cancelled: AtomicBool,
+	cancelled: Arc<AtomicBool>,
 	/// Cancels itself after handing over this many pages, as a reader pressing Stop mid-feed would.
 	cancel_after: Option<usize>,
 }
@@ -50,7 +51,7 @@ impl FakeScanner {
 			scanners,
 			scripts: Mutex::new(VecDeque::new()),
 			calls: Mutex::new(Vec::new()),
-			cancelled: AtomicBool::new(false),
+			cancelled: Arc::default(),
 			cancel_after: None,
 		}
 	}
@@ -84,27 +85,37 @@ impl Scanner for FakeScanner {
 		self.scanners.clone()
 	}
 
-	fn scan(&self, scanner: &str, settings: ScanSettings, on_page: &mut dyn FnMut(DynamicImage)) -> ScanSummary {
+	/// Hands the pages over from a thread of its own, as pagescan does on Windows and Linux.
+	fn start(&self, scanner: &str, settings: ScanSettings, mut on_event: Box<dyn FnMut(ScanEvent) + Send>) {
 		self.calls.lock().unwrap().push((scanner.to_string(), settings));
 		let known = self.scanners.as_ref().is_ok_and(|list| list.iter().any(|info| info.id == scanner));
 		if !known {
 			let message = "The scanner was not found.".to_string();
-			return ScanSummary { pages: 0, error: Some(ScanError { kind: ErrorKind::Other, message }) };
+			on_event(ScanEvent::Done(ScanSummary {
+				pages: 0,
+				error: Some(ScanError { kind: ErrorKind::Other, message }),
+			}));
+			return;
 		}
 		let script = self.scripts.lock().unwrap().pop_front().unwrap_or_default();
-		let mut pages = 0;
-		for page in script.pages {
-			if self.cancelled.load(Ordering::Acquire) {
-				let message = "The scan was cancelled.".to_string();
-				return ScanSummary { pages, error: Some(ScanError { kind: ErrorKind::Cancelled, message }) };
+		let (cancelled, cancel_after) = (Arc::clone(&self.cancelled), self.cancel_after);
+		thread::spawn(move || {
+			let mut pages = 0;
+			for page in script.pages {
+				if cancelled.load(Ordering::Acquire) {
+					let message = "The scan was cancelled.".to_string();
+					let error = Some(ScanError { kind: ErrorKind::Cancelled, message });
+					on_event(ScanEvent::Done(ScanSummary { pages, error }));
+					return;
+				}
+				on_event(ScanEvent::Page(page));
+				pages += 1;
+				if cancel_after == Some(pages) {
+					cancelled.store(true, Ordering::Release);
+				}
 			}
-			on_page(page);
-			pages += 1;
-			if self.cancel_after == Some(pages) {
-				self.cancel();
-			}
-		}
-		ScanSummary { pages, error: script.error }
+			on_event(ScanEvent::Done(ScanSummary { pages, error: script.error }));
+		});
 	}
 
 	fn cancel(&self) {
@@ -119,7 +130,7 @@ impl Scanner for FakeScanner {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::scanning::scanner::Source;
+	use crate::scanning::scanner::{Source, scan_blocking};
 
 	fn scanner() -> ScannerInfo {
 		ScannerInfo {
@@ -138,7 +149,7 @@ mod tests {
 	fn pages_arrive_one_by_one_in_order() {
 		let fake = FakeScanner::new(vec![scanner()]).with_script(Script::pages(vec![page(1), page(2), page(3)]));
 		let mut seen = Vec::new();
-		let summary = fake.scan("fake", ScanSettings::default(), &mut |page| seen.push(page.width()));
+		let summary = scan_blocking(&fake, "fake", ScanSettings::default(), &mut |page| seen.push(page.width()));
 		assert_eq!(seen, vec![1, 2, 3]);
 		assert_eq!(summary.pages, 3);
 		assert!(summary.error.is_none());
@@ -148,7 +159,7 @@ mod tests {
 	#[test]
 	fn a_jam_keeps_the_pages_before_it() {
 		let fake = FakeScanner::new(vec![scanner()]).with_script(Script::failing(vec![page(1)], "Paper jam."));
-		let summary = fake.scan("fake", ScanSettings::default(), &mut |_| {});
+		let summary = scan_blocking(&fake, "fake", ScanSettings::default(), &mut |_| {});
 		assert_eq!(summary.pages, 1);
 		assert_eq!(summary.error.unwrap().message, "Paper jam.");
 	}
@@ -158,7 +169,7 @@ mod tests {
 		let fake = FakeScanner::new(vec![scanner()])
 			.with_script(Script::pages(vec![page(1), page(2), page(3)]))
 			.cancelling_after(2);
-		let summary = fake.scan("fake", ScanSettings::default(), &mut |_| {});
+		let summary = scan_blocking(&fake, "fake", ScanSettings::default(), &mut |_| {});
 		assert_eq!(summary.pages, 2);
 		assert_eq!(summary.error.unwrap().kind, ErrorKind::Cancelled);
 	}
@@ -170,17 +181,17 @@ mod tests {
 			.with_script(Script::pages(vec![page(2)]));
 		fake.prepare();
 		fake.cancel();
-		let summary = fake.scan("fake", ScanSettings::default(), &mut |_| {});
+		let summary = scan_blocking(&fake, "fake", ScanSettings::default(), &mut |_| {});
 		assert_eq!(summary.pages, 0);
 		assert_eq!(summary.error.unwrap().kind, ErrorKind::Cancelled);
 		fake.prepare();
-		assert_eq!(fake.scan("fake", ScanSettings::default(), &mut |_| {}).pages, 1);
+		assert_eq!(scan_blocking(&fake, "fake", ScanSettings::default(), &mut |_| {}).pages, 1);
 	}
 
 	#[test]
 	fn an_unknown_scanner_is_an_error() {
 		let fake = FakeScanner::new(vec![scanner()]);
-		assert!(fake.scan("gone", ScanSettings::default(), &mut |_| {}).error.is_some());
+		assert!(scan_blocking(&fake, "gone", ScanSettings::default(), &mut |_| {}).error.is_some());
 	}
 
 	#[test]
