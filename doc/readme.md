@@ -26,6 +26,7 @@ Paperback runs on Windows 10/11, all the modern versions of ARM macOS, Linux, iO
 * Every keyboard shortcut can be changed.
 * Opens documents straight from http and https links, and downloads them again when you reopen them or press `F5`, keeping your reading position and bookmarks. When restoring the documents you had open, it downloads again the ones from links that were 2 MB or smaller.
 * Comes with `pb`, a command line tool that converts any supported document to HTML, Markdown, or plain text. It takes as many documents as you give it, expands `*.pdf` and the like itself so the same command line works on Windows, and can write one file per document into a folder, converting several at once (`--jobs` sets how many). It can also read a list of documents from a file or from stdin with `--files-from`, and convert documents straight from http and https links.
+* Converts documents with Scribe for Documents, Pneuma Solutions' accessibility service, on Windows and macOS, and reads the result as it arrives.
 
 ## Screen Reader Compatibility
 
@@ -265,6 +266,17 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Enter` on a picture that is not a link: Show the text recognized in the picture, in a view `Escape` closes. The picture itself is left alone, and the document's text is not changed.
 * `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2 or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
 
+## Scribe for Documents
+
+Scribe for Documents is Pneuma Solutions' online service for making documents accessible: it reads scanned pages and describes pictures. On Windows and macOS, Paperback can send it a document and read what comes back. You need a Scribe account, and converting uses one of your Scribe pages for each page of the document.
+
+* **Signing in:** on the Scribe tab of Settings, Sign In opens your browser. Sign in there, then come back to Paperback. The tab then shows your account and how many pages you have left, and Manage Account opens your account on the Scribe website. Paperback keeps the sign-in in Credential Manager on Windows and in the Keychain on macOS, and Sign Out forgets it.
+* **Conversion defaults:** the Scribe tab also sets your account's defaults for new conversions: the language and dialect, the voice, its gender and speaking rate, and the braille table and cells per line. The Scribe website and apps share these defaults. They're saved when you choose OK.
+* **Services > Scribe > Convert Document** converts the open document, or another one you choose. Before it starts, Paperback says how many pages it will use and how many you have left. If you don't have enough, Scribe converts a free preview of the first pages. The conversion fills in as Scribe sends the pages, so you can start reading before it's done. A conversion of the open document appears in that document's tab.
+* **Services > Scribe > My Documents** lists the documents in your Scribe account, to open one again or move it to the trash. Scribe deletes a document in the trash for good after 7 days.
+
+Paperback keeps no copy of a conversion: it stays in your Scribe account.
+
 ## iOS and Android
 
 The iOS and Android apps use the same reading engine as the desktop, so they open the same formats and remember your place the same way. They are built to be used with VoiceOver on iOS and TalkBack on Android.
@@ -408,6 +420,11 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * NLS BARD braille books, from the zip or its `.bopf`, open as one book of all their volumes, in the braille code their package names.
 * To read braille books on a braille display, a setting in the Documents tab of Settings keeps them in braille, as Unicode braille, so the screen reader shows the transcriber's braille instead of translating print back into braille. `pb --keep-braille` does the same.
 * Braille files written in another country's braille ASCII, such as Norwegian, Danish, French, Spanish, Slovak, Czech, or Hungarian, are recognized.
+
+##### Scribe for Documents
+* Convert documents with Pneuma Solutions' Scribe for Documents, on Windows and macOS, from Services > Scribe > Convert Document, and start reading while the pages arrive. A conversion of the open document appears in its tab.
+* Sign in to Scribe on the Scribe tab of Settings, where you can also see the pages you have left and set your account's conversion defaults.
+* Services > Scribe > My Documents opens your earlier conversions again, or moves them to the trash.
 
 ##### New Formats
 * XPS and OpenXPS documents.
