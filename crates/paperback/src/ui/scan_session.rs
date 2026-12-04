@@ -783,17 +783,14 @@ impl OcrJob<'_> {
 		};
 		if let Err(error) = result {
 			tracing::warn!(error = format!("{error:#}"), "a scanned page could not be saved");
-			return Err(Event::StoreFailed {
-				number,
-				reason: error.root_cause().to_string(),
-				earlier: archive.page_count(),
-			});
+			return Err(Event::StoreFailed { number, reason: error.root_cause().to_string(), earlier: number - 1 });
 		}
 		if replaced {
 			self.replace = None;
 		}
 		let text_after = self.text_store.as_ref().map(|dir| saved_pages_file(dir, archive.path()));
-		let moved_text = text_before.zip(text_after).filter(|(before, after)| before != after && before.exists());
+		// Recorded whether or not text is there yet: the UI thread carries each move over in page order, so a move it hasn't made yet when the next page lands still reaches the newest name.
+		let moved_text = text_before.zip(text_after).filter(|(before, after)| before != after);
 		Ok(Stored {
 			number,
 			replaced,
@@ -808,9 +805,15 @@ impl OcrJob<'_> {
 	}
 }
 
-/// Recognize Current Page or Batch OCR on a scan in progress saved its text under the archive's contents as they were; the page just added changed them.
-fn carry_text_over(before: &Path, after: &Path) {
+/// Recognize Current Page or Batch OCR on a scan in progress saved its text under the archive's contents as they were; the page just added changed them. A page Rescan replaced leaves its old text behind, since that was read from the image now gone.
+fn carry_text_over(before: &Path, after: &Path, replaced: Option<usize>) {
+	if !before.exists() {
+		return;
+	}
 	let mut pages: BTreeMap<i32, Vec<RecognizedLine>> = load_pages(before).into_iter().collect();
+	if let Some(page) = replaced.and_then(|page| i32::try_from(page).ok()) {
+		pages.remove(&page);
+	}
 	pages.extend(load_pages(after));
 	let pages: Vec<_> = pages.into_iter().collect();
 	let _ = fs::remove_file(after);
@@ -881,7 +884,7 @@ impl Session {
 					self.run_pages += 1;
 				}
 				if let Some((before, after)) = &stored.moved_text {
-					carry_text_over(before, after);
+					carry_text_over(before, after, stored.replaced.then_some(stored.number));
 				}
 				self.mark_dirty();
 				self.announce_page(&stored);
@@ -1198,10 +1201,12 @@ pub(crate) fn save_to(
 		return Ok(());
 	}
 	let mut manager = dm.lock().unwrap();
+	// As Don't Save does, so Reopen Last Closed doesn't offer the deleted scan.
 	if let Some(index) = manager.find_tab_by_path(source) {
-		manager.close_document_without_asking(index, false);
+		manager.discard_scan(index, source);
+	} else {
+		store::discard(source, &manager.config.lock().unwrap());
 	}
-	store::discard(source, &manager.config.lock().unwrap());
 	if manager.open_file(dm, destination) {
 		manager.place_caret(position);
 	}
@@ -1674,11 +1679,30 @@ mod tests {
 		let after = dir.path().join("new.ocr");
 		save_pages(&before, &[(1, line("read on page one")), (2, line("old two"))]).unwrap();
 		save_pages(&after, &[(2, line("new two"))]).unwrap();
-		carry_text_over(&before, &after);
+		carry_text_over(&before, &after, None);
 		assert!(!before.exists());
 		let pages: Vec<(i32, String)> =
 			load_pages(&after).into_iter().map(|(page, lines)| (page, lines[0].text.clone())).collect();
 		assert_eq!(pages, vec![(1, "read on page one".to_string()), (2, "new two".to_string())]);
+	}
+
+	#[test]
+	fn a_rescanned_page_leaves_its_old_text_behind_and_moves_wait_for_each_other() {
+		let dir = tempfile::tempdir().unwrap();
+		let line = |text: &str| vec![RecognizedLine { text: text.into(), words: vec![] }];
+		let (a, b, c) = (dir.path().join("a.ocr"), dir.path().join("b.ocr"), dir.path().join("c.ocr"));
+		save_pages(&a, &[(1, line("one")), (2, line("read from the askew page"))]).unwrap();
+		// Page 2 rescanned: its old reading goes, page 1's stays.
+		carry_text_over(&a, &b, Some(2));
+		let pages: Vec<i32> = load_pages(&b).into_iter().map(|(page, _)| page).collect();
+		assert_eq!(pages, vec![1]);
+		// The next page's move was recorded before this one was made; made in order, the text still ends up under the newest name.
+		carry_text_over(&b, &c, None);
+		assert!(!b.exists());
+		assert_eq!(load_pages(&c).len(), 1);
+		// A move with nothing to carry leaves the newest text alone.
+		carry_text_over(&a, &c, None);
+		assert_eq!(load_pages(&c).len(), 1);
 	}
 
 	#[test]

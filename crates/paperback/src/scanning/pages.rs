@@ -226,6 +226,24 @@ mod tests {
 	}
 
 	#[test]
+	fn a_page_reading_as_well_two_ways_is_still_turned() {
+		// Read badly as scanned, then the same middling text (well short of clearly read) upside down and sideways.
+		let mut calls = 0;
+		let mut engine = |image: &DynamicImage| {
+			calls += 1;
+			let text = if calls == 1 {
+				"' . ~ l1 ,"
+			} else {
+				"Members agreed that the plan should move forward after small changes"
+			};
+			Ok((words(text, 2.0), image.width(), image.height()))
+		};
+		let read = read(&page_turned(Turn::None), &mut engine);
+		assert_eq!(read.turn, Some(Turn::Half), "the first of the equal turns, as tried");
+		assert!(read.turned.is_some());
+	}
+
+	#[test]
 	fn a_sideways_page_is_turned_a_quarter() {
 		let mut calls = 0;
 		let read = read(&page_turned(Turn::Quarter), &mut stand_in(&mut calls));

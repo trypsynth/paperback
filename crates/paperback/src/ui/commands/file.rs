@@ -192,6 +192,10 @@ pub fn clear_recent_documents(ctx: &Ctx) {
 
 // Forced, so macOS quits rather than hiding the window, and the close handler saves geometry, the active tab and positions.
 pub fn exit(ctx: &Ctx) {
+	// A forced close skips the close handler's question about a scan still running, so it's asked here, as the tray's Exit does.
+	if !crate::ui::scan_session::confirm_quit(ctx.frame) {
+		return;
+	}
 	ctx.frame.close(true);
 	if let Some(app) = wxdragon::app::get_app_instance() {
 		app.exit_main_loop();

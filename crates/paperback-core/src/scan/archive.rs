@@ -59,7 +59,12 @@ impl ScanArchive {
 		let copy = Self { path: destination.to_path_buf(), title: title.to_string(), pages: self.pages };
 		let mut archive = self.read()?;
 		let dir = destination.parent().unwrap_or_else(|| Path::new("."));
-		let temp = tempfile::Builder::new().prefix(".scan-").suffix(".tmp").tempfile_in(dir)?;
+		let mut builder = tempfile::Builder::new();
+		builder.prefix(".scan-").suffix(".tmp");
+		// A temporary file is private to its owner, which the saved copy would keep after the rename; it's the reader's own file now, made like any other (the umask still applies).
+		#[cfg(unix)]
+		builder.permissions(std::os::unix::fs::PermissionsExt::from_mode(0o666));
+		let temp = builder.tempfile_in(dir)?;
 		let mut writer = ZipWriter::new(BufWriter::new(temp));
 		copy.write_info(&mut writer)?;
 		for index in 0..archive.len() {
@@ -770,6 +775,18 @@ mod tests {
 		let path = saved.path().to_string_lossy().into_owned();
 		assert_eq!(DocumentSession::new(&path, "", "", ParseSettings::default()).unwrap().title(), "Bank & letter");
 		assert!(archive.path().exists(), "the original is left for the caller to discard");
+	}
+
+	#[cfg(unix)]
+	#[test]
+	fn a_saved_copy_is_not_private_like_a_scan_in_progress() {
+		use std::os::unix::fs::PermissionsExt as _;
+		let dir = tempfile::tempdir().unwrap();
+		let mut archive = ScanArchive::create(&dir.path().join("scans"), "Scan").unwrap();
+		archive.append_page(&page(1)).unwrap();
+		let saved = archive.copy_to(&dir.path().join("Letter.cbz"), "Letter").unwrap();
+		let mode = fs::metadata(saved.path()).unwrap().permissions().mode();
+		assert_ne!(mode & 0o044, 0, "others can't read the saved scan: {mode:o}");
 	}
 
 	#[cfg(unix)]

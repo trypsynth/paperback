@@ -319,7 +319,7 @@ impl DocumentManager {
 		}
 	}
 
-	fn discard_scan(&mut self, index: usize, path: &Path) -> bool {
+	pub(crate) fn discard_scan(&mut self, index: usize, path: &Path) -> bool {
 		let closed = self.close_document_without_asking(index, false);
 		// Reopen Last Closed would only find it gone.
 		if self.recently_closed.last().is_some_and(|last| last == path) {

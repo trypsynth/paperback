@@ -187,7 +187,8 @@ pub fn reads_clearly(plausible: usize) -> bool {
 #[must_use]
 pub fn best_turn(tried: &[(Turn, usize)]) -> Turn {
 	let Some(&(_, upright)) = tried.first() else { return Turn::None };
-	let Some(&(turn, best)) = tried.iter().skip(1).max_by_key(|(_, words)| *words) else { return Turn::None };
+	// The first of equally good turns, as the reading loop keeps; `max_by_key` alone would give the last.
+	let Some(&(turn, best)) = tried.iter().skip(1).rev().max_by_key(|(_, words)| *words) else { return Turn::None };
 	if best >= TURN_MINIMUM && best as f32 > upright as f32 * TURN_MARGIN { turn } else { Turn::None }
 }
 
@@ -446,6 +447,12 @@ mod tests {
 		assert_eq!(best_turn(&[(Turn::None, 0), (Turn::Half, 2), (Turn::ThreeQuarters, 60)]), Turn::ThreeQuarters);
 		assert_eq!(best_turn(&[(Turn::None, 3)]), Turn::None);
 		assert_eq!(best_turn(&[]), Turn::None);
+	}
+
+	#[test]
+	fn of_equally_good_turns_the_first_tried_wins() {
+		let tried = [(Turn::None, 3), (Turn::Half, 30), (Turn::Quarter, 30), (Turn::ThreeQuarters, 12)];
+		assert_eq!(best_turn(&tried), Turn::Half);
 	}
 
 	#[test]

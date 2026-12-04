@@ -166,7 +166,8 @@ pub(super) fn bind_teardown(
 			config_busy = config_for_close.try_lock().is_err(),
 			"closing the main window"
 		);
-		// Pages still being read into a scan would be lost; the ones already added are kept either way.
+		// Pages still being read into a scan would be lost; the ones already added are kept either way. Not on macOS, where a close that can be vetoed only hides the window and the scan goes on.
+		#[cfg(not(target_os = "macos"))]
 		if let WindowEventData::General(ref ev) = event
 			&& ev.can_veto()
 			&& !crate::ui::scan_session::confirm_quit(&frame)
