@@ -1084,8 +1084,8 @@ msgid "Move to &start of line"
 msgstr "Przechodź na &początek wiersza"
 
 #. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "Odtwarzaj &dźwięki przy zakładkach i notatkach"
+#~ msgid "Play &sounds on bookmarks and notes"
+#~ msgstr "Odtwarzaj &dźwięki przy zakładkach i notatkach"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 msgid "&Sync caret to audio playback"
@@ -2974,8 +2974,8 @@ msgstr "Wszystkie parsery zawiodły dla rozszerzenia: .{}"
 msgid "Failed to open disk image"
 msgstr "Nie udało się otworzyć obrazu dysku"
 
-msgid "The update has been downloaded and its disk image opened. Quit %s and drag the new version into Applications to finish installing."
-msgstr "Aktualizacja została pobrana, a jej obraz dysku otwarty. Zamknij %s i przeciągnij nową wersję do folderu Aplikacje, aby zakończyć instalację."
+#~ msgid "The update has been downloaded and its disk image opened. Quit %s and drag the new version into Applications to finish installing."
+#~ msgstr "Aktualizacja została pobrana, a jej obraz dysku otwarty. Zamknij %s i przeciągnij nową wersję do folderu Aplikacje, aby zakończyć instalację."
 
 msgid "Update Ready"
 msgstr "Aktualizacja gotowa"
@@ -5146,8 +5146,8 @@ msgstr "Nie udało się utworzyć folderu pamięci podręcznej"
 msgid "The update server returned HTTP error %s."
 msgstr "Serwer aktualizacji zwrócił błąd HTTP %s."
 
-msgid "Could not reach the update server: %s"
-msgstr "Nie udało się połączyć z serwerem aktualizacji: %s"
+#~ msgid "Could not reach the update server: %s"
+#~ msgstr "Nie udało się połączyć z serwerem aktualizacji: %s"
 
 msgid "System-Wide"
 msgstr "Globalne"
@@ -5915,3 +5915,321 @@ msgstr "edytować regułę"
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Wybierz Dodaj regułę, aby zmienić sposób odczytywania słowa lub wzorca."
+
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "Nigdy"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "Gdy kursor znajdzie się na zakładce lub notatce"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "Gdy słowo, wiersz lub akapit, do którego przejdziesz, zawiera zakładkę lub notatkę"
+
+msgid "Bookmark and note &sounds:"
+msgstr "&Dźwięki zakładek i notatek:"
+
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "&Język konwersji:"
+
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "&Dialekt:"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "Żeński"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "Męski"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "Neutralny"
+
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "Płeć głos&u:"
+
+msgid "%s times"
+msgstr "%s razy"
+
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "&Tempo mowy:"
+
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "Ta&bela brajlowska:"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "Liczba zna&ków brajlowskich w wierszu:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "Dziel tekst brajlowski na &strony"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "Liczba &wierszy brajlowskich na stronie:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "Duż&y druk"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "Dodaj op&isy obrazów"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "Przetwarzaj zapis &matematyczny (beta)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr "Powiadom mnie &e-mailem po zakończeniu konwersji"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "Za&rządzaj kontem..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "Sprawdzanie konta Scribe..."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "Wy&loguj się"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "&Zaloguj się..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr "Nie udało się rozpocząć logowania w Paperbacku. Spróbuj ponownie."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr "Paperback nie mógł otworzyć przeglądarki do logowania."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr "Zaloguj się do Scribe w przeglądarce, a następnie wróć do Paperbacka."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+msgid "&Cancel Sign-In"
+msgstr "A&nuluj logowanie"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "Możesz zamknąć tę stronę i wrócić do Paperbacka."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+msgid "Sign-in cancelled."
+msgstr "Anulowano logowanie."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "Przekroczono czas oczekiwania na zalogowanie. Spróbuj ponownie."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "Logowanie..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr "Nie udało się wczytać ustawień konwersji w Paperbacku: %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr "Nie udało się zapisać ustawień konwersji Scribe w Paperbacku: %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+msgid "You've signed out of Scribe."
+msgstr "Wylogowano z usługi Scribe."
+
+msgid "Paperback couldn't open your browser."
+msgstr "Paperback nie mógł otworzyć przeglądarki."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "Nie zalogowano się do Scribe."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "Zalogowano jako %s. Do konwersji pozostała %d strona."
+msgstr[1] "Zalogowano jako %s. Do konwersji pozostały %d strony."
+msgstr[2] "Zalogowano jako %s. Do konwersji pozostało %d stron."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "Nie udało się dokończyć logowania. Spróbuj ponownie."
+
+msgid "Scribe"
+msgstr "Scribe"
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+msgid "My Scribe Documents"
+msgstr "Moje dokumenty w Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "Nie masz jeszcze dokumentów w Scribe."
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+msgid "&Documents:"
+msgstr "&Dokumenty:"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "Data dodania"
+
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d strona"
+msgstr[1] "%d strony"
+msgstr[2] "%d stron"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "Przenieś do &kosza"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "Przenieś do kosza"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr "Przeniesiono do kosza. Scribe usunie dokument na stałe za 7 dni."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+msgid "&Convert Document..."
+msgstr "&Przekonwertuj dokument..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+msgid "&My Documents..."
+msgstr "&Moje dokumenty..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "&Scribe"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "&Usługi"
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "Konwersja w Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr "Najpierw zaloguj się do usługi na karcie Scribe w Ustawieniach."
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "Czy przekonwertować dokument „%s” w Scribe?"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+msgid "&Convert"
+msgstr "&Konwertuj"
+
+msgid "C&hoose Another File..."
+msgstr "W&ybierz inny plik..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "Do konwersji pozostała Ci %d strona."
+msgstr[1] "Do konwersji pozostały Ci %d strony."
+msgstr[2] "Do konwersji pozostało Ci %d stron."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "Liczba stron potrzebnych do konwersji całości: %d."
+msgstr[1] "Liczba stron potrzebnych do konwersji całości: %d."
+msgstr[2] "Liczba stron potrzebnych do konwersji całości: %d."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr "Scribe przekonwertuje tylko początkowe strony w ramach bezpłatnego podglądu."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "Konwersja wykorzysta %d stronę z limitu."
+msgstr[1] "Konwersja wykorzysta %d strony z limitu."
+msgstr[2] "Konwersja wykorzysta %d stron z limitu."
+
+msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
+msgstr "Scribe policzy strony podczas przygotowywania układu dokumentu i rozliczy każdą z nich w ramach Twojego limitu."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr "Każda strona dokumentu pomniejszy Twój limit stron w Scribe."
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "Wybierz dokument do konwersji w Scribe"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s (Scribe)"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+msgid "Uploading to Scribe..."
+msgstr "Przesyłanie do Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+msgid "Opening from Scribe..."
+msgstr "Otwieranie dokumentu z Scribe..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid "Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr "Paperback nie mógł utworzyć tymczasowej kopii do odczytu przekonwertowanego dokumentu: %s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr "Można już czytać. Kolejne strony są w przygotowaniu."
+
+msgid "This document needs a password to convert."
+msgstr "Do konwersji tego dokumentu potrzebne jest hasło."
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "Dokument „%s” jest gotowy."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "Dokument czeka w kolejce w Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Scribe rozpoczyna konwersję..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "Konwersja: %s%"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "Opisywanie obrazów: %s%"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr "Zaloguj się ponownie do usługi na karcie Scribe w Ustawieniach."
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+msgid "Scribe couldn't convert the document."
+msgstr "Scribe nie mógł przekonwertować dokumentu."
+
+msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
+msgstr "Program %s otworzy obraz dysku z aktualizacją, po czym się zamknie. Przeciągnij nową wersję do folderu Aplikacje, aby zakończyć instalację."
+
+msgid "Could not reach the update server. Check your internet connection and try again."
+msgstr "Nie udało się połączyć z serwerem aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie."
