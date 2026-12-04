@@ -154,11 +154,11 @@ impl MainWindow {
 				menu_ids::IMPORT_DOCUMENT_DATA => {
 					menu_file::handle_import_document_data(&frame_copy, &dm, &config);
 				}
-				#[cfg(target_os = "windows")]
+				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::CONVERT_WITH_SCRIBE => {
 					crate::ui::scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
 				}
-				#[cfg(target_os = "windows")]
+				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::MY_SCRIBE_DOCUMENTS => {
 					crate::ui::scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
 				}

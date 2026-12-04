@@ -48,6 +48,8 @@ objc2 = "0.6.5"
 objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSAccessibility", "NSApplication", "NSButton", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSLayoutManager", "NSResponder", "NSRunningApplication", "NSScrollView", "NSText", "NSTextView", "NSView", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
 objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std", "block2", "AVAudioBuffer", "AVAudioFormat", "AVAudioTypes", "AVSpeechSynthesis"] }
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString"] }
+# Keeps the Scribe sign-in in the Keychain.
+security-framework = "3.7.0"
 
 [target.'cfg(windows)'.dependencies]
 # The Scribe tab compares conversion settings by their JSON.
