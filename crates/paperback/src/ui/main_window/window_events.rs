@@ -166,6 +166,15 @@ pub(super) fn bind_teardown(
 			config_busy = config_for_close.try_lock().is_err(),
 			"closing the main window"
 		);
+		// Pages still being read into a scan would be lost; the ones already added are kept either way. Not on macOS, where a close that can be vetoed only hides the window and the scan goes on.
+		#[cfg(not(target_os = "macos"))]
+		if let WindowEventData::General(ref ev) = event
+			&& ev.can_veto()
+			&& !crate::ui::scan_session::confirm_quit(&frame)
+		{
+			ev.veto();
+			return;
+		}
 		let mut dm = dm_for_close.lock().unwrap();
 		{
 			let cfg = config_for_close.lock().unwrap();
@@ -194,6 +203,7 @@ pub(super) fn bind_teardown(
 			return;
 		}
 		// Only once really quitting: on macOS the window is only hidden above, and its documents stay open.
+		crate::ui::scan_session::stop_for_quit();
 		tracing::info!("removing working copies");
 		dm.remove_working_copies();
 		// Here rather than only after the event loop, since Windows may end the process once it has closed the window at shutdown.

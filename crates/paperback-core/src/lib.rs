@@ -9,6 +9,7 @@ pub mod parser;
 mod pdf_engine;
 pub mod reader_core;
 pub mod reading;
+pub mod scan;
 #[cfg(feature = "scribe")]
 pub mod scribe;
 pub mod session;

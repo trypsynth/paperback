@@ -42,9 +42,12 @@ pub(super) struct OcrJob {
 	from_keyboard: bool,
 }
 
-/// Paragraph joining is PDF-only because the other OCR source is comics, whose lines are balloons and belong apart.
-pub(super) fn is_pdf(file_path: &Path) -> bool {
-	file_path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("pdf"))
+/// Paragraph joining is for PDFs and Paperback's own scans, whose lines are wrapped prose; other comics' lines are balloons and belong apart.
+pub(super) fn joins_lines(file_path: &Path) -> bool {
+	let extension = file_path.extension();
+	extension.is_some_and(|extension| extension.eq_ignore_ascii_case("pdf"))
+		|| (extension.is_some_and(|extension| extension.eq_ignore_ascii_case("cbz"))
+			&& paperback_core::scan::archive::is_scan(file_path))
 }
 
 /// The renderer hands anything but PDFs and comics to the PDF engine, so "Include text pages" on an EPUB would otherwise start a job it can't open.
@@ -58,7 +61,7 @@ fn is_ocr_able(file_path: &Path) -> bool {
 
 /// `path` is the document's key in the config, which for a link is the link rather than the copy read.
 pub(super) fn joins_recognized_text(local_path: &Path, path: &str, config: &ConfigManager) -> bool {
-	is_pdf(local_path) && config.page_layout_for(path).joins_lines()
+	joins_lines(local_path) && config.page_layout_for(path).joins_lines()
 }
 
 pub(super) fn saved_pages_of(local_path: &Path) -> PathBuf {
@@ -66,7 +69,27 @@ pub(super) fn saved_pages_of(local_path: &Path) -> PathBuf {
 }
 
 pub(super) fn restore_saved_pages(session: &mut DocumentSession, saved: &Path, join: bool) {
-	let saved_pages = load_pages(saved);
+	apply_saved(session, load_pages(saved), join, saved);
+}
+
+/// A scan carries its own text, beside each page's image; anything recognized since (Recognize Current Page, Batch OCR) is in the saved-pages store and read over it.
+pub(super) fn restore_recognized(session: &mut DocumentSession, local_path: &Path, join: bool) {
+	let saved = saved_pages_of(local_path);
+	if is_cbz(local_path) && paperback_core::scan::archive::is_scan(local_path) {
+		let mut pages: std::collections::BTreeMap<i32, Vec<RecognizedLine>> =
+			paperback_core::scan::archive::recognized_pages(local_path).into_iter().collect();
+		pages.extend(load_pages(&saved));
+		apply_saved(session, pages.into_iter().collect(), join, local_path);
+	} else {
+		restore_saved_pages(session, &saved, join);
+	}
+}
+
+fn is_cbz(path: &Path) -> bool {
+	path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("cbz"))
+}
+
+fn apply_saved(session: &mut DocumentSession, saved_pages: Vec<(i32, Vec<RecognizedLine>)>, join: bool, from: &Path) {
 	let pages: Vec<(i32, String)> = saved_pages
 		.into_iter()
 		.map(|(page, lines)| (page, page_text(&lines, join)))
@@ -74,7 +97,7 @@ pub(super) fn restore_saved_pages(session: &mut DocumentSession, saved: &Path, j
 		.collect();
 	if !pages.is_empty() {
 		session.replace_ocr_pages(&pages);
-		tracing::debug!(path = %saved.display(), pages = pages.len(), "put back the pages ocr read before");
+		tracing::debug!(path = %from.display(), pages = pages.len(), "put back the pages ocr read before");
 	}
 }
 

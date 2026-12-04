@@ -96,6 +96,24 @@ pub static COMMANDS: &[Command] = &[
 		behavior: Behavior::Run(file::open_from_url),
 	},
 	Command {
+		action: ActionId::ScanDocument,
+		// TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+		label: || t("&Scan Document..."),
+		// TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+		help: Some(|| t("Scan pages from a scanner and read them")),
+		enable: Enable::Always,
+		behavior: Behavior::Run(file::scan_document),
+	},
+	Command {
+		action: ActionId::SaveScanAs,
+		// TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+		label: || t("Sa&ve Scan As..."),
+		// TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+		help: Some(|| t("Save the scanned document to keep it")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(file::save_scan_as),
+	},
+	Command {
 		action: ActionId::Close,
 		// TRANSLATORS: Menu item in the File menu to close the current document.
 		label: || t("&Close"),

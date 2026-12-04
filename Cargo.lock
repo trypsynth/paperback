@@ -3074,6 +3074,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-image-capture-core"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6b153f2757b48c47daa739a4c8f27ec2912ddbfe5cb6fd28738ec5d6e1a0e83a"
+dependencies = [
+ "objc2",
+ "objc2-core-foundation",
+ "objc2-foundation",
+]
+
+[[package]]
 name = "objc2-io-surface"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3256,6 +3267,23 @@ dependencies = [
 ]
 
 [[package]]
+name = "pagescan"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67a8b21bc89b76cb4c7f1a4fd1a18a00a487e4c2734efa27bf2af699a96f9dfa"
+dependencies = [
+ "image",
+ "libloading 0.8.9",
+ "objc2",
+ "objc2-foundation",
+ "objc2-image-capture-core",
+ "serde",
+ "tempfile",
+ "windows",
+ "windows-core",
+]
+
+[[package]]
 name = "paperback"
 version = "1.1.0"
 dependencies = [
@@ -3275,6 +3303,7 @@ dependencies = [
  "objc2-app-kit",
  "objc2-avf-audio",
  "objc2-foundation",
+ "pagescan",
  "paperback-core",
  "paperback-formats",
  "patois",
@@ -3306,6 +3335,7 @@ dependencies = [
  "bitflags 2.13.2",
  "cfb",
  "chardetng",
+ "crc32fast",
  "ego-tree",
  "encoding_rs",
  "flate2",
@@ -3353,6 +3383,7 @@ dependencies = [
  "skrifa 0.46.2",
  "smallvec",
  "tar",
+ "tempfile",
  "thiserror 2.0.21",
  "tokio",
  "toml 1.2.1+spec-1.1.0",

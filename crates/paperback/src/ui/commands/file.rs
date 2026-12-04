@@ -79,6 +79,14 @@ pub fn open_from_url(ctx: &Ctx) {
 	}
 }
 
+pub fn scan_document(ctx: &Ctx) {
+	crate::ui::scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label);
+}
+
+pub fn save_scan_as(ctx: &Ctx) {
+	crate::ui::scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region_label, ctx.from_keyboard);
+}
+
 pub fn close(ctx: &Ctx) {
 	let mut dm = ctx.dm.lock().unwrap();
 	close_active_document_announced(&mut dm, ctx.live_region_label);
@@ -98,9 +106,15 @@ pub fn close_all(ctx: &Ctx) {
 	let mut dm = ctx.dm.lock().unwrap();
 	dm.close_all_documents();
 	update_title_from_manager(ctx.frame, &dm);
-	dm.notebook().set_focus();
+	// A scan the reader chose not to lose stops Close All, and it and the rest stay open.
+	let has_docs = dm.tab_count() > 0;
+	if has_docs {
+		dm.restore_focus();
+	} else {
+		dm.notebook().set_focus();
+	}
 	drop(dm);
-	menu::update_menu_item_states(ctx.frame, false);
+	menu::update_menu_item_states(ctx.frame, has_docs);
 	menu::update_reopen_state(ctx.frame, true);
 }
 
@@ -178,6 +192,10 @@ pub fn clear_recent_documents(ctx: &Ctx) {
 
 // Forced, so macOS quits rather than hiding the window, and the close handler saves geometry, the active tab and positions.
 pub fn exit(ctx: &Ctx) {
+	// A forced close skips the close handler's question about a scan still running, so it's asked here, as the tray's Exit does.
+	if !crate::ui::scan_session::confirm_quit(ctx.frame) {
+		return;
+	}
 	ctx.frame.close(true);
 	if let Some(app) = wxdragon::app::get_app_instance() {
 		app.exit_main_loop();
