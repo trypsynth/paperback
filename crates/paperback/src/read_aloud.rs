@@ -399,14 +399,14 @@ pub fn voices(id: &str) -> Result<Vec<Voice>> {
 
 /// The engine called `id`, or the system's first if there's none by that name.
 #[cfg(windows)]
-#[allow(clippy::unnecessary_wraps, reason = "other systems have no engine yet, so callers handle failure")]
+#[expect(clippy::unnecessary_wraps, reason = "other systems have no engine yet, so callers handle failure")]
 fn engine(id: &str) -> Result<Arc<dyn SpeechEngine>> {
 	Ok(if id == "sapi5" { Arc::new(sapi5::Sapi5) } else { Arc::new(onecore::OneCore) })
 }
 
 /// macOS has the one engine.
 #[cfg(target_os = "macos")]
-#[allow(clippy::unnecessary_wraps, reason = "other systems have no engine yet, so callers handle failure")]
+#[expect(clippy::unnecessary_wraps, reason = "other systems have no engine yet, so callers handle failure")]
 fn engine(_id: &str) -> Result<Arc<dyn SpeechEngine>> {
 	Ok(Arc::new(avspeech::AvSpeech))
 }
@@ -460,7 +460,7 @@ fn rescale(sample: usize, from: u32, to: u32) -> usize {
 	usize::try_from(scaled).unwrap_or(usize::MAX)
 }
 
-#[allow(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
+#[expect(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
 fn resample(samples: &[i16], from: u32, to: u32) -> Result<Vec<i16>> {
 	if samples.is_empty() {
 		return Ok(Vec::new());
@@ -517,11 +517,7 @@ mod tests {
 	use super::*;
 
 	#[test]
-	#[allow(
-		clippy::cast_possible_truncation,
-		clippy::cast_precision_loss,
-		reason = "a test tone well inside i16's range"
-	)]
+	#[expect(clippy::cast_possible_truncation, reason = "a test tone well inside i16's range")]
 	fn speech_is_resampled_to_the_devices_rate() {
 		// A tenth of a second of a 440 Hz tone at 16 kHz.
 		let tone: Vec<i16> =

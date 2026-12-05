@@ -333,7 +333,7 @@ mod limit {
 	/// Memory is neither capped nor measured off Windows.
 	pub struct Job;
 
-	#[allow(clippy::unnecessary_wraps, clippy::unused_self, reason = "keeps the Windows job's interface")]
+	#[expect(clippy::unused_self, reason = "keeps the Windows job's interface")]
 	impl Job {
 		pub fn new(_memory_bytes: u64, _child: &Child) -> Option<Self> {
 			None

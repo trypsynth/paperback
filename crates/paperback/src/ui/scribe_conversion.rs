@@ -1,5 +1,5 @@
 //! Services > Scribe > Convert Document: uploads a document to Scribe for Documents, and reads what comes back in a tab that fills in as the pages arrive. Paperback keeps no file of it: the tab reads a temporary copy, and the conversion stays in the reader's Scribe account.
-#![allow(
+#![expect(
 	clippy::future_not_send,
 	reason = "these run on the UI thread, which owns the windows and the document manager"
 )]
@@ -318,7 +318,7 @@ async fn convert(
 }
 
 fn stage_message(stage: Stage, progress: f64) -> String {
-	#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0 to 100 first")]
+	#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0 to 100 first")]
 	let percent = ((progress * 100.0).round().clamp(0.0, 100.0) as u32).to_string();
 	match stage {
 		// TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert

@@ -1,6 +1,6 @@
 //! A `CDIC` dictionary phrase can itself reference other phrases, hence the explicit stack in `decode` rather than plain recursion.
 
-#![allow(
+#![expect(
 	clippy::cast_possible_truncation,
 	clippy::cast_possible_wrap,
 	clippy::cast_sign_loss,

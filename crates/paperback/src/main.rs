@@ -101,7 +101,7 @@ fn promote_unbundled_to_regular_app() {
 	let Some(main_thread) = MainThreadMarker::new() else { return };
 	let app = NSApplication::sharedApplication(main_thread);
 	app.setActivationPolicy(NSApplicationActivationPolicy::Regular);
-	#[allow(deprecated, reason = "its replacement, activate, needs macOS 14")]
+	#[expect(deprecated, reason = "its replacement, activate, needs macOS 14")]
 	app.activateIgnoringOtherApps(true);
 }
 

@@ -184,7 +184,7 @@ fn read_entry(record: &[u8], start: usize, tags: &[TagDescriptor], control_bytes
 
 #[cfg(test)]
 mod tests {
-	#![allow(clippy::cast_possible_truncation)]
+	#![expect(clippy::cast_possible_truncation, reason = "every value the tests use fits in one byte")]
 
 	use super::*;
 

@@ -1,7 +1,7 @@
 //! macOS read aloud: a paragraph spoken by the system's default voice, with its words where they're spoken. The synthesizer delivers its audio on the main thread's run loop, as the app's event loop turns it, so this runs on the main thread and turns its run loop while another thread waits for the paragraph.
 
 #[cfg(target_os = "macos")]
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/read_aloud/avspeech.rs"]
 mod avspeech;
 

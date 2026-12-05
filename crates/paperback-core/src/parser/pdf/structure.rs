@@ -19,7 +19,10 @@ use crate::{
 mod marked_content;
 mod tables;
 
-#[allow(clippy::too_many_arguments)]
+#[expect(
+	clippy::too_many_arguments,
+	reason = "the structure walker threads its accumulators through one recursive call"
+)]
 pub(super) fn extract_tagged_page_text(
 	page: &Page,
 	text_page: &TextPage,
@@ -239,7 +242,6 @@ fn flush_block_lines(
 	}
 }
 
-#[allow(clippy::too_many_arguments)]
 fn process_struct_element(
 	elem: &Tag,
 	page_text: &mut PageText,

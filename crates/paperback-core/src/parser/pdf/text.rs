@@ -313,7 +313,7 @@ fn ends_line(ch: char, prev: Option<char>) -> bool {
 	ch == '\r' || (ch == '\n' && prev != Some('\r'))
 }
 
-#[allow(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
+#[expect(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
 fn char_x_origin(text_page: &TextPage, i: usize) -> f32 {
 	text_page.char(i).map_or(0.0, |ch| ch.origin().x as f32)
 }

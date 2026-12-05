@@ -41,6 +41,9 @@ pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
 # From the restriction group: a path from a crate root, like std::fs::write or crate::ui::menu, is imported instead.
 absolute_paths = "warn"
+# An exception says why, and is an expect: it fails once the warning it silences is gone, so a stale one is noticed.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
 assert_is_empty = "allow"
 cast_precision_loss = "allow"
 items_after_statements = "allow"

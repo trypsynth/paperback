@@ -7,7 +7,7 @@ use wxdragon::{
 
 pub const EXIT: i32 = ID_EXIT;
 pub const ABOUT: i32 = ID_ABOUT;
-#[allow(clippy::cast_possible_truncation)]
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
 pub const PREFERENCES: i32 = WXD_ID_PREFERENCES as i32;
 
 // Real stock ids so wxWidgets binds each to its native macOS selector with a nil target, routing it through the responder chain to the focused control (and letting AppKit add Emoji & Symbols and Dictation).
@@ -15,7 +15,7 @@ pub const PREFERENCES: i32 = WXD_ID_PREFERENCES as i32;
 pub use edit_ids::*;
 #[cfg(target_os = "macos")]
 mod edit_ids {
-	#![allow(clippy::cast_possible_truncation)]
+	#![expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
 	use wxdragon::ffi;
 	pub const UNDO: i32 = ffi::WXD_ID_UNDO as i32;
 	pub const REDO: i32 = ffi::WXD_ID_REDO as i32;
@@ -24,9 +24,9 @@ mod edit_ids {
 	pub const DELETE: i32 = ffi::WXD_ID_CLEAR as i32;
 }
 
-#[allow(clippy::cast_possible_truncation)]
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
 pub const COPY: i32 = WXD_ID_COPY as i32;
-#[allow(clippy::cast_possible_truncation)]
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
 pub const SELECT_ALL: i32 = WXD_ID_SELECTALL as i32;
 
 // Above wxWidgets' stock ids, which run from 5000 to 5999. One of ours landing on a stock id takes on its meaning: on macOS wxID_CUT, wxID_COPY, wxID_PASTE and wxID_CLEAR are bound to the native cut:, copy:, paste: and delete: actions instead of to our handler.

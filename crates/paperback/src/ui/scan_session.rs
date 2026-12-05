@@ -1396,7 +1396,7 @@ mod tests {
 		DynamicImage::ImageLuma8(sheet(false, false, true))
 	}
 
-	#[allow(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
+	#[expect(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
 	fn engine(image: &DynamicImage) -> Result<pages::Reading, OcrError> {
 		let gray = image.to_luma8();
 		let readable = gray.get_pixel(0, 0).0[0] == 0 && gray.get_pixel(1, 0).0[0] == 100;

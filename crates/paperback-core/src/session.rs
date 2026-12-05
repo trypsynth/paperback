@@ -340,9 +340,8 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	// Owned `String` params (not `&str`) because that is the signature UniFFI generates for.
 	#[uniffi::constructor(name = "new_ffi")]
-	#[allow(clippy::needless_pass_by_value)]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
 		file_path: String,
 		password: String,

@@ -1,5 +1,7 @@
-// What a page keeps is in `f32`, as pdfium's is, while hayro works in `f64`.
-#![allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)]
+#![expect(
+	clippy::cast_possible_truncation,
+	reason = "what a page keeps is in f32, as pdfium's is, while hayro works in f64"
+)]
 use std::{
 	collections::HashMap,
 	fmt::{self, Display, Formatter},

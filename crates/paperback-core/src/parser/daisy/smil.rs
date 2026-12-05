@@ -100,7 +100,7 @@ pub fn parse_smil_time(raw: &str) -> u64 {
 }
 
 /// Clamps negatives, which a clock value can't legally hold, to zero rather than wrapping on the cast.
-#[allow(
+#[expect(
 	clippy::cast_possible_truncation,
 	clippy::cast_sign_loss,
 	reason = "rounded and positive by then, and a float cast saturates"

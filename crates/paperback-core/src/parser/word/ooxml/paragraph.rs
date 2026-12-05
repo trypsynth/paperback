@@ -34,7 +34,6 @@ impl PageSource {
 }
 
 /// Returns whether the paragraph is a list item, so the caller can mark where its list starts and ends.
-#[allow(clippy::too_many_arguments)]
 pub(super) fn process_paragraph(
 	element: Node,
 	buffer: &mut DocumentBuffer,

@@ -318,7 +318,7 @@ mod tests {
 	}
 
 	/// Reads a paragraph only when the two-pixel marker is at the top left.
-	#[allow(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
+	#[expect(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
 	fn mirror_aware(image: &DynamicImage) -> Result<Reading, OcrError> {
 		let gray = image.to_luma8();
 		let readable = gray.get_pixel(0, 0).0[0] == 0 && gray.get_pixel(1, 0).0[0] == 100;

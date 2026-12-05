@@ -4,12 +4,12 @@ use wxdragon::app;
 
 // The included modules' own unit tests compile here too, unused.
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_format.rs"]
 pub mod text_format;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/rtf.rs"]
 pub mod rtf;
 

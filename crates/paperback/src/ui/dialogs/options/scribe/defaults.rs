@@ -316,7 +316,7 @@ fn chosen(choice: Choice, entries: &[(&str, &str)]) -> Option<String> {
 /// The nearest of `RATES` to `rate`, since the website takes any rate.
 fn rate_index(rate: f64) -> u32 {
 	let tenths = (rate * 10.0).round().clamp(f64::from(*RATES.start()), f64::from(*RATES.end()));
-	#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to RATES first")]
+	#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to RATES first")]
 	let tenths = tenths as u32;
 	tenths - RATES.start()
 }

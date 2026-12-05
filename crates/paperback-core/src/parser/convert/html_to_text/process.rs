@@ -328,7 +328,7 @@ impl HtmlToText {
 			let heading_offset = self.text.get_current_text_position();
 			let heading_text = Self::get_element_text(node, document);
 			if !heading_text.is_empty() {
-				#[allow(clippy::cast_possible_wrap)]
+				#[expect(clippy::cast_possible_wrap, reason = "a heading level is 1 to 6")]
 				self.headings.push(HeadingInfo { offset: heading_offset, level: level as i32, text: heading_text });
 			}
 		}
