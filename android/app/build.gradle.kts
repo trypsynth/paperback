@@ -7,7 +7,10 @@ plugins {
 
 android {
 	namespace = "dev.paperback.android"
-	compileSdk = 37
+	// Compose 1.13 needs the 37.1 APIs to compile against. Only what the app can call changes: targetSdk and minSdk below set how it behaves and where it installs.
+	compileSdk {
+		version = release(37) { minorApiLevel = 1 }
+	}
 	// Bundle builds deliver per-ABI themselves; APK builds split by ABI instead. Gradle refuses
 	// to configure both at once, so each build picks exactly one of them below.
 	val isBundleBuild = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
