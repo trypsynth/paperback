@@ -147,8 +147,6 @@ fn labeled_choice(panel: Panel, label_text: &str, options: &[String]) -> (Static
 	for option in options {
 		choice.append(option);
 	}
-	#[cfg(target_os = "macos")]
-	choice.set_accessibility_label(label_text.replace('&', "").trim_end_matches(':').trim());
 	(label, choice)
 }
 

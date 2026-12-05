@@ -70,22 +70,22 @@ impl AppearanceTab {
 		// TRANSLATORS: Label/header for the Font options section
 		let font_box = StaticBox::builder(&panel).with_label(&t("Font")).build();
 		let font_sizer = StaticBoxSizerBuilder::new_with_box(&font_box, Orientation::Vertical).build();
-		let font_preview = StaticText::builder(&panel).with_label("").build();
+		let font_preview = StaticText::builder(&font_box).with_label("").build();
 		// TRANSLATORS: Button label to pick a font
-		let choose_font = Button::builder(&panel).with_label(&t("Choose &Font...")).build();
+		let choose_font = Button::builder(&font_box).with_label(&t("Choose &Font...")).build();
 		// TRANSLATORS: Button label to restore font settings to default values
-		let reset_font = Button::builder(&panel).with_label(&t("&Reset to Default Font")).build();
+		let reset_font = Button::builder(&font_box).with_label(&t("&Reset to Default Font")).build();
 		font_sizer.add(&font_preview, 0, SizerFlag::All, OPTION_PADDING);
 		font_sizer.add(&choose_font, 0, SizerFlag::All, OPTION_PADDING);
 		font_sizer.add(&reset_font, 0, SizerFlag::All, OPTION_PADDING);
 		// TRANSLATORS: Label/header for the Background Color options section
 		let bg_box = StaticBox::builder(&panel).with_label(&t("Background Color")).build();
 		let bg_sizer = StaticBoxSizerBuilder::new_with_box(&bg_box, Orientation::Vertical).build();
-		let bg_preview = StaticText::builder(&panel).with_label("").build();
+		let bg_preview = StaticText::builder(&bg_box).with_label("").build();
 		// TRANSLATORS: Button label to pick a background color
-		let choose_bg = Button::builder(&panel).with_label(&t("Choose &Background Color...")).build();
+		let choose_bg = Button::builder(&bg_box).with_label(&t("Choose &Background Color...")).build();
 		// TRANSLATORS: Button label to restore background color to default values
-		let reset_bg = Button::builder(&panel).with_label(&t("Reset to &Default Background")).build();
+		let reset_bg = Button::builder(&bg_box).with_label(&t("Reset to &Default Background")).build();
 		bg_sizer.add(&bg_preview, 0, SizerFlag::All, OPTION_PADDING);
 		bg_sizer.add(&choose_bg, 0, SizerFlag::All, OPTION_PADDING);
 		bg_sizer.add(&reset_bg, 0, SizerFlag::All, OPTION_PADDING);

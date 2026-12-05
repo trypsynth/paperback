@@ -9,7 +9,9 @@ use paperback_core::{
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{OPTION_PADDING, labeled_choice, labeled_row, speech_dictionary::show_speech_dictionary};
+use super::{
+	super::link_spin_label, OPTION_PADDING, labeled_choice, labeled_row, speech_dictionary::show_speech_dictionary,
+};
 use crate::{read_aloud, ui::bookmark_sounds::BookmarkSoundMode};
 
 /// Indexed by the seek amount choice's selection and also stepped through by `audio::handle_change_seek_amount`, so it must match the choices in the tab.
@@ -175,8 +177,6 @@ impl AudioTab {
 		seek_amount.append(&t("30 minutes"));
 		// TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 		seek_amount.append(&t("1 hour"));
-		#[cfg(target_os = "macos")]
-		seek_amount.set_accessibility_label(seek_amount_label_text.replace('&', "").trim_end_matches(':').trim());
 		let seek_continues_into_next_file =
 			// TRANSLATORS: Option controlling whether seeking audio narration past the end of a chapter's file continues into the next chapter, or stops at the end of the current one
 			CheckBox::builder(&panel).with_label(&t("Seeking &past the end of a chapter continues into the next")).build();
@@ -254,10 +254,8 @@ impl SpeechSection {
 		let sizer = StaticBoxSizerBuilder::new_with_box(&group, Orientation::Vertical).build();
 		// TRANSLATORS: Label of the list of speech engines, such as OneCore or SAPI 5, on the Audio tab of Settings
 		let engine_label_text = t("&Engine:");
-		let engine_label = StaticText::builder(&panel).with_label(&engine_label_text).build();
-		let engine = Choice::builder(&panel).build();
-		#[cfg(target_os = "macos")]
-		engine.set_accessibility_label(engine_label_text.replace('&', "").trim_end_matches(':').trim());
+		let engine_label = StaticText::builder(&group).with_label(&engine_label_text).build();
+		let engine = Choice::builder(&group).build();
 		let engines = read_aloud::engines();
 		for (_, name) in engines {
 			engine.append(name);
@@ -266,31 +264,30 @@ impl SpeechSection {
 		engine.set_selection(u32::try_from(engine_index).unwrap_or(0));
 		// TRANSLATORS: Label of the list of voices on the Audio tab of Settings
 		let voice_label_text = t("&Voice:");
-		let voice_label = StaticText::builder(&panel).with_label(&voice_label_text).build();
-		let voice = Choice::builder(&panel).build();
-		#[cfg(target_os = "macos")]
-		voice.set_accessibility_label(voice_label_text.replace('&', "").trim_end_matches(':').trim());
+		let voice_label = StaticText::builder(&group).with_label(&voice_label_text).build();
+		let voice = Choice::builder(&group).build();
 		let voice_ids = Rc::new(RefCell::new(fill_voices(voice, voices(&settings.engine), settings.voice.as_deref())));
 		// TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
-		let rate_label = StaticText::builder(&panel).with_label(&t("&Rate:")).build();
-		let rate = slider(panel, settings.rate);
+		let rate_label = StaticText::builder(&group).with_label(&t("&Rate:")).build();
+		let rate = slider(&group, settings.rate);
 		// TRANSLATORS: Label of the speech pitch slider on the Audio tab of Settings
-		let pitch_label = StaticText::builder(&panel).with_label(&t("Pi&tch:")).build();
-		let pitch = slider(panel, settings.pitch);
+		let pitch_label = StaticText::builder(&group).with_label(&t("Pi&tch:")).build();
+		let pitch = slider(&group, settings.pitch);
 		// TRANSLATORS: Label of the silence added after each paragraph read aloud, in milliseconds
 		let pause_label =
-			StaticText::builder(&panel).with_label(&t("Pause after each para&graph (milliseconds):")).build();
-		let pause = SpinCtrl::builder(&panel).with_range(0, 1000).build();
+			StaticText::builder(&group).with_label(&t("Pause after each para&graph (milliseconds):")).build();
+		let pause = SpinCtrl::builder(&group).with_range(0, 1000).build();
+		link_spin_label(pause, pause_label);
 		pause.set_value(settings.paragraph_pause_ms.clamp(0, 1000));
 		// TRANSLATORS: Check box on the Audio tab of Settings that keeps the voice, rate and pitch to the open book
 		let this_book_only =
-			CheckBox::builder(&panel).with_label(&t("Use this voice, rate and pitch for this &book only")).build();
+			CheckBox::builder(&group).with_label(&t("Use this voice, rate and pitch for this &book only")).build();
 		this_book_only.set_value(has_book && settings.this_book_only);
 		this_book_only.enable(has_book);
 		// TRANSLATORS: Button on the Audio tab of Settings that speaks a sample with the chosen voice, rate and pitch
-		let sample = Button::builder(&panel).with_label(&t("Play Sa&mple")).build();
+		let sample = Button::builder(&group).with_label(&t("Play Sa&mple")).build();
 		// TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
-		let dictionary = Button::builder(&panel).with_label(&t("Speech &Dictionary...")).build();
+		let dictionary = Button::builder(&group).with_label(&t("Speech &Dictionary...")).build();
 		sizer.add_sizer(&labeled_row(engine_label, &engine, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(voice_label, &voice, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(rate_label, &rate, padding), 0, SizerFlag::All, OPTION_PADDING);
@@ -336,8 +333,8 @@ impl SpeechSection {
 }
 
 /// Up and Page Up raise the value, which a native Windows slider would lower (#1273).
-fn slider(panel: Panel, value: i32) -> Slider {
-	Slider::builder(&panel)
+fn slider(parent: &dyn WxWidget, value: i32) -> Slider {
+	Slider::builder(parent)
 		.with_value(value.clamp(0, 100))
 		.with_min_value(0)
 		.with_max_value(100)

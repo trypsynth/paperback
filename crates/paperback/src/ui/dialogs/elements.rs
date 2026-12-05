@@ -134,8 +134,6 @@ fn build_elements_dialog_ui_dv(dialog: Dialog, flat_labels: Rc<RefCell<Vec<Strin
 	// TRANSLATORS: Choice option in the view dropdown to show the list of lists
 	view_choice.append(&t("Lists"));
 	view_choice.set_selection(VIEW_HEADINGS);
-	#[cfg(target_os = "macos")]
-	view_choice.set_accessibility_label(choice_label_text.replace('&', "").trim_end_matches(':').trim());
 	choice_sizer.add(&choice_label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, padding);
 	choice_sizer.add(&view_choice, 1, SizerFlag::Expand, 0);
 	content_sizer.add_sizer(&choice_sizer, 0, SizerFlag::Expand | SizerFlag::All, padding);
@@ -385,8 +383,6 @@ fn build_elements_dialog_ui(dialog: Dialog, flat_labels: Rc<RefCell<Vec<String>>
 	// TRANSLATORS: Choice option in the view dropdown to show the list of lists
 	view_choice.append(&t("Lists"));
 	view_choice.set_selection(VIEW_HEADINGS);
-	#[cfg(target_os = "macos")]
-	view_choice.set_accessibility_label(choice_label_text.replace('&', "").trim_end_matches(':').trim());
 	choice_sizer.add(&choice_label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, padding);
 	choice_sizer.add(&view_choice, 1, SizerFlag::Expand, 0);
 	content_sizer.add_sizer(&choice_sizer, 0, SizerFlag::Expand | SizerFlag::All, padding);

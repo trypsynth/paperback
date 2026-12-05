@@ -1,7 +1,7 @@
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{add_ok_cancel_footer, bind_enter_confirms, build_ok_cancel_buttons, dialog_padding};
+use super::{add_ok_cancel_footer, bind_enter_confirms, build_ok_cancel_buttons, dialog_padding, link_spin_label};
 
 pub fn show_sleep_timer_dialog(parent: &Frame, initial_duration: i32) -> Option<i32> {
 	// TRANSLATORS: Title of the Sleep Timer dialog
@@ -15,6 +15,7 @@ pub fn show_sleep_timer_dialog(parent: &Frame, initial_duration: i32) -> Option<
 		.with_style(SpinCtrlStyle::Default | SpinCtrlStyle::ProcessEnter)
 		.build();
 	input_ctrl.set_value(initial_duration.clamp(1, 999));
+	link_spin_label(input_ctrl, label);
 	bind_enter_confirms(&dialog, input_ctrl);
 	let input_sizer = BoxSizer::builder(Orientation::Horizontal).build();
 	input_sizer.add(&label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, 5);
