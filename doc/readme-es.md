@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - versión 1.1
 
@@ -489,6 +489,7 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 * El número de capítulo de una entrada de contenidos se anuncia junto con su título.
 * En macOS y Linux, un documento demasiado largo para cargarse de una vez ya no se adelanta a su final y lo guarda como la posición de lectura.
 * En macOS, la reproducción se mueve al nuevo dispositivo de salida predeterminado, por ejemplo cuando se desconectan los auriculares, en lugar de quedarse en silencio hasta que Paperback se reinicie.
+* En macOS, VoiceOver lee los controles de cada grupo de Configuración dentro del grupo, nombra los campos numéricos, como Velocidad de lectura, después de sus etiquetas, y ya no lee dos veces el nombre de una lista desplegable.
 
 ##### Documentos
 * Las páginas que utilizan una tabla para su diseño se leen como texto, por lo que Buscar, `Enter` y los encabezados funcionan en ellas.

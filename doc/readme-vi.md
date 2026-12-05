@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Bìa mềm - version 1.1
 
@@ -489,6 +489,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * Số chương của mục mục lục được thông báo cùng với tiêu đề của nó.
 * Trên macOS và Linux, một tài liệu quá dài để tải cùng một lúc không còn chạy trước đến cuối của nó và lưu đó dưới dạng vị trí đọc.
 * Trên macOS, phát lại chuyển sang thiết bị đầu ra mặc định mới, chẳng hạn như khi rút tai nghe, thay vì im lặng cho đến khi Paperback khởi động lại.
+* Trên macOS, VoiceOver đọc các điều khiển của mỗi nhóm Cài đặt bên trong nhóm đó, đặt tên cho các trường số như Reading speed theo nhãn của chúng, và không còn đọc tên của danh sách thả xuống hai lần.
 
 ##### Tài liệu
 * Các trang sử dụng bảng cho bố cục của chúng được đọc dưới dạng văn bản, vì vậy Tìm, `Enter` và Tiêu đề mục hoạt động trong chúng.

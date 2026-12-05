@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback – Version 1.1
 
@@ -489,6 +489,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Die Kapitelnummer eines Inhaltsverzeichnis-Eintrags wird mit seinem Titel ankündigt.
 * Unter macOS und Linux läuft ein Dokument, das zu lang ist, um auf einmal geladen zu werden, nicht mehr bis zum Ende voraus und speichert das als Leseposition.
 * Unter macOS wechselt die Wiedergabe zum neuen Standard-Ausgabegerät, zum Beispiel wenn Kopfhörer abgezogen werden, statt bis zu einem Neustart von Paperback stumm zu bleiben.
+* Unter macOS liest VoiceOver die Steuerelemente jeder Gruppe in den Einstellungen innerhalb der Gruppe, benennt Zahlenfelder wie Lesegeschwindigkeit nach ihren Beschriftungen und liest den Namen eines Dropdown-Menüs nicht mehr doppelt vor.
 
 ##### Dokumente
 * Seiten, die eine Tabelle für ihr Layout verwenden, werden als Text gelesen, daher funktionieren Suchen, `Enter` und Überschriften darin.

@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # A Paperback alkalmazás – 1.1-es verzió
 
@@ -489,6 +489,7 @@ Megjegyzés: A nyilvános GitHub-szponzorálást automatikusan beillesztem ebbe 
 * A tartalomjegyzék egy tétele fejezetszáma annak címével együtt bejelentésre kerül.
 * macOS és Linux rendszeren egy olyan dokumentum, amely túl hosszú ahhoz, hogy egyszerre betöltse, már nem fut a végéhez, és nem menti azt olvasási pozícióként.
 * macOS-en a lejátszás átvált az új alapértelmezett kimeneti eszközre, például a fejhallgató kihúzásakor, ahelyett, hogy a Paperback újraindításáig elnémulna.
+* macOS-en a VoiceOver a Beállítások egyes csoportjainak vezérlőit a csoporton belül olvassa fel, a számmezőket, például az Olvasási sebességet, a címkéik szerint nevezi meg, és a legördülő lista nevét már nem olvassa fel kétszer.
 
 ##### Dokumentumok
 * Olyan oldalak, amelyek az elrendezésükhöz táblázatot használnak, szövegként jelennek meg, így a keresés, az `Enter` és a címsorok működnek bennük.
