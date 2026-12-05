@@ -47,6 +47,12 @@ Format Rust code with the nightly toolchain that CI uses:
 cargo +nightly fmt --all
 ```
 
+Format Swift code with the swift-format that comes with Xcode:
+
+```
+xcrun swift-format format --in-place --recursive --configuration ios/.swift-format ios/Paperback/App ios/Paperback/Model ios/Paperback/UI ios/Paperback/Translations.swift ios/PaperbackTests ios/PaperbackUITests
+```
+
 The [pre-commit hooks](README.md#pre-commit-hooks) do this for you. Beyond what the formatter enforces, Paperback's code follows these conventions in every language it uses:
 
 - Comments explain why the code does something, never what it does. Leave out comments that restate a name or narrate the steps.

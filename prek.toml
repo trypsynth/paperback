@@ -22,4 +22,12 @@ hooks = [
 		types = ["rust"],
 		pass_filenames = false,
 	},
+	{
+		id = "swift-format",
+		name = "swift-format (Xcode's)",
+		entry = "xcrun swift-format format --in-place --configuration ios/.swift-format",
+		language = "system",
+		types = ["swift"],
+		exclude = "^ios/Paperback/Generated/",
+	},
 ]

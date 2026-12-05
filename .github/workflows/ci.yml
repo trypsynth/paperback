@@ -186,6 +186,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+      # First, so a formatting slip fails in seconds instead of after the Rust build. The
+      # swift-format that ships with Xcode, so there's nothing to install. Generated/ is
+      # uniffi's output and is left out.
+      - name: Check Swift formatting
+        run: >
+          xcrun swift-format lint --strict --recursive --configuration ios/.swift-format
+          ios/Paperback/App ios/Paperback/Model ios/Paperback/UI ios/Paperback/Translations.swift
+          ios/PaperbackTests ios/PaperbackUITests
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
