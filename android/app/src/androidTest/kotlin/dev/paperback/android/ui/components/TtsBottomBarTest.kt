@@ -103,9 +103,9 @@ class TtsBottomBarTest {
 		bar(onNext = { forward++ }, onPrev = { back++ }, hidePrevNextButtons = true)
 
 		val play = compose.onNodeWithContentDescription("Play")
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(10000f) }
 		assertEquals("swiping up moved forward", 1, forward)
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 		assertEquals("swiping down moved back", 1, back)
 	}
 
@@ -116,9 +116,9 @@ class TtsBottomBarTest {
 		bar(onNext = { forward++ }, onPrev = { back++ }, swipeUpMovesForward = false)
 
 		val play = compose.onNodeWithContentDescription("Play")
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(10000f) }
 		assertEquals("swiping up moved back", 1, back)
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 		assertEquals("swiping down moved forward", 1, forward)
 	}
 
@@ -137,8 +137,8 @@ class TtsBottomBarTest {
 		bar(speechRatePercent = 50, onSpeechRateChange = { asked.add(it) })
 
 		val rate = compose.onNodeWithContentDescription("Speech Rate")
-		rate.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
-		rate.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		rate.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(10000f) }
+		rate.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 		assertEquals(listOf(51, 49), asked)
 	}
 
@@ -150,8 +150,8 @@ class TtsBottomBarTest {
 		compose.onNodeWithContentDescription("Speech Rate").assertDoesNotExist()
 		val speed = compose.onNodeWithContentDescription("Audio Speed")
 		speed.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "2.5x"))
-		speed.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
-		speed.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		speed.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(10000f) }
+		speed.performSemanticsAction(SemanticsActions.SetProgress) { val _ = it(0f) }
 		assertEquals(listOf(2.6f, 2.4f), asked)
 	}
 

@@ -190,7 +190,8 @@ fun GoToDialog(
 					) {
 						Text("$sliderPercent%", style = MaterialTheme.typography.labelLarge)
 						// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
-						@Suppress("DEPRECATION") Slider(
+						@Suppress("DEPRECATION")
+						Slider(
 							value = sliderPercent.toFloat(),
 							onValueChange = { sliderPercent = kotlin.math.round(it).toInt() },
 							valueRange = 0f..100f,
