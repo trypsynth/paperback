@@ -28,7 +28,7 @@ toml = "1.2.3"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
 windows = "0.101.0"
-windows-core = "0.62.2"
+windows-core = "0.101.0"
 zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 
 [workspace.lints.rust]

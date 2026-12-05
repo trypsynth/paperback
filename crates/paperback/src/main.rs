@@ -49,6 +49,8 @@ fn main() {
 		.with_crates(["paperback", "paperback_core", "ship_shape", "wx_utils"])
 		.init(config_ext::log_level_from_disk());
 	tracing::info!(version = env!("CARGO_PKG_VERSION"), commit = version::COMMIT_HASH, "starting");
+	// The updater's client takes rustls's process-wide provider when there is one, so this gives update checks the same post-quantum key exchange as downloads and Scribe.
+	paperback_core::tls::install_default();
 	#[cfg(any(target_os = "linux", target_os = "windows"))]
 	match door {
 		Ok(door) => ui::keep_door(door),
