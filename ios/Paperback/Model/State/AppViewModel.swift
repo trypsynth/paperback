@@ -75,6 +75,16 @@ final class AppViewModel {
 
 	var recentDocuments: [RecentDocument] = []
 
+	/// Every file picker opens in the folder the last picked file came from, as the system open dialogs do on Windows and macOS. iOS on its own reopens the last folder browsed, which cancelling or locating a book elsewhere moves.
+	private(set) var pickerFolder: URL? = UserDefaults.standard.url(forKey: AppViewModel.pickerFolderKey)
+	private static let pickerFolderKey = "picker_folder"
+
+	func rememberPickerFolder(of url: URL) {
+		let folder = url.deletingLastPathComponent()
+		pickerFolder = folder
+		UserDefaults.standard.set(folder, forKey: Self.pickerFolderKey)
+	}
+
 	let configManager = ConfigManagerFfi()
 	@ObservationIgnored private var cancellables = Set<AnyCancellable>()
 
