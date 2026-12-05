@@ -59,4 +59,5 @@ pub(crate) fn print_help() {
 	println!("	  --repair           Also re-translate entries whose existing translation dropped");
 	println!("	                     a placeholder, an accelerator or a shortcut suffix");
 	println!("	  --repair-copies    One-off: re-translate machine translations shared with a different string");
+	println!("	  --retranslate-unreviewed  One-off: re-translate every machine translation nobody has reviewed");
 }

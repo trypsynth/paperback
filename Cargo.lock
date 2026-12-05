@@ -3564,9 +3564,9 @@ dependencies = [
 
 [[package]]
 name = "patois-translate"
-version = "0.1.5"
+version = "0.1.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83a03889ab4a6038f714c0b6dc65f4062b87d9f3e50ada80a9f5af4a52831e81"
+checksum = "7a011d23f5dc92b9cf024d6de55d11565bca81f6d06c2a8aece4f677da100990"
 dependencies = [
  "patois",
  "patois-build",
