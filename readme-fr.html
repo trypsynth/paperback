@@ -192,7 +192,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Fichiers texte brut et fichiers journaux (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
 <h2 id="numérisation-de-documents">Numérisation de documents</h2>
-<p>Fichier &gt; Scanner un document numérise du papier avec votre scanner et l’ouvre en tant que document que vous pouvez lire, rechercher et exporter. Paperback utilise le support de numérisation du système d’exploitation : Windows Image Acquisition sous Windows, Image Capture sous macOS et SANE sous Linux. Les scanneurs réseau qui fonctionnent avec l’application de numérisation native de votre système fonctionnent également ici, sans pilotes supplémentaires. Aucune fenêtre de scanner n’apparaît jamais : Paperback énonce plutôt chaque étape.</p>
+<p>Fichier &gt; Numériser un document numérise du papier avec votre scanner et l’ouvre en tant que document que vous pouvez lire, rechercher et exporter. Paperback utilise la prise en charge de la numérisation propre à votre système : Windows Image Acquisition sous Windows, Image Capture sous macOS et SANE sous Linux. Les scanners réseau qui fonctionnent avec l’application de numérisation native de votre système fonctionnent également ici, sans pilotes supplémentaires. Aucune fenêtre de scanner n’apparaît jamais : Paperback énonce plutôt chaque étape.</p>
 <h3 id="choisir-un-scanner">Choisir un scanner</h3>
 <p>La première fois, Paperback cherche des scanneurs, ce qui peut prendre quelques secondes, et les liste. Après cela, il utilise le scanner que vous avez utilisé en dernier, ce qui fait qu’une numérisation est un élément de menu et une pression sur Entrée. Pour utiliser un scanner différent, choisissez Chercher d’autres scanneurs dans la boîte de dialogue Scanner un document.</p>
 <p>Dans la boîte de dialogue Scanner un document, vous choisissez :</p>
@@ -204,11 +204,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Paperback mémorise ces paramètres pour chaque scanner séparément.</p>
 <h3 id="numérisation-à-partir-de-la-plaque-vitrée">Numérisation à partir de la plaque vitrée</h3>
-<p>Placez une page face vers le bas sur la vitre et choisissez Numériser. Paperback la numérise, la lit avec OCR, ouvre le document et vous indique le numéro de page et le nombre de mots trouvés, par exemple « Page 1 : 245 mots ». Pour les langues écrites sans espaces entre les mots, comme le chinois, le japonais ou le thaï, il compte les caractères à la place. Placez ensuite la page suivante sur la vitre et appuyez sur Entrée pour la numériser, ou appuyez sur Échap pour terminer. Lorsque vous avez terminé, vous êtes amené au document, à la première page.</p>
+<p>Placez une page face vers le bas sur la vitre et choisissez Numériser. Paperback la numérise, la lit avec l’OCR, ouvre le document et vous indique le numéro de page et le nombre de mots trouvés, par exemple « Page 1 : 245 mots ». Pour les langues écrites sans espaces entre les mots, comme le chinois, le japonais ou le thaï, il compte les caractères à la place. Placez ensuite la page suivante sur la vitre et appuyez sur Enter pour la numériser, ou appuyez sur Escape pour terminer. Lorsque vous avez terminé, vous êtes amené au document, à la première page.</p>
 <h3 id="numérisation-à-partir-du-chargeur-automatique">Numérisation à partir du chargeur automatique</h3>
 <p>Chargez les pages et choisissez Scanner. Paperback les numérise toutes, annonce la première page au fur et à mesure que son texte est lu, puis dit tous les quelques secondes combien de pages il a pour l’instant, afin que la synthèse vocale ne prenne pas de retard par rapport au chargeur. Chaque page est conservée ; celle qui n’a rien dessus est notée comme semblant vide, car elle pourrait être à l’envers. Quand le chargeur est vide, il vous dit combien de pages il a numérisées, suivi de tout ce qu’il a remarqué sur des pages particulières (tournées, vierges, mal alignées). Pour numériser d’autres pages dans le même document, chargez-les et appuyez sur Entrée ; appuyez sur Échap pour terminer. Si vous appuyez sur Échap alors que le chargeur est encore en cours de numérisation, Paperback vous demande avant de l’arrêter.</p>
 <p>Chargeur automatique recto verso, numérise l’avant et l’arrière de chaque feuille et conserve les deux.</p>
-<p>Si vous cochez Ignorer les pages vierges, Paperback omet les pages ou les côtés vierges, de sorte qu’une pile imprimée d’un seul côté ne contient que ses pages imprimées, et en recto-verso, peu importe l’orientation dans laquelle vous l’avez chargée. Une page compte comme vierge si elle n’a pas d’encre dessus, ou si la seule encre qu’elle a est une transparence de l’autre côté d’un papier fin. Une page avec de l’encre que l’OCR ne peut pas lire, comme une photo, une écriture manuscrite, un tableau de chiffres ou une langue pour laquelle l’OCR n’est pas configuré, est conservée et notée comme n’ayant pas de texte détecté. Cette option est désactivée par défaut, car une page avec seulement une légère signature pourrait toujours sembler vierge. Lorsqu’elle est activée, à la fin Paperback résume, par exemple « 5 feuilles, 7 pages, 3 côtés vierges ignorés ». Si plusieurs pages consécutives ont de l’encre mais pas de texte lisible, Paperback mentionne que la langue OCR pourrait ne pas correspondre au document.</p>
+<p>Si vous cochez Ignorer les pages vides, Paperback omet les pages ou les côtés vides, de sorte qu’une pile imprimée d’un seul côté ne contient que ses pages imprimées, et, en recto verso, quel que soit le sens dans lequel vous l’avez chargée. Une page compte comme vide si elle n’a pas d’encre dessus, ou si la seule encre qu’elle a est une transparence de l’autre côté d’un papier fin. Une page avec de l’encre que l’OCR ne peut pas lire, comme une photo, une écriture manuscrite, un tableau de chiffres ou une langue pour laquelle l’OCR n’est pas configuré, est conservée et notée comme n’ayant aucun texte détecté. Cette option est désactivée par défaut, car une page avec seulement une légère signature pourrait quand même sembler vide. Lorsqu’elle est activée, à la fin Paperback résume, par exemple « 5 feuilles, 7 pages, 3 côtés vides ignorés ». Si plusieurs pages consécutives ont de l’encre mais pas de texte lisible, Paperback mentionne que la langue de l’OCR pourrait ne pas correspondre au document.</p>
 <p>Le document s’ouvre après que la première page ait été lue, et les pages suivantes y apparaissent au fur et à mesure qu’elles sont lues, vous pouvez donc regarder ce qui s’y trouve pendant que le reste est numérisé. Tant que la fenêtre Numérisation est ouverte, le document se met à jour toutes les secondes environ ; après l’avoir fermée, les pages encore en cours de lecture sont ajoutées une fois qu’elles sont toutes terminées, afin que le texte sous votre curseur ne change pas pendant que vous lisez, et Paperback vous indique le nombre final de pages à ce moment-là. Jusqu’à ce moment, vous ne pouvez pas enregistrer ou fermer la numérisation, et quitter demande d’abord confirmation, car les dernières pages seraient perdues.</p>
 <p>Si une page ne peut pas être enregistrée, par exemple parce que le disque est plein, Paperback arrête la numérisation et vous le dit ; les pages précédentes sont sûres.</p>
 <h3 id="quand-une-page-nécessite-de-lattention">Quand une page nécessite de l’attention</h3>
@@ -352,7 +352,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> ou <code>Space</code> dans le texte du document : Suivre un lien ou ouvrir une vue de tableau ou de formule au curseur.</li>
 <li><code>Enter</code> sur une page PDF numérisée : Reconnaître la page avec OCR.</li>
 <li><code>Enter</code> sur une image qui n’est pas un lien : Afficher le texte reconnu dans l’image, dans une vue que <code>Escape</code> ferme. L’image elle-même n’est pas modifiée, et le texte du document n’est pas changé.</li>
-<li><code>Shift+F10</code> ou la touche Menu/Application dans le texte du document : Ouvrir le menu contextuel. Sur une image dans un PDF, EPUB, HTML, Markdown, CHM, FB2 ou bande dessinée, il propose également d’enregistrer l’image dans un fichier, et sur Windows et macOS de lire le texte qu’elle contient, ce qui permet de lire une image qui est aussi un lien.</li>
+<li><code>Shift+F10</code> ou la touche Menu/Application dans le texte du document : Ouvrir le menu contextuel. Sur une image dans un PDF, EPUB, HTML, Markdown, CHM, FB2 ou une bande dessinée, il propose également d’enregistrer l’image dans un fichier, et sur Windows et macOS de lire le texte qu’elle contient, ce qui permet de lire une image qui est aussi un lien.</li>
 </ul>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>Scribe for Documents est le service en ligne de Pneuma Solutions pour rendre les documents accessibles : il lit les pages numérisées et décrit les images. Sous Windows et macOS, Paperback peut lui envoyer un document et lire ce qu’il retourne. Vous avez besoin d’un compte Scribe, et chaque conversion utilise une de vos pages Scribe pour chaque page du document.</p>
@@ -373,16 +373,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="lecture-et-écoute">Lecture et écoute</h3>
 <p>Chaque application offre deux façons de lire un document. En mode texte, vous lisez le texte avec votre lecteur d’écran. En mode lecture à voix haute, Paperback lit le texte pour vous avec la voix que vous choisissez dans Paramètres, et continue de fonctionner en arrière-plan et depuis l’écran de verrouillage. Basculez entre les deux à partir du menu Plus d’options.</p>
-<p>Les livres audio, comme DAISY, M4B et les livres MP3, jouent leur propre enregistrement à la place.</p>
+<p>Les livres audio, comme DAISY, M4B et les livres MP3, lisent leur propre enregistrement à la place.</p>
 <p>En mode lecture à voix haute, l’écran affiche votre progression dans le livre. Appuyez dessus pour voir le chapitre à la place : son nom, votre progression dans le chapitre, et combien de mots il en reste, par exemple « Chapitre 3, 42 %, 1 850 mots restants ». Dans un livre audio, cela affiche l’heure, par exemple « Chapitre 3, 4:10 sur 12:00, 7:50 restants ». Appuyez à nouveau pour revenir au livre entier.</p>
 <h3 id="la-barre-de-lecture">La barre de lecture</h3>
 <p>La barre en bas de l’écran contient, de gauche à droite :</p>
 <ul>
 <li>L’unité de navigation, telle qu’un paragraphe, un titre, une page ou un lien. Faites glisser vers le haut ou vers le bas pour la modifier.</li>
-<li>Les boutons Précédent, Jouer et Suivant. Précédent et Suivant se déplacent selon l’unité de navigation.</li>
+<li>Les boutons précédent, lecture et suivant. Précédent et suivant se déplacent selon l’unité de navigation.</li>
 <li>La vitesse de lecture. Faites glisser vers le haut ou vers le bas pour modifier la vitesse de lecture de Paperback.</li>
 </ul>
-<p>Vous pouvez également faire glisser vers le haut ou vers le bas sur le bouton Jouer pour vous déplacer selon l’unité de navigation, sans avoir à atteindre les boutons Précédent et Suivant. Si c’est tout ce que vous utilisez, le paramètre Masquer les boutons Précédent et Suivant les retire du chemin de votre lecteur d’écran. Le paramètre Le balayage vers le haut avance détermine la direction du balayage.</p>
+<p>Vous pouvez également faire glisser vers le haut ou vers le bas sur le bouton de lecture pour vous déplacer selon l’unité de navigation, sans avoir à atteindre les boutons précédent et suivant. Si c’est tout ce que vous utilisez, le paramètre Masquer les boutons précédent et suivant les retire du chemin de votre lecteur d’écran. Le paramètre Le balayage vers le haut avance détermine la direction du balayage.</p>
 <h3 id="signets-et-notes">Signets et notes</h3>
 <p>Le bouton Signet en haut de l’écran marque votre place. Appuyez dessus pour ajouter un signet au paragraphe où vous êtes, et appuyez de nouveau pour retirer le signet. Votre lecteur d’écran dit Selected quand le paragraphe en a déjà un. Retirer un signet qui a une note demande d’abord une confirmation.</p>
 <ul>
@@ -402,20 +402,20 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Table des matières :</strong> les chapitres du livre, ouverts à celui que vous lisez. Sélectionnez-en un pour y accéder directement. Les entrées ayant des chapitres sous elles peuvent être développées et réduites à l’aide des actions du lecteur d’écran.</li>
 <li><strong>Signets :</strong> vos signets et notes dans ce document, décrits ci-dessus.</li>
 <li><strong>Éléments :</strong> une liste des titres ou des liens du document. Basculez entre les deux à l’aide du sélecteur Type sur iOS, ou des onglets sur Android, puis sélectionnez-en un pour y accéder.</li>
-<li><strong>Rechercher :</strong> tapez ce que vous recherchez, ou sélectionnez une recherche antérieure dans l’Historique des recherches, et choisissez si vous voulez respecter la casse, ne chercher que des mots entiers, ou utiliser une expression régulière. Rechercher le précédent et Rechercher le suivant accèdent à une correspondance et indiquent où elle se trouve, et Rechercher reste ouvert pour que vous puissiez continuer. En mode de lecture à voix haute, Rechercher apparaît aussi comme une unité de navigation sur la barre de lecture, vous permettant de parcourir les correspondances à partir de là aussi. <strong>Stop reading after search matches</strong> dans Paramètres sous Synthèse vocale est activée par défaut et s’arrête après la lecture du paragraphe contenant une correspondance. Désactivez-la pour continuer à lire à partir de la correspondance tandis que les contrôles précédent et suivant de la barre de lecture naviguent toujours par Rechercher.</li>
+<li><strong>Rechercher :</strong> tapez ce que vous recherchez, ou sélectionnez une recherche antérieure dans l’Historique de recherche, et choisissez si vous voulez respecter la casse, ne chercher que des mots entiers, ou utiliser une expression régulière. Rechercher le précédent et Rechercher le suivant accèdent à une correspondance et indiquent où elle se trouve, et Rechercher reste ouvert pour que vous puissiez continuer. En mode de lecture à voix haute, Rechercher apparaît aussi comme une unité de navigation sur la barre de lecture, vous permettant de parcourir les correspondances à partir de là aussi. <strong>Stop reading after search matches</strong> dans Paramètres sous Synthèse vocale est activée par défaut et s’arrête après la lecture du paragraphe contenant une correspondance. Désactivez-la pour continuer à lire à partir de la correspondance tandis que les contrôles précédent et suivant de la barre de lecture naviguent toujours par Rechercher.</li>
 <li><strong>Aller à :</strong> accédez à une ligne, une page, ou un pourcentage dans le document. Choisissez lequel avec le sélecteur Mode.</li>
 <li><strong>Documents récents :</strong> chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d’écran : Retirer l’enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.</li>
+<li><strong>Fermer tout :</strong> ferme tous les documents ouverts.</li>
 <li><strong>Nombre de mots :</strong> le nombre de mots dans le document.</li>
-<li><strong>Informations du document :</strong> le titre, l’auteur, le nom du fichier, votre progression dans le document, et le nombre de mots, de lignes et de caractères. Pour un livre audio, il affiche aussi le nombre de fichiers qu’il contient et, quand Paperback peut le déterminer, la durée totale et moyenne de leur lecture.</li>
+<li><strong>Informations sur le document :</strong> le titre, l’auteur, le nom du fichier, votre progression dans le document, et le nombre de mots, de lignes et de caractères. Pour un livre audio, il affiche aussi le nombre de fichiers qu’il contient et, quand Paperback peut le déterminer, la durée totale et moyenne de leur lecture.</li>
 <li><strong>Exporter :</strong> enregistre le document en texte brut, HTML, ou Markdown.</li>
-<li><strong>Minuteur de veille :</strong> arrête la lecture après 5, 10, 15, 30, 45, ou 60 minutes, ou un délai de votre choix. Ouvrez-le à nouveau pendant qu’il s’exécute pour voir le temps restant, ou pour l’annuler.</li>
+<li><strong>Minuterie de veille :</strong> arrête la lecture après 5, 10, 15, 30, 45, ou 60 minutes, ou un délai de votre choix. Ouvrez-la à nouveau pendant qu’elle s’exécute pour voir le temps restant, ou pour l’annuler.</li>
 <li><strong>Aide :</strong> ouvre ce fichier readme.</li>
 <li><strong>Paramètres :</strong>
 <ul>
-<li><strong>Synthèse vocale :</strong> la voix, la vitesse de parole et la hauteur, un bouton Lire l’échantillon pour les entendre, et la pause entre les paragraphes. Android vous permet aussi de choisir le moteur de synthèse vocale. Sur iOS, c’est aussi ici que se trouve le dictionnaire de parole : des règles qui modifient la façon dont les mots sont prononcés, pour chaque voix ou seulement certaines.</li>
+<li><strong>Synthèse vocale :</strong> la voix, la vitesse de parole et la hauteur, un bouton Lire un échantillon pour les entendre, et la pause entre les paragraphes. Android vous permet aussi de choisir le moteur de synthèse vocale. Sur iOS, c’est aussi ici que se trouve le dictionnaire de parole : des règles qui modifient la façon dont les mots sont prononcés, pour chaque voix ou seulement certaines.</li>
 <li><strong>Lisibilité :</strong> taille du texte, interligne, espacement des paragraphes, alignement, et texte à contraste élevé. iOS a aussi l’apparence claire et sombre.</li>
-<li><strong>Comportement :</strong> si vous voulez rouvrir vos documents au démarrage de l’application, dans quelle direction un balayage sur le bouton de lecture se déplace, et si vous voulez masquer les boutons précédent et suivant. Android a aussi le navigateur de fichiers dans l’application ici.
-</document></li>
+<li><strong>Comportement :</strong> si vous voulez rouvrir vos documents au démarrage de l’application, dans quelle direction un balayage sur le bouton de lecture se déplace, et si vous voulez masquer les boutons précédent et suivant. Android a aussi le navigateur de fichiers dans l’application ici.</li>
 </ul>
 </li>
 </ul>
@@ -639,8 +639,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Les formules MathML dans les fichiers EPUB et HTML sont rendues en AsciiMath via MathCAT. Utilisez <code>M</code> ou <code>Maj+M</code> pour naviguer dans les formules, puis <code>Entrée</code> ou <code>Espace</code> pour ouvrir le MathML original dans Affichage des formules.</li>
 <li>Un bouton Trouver tout dans la boîte de dialogue Rechercher, répertoriant chaque ligne contenant une correspondance pour que vous puissiez accéder directement à celle que vous voulez.</li>
 <li>Vues Tableaux, Listes et Pages dans la liste des éléments (<code>F7</code>).</li>
-<li>Aller à la ligne, Aller à la page et Aller au pourcentage acceptent maintenant <code>+n</code> et <code>-n</code> pour vous déplacer relativement à votre position actuelle.</li>
-<li>Les livres EPUB, MOBI et CHM sans titres propres obtiennent maintenant la navigation par titres à partir de leur table des matières.</li>
+<li>Aller à la ligne, Aller à la page et Aller au pourcentage acceptent maintenant <code>+n</code> et <code>-n</code> pour se déplacer par rapport à votre position actuelle.</li>
+<li>Les livres EPUB, MOBI et CHM sans titres propres bénéficient maintenant de la navigation par titres à partir de leur table des matières.</li>
 <li>Les livres KF8 (AZW3) supportent maintenant la navigation par sections.</li>
 <li>Les pages EPUB qui ne sont que des images affichent maintenant une ligne pour celles-ci, pour que vous puissiez les atteindre au lieu de les sauter directement.</li>
 </ul>
@@ -663,7 +663,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h5 id="vue-web">Vue web</h5>
 <ul>
-<li>N’importe quel document peut maintenant être ouvert en Vue web, pas seulement EPUB, HTML et Markdown.</li>
+<li>N’importe quel document peut maintenant être ouvert dans la vue web, pas seulement EPUB, HTML et Markdown.</li>
 </ul>
 <h5 id="lisibilité">Lisibilité</h5>
 <ul>
@@ -694,11 +694,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><code>Alt+Left</code> revient maintenant à l’endroit d’où vous avez sauté, plutôt qu’à une position plus ancienne.</li>
 <li>Les sons des signets ne se jouent maintenant que lorsque vous vous déplacez sur un signet, et non lorsque vous atterrissez sur la ligne où il se trouve.</li>
-<li>Fermer la table des matières, la liste des éléments et les dialogues Aller à vous amène maintenant directement à la ligne sur laquelle vous atterrissez, plutôt que de vous faire subir la lecture de la fenêtre par le lecteur d’écran.</li>
-<li>Aller à la ligne, Aller à la page et Aller au pourcentage refusent maintenant les nombres en dehors du document au lieu de vous amener silencieusement ailleurs.</li>
+<li>La fermeture de la table des matières, de la liste des éléments et des boîtes de dialogue Aller à vous place maintenant directement sur la ligne atteinte, au lieu de vous faire attendre que le lecteur d’écran relise la fenêtre.</li>
+<li>Aller à la ligne, Aller à la page et Aller au pourcentage refusent maintenant les nombres situés en dehors du document au lieu d’aller discrètement ailleurs.</li>
 <li>NVDA ne coupe plus l’annonce lorsqu’un document n’a pas de pages.</li>
 <li>Appuyer sur OK dans la table des matières sans vous déplacer va maintenant à l’entrée déjà sélectionnée.</li>
-<li>La table des matières, la liste des éléments et la liste des signets ne gèlent ni ne ralentissent plus sur les livres comportant des milliers d’entrées.</li>
+<li>La table des matières, la liste des éléments et la liste des signets ne ralentissent ni ne se figent plus sur les livres comportant des milliers d’entrées.</li>
 <li>Les flèches Haut et Bas mémorisent maintenant leur colonne par document, au lieu de la conserver lorsque vous changez d’onglet.</li>
 </ul>
 <h5 id="audio-books">Audio Books</h5>
@@ -742,9 +742,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h4 id="ios-et-android-3">iOS et Android</h4>
 <p>Les applications iOS et Android ouvrent tous les formats que la version bureau supporte, et incluent :</p>
 <ul>
-<li>Lecture à voix haute, avec un choix de voix, de débit et de hauteur, un contrôle de débit vocal directement sur la barre de lecture, et une pause optionnelle entre paragraphes.</li>
-<li>Lecture de livres audio DAISY, M4B et MP3, qui continue en arrière-plan et depuis l’écran de verrouillage.</li>
-<li>Navigation par titres, pages, liens, tableaux, listes et plus depuis la barre de lecture, plus la table des matières et Rechercher.</li>
+<li>Lecture à voix haute, avec le choix de la voix, de la vitesse et de la hauteur ; un contrôle de la vitesse de parole directement sur la barre de lecture ; et une pause facultative entre les paragraphes.</li>
+<li>Lecture des livres audio DAISY, M4B et MP3, qui continue en arrière-plan et depuis l’écran de verrouillage.</li>
+<li>Navigation par titres, pages, liens, tableaux, listes et plus encore depuis la barre de lecture, ainsi que la table des matières et Rechercher.</li>
 <li>Un minuteur de sommeil, un nombre de mots et un export de document, plus un dictionnaire de parole sur iOS. Sur iOS, l’export se fait par la feuille de partage, donc un livre peut aller vers une autre application ou vers Fichiers, dans un autre format ou exactement tel qu’il est.</li>
 <li>Options de taille du texte, d’espacement et de texte à contraste élevé.</li>
 <li>Raccourcis clavier qui correspondent à la version bureau.</li>
@@ -769,7 +769,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Les sons des signets et des notes sont maintenant lus sur macOS.</li>
 <li>Les livres DAISY lisent maintenant leur audio sur macOS, au lieu de s’ouvrir et de suivre leur chronologie en silence.</li>
-<li>Correction des guillemets courbes, des tirets longs et des caractères similaires disparaissant des documents RTF, fusionnant les mots environnants.</li>
+<li>Correction des guillemets courbes, des tirets cadratins et des caractères similaires qui disparaissaient des documents RTF, collant les mots voisins entre eux.</li>
 <li>Correction des images RTF qui divulguaient leurs données brutes dans le document sous forme de texte brouillé.</li>
 <li>Correction du sous-menu Documents récents conservant des entrées obsolètes jusqu’à ce que quelque chose d’autre ne le reconstruise.</li>
 <li>Les accélérateurs clavier sont de retour dans chaque traduction, les menus russes ont à nouveau un accès au clavier.</li>
@@ -956,9 +956,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="version-085">Version 0.8.5</h3>
 <ul>
 <li>Ajout de la prise en charge des pages pour les livres epub.</li>
-<li>Ajout de la prise en charge des documents Microsoft Office chiffrés. Actuellement, Word hérité, Word moderne et Powerpoint moderne sont pris en charge, avec Powerpoint hérité prévu pour l’avenir.</li>
+<li>Ajout de la prise en charge des documents Microsoft Office chiffrés. Actuellement, Word ancien, Word moderne et PowerPoint moderne sont pris en charge, PowerPoint ancien étant prévu pour l’avenir.</li>
 <li>Ajout de la prise en charge des documents Microsoft Word hérités !</li>
-<li>Ajout de la prise en charge des présentations Powerpoint héritées !</li>
+<li>Ajout de la prise en charge des présentations PowerPoint anciennes !</li>
 <li>Ajout de la prise en charge des livres mobi et AZW3 !</li>
 <li>Ajout de la prise en charge des fichiers PDF balisés !</li>
 <li>Ajout du raccourci Ctrl+Q pour quitter l’application.</li>

@@ -208,7 +208,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="escaneando-desde-el-alimentador-automático-de-documentos">Escaneando desde el alimentador automático de documentos</h3>
 <p>Cargue las páginas y seleccione Escanear. Paperback las escanea todas, anuncia la primera página mientras se lee su texto y luego dice cuántas páginas tiene cada pocos segundos, para que la síntesis de voz no se quede atrás del alimentador. Todas las páginas se conservan; una sin nada en ella se anota como vacía, ya que podría estar boca abajo. Cuando el alimentador está vacío le dice cuántas páginas escaneó, seguido de cualquier cosa que haya notado sobre páginas particulares (giradas, vacías, no alineadas). Para escanear más páginas en el mismo documento, cárguelas y presione Intro; presione Escape para terminar. Si presiona Escape mientras el alimentador aún está escaneando, Paperback pregunta antes de detenerlo.</p>
 <p>Alimentador de documentos, ambos lados, escanea el frente y el reverso de cada hoja y conserva ambos.</p>
-<p>Si marca Omitir páginas en blanco, Paperback deja fuera las páginas o lados en blanco, de modo que un montón impreso en un lado aparece solo como sus páginas impresas, y con ambos lados, de la manera que lo cargó. Una página cuenta como en blanco si no tiene tinta en ella, o si su única tinta es transparencia del otro lado del papel delgado. Una página con tinta que OCR no puede leer, como una foto, escritura a mano, una tabla de figuras o un idioma para el que OCR no está configurado, se conserva y se anota como sin texto encontrado. La opción está desactivada de forma predeterminada, ya que una página con solo una firma tenue podría seguir viéndose en blanco. Con ella activada, al final Paperback resume, por ejemplo “5 hojas, 7 páginas, 3 lados en blanco omitidos.” Si varias páginas seguidas tienen tinta pero sin texto legible, Paperback menciona que el idioma de OCR podría no coincidir con el documento.</p>
+<p>Si marcas Omitir páginas en blanco, Paperback deja fuera las páginas o lados en blanco, de modo que un montón impreso por una sola cara aparece solo con sus páginas impresas, y con ambos lados, sin importar cómo lo hayas cargado. Una página cuenta como en blanco si no tiene tinta, o si su única tinta es transparencia del otro lado de un papel delgado. Una página con tinta que OCR no puede leer, como una foto, escritura a mano, una tabla de cifras o un idioma para el que OCR no está configurado, se conserva y se anota como sin texto encontrado. La opción está desactivada de forma predeterminada, ya que una página con solo una firma tenue podría seguir viéndose en blanco. Con ella activada, al final Paperback resume, por ejemplo “5 hojas, 7 páginas, 3 lados en blanco omitidos.” Si varias páginas seguidas tienen tinta pero no texto legible, Paperback menciona que el idioma de OCR podría no coincidir con el documento.</p>
 <p>El documento se abre después de que se haya leído la primera página, y las páginas posteriores aparecen en él a medida que se leen, para que pueda ver lo que hay mientras se escanean las demás. Mientras la ventana Escaneando está abierta, el documento se pone al día cada segundo aproximadamente; después de cerrarla, las páginas que aún se están leyendo se agregan una vez que todas estén terminadas, para que el texto bajo su cursor no cambie mientras lee, y Paperback le dice el recuento final de páginas entonces. Hasta ese momento no puede guardar ni cerrar el escaneo, y salir pregunta primero, ya que las últimas páginas se perderían.</p>
 <p>Si una página no se puede guardar, por ejemplo porque el disco está lleno, Paperback detiene el escaneo y lo dice; las páginas anteriores están seguras.</p>
 <h3 id="cuando-una-página-requiere-atención">Cuando una página requiere atención</h3>
@@ -316,7 +316,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="menú-audio">Menú Audio</h3>
 <ul>
 <li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, es decir, la tecla Control física, ya que Cmd+Space abre Spotlight): Reproducir/pausar narración de audio.</li>
-<li><code>Ctrl+J</code>: Ir a un tiempo en la grabación. Escríbelo como <code>1:23:45</code>, <code>23:45</code> o <code>45</code> segundos, o pon <code>+</code> o <code>-</code> al frente para moverte desde donde estás, p. ej. <code>+5:00</code>. El diálogo muestra qué tan lejos estás y cuánto dura el libro.</li>
+<li><code>Ctrl+J</code>: Ir a un tiempo en la grabación. Escríbelo como <code>1:23:45</code>, <code>23:45</code> o <code>45</code> segundos, o pon <code>+</code> o <code>-</code> delante para moverte desde donde estás, p. ej. <code>+5:00</code>. El diálogo muestra cuánto llevas y cuánto dura el libro.</li>
 <li><code>Shift+=</code>: Di qué tan lejos estás en este capítulo y cuánto queda, p. ej. “Capítulo 3, 4:10 de 12:00, 7:50 restante”. En un libro sin audio grabado, el porcentaje a través del capítulo y las palabras que quedan en él, p. ej. “Capítulo 3, 42%, 1850 palabras restantes”.</li>
 <li><code>'</code>: Avanzar narración de audio.</li>
 <li><code>;</code>: Retroceder narración de audio.</li>
@@ -352,7 +352,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> o <code>Space</code> en el texto del documento: Seguir un enlace o abrir una vista de tabla o fórmula en el cursor.</li>
 <li><code>Enter</code> en una página PDF escaneada: Reconocer la página con OCR.</li>
 <li><code>Enter</code> en una imagen que no sea un enlace: Mostrar el texto reconocido en la imagen, en una vista que <code>Escape</code> cierra. La imagen en sí se deja sin cambios y el texto del documento no se modifica.</li>
-<li><code>Shift+F10</code> o la tecla Menú/Aplicación en el texto del documento: Abrir el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo, y en Windows y macOS leer el texto en ella, que es cómo leer una imagen que también es un enlace.</li>
+<li><code>Shift+F10</code> o la tecla Menú/Aplicación en el texto del documento: Abrir el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo y, en Windows y macOS, leer el texto que contiene, que es la forma de leer una imagen que también es un enlace.</li>
 </ul>
 <h2 id="scribe-para-documentos">Scribe para Documentos</h2>
 <p>Scribe para Documentos es el servicio en línea de Pneuma Solutions para hacer documentos accesibles: lee páginas escaneadas y describe imágenes. En Windows y macOS, Paperback puede enviarle un documento y leer lo que devuelve. Necesita una cuenta de Scribe, y cada conversión usa una de sus páginas de Scribe por cada página del documento.</p>
@@ -405,6 +405,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Buscar:</strong> escribe qué buscar, o elige una búsqueda anterior en el Historial de búsquedas, y elige si deseas coincidir mayúsculas y minúsculas, coincidir solo palabras completas, o usar una expresión regular. Buscar anterior y Buscar siguiente saltan a una coincidencia y dicen dónde aterrizó, y Buscar permanece abierto para que puedas continuar. En modo de lectura en voz alta, Buscar también aparece como una unidad de navegación en la barra de lectura, para que puedas recorrer las coincidencias desde allí también. <strong>Dejar de leer después de coincidencias de búsqueda</strong> en Configuración bajo Síntesis de voz está activado por defecto y se detiene después de leer el párrafo que contiene una coincidencia. Desactívalo para continuar leyendo desde la coincidencia mientras los controles anterior y siguiente de la barra de lectura todavía navegan por Buscar.</li>
 <li><strong>Ir a:</strong> salta a una línea, una página, o un porcentaje a través del documento. Elige cuál con el selector de Modo.</li>
 <li><strong>Documentos recientes:</strong> cada documento que has abierto, cada uno marcado como actualmente abierto, cerrado, o archivo faltante. Cada uno tiene dos acciones del lector de pantalla: Eliminar lo quita de la lista, y Localizar te permite encontrar un documento cuyo archivo se ha movido. Borrar documentos recientes vacía la lista sin eliminar ningún documento.</li>
+<li><strong>Cerrar todo:</strong> cierra todos los documentos abiertos.</li>
 <li><strong>Recuento de palabras:</strong> el número de palabras en el documento.</li>
 <li><strong>Información del Documento:</strong> el título, el autor, el nombre del archivo, qué tan lejos estás en el documento, y los recuentos de palabras, líneas y caracteres. Para un audiolibro, también muestra cuántos archivos tiene y, cuando Paperback puede determinarlo, cuánto tiempo se ejecutan en total y en promedio.</li>
 <li><strong>Exportar:</strong> guarda el documento como texto sin formato, HTML, o Markdown.</li>
@@ -638,8 +639,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Las fórmulas MathML en EPUB y HTML se renderizan como AsciiMath utilizando MathCAT. Utiliza <code>M</code> o <code>Shift+M</code> para navegar por fórmulas, luego <code>Enter</code> o <code>Space</code> para abrir el MathML original en Vista de fórmula.</li>
 <li>Un botón Buscar todo en el diálogo Buscar, que enumera cada línea con una coincidencia para que puedas saltar directamente a la que desees.</li>
 <li>Vistas de Tablas, Listas y Páginas en la lista de elementos (<code>F7</code>).</li>
-<li>Ir a Línea, Ir a Página e Ir a Porcentaje ahora aceptan <code>+n</code> y <code>-n</code> para moverte relativamente desde donde estás.</li>
-<li>Los libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación de encabezados de su tabla de contenidos.</li>
+<li>Ir a la línea, Ir a la página e Ir al porcentaje ahora aceptan <code>+n</code> y <code>-n</code> para moverte en relación con donde estás.</li>
+<li>Los libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación por encabezados a partir de su tabla de contenidos.</li>
 <li>Los libros KF8 (AZW3) ahora admiten navegación por secciones.</li>
 <li>Las páginas EPUB que son solo una imagen ahora muestran una línea para ella, para que puedas aterrizar en ellas en lugar de saltarlas directamente.</li>
 </ul>
@@ -693,11 +694,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><code>Alt+Left</code> ahora vuelve a donde saltaste, en lugar de ir a una posición anterior.</li>
 <li>Los sonidos de marcapáginas ahora solo se reproducen cuando te mueves sobre un marcador, no cuando llegas a la línea en la que está.</li>
-<li>Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir a ahora te lleva directamente a la línea en la que aterrizas, en lugar de hacer que escuches de nuevo la lectura de la ventana del lector de pantalla.</li>
-<li>Ir a la línea, Ir a la página e Ir a porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.</li>
+<li>Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir a ahora te lleva directamente a la línea en la que llegas, en lugar de hacerte esperar a que el lector de pantalla vuelva a leer la ventana.</li>
+<li>Ir a la línea, Ir a la página e Ir al porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.</li>
 <li>NVDA ya no corta el anuncio cuando un documento no tiene páginas.</li>
 <li>Presionar Aceptar en la tabla de contenidos sin moverte ahora va a la entrada que ya estaba seleccionada.</li>
-<li>La tabla de contenidos, la lista de elementos y la lista de marcapáginas ya no se ralentizan ni se cuelgan en libros con miles de entradas.</li>
+<li>La tabla de contenidos, la lista de elementos y la lista de marcadores ya no se ralentizan ni se bloquean en libros con miles de entradas.</li>
 <li>Las flechas Arriba y Abajo ahora recuerdan su columna por documento, en lugar de mantenerla cuando cambias de pestañas.</li>
 </ul>
 <h5 id="libros-de-audio-1">Libros de Audio</h5>
@@ -741,8 +742,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h4 id="ios-y-android-3">iOS y Android</h4>
 <p>Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión de escritorio, e incluyen:</p>
 <ul>
-<li>Lectura en voz alta, con tu elección de voz, velocidad y tono, un control de velocidad de voz justo en la barra de lectura, y una pausa opcional entre párrafos.</li>
-<li>Reproducción de audiolibros DAISY, M4B y MP3, que continúa funcionando en segundo plano y desde la pantalla de bloqueo.</li>
+<li>Lectura en voz alta, con tu elección de voz, velocidad y tono; un control de velocidad del habla en la propia barra de lectura; y una pausa opcional entre párrafos.</li>
+<li>Reproducción de audiolibros DAISY, M4B y MP3, que continúa en segundo plano y desde la pantalla de bloqueo.</li>
 <li>Navegación por encabezados, páginas, enlaces, tablas, listas y más desde la barra de lectura, además de la tabla de contenidos y Buscar.</li>
 <li>Un temporizador de sueño, recuento de palabras y exportación de documentos, además de un diccionario de voz en iOS. En iOS, la exportación se realiza a través de la hoja de contenido compartido, por lo que un libro puede ir a otra aplicación o a Archivos, en otro formato o exactamente como está.</li>
 <li>Opciones de tamaño de texto, espaciado y texto de alto contraste.</li>
@@ -768,7 +769,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Los sonidos de marcapáginas y notas ahora se reproducen en macOS.</li>
 <li>Los libros DAISY ahora reproducen su audio en macOS, en lugar de abrirse y rastrear su cronograma en silencio.</li>
-<li>Se corrigió el problema de que las comillas rizadas, rayas emparejadas y caracteres similares desaparecieran de los documentos RTF, uniendo las palabras circundantes al hacerlo.</li>
+<li>Se corrigió que las comillas tipográficas, las rayas y caracteres similares desaparecieran de los documentos RTF, juntando las palabras circundantes al hacerlo.</li>
 <li>Se corrigió el problema de que las imágenes RTF filtraran sus datos sin procesar en el documento como texto desordenado.</li>
 <li>Se corrigió el problema de que el submenú Documentos recientes conservara entradas obsoletas hasta que algo más sucediera para reconstruirlo.</li>
 <li>Los aceleradores de teclado vuelven a estar en cada traducción, así que los menús del ruso tienen acceso por teclado de nuevo.</li>
@@ -955,9 +956,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="versión-085">Versión 0.8.5</h3>
 <ul>
 <li>Se añadió compatibilidad con páginas en libros epub.</li>
-<li>Se añadió compatibilidad con documentos cifrados de Microsoft Office. Actualmente se admiten Word heredado, Word moderno y Powerpoint moderno, con Powerpoint heredado planeado para el futuro.</li>
+<li>Se añadió compatibilidad con documentos cifrados de Microsoft Office. Actualmente se admiten Word heredado, Word moderno y PowerPoint moderno, con PowerPoint heredado planeado para el futuro.</li>
 <li>¡Se añadió compatibilidad con documentos de Microsoft Word heredados!</li>
-<li>¡Se añadió compatibilidad con presentaciones de Powerpoint heredadas!</li>
+<li>¡Se añadió compatibilidad con presentaciones de PowerPoint heredadas!</li>
 <li>¡Se añadió compatibilidad con libros mobi y AZW3!</li>
 <li>¡Se añadió compatibilidad con archivos PDF etiquetados!</li>
 <li>Se añadió el atajo <code>Ctrl+Q</code> para salir de la aplicación.</li>
