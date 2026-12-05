@@ -71,6 +71,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#additional-document-view-keys">Additional document-view keys</a></li>
 </ul>
 </li>
+<li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-and-android">iOS and Android</a><ul>
 <li><a href="#opening-documents">Opening documents</a></li>
 <li><a href="#reading-and-listening">Reading and listening</a></li>
@@ -146,6 +147,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Every keyboard shortcut can be changed.</li>
 <li>Opens documents straight from http and https links, and downloads them again when you reopen them or press <code>F5</code>, keeping your reading position and bookmarks. When restoring the documents you had open, it downloads again the ones from links that were 2 MB or smaller.</li>
 <li>Comes with <code>pb</code>, a command line tool that converts any supported document to HTML, Markdown, or plain text. It takes as many documents as you give it, expands <code>*.pdf</code> and the like itself so the same command line works on Windows, and can write one file per document into a folder, converting several at once (<code>--jobs</code> sets how many). It can also read a list of documents from a file or from stdin with <code>--files-from</code>, and convert documents straight from http and https links.</li>
+<li>Converts documents with Scribe for Documents, Pneuma Solutions’ accessibility service, on Windows and macOS, and reads the result as it arrives.</li>
 </ul>
 <h2 id="screen-reader-compatibility">Screen Reader Compatibility</h2>
 <p>Paperback works well with all major screen readers. There are, however, two known issues for JAWS users.</p>
@@ -352,6 +354,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> on a picture that is not a link: Show the text recognized in the picture, in a view <code>Escape</code> closes. The picture itself is left alone, and the document’s text is not changed.</li>
 <li><code>Shift+F10</code> or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2 or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.</li>
 </ul>
+<h2 id="scribe-for-documents">Scribe for Documents</h2>
+<p>Scribe for Documents is Pneuma Solutions’ online service for making documents accessible: it reads scanned pages and describes pictures. On Windows and macOS, Paperback can send it a document and read what comes back. You need a Scribe account, and converting uses one of your Scribe pages for each page of the document.</p>
+<ul>
+<li><strong>Signing in:</strong> on the Scribe tab of Settings, Sign In opens your browser. Sign in there, then come back to Paperback. The tab then shows your account and how many pages you have left, and Manage Account opens your account on the Scribe website. Paperback keeps the sign-in in Credential Manager on Windows and in the Keychain on macOS, and Sign Out forgets it.</li>
+<li><strong>Conversion defaults:</strong> the Scribe tab also sets your account’s defaults for new conversions: the language and dialect, the voice, its gender and speaking rate, and the braille table and cells per line. The Scribe website and apps share these defaults. They’re saved when you choose OK.</li>
+<li><strong>Services &gt; Scribe &gt; Convert Document</strong> converts the open document, or another one you choose. Before it starts, Paperback says how many pages it will use and how many you have left. If you don’t have enough, Scribe converts a free preview of the first pages. The conversion fills in as Scribe sends the pages, so you can start reading before it’s done. A conversion of the open document appears in that document’s tab.</li>
+<li><strong>Services &gt; Scribe &gt; My Documents</strong> lists the documents in your Scribe account, to open one again or move it to the trash. Scribe deletes a document in the trash for good after 7 days.</li>
+</ul>
+<p>Paperback keeps no copy of a conversion: it stays in your Scribe account.</p>
 <h2 id="ios-and-android">iOS and Android</h2>
 <p>The iOS and Android apps use the same reading engine as the desktop, so they open the same formats and remember your place the same way. They are built to be used with VoiceOver on iOS and TalkBack on Android.</p>
 <h3 id="opening-documents">Opening documents</h3>
