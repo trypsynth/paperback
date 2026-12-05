@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fc484b48396b5aed; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,0271933f,9cb3862e,9cb7f76f,77b4e1b6,d3762a01,e9860ee8,e9ff4922); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
 
 # Paperback - versión 1.1
 
@@ -108,7 +108,7 @@ Cargue las páginas y seleccione Escanear. Paperback las escanea todas, anuncia 
 
 Alimentador de documentos, ambos lados, escanea el frente y el reverso de cada hoja y conserva ambos.
 
-Si marca Omitir páginas en blanco, Paperback deja fuera las páginas o lados en blanco, de modo que un montón impreso en un lado aparece solo como sus páginas impresas, y con ambos lados, de la manera que lo cargó. Una página cuenta como en blanco si no tiene tinta en ella, o si su única tinta es transparencia del otro lado del papel delgado. Una página con tinta que OCR no puede leer, como una foto, escritura a mano, una tabla de figuras o un idioma para el que OCR no está configurado, se conserva y se anota como sin texto encontrado. La opción está desactivada de forma predeterminada, ya que una página con solo una firma tenue podría seguir viéndose en blanco. Con ella activada, al final Paperback resume, por ejemplo "5 hojas, 7 páginas, 3 lados en blanco omitidos." Si varias páginas seguidas tienen tinta pero sin texto legible, Paperback menciona que el idioma de OCR podría no coincidir con el documento.
+Si marcas Omitir páginas en blanco, Paperback deja fuera las páginas o lados en blanco, de modo que un montón impreso por una sola cara aparece solo con sus páginas impresas, y con ambos lados, sin importar cómo lo hayas cargado. Una página cuenta como en blanco si no tiene tinta, o si su única tinta es transparencia del otro lado de un papel delgado. Una página con tinta que OCR no puede leer, como una foto, escritura a mano, una tabla de cifras o un idioma para el que OCR no está configurado, se conserva y se anota como sin texto encontrado. La opción está desactivada de forma predeterminada, ya que una página con solo una firma tenue podría seguir viéndose en blanco. Con ella activada, al final Paperback resume, por ejemplo "5 hojas, 7 páginas, 3 lados en blanco omitidos." Si varias páginas seguidas tienen tinta pero no texto legible, Paperback menciona que el idioma de OCR podría no coincidir con el documento.
 
 El documento se abre después de que se haya leído la primera página, y las páginas posteriores aparecen en él a medida que se leen, para que pueda ver lo que hay mientras se escanean las demás. Mientras la ventana Escaneando está abierta, el documento se pone al día cada segundo aproximadamente; después de cerrarla, las páginas que aún se están leyendo se agregan una vez que todas estén terminadas, para que el texto bajo su cursor no cambie mientras lee, y Paperback le dice el recuento final de páginas entonces. Hasta ese momento no puede guardar ni cerrar el escaneo, y salir pregunta primero, ya que las últimas páginas se perderían.
 
@@ -230,7 +230,7 @@ Los atajos de puntuación se nombran según las teclas de un teclado estadounide
 ### Menú Audio
 
 * `Ctrl+Space` (macOS: `Control+Space`, es decir, la tecla Control física, ya que Cmd+Space abre Spotlight): Reproducir/pausar narración de audio.
-* `Ctrl+J`: Ir a un tiempo en la grabación. Escríbelo como `1:23:45`, `23:45` o `45` segundos, o pon `+` o `-` al frente para moverte desde donde estás, p. ej. `+5:00`. El diálogo muestra qué tan lejos estás y cuánto dura el libro.
+* `Ctrl+J`: Ir a un tiempo en la grabación. Escríbelo como `1:23:45`, `23:45` o `45` segundos, o pon `+` o `-` delante para moverte desde donde estás, p. ej. `+5:00`. El diálogo muestra cuánto llevas y cuánto dura el libro.
 * `Shift+=`: Di qué tan lejos estás en este capítulo y cuánto queda, p. ej. "Capítulo 3, 4:10 de 12:00, 7:50 restante". En un libro sin audio grabado, el porcentaje a través del capítulo y las palabras que quedan en él, p. ej. "Capítulo 3, 42%, 1850 palabras restantes".
 * `'`: Avanzar narración de audio.
 * `;`: Retroceder narración de audio.
@@ -266,7 +266,7 @@ Los atajos de puntuación se nombran según las teclas de un teclado estadounide
 * `Enter` o `Space` en el texto del documento: Seguir un enlace o abrir una vista de tabla o fórmula en el cursor.
 * `Enter` en una página PDF escaneada: Reconocer la página con OCR.
 * `Enter` en una imagen que no sea un enlace: Mostrar el texto reconocido en la imagen, en una vista que `Escape` cierra. La imagen en sí se deja sin cambios y el texto del documento no se modifica.
-* `Shift+F10` o la tecla Menú/Aplicación en el texto del documento: Abrir el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo, y en Windows y macOS leer el texto en ella, que es cómo leer una imagen que también es un enlace.
+* `Shift+F10` o la tecla Menú/Aplicación en el texto del documento: Abrir el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo y, en Windows y macOS, leer el texto que contiene, que es la forma de leer una imagen que también es un enlace.
 
 ## Scribe para Documentos
 
@@ -332,6 +332,7 @@ El menú Más opciones es donde vive todo lo demás. Algunos elementos funcionan
 * **Buscar:** escribe qué buscar, o elige una búsqueda anterior en el Historial de búsquedas, y elige si deseas coincidir mayúsculas y minúsculas, coincidir solo palabras completas, o usar una expresión regular. Buscar anterior y Buscar siguiente saltan a una coincidencia y dicen dónde aterrizó, y Buscar permanece abierto para que puedas continuar. En modo de lectura en voz alta, Buscar también aparece como una unidad de navegación en la barra de lectura, para que puedas recorrer las coincidencias desde allí también. **Dejar de leer después de coincidencias de búsqueda** en Configuración bajo Síntesis de voz está activado por defecto y se detiene después de leer el párrafo que contiene una coincidencia. Desactívalo para continuar leyendo desde la coincidencia mientras los controles anterior y siguiente de la barra de lectura todavía navegan por Buscar.
 * **Ir a:** salta a una línea, una página, o un porcentaje a través del documento. Elige cuál con el selector de Modo.
 * **Documentos recientes:** cada documento que has abierto, cada uno marcado como actualmente abierto, cerrado, o archivo faltante. Cada uno tiene dos acciones del lector de pantalla: Eliminar lo quita de la lista, y Localizar te permite encontrar un documento cuyo archivo se ha movido. Borrar documentos recientes vacía la lista sin eliminar ningún documento.
+* **Cerrar todo:** cierra todos los documentos abiertos.
 * **Recuento de palabras:** el número de palabras en el documento.
 * **Información del Documento:** el título, el autor, el nombre del archivo, qué tan lejos estás en el documento, y los recuentos de palabras, líneas y caracteres. Para un audiolibro, también muestra cuántos archivos tiene y, cuando Paperback puede determinarlo, cuánto tiempo se ejecutan en total y en promedio.
 * **Exportar:** guarda el documento como texto sin formato, HTML, o Markdown.
@@ -408,7 +409,7 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 #### Añadido
 
 ##### Escaneando
-* Archivo > Escanear documento escanea papel desde un escáner de alimentación automática o de cristal plano, uno o ambos lados, a través del soporte de escaneo propio del sistema, incluidos escáneres de red. Paperback anuncia cada paso en voz alta, lee todas las páginas con OCR a medida que llegan, gira las páginas que se insertaron al revés o de lado, y abre el escaneo como un documento que puedes leer, buscar y exportar.
+* Archivo > Escanear documento escanea papel desde un escáner de cristal o con alimentador de documentos, por una cara o por ambas, a través del soporte de escaneo propio del sistema, incluidos los escáneres de red. Paperback anuncia cada paso en voz alta, lee todas las páginas con OCR a medida que llegan, gira las páginas que se insertaron al revés o de lado, y abre el escaneo como un documento que puedes leer, buscar y exportar.
 * Escanear de nuevo reemplaza una página que salió mal, los lados en blanco se pueden omitir en escaneos de dos caras, y Guardar escaneo como mantiene el escaneo, con su texto, donde elijas. Un escaneo interrumpido por un fallo se recupera hasta su última página completa.
 
 ##### Leer en voz alta
@@ -458,6 +459,7 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 ##### iOS y Android
 * Ir a tiene un modo Tiempo para libros de audio, con `Cmd+J` en un teclado iPad, y la pantalla de reproducción muestra cuánto tiempo lleva y cuánto dura el libro.
 * Cada libro recuerda su unidad de navegación.
+* Cerrar todo, en el menú Más opciones, cierra todos los documentos abiertos.
 * Marcapáginas y notas, desde un botón en la barra superior del lector: mantenlo pulsado, o usa las acciones del lector de pantalla, para añadir una nota o abrir la lista de Marcadores. Son los mismos marcapáginas que guarda el escritorio, así que viajan en archivos `.paperback`, y las teclas de marcapáginas del escritorio funcionan con un teclado.
 * Al pulsar el progreso debajo de la barra de lectura en voz alta, se cambia al del capítulo: su nombre, porcentaje y palabras restantes, o sus tiempos en un libro de audio.
 * La configuración de Disposición de Página para PDFs leídos fuera de orden está en Configuración, y en el menú Más opciones para un documento PDF o XPS.
@@ -476,7 +478,6 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 #### Corregido
 
 ##### General
-* Leer en voz alta con una voz SAPI 5 que funciona en la página de códigos de Windows, como Mikropuhe, ya no distorsiona letras como ä y ö.
 * Los atajos de puntuación funcionan en cada disposición de teclado, coincidiendo con la posición de la tecla en un teclado estadounidense.
 * Paperback ya no se cuelga cuando un atajo con `Shift` y puntuación abre Configuración, cuando se abre un archivo que no puede leer desde la línea de comandos, o cuando los resultados de OCR, un archivo de otra copia o el temporizador de suspensión llegan mientras un diálogo está abierto.
 * Los documentos HTML y XML muy profundamente anidados ya no causan bloqueos.
@@ -664,8 +665,8 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 * Las fórmulas MathML en EPUB y HTML se renderizan como AsciiMath utilizando MathCAT. Utiliza `M` o `Shift+M` para navegar por fórmulas, luego `Enter` o `Space` para abrir el MathML original en Vista de fórmula.
 * Un botón Buscar todo en el diálogo Buscar, que enumera cada línea con una coincidencia para que puedas saltar directamente a la que desees.
 * Vistas de Tablas, Listas y Páginas en la lista de elementos (`F7`).
-* Ir a Línea, Ir a Página e Ir a Porcentaje ahora aceptan `+n` y `-n` para moverte relativamente desde donde estás.
-* Los libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación de encabezados de su tabla de contenidos.
+* Ir a la línea, Ir a la página e Ir al porcentaje ahora aceptan `+n` y `-n` para moverte en relación con donde estás.
+* Los libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación por encabezados a partir de su tabla de contenidos.
 * Los libros KF8 (AZW3) ahora admiten navegación por secciones.
 * Las páginas EPUB que son solo una imagen ahora muestran una línea para ella, para que puedas aterrizar en ellas en lugar de saltarlas directamente.
 
@@ -712,11 +713,11 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 ##### Navegación
 * `Alt+Left` ahora vuelve a donde saltaste, en lugar de ir a una posición anterior.
 * Los sonidos de marcapáginas ahora solo se reproducen cuando te mueves sobre un marcador, no cuando llegas a la línea en la que está.
-* Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir a ahora te lleva directamente a la línea en la que aterrizas, en lugar de hacer que escuches de nuevo la lectura de la ventana del lector de pantalla.
-* Ir a la línea, Ir a la página e Ir a porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.
+* Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir a ahora te lleva directamente a la línea en la que llegas, en lugar de hacerte esperar a que el lector de pantalla vuelva a leer la ventana.
+* Ir a la línea, Ir a la página e Ir al porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.
 * NVDA ya no corta el anuncio cuando un documento no tiene páginas.
 * Presionar Aceptar en la tabla de contenidos sin moverte ahora va a la entrada que ya estaba seleccionada.
-* La tabla de contenidos, la lista de elementos y la lista de marcapáginas ya no se ralentizan ni se cuelgan en libros con miles de entradas.
+* La tabla de contenidos, la lista de elementos y la lista de marcadores ya no se ralentizan ni se bloquean en libros con miles de entradas.
 * Las flechas Arriba y Abajo ahora recuerdan su columna por documento, en lugar de mantenerla cuando cambias de pestañas.
 
 ##### Libros de Audio
@@ -756,8 +757,8 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 
 Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión de escritorio, e incluyen:
 
-* Lectura en voz alta, con tu elección de voz, velocidad y tono, un control de velocidad de voz justo en la barra de lectura, y una pausa opcional entre párrafos.
-* Reproducción de audiolibros DAISY, M4B y MP3, que continúa funcionando en segundo plano y desde la pantalla de bloqueo.
+* Lectura en voz alta, con tu elección de voz, velocidad y tono; un control de velocidad del habla en la propia barra de lectura; y una pausa opcional entre párrafos.
+* Reproducción de audiolibros DAISY, M4B y MP3, que continúa en segundo plano y desde la pantalla de bloqueo.
 * Navegación por encabezados, páginas, enlaces, tablas, listas y más desde la barra de lectura, además de la tabla de contenidos y Buscar.
 * Un temporizador de sueño, recuento de palabras y exportación de documentos, además de un diccionario de voz en iOS. En iOS, la exportación se realiza a través de la hoja de contenido compartido, por lo que un libro puede ir a otra aplicación o a Archivos, en otro formato o exactamente como está.
 * Opciones de tamaño de texto, espaciado y texto de alto contraste.
@@ -781,7 +782,7 @@ Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión 
 ### Versión 0.9.1
 * Los sonidos de marcapáginas y notas ahora se reproducen en macOS.
 * Los libros DAISY ahora reproducen su audio en macOS, en lugar de abrirse y rastrear su cronograma en silencio.
-* Se corrigió el problema de que las comillas rizadas, rayas emparejadas y caracteres similares desaparecieran de los documentos RTF, uniendo las palabras circundantes al hacerlo.
+* Se corrigió que las comillas tipográficas, las rayas y caracteres similares desaparecieran de los documentos RTF, juntando las palabras circundantes al hacerlo.
 * Se corrigió el problema de que las imágenes RTF filtraran sus datos sin procesar en el documento como texto desordenado.
 * Se corrigió el problema de que el submenú Documentos recientes conservara entradas obsoletas hasta que algo más sucediera para reconstruirlo.
 * Los aceleradores de teclado vuelven a estar en cada traducción, así que los menús del ruso tienen acceso por teclado de nuevo.
@@ -938,9 +939,9 @@ Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión 
 
 ### Versión 0.8.5
 * Se añadió compatibilidad con páginas en libros epub.
-* Se añadió compatibilidad con documentos cifrados de Microsoft Office. Actualmente se admiten Word heredado, Word moderno y Powerpoint moderno, con Powerpoint heredado planeado para el futuro.
+* Se añadió compatibilidad con documentos cifrados de Microsoft Office. Actualmente se admiten Word heredado, Word moderno y PowerPoint moderno, con PowerPoint heredado planeado para el futuro.
 * ¡Se añadió compatibilidad con documentos de Microsoft Word heredados!
-* ¡Se añadió compatibilidad con presentaciones de Powerpoint heredadas!
+* ¡Se añadió compatibilidad con presentaciones de PowerPoint heredadas!
 * ¡Se añadió compatibilidad con libros mobi y AZW3!
 * ¡Se añadió compatibilidad con archivos PDF etiquetados!
 * Se añadió el atajo `Ctrl+Q` para salir de la aplicación.

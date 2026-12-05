@@ -23,12 +23,12 @@ msgstr ""
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Report a Problem"
-msgstr "Отправить отчёт о проблеме"
+msgstr "Сообщить о проблеме"
 
 #. TRANSLATORS: Asked at startup after the app crashed or was closed unexpectedly. %s is the app's name.
 #, fuzzy
 msgid "%s closed unexpectedly the last time it ran. Would you like to report the problem?"
-msgstr "%s неожиданно закрылась при последнем запуске. Хотите отправить отчёт о проблеме?"
+msgstr "Программа %s неожиданно закрылась при последнем запуске. Хотите сообщить о проблеме?"
 
 #. TRANSLATORS: Check box in the question asked after a crash, which stops the question being asked again
 #, fuzzy
@@ -38,12 +38,12 @@ msgstr "&Больше не спрашивать"
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog after a crash. %s is the app's name.
 #, fuzzy
 msgid "%s closed unexpectedly the last time it ran. Describe what you were doing when it happened."
-msgstr "%s неожиданно закрылась при последнем запуске. Опишите, что вы делали, когда это произошло."
+msgstr "Программа %s неожиданно закрылась при последнем запуске. Опишите, что вы делали, когда это произошло."
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog
 #, fuzzy
 msgid "Describe the problem, and what you were doing when it happened."
-msgstr "Опишите проблему и то, что вы делали, когда она возникла."
+msgstr "Опишите проблему и что вы делали, когда она возникла."
 
 #. TRANSLATORS: Label of the field for describing the problem in the Report a Problem dialog
 #, fuzzy
@@ -62,7 +62,7 @@ msgstr "&Включить журнал"
 #. TRANSLATORS: Explains what a problem report contains, in the Report a Problem dialog. %s is the app's name.
 #, fuzzy
 msgid "The report also includes %s's version and your operating system. Select Preview to see everything that will be sent."
-msgstr "Отчёт также содержит версию %s и вашу операционную систему. Нажмите «Предпросмотр», чтобы увидеть всё, что будет отправлено."
+msgstr "В отчёт также входят версия программы %s и ваша операционная система. Нажмите «Предпросмотр», чтобы увидеть всё, что будет отправлено."
 
 #. TRANSLATORS: Button in the Report a Problem dialog that shows the report before it is sent
 #, fuzzy
@@ -100,7 +100,7 @@ msgstr "Опишите проблему перед отправкой отчёт
 #. TRANSLATORS: Shown when a problem report breaks a limit, such as being too long. %s is the reason, in English.
 #, fuzzy
 msgid "The report can't be sent: %s"
-msgstr "Отчёт не может быть отправлен: %s"
+msgstr "Отчёт не удалось отправить: %s"
 
 #. TRANSLATORS: Message in the progress window shown while a problem report is sent
 #, fuzzy
@@ -137,10 +137,7 @@ msgid ""
 "%s\n"
 "\n"
 "Would you like to save the report to a file, so you can send it another way?"
-msgstr ""
-"%s\n"
-"\n"
-"Хотите сохранить отчёт в файл, чтобы отправить его другим способом?"
+msgstr "%s\n\nХотите сохранить отчёт в файл, чтобы отправить его другим способом?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 #, fuzzy
@@ -169,12 +166,12 @@ msgstr "Отчёт не удалось сохранить: %s"
 #. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
 #, fuzzy
 msgid "Create a &Start Menu shortcut"
-msgstr "Создать ярлык в меню &Пуск"
+msgstr "Создать ярлык в меню «&Пуск»"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
 #, fuzzy
 msgid "Make Paperback the default app for EPUB books (*.epub)"
-msgstr "Сделать Paperback приложением по умолчанию для файлов EPUB (*.epub)"
+msgstr "Сделать Paperback приложением по умолчанию для книг EPUB (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
 #, fuzzy
@@ -216,19 +213,19 @@ msgstr "Загрузка %d из %d: %s"
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 #, fuzzy
 msgid "Add the pb command-line tool to PATH"
-msgstr "Добавить инструмент командной строки pb в PATH"
+msgstr "Добавить программу командной строки pb в PATH"
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
 #. than tied to one format.
 #, fuzzy
 msgid "ZIP Archives (.zip)"
-msgstr "ZIP-архивы (.zip)"
+msgstr "Архивы ZIP (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 #, fuzzy
 msgid "OCR needs Tesseract. Install it from your package manager."
-msgstr "Для OCR требуется Tesseract. Установите его из менеджера пакетов."
+msgstr "Для OCR нужен Tesseract. Установите его из менеджера пакетов."
 
 #. TRANSLATORS: Announced when the OCR engine fails on a page
 #, fuzzy
@@ -238,32 +235,32 @@ msgstr "Ошибка распознавания."
 #. TRANSLATORS: Announced when OCR is requested on a system that has no OCR engine
 #, fuzzy
 msgid "OCR is not available on this system."
-msgstr "OCR недоступен на этой системе."
+msgstr "OCR недоступно в этой системе."
 
 #. TRANSLATORS: Announced when OCR can't run because the system has no OCR language installed
 #, fuzzy
 msgid "No OCR language is installed. Add one in your system language settings."
-msgstr "Язык OCR не установлен. Добавьте язык в параметры языка системы."
+msgstr "Не установлен язык OCR. Добавьте его в языковых настройках системы."
 
 #. TRANSLATORS: Announced on Linux when Tesseract is installed but has no language data for OCR
 #, fuzzy
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
-msgstr "Языковые данные OCR не установлены. Установите языковой пакет Tesseract из менеджера пакетов."
+msgstr "Не установлен язык OCR. Установите языковой пакет Tesseract из менеджера пакетов."
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 #, fuzzy
 msgid "Flatbed"
-msgstr "Планшет"
+msgstr "Планшетный"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
 #, fuzzy
 msgid "Document feeder, one side"
-msgstr "Автоподатчик, одна сторона"
+msgstr "Устройство подачи документов, одна сторона"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 #, fuzzy
 msgid "Document feeder, both sides"
-msgstr "Автоподатчик, обе стороны"
+msgstr "Устройство подачи документов, обе стороны"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 #, fuzzy
@@ -294,41 +291,41 @@ msgstr "Страница %d была перевёрнута; исправлен�
 #. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
 #, fuzzy
 msgid "Page %d was sideways; corrected."
-msgstr "Страница %d была повёрнута; исправлено."
+msgstr "Страница %d была повёрнута набок; исправлено."
 
 #. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
 #, fuzzy
 msgid "Some text touches the edge, so the page might not be lined up."
-msgstr "Часть текста соприкасается с краем, страница может быть смещена."
+msgstr "Часть текста касается края, поэтому страница может быть выровнена неточно."
 
 #. TRANSLATORS: Said after a scanned page on which only a few words were found
 #, fuzzy
 msgid "Only a little text was found, so the page might not be lined up."
-msgstr "Найден только небольшой текст, страница может быть смещена."
+msgstr "Найдено совсем немного текста, поэтому страница может быть выровнена неточно."
 
 #, fuzzy
 msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "Чтобы отсканировать её снова, выровняйте страницу и выберите «Переснять». Или нажмите Enter, чтобы перейти на следующую страницу."
+msgstr "Чтобы отсканировать её снова, выровняйте её и выберите «Повторить сканирование». Иначе нажмите Enter, чтобы перейти к следующей странице."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
 msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "Страница %d выглядит пустой. Если она перевёрнута, переверните её и выберите «Переснять». Или выберите «Пропустить», чтобы исключить её."
+msgstr "Страница %d выглядит пустой. Если она лежит лицевой стороной вниз, переверните её и выберите «Повторить сканирование». Иначе выберите «Пропустить», чтобы не включать её."
 
 #. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
 #, fuzzy
 msgid "It looks blank; it might be face down."
-msgstr "Выглядит пустой; она может быть перевёрнута."
+msgstr "Похоже, страница пустая; возможно, она лежит лицевой стороной вниз."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
 #, fuzzy
 msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
-msgstr "Все страницы были пусты. Страницы могут быть перевёрнуты. Переверните стопку и отсканируйте снова."
+msgstr "Все страницы пустые. Возможно, они лежат лицевой стороной вниз. Переверните стопку и отсканируйте снова."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 #, fuzzy
 msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "Положите следующую страницу на стекло и нажмите Enter для сканирования или Escape для завершения."
+msgstr "Положите следующую страницу на стекло и нажмите Enter, чтобы отсканировать её, или нажмите Escape, чтобы закончить."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 #, fuzzy
@@ -377,7 +374,7 @@ msgstr "{}, {}, {}."
 #. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
 #, fuzzy
 msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr "Для сканирования дополнительных страниц загрузите их и нажмите Enter. Нажмите Escape для завершения."
+msgstr "Чтобы отсканировать ещё, загрузите страницы и нажмите Enter. Нажмите Escape, чтобы закончить."
 
 #. TRANSLATORS: Said when a scan starts
 #, fuzzy
@@ -391,7 +388,7 @@ msgstr "Поиск сканеров..."
 
 #, fuzzy
 msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
-msgstr "Сканеры не найдены. Убедитесь, что сканер включен и подключен, что встроенное приложение сканирования системы может его видеть, и попробуйте снова."
+msgstr "Сканеры не найдены. Проверьте, что сканер включён и подключён и что приложение сканирования самой системы видит его, затем попробуйте снова."
 
 #. TRANSLATORS: Said when the reader stops a scan
 #, fuzzy
@@ -406,11 +403,11 @@ msgstr "Сканирование уже выполняется."
 #. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
 #, fuzzy
 msgid "The scan stopped: %s"
-msgstr "Сканирование остановилось: %s"
+msgstr "Сканирование остановлено: %s"
 
 #, fuzzy
 msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
-msgstr "Для сканирования нужен SANE. Установите пакет sane-utils и sane-airscan для сетевых сканеров из менеджера пакетов."
+msgstr "Для сканирования нужен SANE. Установите из менеджера пакетов пакет sane-utils, а для сетевых сканеров ещё и sane-airscan."
 
 #. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
 #, fuzzy
@@ -428,22 +425,22 @@ msgstr "Завершение сканирования. Paperback сообщит,
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
 #, fuzzy
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "Это сканирование ещё обрабатывается. Сохраните или закройте его после того, как Paperback сообщит о завершении документа."
+msgstr "Этот скан ещё читается. Сохраните или закройте его, когда Paperback сообщит, что документ готов."
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 #, fuzzy
 msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
-msgstr "Сканирование ещё выполняется. Выйти всё равно? Уже добавленные страницы сохранятся; непрочитанные страницы будут потеряны."
+msgstr "Скан ещё читается. Всё равно выйти? Уже добавленные страницы сохранятся, а ещё не прочитанные будут потеряны."
 
 #. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
 #, fuzzy
 msgid "Stop scanning? The pages scanned so far are kept."
-msgstr "Остановить сканирование? Уже отсканированные страницы будут сохранены."
+msgstr "Остановить сканирование? Уже отсканированные страницы сохранятся."
 
 #. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
 #, fuzzy
 msgid "Page %d could not be saved: %s."
-msgstr "Страница %d не могла быть сохранена: %s."
+msgstr "Страницу %d не удалось сохранить: %s."
 
 #, fuzzy
 msgid "Scanning stopped. The %d page before it is safe."
@@ -455,7 +452,7 @@ msgstr[2] "Сканирование остановлено. %d страниц п
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 #, fuzzy
 msgid "A scanned page could not be read and was left out."
-msgstr "Отсканированная страница не могла быть прочитана и была исключена."
+msgstr "Отсканированную страницу не удалось прочитать, она пропущена."
 
 #. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
 #, fuzzy
@@ -476,28 +473,28 @@ msgstr[2] "%d страниц ещё получили примечание."
 #. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
 #, fuzzy
 msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
-msgstr "Несколько страниц подряд не содержали распознаваемого текста. Язык OCR может не совпадать с языком документа."
+msgstr "На нескольких страницах подряд не оказалось читаемого текста. Возможно, язык OCR не соответствует документу."
 
 #. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
 #, fuzzy
 msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
-msgstr "эта папка — место, где Paperback хранит незаконченные сканирования. Выберите другую папку."
+msgstr "в этой папке Paperback хранит незавершённые сканы. Выберите другую папку."
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 #, fuzzy
 msgid "No next paragraph."
-msgstr "Нет следующего параграфа."
+msgstr "Нет следующего абзаца."
 
 #. TRANSLATORS: Announced when skipping back while read aloud is on the first paragraph
 #, fuzzy
 msgid "No previous paragraph."
-msgstr "Нет предыдущего параграфа."
+msgstr "Нет предыдущего абзаца."
 
 #. TRANSLATORS: Announced when trying to seek audio on a document that has none
 #. TRANSLATORS: Announced when trying to change audio volume on a document that has none
 #, fuzzy
 msgid "This document has no audio."
-msgstr "Этот документ не содержит аудио."
+msgstr "В этом документе нет аудио."
 
 #. TRANSLATORS: Announced when trying to seek audio before playback has established a position
 #, fuzzy
@@ -506,7 +503,7 @@ msgstr "Воспроизведение аудио ещё не началось."
 
 #, fuzzy
 msgid "This book doesn't say how long its audio runs, so Paperback can't go to a time in it."
-msgstr "В этой книге не указана длительность аудиозаписи, поэтому Paperback не может перейти на определённый момент времени."
+msgstr "В этой книге не указана длительность аудио, поэтому Paperback не может перейти на время в ней."
 
 #. TRANSLATORS: Announced when asking for the time in an audiobook's chapter while the length of its files isn't known, such as in many DAISY books
 #, fuzzy
@@ -538,19 +535,19 @@ msgstr "{} (минимум)"
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "5 seconds"
-msgstr "5 секунд"
+msgstr "5 с"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "10 seconds"
-msgstr "1 сикунда"
+msgstr "10 с"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "30 seconds"
-msgstr "30 секунд"
+msgstr "30 с"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
@@ -561,25 +558,25 @@ msgstr "1 минута"
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "2 minutes"
-msgstr "2 минуты"
+msgstr "2 мин"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "5 minutes"
-msgstr "5 минут"
+msgstr "5 мин"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "10 minutes"
-msgstr "10 минут"
+msgstr "10 мин"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
 #, fuzzy
 msgid "30 minutes"
-msgstr "30 минут"
+msgstr "30 мин"
 
 #. TRANSLATORS: Audio seek amount, announced after changing it via keyboard shortcut
 #. TRANSLATORS: Audio seek amount option, shown in the audio seek amount dropdown
@@ -676,7 +673,7 @@ msgstr "Нет последних документов."
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
 #, fuzzy
 msgid "Recent documents cleared."
-msgstr "Недавние документы очищены."
+msgstr "Список недавних документов очищен."
 
 #. TRANSLATORS: Menu item in the File menu to open a document.
 #, fuzzy
@@ -695,22 +692,22 @@ msgstr "Открыть из &URL..."
 #. TRANSLATORS: Status-bar help text for the File > Open from URL menu item.
 #, fuzzy
 msgid "Open documents from web links"
-msgstr "Открывать документы из веб-ссылок"
+msgstr "Открыть документы по веб-ссылкам"
 
 #. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
 #, fuzzy
 msgid "&Scan Document..."
-msgstr "&Отсканировать документ..."
+msgstr "&Сканировать документ..."
 
 #. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
 #, fuzzy
 msgid "Scan pages from a scanner and read them"
-msgstr "Отсканировать страницы со сканера и прочитать их"
+msgstr "Сканировать страницы со сканера и читать их"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 #, fuzzy
 msgid "Sa&ve Scan As..."
-msgstr "Со&хранить сканирование как..."
+msgstr "&Сохранить скан как..."
 
 #. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
 #, fuzzy
@@ -738,7 +735,7 @@ msgstr "Закрыть все документы"
 #. TRANSLATORS: Menu item in the File menu to reopen the most recently closed document.
 #, fuzzy
 msgid "Reopen &Last Closed"
-msgstr "Вновь открыть &последний"
+msgstr "Открыть &последний закрытый снова"
 
 #. TRANSLATORS: Status-bar help text for the File > Reopen Last Closed menu item.
 msgid "Reopen the last closed document"
@@ -752,7 +749,7 @@ msgstr "&Перезагрузить"
 #. TRANSLATORS: Status-bar help text for the View > Reload menu item.
 #, fuzzy
 msgid "Re-read the current document from disk"
-msgstr "Перечитать текущий документ с диска"
+msgstr "Заново прочитать текущий документ с диска"
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
 #, fuzzy
@@ -767,7 +764,7 @@ msgstr "Удалить все документы из списка недавн�
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
 #, fuzzy
 msgid "E&xit"
-msgstr "В&ыход"
+msgstr "&Выход"
 
 #. TRANSLATORS: Status-bar help text for the File > Exit menu item.
 msgid "Exit the application"
@@ -881,42 +878,42 @@ msgstr "Следующий заголовок уровня 6"
 #. TRANSLATORS: Menu item in the Go menu to move to the previous page.
 #, fuzzy
 msgid "Previous Pa&ge"
-msgstr "Предыдущая стра&ница"
+msgstr "Предыдущая &страница"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next page.
 #, fuzzy
 msgid "Next Pag&e"
-msgstr "Следующая страни&ца"
+msgstr "Следующая с&траница"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous link in the document.
 #, fuzzy
 msgid "Previous Lin&k"
-msgstr "Предыдущая ссыл&ка"
+msgstr "Предыдущая &ссылка"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next link in the document.
 #, fuzzy
 msgid "Next Lin&k"
-msgstr "Следующая ссыл&ка"
+msgstr "Следующая с&сылка"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous image in the document.
 #, fuzzy
 msgid "Previous Ima&ge"
-msgstr "Предыдущее изобра&жение"
+msgstr "Предыдущее &изображение"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next image in the document.
 #, fuzzy
 msgid "Next Ima&ge"
-msgstr "Следующее изобра&жение"
+msgstr "Следующее и&зображение"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous figure in the document.
 #, fuzzy
 msgid "Previous Figu&re"
-msgstr "Предыдущий рисуно&к"
+msgstr "Предыдущая &фигура"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next figure in the document.
 #, fuzzy
 msgid "Next Figu&re"
-msgstr "Следующий рисуно&к"
+msgstr "Следующая ф&игура"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous table in the document.
 #, fuzzy
@@ -931,57 +928,57 @@ msgstr "Следующая &таблица"
 #. TRANSLATORS: Menu item in the Go menu to move to the previous formula.
 #, fuzzy
 msgid "Previous For&mula"
-msgstr "Предыдущая фор&мула"
+msgstr "Предыдущая &формула"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next formula.
 #, fuzzy
 msgid "Next For&mula"
-msgstr "Следующая фор&мула"
+msgstr "Следующая &формула"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous separator (e.g. a horizontal rule) in the document.
 #, fuzzy
 msgid "Previous Se&parator"
-msgstr "Предыдущий разделит&ель"
+msgstr "Предыдущий &разделитель"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next separator (e.g. a horizontal rule) in the document.
 #, fuzzy
 msgid "Next Se&parator"
-msgstr "Следующий разделит&ель"
+msgstr "Следующий &разделитель"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous list in the document.
 #, fuzzy
 msgid "Previous L&ist"
-msgstr "Предыдущий с&пиок"
+msgstr "Предыдущий &список"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next list in the document.
 #, fuzzy
 msgid "Next L&ist"
-msgstr "Следующий сп&иок"
+msgstr "Следующий &список"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous item within the current list.
 #, fuzzy
 msgid "Previous List &Item"
-msgstr "Предыдущий элемент &списка"
+msgstr "Предыдущий &элемент списка"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next item within the current list.
 #, fuzzy
 msgid "Next List I&tem"
-msgstr "Следующий элемент спи&ска"
+msgstr "Следующий э&лемент списка"
 
 #. TRANSLATORS: Menu item in the Go menu to move back to the previous position in navigation history.
 #, fuzzy
 msgid "Go &Back"
-msgstr "Вернут&ься"
+msgstr "&Вернуться"
 
 #. TRANSLATORS: Menu item in the Go menu to move forward to the next position in navigation history.
 #, fuzzy
 msgid "Go &Forward"
-msgstr "Пе&рейти вперёд"
+msgstr "&Перейти вперёд"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the start of the current list or table.
 #, fuzzy
 msgid "Container &Start"
-msgstr "Начало контейнер&а"
+msgstr "&Начало контейнера"
 
 #. TRANSLATORS: Status-bar help text for the Go > Container Start menu item.
 #, fuzzy
@@ -991,7 +988,7 @@ msgstr "Перейти к началу текущего списка или та
 #. TRANSLATORS: Menu item in the Go menu to move past the end of the current list or table.
 #, fuzzy
 msgid "Past Container &End"
-msgstr "За концом &контейнера"
+msgstr "З&а конец контейнера"
 
 #. TRANSLATORS: Status-bar help text for the Go > Past Container End menu item.
 #, fuzzy
@@ -1028,7 +1025,7 @@ msgstr "Переход  предыдущей заметки"
 #. TRANSLATORS: Menu item in the Bookmarks menu to move to the next note in the document.
 #, fuzzy
 msgid "Next N&ote"
-msgstr "Следующая зам&етка"
+msgstr "Следующая з&аметка"
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > Next Note menu item.
 msgid "Go to next note"
@@ -1037,7 +1034,7 @@ msgstr "Переход к  следующей заметки"
 #. TRANSLATORS: Menu item in the Bookmarks menu to open a dialog listing all bookmarks and notes.
 #, fuzzy
 msgid "Jump to &All..."
-msgstr "Перейти &ко всем..."
+msgstr "Перейти ко &всем..."
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > Jump to All menu item.
 msgid "Show all bookmarks and notes"
@@ -1064,7 +1061,7 @@ msgstr "Показать только заметки"
 #. TRANSLATORS: Menu item in the Bookmarks menu to view the text of the note at the current reading position.
 #, fuzzy
 msgid "&View Note Text..."
-msgstr "&Просмотр текста заметки"
+msgstr "&Просмотреть текст заметки..."
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > View Note Text menu item.
 msgid "View the note at current position"
@@ -1073,12 +1070,12 @@ msgstr "просмотр заметки  в текущей позиции"
 #. TRANSLATORS: Menu item in the Bookmarks menu to add or remove a bookmark at the current reading position.
 #, fuzzy
 msgid "&Toggle Bookmark"
-msgstr "Переключить &закладку"
+msgstr "&Переключить закладку"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to add a bookmark with an attached note at the current reading position.
 #, fuzzy
 msgid "Bookmark &with Note..."
-msgstr "Закладка с &примечанием"
+msgstr "Закладка с &заметкой..."
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to remember the current reading position as the temporary bookmark.
 #, fuzzy
@@ -1088,12 +1085,12 @@ msgstr "&Установить временную закладку"
 #. TRANSLATORS: Menu item in the Bookmarks menu to go back to the position remembered as the temporary bookmark.
 #, fuzzy
 msgid "&Jump to Temporary Bookmark"
-msgstr "&Перейти на временную закладку"
+msgstr "&Перейти к временной закладке"
 
 #. TRANSLATORS: Menu item in the Edit menu to mark the current position as the beginning of a selection to copy from later.
 #, fuzzy
 msgid "Set &Selection Start"
-msgstr "Установить начало выде&ления"
+msgstr "Установить &начало выделения"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Set Selection Start menu item.
 #, fuzzy
@@ -1103,12 +1100,12 @@ msgstr "Отметить начало выделения для копирова
 #. TRANSLATORS: Menu item in the Edit menu to copy everything from the marked beginning of a selection to the current position.
 #, fuzzy
 msgid "Copy fro&m Selection Start"
-msgstr "&Копировать с начала выделения"
+msgstr "&Копировать от начала выделения"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Copy from Selection Start menu item.
 #, fuzzy
 msgid "Copy from the beginning of the selection to here"
-msgstr "Копировать с начала выделения сюда"
+msgstr "Копировать от начала выделения досюда"
 
 #. TRANSLATORS: Menu item in the Edit menu to go back to the marked beginning of the selection.
 #, fuzzy
@@ -1128,7 +1125,7 @@ msgstr "&Воспроизведение/пауза аудио"
 #. TRANSLATORS: Status-bar help text for the Play/Pause Audio menu item.
 #, fuzzy
 msgid "Play or pause this document's audio narration"
-msgstr "Воспроизвести или приостановить аудиосопровождение этого документа"
+msgstr "Воспроизвести или приостановить аудиосопровождение документа"
 
 #. TRANSLATORS: Menu item in the Audio menu to jump to a time typed in, such as 1:23:45.
 #, fuzzy
@@ -1138,7 +1135,7 @@ msgstr "Перейти на &время..."
 #. TRANSLATORS: Status-bar help text for the Go to Time menu item.
 #, fuzzy
 msgid "Go to a time in the recording"
-msgstr "Перейти на определённый момент времени в записи"
+msgstr "Перейти на определённое время в записи"
 
 #. TRANSLATORS: Menu item in the Audio menu that says how far into the current chapter the reader is and how much of it is left: by time in an audiobook, by words in a text book.
 #, fuzzy
@@ -1148,47 +1145,47 @@ msgstr "Объявлять &прогресс в главе"
 #. TRANSLATORS: Status-bar help text for the Announce Chapter Progress menu item.
 #, fuzzy
 msgid "Say how far into this chapter you are and how much is left"
-msgstr "Сообщить, насколько далеко вы находитесь в этой главе и сколько осталось"
+msgstr "Сообщить, как далеко вы продвинулись в главе и сколько осталось"
 
 #. TRANSLATORS: Menu item in the Audio menu to skip the audio narration forward.
 #, fuzzy
 msgid "Seek Audio &Forward"
-msgstr "Перемотать звук &вперёд"
+msgstr "Перемотать аудио &вперёд"
 
 #. TRANSLATORS: Status-bar help text for the Seek Audio Forward menu item.
 #, fuzzy
 msgid "Skip the audio narration forward"
-msgstr "Пропустить аудиокомментарий вперед"
+msgstr "Перемотать аудиосопровождение вперёд"
 
 #. TRANSLATORS: Menu item in the Audio menu to skip the audio narration backward.
 #, fuzzy
 msgid "Seek Audio &Backward"
-msgstr "Перемотать звук &назад"
+msgstr "Перемотать аудио &назад"
 
 #. TRANSLATORS: Status-bar help text for the Seek Audio Backward menu item.
 #, fuzzy
 msgid "Skip the audio narration backward"
-msgstr "Перейти к предыдущему фрагменту аудиокомментария"
+msgstr "Перемотать аудиосопровождение назад"
 
 #. TRANSLATORS: Menu item in the Audio menu to increase the amount of time each audio seek skips.
 #, fuzzy
 msgid "Increase Audio Seek &Amount"
-msgstr "&Увеличить шаг перехода в аудио"
+msgstr "Увеличить &шаг перемотки"
 
 #. TRANSLATORS: Status-bar help text for the Increase Audio Seek Amount menu item.
 #, fuzzy
 msgid "Increase how far seeking the audio narration moves"
-msgstr "Увеличить расстояние, на которое смещается аудиокомментарий при поиске"
+msgstr "Увеличить шаг перемотки аудиосопровождения"
 
 #. TRANSLATORS: Menu item in the Audio menu to decrease the amount of time each audio seek skips.
 #, fuzzy
 msgid "Decrease Audio Seek Am&ount"
-msgstr "&Уменьшить шаг поиска аудио"
+msgstr "Уменьшить ша&г перемотки"
 
 #. TRANSLATORS: Status-bar help text for the Decrease Audio Seek Amount menu item.
 #, fuzzy
 msgid "Decrease how far seeking the audio narration moves"
-msgstr "Уменьшить расстояние, на которое перемещается курсор при поиске аудиокомментария"
+msgstr "Уменьшить шаг перемотки аудиосопровождения"
 
 #. TRANSLATORS: Menu item in the Audio menu to increase the audio narration's playback speed.
 #, fuzzy
@@ -1198,7 +1195,7 @@ msgstr "&Увеличить скорость аудио"
 #. TRANSLATORS: Status-bar help text for the Increase Audio Speed menu item.
 #, fuzzy
 msgid "Increase how fast the audio narration plays"
-msgstr "Увеличить скорость воспроизведения аудиорассказа"
+msgstr "Увеличить скорость воспроизведения аудиосопровождения"
 
 #. TRANSLATORS: Menu item in the Audio menu to decrease the audio narration's playback speed.
 #, fuzzy
@@ -1208,27 +1205,27 @@ msgstr "&Уменьшить скорость аудио"
 #. TRANSLATORS: Status-bar help text for the Decrease Audio Speed menu item.
 #, fuzzy
 msgid "Decrease how fast the audio narration plays"
-msgstr "Уменьшить скорость воспроизведения аудиорассказа"
+msgstr "Уменьшить скорость воспроизведения аудиосопровождения"
 
 #. TRANSLATORS: Menu item in the Audio menu to make the audio narration louder.
 #, fuzzy
 msgid "Increase Audio &Volume"
-msgstr "Увеличить &громкость"
+msgstr "Увеличить &громкость аудио"
 
 #. TRANSLATORS: Status-bar help text for the Increase Audio Volume menu item.
 #, fuzzy
 msgid "Make the audio narration louder"
-msgstr "Сделать звуковое повествование громче"
+msgstr "Сделать аудиосопровождение громче"
 
 #. TRANSLATORS: Menu item in the Audio menu to make the audio narration quieter.
 #, fuzzy
 msgid "Decrease Audio Vo&lume"
-msgstr "Уменьшить гром&кость"
+msgstr "Уменьшить гр&омкость аудио"
 
 #. TRANSLATORS: Status-bar help text for the Decrease Audio Volume menu item.
 #, fuzzy
 msgid "Make the audio narration quieter"
-msgstr "Сделать звуковое повествование тише"
+msgstr "Сделать аудиосопровождение тише"
 
 #. TRANSLATORS: Description/tagline of the application shown in the About dialog
 msgid "An accessible, lightweight, fast ebook and document reader"
@@ -1236,7 +1233,7 @@ msgstr "Доступное, легкое, быстрое чтения элект
 
 #, fuzzy
 msgid "Paperback is built on other people's work. The libraries it uses, and their licenses, are credited at {}."
-msgstr "Paperback создана на основе работ других людей. Библиотеки, которые она использует, и их лицензии указаны на {}."
+msgstr "Paperback построен на работе других людей. Используемые библиотеки и их лицензии перечислены здесь: {}."
 
 #. TRANSLATORS: Title of the All Documents dialog
 msgid "All Documents"
@@ -1297,12 +1294,12 @@ msgstr "&Найти..."
 #. TRANSLATORS: Button label to remove selected documents from the list
 #, fuzzy
 msgid "&Remove"
-msgstr "&Удалить"
+msgstr "&Удалить из списка"
 
 #. TRANSLATORS: Button label to clear all documents from the list
 #, fuzzy
 msgid "&Clear All"
-msgstr "&Очистить всё"
+msgstr "О&чистить всё"
 
 #. TRANSLATORS: Label for a button that closes a dialog
 #. TRANSLATORS: Label for a button that closes the Document Info dialog
@@ -1315,11 +1312,11 @@ msgstr "Закрыть"
 
 #, fuzzy
 msgid "Are you sure you want to remove the selected document? This will also remove its reading position and bookmarks."
-msgstr "Вы действительно хотите удалить выбранный документ? При этом также будут удалены его позиция чтения и закладки."
+msgstr "Вы действительно хотите удалить выбранный документ? Также будут удалены его позиция чтения и закладки."
 
 #, fuzzy
 msgid "Are you sure you want to remove the {} selected documents? This will also remove their reading positions and bookmarks."
-msgstr "Вы действительно хотите удалить выбранные документы из списка «{}»? При этом также будут удалены их позиции чтения и закладки."
+msgstr "Вы действительно хотите удалить выбранные документы ({})? Также будут удалены их позиции чтения и закладки."
 
 #. TRANSLATORS: Title of the confirmation dialog
 msgid "Confirm"
@@ -1332,7 +1329,7 @@ msgstr "Вы уверены, что хотите удалить все доку�
 #. TRANSLATORS: Status bar text in the All Documents dialog when the list is empty
 #, fuzzy
 msgid "No documents."
-msgstr "Документов нет"
+msgstr "Нет документов."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog showing the total number of documents in the list. The %d placeholder is replaced with the count. Plural form is chosen by that count.
 #, fuzzy
@@ -1345,7 +1342,7 @@ msgstr[2] "документов: %d."
 #. TRANSLATORS: Status bar text in the All Documents dialog when the only document in the list is selected
 #, fuzzy
 msgid "1 document selected."
-msgstr "1 документ выбран."
+msgstr "Выбран 1 документ."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog when every document in the list is selected. The %d placeholder is replaced with the total count. Plural form is chosen by that count.
 #, fuzzy
@@ -1366,12 +1363,12 @@ msgstr[2] "Выбрано %d из %d документов."
 #. TRANSLATORS: Message/prompt shown in the file picker dialog to locate a missing book
 #, fuzzy
 msgid "Locate Book"
-msgstr "Найти книгу"
+msgstr "Указать расположение книги"
 
 #. TRANSLATORS: Title of the Batch OCR dialog
 #, fuzzy
 msgid "Batch OCR"
-msgstr "Пакетное OCR"
+msgstr "Пакетное распознавание"
 
 #. TRANSLATORS: Label for the starting page field of the Batch OCR range
 #, fuzzy
@@ -1386,7 +1383,7 @@ msgstr "&Конечная страница:"
 #. TRANSLATORS: Checkbox to OCR pages that already have a text layer, not only image-only pages
 #, fuzzy
 msgid "&Include text pages too"
-msgstr "&Включать и текстовые страницы"
+msgstr "&Включать также текстовые страницы"
 
 #. TRANSLATORS: Label for the button that starts the batch OCR
 #, fuzzy
@@ -1568,7 +1565,7 @@ msgstr "Экспорт заметок и закладок"
 #. TRANSLATORS: Label for the dropdown choosing which entries to export
 #, fuzzy
 msgid "&Export:"
-msgstr "&Экспорт:"
+msgstr "&Экспортировать:"
 
 #. TRANSLATORS: Option to export both bookmarks and notes
 #, fuzzy
@@ -1588,7 +1585,7 @@ msgstr "Только заметки"
 #. TRANSLATORS: Checkbox to include the bookmarked text next to each note
 #, fuzzy
 msgid "Include the &passage each note is attached to"
-msgstr "Включить &текст рядом с каждой заметкой"
+msgstr "Включить &фрагмент, к которому относится каждая заметка"
 
 #. TRANSLATORS: Checkbox to number the exported entries
 #, fuzzy
@@ -1598,13 +1595,13 @@ msgstr "&Нумеровать записи"
 #. TRANSLATORS: Label for the button that continues to the save dialog
 #, fuzzy
 msgid "Export"
-msgstr "Экспорт"
+msgstr "Экспортировать"
 
 #. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
 #. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
 #, fuzzy
 msgid "Go"
-msgstr "Вперед"
+msgstr "Перейти"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1613,7 +1610,7 @@ msgstr "Перейти к строке"
 #. TRANSLATORS: Label/prompt template for the line selection dialog. The %d placeholders represent current_line and max_lines respectively.
 #, fuzzy
 msgid "Go to line (%d/%d):"
-msgstr "Перейти на строку (%d/%d):"
+msgstr "Перейти к строке (%d/%d):"
 
 #. TRANSLATORS: Announced when the entered line number is outside the document's range
 #, fuzzy
@@ -1640,7 +1637,7 @@ msgstr "Перейти к проценту"
 #. TRANSLATORS: Label/prompt template for the percentage selection dialog. The %d placeholders represent current_percent and 100 respectively.
 #, fuzzy
 msgid "Go to percent (%d/%d):"
-msgstr "Перейти на процент (%d/%d):"
+msgstr "Перейти к проценту (%d/%d):"
 
 #. TRANSLATORS: Label for the percentage selection slider
 #, fuzzy
@@ -1650,12 +1647,12 @@ msgstr "&Процент"
 #. TRANSLATORS: Announced when the entered percentage is outside the 0 to 100 range
 #, fuzzy
 msgid "Percent out of range."
-msgstr "Процент вне допустимого диапазона."
+msgstr "Процент вне диапазона."
 
 #. TRANSLATORS: Title of the Go to Time dialog, which jumps to a time typed in, in an audiobook
 #, fuzzy
 msgid "Go to Time"
-msgstr "Переход на время"
+msgstr "Перейти на время"
 
 #, fuzzy
 msgid "Go to time ({}/{}):"
@@ -1664,12 +1661,12 @@ msgstr "Перейти на время ({}/{}):"
 #. TRANSLATORS: Announced when what was typed in the Go to Time dialog is not a time
 #, fuzzy
 msgid "Type a time like 1:23:45, 23:45 or 45."
-msgstr "Введите время в формате 1:23:45, 23:45 или 45."
+msgstr "Введите время, например 1:23:45, 23:45 или 45."
 
 #. TRANSLATORS: Announced when the time typed in the Go to Time dialog is past the end of the recording, or before its start
 #, fuzzy
 msgid "Time out of range."
-msgstr "Время выходит за пределы допустимого диапазона."
+msgstr "Время вне диапазона."
 
 #. TRANSLATORS: Title of the view showing the text recognized in a picture
 #, fuzzy
@@ -1684,7 +1681,7 @@ msgstr "Настройка Paperback"
 #. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
 #, fuzzy
 msgid "Choose which file types should open in Paperback:"
-msgstr "Выберите, какие типы файлов должны открываться в Paperback:"
+msgstr "Выберите типы файлов, которые должны открываться в Paperback:"
 
 #. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
 #, fuzzy
@@ -1750,7 +1747,7 @@ msgstr "Уровень логирования:"
 #. TRANSLATORS: Log level choice that turns logging off, so Paperback writes no log file at all
 #, fuzzy
 msgid "Off"
-msgstr "Отключено"
+msgstr "Выкл."
 
 #. TRANSLATORS: Log level choice that records only errors
 #, fuzzy
@@ -1780,7 +1777,7 @@ msgstr "Трассировка"
 #. TRANSLATORS: Option to toggle word wrapping of text
 #, fuzzy
 msgid "&Word wrap"
-msgstr "&Перенос строк"
+msgstr "&Перенос слов"
 
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
@@ -1803,7 +1800,7 @@ msgstr "Цвет фона"
 #. TRANSLATORS: Button label to pick a background color
 #, fuzzy
 msgid "Choose &Background Color..."
-msgstr "Выбрать &цвет фона..."
+msgstr "Выбрать цвет &фона..."
 
 #. TRANSLATORS: Button label to restore background color to default values
 #, fuzzy
@@ -1829,7 +1826,7 @@ msgstr "Двойной"
 
 #, fuzzy
 msgid "&Paragraph spacing:"
-msgstr "&Расстояние между абзацами:"
+msgstr "&Интервал между абзацами:"
 
 #. TRANSLATORS: Relaxed paragraph spacing option
 msgid "Relaxed"
@@ -1841,7 +1838,7 @@ msgstr "Широкий"
 
 #, fuzzy
 msgid "L&etter spacing:"
-msgstr "&Расстояние между буквами:"
+msgstr "Ин&тервал между символами:"
 
 #. TRANSLATORS: Very Wide letter spacing option
 msgid "Very Wide"
@@ -1849,7 +1846,7 @@ msgstr "Очень широкий"
 
 #, fuzzy
 msgid "Text &alignment:"
-msgstr "Выравнивание &текста:"
+msgstr "&Выравнивание текста:"
 
 #. TRANSLATORS: Left text alignment option
 msgid "Left"
@@ -1885,10 +1882,11 @@ msgstr "Когда курсор находится на закладке"
 #. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
 #, fuzzy
 msgid "When the word, line or paragraph you move to has a bookmark"
-msgstr "Когда слово, строка или абзац, на который вы переместились, содержит закладку"
+msgstr "Когда в слове, строке или абзаце, к которым вы переходите, есть закладка"
 
+#, fuzzy
 msgid "Bookmark and note &sounds:"
-msgstr ""
+msgstr "&Звуки закладок и заметок:"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 #, fuzzy
@@ -1898,17 +1896,17 @@ msgstr "&Синхронизировать курсор с воспроизвед
 #. TRANSLATORS: Label for the audio seek amount dropdown, used when skipping audio narration backward/forward
 #, fuzzy
 msgid "&Audio seek amount:"
-msgstr "&Величина перехода в аудио:"
+msgstr "&Шаг перемотки аудио:"
 
 #. TRANSLATORS: Option controlling whether seeking audio narration past the end of a chapter's file continues into the next chapter, or stops at the end of the current one
 #, fuzzy
 msgid "Seeking &past the end of a chapter continues into the next"
-msgstr "При перемотке за конец главы &переходить в следующую"
+msgstr "&Перемотка за конец главы продолжается в следующей главе"
 
 #. TRANSLATORS: Label of the group of read aloud settings on the Audio tab of Settings: engine, voice, rate, pitch and pauses
 #, fuzzy
 msgid "Read Aloud"
-msgstr "Читать вслух"
+msgstr "Чтение вслух"
 
 #. TRANSLATORS: Label of the list of speech engines, such as OneCore or SAPI 5, on the Audio tab of Settings
 #, fuzzy
@@ -1929,30 +1927,30 @@ msgstr "&Скорость:"
 #. TRANSLATORS: Label of the speech pitch slider on the Audio tab of Settings
 #, fuzzy
 msgid "Pi&tch:"
-msgstr "Т&ональность:"
+msgstr "&Тон:"
 
 #, fuzzy
 msgid "Pause after each para&graph (milliseconds):"
-msgstr "Пауза после каждого пара&графа (миллисекунды):"
+msgstr "Пауза после каждого &абзаца (миллисекунды):"
 
 #, fuzzy
 msgid "Use this voice, rate and pitch for this &book only"
-msgstr "Использовать этот голос, скорость и тональность только для этой &книги"
+msgstr "Использовать этот голос, скорость и тон только для этой &книги"
 
 #. TRANSLATORS: Button on the Audio tab of Settings that speaks a sample with the chosen voice, rate and pitch
 #, fuzzy
 msgid "Play Sa&mple"
-msgstr "Воспроизвести о&бразец"
+msgstr "&Прослушать образец"
 
 #. TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
 #, fuzzy
 msgid "Speech &Dictionary..."
-msgstr "Словарь &речи..."
+msgstr "&Словарь речи..."
 
 #. TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
 #, fuzzy
 msgid "System default"
-msgstr "Системные параметры по умолчанию"
+msgstr "Системный по умолчанию"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 #. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
@@ -1963,47 +1961,47 @@ msgstr "Автоматически"
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
 #, fuzzy
 msgid "By columns, ignoring the document's own order"
-msgstr "По столбцам, игнорируя порядок документа"
+msgstr "По столбцам, без учёта порядка документа"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 #, fuzzy
 msgid "By columns, keeping every line apart"
-msgstr "По столбцам, сохраняя каждую строку отдельно"
+msgstr "По столбцам, с сохранением каждой строки"
 
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
-msgstr "При изменении этих параметров открытые документы будут прочитаны заново после нажатия кнопки ОК."
+msgstr "Изменения перезагрузят открытые документы после нажатия OK."
 
 #. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
 #, fuzzy
 msgid "Render tables &inline"
-msgstr "Отображать таблицы &встроенно"
+msgstr "Отображать таблицы &в тексте"
 
 #. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
 #, fuzzy
 msgid "Page &layout of PDF and XPS documents:"
-msgstr "Макет &страницы документов PDF и XPS:"
+msgstr "&Макет страницы документов PDF и XPS:"
 
 #. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 #, fuzzy
 msgid "Remove repeated page &headers and footers"
-msgstr "Удалять повторяющиеся колон&титулы страниц"
+msgstr "Удалять повторяющиеся &колонтитулы страниц"
 
 #. TRANSLATORS: Option to read text between dollar signs in Markdown documents, such as $x^2$, as a math formula. Turning it off keeps the dollar signs as plain text, which suits documents that use them for other things, such as shell variables or prices.
 #, fuzzy
 msgid "Read text between dollar signs as &math in Markdown"
-msgstr "Читать текст между знаками доллара как &математическую формулу в Markdown"
+msgstr "Читать текст между знаками доллара как &формулу в Markdown"
 
 #. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 #, fuzzy
 msgid "&Braille code of BRF and PEF books:"
-msgstr "&Код Брайля для файлов BRF и PEF:"
+msgstr "&Код Брайля книг BRF и PEF:"
 
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
-msgstr "&Сохранять шрифт Брайля в виде Брайля для чтения на устройстве Брайля"
+msgstr "&Оставлять книги Брайля шрифтом Брайля для чтения на дисплее Брайля"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -2020,12 +2018,12 @@ msgstr "Поумолчанию"
 #. TRANSLATORS: Font description prefix; {} is the font face name
 #, fuzzy
 msgid "Font: {}"
-msgstr "Источник: {}"
+msgstr "Шрифт: {}"
 
 #. TRANSLATORS: Point size attribute; {} is the numeric size, "pt" is the unit abbreviation
 #, fuzzy
 msgid "{}pt"
-msgstr "{} pt"
+msgstr "{} пт"
 
 #. TRANSLATORS: Font weight attribute name
 msgid "Bold"
@@ -2051,27 +2049,27 @@ msgstr "Выберите шрифт"
 #. TRANSLATORS: Option to restore documents that were open when the app was last closed
 #, fuzzy
 msgid "&Restore previously opened documents on startup"
-msgstr "&Восстанавливать открытые документы при запуске"
+msgstr "&Восстанавливать ранее открытые документы при запуске"
 
 #. TRANSLATORS: Option to automatically reload an open document when its file changes on disk
 #, fuzzy
 msgid "&Automatically reload changed documents"
-msgstr "&Автоматическая перезагрузка измененных документов"
+msgstr "&Автоматически перезагружать изменённые документы"
 
 #. TRANSLATORS: Label for the number of recently opened documents to keep in history
 #, fuzzy
 msgid "Number of &recent documents to show:"
-msgstr "Количество &последних документов:"
+msgstr "Количество &недавних документов:"
 
 #. TRANSLATORS: Option to start the app maximized
 #, fuzzy
 msgid "&Start maximized"
-msgstr "&Запустить развёрнутым"
+msgstr "&Запускать развёрнутым"
 
 #. TRANSLATORS: Option to minimize the app window to the system tray instead of the taskbar
 #, fuzzy
 msgid "&Minimize to system tray"
-msgstr "&Свернуть в системный трей"
+msgstr "&Сворачивать в системный трей"
 
 #. TRANSLATORS: Option to check for app updates automatically on startup
 #, fuzzy
@@ -2091,7 +2089,7 @@ msgstr "Настроить &сочетания клавиш..."
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 #, fuzzy
 msgid "Show compact &go menu"
-msgstr "Показывать компактное меню &переходов"
+msgstr "Показывать компактное меню «&Переход»"
 
 #. TRANSLATORS: Option to wrap navigation around to the beginning/end when navigating elements
 #, fuzzy
@@ -2116,7 +2114,7 @@ msgstr "&Скорость чтения (слов в минуту):"
 #. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
 #, fuzzy
 msgid "Conversion &language:"
-msgstr "Язык &преобразования:"
+msgstr "&Язык преобразования:"
 
 #. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
 #, fuzzy
@@ -2150,82 +2148,82 @@ msgstr "%s раз"
 #. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
 #, fuzzy
 msgid "Speaking &rate:"
-msgstr "Скорость &речи:"
+msgstr "&Скорость речи:"
 
 #. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
 #, fuzzy
 msgid "&Braille table:"
-msgstr "Таблица &Брайля:"
+msgstr "&Таблица Брайля:"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
 #, fuzzy
 msgid "Braille cells per li&ne:"
-msgstr "Ячеек Брайля на &строку:"
+msgstr "Ячеек Брайля в &строке:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings
 #, fuzzy
 msgid "Spli&t braille into pages"
-msgstr "Разбивать Брайль по &страницам"
+msgstr "&Разбивать шрифт Брайля на страницы"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
 #, fuzzy
 msgid "Braille lines &per page:"
-msgstr "Строк Брайля &на странице:"
+msgstr "Строк Брайля на &странице:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
 #, fuzzy
 msgid "Large pr&int"
-msgstr "Крупный &шрифт"
+msgstr "&Крупный шрифт"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
 #, fuzzy
 msgid "&Add image descriptions"
-msgstr "&Добавить описания изображений"
+msgstr "&Добавлять описания изображений"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
 #, fuzzy
 msgid "Process mat&hematical notation (beta)"
-msgstr "Обработка математической &нотации (бета)"
+msgstr "Обрабатывать &математические обозначения (бета)"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
 #, fuzzy
 msgid "&Email me when a conversion is complete"
-msgstr "&Отправлять мне письмо при завершении преобразования"
+msgstr "&Уведомлять меня по электронной почте о завершении преобразования"
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
 #, fuzzy
 msgid "&Manage Account..."
-msgstr "&Управлять аккаунтом..."
+msgstr "&Управление аккаунтом..."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
 #, fuzzy
 msgid "Checking your Scribe account..."
-msgstr "Проверка вашего аккаунта Scribe..."
+msgstr "Проверка аккаунта Scribe..."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings
 #, fuzzy
 msgid "Sign &Out"
-msgstr "В&ыход"
+msgstr "&Выйти"
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
 #, fuzzy
 msgid "&Sign In..."
-msgstr "&Вход..."
+msgstr "&Войти..."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
 #, fuzzy
 msgid "Paperback couldn't start the sign-in. Please try again."
-msgstr "Paperback не смог начать вход. Пожалуйста, попробуйте снова."
+msgstr "Paperback не удалось начать вход. Пожалуйста, попробуйте снова."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
 #, fuzzy
 msgid "Paperback couldn't open your browser to sign in."
-msgstr "Paperback не смог открыть ваш браузер для входа."
+msgstr "Paperback не удалось открыть браузер для входа."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
 #, fuzzy
 msgid "Sign in to Scribe in your browser, then come back to Paperback."
-msgstr "Войдите в Scribe в своём браузере, а затем вернитесь в Paperback."
+msgstr "Войдите в Scribe в браузере, затем вернитесь в Paperback."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
 #, fuzzy
@@ -2255,12 +2253,12 @@ msgstr "Вход..."
 
 #, fuzzy
 msgid "Paperback couldn't load your conversion settings: %s"
-msgstr "Paperback не смог загрузить параметры преобразования: %s"
+msgstr "Paperback не удалось загрузить параметры преобразования: %s"
 
 #. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
 #, fuzzy
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
-msgstr "Paperback не смог сохранить параметры преобразования Scribe: %s"
+msgstr "Paperback не удалось сохранить параметры преобразования Scribe: %s"
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
 #, fuzzy
@@ -2269,7 +2267,7 @@ msgstr "Вы вышли из Scribe."
 
 #, fuzzy
 msgid "Paperback couldn't open your browser."
-msgstr "Paperback не смог открыть браузер."
+msgstr "Paperback не удалось открыть браузер."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
 #, fuzzy
@@ -2287,7 +2285,7 @@ msgstr[2] "Вы вошли как %s. Осталось %d страниц."
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
 #, fuzzy
 msgid "The sign-in didn't finish. Please try again."
-msgstr "Вход не завершился. Пожалуйста, попробуйте снова."
+msgstr "Вход не завершён. Пожалуйста, попробуйте снова."
 
 #. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
 #, fuzzy
@@ -2312,12 +2310,12 @@ msgstr "&Редактировать..."
 #. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
 #, fuzzy
 msgid "Re&move"
-msgstr "У&далить"
+msgstr "&Удалить"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 #, fuzzy
 msgid "removed"
-msgstr "удалено"
+msgstr "удаляется"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
 #, fuzzy
@@ -2327,7 +2325,7 @@ msgstr "целые слова"
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
 #, fuzzy
 msgid "words"
-msgstr "слов"
+msgstr "слова"
 
 #. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
 #, fuzzy
@@ -2352,7 +2350,7 @@ msgstr "Добавить правило"
 #. TRANSLATORS: Title of the dialog that edits a speech dictionary rule
 #, fuzzy
 msgid "Edit Rule"
-msgstr "Изменить правило"
+msgstr "Редактировать правило"
 
 #. TRANSLATORS: Label of the text a speech dictionary rule matches, or its regular expression
 #, fuzzy
@@ -2391,17 +2389,17 @@ msgstr "Все голоса"
 #. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
 #, fuzzy
 msgid "Voices in %s"
-msgstr "Голоса на %s"
+msgstr "Голоса: %s"
 
 #. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
 #, fuzzy
 msgid "Match &whole words only"
-msgstr "Совпадать &только целые слова"
+msgstr "Только &целые слова"
 
 #. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
 #, fuzzy
 msgid "Regular e&xpression"
-msgstr "Регулярное в&ыражение"
+msgstr "&Регулярное выражение"
 
 #. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
 #, fuzzy
@@ -2410,12 +2408,12 @@ msgstr "Введите шаблон для правила."
 
 #, fuzzy
 msgid "The regular expression isn't valid: %s"
-msgstr "Регулярное выражение неверно: %s"
+msgstr "Недопустимое регулярное выражение: %s"
 
 #. TRANSLATORS: Title of the Settings dialog
 #, fuzzy
 msgid "Settings"
-msgstr "Настройки"
+msgstr "Параметры"
 
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
@@ -2429,7 +2427,7 @@ msgstr "Чтения"
 #. TRANSLATORS: Name of the "Audio" category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
 #, fuzzy
 msgid "Audio"
-msgstr "Звук"
+msgstr "Аудио"
 
 #. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
 #, fuzzy
@@ -2454,12 +2452,12 @@ msgstr "Дополнительно"
 #. TRANSLATORS: Title of error and information messages from scanning
 #, fuzzy
 msgid "Scan Document"
-msgstr "Сканирование документа"
+msgstr "Сканировать документ"
 
 #. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
 #, fuzzy
 msgid "Sc&anner:"
-msgstr "Ска&нер:"
+msgstr "&Сканер:"
 
 #. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
 #, fuzzy
@@ -2469,12 +2467,12 @@ msgstr "%s (не отвечает)"
 #. TRANSLATORS: Label for the choice of where the scanner takes the paper from
 #, fuzzy
 msgid "So&urce:"
-msgstr "И&сточник:"
+msgstr "&Источник:"
 
 #. TRANSLATORS: Label for the choice between scanning in grayscale or in color
 #, fuzzy
 msgid "C&olor:"
-msgstr "Це&вет:"
+msgstr "&Цвет:"
 
 #. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
 #, fuzzy
@@ -2484,7 +2482,7 @@ msgstr "Оттенки серого"
 #. TRANSLATORS: A choice in the Scan Document dialog: scan in color
 #, fuzzy
 msgid "Color"
-msgstr "Цвет"
+msgstr "Цветной"
 
 #. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
 #, fuzzy
@@ -2529,7 +2527,7 @@ msgstr "Сканировать &следующую страницу"
 #. TRANSLATORS: Button in the Scanning window that scans the last page again
 #, fuzzy
 msgid "&Rescan"
-msgstr "&Переснять"
+msgstr "&Повторить сканирование"
 
 #. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
 #, fuzzy
@@ -2539,7 +2537,7 @@ msgstr "П&ропустить"
 #. TRANSLATORS: Button in the Scanning window that stops the scan in progress
 #, fuzzy
 msgid "S&top"
-msgstr "О&становить"
+msgstr "С&топ"
 
 #. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
 #, fuzzy
@@ -2549,11 +2547,11 @@ msgstr "&Готово"
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
 #, fuzzy
 msgid "Save Scan"
-msgstr "Сохранить сканирование"
+msgstr "Сохранить скан"
 
 #, fuzzy
 msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
-msgstr "%s не сохранен. Сохранить перед закрытием? Если вы этого не сделаете, сканирование будет удалено."
+msgstr "Документ %s не сохранён. Сохранить его перед закрытием? Если нет, скан будет удалён."
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
 #, fuzzy
@@ -2568,7 +2566,7 @@ msgstr "&Не сохранять"
 #. TRANSLATORS: Title of the file picker for saving a scanned document
 #, fuzzy
 msgid "Save Scan As"
-msgstr "Сохранить сканирование как"
+msgstr "Сохранить скан как"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
 #, fuzzy
@@ -2578,12 +2576,12 @@ msgstr "Архивы комиксов (*.cbz)|*.cbz"
 #. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
 #, fuzzy
 msgid "%s already exists. Replace it?"
-msgstr "%s уже существует. Заменить его?"
+msgstr "Файл %s уже существует. Заменить его?"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 #, fuzzy
 msgid "Unsaved Scans"
-msgstr "Несохранённые сканирования"
+msgstr "Несохранённые сканы"
 
 #, fuzzy
 msgid "Paperback found %d unsaved scan from last time."
@@ -2609,7 +2607,7 @@ msgstr[2] "%d из них не удалось открыть прямо сейч
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 #, fuzzy
 msgid "Open them now? Keep for Later asks again next time."
-msgstr "Открыть их сейчас? Отложить спрашивает снова в следующий раз."
+msgstr "Открыть их сейчас? «Оставить на потом» — спросить снова в следующий раз."
 
 #. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
 #, fuzzy
@@ -2619,7 +2617,7 @@ msgstr "&Удалить..."
 #. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
 #, fuzzy
 msgid "&Keep for Later"
-msgstr "&Отложить"
+msgstr "&Оставить на потом"
 
 #, fuzzy
 msgid "Delete %d unsaved scan? This can't be undone."
@@ -2636,7 +2634,7 @@ msgstr "Мои документы Scribe"
 #. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
 #, fuzzy
 msgid "You have no documents in Scribe yet."
-msgstr "У вас нет документов в Scribe."
+msgstr "У вас пока нет документов в Scribe."
 
 #. TRANSLATORS: Label of the list of documents in the reader's Scribe account
 #, fuzzy
@@ -2651,7 +2649,7 @@ msgstr "Название"
 #. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
 #, fuzzy
 msgid "Added"
-msgstr "Добавлено"
+msgstr "Добавлен"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 #, fuzzy
@@ -2665,11 +2663,11 @@ msgstr "Переместить в корзину"
 
 #, fuzzy
 msgid "Moved to the trash. Scribe deletes it for good in 7 days."
-msgstr "Перемещено в корзину. Scribe удалит его окончательно через 7 дней."
+msgstr "Перемещено в корзину. Scribe удалит документ навсегда через 7 дней."
 
 #, fuzzy
 msgid "System-Wide"
-msgstr "Масштаб системы"
+msgstr "Общесистемные"
 
 #, fuzzy
 msgid "Show or Hide Paperback"
@@ -2682,7 +2680,7 @@ msgstr "Таймер сна"
 #. TRANSLATORS: Label for the input field where users enter the number of minutes for the sleep timer.
 #, fuzzy
 msgid "&Minutes:"
-msgstr "&Минут:"
+msgstr "&Минуты:"
 
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
@@ -2721,17 +2719,17 @@ msgstr "Общая длительность: {}"
 #, fuzzy
 msgid "The selection contains %d word."
 msgid_plural "The selection contains %d words."
-msgstr[0] "Выделение содержит %d слово."
-msgstr[1] "Выделение содержит %d слова."
-msgstr[2] "Выделение содержит %d слов."
+msgstr[0] "Выделено %d слово."
+msgstr[1] "Выделено %d слова."
+msgstr[2] "Выделено %d слов."
 
 #. TRANSLATORS: Message template for document word count. The %d placeholder is replaced with the number of words.
 #, fuzzy
 msgid "This document contains %d word."
 msgid_plural "This document contains %d words."
-msgstr[0] "Документ содержит %d слово."
-msgstr[1] "Документ содержит %d слова."
-msgstr[2] "Документ содержит %d слов."
+msgstr[0] "В этом документе %d слово."
+msgstr[1] "В этом документе %d слова."
+msgstr[2] "В этом документе %d слов."
 
 #. TRANSLATORS: Title of the dialog listing the documents inside a zip archive
 #, fuzzy
@@ -2752,7 +2750,7 @@ msgstr "{} – {}"
 #. TRANSLATORS: Announced when Enter is pressed on an OCR placeholder while OCR is already running
 #, fuzzy
 msgid "OCR in progress."
-msgstr "Распознавание текста выполняется."
+msgstr "Идёт OCR."
 
 #. TRANSLATORS: Announced when the picture under the caret cannot be read out of the document
 #, fuzzy
@@ -2761,7 +2759,7 @@ msgstr "Не удалось прочитать изображение."
 
 #, fuzzy
 msgid "No text was found in the picture."
-msgstr "В изображении не найден текст."
+msgstr "Текст на изображении не найден."
 
 #. TRANSLATORS: Error message shown when the requested document file does not exist; {} is the file path
 msgid "File not found: {}"
@@ -2770,12 +2768,12 @@ msgstr "Файл не найден: {}"
 #. TRANSLATORS: Prompt asking whether to import a document's previously saved settings and bookmarks found alongside it
 #, fuzzy
 msgid "A .paperback file was found for this document. Would you like to import it?"
-msgstr "Для этого документа найден файл в формате «paperback». Хотите импортировать его?"
+msgstr "Для этого документа найден файл .paperback. Хотите импортировать его?"
 
 #. TRANSLATORS: Title of the dialog prompting to import a document's saved settings and bookmarks
 #, fuzzy
 msgid "Import document data"
-msgstr "Импорт данных из документа"
+msgstr "Импортировать данные документа"
 
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
@@ -2784,7 +2782,7 @@ msgstr "Требуется пароль."
 #. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
 #, fuzzy
 msgid "The scan could not be saved: %s"
-msgstr "Не удалось сохранить сканирование: %s"
+msgstr "Не удалось сохранить скан: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 #, fuzzy
@@ -2814,33 +2812,33 @@ msgstr "Подробности: {}"
 #. TRANSLATORS: Announced when Batch OCR is chosen with no document open
 #, fuzzy
 msgid "No document open."
-msgstr "Документы не открыты"
+msgstr "Нет открытого документа."
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
 #, fuzzy
 msgid "OCR already in progress."
-msgstr "Распознавание текста уже выполняется."
+msgstr "OCR уже выполняется."
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen in a document that is not a PDF or a comic book
 #, fuzzy
 msgid "Only PDF and comic book pages can be recognized."
-msgstr "Распознавать могут только страницы PDF и комиксов."
+msgstr "Можно распознавать только страницы PDF и комиксов."
 
 #. TRANSLATORS: Announced when the chosen batch OCR range contains no image-only pages
 #, fuzzy
 msgid "No image-only pages in the given range."
-msgstr "В указанном диапазоне нет страниц, содержащих только изображения."
+msgstr "Нет страниц только с изображениями в заданном диапазоне."
 
 #. TRANSLATORS: Batch OCR progress announcement; the two %d placeholders are the pages done and the total pages
 #, fuzzy
 msgid "OCR %d of %d."
-msgstr "OCR %d из %d."
+msgstr "OCR: %d из %d."
 
 #. TRANSLATORS: Announced after OCR replaces an image-only page with the recognized text
 #, fuzzy
 msgid "OCR complete."
-msgstr "Распознавание завершено."
+msgstr "OCR завершено."
 
 #. TRANSLATORS: Announced when OCR runs on a page but finds no recognizable text
 #, fuzzy
@@ -2851,17 +2849,17 @@ msgstr "Текст не найден."
 #, fuzzy
 msgid "Batch OCR stopped. %d page recognized."
 msgid_plural "Batch OCR stopped. %d pages recognized."
-msgstr[0] "Пакетное распознавание остановлено. %d страница распознана."
-msgstr[1] "Пакетное распознавание остановлено. %d страницы распознаны."
-msgstr[2] "Пакетное распознавание остановлено. %d страниц распознано."
+msgstr[0] "Пакетное распознавание остановлено. Распознана %d страница."
+msgstr[1] "Пакетное распознавание остановлено. Распознано %d страницы."
+msgstr[2] "Пакетное распознавание остановлено. Распознано %d страниц."
 
 #. TRANSLATORS: Announced after batch OCR finishes; %d is the number of pages recognized
 #, fuzzy
 msgid "Batch OCR complete. %d page recognized."
 msgid_plural "Batch OCR complete. %d pages recognized."
-msgstr[0] "Пакетное распознавание завершено. %d страница распознана."
-msgstr[1] "Пакетное распознавание завершено. %d страницы распознаны."
-msgstr[2] "Пакетное распознавание завершено. %d страниц распознано."
+msgstr[0] "Пакетное распознавание завершено. Распознана %d страница."
+msgstr[1] "Пакетное распознавание завершено. Распознано %d страницы."
+msgstr[2] "Пакетное распознавание завершено. Распознано %d страниц."
 
 #. TRANSLATORS: Default status bar text when no document is open
 msgid "Ready"
@@ -2895,12 +2893,12 @@ msgstr "Конец документа"
 #. TRANSLATORS: Spoken by the Play Sample button on the Audio tab of Settings
 #, fuzzy
 msgid "This is a sample of the current voice and speed settings."
-msgstr "Это образец текущих параметров голоса и скорости."
+msgstr "Это пример текущих параметров голоса и скорости."
 
 #. TRANSLATORS: Announced when read aloud is asked for on a system Paperback has no speech engine for yet
 #, fuzzy
 msgid "Read aloud isn't available on this system yet."
-msgstr "Чтение вслух еще не доступно в этой системе."
+msgstr "Чтение вслух пока недоступно в этой системе."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -2909,7 +2907,7 @@ msgstr "Переход по внутренней ссылки."
 #. TRANSLATORS: Label for the text field where the user types what to search for
 #, fuzzy
 msgid "Find &what:"
-msgstr "Что &искать:"
+msgstr "&Что найти:"
 
 #. TRANSLATORS: Group box heading for the search options in the Find dialog
 msgid "Options"
@@ -2923,7 +2921,7 @@ msgstr "&Учитывать регистр"
 #. TRANSLATORS: Checkbox to only match whole words, not substrings
 #, fuzzy
 msgid "Match &whole word"
-msgstr "Совпадение &целого слова"
+msgstr "&Целое слово"
 
 #. TRANSLATORS: Checkbox to treat the search text as a regular expression
 #, fuzzy
@@ -2945,13 +2943,13 @@ msgstr "Найти &далее"
 #. TRANSLATORS: Button that finds and lists every occurrence of the search text
 #, fuzzy
 msgid "Find &All"
-msgstr "Найти &всё"
+msgstr "Найти &все"
 
 #. TRANSLATORS: Button that jumps to the selected find result
 #. TRANSLATORS: Top-level "Go" menu label in the menu bar
 #, fuzzy
 msgid "&Go"
-msgstr "&Переход"
+msgstr "&Перейти"
 
 #. TRANSLATORS: Announced when a search finds no matches in the document
 msgid "Not found."
@@ -2974,12 +2972,12 @@ msgstr "Больше нет результатов. Поиск завершён.
 #. TRANSLATORS: Error shown when the file manager could not be launched to reveal the active document's file
 #, fuzzy
 msgid "Failed to reveal file in folder."
-msgstr "Не удалось найти файл в папке."
+msgstr "Не удалось показать файл в папке."
 
 #. TRANSLATORS: Shown by Reveal File in Folder for a document opened from a web link, which is read from a temporary copy
 #, fuzzy
 msgid "This document was opened from a link, so it has no folder to show."
-msgstr "Этот документ был открыт из ссылки, поэтому папка для показа отсутствует."
+msgstr "Этот документ открыт по ссылке, поэтому для него нет папки."
 
 #. TRANSLATORS: Error shown when the bundled help/readme file could not be located on disk
 msgid "readme.html not found. Please ensure the application was built properly."
@@ -2996,7 +2994,7 @@ msgstr "Не удалось открыть страницу пожертвова
 #. TRANSLATORS: Message shown when the user tries to perform an action while a help/documentation Web View window is open
 #, fuzzy
 msgid "Paperback cannot perform any actions while Web View is open."
-msgstr "Приложение Paperback не может выполнять никаких действий, пока открыт Web View."
+msgstr "Paperback не может выполнять действия, пока открыт веб-просмотр."
 
 #. TRANSLATORS: Title of a warning dialog
 msgid "Warning"
@@ -3028,27 +3026,27 @@ msgstr "Не удалось скопировать в буфер обмена."
 #, fuzzy
 msgid "%d character selected."
 msgid_plural "%d characters selected."
-msgstr[0] "%d символ выбран."
-msgstr[1] "%d символа выбрано."
-msgstr[2] "%d символов выбрано."
+msgstr[0] "Выделен %d символ."
+msgstr[1] "Выделено %d символа."
+msgstr[2] "Выделено %d символов."
 
 #. TRANSLATORS: Announced when toggling word wrap; the message reflects the new state
 #, fuzzy
 msgid "Word wrap on."
-msgstr "Включить перенос слов."
+msgstr "Перенос слов включён."
 
 #, fuzzy
 msgid "Word wrap off."
-msgstr "Перенос слов отключен."
+msgstr "Перенос слов выключен."
 
 #. TRANSLATORS: Announced when toggling full screen mode; the message reflects the new state
 #, fuzzy
 msgid "Full screen on."
-msgstr "Включить полноэкранный режим."
+msgstr "Полноэкранный режим включён."
 
 #, fuzzy
 msgid "Full screen off."
-msgstr "Полный экран выключен."
+msgstr "Полноэкранный режим выключен."
 
 #. TRANSLATORS: File filter shown in the "Export to plain text" save dialog
 msgid "Plain text files (*.txt)|*.txt|All files (*.*)|*.*"
@@ -3057,12 +3055,12 @@ msgstr "Текстовые файлы (*.txt)|*.txt|Все файлы (*.*)|*.*"
 #. TRANSLATORS: Title of the file save dialog when exporting a document to plain text
 #, fuzzy
 msgid "Export document to plain text"
-msgstr "Экспортировать документ в простой текст"
+msgstr "Экспортировать документ в обычный текст"
 
 #. TRANSLATORS: File filter shown in the "Export to HTML" save dialog
 #, fuzzy
 msgid "HTML files (*.html)|*.html|All files (*.*)|*.*"
-msgstr "HTML-файлы (*.html)|*.html|Все файлы (*.*)|*.*"
+msgstr "Файлы HTML (*.html)|*.html|Все файлы (*.*)|*.*"
 
 #. TRANSLATORS: Title of the file save dialog when exporting a document to HTML
 #, fuzzy
@@ -3077,7 +3075,7 @@ msgstr "Файлы Markdown (*.md)|*.md|Все файлы (*.*)|*.*"
 #. TRANSLATORS: Title of the file save dialog when exporting a document to Markdown
 #, fuzzy
 msgid "Export document to Markdown"
-msgstr "Экспорт документа в формат Markdown"
+msgstr "Экспортировать документ в Markdown"
 
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
@@ -3098,7 +3096,7 @@ msgstr "Успешно экспортировано"
 #. TRANSLATORS: File filter shown in the "Export notes and bookmarks" save dialog
 #, fuzzy
 msgid "Text files (*.txt)|*.txt|HTML files (*.html)|*.html"
-msgstr "Текстовые файлы (*.txt)|*.txt|HTML файлы (*.html)|*.html"
+msgstr "Текстовые файлы (*.txt)|*.txt|Файлы HTML (*.html)|*.html"
 
 #. TRANSLATORS: Error dialog shown when exporting notes and bookmarks as text or HTML fails
 #, fuzzy
@@ -3130,7 +3128,7 @@ msgstr "Все файлы (*.*)|*.*"
 #. TRANSLATORS: Error dialog shown when saving a picture from the document fails
 #, fuzzy
 msgid "Failed to save image."
-msgstr "Ошибка при сохранении изображения."
+msgstr "Не удалось сохранить изображение."
 
 #. TRANSLATORS: Error dialog shown when exporting a document to another format fails
 msgid "Failed to export document."
@@ -3152,7 +3150,7 @@ msgstr "Нет оглавлений."
 #. TRANSLATORS: Confirmation asked when Batch OCR is chosen while a batch is already running
 #, fuzzy
 msgid "Batch OCR is running. Stop it?"
-msgstr "Выполняется пакетное распознавание. Остановить?"
+msgstr "Выполняется пакетное распознавание. Остановить его?"
 
 #. TRANSLATORS: Title of the window that renders a document's content as HTML (e.g. for embedded web pages)
 msgid "Web View"
@@ -3175,7 +3173,7 @@ msgstr "Просмотр исходного кода недоступен для
 #. TRANSLATORS: Error shown when "View Source" fails to load the document's underlying source
 #, fuzzy
 msgid "Could not load the document source."
-msgstr "Не удалось загрузить исходный документ."
+msgstr "Не удалось загрузить исходный код документа."
 
 #. TRANSLATORS: Error shown when a document inside a zip archive can't be extracted; {} is the underlying error
 #, fuzzy
@@ -3192,7 +3190,7 @@ msgstr "Paperback"
 
 #, fuzzy
 msgid "Installing the update. Paperback will restart."
-msgstr "Установка обновления. Paperback будет перезагружен."
+msgstr "Установка обновления. Paperback перезапустится."
 
 #. TRANSLATORS: Window title when a document is open; {} is the document title
 msgid "{} - Paperback"
@@ -3211,7 +3209,7 @@ msgstr "&Повторить"
 #. TRANSLATORS: Menu item in the Edit menu to cut the current selection.
 #, fuzzy
 msgid "Cu&t"
-msgstr "Выре&зать"
+msgstr "&Вырезать"
 
 #. TRANSLATORS: Menu item in the Edit menu to copy the current selection.
 #, fuzzy
@@ -3221,7 +3219,7 @@ msgstr "&Копировать"
 #. TRANSLATORS: Menu item in the Edit menu to paste from the clipboard.
 #, fuzzy
 msgid "&Paste"
-msgstr "&Вставить"
+msgstr "Вст&авить"
 
 #. TRANSLATORS: Menu item in the Edit menu to select all text.
 #, fuzzy
@@ -3257,7 +3255,7 @@ msgstr "Открыть недавний документ"
 #. TRANSLATORS: Label for the Export submenu in the File menu, which lists the formats a document can be exported to.
 #, fuzzy
 msgid "Ex&port"
-msgstr "&Экспортировать"
+msgstr "&Экспорт"
 
 #. TRANSLATORS: Menu item in the File > Export submenu to export the document as a plain text file.
 #, fuzzy
@@ -3277,17 +3275,17 @@ msgstr "Экспортировать в &HTML..."
 #. TRANSLATORS: Status-bar help text for the Export to HTML menu item.
 #, fuzzy
 msgid "Export document as HTML"
-msgstr "Экспортировать документ как HTML"
+msgstr "Экспортировать документ в HTML"
 
 #. TRANSLATORS: Menu item in the File > Export submenu to export the document as a Markdown file.
 #, fuzzy
 msgid "Export to &Markdown..."
-msgstr "Экспорт в формат &Markdown..."
+msgstr "Экспортировать в &Markdown..."
 
 #. TRANSLATORS: Status-bar help text for the Export to Markdown menu item.
 #, fuzzy
 msgid "Export document as Markdown"
-msgstr "Экспорт документа в формате Markdown"
+msgstr "Экспортировать документ в формате Markdown"
 
 #. TRANSLATORS: Menu item in the File menu to import bookmarks and reading position from a file.
 #, fuzzy
@@ -3310,12 +3308,12 @@ msgstr "Экспорт закладок и их позиции"
 #. TRANSLATORS: Menu item in the File menu to export bookmarks and notes as a readable text or HTML file.
 #, fuzzy
 msgid "Export &Notes and Bookmarks as Text or HTML..."
-msgstr "Экспортировать &заметки и закладки в текст или HTML..."
+msgstr "Экспортировать &заметки и закладки как текст или HTML..."
 
 #. TRANSLATORS: Status-bar help text for the Export Notes and Bookmarks menu item.
 #, fuzzy
 msgid "Export bookmarks and notes in a readable format"
-msgstr "Экспортировать закладки и заметки в удобном формате"
+msgstr "Экспортировать закладки и заметки в удобочитаемом формате"
 
 #. TRANSLATORS: Menu item in the File menu to reveal the document's file in the system file manager.
 #, fuzzy
@@ -3325,7 +3323,7 @@ msgstr "Показать &файл в папке"
 #. TRANSLATORS: Status-bar help text for the Reveal File in Folder menu item.
 #, fuzzy
 msgid "Reveal document in the file manager"
-msgstr "Открыть документ в файловом менеджере"
+msgstr "Показать документ в файловом менеджере"
 
 #. TRANSLATORS: Placeholder menu item shown in the Recent Documents submenu when there are no recent documents.
 msgid "(No recent documents)"
@@ -3334,7 +3332,7 @@ msgstr "(Нет последних документов)"
 #. TRANSLATORS: Menu item at the bottom of the Recent Documents submenu to open the full list of documents.
 #, fuzzy
 msgid "Show All..."
-msgstr "Показать всё"
+msgstr "Показать все..."
 
 #. TRANSLATORS: Label for the Sections submenu in the compact Go menu.
 #, fuzzy
@@ -3366,7 +3364,7 @@ msgstr "Навигация по страницам"
 #. TRANSLATORS: Label for the Links submenu in the compact Go menu.
 #, fuzzy
 msgid "Lin&ks"
-msgstr "&Ссылки"
+msgstr "С&сылки"
 
 #. TRANSLATORS: Status-bar help text for the Go > Links submenu.
 msgid "Navigate by links"
@@ -3384,7 +3382,7 @@ msgstr "Навигация по изображениям"
 #. TRANSLATORS: Label for the Figures submenu in the compact Go menu.
 #, fuzzy
 msgid "Fig&ures"
-msgstr "&Иллюстрации"
+msgstr "&Фигуры"
 
 #. TRANSLATORS: Status-bar help text for the Go > Figures submenu.
 msgid "Navigate by figures"
@@ -3412,7 +3410,7 @@ msgstr "Навигация по формулам"
 #. TRANSLATORS: Label for the Separators submenu in the compact Go menu.
 #, fuzzy
 msgid "Sep&arators"
-msgstr "&Разделители"
+msgstr "Ра&зделители"
 
 #. TRANSLATORS: Status-bar help text for the Go > Separators submenu.
 msgid "Navigate by separators"
@@ -3421,7 +3419,7 @@ msgstr "Навигация по разделителям"
 #. TRANSLATORS: Label for the Lists submenu in the compact Go menu.
 #, fuzzy
 msgid "&Lists"
-msgstr "&Списки"
+msgstr "С&писки"
 
 #. TRANSLATORS: Status-bar help text for the Go > Lists submenu.
 msgid "Navigate by lists"
@@ -3440,7 +3438,7 @@ msgstr "Навигация по контейнерам"
 #. TRANSLATORS: Menu item in the Go menu to jump to a specific line number.
 #, fuzzy
 msgid "Go to li&ne..."
-msgstr "Перейти на стро&ку..."
+msgstr "Перейти к &строке..."
 
 #. TRANSLATORS: Status-bar help text for the Go > Go to Line menu item.
 msgid "Go to a specific line"
@@ -3449,7 +3447,7 @@ msgstr "Переход к определенной строке"
 #. TRANSLATORS: Menu item in the Go menu to jump to a percentage position within the document.
 #, fuzzy
 msgid "Go to pe&rcent..."
-msgstr "Перейти на &процент..."
+msgstr "Перейти к &проценту..."
 
 #. TRANSLATORS: Status-bar help text for the Go > Go to Percent menu item.
 msgid "Go to a percentage of the document"
@@ -3466,7 +3464,7 @@ msgstr "Переход вперёд по истории"
 #. TRANSLATORS: Menu item in the Go menu to show the document's table of contents.
 #, fuzzy
 msgid "Table &of Contents..."
-msgstr "&Оглавление"
+msgstr "&Оглавление..."
 
 #. TRANSLATORS: Status-bar help text for the Table of Contents menu item.
 msgid "Show table of contents"
@@ -3484,12 +3482,12 @@ msgstr "Показать список элементов"
 #. TRANSLATORS: Menu item in the Go menu to jump to a specific page number.
 #, fuzzy
 msgid "&Go to Page..."
-msgstr "Перейти на &страницу"
+msgstr "&Перейти к странице..."
 
 #. TRANSLATORS: Menu item in the Help menu to show information about the application.
 #, fuzzy
 msgid "&About Paperback"
-msgstr "&О программе Paperback"
+msgstr "&О Paperback"
 
 #. TRANSLATORS: Status-bar help text for the Help > About Paperback menu item.
 msgid "About this application"
@@ -3517,7 +3515,7 @@ msgstr "Просмотр справки в Paperback"
 #. TRANSLATORS: Menu item in the Help menu to check for application updates.
 #, fuzzy
 msgid "Check for &Updates"
-msgstr "Проверить &обновления"
+msgstr "&Проверить обновления"
 
 #. TRANSLATORS: Status-bar help text for the Help > Check for Updates menu item.
 msgid "Check for updates"
@@ -3526,7 +3524,7 @@ msgstr "Проверить обновления"
 #. TRANSLATORS: Menu item in the Help menu that opens a dialog for sending a problem report to the developer.
 #, fuzzy
 msgid "&Report a Problem..."
-msgstr "&Отправить отчёт о проблеме..."
+msgstr "&Сообщить о проблеме..."
 
 #. TRANSLATORS: Status-bar help text for the Help > Report a Problem menu item.
 #, fuzzy
@@ -3536,7 +3534,7 @@ msgstr "Отправить отчёт о проблеме разработчик
 #. TRANSLATORS: Menu item in the Help menu to open the donation page for the application.
 #, fuzzy
 msgid "&Donate"
-msgstr "&Пожертвовать"
+msgstr "&Поддержать проект"
 
 #. TRANSLATORS: Status-bar help text for the Help > Donate menu item.
 msgid "Support Paperback development"
@@ -3560,7 +3558,7 @@ msgstr "&Scribe"
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 #, fuzzy
 msgid "&Word Count..."
-msgstr "&Количество слов"
+msgstr "&Количество слов..."
 
 #. TRANSLATORS: Status-bar help text for the Word Count menu item.
 msgid "Show word count"
@@ -3569,7 +3567,7 @@ msgstr "Показать каличество  слов"
 #. TRANSLATORS: Menu item in the Tools menu to show information about the document.
 #, fuzzy
 msgid "Document &Info..."
-msgstr "&Информация о документе"
+msgstr "&Информация о документе..."
 
 #. TRANSLATORS: Status-bar help text for the Document Info menu item.
 msgid "Show document information"
@@ -3588,7 +3586,7 @@ msgstr "&Параметры"
 #. TRANSLATORS: Tools menu item that opens the Batch OCR dialog for image-only PDF pages
 #, fuzzy
 msgid "&Batch OCR..."
-msgstr "&Пакетное OCR..."
+msgstr "&Пакетное распознавание..."
 
 #. TRANSLATORS: Tools menu item that recognizes the page the cursor is on with OCR, replacing any text it already has
 #, fuzzy
@@ -3598,7 +3596,7 @@ msgstr "&Распознать текущую страницу"
 #. TRANSLATORS: Checkable menu item in the View menu that toggles whether word wrap is enabled.
 #, fuzzy
 msgid "W&ord wrap"
-msgstr "Перенос &слов"
+msgstr "&Перенос слов"
 
 #. TRANSLATORS: Status-bar help text for the Word Wrap menu item.
 #, fuzzy
@@ -3608,12 +3606,12 @@ msgstr "Включить/выключить перенос слов"
 #. TRANSLATORS: Checkable menu item in the View menu that toggles full screen mode.
 #, fuzzy
 msgid "&Full Screen"
-msgstr "&Полный экран"
+msgstr "&Полноэкранный режим"
 
 #. TRANSLATORS: Status-bar help text for the Full Screen menu item.
 #, fuzzy
 msgid "Toggle full screen"
-msgstr "Переключить в полноэкранный режим"
+msgstr "Включить/выключить полноэкранный режим"
 
 #. TRANSLATORS: Menu item in the View menu to open the document in a web view.
 #, fuzzy
@@ -3627,22 +3625,22 @@ msgstr "Открытие документа в веб представление
 #. TRANSLATORS: Menu item in the View menu to open the document's underlying source markup in a new tab.
 #, fuzzy
 msgid "View &Source"
-msgstr "Посмотреть &исходный код"
+msgstr "&Просмотр исходного кода"
 
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 #, fuzzy
 msgid "Open the document source in a new tab"
-msgstr "Откройте исходный текст документа в новой вкладке"
+msgstr "Открыть исходный код документа в новой вкладке"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
 #, fuzzy
 msgid "&Same as Other Documents"
-msgstr "&Как в остальных документах"
+msgstr "&Как у других документов"
 
 #. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
 #, fuzzy
 msgid "Read this document with the page layout set in Settings"
-msgstr "Читать этот документ с макетом страницы, установленным в параметрах"
+msgstr "Читать этот документ с макетом страницы, заданным в параметрах"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 #, fuzzy
@@ -3652,36 +3650,36 @@ msgstr "&Автоматически"
 #. TRANSLATORS: Status-bar help text for the Automatic page layout item
 #, fuzzy
 msgid "Read this document in its own order, joining wrapped lines"
-msgstr "Читать этот документ в его собственном порядке, объединяя переносимые строки"
+msgstr "Читать документ в его собственном порядке, объединяя перенесённые строки"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
 #, fuzzy
 msgid "By &Columns"
-msgstr "По &столбцам"
+msgstr "По &колонкам"
 
 #. TRANSLATORS: Status-bar help text for the By Columns page layout item
 #, fuzzy
 msgid "Find the columns of each page instead of following the document's own order"
-msgstr "Определить столбцы каждой страницы вместо следования собственному порядку документа"
+msgstr "Находить колонки на каждой странице вместо порядка документа"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 #, fuzzy
 msgid "By Columns, &Every Line Apart"
-msgstr "По столбцам, &каждую строку отдельно"
+msgstr "По колонкам, &каждая строка отдельно"
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 #, fuzzy
 msgid "Find the columns of each page and keep every line separate"
-msgstr "Определить столбцы каждой страницы и сохранить каждую строку отдельно"
+msgstr "Находить колонки на каждой странице и оставлять каждую строку отдельно"
 
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
-msgstr "Макет &страницы"
+msgstr "&Макет страницы"
 
 #, fuzzy
 msgid "How this document's pages are read"
-msgstr "Как читать страницы этого документа"
+msgstr "Как читаются страницы этого документа"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -3893,7 +3891,7 @@ msgstr "Нет предыдущей позиции."
 #. TRANSLATORS: Announced when the document has no containers (lists/tables) to navigate
 #, fuzzy
 msgid "No containers."
-msgstr "Без тары."
+msgstr "Нет контейнеров."
 
 #. TRANSLATORS: Announced when the caret is not currently inside a container (list/table)
 #, fuzzy
@@ -3903,7 +3901,7 @@ msgstr "Не в контейнере."
 #. TRANSLATORS: Announced when jumping to the start/end of the container (list/table) the caret is inside, and the target line is blank
 #, fuzzy
 msgid "Past end of container."
-msgstr "За пределами конца контейнера."
+msgstr "Конец контейнера пройден."
 
 #, fuzzy
 msgid "Start of container."
@@ -3978,12 +3976,12 @@ msgstr "Найти предыдущее совпадение"
 #. TRANSLATORS: Right-click context menu item and status text to jump to a specific page
 #, fuzzy
 msgid "Go to &page"
-msgstr "Перейти на &страницу"
+msgstr "Перейти к &странице"
 
 #. TRANSLATORS: Right-click context menu item and status text to jump to a specific line
 #, fuzzy
 msgid "Go to &line"
-msgstr "Перейти на &строку"
+msgstr "Перейти к &строке"
 
 msgid "Go to line"
 msgstr "Перейти к строке"
@@ -3991,7 +3989,7 @@ msgstr "Перейти к строке"
 #. TRANSLATORS: Right-click context menu item and status text to jump to a percentage through the document
 #, fuzzy
 msgid "Go to &percent"
-msgstr "Перейти на &процент"
+msgstr "Перейти к &проценту"
 
 msgid "Go to percent"
 msgstr "Перейти к процентом"
@@ -3999,12 +3997,12 @@ msgstr "Перейти к процентом"
 #. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 #, fuzzy
 msgid "Scan"
-msgstr "Сканирование"
+msgstr "Скан"
 
 #. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
 #, fuzzy
 msgid "Save Scan As is for scanned documents."
-msgstr "Сохранить сканирование как предназначено для отсканированных документов."
+msgstr "«Сохранить скан как» работает для отсканированных документов."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
 #, fuzzy
@@ -4014,26 +4012,26 @@ msgstr "Сохранено как %s."
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 #, fuzzy
 msgid "Recovering scans that were cut short..."
-msgstr "Восстановление сканирований, прерванных при закрытии..."
+msgstr "Восстановление прерванных сканов..."
 
 #, fuzzy
 msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
-msgstr "%s было прервано при закрытии Paperback; его полные страницы восстановлены."
+msgstr "Скан %s был прерван при закрытии Paperback; его готовые страницы восстановлены."
 
 #. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
 #, fuzzy
 msgid "%s could not be opened just now. It has been kept."
-msgstr "%s не удалось открыть сейчас. Оно сохранено."
+msgstr "Документ %s пока не удалось открыть. Он сохранён."
 
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 #, fuzzy
 msgid "Convert with Scribe"
-msgstr "Преобразование со Scribe"
+msgstr "Преобразовать со Scribe"
 
 #. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
 #, fuzzy
 msgid "Sign in to Scribe first, on the Scribe tab of Settings."
-msgstr "Сначала войдите в Scribe на вкладке Scribe в параметрах."
+msgstr "Сначала войдите в Scribe на вкладке «Scribe» в параметрах."
 
 #. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
 #, fuzzy
@@ -4047,12 +4045,12 @@ msgstr "&Преобразовать"
 
 #, fuzzy
 msgid "C&hoose Another File..."
-msgstr "В&ыбрать другой файл..."
+msgstr "&Выбрать другой файл..."
 
 #, fuzzy
 msgid "You have %d page left."
 msgid_plural "You have %d pages left."
-msgstr[0] "У вас осталось %d страница."
+msgstr[0] "У вас осталась %d страница."
 msgstr[1] "У вас осталось %d страницы."
 msgstr[2] "У вас осталось %d страниц."
 
@@ -4060,31 +4058,31 @@ msgstr[2] "У вас осталось %d страниц."
 #, fuzzy
 msgid "Converting it all takes %d page."
 msgid_plural "Converting it all takes %d pages."
-msgstr[0] "Преобразование всех данных требует %d страница."
-msgstr[1] "Преобразование всех данных требует %d страницы."
-msgstr[2] "Преобразование всех данных требует %d страниц."
+msgstr[0] "Преобразование всего документа потребует %d страницу."
+msgstr[1] "Преобразование всего документа потребует %d страницы."
+msgstr[2] "Преобразование всего документа потребует %d страниц."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
 #, fuzzy
 msgid "Scribe will convert only a free preview of its first pages."
-msgstr "Scribe преобразует только бесплатный просмотр его первых страниц."
+msgstr "Scribe преобразует только бесплатный предпросмотр первых страниц."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
 #, fuzzy
 msgid "Converting it uses %d page."
 msgid_plural "Converting it uses %d pages."
-msgstr[0] "Преобразование использует %d страница."
-msgstr[1] "Преобразование использует %d страницы."
-msgstr[2] "Преобразование использует %d страниц."
+msgstr[0] "Преобразование израсходует %d страницу."
+msgstr[1] "Преобразование израсходует %d страницы."
+msgstr[2] "Преобразование израсходует %d страниц."
 
 #, fuzzy
 msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
-msgstr "Scribe подсчитывает страницы при разметке документа и использует одну из ваших для каждой."
+msgstr "Scribe считает страницы при вёрстке документа и списывает по одной из ваших за каждую."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
 #, fuzzy
 msgid "Converting uses one of your Scribe pages for each page of the document."
-msgstr "Преобразование использует одну из ваших страниц Scribe для каждой страницы документа."
+msgstr "Преобразование использует одну страницу Scribe за каждую страницу документа."
 
 #, fuzzy
 msgid "Choose a Document to Convert with Scribe"
@@ -4098,7 +4096,7 @@ msgstr "%s (Scribe)"
 #. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
 #, fuzzy
 msgid "Uploading to Scribe..."
-msgstr "Загрузка на Scribe..."
+msgstr "Загрузка в Scribe..."
 
 #. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
 #, fuzzy
@@ -4112,21 +4110,21 @@ msgstr "Paperback не удалось создать временную копи
 
 #, fuzzy
 msgid "Ready for reading. More pages are on the way."
-msgstr "Готово к чтению. Дополнительные страницы в пути."
+msgstr "Готово к чтению. Остальные страницы скоро появятся."
 
 #, fuzzy
 msgid "This document needs a password to convert."
-msgstr "Этот документ требует пароль для преобразования."
+msgstr "Для преобразования этого документа нужен пароль."
 
 #. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
 #, fuzzy
 msgid "%s is ready."
-msgstr "%s готов."
+msgstr "Документ %s готов."
 
 #. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
 #, fuzzy
 msgid "Waiting in line at Scribe..."
-msgstr "Ожидание в очереди Scribe..."
+msgstr "Ожидание очереди в Scribe..."
 
 #. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
 #, fuzzy
@@ -4146,7 +4144,7 @@ msgstr "Описание изображений: %s%"
 #. TRANSLATORS: Shown when Scribe finds the reader signed out
 #, fuzzy
 msgid "Sign in to Scribe again, on the Scribe tab of Settings."
-msgstr "Войдите в Scribe снова на вкладке Scribe в параметрах."
+msgstr "Войдите в Scribe снова на вкладке «Scribe» в параметрах."
 
 #. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
 #, fuzzy
@@ -4157,19 +4155,19 @@ msgstr "Scribe не удалось преобразовать документ."
 #, fuzzy
 msgid "%d character copied."
 msgid_plural "%d characters copied."
-msgstr[0] "%d символ скопирован."
-msgstr[1] "%d символа скопировано."
-msgstr[2] "%d символов скопировано."
+msgstr[0] "Скопирован %d символ."
+msgstr[1] "Скопировано %d символа."
+msgstr[2] "Скопировано %d символов."
 
 #. TRANSLATORS: Announced when the reader marks the beginning of a selection to copy from later.
 #, fuzzy
 msgid "Beginning of selection set."
-msgstr "Начало выделения установлено."
+msgstr "Начало выделения задано."
 
 #. TRANSLATORS: Announced when the copy-from-selection shortcut is pressed before any beginning of a selection has been marked.
 #, fuzzy
 msgid "Cannot copy; set beginning of selection first."
-msgstr "Невозможно копировать; сначала установите начало выделения."
+msgstr "Невозможно скопировать; сначала установите начало выделения."
 
 #. TRANSLATORS: Announced when the shortcut that jumps back to the beginning of a marked selection is pressed with no beginning marked.
 #, fuzzy
@@ -4179,7 +4177,7 @@ msgstr "Невозможно перейти; сначала установите
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 #, fuzzy
 msgid "Jumped to beginning of selection."
-msgstr "Перейдено к началу выделения."
+msgstr "Переход к началу выделения."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -4188,8 +4186,8 @@ msgstr "Таймер сна отменён."
 #, fuzzy
 msgid "Sleep timer set for %d minute."
 msgid_plural "Sleep timer set for %d minutes."
-msgstr[0] "Таймер сна установлен на %d минут."
-msgstr[1] "Таймер сна установлен на %d минут."
+msgstr[0] "Таймер сна установлен на %d минуту."
+msgstr[1] "Таймер сна установлен на %d минуты."
 msgstr[2] "Таймер сна установлен на %d минут."
 
 #. TRANSLATORS: Status bar label for the current line number, e.g. "Line 5, Character 120, Progress 45%"
@@ -4231,12 +4229,12 @@ msgstr "Открыть из URL..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Scan Document..."
-msgstr "Отсканировать документ..."
+msgstr "Сканировать документ..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Save Scan As..."
-msgstr "Сохранить сканирование как..."
+msgstr "Сохранить скан как..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4246,7 +4244,7 @@ msgstr "Закрыть всё"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Reopen Last Closed"
-msgstr "Открыть закрытый документ"
+msgstr "Открыть последний закрытый документ снова"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4271,27 +4269,27 @@ msgstr "Найти..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Find Next"
-msgstr "Найти следующий"
+msgstr "Найти далее"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Find Previous"
-msgstr "Найти предыдущий"
+msgstr "Найти назад"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Go to Line..."
-msgstr "Перейти к строке"
+msgstr "Перейти к строке..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Go to Percent..."
-msgstr "Перейти к проценту"
+msgstr "Перейти к проценту..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Go to Page..."
-msgstr "Перейти к странице"
+msgstr "Перейти к странице..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4381,12 +4379,12 @@ msgstr "Следующая закладка"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Previous Note"
-msgstr "Предыдущее примечание"
+msgstr "Предыдущая заметка"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Next Note"
-msgstr "Следующее примечание"
+msgstr "Следующая заметка"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4401,12 +4399,12 @@ msgstr "Перейти только к закладкам..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Jump to Notes Only..."
-msgstr "Перейти только к примечаниям..."
+msgstr "Перейти только к заметкам..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "View Note Text"
-msgstr "Просмотреть текст примечания"
+msgstr "Просмотреть текст заметки"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4431,12 +4429,12 @@ msgstr "Следующее изображение"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Previous Figure"
-msgstr "Предыдущий рисунок"
+msgstr "Предыдущая фигура"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Next Figure"
-msgstr "Следующий рисунок"
+msgstr "Следующая фигура"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4496,7 +4494,7 @@ msgstr "Начало контейнера"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Past Container End"
-msgstr "За пределами контейнера"
+msgstr "За концом контейнера"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4546,7 +4544,7 @@ msgstr "Установить начало выделения"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Copy from Selection Start"
-msgstr "Копировать с начала выделения"
+msgstr "Копировать от начала выделения"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4581,17 +4579,17 @@ msgstr "Перемотать аудио вперёд"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Seek Audio Backward"
-msgstr "Поиск аудио и «Назад»"
+msgstr "Перемотать аудио назад"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Increase Audio Seek Amount"
-msgstr "Увеличить объём перемотки аудио"
+msgstr "Увеличить шаг перемотки аудио"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Decrease Audio Seek Amount"
-msgstr "Уменьшить объём перемотки аудио"
+msgstr "Уменьшить шаг перемотки аудио"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4606,32 +4604,32 @@ msgstr "Уменьшить скорость аудио"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Increase Audio Volume"
-msgstr "Увеличить громкость"
+msgstr "Увеличить громкость аудио"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Decrease Audio Volume"
-msgstr "Уменьшить громкость"
+msgstr "Уменьшить громкость аудио"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Full Screen"
-msgstr "Полный экран"
+msgstr "Полноэкранный режим"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Settings..."
-msgstr "Настройки"
+msgstr "Параметры..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Sleep Timer..."
-msgstr "Таймер сна"
+msgstr "Таймер сна..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Batch OCR..."
-msgstr "Пакетное OCR..."
+msgstr "Пакетное распознавание..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4641,12 +4639,12 @@ msgstr "Распознать текущую страницу"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Customize Keyboard Shortcuts..."
-msgstr "Настроить горячие клавиши..."
+msgstr "Настроить сочетания клавиш..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Import Document Data..."
-msgstr "Импорт данных из документа"
+msgstr "Импортировать данные документа..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4661,12 +4659,12 @@ msgstr "Экспортировать заметки и закладки в те�
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Export to Plain Text..."
-msgstr "Экспортировать в простой текст..."
+msgstr "Экспортировать в обычный текст..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Export to HTML..."
-msgstr "Экспорт в формат HTML..."
+msgstr "Экспортировать в HTML..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4681,12 +4679,12 @@ msgstr "О Paperback"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "View Help in Browser"
-msgstr "Просмотреть справку в браузере"
+msgstr "Открыть справку в браузере"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "View Help in Paperback"
-msgstr "Просмотр справки в Paperback"
+msgstr "Открыть справку в Paperback"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -4696,7 +4694,7 @@ msgstr "Проверить обновления"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
 msgid "Donate"
-msgstr "Поддержать"
+msgstr "Пожертвовать"
 
 #. TRANSLATORS: Name of the "File" category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
 #, fuzzy
@@ -4731,12 +4729,12 @@ msgstr "Нет"
 #. TRANSLATORS: Note at the top of a web view showing only the part of a very long document around the reading position
 #, fuzzy
 msgid "This view shows the part of the document you are reading."
-msgstr "Этот вид показывает часть документа, которую вы читаете."
+msgstr "В этом представлении показана часть документа, которую вы читаете."
 
 #. TRANSLATORS: Error when downloading a document from a link fails; {} is the HTTP status code, such as 404
 #, fuzzy
 msgid "the server answered with status {}"
-msgstr "сервер ответил кодом {}"
+msgstr "сервер ответил со статусом {}"
 
 #. TRANSLATORS: Error when the server of a link cannot be reached; {} is the technical reason
 #, fuzzy
@@ -4746,7 +4744,7 @@ msgstr "не удалось подключиться к серверу: {}"
 #. TRANSLATORS: Error when a document downloaded from a link cannot be saved; {} is the technical reason
 #, fuzzy
 msgid "the download could not be saved: {}"
-msgstr "не удалось сохранить загрузку: {}"
+msgstr "не удалось сохранить загруженный файл: {}"
 
 #. TRANSLATORS: Message when downloading a document from a link is cancelled
 #, fuzzy
@@ -4756,17 +4754,17 @@ msgstr "загрузка отменена"
 #. TRANSLATORS: Error when a link names a file type that is never downloaded; {} is the extension without the leading dot
 #, fuzzy
 msgid ".{} files cannot be read, so the link was not downloaded"
-msgstr "файлы .{} не поддерживаются, ссылка не загружена"
+msgstr "файлы .{} не удаётся прочитать, поэтому ссылка не была загружена"
 
 #. TRANSLATORS: Error when a secure https link is redirected to an insecure http address
 #, fuzzy
 msgid "the secure link was redirected to an insecure address, so it was not downloaded"
-msgstr "защищённая ссылка перенаправлена на незащищённый адрес, загрузка отменена"
+msgstr "защищённая ссылка была перенаправлена на незащищённый адрес, поэтому документ не загружен"
 
 #. TRANSLATORS: Error when a document behind a link is too large to download; {} is the limit in megabytes
 #, fuzzy
 msgid "the document is larger than {} MB, so it was not downloaded"
-msgstr "документ больше {} МБ, загрузка отменена"
+msgstr "документ больше {} МБ, поэтому он не загружен"
 
 #. TRANSLATORS: Follows text typed into Open from URL that is not an http or https link
 #, fuzzy
@@ -4776,26 +4774,26 @@ msgstr "это не веб-ссылка"
 #. TRANSLATORS: Security warning before downloading a document from a link; %s is the type the server gave, such as text/html
 #, fuzzy
 msgid "The server sends a web page (%s) instead of the document the link names."
-msgstr "Сервер отправляет веб-страницу (%s) вместо документа, на который указывает ссылка."
+msgstr "Сервер отправляет веб-страницу (%s) вместо документа, указанного в ссылке."
 
 #, fuzzy
 msgid "The server sends %s, which is not a format Paperback reads."
-msgstr "Сервер отправляет %s, формат, который Paperback не поддерживает."
+msgstr "Сервер отправляет %s — этот формат Paperback не читает."
 
 #. TRANSLATORS: Security warning before downloading a document from a link whose server gave no type
 #, fuzzy
 msgid "The server does not say what it sends."
-msgstr "Сервер не указывает, что он отправляет."
+msgstr "Сервер не сообщает, что именно он отправляет."
 
 #. TRANSLATORS: Question at the end of the security warning before downloading a document from a link
 #, fuzzy
 msgid "Download it anyway?"
-msgstr "Загрузить в любом случае?"
+msgstr "Всё равно загрузить?"
 
 #. TRANSLATORS: Line shown in place of a scanned PDF page with no text layer; Enter on it runs OCR
 #, fuzzy
 msgid "[Image only. Press enter to OCR.]"
-msgstr "[Только изображение. Нажмите Enter для распознавания.]"
+msgstr "[Только изображение. Нажмите Enter для OCR.]"
 
 #. TRANSLATORS: Line shown in place of a scanned PDF page with no text layer, where the system has no OCR engine
 #, fuzzy
@@ -4810,7 +4808,7 @@ msgstr "Том {}"
 #. TRANSLATORS: Error shown when a comic book archive (.cbz) cannot be opened; {} is the underlying error
 #, fuzzy
 msgid "Failed to parse comic archive: {}"
-msgstr "Ошибка чтения архива комиксов: {}"
+msgstr "Не удалось разобрать архив комиксов: {}"
 
 #. TRANSLATORS: Spoken for a comic book page that is its front cover
 #, fuzzy
@@ -4820,22 +4818,22 @@ msgstr "Передняя обложка"
 #. TRANSLATORS: Spoken for a comic book page that is an inside cover
 #, fuzzy
 msgid "Inside cover"
-msgstr "Внутренняя обложка"
+msgstr "Внутренняя сторона обложки"
 
 #. TRANSLATORS: Spoken for a comic book page that recaps the story so far
 #, fuzzy
 msgid "Recap"
-msgstr "Резюме"
+msgstr "Краткое содержание"
 
 #. TRANSLATORS: Spoken for a comic book page that is an advertisement
 #, fuzzy
 msgid "Advertisement"
-msgstr "Объявление"
+msgstr "Реклама"
 
 #. TRANSLATORS: Spoken for a comic book page written by the editors
 #, fuzzy
 msgid "Editorial"
-msgstr "От редакции"
+msgstr "Редакторская колонка"
 
 #. TRANSLATORS: Spoken for a comic book page of letters from readers
 #, fuzzy
@@ -4845,7 +4843,7 @@ msgstr "Письма"
 #. TRANSLATORS: Spoken for a comic book page previewing another comic
 #, fuzzy
 msgid "Preview"
-msgstr "Превью"
+msgstr "Предпросмотр"
 
 #. TRANSLATORS: Spoken for a comic book page that is its back cover
 #, fuzzy
@@ -4855,7 +4853,7 @@ msgstr "Задняя обложка"
 #. TRANSLATORS: Error shown when a comic book archive holds no page images at all
 #, fuzzy
 msgid "This comic archive contains no pages."
-msgstr "Этот архив комиксов не содержит страниц."
+msgstr "В этом архиве комиксов нет страниц."
 
 #. TRANSLATORS: Label inserted before a figure or image's description, e.g. "[Figure: a cat sleeping]", and on its own, "[Image]", for a picture with none
 #. TRANSLATORS: Label inserted before a figure or image's description, e.g. "[Figure: a cat sleeping]"
@@ -4870,62 +4868,62 @@ msgstr "изображение"
 #. TRANSLATORS: Error shown when a DAISY .opf file is invalid or its DTBook XML can't be located
 #, fuzzy
 msgid "Invalid DAISY .opf file or could not find DTBook XML in manifest"
-msgstr "Некорректный файл DAISY .opf или DTBook XML не найден в манифесте"
+msgstr "Недопустимый файл DAISY .opf или не удалось найти XML DTBook в манифесте"
 
 #. TRANSLATORS: Error shown when a DAISY 2.02 ncc.html file names no readable content pages
 #, fuzzy
 msgid "Invalid DAISY 2.02 ncc.html file or could not find its content pages"
-msgstr "Некорректный файл DAISY 2.02 ncc.html или страницы содержимого не найдены"
+msgstr "Недопустимый файл DAISY 2.02 ncc.html или не удалось найти его страницы содержимого"
 
 #. TRANSLATORS: Error shown when a DAISY book's DTBook XML fails to convert to plain text
 #, fuzzy
 msgid "Failed to convert DTBook XML to text"
-msgstr "Не удалось преобразовать XML-файл DTBook в текст"
+msgstr "Не удалось преобразовать XML DTBook в текст"
 
 #. TRANSLATORS: Error shown when a ZIP file is not a recognizable DAISY 3 or DAISY 2.02 book
 #, fuzzy
 msgid "ZIP archive does not appear to be a valid DAISY 3 or DAISY 2.02 book"
-msgstr "Похоже, что ZIP-архив не является допустимой книгой в формате DAISY 3 или DAISY 2.02"
+msgstr "Архив ZIP не похож на допустимую книгу DAISY 3 или DAISY 2.02"
 
 #. TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
 #, fuzzy
 msgid "rootfile not found in container.xml"
-msgstr "Файл rootfile не найден в файле container.xml"
+msgstr "rootfile не найден в container.xml"
 
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 #, fuzzy
 msgid "OPF package element missing"
-msgstr "Отсутствует элемент пакета OPF"
+msgstr "Отсутствует элемент package в OPF"
 
 #. TRANSLATORS: Reason given when an EPUB has no spine items that could be read
 #, fuzzy
 msgid "no readable spine items"
-msgstr "нет элементов с читаемым названием на корешке"
+msgstr "нет читаемых элементов spine"
 
 #. TRANSLATORS: Reason given when EPUB spine items failed to convert; {} is a comma-separated list of underlying errors
 #, fuzzy
 msgid "failed to convert spine items: {}"
-msgstr "Не удалось преобразовать элементы списка: {}"
+msgstr "не удалось преобразовать элементы spine: {}"
 
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 #, fuzzy
 msgid "EPUB has no readable content ({})"
-msgstr "В файле EPUB отсутствует читаемый контент ({})"
+msgstr "В EPUB нет читаемого содержимого ({})"
 
 #. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 #, fuzzy
 msgid "No readable content found in the ZIP archive"
-msgstr "В ZIP-архиве не найдено читаемого содержимого"
+msgstr "В архиве ZIP не найдено читаемого содержимого"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 #, fuzzy
 msgid "Failed to convert FB2 XML to text"
-msgstr "Не удалось преобразовать XML-файл FB2 в текст"
+msgstr "Не удалось преобразовать XML FB2 в текст"
 
 #. TRANSLATORS: Error shown when a WinHelp (.hlp) file cannot be read; {} is the underlying error
 #, fuzzy
 msgid "Failed to parse WinHelp file: {}"
-msgstr "Ошибка чтения файла WinHelp: {}"
+msgstr "Не удалось разобрать файл WinHelp: {}"
 
 #. TRANSLATORS: Name given to a WinHelp topic that carries no title of its own; {} is the topic's number
 #, fuzzy
@@ -4935,12 +4933,12 @@ msgstr "Раздел {}"
 #. TRANSLATORS: Error shown when an HTML file has no content; {} is the file path
 #, fuzzy
 msgid "HTML file is empty: {}"
-msgstr "HTML-файл пуст: {}"
+msgstr "Файл HTML пуст: {}"
 
 #. TRANSLATORS: Error shown when an OS/2 help file (.inf or .hlp) cannot be read; {} is the underlying error
 #, fuzzy
 msgid "Failed to parse OS/2 help file: {}"
-msgstr "Ошибка при чтении файла справки OS/2: {}"
+msgstr "Не удалось разобрать файл справки OS/2: {}"
 
 #. TRANSLATORS: Error shown when a MOBI file's header is missing Huffman compression parameters
 #, fuzzy
@@ -4965,12 +4963,12 @@ msgstr "Недопустимые смещения записей"
 #. TRANSLATORS: Error shown when a MOBI file has no records
 #, fuzzy
 msgid "No records found"
-msgstr "Записей не найдено"
+msgstr "Записи не найдены"
 
 #. TRANSLATORS: Error shown when a MOBI file's first record has an invalid offset range
 #, fuzzy
 msgid "Invalid Record 0 offsets"
-msgstr "Недопустимая запись: 0 смещений"
+msgstr "Недопустимые смещения записи 0"
 
 #. TRANSLATORS: Error shown when a MOBI file's first record is too small to be valid
 #, fuzzy
@@ -4980,12 +4978,12 @@ msgstr "Недопустимая запись 0"
 #. TRANSLATORS: Error shown when a MOBI file is missing its MOBI header
 #, fuzzy
 msgid "No MOBI header"
-msgstr "Отсутствует заголовок MOBI"
+msgstr "Нет заголовка MOBI"
 
 #. TRANSLATORS: Error shown when a MOBI file's header signature doesn't match the expected "MOBI" identifier
 #, fuzzy
 msgid "Invalid MOBI identifier"
-msgstr "Неверный идентификатор MOBI"
+msgstr "Недопустимый идентификатор MOBI"
 
 #. TRANSLATORS: Error shown when a MOBI file's content record range is invalid
 #, fuzzy
@@ -5010,17 +5008,17 @@ msgstr "Недопустимое смещение кэша HUFF"
 #. TRANSLATORS: Error shown when a MOBI file's Huffman code length is invalid
 #, fuzzy
 msgid "Code len out of bounds"
-msgstr "Длина кода выходит за пределы допустимого диапазона"
+msgstr "Длина кода вне допустимых пределов"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman table has an invalid terminal-code entry
 #, fuzzy
 msgid "Bad term"
-msgstr "Неправильный термин"
+msgstr "Неверный терминал"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman base table offset is out of bounds
 #, fuzzy
 msgid "Invalid HUFF base offset"
-msgstr "Недопустимое смещение базы HUFF"
+msgstr "Недопустимое базовое смещение HUFF"
 
 #. TRANSLATORS: Error shown when a MOBI file's compressed dictionary record has the wrong signature
 #, fuzzy
@@ -5045,7 +5043,7 @@ msgstr "Недопустимая длина фразы CDIC"
 #. TRANSLATORS: Error shown when a MOBI file's Huffman code length is out of range; {} is the invalid length value
 #, fuzzy
 msgid "Invalid code_len {}"
-msgstr "Недопустимое значение code_len{}"
+msgstr "Недопустимое значение code_len {}"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman decoder recurses too deeply (likely corrupt data)
 #, fuzzy
@@ -5061,7 +5059,7 @@ msgstr "Файл слишком короткий"
 #. TRANSLATORS: Error detail shown when a password-protected ZIP-based document needs a password (the internal sentinel prefix before it is not translated)
 #, fuzzy
 msgid "Password required"
-msgstr "Требуется ввести пароль"
+msgstr "Требуется пароль"
 
 #. TRANSLATORS: Error detail shown when the password for an OpenDocument file is wrong (the internal sentinel prefix before it is not translated)
 #. TRANSLATORS: Error detail shown when the password for a ZIP-based document is wrong (the internal sentinel prefix before it is not translated)
@@ -5076,7 +5074,7 @@ msgstr "Документ зашифрован способом, который P
 #. TRANSLATORS: Error shown when an ODP presentation file has no pages/slides
 #, fuzzy
 msgid "ODP file does not contain any pages"
-msgstr "Файл ODP не содержит ни одной страницы"
+msgstr "Файл ODP не содержит страниц"
 
 #. TRANSLATORS: Written after a presentation slide's text, before the presenter's notes for that slide; {} is the notes
 #, fuzzy
@@ -5101,12 +5099,12 @@ msgstr "Файл FODP не содержит страниц"
 #. TRANSLATORS: Error detail shown when a PDF's password is missing or wrong (the internal sentinel prefix before it is not translated)
 #, fuzzy
 msgid "Password required or incorrect"
-msgstr "Требуется ввести пароль или введенный пароль неверный"
+msgstr "Требуется пароль или он неверен"
 
 #. TRANSLATORS: Error shown when a PDF fails to open for a reason other than a password; {} is the underlying error detail
 #, fuzzy
 msgid "Failed to open PDF document: {}"
-msgstr "Не удалось открыть PDF-документ: {}"
+msgstr "Не удалось открыть документ PDF: {}"
 
 #. TRANSLATORS: Error shown when a legacy PPT presentation file has no slides
 #, fuzzy
@@ -5117,18 +5115,18 @@ msgstr "Файл PPT не содержит слайдов"
 #. TRANSLATORS: Error detail shown when an encrypted Office (OOXML) file needs a password (the internal sentinel prefix before it is not translated)
 #, fuzzy
 msgid "File is encrypted and requires a password"
-msgstr "Файл зашифрован и для его открытия требуется пароль"
+msgstr "Файл зашифрован и требует пароль"
 
 #. TRANSLATORS: Error shown when decrypting an encrypted Office file fails; {} is the underlying error
 #. TRANSLATORS: Error shown when decrypting an encrypted Office (OOXML) file fails; {} is the underlying error
 #, fuzzy
 msgid "Decryption failed (wrong password?): {}"
-msgstr "Ошибка расшифровки (неверный пароль?): {}"
+msgstr "Не удалось расшифровать (неверный пароль?): {}"
 
 #. TRANSLATORS: Error shown when a legacy PPT file's OLE container has no PowerPoint Document stream
 #, fuzzy
 msgid "PowerPoint Document stream not found"
-msgstr "Поток документа PowerPoint не найден"
+msgstr "Поток PowerPoint Document не найден"
 
 #. TRANSLATORS: Error shown when a PPTX presentation file has no slides
 #, fuzzy
@@ -5138,7 +5136,7 @@ msgstr "Файл PPTX не содержит слайдов"
 #. TRANSLATORS: Error shown when an RTF document's tokens fail to parse; {} is the underlying lexer error
 #, fuzzy
 msgid "Failed to parse RTF document: {}"
-msgstr "Ошибка чтения документа RTF: {}"
+msgstr "Не удалось разобрать документ RTF: {}"
 
 #. TRANSLATORS: Fallback label for an audiobook chapter whose embedded title is empty; {} is the chapter number
 #, fuzzy
@@ -5158,7 +5156,7 @@ msgstr "Комментарий"
 #. TRANSLATORS: One comment, after the document's text: the first {} is its author, the second the words it was made on, and the third the comment
 #, fuzzy
 msgid "{} on “{}”: {}"
-msgstr "{} в дату «{}»: {}"
+msgstr "{} к «{}»: {}"
 
 #. TRANSLATORS: One comment made on a point rather than on words, after the document's text: the first {} is its author, the second the comment
 #, fuzzy
@@ -5178,34 +5176,34 @@ msgstr "В файле DOC отсутствуют обязательные пол
 #. TRANSLATORS: Error shown when a legacy DOC file's header signature is invalid
 #, fuzzy
 msgid "Not a valid DOC file (invalid FIB magic)"
-msgstr "Недопустимый файл DOC (неверный идентификатор FIB)"
+msgstr "Недопустимый файл DOC (неверная сигнатура FIB)"
 
 #. TRANSLATORS: Error detail shown when an encrypted legacy DOC file needs a password (the internal sentinel prefix before it is not translated)
 #, fuzzy
 msgid "DOC file is encrypted and requires a password"
-msgstr "Файл DOC зашифрован и требует ввода пароля"
+msgstr "Файл DOC зашифрован и требует пароль"
 
 #. TRANSLATORS: Error detail shown when decrypting a legacy DOC file fails (the internal sentinel prefix before it is not translated); {} is the underlying error
 #, fuzzy
 msgid "DOC decryption failed (wrong password?): {}"
-msgstr "Ошибка расшифровки DOC (неверный пароль?): {}"
+msgstr "Не удалось расшифровать DOC (неверный пароль?): {}"
 
 #. TRANSLATORS: Error shown when a DOC file from Word for Windows 1.x or 2.0 has no readable text
 #. TRANSLATORS: Error shown when a DOC file's fallback content has no readable text
 #. TRANSLATORS: Error shown when a Windows Write or Word for DOS file has no readable text
 #, fuzzy
 msgid "No readable text content found"
-msgstr "Не найдено читаемого текстового содержимого"
+msgstr "Читаемый текст не найден"
 
 #. TRANSLATORS: Error shown when a DOC file's fallback content doesn't look like plain text
 #, fuzzy
 msgid "File content does not look like plain text"
-msgstr "Содержимое файла не выглядит как обычный текст"
+msgstr "Содержимое файла не похоже на обычный текст"
 
 #. TRANSLATORS: Error shown when both DOC parsing strategies fail; the two {} are the underlying error details
 #, fuzzy
 msgid "Legacy DOC parse failed: {}. OOXML fallback failed: {}"
-msgstr "Ошибка анализа устаревшего формата DOC: {}. Ошибка перехода на резервный формат OOXML: {}"
+msgstr "Не удалось разобрать старый формат DOC: {}. Резервный разбор OOXML не удался: {}"
 
 #. TRANSLATORS: Error shown when an XPS document has no pages
 #, fuzzy
@@ -5220,17 +5218,17 @@ msgstr "На этой странице нет текста."
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 #, fuzzy
 msgid "No file extension found for: {}"
-msgstr "Не найдено расширение файла для: {}"
+msgstr "Не найдено расширение файла: {}"
 
 #. TRANSLATORS: Error shown when no parser supports a file's extension; {} is the extension (without the leading dot)
 #, fuzzy
 msgid "No parser found for extension: .{}"
-msgstr "Не найден парсер для расширения: .{}"
+msgstr "Не найден анализатор для расширения: .{}"
 
 #. TRANSLATORS: Error shown when every parser for a file's extension failed; {} is the extension (without the leading dot)
 #, fuzzy
 msgid "All parsers failed for extension: .{}"
-msgstr "Все парсеры не смогли обработать расширение: . {}"
+msgstr "Все анализаторы не справились с расширением: .{}"
 
 #. TRANSLATORS: Announced with how far into an audiobook's chapter the reader is: the time left in it; {} is written like 12:05
 #, fuzzy
@@ -5246,9 +5244,9 @@ msgstr "{} из {}"
 #, fuzzy
 msgid "%d word left"
 msgid_plural "%d words left"
-msgstr[0] "%d слово осталось"
-msgstr[1] "%d слова осталось"
-msgstr[2] "%d слов осталось"
+msgstr[0] "Остался %d слово"
+msgstr[1] "Осталось %d слова"
+msgstr[2] "Осталось %d слов"
 
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 #, fuzzy
@@ -5257,23 +5255,23 @@ msgstr "изображение"
 
 #, fuzzy
 msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
-msgstr "Paperback не может открыть RAR-архив, разделённый на части. Объедините части в один архив, чтобы читать его здесь."
+msgstr "Paperback не может открыть RAR-архив, разделённый на части. Объедините части в один архив, чтобы прочитать его здесь."
 
 #, fuzzy
 msgid "Current version is not a valid semver."
-msgstr "Текущая версия не является корректной версией semver."
+msgstr "Текущая версия не является допустимым semver."
 
 #, fuzzy
 msgid "No release has a valid semver tag."
-msgstr "Ни один выпуск не имеет действительный тег semver."
+msgstr "Ни у одного выпуска нет допустимого тега semver."
 
 #, fuzzy
 msgid "Latest release tag is not a valid semver."
-msgstr "Последний тег релиза не является корректной версией semver."
+msgstr "Тег последнего выпуска не является допустимым semver."
 
 #, fuzzy
 msgid "Invalid public key"
-msgstr "Недействительный открытый ключ"
+msgstr "Недопустимый открытый ключ"
 
 #, fuzzy
 msgid "Failed to read signature"
@@ -5281,11 +5279,11 @@ msgstr "Не удалось прочитать подпись"
 
 #, fuzzy
 msgid "Invalid signature"
-msgstr "Недействительная подпись"
+msgstr "Недопустимая подпись"
 
 #, fuzzy
 msgid "Failed to create private download directory"
-msgstr "Не удалось создать приватный каталог загрузок"
+msgstr "Не удалось создать закрытый каталог загрузки"
 
 #, fuzzy
 msgid "Failed to create file"
@@ -5301,7 +5299,7 @@ msgstr "Не удалось прочитать файл для проверки"
 
 #, fuzzy
 msgid "Signature verification failed"
-msgstr "Проверка подписи не пройдена"
+msgstr "Не удалось проверить подпись"
 
 #, fuzzy
 msgid "Failed to rename verified file"
@@ -5309,11 +5307,11 @@ msgstr "Не удалось переименовать проверенный ф
 
 #, fuzzy
 msgid "Failed to parse release JSON"
-msgstr "Не удалось разобрать JSON релиза"
+msgstr "Не удалось разобрать JSON выпуска"
 
 #, fuzzy
 msgid "Latest release does not include downloadable assets."
-msgstr "Последний релиз не содержит загружаемых ресурсов."
+msgstr "В последнем выпуске нет файлов для загрузки."
 
 #, fuzzy
 msgid "Update is available but no matching download asset or signature was found."
@@ -5321,19 +5319,19 @@ msgstr "Обновление доступно, но подходящий фай�
 
 #, fuzzy
 msgid "Not running from an AppImage; cannot self-update."
-msgstr "Не запущено из AppImage; автоматическое обновление невозможно."
+msgstr "Запуск не из AppImage; невозможно обновить самостоятельно."
 
 #, fuzzy
 msgid "Failed to determine exe path"
-msgstr "Не удалось определить путь exe"
+msgstr "Не удалось определить путь к исполняемому файлу"
 
 #, fuzzy
 msgid "Failed to get exe directory"
-msgstr "Не удалось получить каталог exe"
+msgstr "Не удалось получить каталог исполняемого файла"
 
 #, fuzzy
 msgid "Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
-msgstr "Не удалось определить каталог кэша: ни XDG_CACHE_HOME, ни HOME не установлены"
+msgstr "Не удалось определить каталог кэша: не заданы ни XDG_CACHE_HOME, ни HOME"
 
 #, fuzzy
 msgid "Failed to create cache directory"
@@ -5347,11 +5345,11 @@ msgstr "Не удалось запустить  скрипт обновлени�
 
 #, fuzzy
 msgid "Failed to start installation"
-msgstr "Ошибка при запуске установки"
+msgstr "Не удалось начать установку"
 
 #, fuzzy
 msgid "Failed to stage the application"
-msgstr "Ошибка при подготовке приложения"
+msgstr "Не удалось подготовить приложение"
 
 #, fuzzy
 msgid "The update contains a different application."
@@ -5359,31 +5357,31 @@ msgstr "Обновление содержит другое приложение.
 
 #, fuzzy
 msgid "Could not determine the update log directory."
-msgstr "Не удалось определить каталог журнала обновлений."
+msgstr "Не удалось определить каталог журнала обновления."
 
 #, fuzzy
 msgid "Failed to launch update helper"
-msgstr "Ошибка при запуске вспомогательной программы обновления"
+msgstr "Не удалось запустить помощник обновления"
 
 #, fuzzy
 msgid "The update helper did not start. See the log:"
-msgstr "Вспомогательная программа обновления не запустилась. См. журнал:"
+msgstr "Помощник обновления не запустился. См. журнал:"
 
 #, fuzzy
 msgid "The application did not quit within 60 seconds. The current app was kept."
-msgstr "Приложение не завершило работу в течение 60 секунд. Текущее приложение сохранено."
+msgstr "Приложение не закрылось за 60 секунд. Текущая версия сохранена."
 
 #, fuzzy
 msgid "The installation changed while waiting. The current app was kept."
-msgstr "Установка изменилась во время ожидания. Текущее приложение сохранено."
+msgstr "Установка изменилась во время ожидания. Текущая версия сохранена."
 
 #, fuzzy
 msgid "Could not move the current application. The current app was kept."
-msgstr "Не удалось переместить текущее приложение. Текущее приложение сохранено."
+msgstr "Не удалось переместить текущее приложение. Текущая версия сохранена."
 
 #, fuzzy
 msgid "Could not install the update. The previous version was restored."
-msgstr "Не удалось установить обновление. Восстановлена предыдущая версия."
+msgstr "Не удалось установить обновление. Предыдущая версия восстановлена."
 
 #, fuzzy
 msgid "Could not restore the previous version. Recover it from:"
@@ -5395,7 +5393,7 @@ msgstr "macOS не удалось запустить обновление. Пр�
 
 #, fuzzy
 msgid "Application update failed"
-msgstr "Ошибка при обновлении приложения"
+msgstr "Не удалось обновить приложение"
 
 #, fuzzy
 msgid "Log:"
@@ -5407,7 +5405,7 @@ msgstr "Обновление отменено."
 
 #, fuzzy
 msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
-msgstr "%s завершит работу и откроет образ диска обновления. Перетащите новую версию в папку \"Приложения\", чтобы завершить установку."
+msgstr "Программа %s закроется и откроет образ диска с обновлением. Перетащите новую версию в «Программы», чтобы завершить установку."
 
 #, fuzzy
 msgid "Failed to open disk image"
@@ -5415,50 +5413,48 @@ msgstr "Не удалось открыть образ диска"
 
 #, fuzzy
 msgid "Invalid application metadata"
-msgstr "Неверные метаданные приложения"
+msgstr "Недопустимые метаданные приложения"
 
 #, fuzzy
 msgid "The disk image must contain exactly one matching application."
-msgstr "Образ диска должен содержать ровно одно совпадающее приложение."
+msgstr "Образ диска должен содержать ровно одно подходящее приложение."
 
 #, fuzzy
 msgid "The update must be signed by the application's developer team"
-msgstr "Обновление должно быть подписано командой разработчика приложения"
+msgstr "Обновление должно быть подписано командой разработчиков приложения"
 
 #, fuzzy
 msgid "Invalid application executable."
-msgstr "Неверный исполняемый файл приложения."
+msgstr "Недопустимый исполняемый файл приложения."
 
 #, fuzzy
 msgid "Invalid application executable"
-msgstr "Неверный исполняемый файл приложения"
+msgstr "Недопустимый исполняемый файл приложения"
 
 #, fuzzy
 msgid "Application signature verification failed"
-msgstr "Ошибка при проверке подписи приложения"
+msgstr "Не удалось проверить подпись приложения"
 
 #, fuzzy
 msgid "Failed to mount disk image"
-msgstr "Ошибка при монтировании образа диска"
+msgstr "Не удалось подключить образ диска"
 
 #, fuzzy
 msgid "Failed to unmount disk image"
-msgstr "Ошибка при размонтировании образа диска"
+msgstr "Не удалось отключить образ диска"
 
 #, fuzzy
 msgid ""
 "Update downloaded to: %s\n"
 "Please install it manually."
-msgstr ""
-"Обновление загружено по адресу:%s\n"
-". Пожалуйста, установите его вручную."
+msgstr "Обновление загружено в: %s\nПожалуйста, установите его вручную."
 
 msgid "Update to %s"
 msgstr "Обновить до %s"
 
 #, fuzzy
 msgid "A new version of %s is available. Here's what's new:"
-msgstr "Вышла новая версия программы «%s». Вот что в ней нового:"
+msgstr "Вышла новая версия программы %s. Что нового:"
 
 #. TRANSLATORS: Label for the confirmation dialog "Yes" button
 msgid "&Yes"
@@ -5470,11 +5466,11 @@ msgstr "&Нет"
 
 #, fuzzy
 msgid "No release notes provided."
-msgstr "Сведения о выпуске отсутствуют."
+msgstr "Примечания к выпуску отсутствуют."
 
 #, fuzzy
 msgid "%s Update"
-msgstr "%s Обновление"
+msgstr "Обновление %s"
 
 msgid "Downloading update..."
 msgstr "Загрузка обновления..."
@@ -5485,21 +5481,21 @@ msgstr "Подготовка обновления..."
 
 #, fuzzy
 msgid "Update Ready"
-msgstr "Готов к обновлению"
+msgstr "Обновление готово"
 
 msgid "No updates available."
 msgstr "Нет доступных обновлений."
 
 #, fuzzy
 msgid "No updates available. Latest version: %s"
-msgstr "Обновлений нет. Последняя версия: %s"
+msgstr "Нет доступных обновлений. Последняя версия: %s"
 
 msgid "Info"
 msgstr "Информация"
 
 #, fuzzy
 msgid "Security verification failed. The update might have been tampered with: %s"
-msgstr "Проверка безопасности завершилась неудачно. Возможно, обновление было подделано: %s"
+msgstr "Не удалось проверить безопасность. Возможно, обновление было изменено: %s"
 
 #, fuzzy
 msgid "Security Error"
@@ -5511,7 +5507,7 @@ msgstr "Сервер обновлений вернул ошибку HTTP %s."
 
 #, fuzzy
 msgid "Could not reach the update server. Check your internet connection and try again."
-msgstr "Не удалось связаться с сервером обновлений. Проверьте подключение к интернету и повторите попытку."
+msgstr "Не удалось связаться с сервером обновлений. Проверьте подключение к интернету и попробуйте снова."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 #, fuzzy
@@ -5540,12 +5536,12 @@ msgstr[2] "%d секунд"
 #. TRANSLATORS: Title of the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 #, fuzzy
 msgid "Set Shortcut for {}"
-msgstr "Установить сочетание клавиш для {}"
+msgstr "Задать сочетание клавиш для {}"
 
 #. TRANSLATORS: Instruction text in the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 #, fuzzy
 msgid "Configure shortcut for {}:"
-msgstr "Настройка сочетания клавиш для {}:"
+msgstr "Настройте сочетание клавиш для {}:"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Command modifier in the shortcut, on macOS.
 #, fuzzy
@@ -5575,16 +5571,16 @@ msgstr "&Shift"
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Windows logo key in a system-wide shortcut.
 #, fuzzy
 msgid "&Win"
-msgstr "&Победа"
+msgstr "&Win"
 
 #. TRANSLATORS: Label next to the key field in the Set Shortcut dialog.
 #, fuzzy
 msgid "&Key:"
-msgstr "&Ключ:"
+msgstr "&Клавиша:"
 
 #, fuzzy
 msgid "Tip: click in the key field and press the key combination you want."
-msgstr "Совет: щелкните в поле «Клавиша» и нажмите нужную комбинацию клавиш."
+msgstr "Совет: щёлкните в поле клавиши и нажмите нужное сочетание клавиш."
 
 #. TRANSLATORS: Placeholder shown in the Set Shortcut dialog before any key combination has been captured
 #, fuzzy
@@ -5602,27 +5598,27 @@ msgstr "Клавиша не обнаружена"
 #. TRANSLATORS: Button in the Set Shortcut dialog that clears the captured key combination.
 #, fuzzy
 msgid "&Clear"
-msgstr "&Очистить"
+msgstr "О&чистить"
 
 #. TRANSLATORS: Title of the Keyboard Shortcuts dialog.
 #, fuzzy
 msgid "Customize Keyboard Shortcuts"
-msgstr "Настройка сочетаний клавиш"
+msgstr "Настроить сочетания клавиш"
 
 #. TRANSLATORS: Label above the list of shortcuts for a tab in the Keyboard Shortcuts dialog.
 #, fuzzy
 msgid "&Shortcuts:"
-msgstr "&Сокращения:"
+msgstr "&Сочетания клавиш:"
 
 #. TRANSLATORS: Button in the Keyboard Shortcuts dialog that opens a prompt to assign a new shortcut to the selected action.
 #, fuzzy
 msgid "&Set Shortcut..."
-msgstr "&Установить ярлык..."
+msgstr "&Задать сочетание клавиш..."
 
 #. TRANSLATORS: Button in the Keyboard Shortcuts dialog that removes the shortcut assigned to the selected action.
 #, fuzzy
 msgid "&Clear Shortcut"
-msgstr "&Очистить ярлык"
+msgstr "О&чистить сочетание клавиш"
 
 #. TRANSLATORS: Button in the Keyboard Shortcuts dialog that restores the selected action's shortcut to its default.
 #, fuzzy
@@ -5636,46 +5632,46 @@ msgstr "Восстановить &все по умолчанию"
 
 #, fuzzy
 msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
-msgstr "Системной горячей клавише нужны Ctrl, Alt или Win, иначе она отберёт эту клавишу у других программ."
+msgstr "Системное сочетание клавиш должно содержать Ctrl, Alt или Win, иначе оно заберёт эту клавишу у всех остальных программ."
 
 #. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
 #, fuzzy
 msgid "Shortcut Not Allowed"
-msgstr "Горячая клавиша не разрешена"
+msgstr "Сочетание клавиш запрещено"
 
 #. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
 #, fuzzy
 msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
-msgstr "«{}» уже назначено для «{}». Переназначить на «{}»?"
+msgstr "«{}» уже назначено для «{}». Назначить для «{}»?"
 
 #. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
 #, fuzzy
 msgid "Shortcut Conflict"
-msgstr "Конфликт ярлыков"
+msgstr "Конфликт сочетаний клавиш"
 
 #. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
 #, fuzzy
 msgid "Reset all shortcuts to their default values?"
-msgstr "Сбросить все сочетания клавиш на значения по умолчанию?"
+msgstr "Восстановить все сочетания клавиш по умолчанию?"
 
 #. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
 #, fuzzy
 msgid "Reset all shortcuts in this tab to their default values?"
-msgstr "Сбросить все сочетания клавиш на этой вкладке на значения по умолчанию?"
+msgstr "Восстановить все сочетания клавиш на этой вкладке по умолчанию?"
 
 #. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
 #, fuzzy
 msgid "Reset Shortcuts"
-msgstr "Сброс сочетаний клавиш"
+msgstr "Восстановить сочетания клавиш"
 
 #. TRANSLATORS: A shortcut in the Customize Keyboard Shortcuts list whose key is not on the keyboard layout in use, so it cannot be pressed. The {} placeholder is replaced with the shortcut, for example "Ctrl+;".
 #, fuzzy
 msgid "{} (not on this keyboard layout)"
-msgstr "{} (отсутствует на этой раскладке клавиатуры)"
+msgstr "{} (нет в этой раскладке клавиатуры)"
 
 #, fuzzy
 msgid "&Show/Hide"
-msgstr "&Показать/Скрыть"
+msgstr "&Показать/скрыть"
 
 #, fuzzy
 msgid "Show or hide the window"
@@ -5693,25 +5689,25 @@ msgstr "Экспортировать данные документа"
 #: kt swift
 #, fuzzy
 msgid "Import Document Data"
-msgstr "Импорт данных из документа"
+msgstr "Импортировать данные документа"
 
 #. TRANSLATORS: Message shown when exporting a document's settings and bookmarks to a .paperback file fails
 #: kt swift
 #, fuzzy
 msgid "Failed to export settings"
-msgstr "Не удалось экспортировать настройки"
+msgstr "Не удалось экспортировать параметры"
 
 #. TRANSLATORS: Confirmation shown after importing a document's settings and bookmarks from a .paperback file
 #: kt swift
 #, fuzzy
 msgid "Settings imported"
-msgstr "Настройки импортированы"
+msgstr "Параметры импортированы"
 
 #. TRANSLATORS: Message shown when importing a document's settings and bookmarks from a .paperback file fails
 #: kt swift
 #, fuzzy
 msgid "Failed to import settings"
-msgstr "Не удалось импортировать настройки"
+msgstr "Не удалось импортировать параметры"
 
 #. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
 #: swift
@@ -5729,13 +5725,13 @@ msgstr "Дополнительные параметры"
 #: kt swift
 #, fuzzy
 msgid "Switch to TTS Mode"
-msgstr "Переключиться в режим TTS"
+msgstr "Переключиться в режим озвучивания"
 
 #. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
 #: kt swift
 #, fuzzy
 msgid "Switch to Text Mode"
-msgstr "Перейти в текстовый режим"
+msgstr "Переключиться в текстовый режим"
 
 #: kt swift
 #, fuzzy
@@ -5746,7 +5742,7 @@ msgstr "Недавние документы"
 #: swift
 #, fuzzy
 msgid "Sleep Timer (active)"
-msgstr "Таймер выключения (активен)"
+msgstr "Таймер сна (активен)"
 
 #. TRANSLATORS: Label for the wheel picker choosing between the Headings and Links tabs
 #: swift
@@ -5758,25 +5754,25 @@ msgstr "Тип"
 #: swift
 #, fuzzy
 msgid "No Elements"
-msgstr "Элементов нет"
+msgstr "Нет элементов"
 
 #. TRANSLATORS: Description shown under the "No Elements" title explaining what would appear here
 #: swift
 #, fuzzy
 msgid "Headings, images, and other elements will appear here."
-msgstr "Здесь будут отображаться заголовки, изображения и другие элементы."
+msgstr "Здесь появятся заголовки, изображения и другие элементы."
 
 #. TRANSLATORS: Shown in the main reading area when no document is currently open
 #: swift
 #, fuzzy
 msgid "No document open"
-msgstr "Документы не открыты"
+msgstr "Нет открытого документа"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
 #, fuzzy
 msgid "Show All"
-msgstr "Показать всё"
+msgstr "Показать все"
 
 #. TRANSLATORS: Toggle label; when on, search matching is case-sensitive
 #: kt swift
@@ -5800,13 +5796,13 @@ msgstr "Регулярное выражение"
 #: swift
 #, fuzzy
 msgid "Open Error"
-msgstr "Открытая ошибка"
+msgstr "Ошибка открытия"
 
 #. TRANSLATORS: Accessibility label for the toolbar button that opens a file picker to choose a document
 #: kt swift
 #, fuzzy
 msgid "Open Book"
-msgstr "«Открытая книга»"
+msgstr "Открыть книгу"
 
 #: kt swift
 #, fuzzy
@@ -5829,7 +5825,7 @@ msgstr "Файл не найден"
 #: kt swift
 #, fuzzy
 msgid "Currently Open"
-msgstr "В настоящее время открыто"
+msgstr "Открыт"
 
 #. TRANSLATORS: Title of the empty-state view shown when no documents have been opened yet
 #: swift
@@ -5841,7 +5837,7 @@ msgstr "Нет недавних документов"
 #: swift
 #, fuzzy
 msgid "Documents you open will appear here."
-msgstr "Открытые вами документы будут отображаться здесь."
+msgstr "Здесь появятся открытые вами документы."
 
 #. TRANSLATORS: Section header in Settings grouping text-to-speech voice/rate/pitch controls
 #: swift
@@ -5858,7 +5854,7 @@ msgstr "Голос"
 #: swift
 #, fuzzy
 msgid "Rate"
-msgstr "Оценить"
+msgstr "Скорость"
 
 #. TRANSLATORS: VoiceOver accessibility label for the read-aloud bar's speech rate control
 #: kt swift
@@ -5875,7 +5871,7 @@ msgstr "Тон"
 #: kt swift
 #, fuzzy
 msgid "Play Sample"
-msgstr "Прослушать фрагмент"
+msgstr "Воспроизвести пример"
 
 #. TRANSLATORS: Row label for the control that scales the size of document text
 #: kt swift
@@ -5887,19 +5883,19 @@ msgstr "Размер текста"
 #: kt swift
 #, fuzzy
 msgid "Line Spacing"
-msgstr "Интервал между строками:"
+msgstr "Межстрочный интервал"
 
 #. TRANSLATORS: Label for the picker choosing how much space sits between paragraphs
 #: kt swift
 #, fuzzy
 msgid "Paragraph Spacing"
-msgstr "Интервал между абзацами:"
+msgstr "Интервал между абзацами"
 
 #. TRANSLATORS: Label for the picker choosing how document text is aligned
 #: kt swift
 #, fuzzy
 msgid "Alignment"
-msgstr "Выравнивание текста:"
+msgstr "Выравнивание"
 
 #. TRANSLATORS: Section header in Settings grouping general app behavior toggles
 #: swift
@@ -5911,13 +5907,13 @@ msgstr "Поведение"
 #: swift
 #, fuzzy
 msgid "Restore last open documents"
-msgstr "Восстановить последние открытые документы"
+msgstr "Восстанавливать последние открытые документы"
 
 #. TRANSLATORS: Toggle controlling whether an upward swipe advances (vs. reverses) navigation
 #: kt swift
 #, fuzzy
 msgid "Swipe up moves forward"
-msgstr "Пролистывание вверх — переход вперед"
+msgstr "Пролистывание вверх — переход вперёд"
 
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
@@ -5935,13 +5931,13 @@ msgstr "Строки"
 #: kt swift
 #, fuzzy
 msgid "Characters"
-msgstr "Персонажи"
+msgstr "Символы"
 
 #. TRANSLATORS: Row label for the document's character count with whitespace excluded
 #: kt swift
 #, fuzzy
 msgid "Characters (excluding spaces)"
-msgstr "Символы (без учета пробелов)"
+msgstr "Символы (без пробелов)"
 
 #. TRANSLATORS: Label for the wheel picker that chooses whether Go To navigates by line, page, or percent
 #: swift
@@ -5982,7 +5978,7 @@ msgstr "Процент"
 #: kt swift
 #, fuzzy
 msgid "Go To"
-msgstr "Перейти к"
+msgstr "Перейти"
 
 #. TRANSLATORS: Placeholder text for the password entry field
 #: swift
@@ -5994,13 +5990,13 @@ msgstr "Пароль"
 #: swift
 #, fuzzy
 msgid "Enter password for {}"
-msgstr "Введите пароль для домена {}"
+msgstr "Введите пароль для {}"
 
 #. TRANSLATORS: Navigation title of the sheet prompting for a document's password
 #: swift
 #, fuzzy
 msgid "Password Required"
-msgstr "Требуется ввести пароль"
+msgstr "Требуется пароль"
 
 #. TRANSLATORS: Section header grouping the scope picker for a text-substitution rule
 #: swift
@@ -6012,7 +6008,7 @@ msgstr "Правило"
 #: swift
 #, fuzzy
 msgid "Scope"
-msgstr "Область применения"
+msgstr "Область действия"
 
 #. TRANSLATORS: Badge on a rule row indicating whether the rule applies per-word or per-paragraph
 #: swift
@@ -6030,7 +6026,7 @@ msgstr "Абзац"
 #: swift
 #, fuzzy
 msgid "Pattern & Replacement"
-msgstr "Шаблоны и замена"
+msgstr "Шаблон и замена"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
 #: kt swift
@@ -6048,7 +6044,7 @@ msgstr "Замена"
 #: kt swift
 #, fuzzy
 msgid "Whole word only"
-msgstr "Только целые слова"
+msgstr "Только целое слово"
 
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
 #: kt swift
@@ -6066,7 +6062,7 @@ msgstr "Включено"
 #: swift
 #, fuzzy
 msgid "Apply to"
-msgstr "Подать заявку на"
+msgstr "Применять к"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
 #: kt swift
@@ -6090,12 +6086,12 @@ msgstr "Сохранить"
 #: swift
 #, fuzzy
 msgid "Apply To"
-msgstr "Подать заявку на"
+msgstr "Применять к"
 
 #: swift
 #, fuzzy
 msgid "Sleep timer running, {} remaining"
-msgstr "Включен таймер выключения, осталось {}"
+msgstr "Таймер сна запущен, осталось: {}"
 
 #. TRANSLATORS: Sleep timer duration option that reveals a field to type a custom number of
 #. minutes; {} is the number typed so far, e.g. "Custom: 45 minutes" — shown once non-empty
@@ -6107,12 +6103,12 @@ msgstr "Включен таймер выключения, осталось {}"
 #: swift
 #, fuzzy
 msgid "Custom"
-msgstr "Пользовательский"
+msgstr "Свой"
 
 #: swift
 #, fuzzy
 msgid "Custom: {} minutes"
-msgstr "Пользовательский: {} минут"
+msgstr "Свой: {} мин"
 
 #: swift
 #, fuzzy
@@ -6123,7 +6119,7 @@ msgstr "Длительность"
 #: kt swift
 #, fuzzy
 msgid "Minutes"
-msgstr "Протокол"
+msgstr "Минуты"
 
 #. TRANSLATORS: Button that dismisses the keyboard after typing a custom sleep timer duration
 #: swift
@@ -6165,7 +6161,7 @@ msgstr "Содержание"
 #: swift
 #, fuzzy
 msgid "No Table of Contents"
-msgstr "Оглавление отсутствует"
+msgstr "Нет оглавления"
 
 #. TRANSLATORS: Description shown below the "No Table of Contents" title
 #: swift
@@ -6177,13 +6173,13 @@ msgstr "В этом документе нет оглавления."
 #: kt swift
 #, fuzzy
 msgid "Navigation unit"
-msgstr "Навигационный блок"
+msgstr "Единица навигации"
 
 #. TRANSLATORS: Accessibility label for the "previous" button when navigating audio by time; {} is an amount like "30 seconds"
 #: swift
 #, fuzzy
 msgid "Previous {}"
-msgstr "Предыдущая статья «{}»"
+msgstr "Назад: {}"
 
 #. TRANSLATORS: Accessibility label for the play/pause button, which toggles between these two states
 #: kt swift
@@ -6195,7 +6191,7 @@ msgstr "Пауза"
 #: kt swift
 #, fuzzy
 msgid "Play"
-msgstr "Играть"
+msgstr "Воспроизвести"
 
 #. TRANSLATORS: Accessibility announcement spoken when trying to navigate past the start or end of the document
 #: swift
@@ -6207,13 +6203,13 @@ msgstr "Начало документа"
 #: swift
 #, fuzzy
 msgid "Next {}"
-msgstr "Далее {}"
+msgstr "Вперёд: {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
 #: swift
 #, fuzzy
 msgid "Press play to start listening."
-msgstr "Нажмите кнопку «Воспроизвести», чтобы начать прослушивание."
+msgstr "Нажмите «Воспроизвести», чтобы начать прослушивание."
 
 #. TRANSLATORS: Fallback label for a link in the Elements screen when it has no visible text
 #: kt
@@ -6236,7 +6232,7 @@ msgstr "Выберите формат для экспорта текущего �
 #: swift kt
 #, fuzzy
 msgid "Plain Text (.txt)"
-msgstr "Простой текст (.txt)"
+msgstr "Обычный текст (.txt)"
 
 #. TRANSLATORS: Export format option to save the document as an HTML file
 #: swift kt
@@ -6254,7 +6250,7 @@ msgstr "Markdown (.md)"
 #: kt
 #, fuzzy
 msgid "No supported books or folders found here."
-msgstr "Здесь не найдено ни одной поддерживаемой книги или папки."
+msgstr "Здесь нет поддерживаемых книг или папок."
 
 #. TRANSLATORS: TalkBack description of a file browser entry's type, read as e.g. "myfile.epub, File, modified ..."
 #: kt
@@ -6272,7 +6268,7 @@ msgstr "Внутренняя память"
 #: kt
 #, fuzzy
 msgid "Search Term"
-msgstr "Поисковый запрос"
+msgstr "Искомый текст"
 
 #. TRANSLATORS: Button that opens a dropdown of previously used search terms
 #: swift kt
@@ -6295,7 +6291,7 @@ msgstr "Требуется доступ ко всем файлам"
 #: kt
 #, fuzzy
 msgid "Paperback requires the 'All Files Access' permission to enable the custom in-app file browser."
-msgstr "Для работы Paperback требуется право доступа «Доступ ко всем файлам», чтобы включить настраиваемый встроенный файловый браузер."
+msgstr "Для работы встроенного файлового браузера Paperback требуется разрешение «Доступ ко всем файлам»."
 
 #. TRANSLATORS: Heading introducing the list of reasons the permission is needed
 #: kt
@@ -6307,25 +6303,25 @@ msgstr "Зачем это нужно:"
 #: kt
 #, fuzzy
 msgid "To provide a fast, fully screen-reader accessible file manager inside the app."
-msgstr "• Обеспечить в приложении быстрый файловый менеджер, полностью доступный для экранных считывателей."
+msgstr "Чтобы предоставить быстрый файловый менеджер, полностью доступный для программ экранного доступа."
 
 #. TRANSLATORS: Second reason for requesting the "All Files Access" permission
 #: kt
 #, fuzzy
 msgid "To load large files instantly without needing to copy them into the app's cache."
-msgstr "• Мгновенная загрузка больших файлов без необходимости их копирования в кэш приложения."
+msgstr "Чтобы мгновенно загружать большие файлы без копирования в кэш приложения."
 
 #. TRANSLATORS: Third reason for requesting the "All Files Access" permission
 #: kt
 #, fuzzy
 msgid "To display the exact local file paths of your documents."
-msgstr "• Для отображения точных локальных путей к вашим документам."
+msgstr "Чтобы показывать точные локальные пути к вашим документам."
 
 #. TRANSLATORS: Button label to grant the requested permission
 #: kt
 #, fuzzy
 msgid "Grant"
-msgstr "Предоставить"
+msgstr "Разрешить"
 
 #. TRANSLATORS: Button label to dismiss the permission rationale dialog without granting it
 #: kt
@@ -6337,7 +6333,7 @@ msgstr "Не сейчас"
 #: kt
 #, fuzzy
 msgid "Custom Timer"
-msgstr "Пользовательский таймер"
+msgstr "Свой таймер"
 
 #. TRANSLATORS: Button to return from the custom-minutes entry view to the main sleep timer view
 #: kt
@@ -6349,19 +6345,19 @@ msgstr "Назад"
 #: kt
 #, fuzzy
 msgid "Start"
-msgstr "Начало"
+msgstr "Запустить"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
 #, fuzzy
 msgid "Active: {} remaining"
-msgstr "Активно: {} осталось"
+msgstr "Активен, осталось: {}"
 
 #. TRANSLATORS: Unit label shown under the sleep timer's remaining time
 #: kt
 #, fuzzy
 msgid "remaining"
-msgstr "Оставшееся время"
+msgstr "осталось"
 
 #. TRANSLATORS: Button to cancel the currently running sleep timer
 #: kt
@@ -6379,25 +6375,25 @@ msgstr "Изменить на:"
 #: kt
 #, fuzzy
 msgid "{} minutes"
-msgstr "{} минут"
+msgstr "{} мин"
 
 #. TRANSLATORS: Chip to switch to the custom-minutes entry view for the sleep timer
 #: kt
 #, fuzzy
 msgid "Custom time..."
-msgstr "Время настраивать..."
+msgstr "Другое время..."
 
 #. TRANSLATORS: TalkBack state description for a table-of-contents or heading row announcing whether its children are shown
 #: swift kt
 #, fuzzy
 msgid "Expanded"
-msgstr "Развернуто"
+msgstr "Развёрнуто"
 
 #. TRANSLATORS: TalkBack state description for a table-of-contents or heading row announcing whether its children are shown
 #: swift kt
 #, fuzzy
 msgid "Collapsed"
-msgstr "Свернуто"
+msgstr "Свёрнуто"
 
 #. TRANSLATORS: TalkBack custom action toggling whether a table-of-contents or heading row's children are shown
 #: swift kt
@@ -6430,37 +6426,37 @@ msgstr "Документ экспортирован"
 #: swift kt
 #, fuzzy
 msgid "Failed to export document"
-msgstr "Не удалось экспортировать документ."
+msgstr "Не удалось экспортировать документ"
 
 #. TRANSLATORS: Shown on the main screen before the app has finished loading any document state
 #: kt
 #, fuzzy
 msgid "No document open. Please open a book."
-msgstr "Документ не открыт. Пожалуйста, откройте книгу."
+msgstr "Нет открытого документа. Пожалуйста, откройте книгу."
 
 #. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
 #: kt
 #, fuzzy
 msgid "No Documents"
-msgstr "Документов нет"
+msgstr "Нет документов"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
 #, fuzzy
 msgid "Sleep timer: {}"
-msgstr "Таймер выключения: {}"
+msgstr "Таймер сна: {}"
 
 #. TRANSLATORS: Accessibility action to cancel the active reading sleep timer
 #: kt
 #, fuzzy
 msgid "Cancel sleep timer"
-msgstr "Отменить таймер выключения"
+msgstr "Отменить таймер сна"
 
 #. TRANSLATORS: Confirm button to proceed with importing the found document settings
 #: kt
 #, fuzzy
 msgid "Import"
-msgstr "Импорт"
+msgstr "Импортировать"
 
 #. TRANSLATORS: Accessibility label for the overflow icon button that opens the options menu
 #: kt
@@ -6491,7 +6487,7 @@ msgstr "Список элементов"
 #: swift kt
 #, fuzzy
 msgid "No more matches."
-msgstr "Больше совпадений нет."
+msgstr "Больше нет совпадений."
 
 #. TRANSLATORS: Name of the "heading" reading/navigation unit
 #: swift kt
@@ -6543,7 +6539,7 @@ msgstr "Разделитель"
 #: kt
 #, fuzzy
 msgid "{} seconds"
-msgstr "{} секунд"
+msgstr "{} секунды"
 
 #. TRANSLATORS: Shown next to a permission on the onboarding screen once it has been granted
 #: kt
@@ -6555,13 +6551,13 @@ msgstr "✓ Предоставлено"
 #: kt
 #, fuzzy
 msgid "Before You Start"
-msgstr "Прежде чем начать"
+msgstr "Перед началом"
 
 #. TRANSLATORS: Intro paragraph explaining that the following sections describe requested permissions
 #: kt
 #, fuzzy
 msgid "Paperback works best with a couple of permissions. Here's what we ask for and why:"
-msgstr "Paperback работает лучше всего с несколькими разрешениями. Вот что мы запрашиваем и почему:"
+msgstr "Paperback лучше всего работает с несколькими разрешениями. Вот что мы запрашиваем и зачем:"
 
 #. TRANSLATORS: Heading for the notifications permission section on the onboarding screen
 #: kt
@@ -6597,13 +6593,13 @@ msgstr "Продолжить"
 #: kt
 #, fuzzy
 msgid "Restore last open book"
-msgstr "Восстановить последнюю открытую книгу"
+msgstr "Восстанавливать последнюю открытую книгу"
 
 #. TRANSLATORS: Settings switch: use the app's built-in file browser instead of the system document picker
 #: kt
 #, fuzzy
 msgid "Use in-app file browser (requires All Files permission)"
-msgstr "Использование встроенного файлового браузера (требуется разрешение «Все файлы»)"
+msgstr "Использовать встроенный файловый браузер (требуется разрешение на доступ ко всем файлам)"
 
 #. TRANSLATORS: Section heading for text-to-speech (read-aloud) settings
 #: kt
@@ -6614,25 +6610,25 @@ msgstr "Синтез речи"
 #: kt
 #, fuzzy
 msgid "System Default"
-msgstr "Стандартное значение"
+msgstr "Системный по умолчанию"
 
 #. TRANSLATORS: TalkBack label for the read-aloud bar's back button when navigating audio by time; {} is an amount like "30 seconds"
 #: kt
 #, fuzzy
 msgid "Back {}"
-msgstr "Назад {}"
+msgstr "Назад: {}"
 
 #. TRANSLATORS: TalkBack label for the read-aloud bar's forward button when navigating audio by time; {} is an amount like "30 seconds"
 #: kt
 #, fuzzy
 msgid "Forward {}"
-msgstr "Вперёд {}"
+msgstr "Вперёд: {}"
 
 #. TRANSLATORS: Placeholder in the Go To dialog's number field; {} is the mode name ("Line", "Page", or "Percentage")
 #: kt
 #, fuzzy
 msgid "Enter {}"
-msgstr "Введите {}"
+msgstr "Введите: {}"
 
 #. TRANSLATORS: Shown in place of the document when it could not be opened; {} is the reason
 #: kt
@@ -6644,7 +6640,7 @@ msgstr "Ошибка загрузки документа: {}"
 #: kt
 #, fuzzy
 msgid "Speech Engine"
-msgstr "Речевой движок"
+msgstr "Механизм синтеза речи"
 
 #: kt
 #, fuzzy
@@ -6654,7 +6650,7 @@ msgstr "1 книга"
 #: kt
 #, fuzzy
 msgid "{} books"
-msgstr "{} книг"
+msgstr "Книг: {}"
 
 #: kt swift
 #, fuzzy
@@ -6665,23 +6661,23 @@ msgstr "..."
 #: swift
 #, fuzzy
 msgid "Go To..."
-msgstr "Перейти к"
+msgstr "Перейти к..."
 
 #. TRANSLATORS: Placeholder text shown in the empty search field of the Find screen
 #: swift
 #, fuzzy
 msgid "Search..."
-msgstr "Поиск"
+msgstr "Поиск..."
 
 #: swift
 #, fuzzy
 msgid "Custom: {} minute"
-msgstr "Пользовательский: {} минута"
+msgstr "Своё время: {} минута"
 
 #: swift
 #, fuzzy
 msgid "Custom: {} minutes⁣"
-msgstr "Пользовательский: {} минут⁣"
+msgstr "Своё время: {} минуты"
 
 #. TRANSLATORS: Sentence announced to screen readers with the document's word count; {} is
 #. replaced with the number. Which of the three forms is used depends on the target language's
@@ -6719,12 +6715,12 @@ msgstr "{} секунда"
 #: kt
 #, fuzzy
 msgid "{} seconds⁣"
-msgstr "{} секунд⁣"
+msgstr "{} секунд"
 
 #: swift kt
 #, fuzzy
 msgid "This document contains {} words.⁣"
-msgstr "Этот документ содержит {} слов.⁣"
+msgstr "Этот документ содержит {} слов."
 
 #. TRANSLATORS: Unit label shown under the large word-count number. Which of the
 #. three forms is used depends on the target language's own plural rule, read
@@ -6733,25 +6729,25 @@ msgstr "Этот документ содержит {} слов.⁣"
 #: kt
 #, fuzzy
 msgid "words⁣"
-msgstr "слов⁣"
+msgstr "слов"
 
 #. TRANSLATORS: Closing note explaining the fallback if the user denies the permission
 #: kt
 #, fuzzy
 msgid "If you deny this permission, you can still use the Android System File Picker to open your books by turning off the custom file browser setting."
-msgstr "Если вы откажете в предоставлении этого разрешения, вы всё равно сможете использовать системный файловый выборщик Android для открытия книг, отключив настройку «Пользовательский файловый браузер»."
+msgstr "Если вы откажете в этом разрешении, вы всё равно сможете открывать книги через системный выбор файлов Android, отключив параметр встроенного файлового браузера."
 
 #. TRANSLATORS: Explanation of why the app requests the notifications permission
 #: kt
 #, fuzzy
 msgid "Lets Paperback show playback controls in the notification shade while text-to-speech is reading, so you can pause, resume, and skip without reopening the app."
-msgstr "Позволяет Paperback показывать элементы управления воспроизведением в области уведомлений, пока работает синтез речи "
+msgstr "Позволяет Paperback показывать элементы управления воспроизведением в шторке уведомлений во время чтения вслух, чтобы вы могли приостанавливать, возобновлять и пропускать, не открывая приложение снова."
 
 #. TRANSLATORS: Explanation of why the app requests the all files access permission
 #: kt
 #, fuzzy
 msgid "Powers the optional in-app file browser, so you can open documents from anywhere on your device — including network drives — instantly, with full screen-reader support. You can skip this and use the system file picker instead."
-msgstr "Включает дополнительный встроенный обозреватель файлов, позволяющий открывать документы откуда угодно на вашем устройстве — включая сетевые диски — мгновенно, с полной поддержкой средства чтения с экрана. Вы можете пропустить это и вместо этого использовать системный обозреватель файлов."
+msgstr "Обеспечивает работу необязательного встроенного файлового браузера, чтобы вы могли мгновенно открывать документы из любого места на устройстве, включая сетевые диски, с полной поддержкой программ экранного доступа. Вы можете пропустить это и использовать системный выбор файлов."
 
 #. TRANSLATORS: Announced by the screen reader when the in-app file browser opens
 #: kt
@@ -6763,19 +6759,19 @@ msgstr "Файловый менеджер"
 #: swift kt
 #, fuzzy
 msgid "{}% through"
-msgstr "{}% прочитано"
+msgstr "Прочитано: {} %"
 
 #. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
 #: swift
 #, fuzzy
 msgid "With VoiceOver, swipe up on the play button to move forward, or down to move back."
-msgstr "Через VoiceOver проводите пальцем вверх по кнопке воспроизведения, чтобы перейти вперед, или вниз, чтобы вернуться назад."
+msgstr "С VoiceOver проведите вверх по кнопке воспроизведения, чтобы перейти вперёд, или вниз, чтобы вернуться назад."
 
 #. TRANSLATORS: Explanation shown under the "Swipe up moves forward" switch
 #: kt
 #, fuzzy
 msgid "With TalkBack, swipe up on the play button to move forward, or down to move back."
-msgstr "Через TalkBack проводите пальцем вверх по кнопке воспроизведения, чтобы перейти вперед, или вниз, чтобы вернуться назад."
+msgstr "С TalkBack проведите вверх по кнопке воспроизведения, чтобы перейти вперёд, или вниз, чтобы вернуться назад."
 
 #. TRANSLATORS: TalkBack description of the folder the file browser is showing; {} is its path
 #: kt
@@ -6792,7 +6788,7 @@ msgstr "{}, {}, изменено {}{}"
 #: swift kt
 #, fuzzy
 msgid "{} percent"
-msgstr "{} процентов"
+msgstr "{} %"
 
 #. TRANSLATORS: TalkBack state of a heading line in the document; {} is its level number
 #: kt
@@ -6809,13 +6805,13 @@ msgstr "перейти к заголовку"
 #: swift kt
 #, fuzzy
 msgid "{}, Level {}"
-msgstr "{}, Уровень {}"
+msgstr "{}, уровень {}"
 
 #. TRANSLATORS: TalkBack action label for a link in the elements list, read as "double tap to go to link"
 #: kt
 #, fuzzy
 msgid "go to link"
-msgstr "перейти по ссылке"
+msgstr "перейти к ссылке"
 
 #. TRANSLATORS: TalkBack action label for a long press that opens the import and export menu
 #: kt
@@ -6839,13 +6835,13 @@ msgstr "перейти к главе"
 #: kt
 #, fuzzy
 msgid "This is a sample of the selected speech engine."
-msgstr "Это пример выбранного речевого движка."
+msgstr "Это пример выбранного механизма синтеза речи."
 
 #. TRANSLATORS: Announced when the Go To Page shortcut is used on a document with no page numbers
 #: kt
 #, fuzzy
 msgid "This document does not contain pages."
-msgstr "Этот документ не содержит страниц."
+msgstr "В этом документе нет страниц."
 
 #. TRANSLATORS: Name of the "formula" reading/navigation unit
 #: swift kt
@@ -6857,13 +6853,13 @@ msgstr "Формула"
 #: kt swift
 #, fuzzy
 msgid "No matches."
-msgstr "Совпадений не найдено."
+msgstr "Нет совпадений."
 
 #. TRANSLATORS: Appearance option following the phone's own light/dark setting
 #: swift
 #, fuzzy
 msgid "System"
-msgstr "Система"
+msgstr "Системная"
 
 #. TRANSLATORS: Appearance option pinning the app to its light colours
 #: swift
@@ -6875,25 +6871,25 @@ msgstr "Светлая"
 #: swift
 #, fuzzy
 msgid "Dark"
-msgstr "Тёмный"
+msgstr "Тёмная"
 
 #. TRANSLATORS: Toggle that renders document text in pure black on white, or white on black
 #: kt swift
 #, fuzzy
 msgid "High Contrast Text"
-msgstr "Высокий контраст текста"
+msgstr "Высококонтрастный текст"
 
 #. TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
 #: kt swift
 #, fuzzy
 msgid "Hide previous and next buttons"
-msgstr "Скрыть кнопки предыдущего и следующего"
+msgstr "Скрыть кнопки «Предыдущий» и «Следующий»"
 
 #. TRANSLATORS: Body of the dialog confirming that the recent documents list should be emptied
 #: kt swift
 #, fuzzy
 msgid "This empties the list. The documents themselves are not deleted."
-msgstr "Это очищает список. Сами документы не удаляются."
+msgstr "Список будет очищен. Сами документы не удаляются."
 
 #. TRANSLATORS: Value of the paragraph pause setting; {} is a number of milliseconds
 #: kt swift
@@ -6923,7 +6919,7 @@ msgstr "Исходный файл"
 #: kt
 #, fuzzy
 msgid "Settings exported"
-msgstr "Настройки экспортированы"
+msgstr "Параметры экспортированы"
 
 #. TRANSLATORS: Settings row showing the language Paperback is shown in; choosing it opens Paperback's page in the system Settings app, where the language can be changed
 #: kt swift
@@ -6935,7 +6931,7 @@ msgstr "Язык"
 #: kt swift
 #, fuzzy
 msgid "Opens Paperback in the Settings app, where its language can be changed."
-msgstr "Открывает Paperback в приложении «Параметры», где можно изменить язык."
+msgstr "Открывает Paperback в приложении «Настройки», где можно изменить язык."
 
 #. TRANSLATORS: Accessibility label for the read-aloud bar's previous button when navigating by paragraph
 #: kt swift
@@ -6965,7 +6961,7 @@ msgstr "Следующая строка"
 #: kt
 #, fuzzy
 msgid "Show all options in a menu"
-msgstr "Показать все параметры в меню"
+msgstr "показать все параметры в меню"
 
 #. TRANSLATORS: TalkBack action on a document tab that closes it; {} is the document's title
 #: kt
@@ -6977,13 +6973,13 @@ msgstr "Закрыть {}"
 #: kt
 #, fuzzy
 msgid "Select navigation unit"
-msgstr "Выбрать единицу навигации"
+msgstr "выбрать единицу навигации"
 
 #. TRANSLATORS: TalkBack action on the read-aloud bar's speech rate control, which opens the list of rates
 #: kt
 #, fuzzy
 msgid "Select speech rate"
-msgstr "Выбрать скорость речи"
+msgstr "выбрать скорость речи"
 
 #. TRANSLATORS: Title of the file manager's top level, which lists the device's storage volumes
 #: kt
@@ -6995,25 +6991,25 @@ msgstr "Устройства хранения"
 #: kt
 #, fuzzy
 msgid "Go up to parent directory: {}"
-msgstr "Перейти в родительскую папку: {}"
+msgstr "Перейти в родительский каталог: {}"
 
 #. TRANSLATORS: Toggle controlling whether TTS stops after the paragraph containing a Find match while Find is the navigation unit
 #: swift kt
 #, fuzzy
 msgid "Stop reading after search matches"
-msgstr "Остановить чтение после совпадений поиска"
+msgstr "Останавливать чтение после совпадений поиска"
 
 #. TRANSLATORS: Explanation of the Find playback setting; turning it off lets reading continue without changing the navigation unit
 #: swift kt
 #, fuzzy
 msgid "Turn off to continue reading while navigating by search matches."
-msgstr "Отключите, чтобы продолжить чтение при навигации по результатам поиска."
+msgstr "Выключите, чтобы продолжать чтение при навигации по совпадениям поиска."
 
 #. TRANSLATORS: VoiceOver label for the read-aloud bar's control that speeds up or slows down a book's recorded audio
 #: kt swift
 #, fuzzy
 msgid "Audio Speed"
-msgstr "Скорость воспроизведения"
+msgstr "Скорость аудио"
 
 #: swift
 #, fuzzy
@@ -7024,19 +7020,19 @@ msgstr "Речь для этой книги"
 #: swift
 #, fuzzy
 msgid "{} item"
-msgstr "{} элемент"
+msgstr "Элементов: {}"
 
 #. TRANSLATORS: Spoken on entering a list in text mode; {} is how many items it has. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
 #: swift
 #, fuzzy
 msgid "{} items"
-msgstr "{} элемента"
+msgstr "Элементов: {}"
 
 #. TRANSLATORS: Spoken on entering a list in text mode; {} is how many items it has. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
 #: swift
 #, fuzzy
 msgid "{} items⁣"
-msgstr "{} элементов⁣"
+msgstr "Элементов: {}"
 
 #. TRANSLATORS: Spoken for an empty table cell in text mode
 #: swift
@@ -7054,25 +7050,25 @@ msgstr "Разделы"
 #: swift
 #, fuzzy
 msgid "Own Voice"
-msgstr "Собственный голос"
+msgstr "Свой голос"
 
 #. TRANSLATORS: Switch in Speech for This Book giving the open book a speech rate of its own instead of the one in Settings
 #: swift
 #, fuzzy
 msgid "Own Rate"
-msgstr "Собственная скорость"
+msgstr "Своя скорость"
 
 #. TRANSLATORS: Switch in Speech for This Book giving the open book a pitch of its own instead of the one in Settings
 #: swift
 #, fuzzy
 msgid "Own Pitch"
-msgstr "Собственный тон"
+msgstr "Свой тон"
 
 #. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 #, fuzzy
 msgid "Whatever is switched off follows Settings."
-msgstr "Отключённые параметры следуют настройкам."
+msgstr "Всё, что выключено, соответствует параметрам."
 
 #. TRANSLATORS: Button that empties the recent documents list
 #: kt swift
@@ -7102,7 +7098,7 @@ msgstr "Средняя длительность"
 #: kt
 #, fuzzy
 msgid "Select audio speed"
-msgstr "Выбрать скорость воспроизведения"
+msgstr "выбрать скорость аудио"
 
 #. TRANSLATORS: Section header in Settings grouping controls for how document text is displayed
 #: kt swift
@@ -7119,29 +7115,29 @@ msgstr "Время"
 #: kt swift
 #, fuzzy
 msgid "{} word left"
-msgstr "осталось {} слово"
+msgstr "Осталось слов: {}"
 
 #: kt swift
 #, fuzzy
 msgid "{} words left"
-msgstr "осталось {} слов"
+msgstr "Осталось слов: {}"
 
 #: kt swift
 #, fuzzy
 msgid "{} words left⁣"
-msgstr "осталось {} слов⁣"
+msgstr "Осталось слов: {}⁣"
 
 #. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
 #: kt swift
 #, fuzzy
 msgid "Show book progress"
-msgstr "Показать прогресс книги"
+msgstr "Показать прогресс по книге"
 
 #. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
 #: kt swift
 #, fuzzy
 msgid "Show chapter progress"
-msgstr "Показать прогресс главы"
+msgstr "Показать прогресс по главе"
 
 #. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
 #: kt swift
@@ -7201,7 +7197,7 @@ msgstr "Добавить заметку..."
 #: swift
 #, fuzzy
 msgid "Show"
-msgstr "Показать"
+msgstr "Показывать"
 
 #. TRANSLATORS: Swipe / accessibility action deleting a bookmark from the Bookmarks screen
 #: kt swift
@@ -7219,19 +7215,19 @@ msgstr "Нет закладок"
 #: kt swift
 #, fuzzy
 msgid "Tap the bookmark button while reading to mark your place."
-msgstr "Коснитесь кнопки закладки во время чтения, чтобы отметить своё место."
+msgstr "Нажмите кнопку закладки во время чтения, чтобы отметить место."
 
 #. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
 #: swift
 #, fuzzy
 msgid "Double-tap to edit."
-msgstr "Дважды коснитесь для редактирования."
+msgstr "Дважды нажмите, чтобы редактировать."
 
 #. TRANSLATORS: Heading over the passage (or audiobook time) a bookmark note is attached to
 #: swift
 #, fuzzy
 msgid "Bookmarked"
-msgstr "Закладка"
+msgstr "В закладках"
 
 #. TRANSLATORS: Heading over the text field where a bookmark's note is typed
 #: swift
@@ -7249,7 +7245,7 @@ msgstr "Удалить заметку"
 #: kt
 #, fuzzy
 msgid "show note and bookmark options"
-msgstr "показать заметку и параметры закладки"
+msgstr "показать параметры заметки и закладки"
 
 #. TRANSLATORS: TalkBack action label for a bookmark in the Bookmarks screen, read as "double tap to go to bookmark"
 #: kt
@@ -7261,19 +7257,19 @@ msgstr "перейти к закладке"
 #: kt swift
 #, fuzzy
 msgid "Same as Other Documents"
-msgstr "Как в остальных документах"
+msgstr "Как у других документов"
 
 #. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
 #: kt swift
 #, fuzzy
 msgid "By Columns"
-msgstr "По столбцам"
+msgstr "По колонкам"
 
 #. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 #: kt swift
 #, fuzzy
 msgid "By Columns, Every Line Apart"
-msgstr "По столбцам, каждую строку отдельно"
+msgstr "По колонкам, каждая строка отдельно"
 
 #. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #: kt swift
@@ -7297,12 +7293,12 @@ msgstr "Применяется к"
 #: kt
 #, fuzzy
 msgid "Change how words are read aloud, without changing the document."
-msgstr "Изменяет способ произнесения слов вслух, не изменяя документ."
+msgstr "Изменить, как слова читаются вслух, не изменяя документ."
 
 #: kt
 #, fuzzy
 msgid "Moved to {} of {}"
-msgstr "Перемещено в {} из {}"
+msgstr "Перемещено на позицию {} из {}"
 
 #. TRANSLATORS: Announced after a speech dictionary rule is deleted
 #: kt
@@ -7314,19 +7310,19 @@ msgstr "Правило удалено"
 #: kt
 #, fuzzy
 msgid "Move Up"
-msgstr "Переместить выше"
+msgstr "Переместить вверх"
 
 #. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
 #: kt
 #, fuzzy
 msgid "Move Down"
-msgstr "Переместить ниже"
+msgstr "Переместить вниз"
 
 #. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
 #: kt
 #, fuzzy
 msgid "Turn Off"
-msgstr "Отключить"
+msgstr "Выключить"
 
 #. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
 #: kt
@@ -7338,7 +7334,7 @@ msgstr "Включить"
 #: kt
 #, fuzzy
 msgid "On"
-msgstr "включено"
+msgstr "Включено"
 
 #. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
 #: kt
@@ -7350,7 +7346,7 @@ msgstr "редактировать правило"
 #: kt
 #, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
-msgstr "Используйте «Добавить правило», чтобы изменить способ произнесения слова или фразы."
+msgstr "Нажмите «Добавить правило», чтобы изменить, как слово или шаблон читается вслух."
 
 #, fuzzy
 #~ msgid "Play &sounds on bookmarks and notes"

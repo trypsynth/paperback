@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fc484b48396b5aed; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,0271933f,9cb3862e,9cb7f76f,77b4e1b6,d3762a01,e9860ee8,e9ff4922); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
 
 # Bìa mềm - version 1.1
 
@@ -83,7 +83,7 @@ Paperback hỗ trợ các định dạng và phần mở rộng sau:
 
 ## Quét tài liệu
 
-Tệp > Quét tài liệu quét giấy bằng máy quét của bạn và mở nó dưới dạng tài liệu mà bạn có thể đọc, tìm kiếm và xuất. Paperback sử dụng hỗ trợ quét riêng của hệ thống: Windows Image Acquisition trên Windows, Image Capture trên macOS, và SANE trên Linux. Máy quét mạng hoạt động với ứng dụng quét riêng của hệ thống của bạn cũng hoạt động ở đây, không cần trình điều khiển bổ sung. Cửa sổ máy quét không bao giờ xuất hiện: Paperback phát âm thanh từng bước thay thế.
+Tệp > Quét tài liệu quét giấy bằng máy quét của bạn và mở nó dưới dạng tài liệu mà bạn có thể đọc, tìm kiếm và xuất. Paperback sử dụng hỗ trợ quét riêng của hệ thống: Windows Image Acquisition trên Windows, Image Capture trên macOS, và SANE trên Linux. Máy quét mạng hoạt động với ứng dụng quét riêng của hệ thống của bạn cũng hoạt động ở đây, không cần trình điều khiển bổ sung. Không có cửa sổ máy quét nào xuất hiện: Paperback thông báo bằng giọng nói từng bước thay thế.
 
 ### Chọn máy quét
 
@@ -100,7 +100,7 @@ Paperback ghi nhớ những cài đặt này cho mỗi máy quét riêng biệt.
 
 ### Quét từ mặt phẳng
 
-Đặt một trang mặt xuống trên kính và chọn Quét. Paperback quét nó, đọc nó bằng OCR, mở tài liệu và cho bạn biết số trang và có bao nhiêu từ nó tìm thấy, ví dụ "Trang 1: 245 từ." Đối với các ngôn ngữ được viết mà không có khoảng cách giữa các từ, chẳng hạn như tiếng Trung, tiếng Nhật hoặc tiếng Thái, nó đếm ký tự thay thế. Sau đó đặt trang tiếp theo trên kính và nhấn Enter để quét nó, hoặc nhấn Escape để kết thúc. Khi bạn kết thúc, bạn sẽ được đưa đến tài liệu, ở trang đầu tiên.
+Đặt một trang úp xuống trên kính và chọn Quét. Paperback quét nó, đọc nó bằng OCR, mở tài liệu và cho bạn biết số trang và số từ nó tìm thấy, ví dụ "Trang 1: 245 từ." Đối với các ngôn ngữ được viết mà không có khoảng cách giữa các từ, chẳng hạn như tiếng Trung, tiếng Nhật hoặc tiếng Thái, nó đếm ký tự thay thế. Sau đó đặt trang tiếp theo lên kính và nhấn Enter để quét nó, hoặc nhấn Escape để kết thúc. Khi bạn kết thúc, bạn sẽ được đưa đến tài liệu, ở trang đầu tiên.
 
 ### Quét từ khay nạp tài liệu
 
@@ -108,7 +108,7 @@ Nạp các trang và chọn Quét. Paperback quét tất cả chúng, công bố
 
 Khay nạp tài liệu, cả hai mặt, quét mặt trước và mặt sau của mỗi trang tính và giữ cả hai.
 
-Nếu bạn chọn Bỏ qua, Paperback sẽ loại bỏ các trang trống hoặc mặt trống, vì vậy một chồng được in trên một mặt sẽ chỉ chứa các trang được in của nó, và với cả hai mặt, bất kể cách bạn nạp nó. Một trang được tính là trống nếu nó không có mực trên đó, hoặc nếu mực duy nhất của nó là mực thấm qua từ phía bên kia của giấy mỏng. Một trang có mực mà OCR không thể đọc được, chẳng hạn như ảnh, viết tay, bảng số hoặc ngôn ngữ mà OCR không được cấu hình, sẽ được giữ và được ghi chú là không tìm thấy văn bản. Tùy chọn này tắt theo mặc định, vì một trang chỉ có chữ ký mờ nhạt vẫn có thể trông trống. Khi bật, ở cuối Paperback sẽ tóm tắt, ví dụ "5 trang tính, 7 trang, 3 mặt trống bị bỏ qua." Nếu nhiều trang liên tiếp có mực nhưng không có văn bản có thể đọc được, Paperback sẽ nhắc rằng ngôn ngữ OCR có thể không khớp với tài liệu.
+Nếu bạn chọn Bỏ qua trang trống, Paperback sẽ loại bỏ các trang trống hoặc mặt trống, vì vậy một chồng chỉ in một mặt sẽ chỉ còn các trang đã in, và với cả hai mặt thì cũng vậy, bất kể bạn nạp theo chiều nào. Một trang được tính là trống nếu không có mực trên đó, hoặc nếu mực duy nhất của nó là mực thấm qua từ mặt bên kia của giấy mỏng. Một trang có mực mà OCR không thể đọc được, chẳng hạn như ảnh, chữ viết tay, bảng số liệu hoặc ngôn ngữ mà OCR chưa được thiết lập, sẽ được giữ lại và được ghi chú là không tìm thấy văn bản. Tùy chọn này tắt theo mặc định, vì một trang chỉ có chữ ký mờ nhạt vẫn có thể trông như trống. Khi bật, ở cuối Paperback sẽ tóm tắt, ví dụ "5 tờ, 7 trang, 3 mặt trống bị bỏ qua." Nếu nhiều trang liên tiếp có mực nhưng không có văn bản đọc được, Paperback sẽ nhắc rằng ngôn ngữ OCR có thể không khớp với tài liệu.
 
 Tài liệu được mở sau khi trang đầu tiên đã được đọc, và các trang sau sẽ xuất hiện trong đó khi chúng được đọc, để bạn có thể xem những gì có ở đó trong khi những trang còn lại đang được quét. Trong khi cửa sổ Đang quét đang mở, tài liệu sẽ được cập nhật khoảng mỗi giây; sau khi bạn đóng nó, các trang vẫn đang được đọc sẽ được thêm vào sau khi tất cả xong, để văn bản bên dưới con trỏ của bạn không thay đổi khi bạn đọc, và Paperback sẽ cho bạn biết số trang cuối cùng lúc đó. Cho đến thời điểm đó, bạn không thể lưu hoặc đóng bản quét, và thoát yêu cầu xác nhận trước, vì các trang cuối cùng sẽ bị mất.
 
@@ -230,7 +230,7 @@ Các phím tắt dấu câu được đặt tên theo các phím của bàn phí
 ### Menu Âm Thanh
 
 * `Ctrl+Space` (macOS: `Control+Space`, tức là phím Control vật lý, vì Cmd+Space mở Spotlight): Phát/tạm dừng lời tường thuật âm thanh.
-* `Ctrl+J`: Đi tới một thời điểm trong bản ghi. Nhập nó dưới dạng `1:23:45`, `23:45` hoặc `45` giây, hoặc đặt `+` hoặc `-` ở phía trước để di chuyển từ vị trí hiện tại, ví dụ `+5:00`. Hộp thoại hiển thị bạn đã tiến được bao xa và sách kéo dài bao lâu.
+* `Ctrl+J`: Chuyển đến một thời điểm trong bản ghi âm. Nhập theo dạng `1:23:45`, `23:45` hoặc `45` giây, hoặc đặt `+` hoặc `-` ở phía trước để di chuyển từ vị trí hiện tại, ví dụ `+5:00`. Hộp thoại hiển thị bạn đã nghe đến đâu và sách dài bao lâu.
 * `Shift+=`: Cho biết bạn đã tiến được bao xa trong chương này và còn lại bao nhiêu, ví dụ "Chương 3, 4:10 của 12:00, 7:50 còn lại". Trong một cuốn sách không có âm thanh được ghi âm, phần trăm tiến trong chương và số từ còn lại trong đó, ví dụ "Chương 3, 42%, 1850 từ còn lại".
 * `'`: Tua nhanh lời tường thuật âm thanh.
 * `;`: Tua lùi lời tường thuật âm thanh.
@@ -266,7 +266,7 @@ Các phím tắt dấu câu được đặt tên theo các phím của bàn phí
 * `Enter` hoặc `Space` trong văn bản tài liệu: Theo dõi một liên kết hoặc mở một chế độ xem bảng hoặc công thức tại con trỏ.
 * `Enter` trên một trang PDF được quét: Nhận dạng trang bằng OCR.
 * `Enter` trên một hình ảnh không phải là liên kết: Hiển thị văn bản được nhận dạng trong hình ảnh, trong một chế độ xem mà `Escape` đóng. Hình ảnh chính nó được để nguyên, và văn bản của tài liệu không được thay đổi.
-* `Shift+F10` hoặc phím Menu/Application trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc sách truyện tranh, nó cũng cung cấp lựa chọn lưu hình ảnh vào một tệp, và trên Windows và macOS để đọc văn bản trong đó, đây là cách để đọc một hình ảnh cũng là một liên kết.
+* `Shift+F10` hoặc phím Menu/Application trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc sách truyện tranh, menu này cũng có tùy chọn lưu hình ảnh vào một tệp, và trên Windows và macOS có tùy chọn đọc văn bản trong hình ảnh, đây là cách để đọc một hình ảnh cũng là một liên kết.
 
 ## Scribe for Documents
 
@@ -332,6 +332,7 @@ Menu Các tùy chọn khác là nơi chứa mọi thứ khác. Một số mục 
 * **Tìm:** nhập những gì bạn muốn tìm, hoặc chọn một tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có khớp chữ hoa chữ thường, khớp toàn bộ từ hoặc sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó hạ cánh ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện như một đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. **Stop reading after search matches** trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng sau khi đọc đoạn chứa một kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng bằng Tìm.
 * **Chuyển đến:** nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.
 * **Tài liệu gần đây:** mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Gỡ bỏ loại bỏ nó khỏi danh sách, và Tìm kiếm cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.
+* **Đóng tất cả:** đóng mọi tài liệu đang mở.
 * **Số từ:** số từ trong tài liệu.
 * **Thông tin tài liệu:** tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.
 * **Xuất:** lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.
@@ -408,7 +409,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 #### Được thêm
 
 ##### Quét
-* File > Scan Document quét giấy từ máy quét phẳng hoặc máy quét tài liệu tự động, một mặt hoặc cả hai mặt, thông qua hỗ trợ quét riêng của hệ thống, bao gồm các máy quét mạng. Paperback đọc từng bước to rõ, đọc mỗi trang bằng OCR khi nó đến, xoay các trang bị lật ngược hoặc lệch sang một bên, và mở bản quét dưới dạng một tài liệu mà bạn có thể đọc, tìm kiếm và xuất.
+* Tệp > Quét tài liệu quét giấy từ máy quét phẳng hoặc máy quét có khay nạp tài liệu, một mặt hoặc cả hai mặt, thông qua hỗ trợ quét riêng của hệ thống, bao gồm cả máy quét mạng. Paperback thông báo to từng bước, đọc mỗi trang bằng OCR ngay khi trang đến, xoay các trang bị đưa vào ngược hoặc nghiêng, và mở bản quét dưới dạng một tài liệu mà bạn có thể đọc, tìm kiếm và xuất.
 * Rescan thay thế một trang bị lỗi, các mặt trống có thể được loại bỏ khỏi các bản quét hai mặt, và Save Scan As giữ lại bản quét, với văn bản của nó, nơi bạn chọn. Một bản quét bị gián đoạn do sự cố được khôi phục lên đến trang hoàn chỉnh cuối cùng của nó.
 
 ##### Đọc to
@@ -458,6 +459,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 ##### iOS và Android
 * Chuyển đến có chế độ Thời gian cho sách âm thanh, với `Cmd+J` trên bàn phím iPad, và màn hình phát hiện cho biết bạn đã đi được bao xa và cuốn sách kéo dài bao lâu.
 * Mỗi cuốn sách ghi nhớ đơn vị điều hướng của nó.
+* Đóng tất cả, trong menu Tùy chọn khác, đóng mọi tài liệu đang mở.
 * Dấu trang và ghi chú, từ một nút trong thanh trên cùng của trình đọc: giữ nó hoặc sử dụng các hành động của trình đọc màn hình để thêm ghi chú hoặc mở danh sách Dấu trang. Chúng là những dấu trang giống như máy tính để bàn giữ, vì vậy chúng di chuyển trong các tệp `.paperback`, và các phím dấu trang của máy tính để bàn hoạt động với bàn phím.
 * Nhấn vào tiến độ dưới thanh đọc to sẽ chuyển nó sang chương: tên, phần trăm và từ còn lại, hoặc thời gian của nó trong sách âm thanh.
 * Cài đặt bố cục trang cho các PDF được đọc ngoài thứ tự nằm trong Cài đặt và trong menu Các tùy chọn khác cho một tài liệu PDF hoặc XPS.
@@ -476,7 +478,6 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 #### Đã sửa
 
 ##### Chung
-* Đọc to bằng giọng SAPI 5 hoạt động trong trang mã Windows, chẳng hạn như Mikropuhe, không còn làm méo mó các chữ cái như ä và ö.
 * Các phím tắt dấu câu hoạt động trên mọi bố cục bàn phím, được so khớp theo vị trí của phím trên bàn phím US.
 * Paperback không còn treo khi một phím tắt có `Shift` và dấu câu mở Cài đặt, khi một tệp không thể đọc được mở từ dòng lệnh, hoặc khi kết quả OCR, tệp từ bản sao khác hoặc bộ hẹn giờ chế độ ngủ đến khi một hộp thoại đang mở.
 * Các tài liệu HTML và XML lồng sâu rất sâu không còn gây sự cố.
@@ -636,7 +637,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 
 ### Phiên bản 1.0
 
-1.0 là bản phát hành đầu tiên trên cả năm nền tảng: Windows, macOS, Linux, iOS và Android, với các ứng dụng iOS và Android có trong App Store và Google Play.
+1.0 là bản phát hành đầu tiên trên cả năm nền tảng: Windows, macOS, Linux, iOS và Android, với các ứng dụng iOS và Android có trên App Store và Google Play.
 
 #### Được thêm
 
@@ -663,9 +664,9 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 ##### Điều hướng
 * Các công thức MathML trong EPUB và HTML được hiển thị dưới dạng AsciiMath bằng MathCAT. Sử dụng `M` hoặc `Shift+M` để điều hướng các công thức, sau đó nhấn `Enter` hoặc `Space` để mở MathML ban đầu trong Chế độ xem Công thức.
 * Nút Tìm Tất cả trong hộp thoại Tìm, liệt kê mọi dòng có kết quả khớp để bạn có thể nhảy thẳng đến dòng bạn muốn.
-* Chế độ xem Bảng, Danh sách và Trang trong danh sách phần tử (`F7`).
-* Đi đến Dòng, Đi đến Trang và Đi đến Phần Trăm hiện hỗ trợ `+n` và `-n` để di chuyển tương đối so với vị trí bạn đang ở.
-* Các sách EPUB, MOBI và CHM không có tiêu đề riêng hiện có điều hướng tiêu đề từ mục lục của chúng.
+* Các chế độ xem Bảng, Danh sách và Trang trong danh sách phần tử (`F7`).
+* Chuyển đến dòng, Chuyển đến trang và Chuyển đến phần trăm hiện nhận `+n` và `-n` để di chuyển tương đối so với vị trí bạn đang ở.
+* Các sách EPUB, MOBI và CHM không có tiêu đề riêng hiện có điều hướng theo tiêu đề từ mục lục của chúng.
 * Các sách KF8 (AZW3) hiện hỗ trợ điều hướng phần.
 * Các trang EPUB chỉ có hình ảnh hiện hiển thị một dòng cho nó, để bạn có thể đáp ứng chúng thay vì bỏ qua chúng.
 
@@ -684,7 +685,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * PDF mang theo cấu trúc đọc nhưng không gắn thẻ cho bất kỳ hình ảnh nào của chúng sẽ thông báo những hình ảnh đó, thay vì loại trừ chúng khỏi sách hoàn toàn.
 
 ##### Chế độ xem web
-* Bất kỳ tài liệu nào cũng có thể được mở trong chế độ xem web, không chỉ EPUB, HTML và Markdown.
+* Giờ đây có thể mở bất kỳ tài liệu nào trong Web View, không chỉ EPUB, HTML và Markdown.
 
 ##### Khả năng đọc
 * Tiêu đề mục hiện được vẽ với kích thước phù hợp với mức độ của chúng, và Hình ảnh và Bảng được tách biệt khỏi văn bản xung quanh chúng.
@@ -712,11 +713,11 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 ##### Điều hướng
 * `Alt+Left` bây giờ quay lại vị trí bạn vừa nhảy đến, thay vì đi đến vị trí cũ hơn.
 * Âm thanh Dấu trang bây giờ chỉ phát khi bạn di chuyển qua một dấu trang, không phải khi bạn hạ cánh trên dòng mà nó nằm trên.
-* Đóng mục lục, danh sách các phần tử và các hộp thoại Chuyển đến bây giờ sẽ đưa bạn trực tiếp đến dòng bạn hạ cánh, thay vì khiến bạn phải nghe trình đọc màn hình đọc lại cửa sổ.
-* Đi đến Dòng, Đi đến Trang và Đi đến Phần Trăm bây giờ từ chối các số ngoài tài liệu thay vì im lặng đi đến nơi khác.
+* Đóng mục lục, danh sách phần tử và các hộp thoại Chuyển đến giờ đây đưa bạn thẳng đến dòng bạn đến, thay vì để bạn phải nghe trình đọc màn hình đọc lại cửa sổ.
+* Chuyển đến dòng, Chuyển đến trang và Chuyển đến phần trăm giờ đây từ chối các số nằm ngoài tài liệu thay vì lặng lẽ chuyển đến nơi khác.
 * NVDA không còn cắt ngắn thông báo khi tài liệu không có trang.
 * Nhấn OK trong mục lục mà không di chuyển bây giờ sẽ chuyển đến mục nhập đã được chọn.
-* Mục lục, danh sách các phần tử và danh sách dấu trang không còn bị chậm hoặc đóng băng trên các cuốn sách có hàng nghìn mục nhập.
+* Mục lục, danh sách phần tử và danh sách dấu trang không còn bị chậm hoặc treo trên các sách có hàng nghìn mục.
 * Mũi tên Lên và Xuống bây giờ ghi nhớ cột của chúng cho mỗi tài liệu, thay vì mang theo khi bạn chuyển đổi tab.
 
 ##### Sách nói
@@ -756,9 +757,9 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 
 Các ứng dụng iOS và Android mở mọi định dạng mà máy tính để bàn hỗ trợ, và bao gồm:
 
-* Đọc to, với lựa chọn giọng nói, tốc độ và cao độ của bạn, một điều khiển tốc độ nói ngay trên thanh đọc, và một tạm dừng tùy chọn giữa các đoạn.
-* Phát lại sách nói DAISY, M4B và MP3, hoạt động liên tục trong nền và từ màn hình khóa.
-* Điều hướng theo tiêu đề mục, trang, liên kết, bảng, danh sách và hơn nữa từ thanh đọc, cộng với mục lục và Tìm.
+* Đọc to, với giọng nói, tốc độ và cao độ do bạn chọn; một điều khiển tốc độ đọc ngay trên thanh đọc; và một khoảng tạm dừng tùy chọn giữa các đoạn văn.
+* Phát sách nói DAISY, M4B và MP3, tiếp tục chạy ở chế độ nền và từ màn hình khóa.
+* Điều hướng theo tiêu đề mục, trang, liên kết, bảng, danh sách và nhiều hơn nữa từ thanh đọc, cùng với mục lục và Tìm.
 * Bộ hẹn giờ ngủ, đếm từ và xuất tài liệu, cộng với từ điển phát biểu trên iOS. Trên iOS, xuất đi qua bảng chia sẻ, để một cuốn sách có thể đi đến ứng dụng khác hoặc đến Tệp, ở định dạng khác hoặc chính xác như nó là.
 * Kích thước văn bản, khoảng cách và các tùy chọn văn bản độ tương phản cao.
 * Các phím tắt bàn phím phù hợp với máy tính để bàn.
@@ -781,7 +782,7 @@ Các ứng dụng iOS và Android mở mọi định dạng mà máy tính để
 ### Version 0.9.1
 * Bookmark and note sounds now play on macOS.
 * DAISY books now play their audio on macOS, rather than opening and tracking their timeline in silence.
-* Fixed curly quotes, em dashes and similar characters vanishing from RTF documents, running the surrounding words together as they went.
+* Đã sửa lỗi dấu ngoặc kép cong, dấu gạch ngang dài và các ký tự tương tự biến mất khỏi tài liệu RTF, khiến các từ xung quanh dính liền vào nhau.
 * Fixed RTF pictures leaking their raw data into the document as garbled text.
 * Fixed the **Tài liệu gần đây** submenu keeping stale entries until something else happened to rebuild it.
 * Keyboard accelerators are back in every translation, so Russian's menus have keyboard access again.
@@ -938,9 +939,9 @@ Các ứng dụng iOS và Android mở mọi định dạng mà máy tính để
 
 ### Phiên bản 0.8.5
 * Đã thêm hỗ trợ trang cho sách epub.
-* Đã thêm hỗ trợ cho các tài liệu Microsoft Office được mã hóa. Hiện tại hỗ trợ Word cũ, Word hiện đại và Powerpoint hiện đại, với Powerpoint cũ được lên kế hoạch cho tương lai.
+* Đã thêm hỗ trợ cho các tài liệu Microsoft Office được mã hóa. Hiện hỗ trợ Word cũ, Word hiện đại và PowerPoint hiện đại, với PowerPoint cũ được lên kế hoạch trong tương lai.
 * Đã thêm hỗ trợ cho các tài liệu Microsoft Word cũ!
-* Đã thêm hỗ trợ cho các bài thuyết trình Powerpoint cũ!
+* Đã thêm hỗ trợ cho các bản trình bày PowerPoint cũ!
 * Đã thêm hỗ trợ cho sách mobi và AZW3!
 * Đã thêm hỗ trợ cho các tệp PDF được gắn thẻ!
 * Đã thêm phím tắt `Ctrl+Q` để thoát ứng dụng.
