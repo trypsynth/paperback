@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback - versão 1.1
 
@@ -488,6 +488,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * O título do documento é anunciado quando ele abre sem um diálogo fechar primeiro.
 * O número do capítulo de uma entrada de conteúdo é anunciado com seu título.
 * No macOS e Linux, um documento muito longo para carregar de uma vez não avança mais até o final e salva isso como a posição de leitura.
+* No macOS, a reprodução muda para o novo dispositivo de saída padrão, como quando os fones de ouvido são desconectados, em vez de ficar em silêncio até o Paperback reiniciar.
 
 ##### Documentos
 * Páginas que usam uma tabela para seu layout são lidas como texto, portanto Localizar, `Enter` e títulos funcionam nelas.

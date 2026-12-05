@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback - versie 1.1
 
@@ -488,6 +488,7 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 * De titel van het document wordt aangekondigd wanneer het wordt geopend zonder dat eerst een dialoogvenster wordt gesloten.
 * Het hoofdstuknummer van een inhoudsopgave-item wordt met zijn titel aangekondigd.
 * Op macOS en Linux loopt een document dat te lang is om tegelijk te laden, niet langer naar het einde en slaat dat op als de leespositie.
+* Op macOS verplaatst afspelen zich naar het nieuwe standaarduitvoerapparaat, bijvoorbeeld wanneer een koptelefoon wordt losgekoppeld, in plaats van stil te vallen totdat Paperback opnieuw wordt gestart.
 
 ##### Documenten
 * Pagina's die een tabel voor hun opmaak gebruiken, lezen als tekst, dus Zoeken, `Enter` en koppen werken erin.

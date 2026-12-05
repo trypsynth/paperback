@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback – Version 1.1
 
@@ -488,6 +488,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Der Titel des Dokuments wird ankündigt, wenn es öffnet, ohne dass vorher ein Dialog schließt.
 * Die Kapitelnummer eines Inhaltsverzeichnis-Eintrags wird mit seinem Titel ankündigt.
 * Unter macOS und Linux läuft ein Dokument, das zu lang ist, um auf einmal geladen zu werden, nicht mehr bis zum Ende voraus und speichert das als Leseposition.
+* Unter macOS wechselt die Wiedergabe zum neuen Standard-Ausgabegerät, zum Beispiel wenn Kopfhörer abgezogen werden, statt bis zu einem Neustart von Paperback stumm zu bleiben.
 
 ##### Dokumente
 * Seiten, die eine Tabelle für ihr Layout verwenden, werden als Text gelesen, daher funktionieren Suchen, `Enter` und Überschriften darin.
