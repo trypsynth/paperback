@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - phiên bản 1.1</title>
+<title>Bìa mềm - version 1.1</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,77 +39,86 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---phiên-bản-11">Paperback - phiên bản 1.1</h1>
+<h1 id="bìa-mềm---version-11">Bìa mềm - version 1.1</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#giới-thiệu">Giới thiệu</a></li>
 <li><a href="#yêu-cầu-hệ-thống">Yêu cầu hệ thống</a></li>
-<li><a href="#tính-năng">Tính năng</a></li>
-<li><a href="#khả-năng-tương-thích-với-trình-đọc-màn-hình">Khả năng Tương thích với Trình Đọc Màn hình</a><ul>
-<li><a href="#jaws-và-màn-hình-braille">JAWS và Màn hình Braille</a></li>
-<li><a href="#jaws-và-các-thông-báo-của-paperback">JAWS và Các thông báo của Paperback</a></li>
+<li><a href="#các-tính-năng">Các tính năng</a></li>
+<li><a href="#khả-năng-tương-thích-với-trình-đọc-màn-hình">Khả năng tương thích với Trình đọc màn hình</a><ul>
+<li><a href="#jaws-và-hiển-thị-chữ-nổi">JAWS và Hiển thị Chữ Nổi</a></li>
+<li><a href="#jaws-và-các-tin-nhắn-của-bìa-mềm">JAWS và các tin nhắn của Bìa mềm</a></li>
 </ul>
 </li>
-<li><a href="#các-định-dạng-tệp-được-hỗ-trợ-hiện-tại">Các định dạng tệp được hỗ trợ hiện tại</a></li>
-<li><a href="#phím-tắt-bàn-phím">Phím tắt bàn phím</a><ul>
+<li><a href="#các-loại-tệp-được-hỗ-trợ-hiện-tại">Các loại tệp được hỗ trợ hiện tại</a></li>
+<li><a href="#quét-tài-liệu">Quét tài liệu</a><ul>
+<li><a href="#chọn-máy-quét">Chọn máy quét</a></li>
+<li><a href="#quét-từ-mặt-phẳng">Quét từ mặt phẳng</a></li>
+<li><a href="#quét-từ-khay-nạp-tài-liệu">Quét từ khay nạp tài liệu</a></li>
+<li><a href="#khi-một-trang-cần-chú-ý">Khi một trang cần chú ý</a></li>
+<li><a href="#lưu-những-gì-bạn-đã-quét">Lưu những gì bạn đã quét</a></li>
+</ul>
+</li>
+<li><a href="#các-phím-tắt">Các phím tắt</a><ul>
 <li><a href="#menu-tệp">Menu Tệp</a></li>
 <li><a href="#menu-chỉnh-sửa">Menu Chỉnh sửa</a></li>
 <li><a href="#menu-xem">Menu Xem</a></li>
-<li><a href="#menu-điều-hướng">Menu Điều hướng</a></li>
-<li><a href="#menu-dấu-trang">Menu Dấu trang</a></li>
+<li><a href="#trình-đơn-điều-hướng">Trình đơn Điều hướng</a></li>
+<li><a href="#dấu-trang-menu">Dấu trang menu</a></li>
 <li><a href="#menu-âm-thanh">Menu Âm Thanh</a></li>
-<li><a href="#menu-công-cụ">Menu Công Cụ</a></li>
-<li><a href="#menu-trợ-giúp">Menu Trợ giúp</a></li>
-<li><a href="#các-phím-xem-tài-liệu-bổ-sung">Các phím xem tài liệu bổ sung</a></li>
+<li><a href="#công-cụ-menu">Công cụ menu</a></li>
+<li><a href="#trợ-giúp-menu">Trợ giúp menu</a></li>
+<li><a href="#additional-document-view-keys">Additional document-view keys</a></li>
 </ul>
 </li>
+<li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-và-android">iOS và Android</a><ul>
 <li><a href="#mở-tài-liệu">Mở tài liệu</a></li>
-<li><a href="#đọc-và-lắng-nghe">Đọc và lắng nghe</a></li>
+<li><a href="#đọc-và-nghe">Đọc và nghe</a></li>
 <li><a href="#thanh-đọc">Thanh đọc</a></li>
 <li><a href="#dấu-trang-và-ghi-chú">Dấu trang và ghi chú</a></li>
-<li><a href="#more-options">More Options</a></li>
+<li><a href="#các-tùy-chọn-khác">Các tùy chọn khác</a></li>
 <li><a href="#bàn-phím-và-tai-nghe">Bàn phím và tai nghe</a></li>
 </ul>
 </li>
 <li><a href="#các-ngôn-ngữ-được-hỗ-trợ">Các ngôn ngữ được hỗ trợ</a></li>
-<li><a href="#các-nhân-viên">Các nhân viên</a><ul>
+<li><a href="#lời-cảm-ơn">Lời cảm ơn</a><ul>
 <li><a href="#phát-triển">Phát triển</a></li>
-<li><a href="#quyên-góp">Quyên góp</a></li>
+<li><a href="#những-người-quyên-góp">Những người quyên góp</a></li>
 </ul>
 </li>
 <li><a href="#nhật-ký-thay-đổi">Nhật ký thay đổi</a><ul>
 <li><a href="#phiên-bản-11">Phiên bản 1.1</a><ul>
 <li><a href="#được-thêm">Được thêm</a></li>
-<li><a href="#đã-thay-đổi">Đã thay đổi</a></li>
-<li><a href="#đã-sửa-lỗi">Đã sửa lỗi</a></li>
+<li><a href="#changed">Changed</a></li>
+<li><a href="#đã-sửa">Đã sửa</a></li>
 </ul>
 </li>
 <li><a href="#phiên-bản-10">Phiên bản 1.0</a><ul>
 <li><a href="#được-thêm-1">Được thêm</a></li>
-<li><a href="#đã-sửa-lỗi-1">Đã sửa lỗi</a></li>
+<li><a href="#đã-sửa-1">Đã sửa</a></li>
 <li><a href="#ios-và-android-3">iOS và Android</a></li>
 </ul>
 </li>
 <li><a href="#phiên-bản-092">Phiên bản 0.9.2</a></li>
-<li><a href="#phiên-bản-091">Phiên bản 0.9.1</a></li>
+<li><a href="#version-091">Version 0.9.1</a></li>
 <li><a href="#phiên-bản-090">Phiên bản 0.9.0</a><ul>
-<li><a href="#được-thêm-2">Được Thêm</a></li>
-<li><a href="#đã-sửa">Đã sửa</a></li>
+<li><a href="#được-thêm-2">Được thêm</a></li>
+<li><a href="#đã-sửa-2">Đã sửa</a></li>
 </ul>
 </li>
 <li><a href="#phiên-bản-085">Phiên bản 0.8.5</a></li>
-<li><a href="#phiên-bản-082">Phiên bản 0.8.2</a></li>
+<li><a href="#version-082">Version 0.8.2</a></li>
 <li><a href="#phiên-bản-081">Phiên bản 0.8.1</a></li>
-<li><a href="#phiên-bản-080">Phiên bản 0.8.0</a></li>
+<li><a href="#version-080">Version 0.8.0</a></li>
 <li><a href="#phiên-bản-070">Phiên bản 0.7.0</a></li>
 <li><a href="#phiên-bản-061">Phiên bản 0.6.1</a></li>
-<li><a href="#phiên-bản-060">Phiên bản 0.6.0</a></li>
+<li><a href="#version-060">Version 0.6.0</a></li>
 <li><a href="#phiên-bản-050">Phiên bản 0.5.0</a></li>
-<li><a href="#phiên-bản-041">Phiên bản 0.4.1</a></li>
+<li><a href="#version-041">Version 0.4.1</a></li>
 <li><a href="#phiên-bản-040">Phiên bản 0.4.0</a></li>
 <li><a href="#phiên-bản-030">Phiên bản 0.3.0</a></li>
-<li><a href="#phiên-bản-021">Phiên bản 0.2.1</a></li>
+<li><a href="#version-021">Version 0.2.1</a></li>
 <li><a href="#phiên-bản-020">Phiên bản 0.2.0</a></li>
 <li><a href="#phiên-bản-010">Phiên bản 0.1.0</a></li>
 </ul>
@@ -117,113 +126,149 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="giới-thiệu">Giới thiệu</h2>
-<p>Paperback là một trình đọc nhẹ, nhanh và dễ tiếp cận cho sách điện tử, tài liệu và sách nói, dành cho mọi người, từ những độc giả bình thường đến những người dùng nâng cao. Nó được thiết kế cho khả năng tiếp cận bằng trình đọc màn hình, tốc độ nhanh và trải nghiệm không có tính năng thừa.</p>
+<p>Paperback là một trình đọc nhẹ, nhanh chóng và dễ tiếp cận cho ebooks, tài liệu và sách nói, dành cho mọi người, từ những độc giả bình thường đến những người dùng nâng cao. Nó được thiết kế với khả năng tiếp cận trình đọc màn hình, tốc độ nhanh và trải nghiệm không có tính năng thừa.</p>
 <h2 id="yêu-cầu-hệ-thống">Yêu cầu hệ thống</h2>
 <p>Paperback chạy trên Windows 10/11, tất cả các phiên bản ARM macOS hiện đại, Linux, iOS 17 trở lên và Android 7 trở lên. Các ứng dụng iOS và Android có sẵn trên App Store và Google Play.</p>
-<h2 id="tính-năng">Tính năng</h2>
+<h2 id="các-tính-năng">Các tính năng</h2>
 <ul>
 <li>Hoàn toàn độc lập, không yêu cầu cài đặt bất kỳ phần mềm nào trên máy tính của bạn để bắt đầu đọc.</li>
 <li>Cực kỳ nhanh, ngay cả trên phần cứng cũ.</li>
-<li>Giao diện tab đơn giản, cho phép bạn mở nhiều tài liệu cạnh nhau như bạn muốn.</li>
-<li>Lưu lại vị trí đọc chính xác của bạn trên mọi tài liệu bạn mở.</li>
-<li>Tùy chọn ghi nhớ những tài liệu bạn đã mở khi đóng chương trình và khôi phục chúng khi khởi chạy lần sau.</li>
+<li>Giao diện tab đơn giản, cho phép bạn mở nhiều tài liệu tùy ý cạnh nhau.</li>
+<li>Lưu vị trí đọc chính xác của bạn trên mọi tài liệu bạn mở.</li>
+<li>Tùy chọn nhớ những tài liệu bạn có mở khi đóng chương trình, và khôi phục chúng khi khởi động tiếp theo.</li>
 <li>Bao gồm chức năng điều hướng tương tự như chế độ duyệt web của nhiều trình đọc màn hình để nhanh chóng và dễ dàng điều hướng qua các tài liệu.</li>
-<li>Bao gồm một hộp thoại tìm kiếm mạnh mẽ, có các tính năng như lịch sử và hỗ trợ biểu thức chính quy.</li>
-<li>Có thể chạy hoàn toàn di động hoặc cài đặt với liên kết tệp được thiết lập tự động.</li>
+<li>Bao gồm hộp thoại tìm kiếm mạnh mẽ, với các tính năng như lịch sử và hỗ trợ biểu thức chính quy.</li>
+<li>Có thể chạy hoàn toàn di động, hoặc cài đặt với liên kết tệp được thiết lập tự động.</li>
 <li>Hỗ trợ một loạt lớn các định dạng tệp phổ biến.</li>
-<li>Phát sách nói, với tốc độ có thể điều chỉnh và dấu trang ghi nhớ thời gian chính xác.</li>
-<li>Đọc các trang PDF được quét bằng OCR tích hợp trong Windows và macOS, hoặc bằng Tesseract trên Linux.</li>
-<li>Dấu trang và ghi chú, để bạn có thể đánh dấu vị trí của mình và quay lại nó.</li>
-<li>Mọi phím tắt bàn phím có thể được thay đổi.</li>
-<li>Mở tài liệu trực tiếp từ các liên kết http và https, và tải xuống lại chúng khi bạn mở lại hoặc nhấn <code>F5</code>, giữ lại vị trí đọc và dấu trang của bạn. Khi khôi phục các tài liệu bạn đã mở, nó tải xuống lại những tài liệu từ các liên kết có kích thước 2 MB trở xuống.</li>
-<li>Đi kèm với <code>pb</code>, một công cụ dòng lệnh chuyển đổi bất kỳ tài liệu được hỗ trợ nào thành HTML, Markdown hoặc văn bản thuần túy. Nó có thể nhận bao nhiêu tài liệu bạn cung cấp, tự động mở rộng <code>*.pdf</code> và các tệp tương tự để lệnh dòng lệnh tương tự hoạt động trên Windows, và có thể ghi một tệp trên mỗi tài liệu vào một thư mục, chuyển đổi nhiều tài liệu cùng một lúc (<code>--jobs</code> xác định số lượng). Nó cũng có thể đọc danh sách các tài liệu từ một tệp hoặc từ stdin với <code>--files-from</code>, và chuyển đổi các tài liệu trực tiếp từ các liên kết http và https.</li>
+<li>Phát audiobooks, với tốc độ có thể điều chỉnh và dấu trang nhớ thời gian chính xác.</li>
+<li>Đọc các trang PDF được quét bằng OCR tích hợp trong Windows và macOS, hoặc với Tesseract trên Linux.</li>
+<li>Quét các tài liệu giấy từ máy quét giấy phẳng hoặc tự động, đọc từng bước to tiếng, và đọc chúng bằng OCR.</li>
+<li>Dấu trang và ghi chú, để bạn có thể đánh dấu vị trí của mình và quay lại.</li>
+<li>Mọi phím tắt bàn phím đều có thể được thay đổi.</li>
+<li>Mở tài liệu trực tiếp từ liên kết http và https, và tải xuống lại khi bạn mở lại chúng hoặc nhấn <code>F5</code>, giữ vị trí đọc và dấu trang của bạn. Khi khôi phục các tài liệu bạn đã mở, nó sẽ tải xuống lại các tài liệu từ liên kết có kích thước 2 MB hoặc nhỏ hơn.</li>
+<li>Đi kèm với <code>pb</code>, một công cụ dòng lệnh chuyển đổi bất kỳ tài liệu được hỗ trợ nào thành HTML, Markdown, hoặc văn bản thuần túy. Nó chấp nhận bao nhiêu tài liệu tuỳ ý bạn cung cấp, mở rộng <code>*.pdf</code> và tương tự nên cùng một dòng lệnh hoạt động trên Windows, và có thể ghi một tệp cho mỗi tài liệu vào một thư mục, chuyển đổi nhiều tài liệu cùng một lúc (tùy chọn <code>--jobs</code> đặt bao nhiêu). Nó cũng có thể đọc danh sách các tài liệu từ một tệp hoặc từ stdin bằng <code>--files-from</code>, và chuyển đổi tài liệu trực tiếp từ liên kết http và https.</li>
+<li>Chuyển đổi tài liệu bằng Scribe cho Documents, dịch vụ hỗ trợ tiếp cận của Pneuma Solutions, trên Windows và macOS, và đọc kết quả khi nó đến.</li>
 </ul>
-<h2 id="khả-năng-tương-thích-với-trình-đọc-màn-hình">Khả năng Tương thích với Trình Đọc Màn hình</h2>
-<p>Paperback hoạt động tốt với tất cả các trình đọc màn hình chính. Tuy nhiên, có hai vấn đề đã biết đối với người dùng JAWS.</p>
-<h3 id="jaws-và-màn-hình-braille">JAWS và Màn hình Braille</h3>
-<p>Nếu bạn sử dụng JAWS với màn hình Braille, bạn có thể thấy rằng các đoạn văn dài bị cắt ngắn khi cuộn về phía trước bằng các phím điều hướng của màn hình. Lệnh đọc đoạn văn hiện tại cũng bị ảnh hưởng. Đây là một lỗi trong cách JAWS xử lý điều khiển văn bản RICHEDIT50W, không phải là vấn đề trong chính Paperback, và đó là một vấn đề mất khá lâu để tìm ra giải pháp do sự chậm chạp của Vispero trong việc phản hồi các vấn đề với phần mềm mã nguồn mở.</p>
-<p>Giải pháp khắc phục, cuối cùng được tìm thấy thông qua nhóm thảo luận JAWS sau nhiều tháng chờ đợi, là chỉnh sửa <code>paperback.jcf</code> và đặt “Braille Presentation and Panning” thành “Always use DOM if available”. Bạn cũng sẽ muốn bật “Pan Text by Paragraph”, nếu không màn hình của bạn sẽ ở lại đoạn văn hoạt động thay vì tiến lên. Với cả hai cài đặt này, cuộn sẽ hoạt động chính xác.</p>
-<h3 id="jaws-và-các-thông-báo-của-paperback">JAWS và Các thông báo của Paperback</h3>
-<p>Paperback nói những điều như “No pages.” hoặc “This document has no audio.” như các thông báo accessibility, cho phép trình đọc màn hình phát âm chúng qua bất kỳ thứ gì nó đang nói. JAWS chỉ hoạt động dựa trên những thông báo đó khi “Enable accessible notification events” được bật cho ứng dụng, và trên một số máy tính thì không.</p>
-<p>Nếu JAWS không nói gì khi bạn nhấn một phím mà nó sẽ báo cáo điều gì đó, hãy mở Settings Center với Paperback ở phía trước (<code>Insert+6</code>), tìm kiếm “notification”, và đánh dấu “Enable accessible notification events”. Thao tác này ghi cài đặt vào <code>paperback.jcf</code>, vì vậy nó chỉ áp dụng cho Paperback.</p>
-<h2 id="các-định-dạng-tệp-được-hỗ-trợ-hiện-tại">Các định dạng tệp được hỗ trợ hiện tại</h2>
+<h2 id="khả-năng-tương-thích-với-trình-đọc-màn-hình">Khả năng tương thích với Trình đọc màn hình</h2>
+<p>Bìa mềm hoạt động tốt với tất cả các trình đọc màn hình chính. Tuy nhiên, có hai vấn đề đã biết đối với người dùng JAWS.</p>
+<h3 id="jaws-và-hiển-thị-chữ-nổi">JAWS và Hiển thị Chữ Nổi</h3>
+<p>Nếu bạn sử dụng JAWS với một hiển thị chữ nổi, bạn có thể thấy rằng các đoạn dài bị cắt ngắn khi di chuyển về phía trước bằng các phím điều hướng của hiển thị. Lệnh đọc các đoạn hiện tại cũng bị ảnh hưởng. Đây là một lỗi trong cách xử lý điều khiển văn bản RICHEDIT50W của JAWS, không phải điều gì trong Bìa mềm, và đây là một lỗi mất khá lâu để tìm ra giải pháp vì sự nhiệt tình của Vispero trong việc phản hồi các vấn đề với phần mềm mã nguồn mở.</p>
+<p>Cách giải quyết, cuối cùng được phát hiện thông qua nhóm thảo luận JAWS sau nhiều tháng chờ đợi, là chỉnh sửa <code>paperback.jcf</code> và đặt “Braille Presentation and Panning” thành “Always use DOM if available”. Bạn cũng sẽ muốn bật “Pan Text by Paragraph”, nếu không hiển thị của bạn sẽ ở lại các đoạn hoạt động thay vì tiến tới. Với cả hai cài đặt được đặt tại chỗ, di chuyển sẽ hoạt động chính xác.</p>
+<h3 id="jaws-và-các-tin-nhắn-của-bìa-mềm">JAWS và các tin nhắn của Bìa mềm</h3>
+<p>Bìa mềm phát ra các thông báo như “Không có trang nào.” hoặc “Tài liệu này không có âm thanh.” dưới dạng thông báo khả năng truy cập, đây là điều cho phép trình đọc màn hình phát âm thanh chúng qua bất kỳ điều gì nó đang phát. JAWS chỉ thực hiện những điều đó khi “Enable accessible notification events” được bật cho ứng dụng, và trên một số máy thì không.</p>
+<p>Nếu JAWS không nói gì khi bạn nhấn một phím sẽ báo cáo điều gì đó, hãy mở Cài đặt Trung tâm với Bìa mềm ở phía trước (<code>Insert+6</code>), tìm kiếm “notification”, rồi đánh dấu “Enable accessible notification events”. Điều đó ghi cài đặt vào <code>paperback.jcf</code>, vì vậy nó chỉ áp dụng cho Bìa mềm.</p>
+<h2 id="các-loại-tệp-được-hỗ-trợ-hiện-tại">Các loại tệp được hỗ trợ hiện tại</h2>
 <p>Paperback hỗ trợ các định dạng và phần mở rộng sau:</p>
 <ul>
-<li>Sách braille BARD từ Dịch vụ Thư viện Quốc gia, được đọc dưới dạng một cuốn sách chứa tất cả các tập của chúng, được dịch ngược với mã braille được đặt tên trong gói của chúng (tệp <code>.zip</code> mà BARD tải xuống, hoặc <code>.bopf</code> của nó sau khi giải nén)</li>
-<li>Tệp Braille Sẵn sàng và sách Portable Embosser Format, được dịch ngược lại thành bản in với bảng braille bạn chọn (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Sách nổi BARD từ Thư viện Quốc gia Dịch vụ, được đọc dưới dạng một cuốn sách của tất cả các tập của chúng, được dịch ngược lại bằng mã nổi được đặt tên trong gói của chúng (tệp <code>.zip</code> mà BARD tải xuống, hoặc tệp <code>.bopf</code> của nó sau khi giải nén)</li>
+<li>Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng nổi bạn chọn (<code>.brf</code>, <code>.pef</code>)</li>
 <li>Lưu trữ sách truyện tranh (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Tệp trợ giúp CHM (<code>.chm</code>)</li>
 <li>Sách DAISY (<code>.opf</code>, <code>.zip</code>)</li>
-<li>Sách eBraille, được đọc bản in khi chúng bao gồm nó, và ngược lại được dịch ngược với mã braille mà chúng đặt tên (<code>.ebrl</code>, hoặc <code>.opf</code> của sách không được nén)</li>
-<li>Sách EPUB (<code>.epub</code>, hoặc <code>.opf</code> của sách không được nén)</li>
+<li>Sách eBraille, được đọc bằng bản in khi chúng bao gồm, và nếu không thì được dịch ngược lại bằng mã nổi mà chúng đặt tên (<code>.ebrl</code>, hoặc tệp <code>.opf</code> của một sách chưa được nén)</li>
+<li>Sách EPUB (<code>.epub</code>, hoặc tệp <code>.opf</code> của một sách chưa được nén)</li>
 <li>Sách điện tử FB2 (<code>.fb2</code>)</li>
-<li>Hướng dẫn GNU Info (<code>.info</code>, có nén gzip hoặc không, và các hướng dẫn tách được mở từ bất kỳ phần nào của chúng)</li>
+<li>Hướng dẫn GNU Info (<code>.info</code>, được nén gzip hoặc không, và hướng dẫn chia nhỏ được mở từ bất kỳ phần nào của chúng)</li>
 <li>Tài liệu HTML (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
-<li>Các trang hướng dẫn, cả <code>man</code> và BSD <code>mdoc</code> (<code>.1</code> đến <code>.9</code>, <code>.man</code>, <code>.roff</code> và các dạng nén gzip của mỗi trang)</li>
+<li>Trang hướng dẫn, cả <code>man</code> và BSD <code>mdoc</code> (<code>.1</code> đến <code>.9</code>, <code>.man</code>, <code>.roff</code>, và các dạng được nén gzip của mỗi)</li>
 <li>Tài liệu Markdown (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Tài liệu Microsoft Word (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
-<li>Sách nói M4B (<code>.m4b</code>)</li>
+<li>Sách âm thanh M4B (<code>.m4b</code>)</li>
 <li>Sách MOBI/Kindle (<code>.mobi</code>, <code>.azw</code>, <code>.azw3</code>)</li>
-<li>Sách nói MP3 (<code>.mp3</code>)</li>
-<li>Trình chiếu OpenDocument (<code>.odp</code>, <code>.fodp</code>)</li>
+<li>Sách âm thanh MP3 (<code>.mp3</code>)</li>
+<li>Bài thuyết trình OpenDocument (<code>.odp</code>, <code>.fodp</code>)</li>
 <li>Tệp văn bản OpenDocument (<code>.odt</code>, <code>.fodt</code>)</li>
-<li>Tệp trợ giúp và sách OS/2, cùng với hình ảnh của chúng (<code>.inf</code>, <code>.hlp</code>)</li>
+<li>Tệp trợ giúp và sách OS/2, với hình ảnh của chúng (<code>.inf</code>, <code>.hlp</code>)</li>
 <li>Tài liệu PDF (<code>.pdf</code>)</li>
-<li>Tệp trợ giúp Qt, tài liệu mà Qt Assistant và Qt Creator đọc, chẳng hạn như của Qt và CMake (<code>.qch</code>)</li>
-<li>Sách QRead, các bản sao mà QRead đã lưu của mỗi cuốn sách nó mở (<code>.qrd</code>)</li>
-<li>Trình chiếu PowerPoint (<code>.pptx</code>, <code>.pptm</code>, <code>.ppt</code>)</li>
-<li>Lưu trữ RAR của sách, được mở như zip, với danh sách để chọn khi một tệp chứa nhiều sách (<code>.rar</code>)</li>
+<li>Tệp trợ giúp Qt, tài liệu mà Qt Assistant và Qt Creator đọc, chẳng hạn như của chính Qt và CMake (<code>.qch</code>)</li>
+<li>Sách QRead, các bản sao QRead đã lưu của mỗi cuốn sách nó mở (<code>.qrd</code>)</li>
+<li>Bài thuyết trình PowerPoint (<code>.pptx</code>, <code>.pptm</code>, <code>.ppt</code>)</li>
+<li>Lưu trữ RAR của sách, mở giống như zip, với danh sách để chọn khi một danh sách chứa nhiều danh sách (<code>.rar</code>)</li>
 <li>Tài liệu reStructuredText (<code>.rst</code>, <code>.rest</code>)</li>
 <li>Tài liệu RTF (<code>.rtf</code>)</li>
 <li>Tài liệu Windows Write (<code>.wri</code>)</li>
 <li>Tệp WinHelp (<code>.hlp</code>)</li>
 <li>Tài liệu XPS và OpenXPS (<code>.xps</code>, <code>.oxps</code>)</li>
-<li>Tệp văn bản thuần túy và tệp nhật ký (<code>.txt</code>, <code>.log</code>)</li>
+<li>Tệp văn bản thường và tệp nhật ký (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
-<h2 id="phím-tắt-bàn-phím">Phím tắt bàn phím</h2>
-<p>Paperback được thiết kế để sử dụng với bàn phím trước tiên. Dưới đây là các phím tắt hiện tại.</p>
-<p>Các phím tắt dưới đây là cho Windows. Nơi macOS khác, phím tương đương được ghi chú trong dấu ngoặc — chủ yếu vì Ctrl+G, Ctrl+W, và Alt+Left/Right đã bị chiếm bởi các quy ước hệ thống hoặc ứng dụng khác trên nền tảng đó.</p>
-<p>Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bàn phím khác, nhấn phím ở cùng một vị trí, bất kể nó được ghi nhãn là gì: trên bàn phím Hungary, phím được ghi nhãn <code>é</code> hoạt động như <code>;</code> và phím được ghi nhãn <code>á</code> như <code>'</code>, vì vậy <code>Ctrl+'</code> có nghĩa là Ctrl và phím <code>á</code>. Các menu vẫn hiển thị tên US. Trên macOS, các menu sẽ hiển thị các phím mà bàn phím của bạn sử dụng thay vào đó.</p>
+<h2 id="quét-tài-liệu">Quét tài liệu</h2>
+<p>Tệp &gt; Quét tài liệu quét giấy bằng máy quét của bạn và mở nó dưới dạng tài liệu mà bạn có thể đọc, tìm kiếm và xuất. Paperback sử dụng hỗ trợ quét riêng của hệ thống: Windows Image Acquisition trên Windows, Image Capture trên macOS, và SANE trên Linux. Máy quét mạng hoạt động với ứng dụng quét riêng của hệ thống của bạn cũng hoạt động ở đây, không cần trình điều khiển bổ sung. Cửa sổ máy quét không bao giờ xuất hiện: Paperback phát âm thanh từng bước thay thế.</p>
+<h3 id="chọn-máy-quét">Chọn máy quét</h3>
+<p>Lần đầu tiên, Paperback tìm kiếm các máy quét, quá trình này có thể mất vài giây, và liệt kê chúng. Sau đó nó sử dụng máy quét bạn đã sử dụng lần cuối, vì vậy quét là một mục menu và một lần nhấn Enter. Để sử dụng máy quét khác, hãy chọn Tìm máy quét khác trong hộp thoại Quét tài liệu.</p>
+<p>Trong hộp thoại Quét tài liệu bạn chọn:</p>
+<ul>
+<li>Nguồn: Mặt phẳng (kính), Cấp giấy tài liệu, một bên, hoặc Cấp giấy tài liệu, cả hai bên. Chỉ các nguồn mà máy quét của bạn có được liệt kê.</li>
+<li>Màu: Thang xám, là mặc định, hoặc Màu. OCR đọc thang xám cũng như màu, và các trang thang xám nhỏ hơn một phần ba kích thước.</li>
+<li>Độ phân giải: 300 DPI theo mặc định, đó là thứ mà OCR hoạt động tốt nhất. Không phải mọi máy quét đều cung cấp mọi độ phân giải; nếu máy của bạn không có, Paperback sẽ thông báo điều đó.</li>
+<li>Bỏ qua trang trống, dành cho cấp giấy tài liệu. Nó tắt trừ khi bạn bật nó lên. Xem bên dưới.</li>
+</ul>
+<p>Paperback ghi nhớ những cài đặt này cho mỗi máy quét riêng biệt.</p>
+<h3 id="quét-từ-mặt-phẳng">Quét từ mặt phẳng</h3>
+<p>Đặt một trang mặt xuống trên kính và chọn Quét. Paperback quét nó, đọc nó bằng OCR, mở tài liệu và cho bạn biết số trang và có bao nhiêu từ nó tìm thấy, ví dụ “Trang 1: 245 từ.” Đối với các ngôn ngữ được viết mà không có khoảng cách giữa các từ, chẳng hạn như tiếng Trung, tiếng Nhật hoặc tiếng Thái, nó đếm ký tự thay thế. Sau đó đặt trang tiếp theo trên kính và nhấn Enter để quét nó, hoặc nhấn Escape để kết thúc. Khi bạn kết thúc, bạn sẽ được đưa đến tài liệu, ở trang đầu tiên.</p>
+<h3 id="quét-từ-khay-nạp-tài-liệu">Quét từ khay nạp tài liệu</h3>
+<p>Nạp các trang và chọn Quét. Paperback quét tất cả chúng, công bố trang đầu tiên khi văn bản của nó được đọc, sau đó nói có bao nhiêu trang cho đến nay cứ sau vài giây, để lời nói không bị tụt lại so với khay nạp. Mỗi trang đều được giữ; trang không có gì trên đó sẽ được ghi chú là trống, vì nó có thể bị lộn ngược. Khi khay nạp trống, nó cho bạn biết đã quét bao nhiêu trang, theo sau là bất kỳ điều gì nó nhận thấy về các trang cụ thể (xoay, trống, không được xếp hàng). Để quét thêm trang vào cùng một tài liệu, nạp chúng và nhấn Enter; nhấn Escape để kết thúc. Nếu bạn nhấn Escape trong khi khay nạp vẫn đang quét, Paperback sẽ hỏi trước khi dừng lại.</p>
+<p>Khay nạp tài liệu, cả hai mặt, quét mặt trước và mặt sau của mỗi trang tính và giữ cả hai.</p>
+<p>Nếu bạn chọn Bỏ qua, Paperback sẽ loại bỏ các trang trống hoặc mặt trống, vì vậy một chồng được in trên một mặt sẽ chỉ chứa các trang được in của nó, và với cả hai mặt, bất kể cách bạn nạp nó. Một trang được tính là trống nếu nó không có mực trên đó, hoặc nếu mực duy nhất của nó là mực thấm qua từ phía bên kia của giấy mỏng. Một trang có mực mà OCR không thể đọc được, chẳng hạn như ảnh, viết tay, bảng số hoặc ngôn ngữ mà OCR không được cấu hình, sẽ được giữ và được ghi chú là không tìm thấy văn bản. Tùy chọn này tắt theo mặc định, vì một trang chỉ có chữ ký mờ nhạt vẫn có thể trông trống. Khi bật, ở cuối Paperback sẽ tóm tắt, ví dụ “5 trang tính, 7 trang, 3 mặt trống bị bỏ qua.” Nếu nhiều trang liên tiếp có mực nhưng không có văn bản có thể đọc được, Paperback sẽ nhắc rằng ngôn ngữ OCR có thể không khớp với tài liệu.</p>
+<p>Tài liệu được mở sau khi trang đầu tiên đã được đọc, và các trang sau sẽ xuất hiện trong đó khi chúng được đọc, để bạn có thể xem những gì có ở đó trong khi những trang còn lại đang được quét. Trong khi cửa sổ Đang quét đang mở, tài liệu sẽ được cập nhật khoảng mỗi giây; sau khi bạn đóng nó, các trang vẫn đang được đọc sẽ được thêm vào sau khi tất cả xong, để văn bản bên dưới con trỏ của bạn không thay đổi khi bạn đọc, và Paperback sẽ cho bạn biết số trang cuối cùng lúc đó. Cho đến thời điểm đó, bạn không thể lưu hoặc đóng bản quét, và thoát yêu cầu xác nhận trước, vì các trang cuối cùng sẽ bị mất.</p>
+<p>Nếu không thể lưu một trang, ví dụ vì đĩa đầy, Paperback sẽ dừng quá trình quét và nói rõ; các trang trước đó là an toàn.</p>
+<h3 id="khi-một-trang-cần-chú-ý">Khi một trang cần chú ý</h3>
+<p>Paperback cho bạn biết, bằng lời nói đơn giản, khi có điều gì đó về một trang có vẻ sai:</p>
+<ul>
+<li>Một trang bị lật ngược hoặc lệch hướng sẽ được tự động xoay về đúng hướng, và Paperback sẽ thông báo ngắn gọn, ví dụ “Trang 3 bị lật ngược; đã sửa chữa.” Bạn không cần làm gì cả.</li>
+<li>Một trang trống thường là trang được đặt úp xuống. Trên Mặt phẳng, Paperback sẽ dừng lại và hỏi: hãy lật trang và chọn Quét lại, hoặc chọn Bỏ qua để bỏ qua nó. Từ bộ ăn tài liệu, một trang trống sẽ được giữ lại và thông báo là có vẻ trống, trừ khi Bỏ qua trang trống được bật, trong trường hợp đó nó sẽ bị bỏ qua và được tính.</li>
+<li>Rất ít văn bản, hoặc văn bản chạm vào cạnh của bản quét, có thể có nghĩa là trang không được xếp hàng đúng. Paperback sẽ thông báo nhưng không dừng lại: trên Mặt phẳng, một nút Quét lại sẽ xuất hiện bên cạnh Trang Tiếp Theo. Căn chỉnh trang và chọn Quét lại để quét lại nó tại vị trí của nó, hoặc chỉ cần nhấn Enter để chuyển sang trang tiếp theo. Từ bộ ăn tài liệu nó sẽ cho bạn biết đó là trang nào.</li>
+</ul>
+<h3 id="lưu-những-gì-bạn-đã-quét">Lưu những gì bạn đã quét</h3>
+<p>Một quá trình quét mới là công việc đang diễn ra, được giữ trong thư mục <code>scans</code> ở thư mục cài đặt của Paperback cho đến khi bạn lưu nó. Để giữ nó, chọn Tệp &gt; Lưu quá trình quét As và chọn nơi nó được lưu. Nó được lưu dưới dạng lưu trữ sách truyện tranh (<code>.cbz</code>) của các hình ảnh trang, mà Paperback và các ứng dụng đọc sách truyện tranh khác có thể mở. Văn bản mà Paperback đã đọc được lưu trữ bên trong lưu trữ, bên cạnh mỗi trang, do đó mở lại nó, thậm chí trên một máy tính khác, sẽ không chạy OCR lại; các ứng dụng đọc sách truyện tranh khác sẽ bỏ qua nó. Sau khi lưu, bản sao đã lưu là bản đang mở trong Paperback.</p>
+<p>Khi bạn đóng một quá trình quét mà bạn chưa lưu, Paperback sẽ hỏi bạn có muốn lưu nó trước không. Nếu bạn chọn Không lưu, quá trình quét sẽ bị xóa.</p>
+<p>Paperback không bao giờ xóa một quá trình quét mà bạn không chọn xóa. Một quá trình quét vẫn mở khi bạn thoát sẽ quay trở lại lần tiếp theo nếu Paperback được đặt để mở lại tài liệu của bạn. Nếu không, hoặc nếu nó không được mở lại, Paperback sẽ cho bạn biết khi khởi động có bao nhiêu quá trình quét chưa lưu được tìm thấy từ lần trước và cung cấp để mở chúng: chọn Mở, Xóa (sẽ yêu cầu bạn xác nhận), hoặc Giữ để sau để được hỏi lại lần tới. Nếu Paperback đóng bất ngờ khi thêm một trang, quá trình quét sẽ được sửa chữa khi khởi động tiếp theo: mọi trang đã hoàn thành sẽ được giữ lại, và Paperback sẽ cho bạn biết.</p>
+<p>Để lưu chỉ văn bản, hãy sử dụng Tệp &gt; Xuất sang Văn bản thuần hoặc Xuất sang Markdown. Để đọc lại một trang, hãy sử dụng Recognize Current Page (<code>Ctrl+Shift+R</code>).</p>
+<p>Trên Linux, quét cần SANE: cài đặt <code>sane-utils</code> và <code>sane-airscan</code> cho các máy quét mạng từ trình quản lý gói của bạn. Nếu SANE không được cài đặt, Paperback sẽ cho bạn biết.</p>
+<h2 id="các-phím-tắt">Các phím tắt</h2>
+<p>Paperback được thiết kế để sử dụng ưu tiên bàn phím. Dưới đây là các phím tắt hiện tại.</p>
+<p>Các phím tắt dưới đây dành cho Windows. Nơi macOS khác, phím tương đương được ghi chú trong dấu ngoặc — chủ yếu vì Ctrl+G, Ctrl+W, và Alt+Left/Right đã được tính trên các quy ước hệ thống hoặc ứng dụng khác trên nền tảng đó.</p>
+<p>Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn <code>é</code> hoạt động như <code>;</code> và phím được ghi nhãn <code>á</code> như <code>'</code>, vì vậy <code>Ctrl+'</code> có nghĩa là Ctrl và phím <code>á</code>. Các menu vẫn hiển thị tên US. Trên macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế.</p>
 <h3 id="menu-tệp">Menu Tệp</h3>
 <ul>
 <li><code>Ctrl+O</code>: Mở một tài liệu.</li>
-<li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Mở một tài liệu từ một liên kết web.</li>
+<li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Mở một tài liệu từ liên kết web.</li>
+<li>Quét tài liệu và Lưu quá trình quét không có phím tắt riêng; bạn có thể gán một phím tắt cho chúng trong Tùy chỉnh Phím tắt.</li>
 <li><code>Ctrl+F4</code> (macOS: <code>Cmd+W</code>): Đóng tài liệu hiện tại.</li>
 <li><code>Ctrl+Shift+F4</code> (macOS: <code>Cmd+Shift+W</code>): Đóng tất cả các tài liệu đang mở.</li>
-<li><code>Ctrl+Shift+T</code>: Mở lại tài liệu đã đóng lần cuối.</li>
+<li><code>Ctrl+Shift+T</code>: Mở lại tài liệu được đóng lần cuối.</li>
 <li><code>Ctrl+R</code>: Hiển thị hộp thoại “Tất cả tài liệu” (từ Tài liệu gần đây).</li>
 <li><code>Ctrl+Shift+C</code>: Mở thư mục chứa.</li>
 <li><code>Ctrl+Shift+E</code>: Xuất dữ liệu tài liệu (<code>.paperback</code>).</li>
 <li><code>Ctrl+Alt+E</code>: Xuất dấu trang và ghi chú dưới dạng tệp văn bản hoặc HTML có thể đọc được.</li>
-<li><code>Ctrl+Shift+I</code>: Nhập dữ liệu tài liệu (<code>.paperback</code>).</li>
-<li><code>Ctrl+E</code>: Xuất tài liệu hiện tại sang văn bản thuần.</li>
-<li><code>Ctrl+Q</code>: Thoát (chỉ Windows; trên macOS điều này nằm trong menu ứng dụng thay vào đó).</li>
+<li><code>Ctrl+Shift+I</code>: Nhập khẩu dữ liệu tài liệu (<code>.paperback</code>).</li>
+<li><code>Ctrl+E</code>: Xuất tài liệu hiện tại dưới dạng văn bản thuần túy.</li>
+<li><code>Ctrl+Q</code>: Thoát (chỉ Windows; trên macOS tùy chọn này nằm trong menu ứng dụng).</li>
 </ul>
 <h3 id="menu-chỉnh-sửa">Menu Chỉnh sửa</h3>
 <ul>
 <li><code>Ctrl+F</code>: Hiển thị hộp thoại Tìm.</li>
-<li><code>F3</code> (macOS: <code>Cmd+G</code>): Tìm tiếp theo.</li>
+<li><code>F3</code> (macOS: <code>Cmd+G</code>): Tìm next.</li>
 <li><code>Shift+F3</code> (macOS: <code>Cmd+Shift+G</code>): Tìm trước đó.</li>
-<li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Đánh dấu đầu lựa chọn, để mọi thứ từ đây đến nơi bạn đến có thể được sao chép cùng một lúc.</li>
-<li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Sao chép mọi thứ từ đầu lựa chọn được đánh dấu đến vị trí hiện tại.</li>
-<li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Nhảy lại đầu lựa chọn được đánh dấu, để lại dấu tại chỗ.</li>
+<li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Đánh dấu điểm bắt đầu của một lựa chọn, để mọi thứ từ đây đến nơi bạn đến có thể được sao chép cùng một lúc.</li>
+<li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Sao chép mọi thứ từ điểm bắt đầu được đánh dấu của lựa chọn đến vị trí hiện tại.</li>
+<li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Nhảy lại đến điểm bắt đầu được đánh dấu của lựa chọn, giữ dấu tại chỗ.</li>
 </ul>
 <h3 id="menu-xem">Menu Xem</h3>
 <ul>
-<li><code>F5</code>: Đọc lại tài liệu hiện tại từ đĩa, hoặc tải lại nếu nó được mở từ một liên kết. Hoạt động cho dù “Tự động tải lại các tài liệu đã thay đổi” có được bật trong Cài đặt hay không.</li>
-<li><code>Ctrl+Alt+W</code>: Bật/tắt tự động ngắt dòng.</li>
+<li><code>F5</code>: Đọc lại tài liệu hiện tại từ ổ đĩa, hoặc tải xuống lại nếu nó được mở từ một liên kết. Hoạt động cho dù “Automatically reload changed documents” có được bật trong Cài đặt hay không.</li>
+<li><code>Ctrl+Alt+W</code>: Bật/tắt ngắt dòng.</li>
 <li><code>F11</code> (macOS: <code>Control+Cmd+F</code>, tức là Control+Command+F): Bật/tắt toàn màn hình.</li>
 <li><code>Ctrl+Shift+V</code>: Mở nội dung hiện tại trong Chế độ xem web.</li>
 <li><code>Ctrl+U</code>: Xem nguồn tài liệu trong một tab mới.</li>
 </ul>
-<h3 id="menu-điều-hướng">Menu Điều hướng</h3>
+<h3 id="trình-đơn-điều-hướng">Trình đơn Điều hướng</h3>
 <ul>
 <li><code>Ctrl+T</code>: Hiển thị mục lục.</li>
 <li><code>F7</code>: Hiển thị danh sách phần tử.</li>
-<li><code>Ctrl+G</code> (macOS: <code>Cmd+L</code>): Đi đến dòng.</li>
-<li><code>Ctrl+Shift+G</code> (macOS: <code>Cmd+Shift+L</code>): Đi đến phần trăm.</li>
-<li><code>Ctrl+P</code>: Đi đến trang (khi được tài liệu hiện tại hỗ trợ).</li>
-<li><code>=</code>: Thông báo phần trăm đọc hiện tại của bạn và trang, ví dụ: “15%, trang 30”. Trang bị bỏ qua đối với các tài liệu không có số trang. Trong một cuốn sách âm thanh, bạn đã tiến bao xa và nó chạy bao lâu sẽ đến sau, ví dụ: “15%, 1:02:03 của 10:30:00”.</li>
+<li><code>Ctrl+G</code> (macOS: <code>Cmd+L</code>): Đi tới dòng.</li>
+<li><code>Ctrl+Shift+G</code> (macOS: <code>Cmd+Shift+L</code>): Đi tới phần trăm.</li>
+<li><code>Ctrl+P</code>: Đi đến trang (khi được hỗ trợ bởi tài liệu hiện tại).</li>
+<li><code>=</code>: Thông báo phần trăm đọc hiện tại và trang của bạn, ví dụ: “15%, trang 30”. Trang bị bỏ qua đối với các tài liệu không có số trang. Trong sách nói, vị trí bạn đang ở và thời lượng toàn bộ sẽ được thông báo sau, ví dụ: “15%, 1:02:03 của 10:30:00”.</li>
 <li><code>Alt+Left</code> (macOS: <code>Cmd+[</code>): Quay lại trong lịch sử điều hướng.</li>
 <li><code>Alt+Right</code> (macOS: <code>Cmd+]</code>): Tiến lên trong lịch sử điều hướng.</li>
 <li><code>[</code>: Phần trước.</li>
@@ -250,18 +295,18 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>L</code>: Danh sách tiếp theo.</li>
 <li><code>Shift+I</code>: Mục danh sách trước.</li>
 <li><code>I</code>: Mục danh sách tiếp theo.</li>
-<li><code>Shift+,</code>: Đi đến đầu vùng chứa hiện tại (danh sách hoặc bảng).</li>
+<li><code>Shift+,</code>: Đi tới đầu vùng chứa hiện tại (danh sách hoặc bảng).</li>
 <li><code>,</code>: Đi quá cuối vùng chứa hiện tại (danh sách hoặc bảng).</li>
 </ul>
-<h3 id="menu-dấu-trang">Menu Dấu trang</h3>
+<h3 id="dấu-trang-menu">Dấu trang menu</h3>
 <ul>
-<li><code>Ctrl+Shift+B</code>: Bật/tắt dấu trang ở lựa chọn/con trỏ hiện tại.</li>
-<li><code>Ctrl+Shift+N</code>: Thêm hoặc chỉnh sửa ghi chú dấu trang ở lựa chọn/con trỏ hiện tại.</li>
-<li><code>Shift+B</code>: Dấu trang trước.</li>
+<li><code>Ctrl+Shift+B</code>: Bật/tắt dấu trang tại vị trí lựa chọn/con trỏ hiện tại.</li>
+<li><code>Ctrl+Shift+N</code>: Thêm hoặc chỉnh sửa ghi chú dấu trang tại vị trí lựa chọn/con trỏ hiện tại.</li>
+<li><code>Shift+B</code>: Dấu trang trước đó.</li>
 <li><code>B</code>: Dấu trang tiếp theo.</li>
-<li><code>Shift+N</code>: Ghi chú trước.</li>
+<li><code>Shift+N</code>: Ghi chú trước đó.</li>
 <li><code>N</code>: Ghi chú tiếp theo.</li>
-<li><code>Ctrl+Shift+W</code> (macOS: <code>Control+Shift+W</code>, tức là phím Control vật lý chứ không phải Cmd): Xem văn bản ghi chú ở vị trí hiện tại.</li>
+<li><code>Ctrl+Shift+W</code> (macOS: <code>Control+Shift+W</code>, tức là phím Control vật lý chứ không phải Cmd): Xem văn bản ghi chú tại vị trí hiện tại.</li>
 <li><code>Ctrl+B</code>: Nhảy đến tất cả dấu trang và ghi chú.</li>
 <li><code>Ctrl+Alt+B</code>: Nhảy đến dấu trang chỉ.</li>
 <li><code>Ctrl+Alt+M</code>: Nhảy đến ghi chú chỉ.</li>
@@ -270,106 +315,115 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="menu-âm-thanh">Menu Âm Thanh</h3>
 <ul>
-<li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, tức là phím Control vật lý, vì Cmd+Space mở Spotlight): Phát/tạm dừng kể chuyện âm thanh.</li>
-<li><code>Ctrl+J</code>: Đi tới một thời điểm trong bản ghi âm. Nhập dưới dạng <code>1:23:45</code>, <code>23:45</code> hoặc <code>45</code> giây, hoặc đặt <code>+</code> hoặc <code>-</code> ở phía trước để di chuyển từ nơi bạn đang ở, ví dụ: <code>+5:00</code>. Hộp thoại hiển thị bạn đã tiến bao xa và cuốn sách chạy bao lâu.</li>
-<li><code>Shift+=</code>: Nói bạn đã tiến bao xa vào chương này và còn lại bao nhiêu, ví dụ: “Chương 3, 4:10 của 12:00, 7:50 còn lại”. Trong một cuốn sách không có âm thanh được ghi âm, phần trăm qua chương và từ còn lại trong đó, ví dụ: “Chương 3, 42%, 1850 từ còn lại”.</li>
-<li><code>'</code>: Tìm kiếm kể chuyện âm thanh về phía trước.</li>
-<li><code>;</code>: Tìm kiếm kể chuyện âm thanh về phía sau.</li>
-<li><code>Shift+'</code>: Tăng lượng tìm kiếm âm thanh.</li>
-<li><code>Shift+;</code>: Giảm lượng tìm kiếm âm thanh.</li>
-<li><code>Ctrl+Shift+.</code>: Tăng tốc độ kể chuyện âm thanh.</li>
-<li><code>Ctrl+Shift+,</code>: Giảm tốc độ kể chuyện âm thanh.</li>
-<li><code>Ctrl+'</code>: Làm cho kể chuyện âm thanh lớn hơn.</li>
-<li><code>Ctrl+;</code>: Làm cho kể chuyện âm thanh nhỏ hơn.</li>
+<li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, tức là phím Control vật lý, vì Cmd+Space mở Spotlight): Phát/tạm dừng lời tường thuật âm thanh.</li>
+<li><code>Ctrl+J</code>: Đi tới một thời điểm trong bản ghi. Nhập nó dưới dạng <code>1:23:45</code>, <code>23:45</code> hoặc <code>45</code> giây, hoặc đặt <code>+</code> hoặc <code>-</code> ở phía trước để di chuyển từ vị trí hiện tại, ví dụ <code>+5:00</code>. Hộp thoại hiển thị bạn đã tiến được bao xa và sách kéo dài bao lâu.</li>
+<li><code>Shift+=</code>: Cho biết bạn đã tiến được bao xa trong chương này và còn lại bao nhiêu, ví dụ “Chương 3, 4:10 của 12:00, 7:50 còn lại”. Trong một cuốn sách không có âm thanh được ghi âm, phần trăm tiến trong chương và số từ còn lại trong đó, ví dụ “Chương 3, 42%, 1850 từ còn lại”.</li>
+<li><code>'</code>: Tua nhanh lời tường thuật âm thanh.</li>
+<li><code>;</code>: Tua lùi lời tường thuật âm thanh.</li>
+<li><code>Shift+'</code>: Tăng mức tua nhanh âm thanh.</li>
+<li><code>Shift+;</code>: Giảm mức tua nhanh âm thanh.</li>
+<li><code>Ctrl+Shift+.</code>: Tăng tốc độ lời tường thuật âm thanh.</li>
+<li><code>Ctrl+Shift+,</code>: Giảm tốc độ lời tường thuật âm thanh.</li>
+<li><code>Ctrl+'</code>: Tăng âm lượng lời tường thuật âm thanh.</li>
+<li><code>Ctrl+;</code>: Giảm âm lượng lời tường thuật âm thanh.</li>
 </ul>
-<h3 id="menu-công-cụ">Menu Công Cụ</h3>
+<h3 id="công-cụ-menu">Công cụ menu</h3>
 <ul>
 <li><code>Ctrl+W</code> (macOS: <code>Control+W</code>, tức là phím Control vật lý chứ không phải Cmd): Hiển thị số từ cho tài liệu hiện tại.</li>
 <li><code>Ctrl+I</code>: Hiển thị thông tin tài liệu.</li>
-<li><code>Ctrl+Shift+O</code>: Nhận diện một loạt các trang PDF được quét bằng OCR.</li>
-<li><code>Ctrl+Shift+R</code>: Nhận diện trang PDF hoặc truyện tranh mà con trỏ đang ở bằng OCR, thay thế bất kỳ văn bản nào nó đã có.</li>
-<li><code>Ctrl+Shift+S</code>: Bật/tắt bộ hẹn giờ ngủ.</li>
+<li><code>Ctrl+Shift+O</code>: Nhận dạng một loạt trang PDF được quét bằng OCR.</li>
+<li><code>Ctrl+Shift+R</code>: Nhận dạng trang PDF hoặc sách truyện tranh mà con trỏ đang ở trên bằng OCR, thay thế bất kỳ văn bản nào nó đã có.</li>
+<li><code>Ctrl+Shift+S</code>: Bật tắt bộ hẹn giờ ngủ.</li>
 <li><code>Ctrl+,</code>: Mở Cài đặt (macOS: trong menu ứng dụng).</li>
 </ul>
-<h3 id="menu-trợ-giúp">Menu Trợ giúp</h3>
+<h3 id="trợ-giúp-menu">Trợ giúp menu</h3>
 <ul>
-<li><code>Ctrl+F1</code>: Hiển thị hộp thoại Giới thiệu.</li>
+<li><code>Ctrl+F1</code>: Hiển thị hộp thoại About.</li>
 <li><code>F1</code>: Xem trợ giúp trong trình duyệt mặc định của bạn.</li>
 <li><code>Shift+F1</code>: Xem trợ giúp trong Paperback.</li>
 <li><code>Ctrl+Shift+U</code>: Kiểm tra cập nhật.</li>
 <li><code>Ctrl+D</code>: Mở trang quyên góp trong trình duyệt mặc định của bạn.</li>
 </ul>
-<h3 id="các-phím-xem-tài-liệu-bổ-sung">Các phím xem tài liệu bổ sung</h3>
+<h3 id="additional-document-view-keys">Additional document-view keys</h3>
 <ul>
 <li><code>Delete</code> / <code>Numpad Delete</code> trên điều khiển tab: Đóng tab tài liệu được chọn.</li>
-<li><code>Ctrl+1</code> đến <code>Ctrl+9</code> (macOS: <code>Cmd+1</code> đến <code>Cmd+9</code>) trong văn bản tài liệu hoặc trên điều khiển tab: Đi đến chín tài liệu đang mở đầu tiên, theo thứ tự chúng được mở.</li>
-<li><code>Ctrl+Tab</code> và <code>Ctrl+Shift+Tab</code>: Đi đến tài liệu đang mở tiếp theo hoặc trước đó, quấn quanh ở một trong hai đầu.</li>
-<li><code>Enter</code> hoặc <code>Space</code> trong văn bản tài liệu: Theo dõi liên kết hoặc mở chế độ xem bảng hoặc công thức ở con trỏ.</li>
-<li><code>Enter</code> trên trang PDF được quét: Nhận diện trang bằng OCR.</li>
-<li><code>Enter</code> trên một hình ảnh không phải là liên kết: Hiển thị văn bản được nhận diện trong hình ảnh, trong một chế độ xem mà <code>Escape</code> đóng. Hình ảnh chính nó được để yên, và văn bản của tài liệu không thay đổi.</li>
-<li><code>Shift+F10</code> hoặc phím Menu/Ứng dụng trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc truyện tranh, nó cũng cung cấp lựa chọn để lưu hình ảnh vào một tệp, và trên Windows và macOS để đọc văn bản trong đó, đó là cách đọc một hình ảnh cũng là liên kết.</li>
+<li><code>Ctrl+1</code> đến <code>Ctrl+9</code> (macOS: <code>Cmd+1</code> đến <code>Cmd+9</code>) trong văn bản tài liệu hoặc trên điều khiển tab: Điều hướng đến chín tài liệu mở đầu tiên, theo thứ tự chúng được mở.</li>
+<li><code>Ctrl+Tab</code> và <code>Ctrl+Shift+Tab</code>: Điều hướng đến tài liệu mở tiếp theo hoặc trước đó, quấn quanh ở mỗi đầu.</li>
+<li><code>Enter</code> hoặc <code>Space</code> trong văn bản tài liệu: Theo dõi một liên kết hoặc mở một chế độ xem bảng hoặc công thức tại con trỏ.</li>
+<li><code>Enter</code> trên một trang PDF được quét: Nhận dạng trang bằng OCR.</li>
+<li><code>Enter</code> trên một hình ảnh không phải là liên kết: Hiển thị văn bản được nhận dạng trong hình ảnh, trong một chế độ xem mà <code>Escape</code> đóng. Hình ảnh chính nó được để nguyên, và văn bản của tài liệu không được thay đổi.</li>
+<li><code>Shift+F10</code> hoặc phím Menu/Application trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc sách truyện tranh, nó cũng cung cấp lựa chọn lưu hình ảnh vào một tệp, và trên Windows và macOS để đọc văn bản trong đó, đây là cách để đọc một hình ảnh cũng là một liên kết.</li>
 </ul>
+<h2 id="scribe-for-documents">Scribe for Documents</h2>
+<p>Scribe for Documents là dịch vụ trực tuyến của Pneuma Solutions để làm cho tài liệu dễ tiếp cận: nó đọc các trang được quét và mô tả hình ảnh. Trên Windows và macOS, Paperback có thể gửi một tài liệu tới nó và đọc những gì được trả về. Bạn cần một tài khoản Scribe, và việc chuyển đổi sử dụng một trong những trang Scribe của bạn cho mỗi trang của tài liệu.</p>
+<ul>
+<li><strong>Đang đăng nhập:</strong> trên tab Scribe của Cài đặt, Đăng nhập mở trình duyệt của bạn. Đăng nhập ở đó, sau đó quay lại Paperback. Tab sau đó hiển thị tài khoản của bạn và bạn còn lại bao nhiêu trang, và Quản lý tài khoản mở tài khoản của bạn trên trang web Scribe. Paperback giữ lại thông tin đăng nhập trong Credential Manager trên Windows và trong Keychain trên macOS, và Đăng xuất sẽ xóa nó.</li>
+<li><strong>Giá trị mặc định chuyển đổi:</strong> tab Scribe cũng đặt giá trị mặc định của tài khoản bạn cho các chuyển đổi mới: ngôn ngữ và phương ngữ, giọng nói, giới tính và tốc độ nói của nó, và bảng braille và số ô trên mỗi dòng. Trang web và ứng dụng Scribe chia sẻ các giá trị mặc định này. Chúng được lưu khi bạn chọn Được rồi.</li>
+<li><strong>Dịch vụ &gt; Scribe &gt; Chuyển đổi tài liệu</strong> chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Việc chuyển đổi được điền khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Một chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.</li>
+<li><strong>Dịch vụ &gt; Scribe &gt; Tài liệu của tôi</strong> liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu hoặc di chuyển nó vào thùng rác. Scribe xóa một tài liệu trong thùng rác vĩnh viễn sau 7 ngày.</li>
+</ul>
+<p>Paperback không giữ bản sao của chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn.</p>
 <h2 id="ios-và-android">iOS và Android</h2>
-<p>Các ứng dụng iOS và Android sử dụng cùng một công cụ đọc như trên máy tính để bàn, vì vậy chúng mở các định dạng tương tự và ghi nhớ vị trí của bạn theo cách tương tự. Chúng được xây dựng để sử dụng với VoiceOver trên iOS và TalkBack trên Android.</p>
+<p>Các ứng dụng iOS và Android sử dụng cùng một công cụ đọc như phiên bản desktop, vì vậy chúng có thể mở các định dạng tương tự và ghi nhớ vị trí của bạn theo cách tương tự. Chúng được xây dựng để sử dụng với VoiceOver trên iOS và TalkBack trên Android.</p>
 <h3 id="mở-tài-liệu">Mở tài liệu</h3>
 <ul>
-<li>Sử dụng nút Open Book hoặc mở tài liệu từ ứng dụng Files hoặc ứng dụng khác và chọn Paperback.</li>
-<li>Trên Android, bạn có thể bật trình duyệt tệp trong ứng dụng ở Settings. Nó cần quyền All Files Access và mở các tệp lớn ngay lập tức thay vì sao chép chúng trước.</li>
-<li>Nhấn giữ nút Open Book để nhập hoặc xuất dữ liệu tài liệu (<code>.paperback</code>), những tệp giống như ứng dụng máy tính để bàn sử dụng.</li>
+<li>Sử dụng nút Open Book, hoặc mở một tài liệu từ ứng dụng Files hoặc ứng dụng khác và chọn Paperback.</li>
+<li>Trên Android, bạn có thể bật trình duyệt tệp trong ứng dụng trong Settings. Nó cần quyền All Files Access và mở các tệp lớn ngay lập tức thay vì sao chép chúng trước.</li>
+<li>Nhấn giữ nút Open Book để nhập hoặc Xuất dữ liệu tài liệu (<code>.paperback</code>), các tệp giống như ứng dụng trên máy tính để bàn sử dụng.</li>
 </ul>
-<h3 id="đọc-và-lắng-nghe">Đọc và lắng nghe</h3>
-<p>Mỗi ứng dụng có hai cách để đọc tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ đọc to, Paperback đọc văn bản cho bạn bằng giọng nói bạn chọn trong Settings, và tiếp tục ở nền và từ màn hình khóa. Chuyển đổi giữa chúng từ menu More Options.</p>
-<p>Các audiobook, như DAISY, M4B và sách MP3, phát bản ghi âm của riêng chúng thay thế.</p>
-<p>Ở chế độ đọc to, màn hình hiển thị bạn đã đọc được bao xa trong sách. Nhấn vào đó để xem chương thay thế: tên của nó, bạn đã đọc được bao xa trong chương đó và còn bao nhiêu từ, ví dụ “Chapter 3, 42%, 1,850 words left”. Trong sách âm thanh, nó hiển thị thời gian, ví dụ “Chapter 3, 4:10 of 12:00, 7:50 left”. Nhấn lại để quay lại toàn bộ cuốn sách.</p>
+<h3 id="đọc-và-nghe">Đọc và nghe</h3>
+<p>Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Chuyển đổi giữa hai chế độ từ menu Các tùy chọn khác.</p>
+<p>Các sách nói, như DAISY, M4B và sách MP3, sẽ phát bản ghi âm của riêng chúng thay thế.</p>
+<p>Ở chế độ Đọc to, màn hình hiển thị bạn đã đọc được bao xa trong cuốn sách. Chạm vào đó để xem chương thay thế: tên của nó, bạn đã đọc được bao xa trong đó và còn lại bao nhiêu từ, ví dụ “Chương 3, 42%, 1.850 từ còn lại”. Trong một sách nói, nó hiển thị thời gian, ví dụ “Chương 3, 4:10 trên 12:00, 7:50 còn lại”. Chạm vào nó lần nữa để quay lại toàn bộ cuốn sách.</p>
 <h3 id="thanh-đọc">Thanh đọc</h3>
-<p>Thanh ở dưới cùng của màn hình có, từ trái sang phải:</p>
+<p>Thanh ở cuối cùng của màn hình có, từ trái sang phải:</p>
 <ul>
-<li>Đơn vị điều hướng, chẳng hạn như đoạn văn, tiêu đề, trang hoặc liên kết. Vuốt lên hoặc xuống trên nó để thay đổi nó.</li>
-<li>Các nút Trước, Phát và Tiếp theo. Trước và Tiếp theo di chuyển theo đơn vị điều hướng.</li>
-<li>Tốc độ phát âm. Vuốt lên hoặc xuống trên nó để thay đổi tốc độ đọc của Paperback.</li>
+<li>Đơn vị điều hướng, chẳng hạn như đoạn, tiêu đề, trang hoặc liên kết. Vuốt lên hoặc xuống để thay đổi nó.</li>
+<li>Các nút Trước, Chơi và Tiếp theo. Trước và Tiếp theo di chuyển theo đơn vị điều hướng.</li>
+<li>Tốc độ phát âm. Vuốt lên hoặc xuống để thay đổi tốc độ Paperback đọc.</li>
 </ul>
-<p>Bạn cũng có thể vuốt lên hoặc xuống trên nút phát để di chuyển theo đơn vị điều hướng, mà không cần tiếp cận các nút Trước và Tiếp theo. Nếu đó là tất cả những gì bạn sử dụng, cài đặt Hide previous and next buttons sẽ loại bỏ chúng khỏi đường dẫn của trình đọc màn hình. Cài đặt Swipe up moves forward chọn hướng vuốt đi.</p>
+<p>Bạn cũng có thể vuốt lên hoặc xuống trên nút Chơi để di chuyển theo đơn vị điều hướng, mà không cần đến các nút Trước và Tiếp theo. Nếu đó là tất cả những gì bạn sử dụng, cài đặt Ẩn các nút Trước và Tiếp theo sẽ loại bỏ chúng khỏi màn hình đọc của bạn. Cài đặt Vuốt lên di chuyển về phía trước sẽ chọn hướng mà vuốt sẽ đi.</p>
 <h3 id="dấu-trang-và-ghi-chú">Dấu trang và ghi chú</h3>
-<p>Nút dấu trang ở trên cùng của màn hình đánh dấu vị trí của bạn. Nhấn vào nó để đánh dấu đoạn văn bạn đang ở, và nhấn lại để xóa dấu trang. Trình đọc màn hình của bạn sẽ nói Selected khi đoạn văn đã có dấu trang. Xóa dấu trang có ghi chú sẽ hỏi trước.</p>
+<p>Nút Dấu trang ở đầu màn hình đánh dấu vị trí của bạn. Chạm vào nó để đánh dấu đoạn bạn đang ở, và chạm lại để gỡ bỏ dấu trang. Trình đọc màn hình của bạn sẽ nói Selected khi đoạn đó đã có một dấu trang. Gỡ bỏ dấu trang có ghi chú sẽ hỏi trước.</p>
 <ul>
-<li>Ở chế độ đọc to, dấu trang đặt ở đầu đoạn văn được đọc, vì vậy khi quay lại sẽ đọc lại đoạn văn đó từ đầu. Ở chế độ văn bản, nó đặt ở đoạn văn bạn đang ở.</li>
-<li>Trong sách âm thanh không có văn bản, giống như sách MP3, dấu trang giữ lại thời gian chính xác thay thế, giống như trên máy tính để bàn.</li>
-<li>Nhấn giữ nút dấu trang hoặc sử dụng các hành động của trình đọc màn hình để thêm hoặc chỉnh sửa ghi chú, hoặc để mở danh sách Dấu trang. Khi bạn viết ghi chú, việc đọc sẽ tạm dừng và tiếp tục khi bạn đóng ghi chú.</li>
-<li>Ở chế độ đọc to, ghi chú của đoạn văn hiển thị dưới nó. Nhấn vào ghi chú để chỉnh sửa nó.</li>
-<li>Ở chế độ văn bản, mỗi đoạn văn có các hành động của trình đọc màn hình để thêm hoặc xóa dấu trang và để thêm hoặc chỉnh sửa ghi chú. Trên iOS, đoạn văn có dấu trang sẽ nói Bookmark hoặc ghi chú của nó sau văn bản, và bộ quay Dấu trang di chuyển giữa chúng.</li>
-<li><strong>Dấu trang</strong> trong menu Các tùy chọn khác liệt kê mọi dấu trang và ghi chú, với Tất cả, Dấu trang và Ghi chú để lọc chúng. Nó mở ở phần gần nhất với nơi bạn đang ở. Chọn một để đi tới nó. Vuốt trên dấu trang trên iOS hoặc nhấn giữ nó trên Android, hoặc sử dụng các hành động của trình đọc màn hình để chỉnh sửa ghi chú hoặc xóa nó.</li>
-<li>Khi tài liệu có dấu trang, Dấu trang tham gia vào các đơn vị điều hướng trên thanh đọc, vì vậy Trước và Tiếp theo di chuyển giữa chúng.</li>
+<li>Ở chế độ Đọc to, dấu trang đặt ở đầu đoạn đang được đọc, do đó quay lại sẽ đọc lại đoạn đó từ đầu. Ở chế độ văn bản, nó đặt trên đoạn bạn đang ở.</li>
+<li>Trong sách âm thanh không có văn bản, như sách MP3, dấu trang giữ lại thời gian chính xác thay vào đó, như nó làm trên máy tính để bàn.</li>
+<li>Nhấn giữ nút Dấu trang hoặc sử dụng các hành động trình đọc màn hình của nó để thêm hoặc chỉnh sửa ghi chú, hoặc mở danh sách Dấu trang. Khi bạn viết ghi chú, việc đọc sẽ tạm dừng và bắt đầu lại khi bạn đóng ghi chú.</li>
+<li>Ở chế độ Đọc to, ghi chú của một đoạn hiển thị dưới nó. Chạm vào ghi chú để chỉnh sửa nó.</li>
+<li>Ở chế độ văn bản, mỗi đoạn có các hành động trình đọc màn hình để thêm hoặc gỡ bỏ dấu trang và để thêm hoặc chỉnh sửa ghi chú. Trên iOS, một đoạn có dấu trang sẽ nói Bookmark hoặc ghi chú của nó sau văn bản của nó, và bộ xoay Dấu trang sẽ di chuyển giữa chúng.</li>
+<li><strong>Dấu trang</strong> trong menu Các tùy chọn khác liệt kê tất cả dấu trang và ghi chú, với Tất cả, Dấu trang và Ghi chú để lọc chúng. Nó mở ở cái gần nhất nơi bạn đang ở. Chọn một để đi đến nó. Vuốt trên dấu trang trên iOS hoặc nhấn giữ trên Android, hoặc sử dụng các hành động trình đọc màn hình, để chỉnh sửa ghi chú hoặc xóa nó.</li>
+<li>Khi một tài liệu có dấu trang, Bookmark tham gia các đơn vị điều hướng trên thanh đọc, do đó trước và tiếp theo di chuyển giữa chúng.</li>
 </ul>
-<p>Dấu trang và ghi chú là những cái mà máy tính để bàn sử dụng, vì vậy chúng di chuyển giữa chúng trong tệp <code>.paperback</code> của tài liệu.</p>
-<h3 id="more-options">More Options</h3>
-<p>Menu More Options là nơi mọi thứ khác nằm. Một số mục hoạt động khác một chút trên mỗi ứng dụng.</p>
+<p>Dấu trang và ghi chú là những cái mà máy tính để bàn sử dụng, do đó chúng di chuyển giữa chúng trong tệp <code>.paperback</code> của tài liệu.</p>
+<h3 id="các-tùy-chọn-khác">Các tùy chọn khác</h3>
+<p>Menu Các tùy chọn khác là nơi chứa mọi thứ khác. Một số mục hoạt động hơi khác nhau trên mỗi ứng dụng.</p>
 <ul>
-<li><strong>Switch to TTS Mode hoặc Switch to Text Mode:</strong> di chuyển giữa chế độ đọc to và chế độ văn bản, được mô tả ở trên. Ở chế độ văn bản, mục Read Aloud bắt đầu và tạm dừng đọc to mà không rời khỏi chế độ văn bản.</li>
-<li><strong>Table of Contents:</strong> các chương của sách, được mở tại chương bạn đang đọc. Chọn một để đi thẳng tới nó. Các mục có các chương dưới chúng có thể được mở rộng và thu gọn bằng các hành động của trình đọc màn hình.</li>
-<li><strong>Dấu trang:</strong> dấu trang và ghi chú của bạn trong tài liệu này, được mô tả ở trên.</li>
-<li><strong>Elements:</strong> danh sách các tiêu đề hoặc liên kết của tài liệu. Chuyển đổi giữa hai cái bằng Bộ chọn Type trên iOS hoặc các thẻ trên Android, sau đó chọn một để đi tới nó.</li>
-<li><strong>Find:</strong> nhập những gì cần tìm hoặc chọn tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có so khớp chữ hoa chữ thường, chỉ khớp toàn bộ từ hay sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó được đặt ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện dưới dạng đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. <strong>Stop reading after search matches</strong> trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng lại sau khi đọc đoạn văn chứa kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng theo Tìm.</li>
-<li><strong>Go To:</strong> nhảy tới một dòng, một trang hoặc một phần trăm trong tài liệu. Chọn cái nào bằng Bộ chọn Mode.</li>
-<li><strong>Recent Documents:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị thiếu. Mỗi tài liệu có hai hành động của trình đọc màn hình: Remove loại bỏ nó khỏi danh sách và Locate cho phép bạn tìm tài liệu có tệp đã được di chuyển. Clear Recent Documents làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
-<li><strong>Word Count:</strong> số từ trong tài liệu.</li>
-<li><strong>Thông tin tài liệu:</strong> tiêu đề, tác giả, tên tệp, tiến độ của bạn trong tài liệu và số từ, dòng và ký tự. Đối với sách âm thanh, nó cũng cho biết có bao nhiêu tệp và, khi Paperback có thể xác định, chúng chạy bao lâu tổng cộng và trung bình.</li>
-<li><strong>Export:</strong> lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
-<li><strong>Sleep Timer:</strong> dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở nó lại khi nó đang chạy để xem còn bao lâu hoặc để hủy nó.</li>
-<li><strong>Help:</strong> mở readme này.</li>
-<li><strong>Settings:</strong>
+<li><strong>Switch to TTS Mode or Switch to Text Mode:</strong> chuyển đổi giữa chế độ đọc to và chế độ văn bản, được mô tả ở trên. Ở chế độ văn bản, một mục Đọc to bắt đầu và tạm dừng việc đọc to mà không rời khỏi chế độ văn bản.</li>
+<li><strong>Mục lục:</strong> các chương của sách, được mở tại chương bạn đang đọc. Chọn một chương để chuyển thẳng đến nó. Các mục có chương con có thể được mở rộng và thu gọn bằng các hành động của trình đọc màn hình.</li>
+<li><strong>Dấu trang:</strong> các dấu trang và ghi chú của bạn trong tài liệu này, được mô tả ở trên.</li>
+<li><strong>Thành phần:</strong> danh sách các tiêu đề hoặc liên kết của tài liệu. Chuyển đổi giữa hai loại bằng bộ chọn Loại trên iOS hoặc các tab trên Android, sau đó chọn một để chuyển đến nó.</li>
+<li><strong>Tìm:</strong> nhập những gì bạn muốn tìm, hoặc chọn một tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có khớp chữ hoa chữ thường, khớp toàn bộ từ hoặc sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó hạ cánh ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện như một đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. <strong>Stop reading after search matches</strong> trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng sau khi đọc đoạn chứa một kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng bằng Tìm.</li>
+<li><strong>Chuyển đến:</strong> nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.</li>
+<li><strong>Tài liệu gần đây:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Gỡ bỏ loại bỏ nó khỏi danh sách, và Tìm kiếm cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
+<li><strong>Số từ:</strong> số từ trong tài liệu.</li>
+<li><strong>Thông tin tài liệu:</strong> tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.</li>
+<li><strong>Xuất:</strong> lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
+<li><strong>Hẹn giờ ngủ:</strong> dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.</li>
+<li><strong>Trợ giúp:</strong> mở tệp readme này.</li>
+<li><strong>Cài đặt:</strong>
 <ul>
-<li><strong>Text to speech:</strong> giọng nói, tốc độ phát âm và cao độ, nút Play Sample để nghe chúng và tạm dừng giữa các đoạn văn. Android cũng cho phép bạn chọn công cụ phát âm. Trên iOS, đây cũng là nơi từ điển phát âm: các quy tắc thay đổi cách các từ được phát âm, cho mọi giọng nói hoặc chỉ một số.</li>
-<li><strong>Readability:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn văn, căn chỉnh và văn bản độ tương phản cao. iOS cũng có giao diện sáng và tối.</li>
-<li><strong>Behavior:</strong> xem có bật lại tài liệu của bạn khi ứng dụng khởi động, hướng vuốt trên nút phát di chuyển và xem có ẩn các nút Trước và Tiếp theo. Android cũng có trình duyệt tệp trong ứng dụng ở đây.</li>
+<li><strong>Text to speech:</strong> giọng nói, tốc độ nói và cao độ, nút Phát Mẫu để nghe chúng, và khoảng tạm dừng giữa các đoạn. Android cũng cho phép bạn chọn công cụ nói. Trên iOS, đây cũng là nơi từ điển nói: các quy tắc thay đổi cách phát âm các từ, cho mọi giọng hoặc chỉ một số giọng.</li>
+<li><strong>Khả năng đọc:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn, căn chỉnh và văn bản độ tương phản cao. iOS cũng có giao diện sáng và tối.</li>
+<li><strong>Hành vi:</strong> có hay không mở lại tài liệu của bạn khi ứng dụng khởi động, cách vuốt trên nút phát di chuyển theo hướng nào, và có hay không ẩn các nút trước và tiếp theo. Android cũng có trình duyệt tệp trong ứng dụng ở đây.</li>
 </ul>
 </li>
 </ul>
 <h3 id="bàn-phím-và-tai-nghe">Bàn phím và tai nghe</h3>
-<p>Với bàn phím, các phím tắt máy tính để bàn để mở sách, tài liệu gần đây, Tìm, Chuyển đến, mục lục, số từ, thông tin tài liệu, xuất và bộ hẹn giờ ngủ đều hoạt động, sử dụng <code>Cmd</code> thay vì <code>Ctrl</code> trên iOS. Tương tự như vậy với các phím chữ cái duy nhất để di chuyển theo tiêu đề, trang, liên kết và các phím khác, và <code>Space</code> phát và tạm dừng. Các phím dấu trang cũng khớp với máy tính để bàn: <code>B</code> và <code>Shift+B</code> di chuyển đến dấu trang tiếp theo và dấu trang trước đó, <code>N</code> và <code>Shift+N</code> đến ghi chú tiếp theo và ghi chú trước đó, <code>Ctrl+Shift+B</code> thêm hoặc xóa dấu trang, <code>Ctrl+Shift+N</code> thêm hoặc chỉnh sửa ghi chú, và <code>Ctrl+B</code> mở danh sách Dấu trang. Trên iOS, các phím chữ cái duy nhất chỉ tiếp cận Paperback khi Tắt Quick Nav chữ cái duy nhất của VoiceOver.</p>
-<p>Trên Android, nút tai nghe phát và tạm dừng bằng một lần nhấn, di chuyển về phía trước bằng hai lần, và quay lại bằng ba lần.</p>
+<p>Trên bàn phím, các phím tắt trên máy tính để mở sách, tài liệu gần đây, Tìm, Chuyển đến, Mục lục, Đếm từ, Thông tin tài liệu, Xuất và Hẹn giờ ngủ đều hoạt động, sử dụng <code>Cmd</code> thay cho <code>Ctrl</code> trên iOS. Tương tự như vậy là các phím chữ cái đơn để di chuyển theo tiêu đề, trang, liên kết và các phím khác, và <code>Space</code> chơi và tạm dừng. Các phím dấu trang khớp với máy tính để bàn: <code>B</code> và <code>Shift+B</code> di chuyển đến dấu trang tiếp theo và trước đó, <code>N</code> và <code>Shift+N</code> di chuyển đến ghi chú tiếp theo và trước đó, <code>Ctrl+Shift+B</code> thêm hoặc gỡ bỏ dấu trang, <code>Ctrl+Shift+N</code> thêm hoặc chỉnh sửa ghi chú, và <code>Ctrl+B</code> mở danh sách Dấu trang. Trên iOS, các phím chữ cái đơn chỉ tiếp cận Paperback khi tính năng Quick Nav chữ cái đơn của VoiceOver bị tắt.</p>
+<p>Trên Android, nút tai nghe chơi và tạm dừng bằng một lần nhấn, chuyển tiếp với hai lần và quay lại với ba lần.</p>
 <h2 id="các-ngôn-ngữ-được-hỗ-trợ">Các ngôn ngữ được hỗ trợ</h2>
-<p>Paperback được dịch sang nhiều ngôn ngữ khác nhau, và nhiều ngôn ngữ khác đang được thêm vào mọi lúc. Danh sách đầy đủ như sau.</p>
-<p>Để tìm hiểu cách đóng góp, vui lòng đọc <a href="translating.md">Hướng Dẫn Dịch Thuật</a> của chúng tôi.</p>
+<p>Paperback được dịch sang nhiều ngôn ngữ khác nhau, và ngày càng có thêm nhiều ngôn ngữ được bổ sung. Danh sách đầy đủ như sau.</p>
+<p>Để tìm hiểu cách đóng góp, vui lòng đọc <a href="translating.md">Hướng dẫn dịch của chúng tôi</a>.</p>
 <ul>
 <li>Bosnian</li>
 <li>Czech</li>
@@ -388,15 +442,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ukrainian</li>
 <li>Vietnamese</li>
 </ul>
-<h2 id="các-nhân-viên">Các nhân viên</h2>
+<h2 id="lời-cảm-ơn">Lời cảm ơn</h2>
 <h3 id="phát-triển">Phát triển</h3>
 <ul>
 <li>Quin Gillespie: nhà phát triển chính và người sáng lập dự án.</li>
 <li>Aryan Choudhary: người đóng góp chính.</li>
 </ul>
-<h3 id="quyên-góp">Quyên góp</h3>
-<p>Những người sau đây đã quyên góp cho sự phát triển của Paperback. Nếu bạn quyên góp, tên của bạn sẽ không được tự động thêm vào đây, tôi chỉ thêm những người muốn quyên góp của họ được công khai.</p>
-<p>Lưu ý: Tôi coi một nhà tài trợ GitHub công khai là căn cứ để tự động đưa vào danh sách này.</p>
+<h3 id="những-người-quyên-góp">Những người quyên góp</h3>
+<p>Những người dưới đây đã quyên góp cho sự phát triển của Bìa mềm. Nếu bạn quyên góp, tên của bạn sẽ không được tự động thêm vào đây, tôi chỉ thêm những người muốn công khai quyên góp của họ.</p>
+<p>Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điều kiện để tự động được thêm vào danh sách này.</p>
 <ul>
 <li>Alex Hall</li>
 <li>Brandon McGinty</li>
@@ -423,51 +477,51 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h5 id="chung">Chung</h5>
 <ul>
 <li>Một bản dịch tiếng Hungary và hướng dẫn người dùng.</li>
-<li>Mở một tài liệu từ liên kết, trên mọi nền tảng. <code>F5</code> tải xuống nó lại.</li>
+<li>Mở một tài liệu từ một liên kết, trên mọi nền tảng. <code>F5</code> tải xuống lại.</li>
 <li><code>F5</code> tải lại tài liệu.</li>
-<li><code>Ctrl+1</code> đến <code>Ctrl+9</code> nhảy đến chín tài liệu đầu tiên đang mở của bạn.</li>
+<li><code>Ctrl+1</code> đến <code>Ctrl+9</code> nhảy đến chín tài liệu đang mở đầu tiên của bạn.</li>
 <li><code>Ctrl+Tab</code> và <code>Ctrl+Shift+Tab</code> chuyển đổi tài liệu trên macOS và Linux.</li>
-<li>Hộp thoại Mở và Tất cả tài liệu mở mọi tài liệu bạn chọn, mỗi cái trong tab riêng của nó.</li>
-<li>Lưu hình ảnh từ menu bối cảnh.</li>
+<li>Hộp thoại Mở và Tất cả tài liệu mở mọi tài liệu bạn chọn, mỗi tài liệu trong tab riêng của nó.</li>
+<li>Lưu một hình ảnh từ menu ngữ cảnh.</li>
 <li>Xuất dấu trang và ghi chú dưới dạng văn bản hoặc HTML.</li>
-<li>Cài đặt cho mức nhật ký và cho dù Tìm kiếm có chọn kết quả khớp của nó.</li>
-<li>Phím tắt cửa sổ có thể là bất kỳ phím nào, được đặt trên tab Toàn hệ thống mới của Tùy chỉnh Phím tắt.</li>
-<li>Sao chép cho biết nó sao chép bao nhiêu, và văn bản vẫn ở trên clipboard sau khi Paperback đóng.</li>
-<li>Mỗi mục menu có khóa truy cập riêng của nó trong mọi ngôn ngữ.</li>
-<li>Một tệp zip không đọc được mở dưới dạng danh sách các tài liệu bên trong.</li>
+<li>Cài đặt cho mức độ nhật ký và cho dù Tìm kiếm có chọn kết quả khớp của nó hay không.</li>
+<li>Phím nóng cửa sổ có thể là bất kỳ phím nào, được đặt trên tab Toàn hệ thống mới của Tùy chỉnh Phím tắt.</li>
+<li>Sao chép cho biết nó đã sao chép bao nhiêu, và văn bản vẫn ở lại trên bộ nhớ tạm sau khi Paperback đóng.</li>
+<li>Mọi mục menu đều có khóa truy cập riêng trong mọi ngôn ngữ.</li>
+<li>Một tệp zip không thể đọc được được mở dưới dạng danh sách các tài liệu bên trong.</li>
 </ul>
-<h5 id="định-dạng-mới">Định dạng mới</h5>
+<h5 id="định-dạng-mới">Định Dạng Mới</h5>
 <ul>
 <li>Word cho Windows 1 và 2, Word cho DOS, Word cho Mac 4 và 5, và các phiên bản Unicode của Word 6 và 95.</li>
 <li>PowerPoint 95.</li>
-<li>FictionBook được nén (<code>.fb2.zip</code>).</li>
-<li>Sách DAISY 3 chỉ là DTBook trong zip hoặc chỉ âm thanh.</li>
+<li>Zipped FictionBook (<code>.fb2.zip</code>).</li>
+<li>Sách DAISY 3 chỉ là DTBook trong một zip hoặc chỉ là âm thanh.</li>
 </ul>
 <h5 id="ocr">OCR</h5>
 <ul>
 <li>OCR trên Linux, thông qua Tesseract.</li>
-<li>Nhận dạng trang hiện tại (<code>Ctrl+Shift+R</code>) đọc lại trang bạn đang ở, ngay cả khi nó có văn bản.</li>
-<li><code>Enter</code> trên hình ảnh đọc văn bản của nó.</li>
-<li>Văn bản được nhận dạng tuân theo bố cục trang và được ghi nhớ, vì vậy tài liệu được quét mở cùng với văn bản của nó.</li>
-<li>Hàng loạt OCR có thể redo các trang có văn bản, đọc nhiều trang cùng một lúc và dừng lại khi bạn đóng tài liệu.</li>
+<li>Recognize Current Page (<code>Ctrl+Shift+R</code>) đọc lại trang hiện tại, ngay cả khi nó đã có văn bản.</li>
+<li><code>Enter</code> trên một hình ảnh sẽ đọc văn bản của nó.</li>
+<li>Văn bản được nhận dạng tuân theo bố cục trang và được lưu nhớ, do đó tài liệu được quét mở với văn bản của nó.</li>
+<li>Batch OCR có thể làm lại các trang có văn bản, đọc nhiều trang cùng một lúc, và dừng lại khi bạn đóng tài liệu.</li>
 </ul>
-<h5 id="sách-nói">Sách nói</h5>
+<h5 id="sách-âm-thanh">Sách Âm thanh</h5>
 <ul>
-<li>Tốc độ lên đến 4x ở mọi nơi, được ghi nhớ trong các phiên.</li>
-<li>Kiểm soát âm lượng.</li>
+<li>Tốc độ lên tới 4x ở mọi nơi, được lưu giữ trong các phiên làm việc.</li>
+<li>Điều khiển âm lượng.</li>
 </ul>
 <h5 id="tài-liệu-pdf">Tài liệu PDF</h5>
 <ul>
 <li>Một công cụ PDF mới: nhanh hơn, sử dụng mọi lõi CPU và không cần thư viện pdfium.</li>
-<li>Các tiêu đề được tìm thấy trong các trang không được gắn thẻ và tiêu đề tốt hơn.</li>
-<li>Một cài đặt để giữ lại đầu trang và chân trang lặp lại.</li>
+<li>Tiêu đề mục được tìm thấy trong các trang không được gắn thẻ, và những tiêu đề tốt hơn.</li>
+<li>Một cài đặt để giữ các đầu trang và chân trang lặp lại.</li>
 </ul>
-<h5 id="tài-liệu-khác">Tài liệu khác</h5>
+<h5 id="các-tài-liệu-khác">Các Tài liệu Khác</h5>
 <ul>
-<li>Word: danh sách được đánh số và có dấu đầu dòng, ghi chú cuối trang, ghi chú cuối, bình luận, văn bản thay thế hình ảnh, điều hướng danh sách và các trang của Word.</li>
-<li>OpenDocument: ghi chú cuối trang và bình luận sau văn bản.</li>
+<li>Word: danh sách được đánh số và có dấu đầu dòng, chú thích cuối trang, ghi chú cuối tài liệu, nhận xét, văn bản thay thế cho hình ảnh, điều hướng danh sách và các trang của Word.</li>
+<li>OpenDocument: chú thích cuối trang và nhận xét sau văn bản.</li>
 <li>Tiêu đề và tác giả từ siêu dữ liệu của tài liệu trong Word, PowerPoint, OpenDocument, RTF, Markdown và reStructuredText.</li>
-<li>Truyện tranh: tiêu đề, nhà văn, loại trang và dấu trang từ ComicInfo.xml.</li>
+<li>Comics: tiêu đề, tác giả, loại trang và dấu trang từ ComicInfo.xml.</li>
 <li>FB2: tiêu đề, mục lục và các dòng thơ riêng biệt.</li>
 <li>Hình ảnh trong sách MOBI, KF8 và DAISY được nén có thể được lưu và đọc bằng OCR.</li>
 <li>Toán học được phân định bằng dấu đô la trong Markdown.</li>
@@ -476,418 +530,418 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h5 id="ios-và-android-1">iOS và Android</h5>
 <ul>
-<li>Một dòng Ngôn ngữ trong Cài đặt.</li>
-<li>Thông tin tài liệu hiển thị tiến độ của bạn và số tệp cũng như thời gian chạy của sách nói.</li>
+<li>Một hàng Ngôn ngữ trong Cài đặt.</li>
+<li>Thông tin tài liệu hiển thị tiến độ của bạn, số tệp sách âm thanh và thời gian chạy.</li>
 <li>Chế độ văn bản được ghi nhớ.</li>
 <li>Tiếp tục đọc liên tục sau khi Tìm kiếm.</li>
-<li>iOS: chế độ văn bản được xây dựng lại cho VoiceOver. Đọc tất cả đi qua toàn bộ cuốn sách, các rotor tiếp cận tất cả, danh sách và bảng là danh sách và bảng thực, ba ngón tay lướt quay trang, và ba ngón tay chạm cung cấp trang và phần trăm.</li>
-<li>iOS: giọng nói, tốc độ và cao độ cho mỗi cuốn sách, từ Phát biểu cho Cuốn sách này.</li>
+<li>iOS: chế độ văn bản được xây dựng lại cho VoiceOver. Đọc Tất cả sẽ duyệt qua toàn bộ cuốn sách, các rotors tiếp cận tất cả nó, danh sách và bảng là danh sách và bảng thực, ba ngón tay vuốt lật các trang, và ba ngón tay chạm cho biết trang và phần trăm.</li>
+<li>iOS: một giọng nói, tốc độ và cao độ cho mỗi cuốn sách, từ Speech for This Book.</li>
 <li>iOS: tài liệu được bảo vệ bằng mật khẩu.</li>
-<li>iOS: chia sẻ sách DAISY được nén và sách nói MP3 với Paperback.</li>
-<li>iOS: bộ định thời ngủ dừng sách nói.</li>
-<li>iOS: tiếng Slovakia và tiếng Ukraina.</li>
-<li>Android: thay đổi tốc độ và cao độ áp dụng cho đoạn văn được đọc và hoạt động với công cụ mặc định của hệ thống.</li>
+<li>iOS: chia sẻ sách DAISY được nén và sách âm thanh MP3 với Paperback.</li>
+<li>iOS: bộ hẹn giờ ngủ dừng các sách âm thanh.</li>
+<li>iOS: Tiếng Slova và Tiếng Ukraine.</li>
+<li>Android: những thay đổi về tốc độ và cao độ áp dụng cho đoạn văn được đọc và hoạt động với công cụ mặc định của hệ thống.</li>
 <li>Android: chạy trên các thiết bị x86_64.</li>
 </ul>
 <h5 id="macos">macOS</h5>
 <ul>
-<li>Một ứng dụng phổ quát, gốc trên Intel và Apple silicon.</li>
-<li>pb được bao gồm trong ứng dụng.</li>
+<li>Một ứng dụng universal, native trên Intel và Apple silicon.</li>
+<li>pb được đưa vào ứng dụng.</li>
 </ul>
 <h5 id="pb">pb</h5>
 <ul>
-<li>Chuyển đổi theo trang, toàn bộ thư mục, danh sách tệp (<code>--files-from</code>) hoặc liên kết.</li>
+<li>Chuyển đổi theo trang, toàn bộ thư mục, danh sách các tệp (<code>--files-from</code>), hoặc một liên kết.</li>
 </ul>
-<h4 id="đã-thay-đổi">Đã thay đổi</h4>
+<h4 id="changed">Changed</h4>
 <ul>
-<li>Thanh menu được tổ chức lại thành tám menu.</li>
-<li>Thanh trạng thái nói “Tiến độ” thay vì “Đọc”.</li>
-<li>Các lệnh menu thông báo những gì chúng làm, thay vì bị chìm khi menu đóng.</li>
-<li>Cập nhật đóng Paperback bình thường và đưa nó trở lại phía trước.</li>
-<li>Các tệp văn bản khổng lồ mở với một phần bộ nhớ, và giới hạn 4 GB đã biến mất.</li>
-<li>Chuyển đổi MOBI, Word và HTML, Tìm tất cả và Tìm kiếm tất cả tài liệu nhanh hơn.</li>
-<li>Tệp thực thi Windows nhỏ hơn 3 MB.</li>
+<li>The menu bar is reorganized into eight menus.</li>
+<li>The status bar says “Tiến độ” instead of “Đọc”.</li>
+<li>Menu commands announce what they did, instead of being drowned out as the menu closes.</li>
+<li>Updates close Paperback normally and bring it back to the front.</li>
+<li>Huge text files open with a fraction of the memory, and the 4 GB limit is gone.</li>
+<li>MOBI, Word, and HTML conversion, Tìm Tất cả, and Tất cả tài liệu search are faster.</li>
+<li>The Windows executable is 3 MB smaller.</li>
 </ul>
-<h4 id="đã-sửa-lỗi">Đã sửa lỗi</h4>
+<h4 id="đã-sửa">Đã sửa</h4>
 <h5 id="chung-1">Chung</h5>
 <ul>
-<li>Các phím tắt dấu chấm trên bố cục bàn phím cần Shift cho chúng; Tùy chỉnh Phím tắt cờ bất kỳ cách nào bố cục của bạn không thể gõ.</li>
-<li>Tiêu điểm quay trở lại tài liệu sau <code>Win+D</code>.</li>
-<li>Sự cố mở dấu trang cho tài liệu mới, trong Tìm tất cả và trên một số tệp MOBI bị hỏng.</li>
-<li>Regex Tìm kiếm chọn toàn bộ kết quả trùng khớp.</li>
-<li>Thanh trạng thái của sách nói không còn lật lọng giữa tiến độ âm thanh và văn bản.</li>
+<li>Các phím tắt dấu câu trên bố cục bàn phím cần Shift; Các phím tắt sẽ gắn cờ những cái bố cục của bạn không thể gõ.</li>
+<li>Con trỏ trở lại tài liệu sau <code>Win+D</code>.</li>
+<li>Lỗi khi mở Dấu trang cho tài liệu mới, trong Tìm Tất cả, và trên một số tệp MOBI bị hỏng.</li>
+<li>Regex Find chọn toàn bộ kết quả khớp.</li>
+<li>Thanh trạng thái của sách nói không còn chuyển đổi giữa tiến độ âm thanh và văn bản.</li>
 <li>Số từ bao gồm văn bản được đọc bằng OCR.</li>
-<li>Các trang được quét không còn thông báo hình ảnh của riêng chúng.</li>
-<li>Tùy chọn PATH của bộ cài đặt.</li>
-<li>Cập nhật Linux tìm các bản tải xuống của chúng và AppImage cập nhật dưới dạng AppImage.</li>
-<li>Dòng bình luận trong các tệp Word và OpenDocument được dịch.</li>
+<li>Các trang được quét không còn thông báo hình ảnh của chúng.</li>
+<li>Tùy chọn PATH của trình cài đặt.</li>
+<li>Các bản cập nhật Linux tìm thấy tải xuống của chúng, và một AppImage được cập nhật như một AppImage.</li>
+<li>Dòng bình luận trong tệp Word và OpenDocument được dịch.</li>
 </ul>
 <h5 id="tài-liệu">Tài liệu</h5>
 <ul>
-<li>Tệp Windows Write được mở dưới dạng tệp nhị phân.</li>
-<li>PDF: văn bản lặp lại tại ngắt trang trong PDF được gắn thẻ, cột thứ hai đọc trước tiên, khoảng trắng bị mất và dấu gạch ngang ở cuối dòng, văn bản trong phông chữ Loại 3 và các chữ số nội dung.</li>
-<li>RTF: kết thúc dòng CR trần, danh sách có dấu gạch ngang, văn bản trước đoạn đầu tiên, văn bản có dấu và CJK, văn bản bị mất sau dấu gạch chéo thoát, và RTF được lưu dưới dạng <code>.doc</code>.</li>
-<li>Tệp Word và PowerPoint có vùng chứa bị hỏng mà Word vẫn mở.</li>
+<li>Các tệp Windows Write được mở dưới dạng nhị phân.</li>
+<li>PDF: văn bản lặp lại tại ngắt trang trong PDF được gắn thẻ, các cột thứ hai được đọc trước, mất khoảng trắng và gạch nối cuối dòng, văn bản trong phông chữ Type 3 và nội dung các dấu chấm dẫn.</li>
+<li>RTF: kết thúc dòng CR trần, danh sách có dấu gạch ngang, văn bản trước đoạn đầu tiên, văn bản có dấu và CJK, văn bản bị mất sau dấu gạch chéo đảo, và RTF được lưu dưới dạng <code>.doc</code>.</li>
+<li>Các tệp Word và PowerPoint có container bị hư hỏng mà Word vẫn mở được.</li>
 <li>Văn bản Word trong các thay đổi được theo dõi, trường và ô bảng.</li>
-<li>Liên kết PowerPoint, slide không có văn bản và emoji.</li>
+<li>Các liên kết PowerPoint, trang chiếu không có văn bản và biểu tượng cảm xúc.</li>
 <li><code>&lt;</code> và <code>&amp;</code> trong ô bảng Word, PowerPoint và OpenDocument.</li>
-<li>Tệp OpenDocument được bảo vệ bằng mật khẩu từ LibreOffice hiện tại.</li>
-<li>Tệp CHM trong trang mã của chúng và tệp HTML và DAISY trong mã hóa được khai báo.</li>
-<li>Sách DAISY được nén có tham chiếu sử dụng trường hợp sai và sách DAISY 2.02 chỉ đọc cụm từ đầu tiên của phần.</li>
-<li>Các trang hướng dẫn được chuyển hướng bằng <code>.so</code>.</li>
-<li>Vật liệu trước Markdown được đọc dưới dạng văn bản.</li>
+<li>Các tệp OpenDocument được bảo vệ bằng mật khẩu từ LibreOffice hiện tại.</li>
+<li>Các tệp CHM theo trang mã của chúng, cũng như các tệp HTML và DAISY theo mã hóa được khai báo.</li>
+<li>Các cuốn sách DAISY được nén có tham chiếu sử dụng chữ hoa thường sai và các cuốn sách DAISY 2.02 chỉ đọc cụm từ đầu tiên của một phần.</li>
+<li>Các trang hướng dẫn chuyển hướng bằng <code>.so</code>.</li>
+<li>Phần đầu Markdown được đọc dưới dạng văn bản.</li>
 </ul>
 <h5 id="macos-1">macOS</h5>
 <ul>
-<li>Điều hướng bắt đầu dòng, kích hoạt bàn phím và thông báo sao chép.</li>
-<li>Lệnh menu bối cảnh của VoiceOver mở cái của Paperback.</li>
-<li>Các phím tắt menu không còn được thông báo qua những gì chúng làm.</li>
+<li>Điều hướng đầu dòng, kích hoạt bàn phím và thông báo sao chép.</li>
+<li>Lệnh menu ngữ cảnh của VoiceOver mở menu riêng của Paperback.</li>
+<li>Các phím tắt menu không còn được thông báo qua những gì chúng thực hiện.</li>
 </ul>
 <h5 id="ios-và-android-2">iOS và Android</h5>
 <ul>
-<li>iOS: khởi chạy không còn bị giết khi khôi phục các cuốn sách lớn.</li>
-<li>iOS: mở lại trên tab bạn đang đọc, đóng tab không còn đọc cuốn sách trước và Tài liệu gần đây giữ thứ tự của chúng.</li>
-<li>iOS: sách nói không còn được trích xuất lại ở mỗi lần khởi chạy.</li>
-<li>iOS: các quy tắc regex từ điển lời nói lấy <code>\1</code>.</li>
-<li>Android: đọc to từ tài liệu được bảo vệ bằng mật khẩu.</li>
-<li>Android: Trước ở đầu không còn đọc lại đoạn đầu tiên và chế độ văn bản không còn khóa cuộn của nó.</li>
+<li>iOS: quá trình khởi chạy không còn bị giết trong khi khôi phục sách lớn.</li>
+<li>iOS: mở lại trên tab bạn đang đọc, đóng tab không còn đọc sách trước đó, và Tài liệu gần đây giữ thứ tự của chúng.</li>
+<li>iOS: sách âm thanh không còn được trích xuất lại ở mỗi lần khởi chạy.</li>
+<li>iOS: quy tắc regex từ điển phát biểu nhận <code>\1</code>.</li>
+<li>Android: đọc to từ các tài liệu được bảo vệ bằng Mật khẩu.</li>
+<li>Android: Trước đó ở đầu không còn đọc lại đoạn đầu tiên, và chế độ văn bản không còn cuộn bắt.</li>
 <li>Android: sử dụng pin ít hơn khi đọc và tạm dừng.</li>
 </ul>
 <h3 id="phiên-bản-10">Phiên bản 1.0</h3>
-<p>1.0 là bản phát hành đầu tiên trên cả năm nền tảng: Windows, macOS, Linux, iOS và Android, với các ứng dụng iOS và Android trong App Store và Google Play.</p>
+<p>1.0 là bản phát hành đầu tiên trên cả năm nền tảng: Windows, macOS, Linux, iOS và Android, với các ứng dụng iOS và Android có trong App Store và Google Play.</p>
 <h4 id="được-thêm-1">Được thêm</h4>
-<h5 id="tổng-quát">Tổng quát</h5>
+<h5 id="chung-2">Chung</h5>
 <ul>
-<li>Hỗ trợ Linux dưới dạng AppImage hoặc tar.gz, với tích hợp máy tính để bàn để tài liệu mở từ trình quản lý tệp của bạn.</li>
-<li>Đánh dấu đầu của một lựa chọn bằng <code>Alt+F9</code>, sao chép mọi thứ từ đó đến nơi bạn đã đến bằng <code>Alt+F10</code>, và quay lại dấu bằng <code>Alt+Shift+F9</code>, để sao chép một khoảng văn bản dài mà không cần dùng shift-arrow. Cả ba đều nằm dưới Tools &gt; Select and copy.</li>
-<li>Phím tắt <code>=</code> hiện thông báo trang cũng như phần trăm, ví dụ “15%, trang 30”, và giữ nguyên như trước đối với tài liệu không có số trang.</li>
-<li>Hộp About hiện hiển thị giấy phép của Paperback và mọi dịch giả.</li>
-<li>Một bản dịch tiếng Ukraina.</li>
+<li>Hỗ trợ Linux, như một AppImage hoặc tar.gz, với tích hợp desktop để các tài liệu mở từ trình quản lý tệp của bạn.</li>
+<li>Đánh dấu đầu của một lựa chọn bằng <code>Alt+F9</code>, sao chép mọi thứ từ đó đến nơi bạn đã tới bằng <code>Alt+F10</code>, và quay lại dấu bằng <code>Alt+Shift+F9</code>, để sao chép một khoảng văn bản dài mà không cần phải dùng shift-arrow qua nó. Cả ba đều nằm trong Công Cụ &gt; Chọn và sao chép.</li>
+<li>Phím tắt <code>=</code> bây giờ công bố cả trang và phần trăm, ví dụ “15%, trang 30”, và vẫn giữ nguyên như trước đối với các tài liệu không có số trang.</li>
+<li>Hộp Giới thiệu bây giờ hiển thị giấy phép của Paperback và mọi nhà dịch.</li>
+<li>Một bản dịch sang tiếng Ukraine.</li>
 </ul>
 <h5 id="định-dạng-mới-1">Định dạng mới</h5>
 <ul>
-<li>Lưu trữ truyện tranh (<code>.cbz</code>).</li>
-<li>Sách nói M4B, được chia thành các chương của chúng.</li>
-<li>Trang hướng dẫn, cả <code>man</code> và BSD <code>mdoc</code>, có nén gzip hoặc không.</li>
-<li>Sách nói MP3, được chia thành các chương khi tệp có chúng.</li>
-<li>Tài liệu reStructuredText.</li>
-<li>Tệp Windows Write (<code>.wri</code>).</li>
-<li>Tệp WinHelp (<code>.hlp</code>).</li>
-<li>Tài liệu Word 6 và Word 95.</li>
+<li>Comic book archives (<code>.cbz</code>).</li>
+<li>M4B audiobooks, chia thành các chương của chúng.</li>
+<li>Manual pages, cả <code>man</code> và BSD <code>mdoc</code>, nén gzip hoặc không.</li>
+<li>MP3 audiobooks, chia thành các chương khi tệp có chúng.</li>
+<li>reStructuredText documents.</li>
+<li>Windows Write (<code>.wri</code>) files.</li>
+<li>WinHelp (<code>.hlp</code>) files.</li>
+<li>Word 6 và Word 95 documents.</li>
 </ul>
 <h5 id="ocr-1">OCR</h5>
 <ul>
-<li>Các trang PDF được quét hiện có thể được nhận dạng bằng OCR được tích hợp sẵn trong Windows và macOS. Nhấn <code>Enter</code> trên một trang được quét để nhận dạng nó, hoặc sử dụng Batch OCR (<code>Ctrl+Shift+O</code>) cho một loạt trang.</li>
+<li>Các trang PDF được quét có thể được nhận dạng bằng OCR được tích hợp sẵn trong Windows và macOS. Nhấn <code>Enter</code> trên một trang được quét để nhận dạng nó, hoặc sử dụng Hàng loạt OCR (<code>Ctrl+Shift+O</code>) cho một loạt trang.</li>
 </ul>
 <h5 id="điều-hướng">Điều hướng</h5>
 <ul>
-<li>Các công thức MathML trong EPUB và HTML được hiển thị dưới dạng AsciiMath bằng MathCAT. Sử dụng <code>M</code> hoặc <code>Shift+M</code> để điều hướng các công thức, sau đó nhấn <code>Enter</code> hoặc <code>Space</code> để mở MathML ban đầu trong Formula View.</li>
-<li>Nút Find All trong hộp thoại Find, liệt kê mọi dòng có kết quả khớp để bạn có thể nhảy trực tiếp đến dòng bạn muốn.</li>
-<li>Chế độ xem Tables, Lists và Pages trong danh sách các phần tử (<code>F7</code>).</li>
-<li>Go to Line, Go to Page và Go to Percent hiện nhận <code>+n</code> và <code>-n</code> để di chuyển tương đối so với vị trí bạn đang ở.</li>
-<li>Sách EPUB, MOBI và CHM không có các tiêu đề riêng của chúng hiện nhận điều hướng tiêu đề từ mục lục của chúng.</li>
-<li>Sách KF8 (AZW3) hiện hỗ trợ điều hướng phần.</li>
-<li>Các trang EPUB chỉ là hình ảnh hiện hiển thị một dòng cho nó, để bạn có thể hạ cánh trên chúng thay vì bỏ qua chúng.</li>
+<li>Các công thức MathML trong EPUB và HTML được hiển thị dưới dạng AsciiMath bằng MathCAT. Sử dụng <code>M</code> hoặc <code>Shift+M</code> để điều hướng các công thức, sau đó nhấn <code>Enter</code> hoặc <code>Space</code> để mở MathML ban đầu trong Chế độ xem Công thức.</li>
+<li>Nút Tìm Tất cả trong hộp thoại Tìm, liệt kê mọi dòng có kết quả khớp để bạn có thể nhảy thẳng đến dòng bạn muốn.</li>
+<li>Chế độ xem Bảng, Danh sách và Trang trong danh sách phần tử (<code>F7</code>).</li>
+<li>Đi đến Dòng, Đi đến Trang và Đi đến Phần Trăm hiện hỗ trợ <code>+n</code> và <code>-n</code> để di chuyển tương đối so với vị trí bạn đang ở.</li>
+<li>Các sách EPUB, MOBI và CHM không có tiêu đề riêng hiện có điều hướng tiêu đề từ mục lục của chúng.</li>
+<li>Các sách KF8 (AZW3) hiện hỗ trợ điều hướng phần.</li>
+<li>Các trang EPUB chỉ có hình ảnh hiện hiển thị một dòng cho nó, để bạn có thể đáp ứng chúng thay vì bỏ qua chúng.</li>
 </ul>
-<h5 id="sách-nói-1">Sách nói</h5>
+<h5 id="sách-âm-thanh-1">Sách Âm thanh</h5>
 <ul>
-<li>Kiểm soát tốc độ phát lại, từ nửa tốc độ đến nhanh gấp ba lần. Sử dụng <code>Ctrl+Shift+.</code> và <code>Ctrl+Shift+,</code>, hoặc menu Tools.</li>
-<li>Dấu trang và ghi chú trong các sách chỉ có âm thanh hiện ghi nhớ thời gian chính xác bạn đặt chúng.</li>
-<li>Vị trí tiếp theo và vị trí trước (<code>Alt+Left</code> và <code>Alt+Right</code>) hiện hoạt động trong sách nói.</li>
-<li>Tiến độ thông qua một sách nói hiện được đo bằng bản ghi của nó, vì vậy Go to Percent và thanh trạng thái khớp với cách bạn thực sự tiến hành.</li>
+<li>Các điều khiển tốc độ phát lại, từ nửa tốc độ đến ba lần nhanh hơn. Sử dụng <code>Ctrl+Shift+.</code> và <code>Ctrl+Shift+,</code>, hoặc menu Công Cụ.</li>
+<li>Dấu trang và ghi chú trong sách chỉ âm thanh giờ đây ghi nhớ thời điểm chính xác bạn đặt chúng.</li>
+<li>Vị trí tiếp theo và trước đó (<code>Alt+Left</code> và <code>Alt+Right</code>) giờ đây hoạt động trong sách âm thanh.</li>
+<li>Tiến độ thông qua sách âm thanh giờ đây được đo bằng bản ghi của nó, do đó Đi đến Phần Trăm và thanh trạng thái phù hợp với mức độ tiến triển thực tế của bạn.</li>
 </ul>
 <h5 id="tài-liệu-gần-đây">Tài liệu gần đây</h5>
 <ul>
-<li>Một mục Clear Recent Documents trong trình đơn con Recent Documents.</li>
+<li>A Clear Recent Documents item in the Recent Documents submenu.</li>
 </ul>
 <h5 id="tài-liệu-pdf-1">Tài liệu PDF</h5>
 <ul>
-<li>Một cài đặt để giữ mỗi dòng của PDF riêng biệt, thay vì kết hợp chúng thành các đoạn.</li>
-<li>Hình ảnh và hình trong các tệp PDF hiện được thông báo.</li>
-<li>Các tệp PDF có cấu trúc đọc nhưng không gắn thẻ cho bất kỳ hình ảnh nào hiện thông báo những hình ảnh đó, thay vì bỏ qua chúng hoàn toàn khỏi sách.</li>
+<li>Một cài đặt để giữ mỗi dòng của PDF riêng biệt, thay vì nối chúng thành các đoạn văn.</li>
+<li>Hình ảnh và hình vẽ trong PDF hiện được thông báo.</li>
+<li>PDF mang theo cấu trúc đọc nhưng không gắn thẻ cho bất kỳ hình ảnh nào của chúng sẽ thông báo những hình ảnh đó, thay vì loại trừ chúng khỏi sách hoàn toàn.</li>
 </ul>
-<h5 id="web-view">Web View</h5>
+<h5 id="chế-độ-xem-web">Chế độ xem web</h5>
 <ul>
-<li>Bất kỳ tài liệu nào hiện có thể được mở trong chế độ xem web, không chỉ EPUB, HTML và Markdown.</li>
+<li>Bất kỳ tài liệu nào cũng có thể được mở trong chế độ xem web, không chỉ EPUB, HTML và Markdown.</li>
 </ul>
 <h5 id="khả-năng-đọc">Khả năng đọc</h5>
 <ul>
-<li>Các tiêu đề hiện được vẽ ở kích thước phù hợp với cấp độ của chúng, và hình ảnh cũng như bảng được tách biệt với văn bản xung quanh chúng.</li>
+<li>Tiêu đề mục hiện được vẽ với kích thước phù hợp với mức độ của chúng, và Hình ảnh và Bảng được tách biệt khỏi văn bản xung quanh chúng.</li>
 </ul>
 <h5 id="pb-1">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> liệt kê mọi định dạng mà pb có thể đọc.</li>
-<li>pb hiện cho biết tệp nào không thể đọc được và tại sao.</li>
+<li>pb bây giờ cho biết tệp nào nó không thể đọc được và tại sao.</li>
 </ul>
-<h4 id="đã-sửa-lỗi-1">Đã sửa lỗi</h4>
-<h5 id="chung-2">Chung</h5>
+<h4 id="đã-sửa-1">Đã sửa</h4>
+<h5 id="chung-3">Chung</h5>
 <ul>
-<li>Một cuốn sách được mở lại khi khởi động sẽ đọc ngay lập tức, thay vì im lặng cho đến khi nó được đóng và mở lại.</li>
-<li>Một tài liệu có tệp bị mất có thể được xoá khỏi Tất cả tài liệu, thay vì ở lại trong danh sách cho dù bạn xác nhận bao nhiêu lần.</li>
+<li>Một cuốn sách được mở lại khi khởi động hiện nay sẽ đọc ngay lập tức, thay vì im lặng cho đến khi nó được đóng và mở lại.</li>
+<li>Một tài liệu có tệp đã mất có thể bị xóa khỏi Tất cả tài liệu, thay vì ở lại trong danh sách cho dù bạn xác nhận bao nhiêu lần.</li>
 <li>Sửa lỗi khi đóng Paperback.</li>
-<li>Đóng Paperback sẽ ẩn cửa sổ ngay lập tức, thay vì để lại nó trên màn hình khi nó lưu.</li>
-<li>Các cuốn sách lớn với ít định dạng giờ đây mở trong khoảng nửa thời gian.</li>
-<li>Các thông báo được chọn từ một menu, chẳng hạn như “Tài liệu này không có âm thanh”, không còn bị cắt đứt bởi trình đọc màn hình trước khi bạn nghe chúng.</li>
-<li>Mở một tài liệu không còn để Mở lại tài liệu đóng lần cuối được bật khi không có gì để mở lại.</li>
-<li>Paperback không còn thử lại các tài liệu trong danh sách gần đây của bạn bị mất, và giới hạn bao nhiêu tài liệu gần đây nó lưu trữ.</li>
-<li>Tệp cài đặt INI cũ giờ đây được xoá sau khi nó được chuyển sang định dạng mới.</li>
-<li>Tiêu đề của hộp thoại phông chữ và màu sắc, và menu Xuất ra dưới dạng trong tiếng Việt, giờ đây đã được dịch.</li>
-<li>Cập nhật giờ đây sẽ đưa cửa sổ được khởi động lại lên trước, thay vì để lại nó phía sau mọi cửa sổ khác trong Alt+Tab.</li>
-<li>Gói dòng giờ đây áp dụng ngay trên các tài liệu lớn, thay vì tải lại toàn bộ.</li>
+<li>Đóng Paperback hiện nay sẽ ẩn cửa sổ ngay lập tức, thay vì để nó ở trên màn hình trong khi nó lưu.</li>
+<li>Các cuốn sách lớn với định dạng ít ỏi hiện nay mở trong khoảng một nửa thời gian.</li>
+<li>Các thông báo được chọn từ menu, chẳng hạn như “Tài liệu này không có âm thanh”, không còn bị cắt ngắn bởi trình đọc màn hình trước khi bạn nghe.</li>
+<li>Mở một tài liệu không còn để Mở lại tài liệu được đóng cuối cùng được bật khi không có gì để mở lại.</li>
+<li>Paperback không còn tiếp tục thử lại các tài liệu trong danh sách gần đây của bạn đã mất, và giới hạn số lượng tài liệu gần đây nó lưu trữ.</li>
+<li>Tệp cài đặt INI cũ hiện nay sẽ bị xóa sau khi nó được chuyển sang định dạng mới.</li>
+<li>Tiêu đề của các hộp thoại phông chữ và màu sắc, và menu Xuất dưới dạng trong tiếng Việt, hiện nay được dịch.</li>
+<li>Cập nhật hiện nay sẽ đưa cửa sổ được khởi chạy lại vào phía trước, thay vì để nó phía sau mọi cửa sổ khác trong Alt+Tab.</li>
+<li>Tự động ngắt dòng hiện nay được áp dụng ngay lập tức trên các tài liệu lớn, thay vì tải lại toàn bộ nó.</li>
 </ul>
 <h5 id="điều-hướng-1">Điều hướng</h5>
 <ul>
-<li><code>Alt+Left</code> giờ đây quay lại nơi bạn nhảy từ, thay vì đến một vị trí cũ hơn.</li>
-<li>Các âm thanh đánh dấu giờ đây chỉ phát khi bạn di chuyển qua một đánh dấu, không phải khi bạn hạ cánh trên dòng mà nó ở trên.</li>
-<li>Đóng mục lục, danh sách phần tử và hộp thoại Đi tới giờ đây sẽ đưa bạn trực tiếp đến dòng bạn hạ cánh, thay vì yêu cầu bạn nghe trình đọc màn hình đọc lại cửa sổ.</li>
-<li>Đi tới dòng, Đi tới trang và Đi tới phần trăm giờ đây từ chối các số ngoài tài liệu thay vì im lặng đi đến nơi khác.</li>
-<li>NVDA không còn cắt đứt thông báo khi tài liệu không có trang.</li>
-<li>Nhấn OK trong mục lục mà không di chuyển giờ đây sẽ đi tới mục nhập đã được chọn.</li>
-<li>Mục lục, danh sách phần tử và danh sách đánh dấu không còn chậm hoặc đóng băng trên các cuốn sách có hàng nghìn mục nhập.</li>
-<li>Mũi tên Lên và Xuống giờ đây nhớ cột của chúng trên mỗi tài liệu, thay vì mang nó theo khi bạn chuyển đổi tab.</li>
+<li><code>Alt+Left</code> bây giờ quay lại vị trí bạn vừa nhảy đến, thay vì đi đến vị trí cũ hơn.</li>
+<li>Âm thanh Dấu trang bây giờ chỉ phát khi bạn di chuyển qua một dấu trang, không phải khi bạn hạ cánh trên dòng mà nó nằm trên.</li>
+<li>Đóng mục lục, danh sách các phần tử và các hộp thoại Chuyển đến bây giờ sẽ đưa bạn trực tiếp đến dòng bạn hạ cánh, thay vì khiến bạn phải nghe trình đọc màn hình đọc lại cửa sổ.</li>
+<li>Đi đến Dòng, Đi đến Trang và Đi đến Phần Trăm bây giờ từ chối các số ngoài tài liệu thay vì im lặng đi đến nơi khác.</li>
+<li>NVDA không còn cắt ngắn thông báo khi tài liệu không có trang.</li>
+<li>Nhấn OK trong mục lục mà không di chuyển bây giờ sẽ chuyển đến mục nhập đã được chọn.</li>
+<li>Mục lục, danh sách các phần tử và danh sách dấu trang không còn bị chậm hoặc đóng băng trên các cuốn sách có hàng nghìn mục nhập.</li>
+<li>Mũi tên Lên và Xuống bây giờ ghi nhớ cột của chúng cho mỗi tài liệu, thay vì mang theo khi bạn chuyển đổi tab.</li>
 </ul>
-<h5 id="sách-nói-2">Sách nói</h5>
+<h5 id="sách-nói">Sách nói</h5>
 <ul>
-<li>Phát lại âm thanh giờ đây sử dụng <code>Control+Space</code> trên macOS, vì <code>Command+Space</code> thuộc về Spotlight.</li>
+<li>Phát âm thanh hiện sử dụng <code>Control+Space</code> trên macOS, vì <code>Command+Space</code> thuộc về Spotlight.</li>
 </ul>
 <h5 id="tài-liệu-pdf-2">Tài liệu PDF</h5>
 <ul>
-<li>Sửa lỗi PDF được xuất từ Apple Pages đọc dưới dạng văn bản thuần túy, không có bất kỳ tiêu đề và danh sách nào được viết với.</li>
-<li>Sửa lỗi các đoạn PDF và tiêu đề chia nhỏ ở mỗi dòng, và các từ tách biệt ở các khoảng trắng.</li>
-<li>Sửa lỗi các tiêu đề PDF được đánh số chạy vào nhau thành một tiêu đề.</li>
-<li>Sửa lỗi PDF có cây cấu trúc dẫn đến không có văn bản mở trống.</li>
-<li>Các dòng được đặt trong phông chữ monospaced, như mã, không còn được nối thành các đoạn.</li>
-<li>Đầu trang và chân trang không còn được đọc trên mọi trang của PDF không được gắn thẻ.</li>
-<li>PDF gắn thẻ đầu trang và chân trang của chúng dưới dạng văn bản thông thường không còn lặp lại tiêu đề và số trang giữa hai đoạn trên mọi trang.</li>
-<li>PDF giờ đây hiển thị tiêu đề thực của chúng, thay vì tên tệp của chúng.</li>
+<li>Đã sửa tệp PDF được xuất từ Apple Pages đọc dưới dạng văn bản thuần túy, không có các tiêu đề và danh sách mà chúng được viết.</li>
+<li>Đã sửa các đoạn và tiêu đề PDF bị tách ở mỗi dòng, và các từ bị tách rời ở những khoảng trắng.</li>
+<li>Đã sửa các tiêu đề PDF được đánh số chạy liên tục thành một tiêu đề.</li>
+<li>Đã sửa tệp PDF có cây cấu trúc dẫn đến không có văn bản mở ra trống.</li>
+<li>Các dòng được đặt trong phông chữ monospaced, như mã, không còn được gộp vào các đoạn.</li>
+<li>Các đầu trang và chân trang không còn được đọc to trên mỗi trang của các tệp PDF không được gắn thẻ.</li>
+<li>Các tệp PDF gắn thẻ đầu trang và chân trang của chúng dưới dạng văn bản thông thường không còn lặp lại tiêu đề và số trang giữa hai đoạn trên mỗi trang.</li>
+<li>Các tệp PDF hiện hiển thị tiêu đề thực tế của chúng, thay vì tên tệp.</li>
 </ul>
 <h5 id="sách-mobiazw3">Sách MOBI/AZW3</h5>
 <ul>
-<li>Các cuốn sách MOBI lớn không còn hết bộ nhớ, và không còn bị cắt đứt sau 20 MB.</li>
-<li>Sách MOBI và AZW3 giờ đây mở nhanh hơn nhiều.</li>
-<li>Sửa lỗi sách MOBI mất danh sách chương của chúng.</li>
-<li>Sửa lỗi văn bản bị kỳ lạ nơi sách MOBI vượt qua từ một bản ghi sang bản ghi tiếp theo.</li>
+<li>Các sách MOBI lớn không còn hết bộ nhớ và không còn bị cắt ngắn sau 20 MB.</li>
+<li>Các sách MOBI và AZW3 bây giờ mở nhanh hơn nhiều.</li>
+<li>Đã sửa lỗi sách MOBI mất danh sách chương của chúng.</li>
+<li>Đã sửa lỗi văn bản bị lỗi khi các sách MOBI chuyển từ bản ghi này sang bản ghi khác.</li>
 </ul>
-<h5 id="chế-độ-xem-web">Chế độ xem web</h5>
+<h5 id="chế-độ-xem-web-1">Chế độ xem web</h5>
 <ul>
 <li>Chế độ xem web không còn tải toàn bộ một cuốn sách khổng lồ cùng một lúc.</li>
-<li>Chế độ xem web giờ đây hiển thị tài liệu hoàn chỉnh khi trình đọc hiển thị chúng hoàn chỉnh, thay vì chỉ một phần của chúng.</li>
+<li>Chế độ xem web hiện hiển thị các tài liệu hoàn chỉnh khi trình đọc hiển thị chúng hoàn chỉnh, thay vì chỉ hiển thị một phần của chúng.</li>
 </ul>
 <h5 id="các-định-dạng-khác">Các định dạng khác</h5>
 <ul>
-<li>Sách FictionBook (.fb2) được viết bằng windows-1251, hầu hết trong số đó, giờ đây mở thay vì không đọc được hoàn toàn.</li>
-<li>Sách FictionBook sử dụng không gian tên hoặc thực thể HTML mà chúng không bao giờ khai báo giờ đây mở, thay vì bị từ chối vì bị hỏng.</li>
-<li>Sách ở mã hóa cũ giờ đây mở nhanh hơn nhiều.</li>
-<li>Sửa lỗi một số tệp văn bản Trung Quốc mở dưới dạng văn bản bị kỳ lạ.</li>
-<li>Tệp OpenDocument được bảo vệ bằng mật khẩu giờ đây yêu cầu mật khẩu, thay vì được báo cáo là bị hỏng.</li>
-<li>Tệp PowerPoint cũ được bảo vệ bằng mật khẩu giờ đây mở, và các slide PowerPoint cũ không còn mất văn bản của chúng.</li>
-<li>Tệp văn bản thuần túy được lưu với phần mở rộng <code>.rtf</code> giờ đây mở dưới dạng văn bản, thay vì thất bại kèm theo lỗi.</li>
-<li>Các từ điều khiển RTF không còn xuất hiện dưới dạng văn bản.</li>
+<li>Các sách FictionBook (.fb2) được viết bằng windows-1251, là hầu hết chúng, bây giờ mở thay vì không thể đọc được.</li>
+<li>Các sách FictionBook sử dụng một namespace hoặc một thực thể HTML mà chúng không bao giờ khai báo bây giờ mở, thay vì bị từ chối là bị hỏng.</li>
+<li>Các sách trong các bảng mã cũ bây giờ mở nhanh hơn nhiều.</li>
+<li>Đã khắc phục một số tệp văn bản tiếng Trung mở dưới dạng văn bản lộn xộn.</li>
+<li>Các tệp OpenDocument được bảo vệ bằng mật khẩu bây giờ yêu cầu mật khẩu của chúng, thay vì được báo cáo là bị hỏng.</li>
+<li>Các tệp PowerPoint cũ được bảo vệ bằng mật khẩu bây giờ mở, và các slide PowerPoint cũ không còn mất văn bản của chúng.</li>
+<li>Các tệp văn bản thuần túy được lưu với phần mở rộng <code>.rtf</code> bây giờ mở dưới dạng văn bản, thay vì bị lỗi.</li>
+<li>Các từ điều khiển RTF không còn hiển thị dưới dạng văn bản.</li>
 </ul>
 <h4 id="ios-và-android-3">iOS và Android</h4>
-<p>Các ứng dụng iOS và Android mở mọi định dạng mà máy tính để bàn làm, và bao gồm:</p>
+<p>Các ứng dụng iOS và Android mở mọi định dạng mà máy tính để bàn hỗ trợ, và bao gồm:</p>
 <ul>
-<li>Đọc to, với sự lựa chọn của bạn về giọng nói, tốc độ và cao độ, một điều khiển tốc độ phát ngay trên thanh đọc, và một khoảng tạm dừng tùy chọn giữa các đoạn.</li>
-<li>Phát lại sách nói DAISY, M4B và MP3, hoạt động trong nền và từ màn hình khóa.</li>
-<li>Điều hướng theo tiêu đề, trang, liên kết, bảng, danh sách và nhiều hơn nữa từ thanh đọc, cộng với mục lục và Tìm.</li>
-<li>Bộ hẹn giờ ngủ, số từ và xuất tài liệu, cộng với từ điển phát biểu trên iOS. Trên iOS, xuất qua bảng chia sẻ, vì vậy một cuốn sách có thể đi đến ứng dụng khác hoặc đến Tệp, ở định dạng khác hoặc chính xác như nó vốn có.</li>
-<li>Tùy chọn kích thước văn bản, khoảng cách và văn bản tương phản cao.</li>
-<li>Phím tắt bàn phím phù hợp với máy tính để bàn.</li>
+<li>Đọc to, với lựa chọn giọng nói, tốc độ và cao độ của bạn, một điều khiển tốc độ nói ngay trên thanh đọc, và một tạm dừng tùy chọn giữa các đoạn.</li>
+<li>Phát lại sách nói DAISY, M4B và MP3, hoạt động liên tục trong nền và từ màn hình khóa.</li>
+<li>Điều hướng theo tiêu đề mục, trang, liên kết, bảng, danh sách và hơn nữa từ thanh đọc, cộng với mục lục và Tìm.</li>
+<li>Bộ hẹn giờ ngủ, đếm từ và xuất tài liệu, cộng với từ điển phát biểu trên iOS. Trên iOS, xuất đi qua bảng chia sẻ, để một cuốn sách có thể đi đến ứng dụng khác hoặc đến Tệp, ở định dạng khác hoặc chính xác như nó là.</li>
+<li>Kích thước văn bản, khoảng cách và các tùy chọn văn bản độ tương phản cao.</li>
+<li>Các phím tắt bàn phím phù hợp với máy tính để bàn.</li>
 </ul>
 <h3 id="phiên-bản-092">Phiên bản 0.9.2</h3>
 <ul>
-<li>Sách nói không còn làm trình đọc màn hình của bạn đọc một loạt khoảng trắng khi bạn tập trung vào trường văn bản.</li>
-<li>Sách nói giờ đây đặt tên tệp khi bạn bước qua chúng theo phần.</li>
-<li>Sách nói giờ đây báo cáo thời lượng thực tế của chúng, thay vì tuyên bố mọi tệp trong chúng chạy trong 24 giờ.</li>
-<li>Đóng Web View bằng Escape không còn hiển thị cảnh báo gỡ lỗi sau khi bạn đã theo dõi một liên kết bên trong nó.</li>
-<li>Sao chép sau Select All giờ đây cung cấp cho bạn toàn bộ tài liệu, thay vì chỉ phần hiện tại được tải.</li>
-<li>Find giờ đây cắt thẳng đến dòng được tìm thấy, thay vì làm bạn chịu đựng trình đọc màn hình đọc lại cửa sổ khi tiêu điểm quay trở lại sách.</li>
-<li>Đã sửa EPUB có khối ZIP64 lạc lẫm từ chối mở với “Invalid local file header”.</li>
-<li>Đã sửa các tài liệu dài quay trở lại phần bắt đầu của chúng trong khi trình đọc màn hình đọc liên tục qua chúng.</li>
-<li>Các liên kết trong WebView giờ đây đưa bạn đến phần mà chúng chỉ đến, thay vì không hoạt động với “File not found”.</li>
-<li>Thông báo “Document reloaded” tự động không còn cắt trình đọc màn hình của bạn giữa chừng câu, thay vào đó chờ nó kết thúc những gì nó đang nói.</li>
-<li>Tab Chung của hộp thoại Cài đặt giờ đây đi qua các tùy chọn của nó theo thứ tự xuất hiện trên màn hình, với kênh cập nhật ngay sau tùy chọn kiểm tra cập nhật.</li>
-<li>Windows giờ đây sẽ luôn hiển thị “Paperback” trong menu Open With, thay vì thẻ tagline đầy đủ của chương trình.</li>
-<li>Word Count và Document Info giờ đây hiển thị có bao nhiêu tệp một sách nói chứa và thời lượng chạy tổng cộng của nó.</li>
+<li>Sách nói không còn khiến trình đọc màn hình của bạn đọc ra một loạt khoảng trắng khi bạn tập trung vào trường văn bản.</li>
+<li>Sách nói hiện nay đặt tên cho tệp khi bạn bước qua chúng theo từng phần.</li>
+<li>Sách nói hiện nay báo cáo độ dài thực tế của chúng, thay vì tuyên bố mỗi tệp trong chúng chạy trong 24 giờ.</li>
+<li>Đóng Chế độ xem web bằng Escape không còn hiển thị cảnh báo gỡ lỗi sau khi bạn đã theo một liên kết bên trong nó.</li>
+<li>Sao chép sau Chọn Tất cả hiện nay cung cấp cho bạn toàn bộ tài liệu, thay vì chỉ phần của nó hiện được tải.</li>
+<li>Tìm kiếm hiện nay cắt thẳng đến dòng mà nó tìm thấy, thay vì khiến bạn phải nghe trình đọc màn hình đọc lại cửa sổ khi tập trung quay trở lại sách.</li>
+<li>Đã sửa các tệp EPUB mang một khối ZIP64 lạc lõng từ chối mở với “Invalid local file header”.</li>
+<li>Đã sửa các tài liệu dài đi lùi về điểm bắt đầu của chúng trong khi trình đọc màn hình đọc liên tục qua chúng.</li>
+<li>Các liên kết trong WebView hiện nay đưa bạn đến phần mà chúng chỉ đến, thay vì không thành công với “File not found”.</li>
+<li>Thông báo tự động “Document reloaded” không còn làm gián đoạn trình đọc màn hình của bạn ở giữa câu, thay vào đó chờ đợi để nó hoàn thành những gì nó đang nói.</li>
+<li>Tab Chung của hộp thoại Cài đặt hiện nay tab qua các tùy chọn của nó theo thứ tự chúng xuất hiện trên màn hình, với kênh cập nhật trực tiếp sau tùy chọn kiểm tra cập nhật.</li>
+<li>Windows sẽ luôn hiển thị “Paperback” trong menu Mở bằng, thay vì dòng tag đầy đủ của chương trình.</li>
+<li>Số từ và Thông tin tài liệu hiện nay cho thấy có bao nhiêu tệp mà một cuốn sách nói chứa, và nó chạy bao lâu tổng cộng.</li>
 </ul>
-<h3 id="phiên-bản-091">Phiên bản 0.9.1</h3>
+<h3 id="version-091">Version 0.9.1</h3>
 <ul>
-<li>Âm thanh Bookmark và ghi chú giờ đây phát trên macOS.</li>
-<li>Sách DAISY giờ đây phát âm thanh của chúng trên macOS, thay vì mở và theo dõi dòng thời gian của chúng trong im lặng.</li>
-<li>Đã sửa dấu ngoặc kép cong, dấu gạch ngang em và các ký tự tương tự biến mất từ các tài liệu RTF, chạy các từ xung quanh chúng với nhau khi chúng đi.</li>
-<li>Đã sửa hình ảnh RTF rò rỉ dữ liệu thô của chúng vào tài liệu dưới dạng văn bản méo mó.</li>
-<li>Đã sửa menu Con gần đây giữ các mục cũ cho đến khi điều gì đó khác xảy ra để xây dựng lại nó.</li>
-<li>Các phím tắt bàn phím quay trở lại trong mỗi bản dịch, vì vậy menu của Tiếng Nga lại có quyền truy cập bàn phím.</li>
-<li>Các tài liệu CHM lớn giờ đây mở nhanh hơn tới bảy lần.</li>
-<li>Các tài liệu đã mở hiện được đăng ký với Windows, vì vậy chúng hiển thị trong danh sách jump của taskbar và danh sách gần đây của menu Start.</li>
-<li>Options đã được đổi tên thành Settings, phù hợp với các ứng dụng di động và, trên macOS, quy ước của nền tảng.</li>
-<li>Paperback giờ đây ghi nhớ vị trí, kích thước cửa sổ và trạng thái tối đa của nó giữa các lần chạy.</li>
-<li>Các dạng số nhiều hiện được dịch, vì vậy các tin nhắn đếm những thứ đọc đúng cách trong các ngôn ngữ cần nhiều hơn một hình thức.</li>
-<li>Chọn ncc.html của sách DAISY giờ đây mở sách nói hoàn chỉnh thay vì chỉ văn bản của nó.</li>
-<li>Các tên hành động của hộp thoại Tùy chỉnh Phím tắt bàn phím giờ đây có thể được dịch.</li>
-<li>Tiêu đề tài liệu giờ đây xuất hiện trước tiên trong thanh tiêu đề, vì vậy các sách mở có thể được phân biệt trong taskbar và Alt+Tab.</li>
-<li>Hộp thoại cập nhật giờ đây được dịch.</li>
+<li>Bookmark and note sounds now play on macOS.</li>
+<li>DAISY books now play their audio on macOS, rather than opening and tracking their timeline in silence.</li>
+<li>Fixed curly quotes, em dashes and similar characters vanishing from RTF documents, running the surrounding words together as they went.</li>
+<li>Fixed RTF pictures leaking their raw data into the document as garbled text.</li>
+<li>Fixed the <strong>Tài liệu gần đây</strong> submenu keeping stale entries until something else happened to rebuild it.</li>
+<li>Keyboard accelerators are back in every translation, so Russian’s menus have keyboard access again.</li>
+<li>Large CHM documents now open up to seven times faster.</li>
+<li>Opened documents are now registered with Windows, so they show up in the taskbar jump list and the Start menu’s recent list.</li>
+<li><strong>Tùy chọn</strong> has been renamed to <strong>Cài đặt</strong>, matching the mobile apps and, on macOS, the platform convention.</li>
+<li>Paperback now remembers its window position, size, and maximized state between runs.</li>
+<li>Plural forms are now translated, so messages that count things read properly in languages that need more than one form.</li>
+<li>Selecting a DAISY book’s ncc.html now opens the complete audio book instead of just its text.</li>
+<li>The <strong>Tùy chỉnh Phím tắt</strong> dialog’s action names can now be translated.</li>
+<li>The document title now comes first in the title bar, so open books can be told apart in the taskbar and Alt+Tab.</li>
+<li>The update dialog is now translated.</li>
 </ul>
 <h3 id="phiên-bản-090">Phiên bản 0.9.0</h3>
-<h4 id="được-thêm-2">Được Thêm</h4>
-<h5 id="tổng-quát-1">Tổng Quát</h5>
+<h4 id="được-thêm-2">Được thêm</h4>
+<h5 id="chung-4">Chung</h5>
 <ul>
-<li>Một công cụ CLI gọi là <code>pb</code>, để nhanh chóng chuyển đổi bất kỳ định dạng nào được Paperback hỗ trợ thành HTML, Markdown hoặc văn bản thuần túy.</li>
+<li>Một công cụ CLI, gọi là pb, để nhanh chóng chuyển đổi bất kỳ định dạng được Paperback hỗ trợ sang HTML, Markdown hoặc văn bản thuần túy.</li>
 <li>Một tùy chọn để tải lại các tài liệu đã được sửa đổi bởi các chương trình khác trên đĩa.</li>
-<li>Một tùy chọn View Source để mở nguồn của tài liệu trong một tab mới, hữu ích cho việc chỉnh sửa Markdown chẳng hạn.</li>
-<li>Văn bản tài liệu hiện được phân trang, nghĩa là bạn có thể tải các sách có hàng chục triệu từ chỉ trong vài giây. Vui lòng báo cáo bất kỳ điều kỳ lạ nào được tìm thấy với điều này.</li>
+<li>Một tùy chọn Xem Mã Nguồn để mở mã nguồn của tài liệu trong một tab mới, hữu ích để chỉnh sửa Markdown chẳng hạn.</li>
+<li>Văn bản tài liệu hiện được phân trang, có nghĩa là bạn có thể tải các sách có hàng chục triệu từ chỉ trong vài giây. Vui lòng báo cáo bất kỳ điều lạ được tìm thấy với tính năng này.</li>
 </ul>
-<h5 id="hỗ-trợ-nền-tảng">Hỗ Trợ Nền Tảng</h5>
+<h5 id="hỗ-trợ-nền-tảng">Hỗ trợ Nền tảng</h5>
 <ul>
 <li>Hỗ trợ Windows ARM64!</li>
 <li>Hỗ trợ macOS gốc!</li>
-<li>Một công tắc toàn màn hình.</li>
+<li>Một bật tắt toàn màn hình.</li>
 </ul>
-<h5 id="hộp-thoại-tất-cả-tài-liệu">Hộp Thoại Tất Cả Tài Liệu</h5>
+<h5 id="hộp-thoại-tất-cả-tài-liệu">Hộp thoại Tất cả tài liệu</h5>
 <ul>
-<li>Một nút định vị để định vị các sách bị mất đã thay đổi đường dẫn của chúng.</li>
-<li>Một bộ lọc trạng thái và thanh trạng thái, vì vậy bạn có thể lọc theo trạng thái tài liệu và xem có bao nhiêu tài liệu được hiển thị và chọn.</li>
-<li>Phím tắt <code>Ctrl+Shift+A</code> để bỏ chọn tất cả các tài liệu.</li>
+<li>Nút định vị để định vị các sách bị mất vừa thay đổi đường dẫn của chúng.</li>
+<li>Bộ lọc trạng thái và thanh trạng thái, cho phép bạn lọc theo trạng thái tài liệu và xem có bao nhiêu tài liệu được hiển thị và chọn.</li>
+<li>Phím tắt <code>Ctrl+Shift+A</code> để bỏ chọn tất cả tài liệu.</li>
 </ul>
-<h5 id="tùy-chọn-và-khả-đọc">Tùy Chọn và Khả Đọc</h5>
+<h5 id="các-tùy-chọn-và-khả-năng-đọc">Các tùy chọn và Khả năng đọc</h5>
 <ul>
-<li>Một tab khả đọc, với các tùy chọn sau:
+<li>Một tab Khả năng đọc, với các tùy chọn sau:
 <ul>
-<li>Ngắt từ (được di chuyển từ tổng quát);</li>
-<li>Hiển thị bảng nội tuyến (mới trong bản phát hành này, xem bên dưới);</li>
+<li>Tự động ngắt dòng (được chuyển từ Chung);</li>
+<li>Hiển thị bảng inline (mới trong bản phát hành này, xem bên dưới);</li>
 <li>Phông chữ;</li>
 <li>Màu nền;</li>
 <li>Khoảng cách dòng;</li>
-<li>Khoảng cách đoạn;</li>
-<li>Khoảng cách ký tự;</li>
+<li>Khoảng cách đoạn văn;</li>
+<li>Khoảng cách chữ cái;</li>
 <li>Căn chỉnh văn bản.</li>
 </ul>
 </li>
-<li>Một mục menu ngắt từ và phím nóng tiếp theo.</li>
-<li>Một công tắc để xác định cách bạn muốn bảng được hiển thị và thống nhất cách bảng được hiển thị trên các tài liệu.</li>
+<li>Một mục menu Tự động ngắt dòng và phím tắt tương ứng.</li>
+<li>Một công tắc để xác định cách bạn muốn bảng được hiển thị, và thống nhất cách bảng được hiển thị trên các tài liệu.</li>
 </ul>
-<h5 id="điều-hướng-2">Điều Hướng</h5>
+<h5 id="điều-hướng-2">Điều hướng</h5>
 <ul>
-<li>Hỗ trợ điều hướng theo vùng chứa.</li>
-<li>Một tùy chọn để tự động di chuyển con trỏ đến đầu dòng khi điều hướng giữa các dòng, tương tự như chế độ duyệt trong trình đọc màn hình.</li>
-<li>Phím tắt bằng để công bố tỷ lệ phần trăm hiện tại của bạn trong một tài liệu.</li>
+<li>Hỗ trợ điều hướng theo container.</li>
+<li>Một tùy chọn để tự động di chuyển con trỏ đến đầu dòng khi điều hướng giữa các dòng, tương tự như chế độ duyệt trong các trình đọc màn hình.</li>
+<li>Phím tắt equals để công bố phần trăm hiện tại của bạn trong một tài liệu.</li>
 </ul>
-<h5 id="dấu-trang">Dấu Trang</h5>
+<h5 id="dấu-trang">Dấu trang</h5>
 <ul>
-<li>Dấu trang tạm thời: bạn có thể có một dấu trang trên mỗi tài liệu, và chúng được lưu giữ. Sử dụng dấu gạch chéo để đặt một và dấu gạch chéo ngược để nhảy đến nó.</li>
+<li>Dấu trang tạm thời: bạn có thể có một dấu trang cho mỗi tài liệu, và chúng được lưu giữ. Sử dụng dấu gạch chéo để đặt một dấu trang và dấu gạch chéo ngược để nhảy đến nó.</li>
 </ul>
-<h5 id="số-từ">Số Từ</h5>
+<h5 id="số-từ">Số từ</h5>
 <ul>
-<li>Thời gian đọc ước tính trong hộp thoại số từ, cũng như khả năng đặt tốc độ đọc của bạn để làm cho số liệu này thực sự hữu ích.</li>
-<li>Nếu một lựa chọn hoạt động khi bạn mở hộp thoại số từ, số lượng từ bạn đã chọn sẽ được hiển thị.</li>
+<li>Thời gian đọc ước tính trong hộp thoại Số từ, cũng như khả năng đặt tốc độ đọc của bạn để làm cho số liệu này thực sự hữu ích.</li>
+<li>Nếu một lựa chọn đang hoạt động khi bạn mở hộp thoại Số từ, số lượng từ bạn đã chọn sẽ được hiển thị.</li>
 </ul>
-<h5 id="phím-tắt-bàn-phím-1">Phím Tắt Bàn Phím</h5>
+<h5 id="phím-tắt-bàn-phím">Phím tắt bàn phím</h5>
 <ul>
-<li>Khả năng tùy chỉnh mọi phím tắt bàn phím trong ứng dụng thông qua một hộp thoại đơn giản.</li>
-<li>Một phím tắt bàn phím có thể cấu hình để khôi phục Paperback từ khay hệ thống.</li>
+<li>Khả năng tùy chỉnh từng phím tắt trong ứng dụng thông qua một hộp thoại đơn giản.</li>
+<li>Phím tắt bàn phím có thể cấu hình để khôi phục Paperback từ khay hệ thống.</li>
 </ul>
-<h5 id="ngôn-ngữ">Ngôn Ngữ</h5>
+<h5 id="ngôn-ngữ">Ngôn ngữ</h5>
 <ul>
-<li>Tiếng Hà Lan, Tiếng Phần Lan và Tiếng Ba Lan.</li>
+<li>Dutch, Finnish, and Polish.</li>
 </ul>
 <h5 id="xuất">Xuất</h5>
 <ul>
-<li>Mở rộng mục menu xuất để cho phép xuất sang HTML và Markdown, ngoài văn bản thuần túy.</li>
+<li>Mở rộng mục menu Xuất để cho phép xuất sang HTML và Markdown, ngoài văn bản thuần túy.</li>
 </ul>
-<h5 id="trình-cập-nhật">Trình Cập Nhật</h5>
+<h5 id="updater">Updater</h5>
 <ul>
-<li>Một nút hủy cho hộp thoại cập nhật đang diễn ra.</li>
-<li>Trình cập nhật hiện xác thực rằng tệp đã tải xuống chưa bị can thiệp.</li>
+<li>Nút hủy bỏ cho hộp thoại cập nhật đang diễn ra.</li>
+<li>Trình cập nhật hiện xác thực tệp đã tải xuống chưa bị can thiệp.</li>
 </ul>
-<h5 id="web-view-1">Web View</h5>
+<h5 id="chế-độ-xem-web-2">Chế độ xem web</h5>
 <ul>
-<li>Webview hiện được mở ở vị trí đọc hiện tại của bạn.</li>
+<li>Chế độ xem web hiện đã được mở ở vị trí đọc hiện tại của bạn.</li>
 </ul>
-<h5 id="sách-daisy">Sách DAISY</h5>
+<h5 id="daisy-books">DAISY Books</h5>
 <ul>
 <li>Hỗ trợ cho các sách DAISY 2.0.</li>
 <li>Hỗ trợ phát lại âm thanh DAISY 2.02.</li>
 </ul>
-<h5 id="sách-âm-thanh">Sách Âm Thanh</h5>
+<h5 id="audio-books">Audio Books</h5>
 <ul>
-<li>Khả năng phát các sách âm thanh, hiện hỗ trợ cả DAISY audio (bao gồm DAISY audio + text) và zips của các tệp âm thanh.</li>
-<li>Phím tắt bàn phím và các mục menu để phát/tạm dừng lời kể, tìm kiếm về phía trước và phía sau, và điều chỉnh lượng tìm kiếm.</li>
-<li>Các tùy chọn để đồng bộ hóa mũi tên đọc với phát lại âm thanh, đặt lượng tìm kiếm âm thanh và chọn liệu tìm kiếm qua cuối chương có tiếp tục vào chương tiếp theo hay không.</li>
+<li>Khả năng phát các sách nói, hiện hỗ trợ cả DAISY audio (bao gồm DAISY audio + text) và các tệp zip chứa tệp âm thanh.</li>
+<li>Các phím tắt và mục menu để phát/tạm dừng lời tường thuật, tua nhanh và tua chậm, cũng như điều chỉnh khoảng tua.</li>
+<li>Các tùy chọn để đồng bộ hóa con trỏ đọc với lệnh phát âm thanh, đặt khoảng tua âm thanh và chọn xem việc tua vượt quá cuối chương có tiếp tục vào chương tiếp theo hay không.</li>
 </ul>
-<h5 id="tài-liệu-chm">Tài Liệu CHM</h5>
+<h5 id="tài-liệu-chm">Tài liệu CHM</h5>
 <ul>
-<li>Hỗ trợ cho danh sách, mục danh sách, hình vẽ và hình ảnh.</li>
+<li>Hỗ trợ danh sách, các mục danh sách, hình vẽ và hình ảnh.</li>
 </ul>
 <h5 id="powerpoint">PowerPoint</h5>
 <ul>
-<li>Tài liệu PowerPoint hiện hỗ trợ bảng.</li>
+<li>Các tài liệu PowerPoint hiện hỗ trợ bảng.</li>
 </ul>
-<h4 id="đã-sửa">Đã sửa</h4>
-<h5 id="chung-3">Chung</h5>
+<h4 id="đã-sửa-2">Đã sửa</h4>
+<h5 id="chung-5">Chung</h5>
 <ul>
-<li>Các tài liệu được mã hóa bằng bảng mã CJK cũ, chẳng hạn như GBK, Big5 và Shift_JIS, giờ đây sẽ hiển thị đúng cách thay vì hiển thị dạng ký tự lỗi.</li>
-<li>“Mở lại lần cuối cùng” cố gắng mở lại tệp readme được đóng gói.</li>
-<li>Tab đã chọn của bạn không được lấy tiêu điểm đúng cách sau khi khởi động lại Paperback.</li>
-<li>Xử lý tệp trên ổ đĩa mạng Windows của Paperback: nhấn show file in folder giờ đây sẽ lấy tiêu điểm tệp đó trên bộ lưu trữ mạng đúng cách, và các đường dẫn không còn chứa các ký tự lạ nữa.</li>
-<li>Các tệp <code>.paperback</code> sẽ không còn bị tải bắt buộc khi khôi phục tài liệu; thay vào đó, bạn sẽ được yêu cầu xác nhận khi tìm thấy một tệp.</li>
-<li>Mở thư mục chứa giờ đây sẽ lấy tiêu điểm tệp đã cho trong trình khám phá.</li>
-<li>Mở tệp readme giờ đây sẽ tôn trọng ngôn ngữ đã chọn của bạn.</li>
-<li>Giao diện người dùng Paperback giờ đây sẽ được tỷ lệ đúng cách trên màn hình có DPI cao.</li>
-<li>Menu giờ đây sẽ cập nhật đúng cách và tiêu điểm sẽ chuyển đến điều khiển văn bản khi mở trợ giúp trong Paperback.</li>
-<li>Chuyển sang phương pháp IPC an toàn hơn nhiều trên Windows.</li>
-<li>Tiêu đề tài liệu hoạt động giờ đây sẽ được đọc khi chuyển đổi giữa các tab.</li>
-<li>Giảm mức sử dụng bộ nhớ trên các tài liệu lớn bằng cách giảm một nửa kích thước của các bảng chỉ mục cho từng ký tự nội bộ.</li>
+<li>Các tài liệu được mã hóa bằng các bảng mã CJK cũ, chẳng hạn như GBK, Big5 và Shift_JIS, sẽ hiển thị đúng cách thay vì dưới dạng các ký tự không rõ.</li>
+<li>“Mở lại cái đóng cuối cùng” đang cố gắng mở lại readme được đóng gói.</li>
+<li>Tab đã chọn của bạn không được lấy nét đúng cách sau khi khởi động lại Paperback.</li>
+<li>Cách xử lý tệp trên ổ đĩa mạng Windows của Paperback: nhấn hiển thị tệp trong thư mục hiện sẽ lấy nét đúng cách tệp trên bộ lưu trữ mạng, và các đường dẫn không còn chứa các ký tự lạ.</li>
+<li>Các tệp .paperback sẽ không còn được tải một cách bắt buộc khi khôi phục tài liệu; thay vào đó, bạn sẽ được yêu cầu xác nhận khi tìm thấy một tệp.</li>
+<li>Mở thư mục chứa hiện sẽ lấy nét tệp đã cho trong trình khám phá.</li>
+<li>Mở readme hiện sẽ tôn trọng ngôn ngữ đã chọn của bạn.</li>
+<li>Giao diện người dùng Paperback sẽ giãn nở đúng cách trên các màn hình có độ phân giải cao.</li>
+<li>Trình đơn hiện sẽ cập nhật đúng cách, và trọng điểm sẽ chuyển đến kiểm soát văn bản khi mở trợ giúp trong Paperback.</li>
+<li>Chuyển sang một phương pháp IPC an toàn hơn nhiều trên Windows.</li>
+<li>Tiêu đề tài liệu hoạt động sẽ hiện được đọc khi chuyển đổi giữa các tab.</li>
+<li>Giảm mức sử dụng bộ nhớ trên các tài liệu lớn bằng cách giảm một nửa kích thước của các bảng chỉ mục ký tự nội bộ.</li>
 </ul>
 <h5 id="hộp-thoại-tất-cả-tài-liệu-1">Hộp thoại Tất cả tài liệu</h5>
 <ul>
-<li>Escape không đóng các hộp thoại Document Info và All Documents.</li>
-<li>Thanh tiêu đề không cập nhật sau khi đóng một tài liệu từ hộp thoại tất cả tài liệu.</li>
-<li>Readme.html sẽ không còn được thêm vào danh sách tất cả tài liệu của bạn khi mở thông qua <code>Shift+F1</code>.</li>
-<li>Xóa các tài liệu khỏi hộp thoại gần đây giờ đây cũng sẽ đóng tab hoạt động của chúng.</li>
-<li>Bộ lọc tìm kiếm của bạn giờ đây được bảo toàn sau khi xóa một tài liệu.</li>
+<li>Phím Escape không đóng các hộp thoại Thông tin tài liệu và Tất cả tài liệu.</li>
+<li>Thanh tiêu đề không cập nhật sau khi đóng tài liệu từ hộp thoại tất cả tài liệu.</li>
+<li>Readme.html sẽ không còn được thêm vào danh sách tất cả tài liệu của bạn khi mở thông qua Shift+F1.</li>
+<li>Xóa tài liệu từ hộp thoại gần đây sẽ đóng thẻ hoạt động của chúng.</li>
+<li>Bộ lọc tìm kiếm của bạn hiện được bảo toàn sau khi xóa tài liệu.</li>
 </ul>
 <h5 id="điều-hướng-3">Điều hướng</h5>
 <ul>
 <li>Điều hướng trang thông báo văn bản dòng không chính xác trong một số tình huống.</li>
-<li>Go to Line, Go to Page và Go to Percent đặt con trỏ của bạn ở vị trí sai trong các tài liệu lớn.</li>
-<li>Find và Find Next không tôn trọng cửa sổ tài liệu đã tải trong các tài liệu lớn.</li>
+<li>Đi đến Dòng, Đi đến Trang, và Đi đến Phần Trăm đặt con trỏ ở vị trí sai trong các tài liệu lớn.</li>
+<li>Tìm và Tìm tiếp theo không tuân theo cửa sổ tài liệu được tải trong các tài liệu lớn.</li>
 </ul>
 <h5 id="dấu-trang-1">Dấu trang</h5>
 <ul>
-<li>Âm thanh dấu trang/ghi chú giờ đây nên phát đúng cách một cách độc quyền khi bạn điều hướng qua một từ chứa một từ.</li>
+<li>Âm thanh Dấu trang/ghi chú bây giờ sẽ phát độc quyền khi bạn điều hướng trên một từ chứa âm thanh.</li>
 </ul>
 <h5 id="khả-năng-đọc-1">Khả năng đọc</h5>
 <ul>
-<li>Áp dụng ngắt dòng chữ khiến bạn bắn đến đầu tài liệu của mình.</li>
+<li>Áp dụng Tự động ngắt dòng sẽ đưa bạn đến đầu tài liệu của bạn.</li>
 </ul>
-<h5 id="chế-độ-xem-web-1">Chế độ xem Web</h5>
+<h5 id="chế-độ-xem-web-3">Chế độ xem web</h5>
 <ul>
-<li>Hộp thoại webview không được thay đổi kích thước và hiển thị ở kích thước ban đầu rất nhỏ.</li>
-<li>Hình ảnh giờ đây nên hiển thị đúng cách trong webview được nhúng.</li>
+<li>Hộp thoại webview không thể thay đổi kích thước và bật lên với kích thước ban đầu rất nhỏ.</li>
+<li>Hình ảnh giờ đây sẽ hiển thị đúng cách trong webview được nhúng.</li>
 </ul>
-<h5 id="trình-cập-nhật-1">Trình cập nhật</h5>
+<h5 id="updater-1">Updater</h5>
 <ul>
-<li>Trình cập nhật giờ đây hiển thị đúng cách nội dung của các thẻ mã markdown trong ghi chú phát hành.</li>
+<li>Trình cập nhật hiện đây hiển thị đúng nội dung của các thẻ mã Markdown trong ghi chú phát hành.</li>
 </ul>
-<h5 id="sách-daisy-1">Sách DAISY</h5>
+<h5 id="daisy-books-1">DAISY Books</h5>
 <ul>
 <li>Sách DAISY hiển thị thông tin không chính xác trong thanh trạng thái.</li>
-<li>Đang tải sách DAISY với các khai báo mã hóa giả tạo.</li>
+<li>Tải sách DAISY với các khai báo mã hóa không hợp lệ.</li>
 </ul>
 <h5 id="tài-liệu-rtf">Tài liệu RTF</h5>
 <ul>
-<li>Phân tích cú pháp tài liệu RTF với các ký tự không phải Latin trong đó.</li>
-<li>RTF <code>\pict</code> nhóm để dữ liệu hình ảnh được nhúng không còn bị rò rỉ vào văn bản tài liệu.</li>
+<li>Phân tích các tài liệu RTF chứa các ký tự không phải Latin.</li>
+<li>Các nhóm RTF <code>\pict</code> để dữ liệu hình ảnh nhúng không còn rò rỉ vào văn bản tài liệu.</li>
 </ul>
 <h5 id="sách-mobiazw3-1">Sách Mobi/AZW3</h5>
 <ul>
-<li>Filepos anchors trong sách Mobi chia tách các thẻ HTML và đặt rác vào văn bản sách.</li>
-<li>Liên kết trong sách Mobi cũ.</li>
-<li>Cải thiện phân tích cú pháp AZW3 một cách lớn lao.</li>
+<li>Các anchor Filepos trong sách Mobi chia tách các thẻ HTML và đưa rác vào văn bản sách.</li>
+<li>Liên kết trong sách Mobi phiên bản cũ.</li>
+<li>Phân tích cú pháp AZW3 được cải thiện đáng kể.</li>
 </ul>
 <h5 id="tài-liệu-word">Tài liệu Word</h5>
 <ul>
-<li>Tài liệu Word có tên kiểu dáng dành riêng cho ngôn ngữ không hiển thị tiêu đề của chúng đúng cách.</li>
+<li>Các tài liệu Word có tên kiểu dựa trên locale không hiển thị tiêu đề của chúng một cách chính xác.</li>
 </ul>
 <h5 id="tài-liệu-htmlxhtml">Tài liệu HTML/XHTML</h5>
 <ul>
@@ -895,235 +949,235 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h5 id="tài-liệu-pdf-3">Tài liệu PDF</h5>
 <ul>
-<li>Paperback giờ đây quay lại trích xuất văn bản thuần túy cho các PDF được gắn thẻ sai.</li>
-<li>Các tài liệu PDF chứa các ký tự kiểm soát trong tiêu đề và/hoặc dấu trang của chúng sẽ không còn làm Paperback gặp sự cố khi mở.</li>
+<li>Paperback hiện sẽ quay lại tính năng trích xuất văn bản thuần túy cho các tệp PDF được gắn thẻ sai.</li>
+<li>Các tài liệu PDF chứa ký tự điều khiển trong tiêu đề và/hoặc dấu trang của chúng sẽ không còn làm Paperback bị sập khi mở.</li>
 </ul>
 <h3 id="phiên-bản-085">Phiên bản 0.8.5</h3>
 <ul>
-<li>Thêm hỗ trợ trang cho sách epub.</li>
-<li>Thêm hỗ trợ cho các tài liệu Microsoft Office được mã hóa. Hiện tại, Word cũ và Word hiện đại cũng như Powerpoint hiện đại được hỗ trợ, với Powerpoint cũ được lên kế hoạch cho tương lai.</li>
-<li>Thêm hỗ trợ cho tài liệu Microsoft Word cũ!</li>
-<li>Thêm hỗ trợ cho bài thuyết trình Powerpoint cũ!</li>
-<li>Thêm hỗ trợ cho sách mobi và AZW3!</li>
-<li>Thêm hỗ trợ cho các tệp PDF được gắn thẻ!</li>
-<li>Thêm phím tắt <code>ctrl+q</code> để thoát ứng dụng.</li>
-<li>Thêm hỗ trợ cho sách được nén từ Bookshare (cả DAISY và Word)!</li>
-<li>Văn bản thay thế cho hình ảnh được nhúng giờ đây nên được hiển thị đúng cách.</li>
-<li>Tài liệu CHM giờ đây hỗ trợ đúng cách điều hướng liên kết nội bộ.</li>
-<li>Đã sửa go to page bị lệch 1.</li>
-<li>Đã sửa phím Escape không hoạt động để đóng hộp thoại mở dưới dạng.</li>
-<li>Đã sửa menu bối cảnh trình đọc không hiển thị khi nhấp chuột phải hoặc phím Applications.</li>
+<li>Đã thêm hỗ trợ trang cho sách epub.</li>
+<li>Đã thêm hỗ trợ cho các tài liệu Microsoft Office được mã hóa. Hiện tại hỗ trợ Word cũ, Word hiện đại và Powerpoint hiện đại, với Powerpoint cũ được lên kế hoạch cho tương lai.</li>
+<li>Đã thêm hỗ trợ cho các tài liệu Microsoft Word cũ!</li>
+<li>Đã thêm hỗ trợ cho các bài thuyết trình Powerpoint cũ!</li>
+<li>Đã thêm hỗ trợ cho sách mobi và AZW3!</li>
+<li>Đã thêm hỗ trợ cho các tệp PDF được gắn thẻ!</li>
+<li>Đã thêm phím tắt <code>Ctrl+Q</code> để thoát ứng dụng.</li>
+<li>Đã thêm hỗ trợ cho các sách được nén từ Bookshare (cả DAISY và Word)!</li>
+<li>Alt text cho các hình ảnh được nhúng bây giờ sẽ được hiển thị đúng cách.</li>
+<li>Các tài liệu CHM bây giờ hỗ trợ đúng cách điều hướng liên kết nội bộ.</li>
+<li>Đã sửa tính năng đi đến trang bị lệch 1.</li>
+<li>Đã sửa phím Escape không hoạt động để đóng hộp thoại mở.</li>
+<li>Đã sửa menu ngữ cảnh của trình đọc không hiển thị khi nhấp chuột phải hoặc phím Applications.</li>
 <li>Đã sửa tài liệu sai đôi khi được lấy tiêu điểm khi mở tài liệu từ dòng lệnh.</li>
-<li>Các PDF chỉ chứa hình ảnh được phát hiện lại và cảnh báo bạn về sự tồn tại của chúng.</li>
-<li>Giờ đây có thể điều hướng qua các hình ảnh và hình minh họa với <code>g</code>/<code>shift+g</code> và <code>f</code>/<code>shift+f</code> tương ứng.</li>
-<li>Paperback giờ đây sẽ tôn trọng cài đặt chế độ tối của ứng dụng của bạn.</li>
-<li>Đã xóa hỗ trợ DAISY XML vì nó không còn cần thiết nữa.</li>
-<li>Chuyển lại điều hướng chữ cái đầu tiên Win32 gốc trong cây mục lục.</li>
-<li>Hộp thoại lỗi tải giờ đây hiển thị các thông báo lỗi chi tiết hơn.</li>
-<li>Webview giờ đây sẽ mở nhanh hơn và mượt mà hơn.</li>
+<li>Các PDF chỉ có hình ảnh sẽ được phát hiện lại và cảnh báo cho bạn về sự tồn tại của chúng.</li>
+<li>Giờ đây có thể điều hướng qua các hình ảnh và hình vẽ bằng <code>g</code>/<code>Shift+G</code> và <code>f</code>/<code>Shift+F</code>, tương ứng.</li>
+<li>Paperback sẽ giờ đây tôn trọng cài đặt chế độ tối của ứng dụng của bạn.</li>
+<li>Đã xóa hỗ trợ DAISY XML, vì nó không còn cần thiết.</li>
+<li>Chuyển lại sử dụng điều hướng chữ cái đầu tiên Win32 gốc trong cây mục lục.</li>
+<li>Hộp thoại lỗi tải bây giờ hiển thị các thông báo lỗi chi tiết hơn.</li>
+<li>Chế độ xem web bây giờ sẽ mở nhanh hơn và mượt mà hơn.</li>
 </ul>
-<h3 id="phiên-bản-082">Phiên bản 0.8.2</h3>
+<h3 id="version-082">Version 0.8.2</h3>
 <ul>
-<li>Thêm hỗ trợ trang cho tài liệu RTF!</li>
-<li>Đã sửa lỗi khi mở webview trong các epub chứa liên kết bên ngoài sẽ tự động kích hoạt chúng.</li>
-<li>Đã sửa lỗi khi trình phân tích cú pháp RTF sẽ không đặt khoảng cách giữa các từ trong những trường hợp hiếm hoi.</li>
-<li>Đã sửa các đoạn được chia thành nhiều dòng ngắn trong một số tài liệu PDF.</li>
-<li>Tài liệu PDF giờ đây có hỗ trợ điều hướng liên kết và tiêu đề cơ bản!</li>
-<li>Các tab và nguồn cấp dữ liệu dòng RTF giờ đây được hiển thị chính xác như chúng xuất hiện trong tài liệu.</li>
-<li>Chuyển lại thư viện pdfium đã được thử nghiệm và đáng tin cậy để phân tích cú pháp PDF, giúp kết xuất PDF trở nên đáng tin cậy hơn nhiều một lần nữa.</li>
+<li>Đã thêm hỗ trợ trang cho tài liệu RTF!</li>
+<li>Sửa lỗi khi mở chế độ xem web trong các tệp epub chứa liên kết bên ngoài sẽ tự động kích hoạt chúng.</li>
+<li>Sửa lỗi khi trình phân tích cú pháp RTF không đặt khoảng cách giữa các từ trong một số trường hợp hiếm.</li>
+<li>Sửa các đoạn văn bị chia thành nhiều dòng ngắn trong một số tài liệu PDF.</li>
+<li>Tài liệu PDF hiện có hỗ trợ điều hướng liên kết và tiêu đề cơ bản!</li>
+<li>Các tab RTF và dấu ngắt dòng hiện được hiển thị chính xác như chúng xuất hiện trong tài liệu.</li>
+<li>Chuyển trở lại thư viện pdfium đã được chứng minh để phân tích cú pháp PDF, làm cho việc hiển thị PDF đáng tin cậy hơn nhiều lần nữa.</li>
 </ul>
 <h3 id="phiên-bản-081">Phiên bản 0.8.1</h3>
 <ul>
-<li>Thêm <code>Ctrl+Shift+T</code> để mở lại tài liệu đã đóng lần cuối.</li>
-<li>Hộp thoại All Documents giờ đây hỗ trợ chọn nhiều tài liệu để mở cùng một lúc.</li>
-<li>Đã sửa một vài lỗi với trình phân tích cú pháp RTF.</li>
-<li>Đã sửa đường dẫn tệp chứa các ký tự không phải ASCII (chẳng hạn như Bosnian š, č, ć, ž) bị hỏng khi mở tệp thông qua phiên bản Paperback thứ hai.</li>
-<li>Đã sửa văn bản PDF được đọc theo thứ tự sai và khoảng cách không chính xác xung quanh các từ được viết hoa.</li>
-<li>Đã sửa tải tài liệu chậm khi mở các tệp lớn.</li>
-<li>Đã sửa bản địa hóa các nút Yes/No trong các hộp thoại xác nhận.</li>
+<li>Đã thêm Ctrl+Shift+T để mở lại tài liệu được đóng lần cuối.</li>
+<li>Hộp thoại Tất cả tài liệu hiện hỗ trợ chọn nhiều tài liệu để mở cùng một lúc.</li>
+<li>Sửa một số lỗi với trình phân tích cú pháp RTF.</li>
+<li>Sửa đường dẫn tệp chứa các ký tự không phải ASCII (chẳng hạn như Bosnian š, č, ć, ž) bị hỏng khi mở tệp thông qua phiên bản Paperback thứ hai.</li>
+<li>Sửa văn bản PDF được đọc theo thứ tự sai và khoảng cách không chính xác xung quanh các từ được viết hoa.</li>
+<li>Sửa việc tải tài liệu chậm khi mở các tệp lớn.</li>
+<li>Sửa việc bản địa hóa các nút Có/Không trong các hộp thoại xác nhận.</li>
 </ul>
-<h3 id="phiên-bản-080">Phiên bản 0.8.0</h3>
+<h3 id="version-080">Version 0.8.0</h3>
 <ul>
-<li>Thêm các bản dịch tiếng Nhật, tiếng Trung giản thể và tiếng Việt!</li>
-<li>Thêm một bộ cập nhật tự động sẽ thay thế phiên bản Paperback hiện tại của bạn thay vì chỉ tải xuống phiên bản mới!</li>
-<li>Thêm phản hồi âm thanh tùy chọn khi đạt đến dấu trang hoặc ghi chú, cảm ơn Andre Louis vì những âm thanh!</li>
-<li>Thêm hỗ trợ tài liệu RTF!</li>
-<li>Thêm hỗ trợ cho các tài liệu DAISY XML.</li>
-<li>Thêm hỗ trợ cho các tệp Flat Open Document Text!</li>
-<li>Thêm hỗ trợ cho các bài thuyết trình Flat Open Document!</li>
-<li>Thêm hỗ trợ cho các dấu phân cách với s và shift+s.</li>
-<li>Bất kỳ di chuyển nào lớn hơn 300 ký tự sẽ tự động thêm vào lịch sử điều hướng của bạn.</li>
-<li>Sửa lỗi khôi phục cửa sổ Paperback từ khay hệ thống.</li>
-<li>Sửa lỗi tài liệu Markdown hiển thị văn bản thô thay vì HTML được hiển thị trong Web View.</li>
-<li>Sửa lỗi bảng không hiển thị chính xác trong tệp Markdown.</li>
-<li>Các PDF chỉ chứa hình ảnh sẽ cảnh báo bạn về sự tồn tại của chúng khi bạn cố gắng tải một tệp.</li>
-<li>Nhúng chính xác thông tin phiên bản trong tệp thực thi Paperback.</li>
+<li>Đã thêm các bản dịch sang Tiếng Nhật, Tiếng Trung Giản thể và Tiếng Việt!</li>
+<li>Đã thêm một trình cập nhật tự động sẽ thay thế phiên bản Paperback hiện tại của bạn thay vì chỉ tải xuống phiên bản mới!</li>
+<li>Đã thêm phản hồi âm thanh tùy chọn khi đạt được dấu trang hoặc ghi chú, cảm ơn Andre Louis vì những âm thanh!</li>
+<li>Đã thêm hỗ trợ tài liệu RTF!</li>
+<li>Đã thêm hỗ trợ cho tài liệu DAISY XML.</li>
+<li>Đã thêm hỗ trợ cho tệp Flat Open Document Text!</li>
+<li>Đã thêm hỗ trợ cho các bản trình bày Flat Open Document!</li>
+<li>Đã thêm hỗ trợ cho các dấu phân cách với s và shift+s.</li>
+<li>Bất kỳ chuyển động nào lớn hơn 300 ký tự sẽ tự động được thêm vào lịch sử điều hướng của bạn.</li>
+<li>Đã sửa việc khôi phục cửa sổ Paperback từ khay hệ thống.</li>
+<li>Đã sửa tài liệu Markdown hiển thị văn bản thô thay vì HTML được kết xuất trong Chế độ xem web.</li>
+<li>Đã sửa bảng không hiển thị đúng cách trong tệp Markdown.</li>
+<li>Các PDF chỉ có hình ảnh sẽ cảnh báo bạn về sự tồn tại của chúng khi bạn cố gắng tải một tệp.</li>
+<li>Nhúng thông tin phiên bản đúng cách trong tệp thực thi Paperback.</li>
 <li>Chia hộp thoại tùy chọn thành các tab để dễ sử dụng và điều hướng.</li>
 <li>Chuyển sang Hayro để phân tích cú pháp PDF, dẫn đến độ tin cậy cao hơn, tốc độ nhanh hơn và ít DLL hơn.</li>
-<li>Viết lại toàn bộ ứng dụng bằng Rust. Cơ sở mã mới an toàn hơn, tải tài liệu nhanh hơn và dễ bảo trì và mở rộng hơn.</li>
-<li>Menu ngữ cảnh của điều khiển văn bản sẽ bao gồm các hành động dành riêng cho người đọc thay vì các mục chung chung như cắt và dán.</li>
+<li>Viết lại toàn bộ ứng dụng bằng Rust. Codebase mới an toàn hơn, tải tài liệu nhanh hơn và dễ bảo trì và mở rộng hơn.</li>
+<li>Menu ngữ cảnh của điều khiển văn bản sẽ bao gồm các hành động dành riêng cho trình đọc thay vì các mục chung chung như cắt và dán.</li>
 </ul>
 <h3 id="phiên-bản-070">Phiên bản 0.7.0</h3>
 <ul>
-<li>Thêm hỗ trợ bảng cho các tài liệu dựa trên HTML và XHTML! Điều hướng giữa các bảng bằng T và Shift+T, và nhấn Enter để xem bảng trong webview.</li>
-<li>Thêm tính năng kết xuất web cơ bản! Nhấn Ctrl+Shift+V để mở phần hiện tại của tài liệu của bạn trong một trình kết xuất dựa trên web, hữu ích cho nội dung như định dạng phức tạp hoặc mẫu mã.</li>
-<li>Thêm bản dịch tiếng Nga, cảm ơn Ruslan Gulmagomedov!</li>
-<li>Thêm nút Clear All vào hộp thoại All Documents.</li>
-<li>Trình kiểm tra cập nhật hiện sẽ hiển thị ghi chú phát hành khi có phiên bản mới.</li>
-<li>Sửa lỗi khôi phục cửa sổ từ khay hệ thống.</li>
-<li>Sửa lỗi dịch các nút Có/Không trong các hộp thoại xác nhận.</li>
-<li>Sửa lỗi tải cấu hình khi chạy với tư cách quản trị viên.</li>
-<li>Sửa lỗi xử lý bình luận trong các tài liệu XML và HTML.</li>
-<li>Sửa lỗi phân tích cú pháp TOC trong sách Epub 2.</li>
-<li>Sửa lỗi điều hướng đến mục tiếp theo có cùng chữ cái trong mục lục.</li>
-<li>Sửa lỗi hộp thoại tìm kiếm không ẩn đúng cách khi sử dụng các nút tiếp theo/trước đó.</li>
-<li>Sửa lỗi TOC epub thỉnh thoảng ném bạn đến mục sai.</li>
-<li>Sửa lỗi các vấn đề xử lý khoảng trắng khác nhau trong các thẻ XML, HTML và pre.</li>
-<li>Sửa lỗi sai lệch một trong điều hướng liên kết.</li>
-<li>Sửa lỗi một số sách có khoảng trắng theo sau trên các dòng của chúng.</li>
-<li>Sửa lỗi các vấn đề trình phân tích cú pháp khác nhau.</li>
-<li>Các mục menu liên quan đến dấu trang cũng như danh sách phần tử hiện được vô hiệu hóa đúng cách khi không có tài liệu nào được mở.</li>
-<li>Cải thiện xử lý danh sách trong các định dạng tài liệu khác nhau.</li>
-<li>Cải thiện quy trình dịch cho các cộng tác viên.</li>
+<li>Đã thêm hỗ trợ bảng cho các tài liệu dựa trên HTML và XHTML! Điều hướng giữa các bảng bằng T và Shift+T, và nhấn Enter để xem một bảng trong chế độ xem web.</li>
+<li>Đã thêm tính năng hiển thị web cơ bản! Nhấn Ctrl+Shift+V để mở phần hiện tại của tài liệu của bạn trong trình hiển thị dựa trên web, hữu ích cho nội dung như định dạng phức tạp hoặc mẫu mã.</li>
+<li>Đã thêm bản dịch tiếng Nga, cảm ơn Ruslan Gulmagomedov!</li>
+<li>Đã thêm nút Xóa tất cả vào hộp thoại Tất cả tài liệu.</li>
+<li>Trình kiểm tra cập nhật hiện hiển thị ghi chú phát hành khi có phiên bản mới có sẵn.</li>
+<li>Đã sửa việc khôi phục cửa sổ từ khay hệ thống.</li>
+<li>Đã sửa bản dịch nút Có/Không trong các hộp thoại xác nhận.</li>
+<li>Đã sửa tải cấu hình khi chạy với quyền quản trị viên.</li>
+<li>Đã sửa xử lý nhận xét trong tài liệu XML và HTML.</li>
+<li>Đã sửa phân tích cú pháp TOC trong sách Epub 2.</li>
+<li>Đã sửa điều hướng đến mục tiếp theo có cùng chữ cái trong mục lục.</li>
+<li>Đã sửa hộp thoại tìm kiếm không ẩn đúng cách khi sử dụng nút tiếp theo/trước đó.</li>
+<li>Đã sửa TOC epub đôi khi đưa bạn đến mục sai.</li>
+<li>Đã sửa các vấn đề xử lý khoảng trắng khác nhau trong các thẻ XML, HTML và pre.</li>
+<li>Đã sửa lỗi sai lệch một trong điều hướng liên kết.</li>
+<li>Đã sửa một số sách có khoảng trắng ở cuối dòng của chúng.</li>
+<li>Đã sửa các vấn đề trình phân tích cú pháp khác nhau.</li>
+<li>Các mục menu liên quan đến Dấu trang cũng như danh sách các phần tử bây giờ được tắt đúng cách khi không có tài liệu nào được mở.</li>
+<li>Cải thiện xử lý danh sách trong nhiều định dạng tài liệu khác nhau.</li>
+<li>Cải thiện quy trình dịch cho những người đóng góp.</li>
 <li>Nhiều tái cấu trúc nội bộ, chuyển phần lớn logic kinh doanh của ứng dụng từ C++ sang Rust để cải thiện hiệu suất và khả năng bảo trì.</li>
 </ul>
 <h3 id="phiên-bản-061">Phiên bản 0.6.1</h3>
 <ul>
-<li>Thêm hỗ trợ PDF được bảo vệ bằng mật khẩu!</li>
-<li>Thêm tính năng đi đến vị trí trước/tiếp theo rất cơ bản. Nếu bạn nhấn Enter trên một liên kết nội bộ và nó di chuyển con trỏ của bạn, vị trí đó sẽ được ghi nhớ và có thể điều hướng đến bằng các phím mũi tên alt+left/right.</li>
-<li>Thêm danh sách phần tử! Hiện tại nó chỉ hiển thị một cây tất cả các tiêu đề trong tài liệu của bạn hoặc danh sách các liên kết, nhưng có kế hoạch mở rộng nó trong tương lai.</li>
-<li>Thêm tùy chọn để bắt đầu Paperback ở chế độ tối đa hóa theo mặc định.</li>
-<li>Sửa lỗi các liên kết trong một số tài liệu Epub không hoạt động đúng cách.</li>
-<li>Sửa lỗi phân tích cú pháp Epub TOC chứa các đường dẫn tương đối.</li>
-<li>Sửa lỗi một số tài liệu epub không hiển thị tiêu đề hoặc tác giả.</li>
-<li>Sửa lỗi tiêu đề của một số chương epub không hiển thị đúng cách trong hộp thoại TOC.</li>
-<li>Sửa lỗi bạn không thể sử dụng thanh cách để kích hoạt các nút OK/hủy trong hộp thoại TOC.</li>
-<li>Cải thiện xử lý các tiêu đề trong tài liệu Word.</li>
-<li>Bạn sẽ nhận được phản hồi nói rõ nếu danh sách tài liệu gần đây trống khi bạn cố gắng hiển thị hộp thoại.</li>
+<li>Đã thêm hỗ trợ PDF bảo vệ bằng mật khẩu!</li>
+<li>Đã thêm một tính năng rất cơ bản để đi đến vị trí trước/tiếp theo. Nếu bạn nhấn enter trên một liên kết nội bộ và nó di chuyển con trỏ của bạn, vị trí đó sẽ được ghi nhớ và có thể điều hướng bằng alt+left/right arrows.</li>
+<li>Đã thêm danh sách các phần tử! Hiện tại nó chỉ hiển thị một cây của tất cả các tiêu đề trong tài liệu của bạn hoặc một danh sách các liên kết, nhưng có các kế hoạch để mở rộng nó trong tương lai.</li>
+<li>Đã thêm tùy chọn để khởi động Paperback ở chế độ phóng to theo mặc định.</li>
+<li>Đã sửa các liên kết trong một số tài liệu Epub không hoạt động đúng.</li>
+<li>Đã sửa phân tích cú pháp Epub TOCs chứa các đường dẫn tương đối.</li>
+<li>Đã sửa một số tài liệu epub không hiển thị tiêu đề hoặc tác giả.</li>
+<li>Đã sửa các tiêu đề của một số chương epub không hiển thị đúng cách trong hộp thoại TOC.</li>
+<li>Đã sửa việc bạn không thể sử dụng phím cách để kích hoạt các nút OK/cancel trong hộp thoại TOC.</li>
+<li>Cải thiện cách xử lý các tiêu đề trong tài liệu Word.</li>
+<li>Bạn sẽ nhận được phản hồi bằng lời nói nếu danh sách tài liệu gần đây trống khi bạn cố gắng mở hộp thoại.</li>
 </ul>
-<h3 id="phiên-bản-060">Phiên bản 0.6.0</h3>
+<h3 id="version-060">Version 0.6.0</h3>
 <ul>
-<li>Một tùy chọn mới để hiển thị menu đi tới ở dạng nhỏ gọn hơn nhiều đã được thêm vào hộp thoại tùy chọn, được bật theo mặc định.</li>
-<li>Thêm tùy chọn để điều hướng theo các phần tử cấu trúc có thể quay lại.</li>
-<li>Thêm tùy chọn vào menu công cụ để mở thư mục chứa tài liệu đang được tập trung.</li>
-<li>Thêm một hệ thống cập nhật khá đơn giản nhưng rất hiệu quả.</li>
-<li>Thêm tính năng bộ định thời ngủ cơ bản, có thể truy cập bằng <code>Ctrl+Shift+S</code>.</li>
-<li>Thêm hỗ trợ phân tích các ebook FB2!</li>
-<li>Thêm hỗ trợ phân tích các bài thuyết trình OpenDocument!</li>
-<li>Thêm hỗ trợ phân tích các tệp OpenDocument Text!</li>
-<li>Các dấu trang giờ đây có thể được tạo để đánh dấu toàn bộ một dòng hoặc chỉ một số văn bản được chỉ định. Nếu bạn không có lựa chọn nào hoạt động khi đặt dấu trang, hành vi sẽ giống như trước 0.6, và nó sẽ đánh dấu toàn bộ dòng. Tuy nhiên, nếu bạn chọn một số văn bản, chỉ văn bản đó sẽ được đưa vào dấu trang.</li>
-<li>Các dấu trang giờ đây có thể có các ghi chú văn bản tùy chọn được đính kèm! Điều hướng giữa các dấu trang chứa ghi chú bằng <code>N</code> và <code>Shift+N</code>, hoặc bật hộp thoại dấu trang với tất cả các dấu trang, chỉ ghi chú hoặc chỉ không có ghi chú được chọn bằng các phím tắt cụ thể.</li>
-<li>Các dấu trang trong hộp thoại dấu trang sẽ không còn có tiền tố “dấu trang x” khó chịu.</li>
-<li>Các cuốn sách Epub chứa nội dung HTML giả vờ là XML giờ đây sẽ được xử lý đúng cách.</li>
-<li>Đã sửa việc tải các tài liệu Markdown lớn.</li>
-<li>Đã sửa việc nhấn dấu cách trong chế độ xem cây mục lục kích hoạt nút OK.</li>
-<li>Đã sửa xử lý khoảng trắng ở đầu các thẻ pre trong cả tài liệu HTML và XHTML.</li>
-<li>Đã sửa điều khiển văn bản không lấy lại tiêu điểm đôi khi khi quay lại cửa sổ Paperback.</li>
-<li>Đã sửa trường văn bản trong hộp thoại đi tới phần trăm không cập nhật giá trị của thanh trượt.</li>
-<li>Đã sửa hiển thị các ID HTML tùy chỉnh trong các tài liệu Markdown.</li>
-<li>HTML bên trong các khối mã Markdown giờ đây sẽ được hiển thị đúng cách.</li>
-<li>Nếu tải một cuốn sách có tham số dòng lệnh trong khi một phiên bản Paperback hiện có đang chạy, bạn sẽ không còn gặp lỗi nếu tải tài liệu của bạn mất hơn 5 giây.</li>
-<li>Nếu chạy Paperback với quyền quản trị viên, cấu hình giờ đây sẽ được tải và lưu đúng cách.</li>
-<li>Giờ đây có thể xóa một dấu trang trực tiếp từ hộp thoại dấu trang.</li>
-<li>Giờ đây có thể nhập và xuất các dấu trang và vị trí đọc của bạn cho một tài liệu cụ thể. Tệp được tạo có tên theo tệp với phần mở rộng <code>.paperback</code>. Nếu tìm thấy tệp như vậy trong cùng thư mục với tệp khi tải tệp đó, nó sẽ được tải tự động. Nếu không, bạn có thể nhập chúng theo cách thủ công bằng cách sử dụng một mục trong menu công cụ.</li>
-<li>Các liên kết bên trong tài liệu giờ đây được hỗ trợ đầy đủ! Sử dụng <code>k</code> và <code>shift+k</code> để di chuyển về phía trước và phía sau chúng, và nhấn <code>enter</code> để mở/kích hoạt một liên kết.</li>
-<li>Nhiều tái cấu trúc nội bộ, làm cho ứng dụng nhanh hơn và tệp nhị phân nhỏ hơn.</li>
-<li>Nội dung Markdown giờ đây được xử lý trước để tuân thủ CommonMark trước khi hiển thị.</li>
-<li>Điều hướng theo danh sách và các mục của chúng giờ đây được hỗ trợ đầy đủ! Sử dụng <code>L</code> và <code>Shift+L</code> để đi theo danh sách, và <code>I</code> và <code>Shift+I</code> để đi qua các mục danh sách.</li>
-<li>Numpad delete giờ đây hoạt động để xóa tài liệu khỏi thanh tab ngoài delete thông thường.</li>
-<li>Paperback giờ đây có thể tùy chọn thu nhỏ vào khay hệ thống của bạn! Tùy chọn này tắt theo mặc định, nhưng bật nó sẽ làm cho tùy chọn thu nhỏ trong menu hệ thống đặt Paperback vào khay của bạn, có thể khôi phục bằng cách nhấp vào biểu tượng được tạo.</li>
-<li>Paperback giờ đây có thể dịch được hoàn toàn! Danh sách các ngôn ngữ mà nó hỗ trợ hiện tại khá nhỏ, nhưng nó đang phát triển không ngừng!</li>
+<li>Một tùy chọn mới để hiển thị menu go dưới dạng nhỏ gọn hơn nhiều đã được thêm vào hộp thoại tùy chọn, được chọn theo mặc định.</li>
+<li>Đã thêm một tùy chọn để điều hướng theo các phần tử cấu trúc có thể quấn lại.</li>
+<li>Đã thêm một tùy chọn vào menu Công cụ để mở thư mục chứa tài liệu hiện đang được lưu ý.</li>
+<li>Đã thêm một hệ thống cập nhật khá đơn giản nhưng rất hiệu quả.</li>
+<li>Đã thêm tính năng bộ hẹn giờ ngủ cơ bản, có thể truy cập bằng Ctrl+Shift+S.</li>
+<li>Đã thêm hỗ trợ phân tích ebook FB2!</li>
+<li>Đã thêm hỗ trợ phân tích bản trình bày OpenDocument!</li>
+<li>Đã thêm hỗ trợ phân tích tệp OpenDocument Text!</li>
+<li>Dấu trang giờ đây có thể được tạo để đánh dấu toàn bộ dòng hoặc chỉ đánh dấu một số văn bản được chỉ định. Nếu bạn không có lựa chọn nào hoạt động khi đặt dấu trang, hành vi sẽ giống như trước 0.6, và nó sẽ đánh dấu toàn bộ dòng. Tuy nhiên, nếu bạn chọn một số văn bản, chỉ văn bản đó sẽ được đưa vào dấu trang.</li>
+<li>Dấu trang giờ đây có thể có ghi chú văn bản tùy chọn được đính kèm! Điều hướng giữa các dấu trang có chứa ghi chú với N và Shift+N, hoặc bật hộp thoại dấu trang với tất cả dấu trang, chỉ ghi chú hoặc chỉ dấu trang không có ghi chú được chọn bằng các phím tắt cụ thể.</li>
+<li>Dấu trang trong hộp thoại dấu trang sẽ không còn có tiền tố “dấu trang x” phiền toái.</li>
+<li>Các sách Epub chứa nội dung HTML giả vờ là XML sẽ được xử lý đúng cách.</li>
+<li>Đã sửa lỗi tải các tài liệu Markdown lớn.</li>
+<li>Đã sửa lỗi nhấn space trong chế độ xem cây mục lục kích hoạt nút OK.</li>
+<li>Đã sửa lỗi xử lý khoảng trắng ở đầu các thẻ pre trong cả tài liệu HTML và XHTML.</li>
+<li>Đã sửa lỗi kiểm soát văn bản không phục hồi lại trọng tâm đôi khi khi trở lại cửa sổ Paperback.</li>
+<li>Đã sửa lỗi trường văn bản trong hộp thoại đi đến phần trăm không cập nhật giá trị của thanh trượt.</li>
+<li>Đã sửa lỗi kết xuất ID HTML tùy chỉnh trong tài liệu Markdown.</li>
+<li>HTML bên trong các khối mã Markdown sẽ được kết xuất đúng cách.</li>
+<li>Nếu tải một sách bằng tham số dòng lệnh trong khi có phiên bản Paperback hiện có đang chạy, bạn sẽ không còn gặp lỗi nếu việc tải tài liệu của bạn mất hơn 5 giây.</li>
+<li>Nếu chạy Paperback với quyền quản trị viên, cấu hình sẽ được tải và lưu đúng cách.</li>
+<li>Giờ đây có thể xóa một dấu trang trực tiếp từ trong hộp thoại dấu trang.</li>
+<li>Giờ đây có thể nhập và xuất dấu trang và vị trí đọc của bạn cho một tài liệu cụ thể. Tệp được tạo ra được đặt tên theo tệp có phần mở rộng .paperback. Nếu tìm thấy một tệp như vậy trong cùng thư mục với tệp trong quá trình tải, nó sẽ được tải tự động. Nếu không, bạn có thể nhập chúng thủ công bằng một mục trong menu Công cụ.</li>
+<li>Liên kết bên trong tài liệu giờ đây được hỗ trợ đầy đủ! Sử dụng k và shift+k để di chuyển tiến và lùi qua các liên kết, và nhấn enter để mở/kích hoạt một liên kết.</li>
+<li>Nhiều cấu trúc lại nội bộ, làm cho ứng dụng nhanh hơn và tệp nhị phân nhỏ hơn.</li>
+<li>Nội dung Markdown giờ đây được xử lý trước để tuân thủ CommonMark trước khi kết xuất.</li>
+<li>Điều hướng theo danh sách và các mục của chúng giờ đây được hỗ trợ đầy đủ! Sử dụng L và Shift+L để xem danh sách, và I và Shift+I để xem qua các mục danh sách.</li>
+<li>Phím xóa Numpad giờ đây hoạt động để xóa tài liệu khỏi thanh tab ngoài phím xóa bình thường.</li>
+<li>Paperback giờ đây có thể tùy chọn thu nhỏ vào khay hệ thống của bạn! Tùy chọn này tắt theo mặc định, nhưng bật nó sẽ làm cho tùy chọn thu nhỏ trong menu hệ thống đặt Paperback vào khay của bạn, có thể khôi phục bằng cách nhấp vào biểu tượng được tạo ra.</li>
+<li>Paperback giờ đây hoàn toàn có thể dịch được! Danh sách các ngôn ngữ được hỗ trợ hiện tại khá nhỏ, nhưng nó không ngừng phát triển!</li>
 <li>Paperback giờ đây có một trang web chính thức, tại <a href="https://paperback.dev">paperback.dev</a>!</li>
-<li>Các tài liệu PPTX giờ đây sẽ hiển thị mục lục cơ bản, chứa tất cả các slide.</li>
-<li>Đường dẫn đầy đủ đến tài liệu được mở sẽ giờ đây được hiển thị trong hộp thoại thông tin tài liệu.</li>
-<li>Bộ cài đặt giờ đây bao gồm tùy chọn để xem readme trong trình duyệt của bạn sau khi cài đặt.</li>
-<li>Danh sách các tài liệu gần đây đã được mở rộng rất nhiều! Thay vì chỉ hiển thị 10 tài liệu cuối cùng bạn đã mở, nó giờ đây sẽ hiển thị một số có thể tùy chỉnh, với phần còn lại của các tài liệu bạn đã mở được truy cập thông qua một hộp thoại nhỏ.</li>
-<li>Nhiều cải tiến nhỏ khác nhau cho các trình phân tích cú pháp trên toàn bảng, bao gồm đặt một dòng trống giữa các slide trong bài thuyết trình PPTX, sửa xử lý dòng mới bên trong các đoạn trong tài liệu word và thêm dấu đầu dòng vào các mục danh sách.</li>
+<li>Tài liệu PPTX giờ đây sẽ hiển thị một mục lục cơ bản, chứa tất cả các slide.</li>
+<li>Đường dẫn đầy đủ đến tài liệu được mở sẽ được hiển thị trong hộp thoại Thông tin tài liệu.</li>
+<li>Trình cài đặt giờ đây bao gồm một tùy chọn để xem tệp readme trong trình duyệt sau khi cài đặt.</li>
+<li>Danh sách Tài liệu gần đây đã được mở rộng đáng kể! Thay vì chỉ hiển thị cho bạn 10 tài liệu cuối cùng bạn mở, nó sẽ hiển thị cho bạn một số có thể tùy chỉnh, với phần còn lại của các tài liệu bạn đã mở có thể truy cập được thông qua một hộp thoại nhỏ.</li>
+<li>Nhiều cải tiến nhỏ cho các trình phân tích cú pháp trên khắp bảng, bao gồm đặt một dòng trống giữa các slide trong bản trình bày PPTX, sửa chữ xử lý dòng mới bên trong các đoạn trong tài liệu word, và thêm dấu đầu dòng vào các mục danh sách.</li>
 </ul>
 <h3 id="phiên-bản-050">Phiên bản 0.5.0</h3>
 <ul>
 <li>Đã thêm hỗ trợ tài liệu Microsoft Word!</li>
-<li>Đã thêm hỗ trợ cho các bản trình bày PowerPoint!</li>
+<li>Đã thêm hỗ trợ cho các bài thuyết trình PowerPoint!</li>
 <li>Đã sửa các mục menu nhất định không bị vô hiệu hóa khi không có tài liệu nào mở.</li>
-<li>Đã sửa định hướng của thanh trượt đi tới phần trăm.</li>
-<li>Đã sửa mục lục trong sách Epub có đường dẫn tệp được mã hóa URL và/hoặc ID phân đoạn.</li>
-<li>Đã sửa khoảng trắng bị loại bỏ từ các tiêu đề XHTML theo những cách kỳ lạ.</li>
+<li>Đã sửa hướng của thanh trượt Đi đến Phần Trăm.</li>
+<li>Đã sửa mục lục trong sách Epub với đường dẫn tệp được mã hóa URL và/hoặc ID đoạn.</li>
+<li>Đã sửa khoảng trắng bị loại bỏ khỏi các tiêu đề XHTML theo những cách kỳ lạ.</li>
 <li>Đã sửa xử lý khoảng trắng bên trong các thẻ pre lồng nhau trong tài liệu HTML.</li>
-<li>Các tài liệu HTML và Markdown giờ đây hỗ trợ tính năng mục lục! Khi bạn tải một tài liệu HTML/Markdown, Paperback sẽ xây dựng mục lục của riêng mình từ cấu trúc các tiêu đề trong tài liệu của bạn, và nó sẽ hiển thị cho bạn trong hộp thoại <code>ctrl+t</code>.</li>
-<li>Các tài liệu HTML giờ đây sẽ có tiêu đề được đặt trong thẻ title, nếu nó tồn tại. Nếu không, chúng sẽ tiếp tục sử dụng tên tệp mà không có phần mở rộng.</li>
-<li>Chuyển từ UniversalSpeech sang sử dụng vùng trực tiếp để báo cáo lời nói. Điều này có nghĩa là không có DLL trình đọc màn hình nào được gửi cùng với chương trình nữa, và nhiều trình đọc màn hình sẽ được hỗ trợ bây giờ, chẳng hạn như Microsoft Narrator.</li>
-<li>Chuyển thư viện zip để cho phép mở một loạt sách epub rộng hơn.</li>
-<li>Hộp thoại hỏi bạn có muốn mở tài liệu của mình dưới dạng văn bản thuần túy đã được làm lại hoàn toàn, và bây giờ nó cho phép bạn mở tài liệu của mình dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
-<li>Hộp thoại đi tới phần trăm giờ đây bao gồm một trường văn bản cho phép bạn nhập thủ công một phần trăm để nhảy tới.</li>
-<li>Trình phân tích cú pháp HTML giờ đây sẽ nhận ra dd, dt và dl là các phần tử danh sách.</li>
+<li>Tài liệu HTML và Markdown hiện đã hỗ trợ tính năng mục lục! Khi bạn tải một tài liệu HTML/Markdown, Paperback sẽ xây dựng mục lục của riêng nó dựa trên cấu trúc của các tiêu đề trong tài liệu của bạn, và nó sẽ hiển thị điều đó cho bạn trong hộp thoại <code>Ctrl+T</code>.</li>
+<li>Tài liệu HTML sẽ có tiêu đề được đặt trong thẻ title, nếu nó tồn tại. Nếu không, chúng sẽ tiếp tục sử dụng tên tệp mà không có phần mở rộng.</li>
+<li>Chuyển đổi từ UniversalSpeech sang sử dụng vùng trực tiếp để báo cáo lời nói. Điều này có nghĩa là không có DLL trình đọc màn hình nào được vận chuyển cùng với chương trình nữa, và sẽ hỗ trợ nhiều trình đọc màn hình hơn, chẳng hạn như Microsoft Narrator.</li>
+<li>Chuyển đổi thư viện zip để cho phép mở một loạt sách epub rộng hơn.</li>
+<li>Hộp thoại hỏi bạn có muốn mở tài liệu của bạn dưới dạng văn bản thuần túy đã được hoàn toàn làm lại, và bây giờ nó cho phép bạn mở tài liệu của bạn dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
+<li>Hộp thoại Đi đến Phần Trăm hiện bao gồm một trường văn bản cho phép bạn nhập theo cách thủ công một phần trăm để nhảy đến.</li>
+<li>Trình phân tích HTML hiện sẽ công nhận dd, dt và dl là các phần tử danh sách.</li>
 <li>Mục lục trong sách Epub sẽ được bảo toàn chính xác một lần nữa.</li>
-<li>Khoảng trắng không ngắt Unicode giờ đây được tính đến khi loại bỏ các dòng trống.</li>
-<li>Bạn sẽ không còn được hỏi cách bạn muốn mở một tệp không được nhận ra mỗi lần bạn tải nó nữa, chỉ là lần đầu tiên.</li>
+<li>Khoảng trắng không phân chia Unicode hiện được xem xét khi loại bỏ các dòng trống.</li>
+<li>Bạn sẽ không còn được hỏi cách bạn muốn mở một tệp không được nhận dạng mỗi lần bạn tải nó nữa, chỉ lần đầu tiên.</li>
 </ul>
-<h3 id="phiên-bản-041">Phiên bản 0.4.1</h3>
+<h3 id="version-041">Version 0.4.1</h3>
 <ul>
-<li>Đã thêm biểu tượng menu Bắt đầu tùy chọn vào trình cài đặt.</li>
-<li>Mục lục bây giờ sẽ sạch hơn trong một vài trường hợp, ví dụ nếu bạn có một mục con và mục cha có cùng văn bản ở cùng vị trí, bạn sẽ chỉ nhìn thấy mục cha.</li>
+<li>Đã thêm một biểu tượng menu bắt đầu tùy chọn vào trình cài đặt.</li>
+<li>Mục lục bây giờ sẽ sạch hơn trong một số trường hợp, ví dụ nếu bạn có một mục con và mục cha có cùng văn bản ở cùng vị trí, bây giờ bạn sẽ chỉ nhìn thấy mục cha.</li>
 <li>Đã sửa mục lục trong các tài liệu CHM nhất định.</li>
-<li>Đã sửa mục lục trong sách Epub 3 có đường dẫn tuyệt đối trong đó.</li>
-<li>Các tài liệu CHM giờ đây sẽ hiển thị tiêu đề của chúng được đặt trong tệp siêu dữ liệu.</li>
+<li>Đã sửa mục lục trong các sách Epub 3 có đường dẫn tuyệt đối trong chúng.</li>
+<li>Các tài liệu CHM bây giờ sẽ hiển thị tiêu đề của chúng được đặt trong tệp siêu dữ liệu.</li>
 </ul>
 <h3 id="phiên-bản-040">Phiên bản 0.4.0</h3>
 <ul>
 <li>Đã thêm hỗ trợ tệp CHM!</li>
-<li>Đã thêm hỗ trợ dấu trang! Bạn có thể có bao nhiêu dấu trang tùy thích trong nhiều tài liệu. Bạn có thể nhảy về phía trước và phía sau thông qua chúng bằng <code>b</code> và <code>shift+b</code>, đặt một bằng <code>control+shift+b</code>, và mở hộp thoại để nhảy tới một dấu trang cụ thể bằng <code>control+b</code>.</li>
-<li>Đã thêm trình cài đặt bên cạnh tệp zip có thể di động! Trình cài đặt sẽ cài đặt Paperback vào thư mục Program Files của bạn và tự động thiết lập các liên kết tệp cho bạn.</li>
-<li>Các tệp văn bản với BOM giờ đây sẽ được giải mã đúng cách, và BOM sẽ không còn được hiển thị ở đầu văn bản nữa.</li>
-<li>Đã thêm nhiều thông tin hơn vào thanh trạng thái. Bây giờ nó sẽ hiển thị cho bạn dòng, ký tự và tỷ lệ phần trăm đọc hiện tại của bạn.</li>
-<li>Các nhận xét HTML, cũng như nội dung của các thẻ script và style, sẽ không còn được hiển thị trong đầu ra văn bản.</li>
-<li>Nếu vượt qua một đường dẫn tương đối tới Paperback trên dòng lệnh, nó sẽ giải quyết nó một cách chính xác.</li>
-<li>Chuyển động phần trăm giờ đây được xử lý bởi hộp thoại dựa trên thanh trượt của riêng nó, có thể truy cập được bằng <code>control+shift+g</code>.</li>
-<li>Các tài liệu không có tiêu đề hoặc tác giả đã biết sẽ luôn có một tiêu đề mặc định.</li>
-<li>Logic lưu vị trí giờ đây thông minh hơn nhiều và chỉ nên ghi vào đĩa khi hoàn toàn cần thiết.</li>
-<li>Tài liệu bạn đã tập trung khi bạn đóng Paperback giờ đây được ghi nhớ trên các lần khởi động lại ứng dụng.</li>
-<li>Đầu vào vào các hộp thoại đi tới dòng và đi tới trang giờ đây sẽ được xử lý chặt chẽ hơn.</li>
-<li>Đã sửa điều hướng mục lục trong sách epub 3 có đường dẫn tương đối trong bản kê khai của chúng.</li>
+<li>Đã thêm hỗ trợ dấu trang! Bạn có thể có bao nhiêu dấu trang tùy thích trong nhiều tài liệu. Bạn có thể nhảy về phía trước và phía sau thông qua chúng bằng b và shift+b, đặt một cái bằng control+shift+b, và mở một hộp thoại để nhảy đến một dấu trang cụ thể bằng control+b.</li>
+<li>Đã thêm trình cài đặt bên cạnh tệp zip mang theo! Trình cài đặt sẽ cài đặt Paperback vào thư mục Program Files của bạn, và tự động thiết lập liên kết tệp cho bạn.</li>
+<li>Các tệp văn bản với BOM hiện sẽ được giải mã đúng cách, và BOM sẽ không còn được hiển thị ở đầu văn bản nữa.</li>
+<li>Đã thêm nhiều thông tin hơn vào thanh trạng thái. Nó sẽ hiển thị cho bạn dòng hiện tại, ký tự và phần trăm đọc của bạn.</li>
+<li>Nhận xét HTML, cũng như nội dung của các thẻ script và style, sẽ không còn được hiển thị trong đầu ra văn bản.</li>
+<li>Nếu chuyển một đường dẫn tương đối đến Paperback trên dòng lệnh, nó sẽ giải quyết nó một cách chính xác.</li>
+<li>Chuyển động Phần Trăm hiện được xử lý bởi hộp thoại dựa trên thanh trượt riêng của nó, có thể truy cập bằng control+shift+g.</li>
+<li>Các tài liệu không có tiêu đề hoặc tác giả được biết đến sẽ luôn có một mặc định.</li>
+<li>Logic lưu vị trí hiện thông minh hơn nhiều và chỉ nên ghi vào đĩa khi thực sự cần thiết.</li>
+<li>Tài liệu bạn tập trung khi đóng Paperback hiện được ghi nhớ trong các lần khởi động lại ứng dụng.</li>
+<li>Đầu vào vào các hộp thoại Đi đến Dòng và Đi đến Trang hiện sẽ được xử lý chặt chẽ hơn.</li>
+<li>Đã sửa lỗi điều hướng mục lục trong sách epub 3 có các đường dẫn tương đối trong các bộ lưu trữ của chúng.</li>
 </ul>
 <h3 id="phiên-bản-030">Phiên bản 0.3.0</h3>
 <ul>
-<li>Đã sửa mục lục trong sách epub có bản kê khai được mã hóa URL.</li>
-<li>Đã sửa điều hướng tiêu đề trong các tài liệu HTML chứa các ký tự Unicode đa byte.</li>
-<li>Đã sửa sử dụng CPU cao trong các tài liệu có tiêu đề dài do một quay trở lại trong wxWidgets.</li>
-<li>Đã sửa tải các tệp văn bản UTF-8.</li>
+<li>Đã sửa mục lục trong sách epub có manifest được mã hóa URL.</li>
+<li>Đã sửa điều hướng tiêu đề trong tài liệu HTML chứa các ký tự Unicode đa byte.</li>
+<li>Đã sửa mức sử dụng CPU cao trong các tài liệu có tiêu đề dài do một lỗi quay trở lại trong wxWidgets.</li>
+<li>Đã sửa việc tải các tệp văn bản UTF-8.</li>
 <li>Đã sửa các mục TOC lồng nhau trong sách Epub đặt con trỏ của bạn ở vị trí sai.</li>
-<li>Đã sửa một sự cố khi thoát ứng dụng trong một số trường hợp.</li>
-<li>Đã thêm hộp kiểm trong hộp thoại tùy chọn để bật hoặc tắt xuống dòng từ!</li>
-<li>Giờ đây có thể quyên góp cho sự phát triển của Paperback, thông qua mục quyên góp mới trong menu trợ giúp hoặc thông qua liên kết dự án tài trợ này ở dưới cùng của trang chính kho lưu trữ GitHub.</li>
+<li>Đã sửa sự cố khi thoát ứng dụng trong một số trường hợp nhất định.</li>
+<li>Đã thêm hộp kiểm trong hộp thoại Các tùy chọn để bật hoặc tắt Tự động ngắt dòng!</li>
+<li>Giờ đây có thể quyên góp cho sự phát triển của Paperback, thông qua mục quyên góp mới trong menu Trợ giúp hoặc thông qua liên kết tài trợ dự án này ở cuối trang chính kho GitHub.</li>
 <li>Các tài liệu Markdown giờ đây sẽ luôn có tiêu đề, và Paperback giờ đây sẽ có thể tải hầu như bất kỳ tệp Markdown nào.</li>
 <li>Các tài liệu PDF giờ đây sẽ luôn có tiêu đề, ngay cả khi siêu dữ liệu bị thiếu.</li>
-<li>Chuyển thư viện PDF sang thư viện được sử dụng trong Chromium, dẫn đến phân tích cú pháp PDF đáng tin cậy hơn nhiều trên toàn bộ.</li>
-<li>Bạn bây giờ chỉ có thể có một phiên bản Paperback chạy cùng một lúc. Chạy <code>paperback.exe</code> với tên tệp trong khi nó đã chạy sẽ mở tài liệu đó trong phiên bản đã chạy.</li>
-<li>Bây giờ bạn có thể nhấn xóa trên một tài liệu trong điều khiển tab để đóng nó.</li>
+<li>Chuyển đổi thư viện PDF sang thư viện được sử dụng trong Chromium, dẫn đến phân tích PDF đáng tin cậy hơn nhiều trên toàn bộ.</li>
+<li>Giờ đây bạn chỉ có thể chạy một phiên bản Paperback cùng một lúc. Chạy paperback.exe với tên tệp khi nó đã chạy sẽ mở tài liệu đó trong phiên bản đang chạy.</li>
+<li>Bây giờ bạn có thể nhấn phím xóa trên một tài liệu trong điều khiển tab để đóng nó.</li>
 </ul>
-<h3 id="phiên-bản-021">Phiên bản 0.2.1</h3>
+<h3 id="version-021">Version 0.2.1</h3>
 <ul>
-<li>Đã thêm tổng số trang vào nhãn trang trong hộp thoại đi tới trang.</li>
-<li>Cho phép tab từ nội dung tài liệu đến danh sách các tài liệu đã mở của bạn.</li>
-<li>Đã sửa các phím tắt tiêu đề đôi khi mở các tài liệu gần đây nếu bạn có đủ chúng.</li>
-<li>Paperback giờ đây sẽ loại bỏ các dấu gạch ngang mềm không cần thiết từ đầu ra văn bản.</li>
-<li>Đã sửa điều hướng tiêu đề đôi khi đặt bạn ở ký tự sai.</li>
+<li>Đã thêm tổng số trang vào nhãn trang trong hộp thoại Đi đến Trang.</li>
+<li>Cho phép sử dụng Tab từ nội dung tài liệu để truy cập danh sách các tài liệu đã mở.</li>
+<li>Đã sửa các phím tắt tiêu đề đôi khi mở các tài liệu gần đây nếu bạn có đủ số lượng.</li>
+<li>Paperback sẽ loại bỏ các dấu gạch nối mềm không cần thiết từ đầu ra văn bản.</li>
+<li>Đã sửa việc điều hướng tiêu đề đôi khi đặt bạn ở ký tự sai.</li>
 </ul>
 <h3 id="phiên-bản-020">Phiên bản 0.2.0</h3>
 <ul>
 <li>Đã thêm hỗ trợ tài liệu markdown!</li>
 <li>Đã thêm hỗ trợ tài liệu PDF, bao gồm khả năng điều hướng giữa các trang!</li>
-<li>Đã thêm các phím tắt để điều hướng theo tiêu đề trong nội dung HTML, bao gồm sách epub và tài liệu markdown. Các phím tắt này được thiết kế để hoạt động tương tự như một trình đọc màn hình.</li>
-<li>Đã sửa lỗi tải epub với tên tệp được mã hóa URL trong bản kê khai của chúng.</li>
-<li>Đã sửa lỗi tải sách epub 3 có XHTML được nhúng bên trong.</li>
-<li>Một thông báo sẽ được phát âm nếu tài liệu không hỗ trợ mục lục hoặc phần, thay vì các mục menu bị vô hiệu hóa.</li>
-<li>Đã thêm menu tài liệu gần đây! Hiện tại nó lưu trữ 10 tài liệu được mở gần đây nhất của bạn, và nhấn Enter trên một tài liệu sẽ mở nó để đọc.</li>
-<li>Viết lại hoàn toàn hộp thoại Tìm kiếm, làm cho nó dễ sử dụng hơn nhiều, đồng thời thêm lịch sử 25 tìm kiếm gần đây nhất của bạn và hỗ trợ biểu thức chính quy!</li>
-<li>Các tài liệu được mở trước đây hiện được ghi nhớ khi khởi động lại ứng dụng. Điều này có thể định cấu hình thông qua mục tùy chọn mới trong menu công cụ.</li>
-<li>Đã thêm <code>shift+f1</code> để mở tệp readme trực tiếp trong Paperback.</li>
+<li>Đã thêm các phím tắt để điều hướng theo tiêu đề trong nội dung HTML, bao gồm sách epub và tài liệu markdown. Các phím tắt này được thiết kế để hoạt động tương tự như trình đọc màn hình.</li>
+<li>Đã sửa tải các epubs có tên tệp được mã hóa URL trong bản kê khai của chúng.</li>
+<li>Đã sửa tải các sách epub 3 có XHTML được nhúng bên trong chúng.</li>
+<li>Một thông báo sẽ được đọc lên nếu tài liệu không hỗ trợ mục lục hoặc các phần, thay vì các mục menu bị vô hiệu hóa.</li>
+<li>Đã thêm menu tài liệu gần đây! Hiện tại nó lưu trữ 10 tài liệu được mở cuối cùng của bạn, và nhấn Enter trên một trong số chúng sẽ mở nó để đọc.</li>
+<li>Đã viết lại hoàn toàn hộp thoại Tìm kiếm, giúp sử dụng dễ dàng hơn nhiều, đồng thời thêm lịch sử 25 tìm kiếm cuối cùng và hỗ trợ biểu thức chính quy!</li>
+<li>Các tài liệu đã mở trước đây hiện được ghi nhớ khi khởi động lại ứng dụng. Điều này có thể cấu hình thông qua mục tùy chọn mới trong menu Công cụ.</li>
+<li>Đã thêm shift+f1 để mở readme trực tiếp trong chính Paperback.</li>
 </ul>
 <h3 id="phiên-bản-010">Phiên bản 0.1.0</h3>
 <ul>
-<li>Bản phát hành ban đầu.</li>
+<li>Phiên bản đầu tiên.</li>
 </ul>
 </main>
 <footer class="language-picker">

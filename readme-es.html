@@ -46,26 +46,35 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#requisitos-del-sistema">Requisitos del Sistema</a></li>
 <li><a href="#características">Características</a></li>
 <li><a href="#compatibilidad-con-lectores-de-pantalla">Compatibilidad con lectores de pantalla</a><ul>
-<li><a href="#jaws-y-pantallas-braille">JAWS y pantallas Braille</a></li>
-<li><a href="#jaws-y-los-mensajes-de-paperback">JAWS y los mensajes de Paperback</a></li>
+<li><a href="#jaws-and-braille-displays">JAWS and Braille Displays</a></li>
+<li><a href="#mensajes-de-jaws-y-paperback">Mensajes de JAWS y Paperback</a></li>
 </ul>
 </li>
-<li><a href="#tipos-de-archivo-actualmente-compatibles">Tipos de archivo actualmente compatibles</a></li>
+<li><a href="#tipos-de-archivo-compatibles-actualmente">Tipos de archivo compatibles actualmente</a></li>
+<li><a href="#escaneando-documentos">Escaneando documentos</a><ul>
+<li><a href="#elegir-un-escáner">Elegir un escáner</a></li>
+<li><a href="#escaneando-desde-el-plano">Escaneando desde el plano</a></li>
+<li><a href="#escaneando-desde-el-alimentador-automático-de-documentos">Escaneando desde el alimentador automático de documentos</a></li>
+<li><a href="#cuando-una-página-requiere-atención">Cuando una página requiere atención</a></li>
+<li><a href="#guardando-lo-que-escaneaste">Guardando lo que escaneaste</a></li>
+</ul>
+</li>
 <li><a href="#atajos-de-teclado">Atajos de teclado</a><ul>
 <li><a href="#menú-archivo">Menú Archivo</a></li>
 <li><a href="#menú-editar">Menú Editar</a></li>
-<li><a href="#menú-vista">Menú Vista</a></li>
+<li><a href="#vista">Vista</a></li>
 <li><a href="#menú-ir">Menú Ir</a></li>
-<li><a href="#menú-marcadores">Menú Marcadores</a></li>
+<li><a href="#marcadores">Marcadores</a></li>
 <li><a href="#menú-audio">Menú Audio</a></li>
 <li><a href="#menú-herramientas">Menú Herramientas</a></li>
 <li><a href="#menú-ayuda">Menú Ayuda</a></li>
-<li><a href="#teclas-adicionales-de-vista-de-documento">Teclas adicionales de vista de documento</a></li>
+<li><a href="#teclas-adicionales-para-la-vista-de-documento">Teclas adicionales para la vista de documento</a></li>
 </ul>
 </li>
+<li><a href="#scribe-para-documentos">Scribe para Documentos</a></li>
 <li><a href="#ios-y-android">iOS y Android</a><ul>
-<li><a href="#apertura-de-documentos">Apertura de documentos</a></li>
-<li><a href="#lectura-y-escucha">Lectura y escucha</a></li>
+<li><a href="#abriendo-documentos">Abriendo documentos</a></li>
+<li><a href="#leyendo-y-escuchando">Leyendo y escuchando</a></li>
 <li><a href="#la-barra-de-lectura">La barra de lectura</a></li>
 <li><a href="#marcapáginas-y-notas">Marcapáginas y notas</a></li>
 <li><a href="#más-opciones">Más opciones</a></li>
@@ -80,22 +89,22 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </li>
 <li><a href="#registro-de-cambios">Registro de cambios</a><ul>
 <li><a href="#versión-11">Versión 1.1</a><ul>
-<li><a href="#agregado">Agregado</a></li>
-<li><a href="#cambiado">Cambiado</a></li>
-<li><a href="#corregido">Corregido</a></li>
+<li><a href="#añadido">Añadido</a></li>
+<li><a href="#changed">Changed</a></li>
+<li><a href="#correcciones">Correcciones</a></li>
 </ul>
 </li>
 <li><a href="#versión-10">Versión 1.0</a><ul>
-<li><a href="#añadido">Añadido</a></li>
-<li><a href="#corregido-1">Corregido</a></li>
+<li><a href="#añadido-1">Añadido</a></li>
+<li><a href="#corregido">Corregido</a></li>
 <li><a href="#ios-y-android-3">iOS y Android</a></li>
 </ul>
 </li>
 <li><a href="#versión-092">Versión 0.9.2</a></li>
 <li><a href="#versión-091">Versión 0.9.1</a></li>
 <li><a href="#versión-090">Versión 0.9.0</a><ul>
-<li><a href="#agregado-1">Agregado</a></li>
-<li><a href="#corregido-2">Corregido</a></li>
+<li><a href="#añadido-2">Añadido</a></li>
+<li><a href="#corregido-1">Corregido</a></li>
 </ul>
 </li>
 <li><a href="#versión-085">Versión 0.8.5</a></li>
@@ -117,49 +126,51 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="introducción">Introducción</h2>
-<p>Paperback es un lector ligero, rápido y accesible para libros electrónicos, documentos y audiolibros, para todos, desde lectores ocasionales hasta usuarios avanzados. Está diseñado para accesibilidad con lectores de pantalla, velocidad rápida y una experiencia sin excesos.</p>
+<p>Paperback es un lector ligero, rápido y accesible para libros electrónicos, documentos y audiolibros, para todos, desde lectores ocasionales hasta usuarios avanzados. Está diseñado para la accesibilidad con lectores de pantalla, velocidad rápida y una experiencia libre de bloatware.</p>
 <h2 id="requisitos-del-sistema">Requisitos del Sistema</h2>
-<p>Paperback funciona en Windows 10/11, todas las versiones modernas de ARM macOS, Linux, iOS 17 y posteriores, y Android 7 y posteriores. Las aplicaciones iOS y Android están disponibles en la App Store y Google Play.</p>
+<p>Paperback se ejecuta en Windows 10/11, todas las versiones modernas de ARM macOS, Linux, iOS 17 y posteriores, y Android 7 y posteriores. Las aplicaciones de iOS y Android están disponibles en App Store y Google Play.</p>
 <h2 id="características">Características</h2>
 <ul>
-<li>Completamente independiente, sin requerir que instales software en tu computadora para comenzar a leer.</li>
+<li>Completamente independiente, sin requerir que instale ningún software en su ordenador para comenzar a leer.</li>
 <li>Increíblemente rápido, incluso en hardware antiguo.</li>
-<li>Interfaz simple con pestañas, que te permite abrir tantos documentos como desees lado a lado.</li>
-<li>Guarda tu posición exacta de lectura en cada documento que abres.</li>
-<li>Opcionalmente recuerda qué documentos tenías abiertos cuando cerraste el programa y los restaura al siguiente inicio.</li>
+<li>Interfaz con pestañas sencilla, que le permite abrir tantos documentos como desee uno al lado del otro.</li>
+<li>Guarda su posición exacta de lectura en cada documento que abre.</li>
+<li>Opcionalmente recuerda qué documentos tenía abiertos cuando cerró el programa y los restaura en el siguiente lanzamiento.</li>
 <li>Incluye funcionalidad de navegación similar a la que se encuentra en el modo de navegación web de muchos lectores de pantalla para navegar rápida y fácilmente por los documentos.</li>
-<li>Incluye un diálogo de búsqueda robusto, con características como historial y soporte de expresiones regulares.</li>
-<li>Puede ejecutarse completamente de forma portátil o instalarse con asociaciones de archivo configuradas automáticamente.</li>
-<li>Admite una gran variedad de formatos de archivo comunes.</li>
+<li>Incluye un robusto diálogo de búsqueda, con características como historial y soporte de expresiones regulares.</li>
+<li>Puede ejecutarse completamente de forma portátil o instalarse con las asociaciones de archivo configuradas automáticamente.</li>
+<li>Admite una amplia variedad de formatos de archivo comunes.</li>
 <li>Reproduce audiolibros, con velocidad ajustable y marcadores que recuerdan el tiempo exacto.</li>
-<li>Lee páginas PDF escaneadas con el OCR integrado en Windows y macOS, o con Tesseract en Linux.</li>
-<li>Marcadores y notas, para que puedas marcar tu lugar y volver a él.</li>
-<li>Cada atajo de teclado puede ser personalizado.</li>
-<li>Abre documentos directamente desde enlaces http y https, y los descarga nuevamente cuando los reabre o presiona <code>F5</code>, manteniendo tu posición de lectura y marcadores. Al restaurar los documentos que tenías abiertos, descarga nuevamente los de enlaces que eran de 2 MB o menores.</li>
-<li>Viene con <code>pb</code>, una herramienta de línea de comandos que convierte cualquier documento compatible a HTML, Markdown o texto plano. Acepta tantos documentos como le proporciones, expande <code>*.pdf</code> y similares por sí sola para que el mismo comando funcione en Windows, y puede escribir un archivo por documento en una carpeta, convirtiendo varios a la vez (<code>--jobs</code> establece cuántos). También puede leer una lista de documentos de un archivo o desde stdin con <code>--files-from</code>, y convertir documentos directamente desde enlaces http y https.</li>
+<li>Lee páginas PDF escaneadas con OCR integrado en Windows y macOS, o con Tesseract en Linux.</li>
+<li>Escanea documentos en papel desde un escáner de alimentación automática o de cristal, diciendo cada paso en voz alta, y los lee con OCR.</li>
+<li>Marcapáginas y notas, para que pueda marcar su lugar y volver a él.</li>
+<li>Todos los atajos de teclado se pueden cambiar.</li>
+<li>Abre documentos directamente desde enlaces http y https, y los descarga de nuevo cuando los reabre o presiona <code>F5</code>, conservando su posición de lectura y marcadores. Cuando restaura los documentos que tenía abiertos, descarga de nuevo los que provenían de enlaces que eran de 2 MB o menores.</li>
+<li>Viene con <code>pb</code>, una herramienta de línea de comandos que convierte cualquier documento admitido a HTML, Markdown o texto sin formato. Toma tantos documentos como le proporcione, expande <code>*.pdf</code> y similares por sí mismo para que el mismo comando funcione en Windows, y puede escribir un archivo por documento en una carpeta, convirtiendo varios a la vez (<code>--jobs</code> establece cuántos). También puede leer una lista de documentos de un archivo o de stdin con <code>--files-from</code>, y convertir documentos directamente desde enlaces http y https.</li>
+<li>Convierte documentos con Scribe para Documentos, el servicio de accesibilidad de Pneuma Solutions, en Windows y macOS, y lee el resultado a medida que llega.</li>
 </ul>
 <h2 id="compatibilidad-con-lectores-de-pantalla">Compatibilidad con lectores de pantalla</h2>
 <p>Paperback funciona bien con todos los lectores de pantalla principales. Sin embargo, hay dos problemas conocidos para los usuarios de JAWS.</p>
-<h3 id="jaws-y-pantallas-braille">JAWS y pantallas Braille</h3>
-<p>Si usa JAWS con una pantalla Braille, es posible que encuentre que los párrafos largos se truncan al desplazarse hacia adelante con las teclas de navegación de su pantalla. El comando de lectura del párrafo actual también se ve afectado. Este es un error en el manejo de JAWS del control de texto RICHEDIT50W, no algo en Paperback en sí, y uno que tardó bastante tiempo en encontrar una solución dado el entusiasmo de Vispero por responder a problemas con software de código abierto.</p>
-<p>La solución alternativa, finalmente presentada a través del grupo de discusión de JAWS después de meses de espera, es editar <code>paperback.jcf</code> y establecer “Braille Presentation and Panning” en “Always use DOM if available”. También querrá habilitar “Pan Text by Paragraph”, de lo contrario su pantalla permanecerá en el párrafo activo en lugar de avanzar. Con ambas configuraciones implementadas, el desplazamiento debería funcionar correctamente.</p>
-<h3 id="jaws-y-los-mensajes-de-paperback">JAWS y los mensajes de Paperback</h3>
-<p>Paperback dice cosas como “No pages.” o “This document has no audio.” como notificaciones de accesibilidad, lo que permite que un lector de pantalla las hable sobre lo que esté diciendo. JAWS solo actúa sobre ellas cuando “Enable accessible notification events” está activado para la aplicación, y en algunas máquinas no lo está.</p>
-<p>Si JAWS no dice nada cuando presiona una tecla que debería reportar algo, abra Settings Center con Paperback en primer plano (<code>Insert+6</code>), busque “notification” y marque “Enable accessible notification events”. Esto escribe la configuración en <code>paperback.jcf</code>, por lo que se aplica solo a Paperback.</p>
-<h2 id="tipos-de-archivo-actualmente-compatibles">Tipos de archivo actualmente compatibles</h2>
+<h3 id="jaws-and-braille-displays">JAWS and Braille Displays</h3>
+<p>If you use JAWS with a Braille display, you may find that long párrafos are truncated when panning forward with your display’s navigation keys. The read current paragraph command is also affected. This is a bug in JAWS’s handling of the RICHEDIT50W text control, not something in Paperback itself, and one that took quite a while to surface a fix for given Vispero’s enthusiasm for responding to issues with open source software.</p>
+<p>The workaround, eventually surfaced through the JAWS discussion group after months of waiting, is to edit <code>paperback.jcf</code> and set “Braille Presentation and Panning” to “Always use DOM if available”. You’ll also want to enable “Pan Text by Paragraph”, otherwise your display will stay on the active paragraph rather than advancing. With both settings in place, panning should work correctly.</p>
+<h3 id="mensajes-de-jaws-y-paperback">Mensajes de JAWS y Paperback</h3>
+<p>Paperback dice cosas como “Sin páginas.” o “Este documento no tiene audio.” como notificaciones de accesibilidad, que es lo que permite a un lector de pantalla pronunciarlas sobre lo que está diciendo. JAWS solo actúa sobre ellas cuando “Enable accessible notification events” está activado para la aplicación, y en algunas máquinas no lo está.</p>
+<p>Si JAWS no dice nada cuando presionas una tecla que debería informar algo, abre Centro de Configuración con Paperback en primer plano (<code>Insert+6</code>), Buscar por “notification”, y marca “Enable accessible notification events”. Eso escribe la configuración en <code>paperback.jcf</code>, por lo que se aplica solo a Paperback.</p>
+<h2 id="tipos-de-archivo-compatibles-actualmente">Tipos de archivo compatibles actualmente</h2>
 <p>Paperback admite los siguientes formatos y extensiones:</p>
 <ul>
-<li>Libros braille BARD de la Biblioteca Nacional de Servicios, leídos como un libro de todos sus volúmenes, retrotranducidos con el código braille nombrado en su paquete (el <code>.zip</code> que descarga BARD, o su <code>.bopf</code> una vez descomprimido)</li>
-<li>Archivos Braille Listo y libros Portable Embosser Format, retrotranducidos a impresión con la tabla braille que elijas (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Libros braille BARD de la National Library Service, leídos como un libro de todos sus volúmenes, retrotransducidos con el código braille nombrado en su paquete (el <code>.zip</code> de BARD descargado, o su <code>.bopf</code> una vez descomprimido)</li>
+<li>Archivos Braille Listos y libros de Portable Embosser Format, retrotransducidos a impresión con la tabla braille que elijas (<code>.brf</code>, <code>.pef</code>)</li>
 <li>Archivos de cómics (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Archivos de ayuda CHM (<code>.chm</code>)</li>
 <li>Libros DAISY (<code>.opf</code>, <code>.zip</code>)</li>
-<li>Libros eBraille, leídos en impresión cuando los incluyen, y de lo contrario retrotranducidos con el código braille que nombran (<code>.ebrl</code>, o el <code>.opf</code> de uno que no esté comprimido)</li>
+<li>Libros eBraille, leídos en impresión cuando la incluyen, y de lo contrario retrotransducidos con el código braille que nombran (<code>.ebrl</code>, o el <code>.opf</code> de uno que no esté comprimido)</li>
 <li>Libros EPUB (<code>.epub</code>, o el <code>.opf</code> de uno que no esté comprimido)</li>
-<li>Libros electrónicos FB2 (<code>.fb2</code>)</li>
-<li>Manuales GNU Información (<code>.info</code>, comprimidos o no, y manuales divididos abiertos desde cualquiera de sus partes)</li>
+<li>Libros FB2 (<code>.fb2</code>)</li>
+<li>Manuales GNU Info (<code>.info</code>, comprimidos o no, y manuales divididos abiertos desde cualquiera de sus partes)</li>
 <li>Documentos HTML (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
-<li>Páginas de manual, tanto <code>man</code> como BSD <code>mdoc</code> (<code>.1</code> a <code>.9</code>, <code>.man</code>, <code>.roff</code> y sus formas comprimidas)</li>
+<li>Páginas de manual, tanto <code>man</code> como BSD <code>mdoc</code> (<code>.1</code> a <code>.9</code>, <code>.man</code>, <code>.roff</code>, y las formas comprimidas de cada una)</li>
 <li>Documentos Markdown (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Documentos Microsoft Word (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
 <li>Audiolibros M4B (<code>.m4b</code>)</li>
@@ -167,71 +178,105 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Audiolibros MP3 (<code>.mp3</code>)</li>
 <li>Presentaciones OpenDocument (<code>.odp</code>, <code>.fodp</code>)</li>
 <li>Archivos de texto OpenDocument (<code>.odt</code>, <code>.fodt</code>)</li>
-<li>Archivos de ayuda y libros OS/2, con sus imágenes (<code>.inf</code>, <code>.hlp</code>)</li>
+<li>Archivos y libros de ayuda OS/2, con sus imágenes (<code>.inf</code>, <code>.hlp</code>)</li>
 <li>Documentos PDF (<code>.pdf</code>)</li>
-<li>Archivos de ayuda Qt, la documentación que leen Qt Assistant y Qt Creator, como la propia de Qt y CMake (<code>.qch</code>)</li>
+<li>Archivos de ayuda Qt, la documentación que leen Qt Assistant y Qt Creator, como la del propio Qt y CMake (<code>.qch</code>)</li>
 <li>Libros QRead, las copias que QRead guardó de cada libro que abrió (<code>.qrd</code>)</li>
 <li>Presentaciones PowerPoint (<code>.pptx</code>, <code>.pptm</code>, <code>.ppt</code>)</li>
-<li>Archivos RAR de libros, que se abren como lo hace un zip, con una lista para elegir cuando contienen varios (<code>.rar</code>)</li>
+<li>Archivos RAR de libros, que se abren como lo hace un zip, con una lista para elegir cuando uno contiene varios (<code>.rar</code>)</li>
 <li>Documentos reStructuredText (<code>.rst</code>, <code>.rest</code>)</li>
 <li>Documentos RTF (<code>.rtf</code>)</li>
 <li>Documentos Windows Write (<code>.wri</code>)</li>
 <li>Archivos WinHelp (<code>.hlp</code>)</li>
 <li>Documentos XPS y OpenXPS (<code>.xps</code>, <code>.oxps</code>)</li>
-<li>Archivos de texto sin formato y registros (<code>.txt</code>, <code>.log</code>)</li>
+<li>Archivos de texto plano y registros (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
+<h2 id="escaneando-documentos">Escaneando documentos</h2>
+<p>Archivo &gt; Escanear documento escanea papel con tu escáner y lo abre como un documento que puedes leer, buscar y exportar. Paperback utiliza la compatibilidad de escaneo integrada en tu sistema: Windows Image Acquisition en Windows, Image Capture en macOS y SANE en Linux. Los escáneres de red que funcionan con la aplicación de escaneo integrada de tu sistema también funcionan aquí, sin necesidad de controladores adicionales. Nunca aparece una ventana de escáner: Paperback describe cada paso en su lugar.</p>
+<h3 id="elegir-un-escáner">Elegir un escáner</h3>
+<p>La primera vez, Paperback busca escáneres, lo que puede tardar unos segundos, y los lista. Después usa el escáner que usaste la última vez, así que escanear es un elemento de menú y una pulsación de Enter. Para usar un escáner diferente, elige Buscar otros escáneres en el diálogo Escanear documento.</p>
+<p>En el diálogo Escanear documento eliges:</p>
+<ul>
+<li>Origen: Plano (el vidrio), Alimentador de documentos, un lado, o Alimentador de documentos, ambos lados. Solo se listan los orígenes que tiene tu escáner.</li>
+<li>Color: Escala de grises, el predeterminado, o Color. OCR lee tanto escala de grises como color, y las páginas en escala de grises ocupan un tercio del tamaño.</li>
+<li>Resolución: 300 DPI de forma predeterminada, que es con lo que OCR funciona mejor. No todos los escáneres ofrecen todas las resoluciones; si el tuyo no lo hace, Paperback te lo indicará.</li>
+<li>Omitir páginas en blanco, para el alimentador de documentos. Está desactivado a menos que lo actives. Ver más abajo.</li>
+</ul>
+<p>Paperback recuerda estas configuraciones para cada escáner por separado.</p>
+<h3 id="escaneando-desde-el-plano">Escaneando desde el plano</h3>
+<p>Coloca una página boca abajo sobre el cristal y elige Escanear. Paperback la escanea, la lee con OCR, abre el documento y te dice el número de página y cuántas palabras encontró, por ejemplo “Página 1: 245 palabras.” Para idiomas escritos sin espacios entre palabras, como el chino, el japonés o el tailandés, cuenta caracteres en su lugar. Luego coloca la siguiente página sobre el cristal y presiona Enter para escanearla, o presiona Escape para terminar. Cuando termines, se te lleva al documento, en la primera página.</p>
+<h3 id="escaneando-desde-el-alimentador-automático-de-documentos">Escaneando desde el alimentador automático de documentos</h3>
+<p>Cargue las páginas y seleccione Escanear. Paperback las escanea todas, anuncia la primera página mientras se lee su texto y luego dice cuántas páginas tiene cada pocos segundos, para que la síntesis de voz no se quede atrás del alimentador. Todas las páginas se conservan; una sin nada en ella se anota como vacía, ya que podría estar boca abajo. Cuando el alimentador está vacío le dice cuántas páginas escaneó, seguido de cualquier cosa que haya notado sobre páginas particulares (giradas, vacías, no alineadas). Para escanear más páginas en el mismo documento, cárguelas y presione Intro; presione Escape para terminar. Si presiona Escape mientras el alimentador aún está escaneando, Paperback pregunta antes de detenerlo.</p>
+<p>Alimentador de documentos, ambos lados, escanea el frente y el reverso de cada hoja y conserva ambos.</p>
+<p>Si marca Omitir páginas en blanco, Paperback deja fuera las páginas o lados en blanco, de modo que un montón impreso en un lado aparece solo como sus páginas impresas, y con ambos lados, de la manera que lo cargó. Una página cuenta como en blanco si no tiene tinta en ella, o si su única tinta es transparencia del otro lado del papel delgado. Una página con tinta que OCR no puede leer, como una foto, escritura a mano, una tabla de figuras o un idioma para el que OCR no está configurado, se conserva y se anota como sin texto encontrado. La opción está desactivada de forma predeterminada, ya que una página con solo una firma tenue podría seguir viéndose en blanco. Con ella activada, al final Paperback resume, por ejemplo “5 hojas, 7 páginas, 3 lados en blanco omitidos.” Si varias páginas seguidas tienen tinta pero sin texto legible, Paperback menciona que el idioma de OCR podría no coincidir con el documento.</p>
+<p>El documento se abre después de que se haya leído la primera página, y las páginas posteriores aparecen en él a medida que se leen, para que pueda ver lo que hay mientras se escanean las demás. Mientras la ventana Escaneando está abierta, el documento se pone al día cada segundo aproximadamente; después de cerrarla, las páginas que aún se están leyendo se agregan una vez que todas estén terminadas, para que el texto bajo su cursor no cambie mientras lee, y Paperback le dice el recuento final de páginas entonces. Hasta ese momento no puede guardar ni cerrar el escaneo, y salir pregunta primero, ya que las últimas páginas se perderían.</p>
+<p>Si una página no se puede guardar, por ejemplo porque el disco está lleno, Paperback detiene el escaneo y lo dice; las páginas anteriores están seguras.</p>
+<h3 id="cuando-una-página-requiere-atención">Cuando una página requiere atención</h3>
+<p>Paperback te indica, en palabras claras, cuando algo en una página se ve mal:</p>
+<ul>
+<li>Una página boca abajo o de lado se gira automáticamente hacia arriba, y Paperback lo comunica brevemente, por ejemplo “Página 3 estaba boca abajo; corregida.” No necesitas hacer nada.</li>
+<li>Una página vacía es generalmente una colocada boca abajo. En el Plano, Paperback se detiene y pregunta: voltea la página y elige Escanear de nuevo, u elige Omitir para dejarla fuera. Del alimentador automático, una página vacía se conserva y se anuncia como si se viera vacía, a menos que Omitir páginas en blanco esté activado, en cuyo caso se deja fuera y se cuenta.</li>
+<li>Muy poco texto, o texto que toca el borde del escaneo, puede significar que la página no está alineada. Paperback lo comunica pero no se detiene: en el Plano, aparece un botón Escanear de nuevo junto a Página Siguiente. Endereza la página y elige Escanear de nuevo para escanearla de nuevo en su lugar, o simplemente presiona Enter para ir a la siguiente página. Del alimentador automático te indica qué página fue.</li>
+</ul>
+<h3 id="guardando-lo-que-escaneaste">Guardando lo que escaneaste</h3>
+<p>Un escaneo nuevo es un trabajo en progreso, guardado en la carpeta <code>scans</code> en la carpeta de configuración de Paperback hasta que lo guardes. Para conservarlo, elige Archivo &gt; Guardar escaneo como y selecciona dónde irá. Se guarda como un archivo de cómic (<code>.cbz</code>) de las imágenes de página, que Paperback y otros lectores de cómics abren. El texto que Paperback leyó se almacena dentro del archivo, junto a cada página, por lo que reabrirlo, incluso en otra computadora, no ejecuta OCR de nuevo; otros lectores de cómics simplemente lo ignoran. Después de guardar, la copia guardada es la que está abierta en Paperback.</p>
+<p>Cuando cierras un escaneo que no has guardado, Paperback te pregunta si deseas guardarlo primero. Si eliges No guardar, el escaneo se elimina.</p>
+<p>Paperback nunca elimina un escaneo que no hayas elegido eliminar. Un escaneo aún abierto cuando cierras la aplicación vuelve la próxima vez si Paperback está configurado para reabrir tus documentos. De lo contrario, o si no se reabrió, Paperback te dice al iniciar cuántos escaneos sin guardar encontró de la última vez y te ofrece abrirlos: elige Abrir, Eliminar (que te pide que confirmes), o Guardar para después para que se te pregunte de nuevo la próxima vez. Si Paperback se cerró inesperadamente mientras añadía una página, el escaneo se repara al siguiente inicio: cada página que estaba completa se conserva, y Paperback te lo comunica.</p>
+<p>Para guardar solo el texto, usa Archivo &gt; Exportar a Texto Plano o Exportar a Markdown. Para leer una página de nuevo, usa Reconocer página actual (<code>Ctrl+Shift+R</code>).</p>
+<p>En Linux, escanear requiere SANE: instala <code>sane-utils</code> y <code>sane-airscan</code> para escáneres de red desde tu gestor de paquetes. Si SANE no está instalado, Paperback te lo comunica.</p>
 <h2 id="atajos-de-teclado">Atajos de teclado</h2>
-<p>Paperback está diseñado para usar el teclado como elemento principal. Aquí están los atajos actuales.</p>
-<p>Los atajos que aparecen a continuación son para Windows. Donde macOS difiere, el equivalente se indica entre paréntesis — principalmente porque <code>Ctrl+G</code>, <code>Ctrl+W</code> y <code>Alt+Left</code>/<code>Alt+Right</code> ya están reservados por otras convenciones del sistema o de la aplicación en esa plataforma.</p>
-<p>Los atajos de puntuación se nombran según las teclas de un teclado estadounidense. En otra distribución, presiona la tecla en el mismo lugar, sea cual sea su etiqueta: en un teclado húngaro, la tecla etiquetada como <code>é</code> funciona como <code>;</code> y la etiquetada como <code>á</code> como <code>'</code>, así que <code>Ctrl+'</code> significa Ctrl y la tecla <code>á</code>. Los menús aún muestran los nombres estadounidenses. En macOS, los menús muestran las teclas que usa tu propia distribución en su lugar.</p>
+<p>Paperback está diseñado para su uso primero por teclado. Aquí se encuentran los atajos actuales.</p>
+<p>Los atajos siguientes son para Windows. Donde macOS difiere, el equivalente se indica entre paréntesis — principalmente porque Ctrl+G, Ctrl+W, y Alt+Left/Right ya están reclamados por otras convenciones del sistema u otras aplicaciones en esa plataforma.</p>
+<p>Los atajos de puntuación se nombran según las teclas de un teclado estadounidense. En otro diseño, presiona la tecla en el mismo lugar, sea cual sea su etiqueta: en un teclado húngaro, la tecla etiquetada <code>é</code> funciona como <code>;</code> y la etiquetada <code>á</code> como <code>'</code>, así que <code>Ctrl+'</code> significa Ctrl y la tecla <code>á</code>. Los menús aún muestran los nombres estadounidenses. En macOS, los menús muestran las teclas que tu propio diseño utiliza en su lugar.</p>
 <h3 id="menú-archivo">Menú Archivo</h3>
 <ul>
-<li><code>Ctrl+O</code>: Abre un documento.</li>
-<li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Abre un documento desde un enlace web.</li>
-<li><code>Ctrl+F4</code> (macOS: <code>Cmd+W</code>): Cierra el documento actual.</li>
-<li><code>Ctrl+Shift+F4</code> (macOS: <code>Cmd+Shift+W</code>): Cierra todos los documentos abiertos.</li>
-<li><code>Ctrl+Shift+T</code>: Reabre el último documento cerrado.</li>
-<li><code>Ctrl+R</code>: Muestra el diálogo “Todos los documentos” (desde Documentos recientes).</li>
-<li><code>Ctrl+Shift+C</code>: Abre la carpeta contenedora.</li>
-<li><code>Ctrl+Shift+E</code>: Exporta datos del documento (<code>.paperback</code>).</li>
-<li><code>Ctrl+Alt+E</code>: Exporta marcadores y notas como archivo de texto legible o HTML.</li>
-<li><code>Ctrl+Shift+I</code>: Importa datos del documento (<code>.paperback</code>).</li>
-<li><code>Ctrl+E</code>: Exporta el documento actual a texto sin formato.</li>
-<li><code>Ctrl+Q</code>: Sale (solo en Windows; en macOS está en el menú de la aplicación).</li>
+<li><code>Ctrl+O</code>: Abrir un documento.</li>
+<li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Abrir un documento desde un enlace web.</li>
+<li>Escanear documento y Guardar escaneo como no tienen atajos propios; puedes asignarles uno en Personalizar atajos de teclado.</li>
+<li><code>Ctrl+F4</code> (macOS: <code>Cmd+W</code>): Cerrar el documento actual.</li>
+<li><code>Ctrl+Shift+F4</code> (macOS: <code>Cmd+Shift+W</code>): Cerrar todos los documentos abiertos.</li>
+<li><code>Ctrl+Shift+T</code>: Reabrir el último documento cerrado.</li>
+<li><code>Ctrl+R</code>: Mostrar el diálogo “Todos los documentos” (desde Documentos recientes).</li>
+<li><code>Ctrl+Shift+C</code>: Abrir carpeta contenedora.</li>
+<li><code>Ctrl+Shift+E</code>: Exportar datos de documentos (<code>.paperback</code>).</li>
+<li><code>Ctrl+Alt+E</code>: Exportar marcadores y notas como un archivo de texto legible o HTML.</li>
+<li><code>Ctrl+Shift+I</code>: Importar datos de documentos (<code>.paperback</code>).</li>
+<li><code>Ctrl+E</code>: Exportar el documento actual a texto plano.</li>
+<li><code>Ctrl+Q</code>: Salir (solo Windows; en macOS está en el menú de la app).</li>
 </ul>
 <h3 id="menú-editar">Menú Editar</h3>
 <ul>
-<li><code>Ctrl+F</code>: Muestra el diálogo Buscar.</li>
-<li><code>F3</code> (macOS: <code>Cmd+G</code>): Busca el siguiente.</li>
-<li><code>Shift+F3</code> (macOS: <code>Cmd+Shift+G</code>): Busca el anterior.</li>
-<li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Marca el inicio de una selección, para que todo desde aquí hasta donde llegues pueda copiarse de una sola vez.</li>
+<li><code>Ctrl+F</code>: Mostrar el diálogo Buscar.</li>
+<li><code>F3</code> (macOS: <code>Cmd+G</code>): Buscar siguiente.</li>
+<li><code>Shift+F3</code> (macOS: <code>Cmd+Shift+G</code>): Buscar anterior.</li>
+<li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Marca el inicio de una selección, de modo que todo desde aquí hasta donde llegues pueda copiarse de una vez.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Copia todo desde el inicio marcado de la selección hasta la posición actual.</li>
-<li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Salta al inicio marcado de la selección, dejando la marca en su lugar.</li>
+<li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Vuelve al inicio marcado de la selección, dejando la marca en su lugar.</li>
 </ul>
-<h3 id="menú-vista">Menú Vista</h3>
+<h3 id="vista">Vista</h3>
 <ul>
-<li><code>F5</code>: Vuelve a leer el documento actual desde el disco, o lo descarga de nuevo si se abrió desde un enlace. Funciona tanto si “Recargar automáticamente documentos modificados” está activado en Configuración como si no.</li>
-<li><code>Ctrl+Alt+W</code>: Alterna el ajuste de palabras.</li>
-<li><code>F11</code> (macOS: <code>Control+Cmd+F</code>, es decir, Control+Comando+F): Alterna pantalla completa.</li>
+<li><code>F5</code>: Vuelve a leer el documento actual desde el disco, o lo descarga de nuevo si se abrió desde un enlace. Funciona tanto si “Automatically reload changed documents” está activado como si no en Configuración.</li>
+<li><code>Ctrl+Alt+W</code>: Alterna el ajuste de línea.</li>
+<li><code>F11</code> (macOS: <code>Control+Cmd+F</code>, es decir, Control+Command+F): Activar/desactivar pantalla completa.</li>
 <li><code>Ctrl+Shift+V</code>: Abre el contenido actual en Vista web.</li>
-<li><code>Ctrl+U</code>: Ve la fuente del documento en una pestaña nueva.</li>
+<li><code>Ctrl+U</code>: Ver el origen del documento en una pestaña nueva.</li>
 </ul>
 <h3 id="menú-ir">Menú Ir</h3>
 <ul>
-<li><code>Ctrl+T</code>: Muestra la tabla de contenidos.</li>
-<li><code>F7</code>: Muestra la lista de elementos.</li>
+<li><code>Ctrl+T</code>: Mostrar tabla de contenidos.</li>
+<li><code>F7</code>: Mostrar lista de elementos.</li>
 <li><code>Ctrl+G</code> (macOS: <code>Cmd+L</code>): Ir a la línea.</li>
 <li><code>Ctrl+Shift+G</code> (macOS: <code>Cmd+Shift+L</code>): Ir al porcentaje.</li>
-<li><code>Ctrl+P</code>: Ir a la página (cuando lo admita el documento actual).</li>
-<li><code>=</code>: Anuncia tu porcentaje de lectura actual y página, p. ej. “15%, página 30”. La página se omite para documentos sin números de página. En un audiolibro, tu avance y la duración del libro vienen después, p. ej. “15%, 1:02:03 de 10:30:00”.</li>
-<li><code>Alt+Left</code> (macOS: <code>Cmd+[</code>): Retrocede en el historial de navegación.</li>
-<li><code>Alt+Right</code> (macOS: <code>Cmd+]</code>): Avanza en el historial de navegación.</li>
+<li><code>Ctrl+P</code>: Ir a la página (cuando sea compatible con el documento actual).</li>
+<li><code>=</code>: Anuncia tu porcentaje de lectura actual y página, por ejemplo, “15%, página 30”. La página se omite para documentos que no tienen números de página. En un audiolibro, después viene cuánto tiempo llevas y cuánto dura en total, por ejemplo, “15%, 1:02:03 de 10:30:00”.</li>
+<li><code>Alt+Left</code> (macOS: <code>Cmd+[</code>): Ir atrás en el historial de navegación.</li>
+<li><code>Alt+Right</code> (macOS: <code>Cmd+]</code>): Ir adelante en el historial de navegación.</li>
 <li><code>[</code>: Sección anterior.</li>
 <li><code>]</code>: Sección siguiente.</li>
 <li><code>Shift+H</code>: Encabezado anterior.</li>
 <li><code>H</code>: Encabezado siguiente.</li>
-<li><code>Shift+1</code> a <code>Shift+6</code>: Encabezado anterior del nivel 1-6.</li>
-<li><code>1</code> a <code>6</code>: Encabezado siguiente del nivel 1-6.</li>
+<li><code>Shift+1</code> a <code>Shift+6</code>: Encabezado anterior de nivel 1-6.</li>
+<li><code>1</code> a <code>6</code>: Encabezado siguiente de nivel 1-6.</li>
 <li><code>Shift+P</code>: Página anterior.</li>
 <li><code>P</code>: Página siguiente.</li>
 <li><code>Shift+K</code>: Enlace anterior.</li>
@@ -253,123 +298,132 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Shift+,</code>: Ir al inicio del contenedor actual (lista o tabla).</li>
 <li><code>,</code>: Ir más allá del final del contenedor actual (lista o tabla).</li>
 </ul>
-<h3 id="menú-marcadores">Menú Marcadores</h3>
+<h3 id="marcadores">Marcadores</h3>
 <ul>
-<li><code>Ctrl+Shift+B</code>: Alterna el marcador en la selección/cursor actual.</li>
-<li><code>Ctrl+Shift+N</code>: Añade o edita una nota de marcador en la selección/cursor actual.</li>
+<li><code>Ctrl+Shift+B</code>: Activar/desactivar marcador en la selección/cursor actual.</li>
+<li><code>Ctrl+Shift+N</code>: Añadir o editar nota de marcador en la selección/cursor actual.</li>
 <li><code>Shift+B</code>: Marcador anterior.</li>
 <li><code>B</code>: Marcador siguiente.</li>
 <li><code>Shift+N</code>: Nota anterior.</li>
 <li><code>N</code>: Nota siguiente.</li>
-<li><code>Ctrl+Shift+W</code> (macOS: <code>Control+Shift+W</code>, es decir, la tecla Control física en lugar de Cmd): Ve el texto de nota en la posición actual.</li>
-<li><code>Ctrl+B</code>: Salta a todos los marcadores y notas.</li>
-<li><code>Ctrl+Alt+B</code>: Salta solo a marcadores.</li>
-<li><code>Ctrl+Alt+M</code>: Salta solo a notas.</li>
-<li><code>/</code>: Establece tu marcador temporal.</li>
-<li><code>\</code>: Salta a tu marcador temporal.</li>
+<li><code>Ctrl+Shift+W</code> (macOS: <code>Control+Shift+W</code>, es decir, la tecla Control física en lugar de Cmd): Ver texto de nota en la posición actual.</li>
+<li><code>Ctrl+B</code>: Ir a todos los marcadores y notas.</li>
+<li><code>Ctrl+Alt+B</code>: Ir solo a marcadores.</li>
+<li><code>Ctrl+Alt+M</code>: Ir solo a notas.</li>
+<li><code>/</code>: Establecer el marcador temporal.</li>
+<li><code>\</code>: Ir al marcador temporal.</li>
 </ul>
 <h3 id="menú-audio">Menú Audio</h3>
 <ul>
-<li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, es decir, la tecla Control física, ya que <code>Cmd+Space</code> abre Spotlight): Reproduce/pausa la narración de audio.</li>
-<li><code>Ctrl+J</code>: Ir a un momento en la grabación. Escríbelo como <code>1:23:45</code>, <code>23:45</code> o <code>45</code> segundos, o pon <code>+</code> o <code>-</code> delante para moverte desde donde estés, p. ej. <code>+5:00</code>. El diálogo muestra tu avance y la duración del libro.</li>
-<li><code>Shift+=</code>: Di cuánto llevas de este capítulo y cuánto te queda, p. ej. “Capítulo 3, 4:10 de 12:00, 7:50 restante”. En un libro sin audio grabado, el porcentaje del capítulo y las palabras que quedan en él, p. ej. “Capítulo 3, 42%, 1850 palabras restantes”.</li>
-<li><code>'</code>: Busca hacia adelante en la narración de audio.</li>
-<li><code>;</code>: Busca hacia atrás en la narración de audio.</li>
-<li><code>Shift+'</code>: Aumenta la cantidad de búsqueda de audio.</li>
-<li><code>Shift+;</code>: Reduce la cantidad de búsqueda de audio.</li>
-<li><code>Ctrl+Shift+.</code>: Acelera la narración de audio.</li>
-<li><code>Ctrl+Shift+,</code>: Ralentiza la narración de audio.</li>
-<li><code>Ctrl+'</code>: Aumenta el volumen de la narración de audio.</li>
-<li><code>Ctrl+;</code>: Reduce el volumen de la narración de audio.</li>
+<li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, es decir, la tecla Control física, ya que Cmd+Space abre Spotlight): Reproducir/pausar narración de audio.</li>
+<li><code>Ctrl+J</code>: Ir a un tiempo en la grabación. Escríbelo como <code>1:23:45</code>, <code>23:45</code> o <code>45</code> segundos, o pon <code>+</code> o <code>-</code> al frente para moverte desde donde estás, p. ej. <code>+5:00</code>. El diálogo muestra qué tan lejos estás y cuánto dura el libro.</li>
+<li><code>Shift+=</code>: Di qué tan lejos estás en este capítulo y cuánto queda, p. ej. “Capítulo 3, 4:10 de 12:00, 7:50 restante”. En un libro sin audio grabado, el porcentaje a través del capítulo y las palabras que quedan en él, p. ej. “Capítulo 3, 42%, 1850 palabras restantes”.</li>
+<li><code>'</code>: Avanzar narración de audio.</li>
+<li><code>;</code>: Retroceder narración de audio.</li>
+<li><code>Shift+'</code>: Aumentar la cantidad de búsqueda de audio.</li>
+<li><code>Shift+;</code>: Disminuir la cantidad de búsqueda de audio.</li>
+<li><code>Ctrl+Shift+.</code>: Acelerar narración de audio.</li>
+<li><code>Ctrl+Shift+,</code>: Desacelerar narración de audio.</li>
+<li><code>Ctrl+'</code>: Aumentar volumen de narración de audio.</li>
+<li><code>Ctrl+;</code>: Disminuir volumen de narración de audio.</li>
 </ul>
 <h3 id="menú-herramientas">Menú Herramientas</h3>
 <ul>
-<li><code>Ctrl+W</code> (macOS: <code>Control+W</code>, es decir, la tecla Control física en lugar de Cmd): Muestra el conteo de palabras del documento actual.</li>
-<li><code>Ctrl+I</code>: Muestra información del documento.</li>
-<li><code>Ctrl+Shift+O</code>: Reconoce un rango de páginas PDF escaneadas con OCR.</li>
-<li><code>Ctrl+Shift+R</code>: Reconoce la página PDF o cómic en la que está el cursor con OCR, reemplazando cualquier texto que ya tenga.</li>
-<li><code>Ctrl+Shift+S</code>: Alterna el temporizador de reposo.</li>
-<li><code>Ctrl+,</code>: Abre Configuración (macOS: en el menú de la aplicación).</li>
+<li><code>Ctrl+W</code> (macOS: <code>Control+W</code>, es decir, la tecla Control física en lugar de Cmd): Mostrar conteo de palabras del documento actual.</li>
+<li><code>Ctrl+I</code>: Mostrar información del documento.</li>
+<li><code>Ctrl+Shift+O</code>: Reconocer un rango de páginas PDF escaneadas con OCR.</li>
+<li><code>Ctrl+Shift+R</code>: Reconocer la página PDF o cómic en la que se encuentra el cursor con OCR, reemplazando cualquier texto que ya tenga.</li>
+<li><code>Ctrl+Shift+S</code>: Activar/desactivar temporizador de reposo.</li>
+<li><code>Ctrl+,</code>: Abrir Configuración (macOS: en el menú de la aplicación).</li>
 </ul>
 <h3 id="menú-ayuda">Menú Ayuda</h3>
 <ul>
-<li><code>Ctrl+F1</code>: Muestra el diálogo Acerca de.</li>
-<li><code>F1</code>: Ve la ayuda en tu navegador predeterminado.</li>
-<li><code>Shift+F1</code>: Ve la ayuda en Paperback.</li>
-<li><code>Ctrl+Shift+U</code>: Comprueba si hay actualizaciones.</li>
-<li><code>Ctrl+D</code>: Abre la página de donaciones en tu navegador predeterminado.</li>
+<li><code>Ctrl+F1</code>: Mostrar diálogo Acerca de.</li>
+<li><code>F1</code>: Ver ayuda en su navegador predeterminado.</li>
+<li><code>Shift+F1</code>: Ver ayuda en Paperback.</li>
+<li><code>Ctrl+Shift+U</code>: Buscar actualizaciones.</li>
+<li><code>Ctrl+D</code>: Abrir la página de donaciones en su navegador predeterminado.</li>
 </ul>
-<h3 id="teclas-adicionales-de-vista-de-documento">Teclas adicionales de vista de documento</h3>
+<h3 id="teclas-adicionales-para-la-vista-de-documento">Teclas adicionales para la vista de documento</h3>
 <ul>
-<li><code>Delete</code> / <code>Numpad Delete</code> en el control de pestaña: Cierra la pestaña de documento seleccionada.</li>
+<li><code>Delete</code> / <code>Numpad Delete</code> en el control de pestaña: Cerrar la pestaña del documento seleccionado.</li>
 <li><code>Ctrl+1</code> a <code>Ctrl+9</code> (macOS: <code>Cmd+1</code> a <code>Cmd+9</code>) en el texto del documento o en el control de pestaña: Ir a los primeros nueve documentos abiertos, en el orden en que se abrieron.</li>
-<li><code>Ctrl+Tab</code> y <code>Ctrl+Shift+Tab</code>: Ir al documento abierto siguiente o anterior, envolviendo en cualquiera de los extremos.</li>
-<li><code>Enter</code> o <code>Space</code> en el texto del documento: Sigue un enlace o abre una vista de tabla o fórmula en el cursor.</li>
-<li><code>Enter</code> en una página PDF escaneada: Reconoce la página con OCR.</li>
-<li><code>Enter</code> en una imagen que no sea un enlace: Muestra el texto reconocido en la imagen, en una vista que <code>Escape</code> cierra. La imagen en sí se deja sola y el texto del documento no cambia.</li>
-<li><code>Shift+F10</code> o la tecla Menú/Aplicación en el texto del documento: Abre el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo y en Windows y macOS leer el texto en ella, que es cómo leer una imagen que también es un enlace.</li>
+<li><code>Ctrl+Tab</code> y <code>Ctrl+Shift+Tab</code>: Ir al siguiente o anterior documento abierto, ajustándose en cualquiera de los extremos.</li>
+<li><code>Enter</code> o <code>Space</code> en el texto del documento: Seguir un enlace o abrir una vista de tabla o fórmula en el cursor.</li>
+<li><code>Enter</code> en una página PDF escaneada: Reconocer la página con OCR.</li>
+<li><code>Enter</code> en una imagen que no sea un enlace: Mostrar el texto reconocido en la imagen, en una vista que <code>Escape</code> cierra. La imagen en sí se deja sin cambios y el texto del documento no se modifica.</li>
+<li><code>Shift+F10</code> o la tecla Menú/Aplicación en el texto del documento: Abrir el menú contextual. En una imagen en un PDF, EPUB, HTML, Markdown, CHM, FB2 o cómic, también ofrece guardar la imagen en un archivo, y en Windows y macOS leer el texto en ella, que es cómo leer una imagen que también es un enlace.</li>
 </ul>
+<h2 id="scribe-para-documentos">Scribe para Documentos</h2>
+<p>Scribe para Documentos es el servicio en línea de Pneuma Solutions para hacer documentos accesibles: lee páginas escaneadas y describe imágenes. En Windows y macOS, Paperback puede enviarle un documento y leer lo que devuelve. Necesita una cuenta de Scribe, y cada conversión usa una de sus páginas de Scribe por cada página del documento.</p>
+<ul>
+<li><strong>Iniciando sesión:</strong> en la pestaña Scribe de Configuración, Iniciar sesión abre su navegador. Inicie sesión allí y luego vuelva a Paperback. La pestaña muestra entonces su cuenta y cuántas páginas le quedan, y Administrar cuenta abre su cuenta en el sitio web de Scribe. Paperback guarda el inicio de sesión en Administrador de credenciales en Windows y en Keychain en macOS, y Cerrar sesión lo olvida.</li>
+<li><strong>Valores predeterminados de conversión:</strong> la pestaña Scribe también establece los valores predeterminados de su cuenta para las nuevas conversiones: el idioma y dialecto, la voz, su género y velocidad de locución, y la tabla braille y celdas por línea. El sitio web y las aplicaciones de Scribe comparten estos valores predeterminados. Se guardan cuando elige Aceptar.</li>
+<li><strong>Servicios &gt; Scribe &gt; Convertir documento</strong> convierte el documento abierto u otro que elija. Antes de comenzar, Paperback le indica cuántas páginas usará y cuántas le quedan. Si no tiene suficientes, Scribe convierte una vista previa gratuita de las primeras páginas. La conversión se rellena a medida que Scribe envía las páginas, por lo que puede comenzar a leer antes de que termine. Una conversión del documento abierto aparece en la pestaña de ese documento.</li>
+<li><strong>Servicios &gt; Scribe &gt; Mis documentos</strong> lista los documentos en su cuenta de Scribe, para abrir uno de nuevo o moverlo a la papelera. Scribe elimina un documento de la papelera definitivamente después de 7 días.</li>
+</ul>
+<p>Paperback no guarda ninguna copia de una conversión: permanece en su cuenta de Scribe.</p>
 <h2 id="ios-y-android">iOS y Android</h2>
 <p>Las aplicaciones de iOS y Android utilizan el mismo motor de lectura que la versión de escritorio, por lo que abren los mismos formatos y recuerdan tu lugar de la misma manera. Están diseñadas para usarse con VoiceOver en iOS y TalkBack en Android.</p>
-<h3 id="apertura-de-documentos">Apertura de documentos</h3>
+<h3 id="abriendo-documentos">Abriendo documentos</h3>
 <ul>
-<li>Usa el botón Abrir Libro, o abre un documento desde la aplicación Archivos u otra aplicación y elige Paperback.</li>
-<li>En Android, puedes activar el navegador de archivos dentro de la aplicación en Configuración. Necesita permiso de Acceso a todos los archivos y abre archivos grandes directamente en lugar de copiarlos primero.</li>
-<li>Mantén pulsado el botón Abrir Libro para importar o exportar los datos de un documento (<code>.paperback</code>), los mismos archivos que usa la aplicación de escritorio.</li>
+<li>Usa el botón Libro abierto, o abre un documento desde la aplicación Archivos u otra aplicación y elige Paperback.</li>
+<li>En Android, puedes activar el navegador de archivos en la aplicación en Configuración. Requiere el permiso Acceso a todos los archivos y abre archivos grandes directamente sin copiarlos primero.</li>
+<li>Mantén presionado el botón Libro abierto para importar o exportar los datos de un documento (<code>.paperback</code>), los mismos archivos que usa la aplicación de escritorio.</li>
 </ul>
-<h3 id="lectura-y-escucha">Lectura y escucha</h3>
-<p>Cada aplicación tiene dos formas de leer un documento. En modo texto, lees el texto con tu lector de pantalla. En modo lectura en voz alta, Paperback lee el texto por ti con la voz que elijas en Configuración, y continúa en segundo plano y desde la pantalla de bloqueo. Cambia entre ellos desde el menú Más opciones.</p>
+<h3 id="leyendo-y-escuchando">Leyendo y escuchando</h3>
+<p>Cada aplicación tiene dos formas de leer un documento. En modo de texto, lees el texto con tu lector de pantalla. En modo de leer en voz alta, Paperback lee el texto por ti con la voz que selecciones en Configuración, y continúa en segundo plano y desde la pantalla de bloqueo. Cambia entre ellos desde el menú Más opciones.</p>
 <p>Los audiolibros, como DAISY, M4B y libros MP3, reproducen su propia grabación en su lugar.</p>
-<p>En modo lectura en voz alta, la pantalla muestra en qué punto del libro estás. Toca eso para ver el capítulo en su lugar: su nombre, en qué punto estás en él, y cuántas palabras quedan de él, por ejemplo, “Capítulo 3, 42%, 1850 palabras restantes”. En un audiolibro muestra la hora, por ejemplo, “Capítulo 3, 4:10 de 12:00, 7:50 restantes”. Toca de nuevo para volver al libro completo.</p>
+<p>En modo de leer en voz alta, la pantalla muestra qué tan avanzado estás en el libro. Toca eso para ver el capítulo en su lugar: su nombre, qué tan avanzado estás en él, y cuántas palabras quedan, por ejemplo “Capítulo 3, 42%, 1.850 palabras restantes”. En un audiolibro muestra la hora, por ejemplo “Capítulo 3, 4:10 de 12:00, 7:50 restantes”. Tócalo de nuevo para volver al libro completo.</p>
 <h3 id="la-barra-de-lectura">La barra de lectura</h3>
 <p>La barra en la parte inferior de la pantalla tiene, de izquierda a derecha:</p>
 <ul>
 <li>La unidad de navegación, como párrafo, encabezado, página o enlace. Desliza hacia arriba o hacia abajo en ella para cambiarla.</li>
-<li>Botones Anterior, reproducir y Siguiente. Anterior y Siguiente se mueven por la unidad de navegación.</li>
-<li>La velocidad de voz. Desliza hacia arriba o hacia abajo en ella para cambiar la velocidad de lectura de Paperback.</li>
+<li>Botones anterior, reproducir y siguiente. Anterior y siguiente se mueven por la unidad de navegación.</li>
+<li>La velocidad de habla. Desliza hacia arriba o hacia abajo en ella para cambiar la velocidad a la que Paperback lee.</li>
 </ul>
-<p>También puedes deslizar hacia arriba o hacia abajo en el botón reproducir para moverte por la unidad de navegación, sin necesidad de alcanzar los botones Anterior y Siguiente. Si eso es todo lo que usas, la configuración Ocultar botones Anterior y Siguiente los elimina del camino del lector de pantalla. La configuración Deslizar hacia arriba avanza elige en qué dirección va un deslizamiento.</p>
+<p>También puedes deslizar hacia arriba o hacia abajo en el botón reproducir para moverte por la unidad de navegación, sin necesidad de alcanzar los botones anterior y siguiente. Si eso es todo lo que usas, la configuración Ocultar botones anterior y siguiente los quita del camino de tu lector de pantalla. La configuración Deslizar hacia arriba avanza elige hacia dónde va un deslizamiento.</p>
 <h3 id="marcapáginas-y-notas">Marcapáginas y notas</h3>
-<p>El botón de marcador en la parte superior de la pantalla marca tu lugar. Toca para marcar el párrafo en el que estás, y toca de nuevo para quitar el marcador. Tu lector de pantalla dice Seleccionado cuando el párrafo ya tiene uno. Eliminar un marcador que tiene una nota pregunta primero.</p>
+<p>El botón de marcador en la parte superior de la pantalla marca tu lugar. Tócalo para marcar el párrafo en el que estás, y tócalo de nuevo para eliminar el marcador. Tu lector de pantalla dice Selected cuando el párrafo ya tiene uno. Eliminar un marcador que tiene una nota te pregunta primero.</p>
 <ul>
-<li>En modo lectura en voz alta, el marcador se coloca al principio del párrafo que se está leyendo, por lo que volver a él lee ese párrafo de nuevo desde el principio. En modo texto, se coloca en el párrafo en el que estás.</li>
-<li>En un audiolibro sin texto, como un libro MP3, el marcador guarda la hora exacta en su lugar, como lo hace en la versión de escritorio.</li>
-<li>Mantén pulsado el botón de marcador, o usa sus acciones del lector de pantalla, para agregar o editar una nota, o para abrir la lista de Marcadores. Mientras escribes una nota, la lectura se pausa y se reanuda cuando cierras la nota.</li>
-<li>En modo lectura en voz alta, la nota de un párrafo se muestra debajo de él. Toca la nota para editarla.</li>
-<li>En modo texto, cada párrafo tiene acciones del lector de pantalla para agregar o quitar un marcador y para agregar o editar una nota. En iOS, un párrafo marcado dice Marcador, o su nota, después de su texto, y el rotor de Marcadores se mueve entre ellos.</li>
-<li><strong>Marcadores</strong> en el menú Más opciones lista cada marcador y nota, con Todos, Marcadores y Notas para filtrarlos. Se abre en el más cercano a donde estás. Elige uno para ir a él. Desliza sobre un marcador en iOS, o manténlo pulsado en Android, o usa las acciones del lector de pantalla, para editar su nota o eliminarlo.</li>
+<li>En el modo leer en voz alta, el marcador va al inicio del párrafo que se está leyendo, por lo que volver a él lee ese párrafo de nuevo desde el principio. En el modo texto, va en el párrafo en el que estás.</li>
+<li>En un audiolibro sin texto, como un libro MP3, el marcador guarda la hora exacta, como lo hace en el escritorio.</li>
+<li>Mantén presionado el botón de marcador, o usa sus acciones del lector de pantalla, para agregar o editar una nota, o para abrir la lista de Marcadores. Mientras escribes una nota, la lectura se pausa y se reanuda cuando cierras la nota.</li>
+<li>En el modo leer en voz alta, la nota de un párrafo se muestra debajo de él. Toca la nota para editarla.</li>
+<li>En el modo texto, cada párrafo tiene acciones del lector de pantalla para agregar o eliminar un marcador y para agregar o editar una nota. En iOS, un párrafo marcado dice Bookmark, o su nota, después de su texto, y el rotor de Marcadores se mueve entre ellos.</li>
+<li><strong>Marcadores</strong> en el menú Más opciones lista cada marcador y nota, con Todos, Marcadores y Notas para filtrarlos. Se abre en el que está más cerca de donde estás. Elige uno para ir a él. Desliza sobre un marcador en iOS, o mantenlo presionado en Android, o usa las acciones del lector de pantalla, para editar su nota o eliminarlo.</li>
 <li>Una vez que un documento tiene marcadores, Marcador se une a las unidades de navegación en la barra de lectura, por lo que anterior y siguiente se mueven entre ellos.</li>
 </ul>
-<p>Los marcapáginas y notas son los mismos que usa la versión de escritorio, por lo que se trasladan entre ellos en el archivo <code>.paperback</code> de un documento.</p>
+<p>Los marcapáginas y notas son los mismos que usa el escritorio, por lo que viajan entre ellos en el archivo <code>.paperback</code> de un documento.</p>
 <h3 id="más-opciones">Más opciones</h3>
 <p>El menú Más opciones es donde vive todo lo demás. Algunos elementos funcionan un poco diferente en cada aplicación.</p>
 <ul>
-<li><strong>Cambiar a modo TTS o Cambiar a modo Texto:</strong> se mueve entre el modo lectura en voz alta y el modo texto, descrito arriba. En modo texto, un elemento Lectura en voz alta inicia y pausa la lectura en voz alta sin salir del modo texto.</li>
-<li><strong>Tabla de contenidos:</strong> los capítulos del libro, abiertos en el que estás leyendo. Elige uno para ir directamente a él. Las entradas con capítulos bajo ellas pueden expandirse y contraerse con las acciones del lector de pantalla.</li>
-<li><strong>Marcadores:</strong> tus marcapáginas y notas en este documento, descritos anteriormente.</li>
+<li><strong>Cambiar al modo TTS o Cambiar al modo Texto:</strong> se mueve entre el modo de lectura en voz alta y el modo de texto, descrito arriba. En modo de texto, un elemento Leer en voz alta inicia y pausa la lectura en voz alta sin salir del modo de texto.</li>
+<li><strong>Tabla de Contenidos:</strong> los capítulos del libro, abiertos en el que estás leyendo. Elige uno para ir directamente a él. Las entradas que tienen capítulos bajo ellas pueden expandirse y colapsarse con las acciones del lector de pantalla.</li>
+<li><strong>Marcadores:</strong> tus marcadores y notas en este documento, descritos arriba.</li>
 <li><strong>Elementos:</strong> una lista de los encabezados o enlaces del documento. Cambia entre los dos con el selector de Tipo en iOS, o las pestañas en Android, luego elige uno para ir a él.</li>
-<li><strong>Buscar:</strong> escribe lo que quieres buscar, o elige una búsqueda anterior del Historial de búsquedas, y elige si deseas coincidir mayúsculas y minúsculas, coincidir solo palabras completas, o usar una expresión regular. Buscar anterior y Buscar siguiente saltan a una coincidencia y dicen dónde llegó, y Buscar permanece abierto para que puedas continuar. En modo lectura en voz alta, Buscar también aparece como una unidad de navegación en la barra de lectura, para que puedas navegar por las coincidencias desde allí también. <strong>Detener lectura después de coincidencias de búsqueda</strong> en Configuración bajo Síntesis de voz está activado por defecto y se detiene después de leer el párrafo que contiene una coincidencia. Desactívalo para continuar leyendo desde la coincidencia mientras los controles Anterior y Siguiente de la barra de lectura aún navegan por Buscar.</li>
-<li><strong>Ir a:</strong> salta a una línea, una página, o un porcentaje del documento. Elige cuál con el selector de Modo.</li>
-<li><strong>Documentos recientes:</strong> todos los documentos que has abierto, cada uno marcado como actualmente abierto, cerrado o archivo no encontrado. Cada uno tiene dos acciones del lector de pantalla: Eliminar lo quita de la lista, y Localizar te permite encontrar un documento cuyo archivo se ha movido. Borrar documentos recientes vacía la lista sin eliminar ningún documento.</li>
-<li><strong>Contar palabras:</strong> el número de palabras en el documento.</li>
-<li><strong>Información del Documento:</strong> el título, el autor, el nombre del archivo, en qué punto del documento estás, y los recuentos de palabras, líneas y caracteres. Para un audiolibro, también muestra cuántos archivos tiene y, cuando Paperback puede determinarlo, cuánto tiempo duran en total y en promedio.</li>
-<li><strong>Exportar:</strong> guarda el documento como texto plano, HTML o Markdown.</li>
-<li><strong>Temporizador de sueño:</strong> detiene la lectura después de 5, 10, 15, 30, 45 o 60 minutos, o un tiempo personalizado. Abrelo de nuevo mientras se está ejecutando para ver cuánto tiempo queda, o para cancelarlo.</li>
-<li><strong>Ayuda:</strong> abre este readme.</li>
+<li><strong>Buscar:</strong> escribe qué buscar, o elige una búsqueda anterior en el Historial de búsquedas, y elige si deseas coincidir mayúsculas y minúsculas, coincidir solo palabras completas, o usar una expresión regular. Buscar anterior y Buscar siguiente saltan a una coincidencia y dicen dónde aterrizó, y Buscar permanece abierto para que puedas continuar. En modo de lectura en voz alta, Buscar también aparece como una unidad de navegación en la barra de lectura, para que puedas recorrer las coincidencias desde allí también. <strong>Dejar de leer después de coincidencias de búsqueda</strong> en Configuración bajo Síntesis de voz está activado por defecto y se detiene después de leer el párrafo que contiene una coincidencia. Desactívalo para continuar leyendo desde la coincidencia mientras los controles anterior y siguiente de la barra de lectura todavía navegan por Buscar.</li>
+<li><strong>Ir a:</strong> salta a una línea, una página, o un porcentaje a través del documento. Elige cuál con el selector de Modo.</li>
+<li><strong>Documentos recientes:</strong> cada documento que has abierto, cada uno marcado como actualmente abierto, cerrado, o archivo faltante. Cada uno tiene dos acciones del lector de pantalla: Eliminar lo quita de la lista, y Localizar te permite encontrar un documento cuyo archivo se ha movido. Borrar documentos recientes vacía la lista sin eliminar ningún documento.</li>
+<li><strong>Recuento de palabras:</strong> el número de palabras en el documento.</li>
+<li><strong>Información del Documento:</strong> el título, el autor, el nombre del archivo, qué tan lejos estás en el documento, y los recuentos de palabras, líneas y caracteres. Para un audiolibro, también muestra cuántos archivos tiene y, cuando Paperback puede determinarlo, cuánto tiempo se ejecutan en total y en promedio.</li>
+<li><strong>Exportar:</strong> guarda el documento como texto sin formato, HTML, o Markdown.</li>
+<li><strong>Temporizador de Reposo:</strong> detiene la lectura después de 5, 10, 15, 30, 45, o 60 minutos, o un tiempo propio. Ábrelo de nuevo mientras se está ejecutando para ver cuánto tiempo queda, o para cancelarlo.</li>
+<li><strong>Ayuda:</strong> abre este archivo léeme.</li>
 <li><strong>Configuración:</strong>
 <ul>
-<li><strong>Conversión de texto a voz:</strong> la voz, la velocidad del habla y el tono, un botón Reproducir muestra para escucharlos, y la pausa entre párrafos. Android también te permite elegir el motor de voz. En iOS, aquí también está el diccionario de voz: reglas que cambian cómo se pronuncian las palabras, para todas las voces o solo algunas.</li>
-<li><strong>Legibilidad:</strong> tamaño del texto, espaciado de líneas, espaciado de párrafos, alineación y texto de alto contraste. iOS también tiene apariencia clara y oscura.</li>
-<li><strong>Comportamiento:</strong> si reabre los documentos cuando inicia la aplicación, en qué dirección se mueve un deslizamiento en el botón reproducir, y si ocultar los botones Anterior y Siguiente. Android también tiene el navegador de archivos dentro de la aplicación aquí.</li>
+<li><strong>Síntesis de voz:</strong> la voz, la velocidad del habla, y el tono, un botón Reproducir muestra para escucharlos, y la pausa entre párrafos. Android también te permite elegir el motor de síntesis de voz. En iOS, aquí también está el diccionario de voz: reglas que cambian cómo se pronuncian las palabras, para cada voz o solo algunas.</li>
+<li><strong>Legibilidad:</strong> tamaño del texto, espaciado de líneas, espaciado de párrafos, alineación, y texto de alto contraste. iOS también tiene apariencia clara y oscura.</li>
+<li><strong>Comportamiento:</strong> si reabrirás tus documentos cuando la aplicación se inicia, en qué dirección un deslizamiento en el botón de reproducción se mueve, y si ocultar los botones anterior y siguiente. Android también tiene el navegador de archivos en la aplicación aquí.</li>
 </ul>
 </li>
 </ul>
 <h3 id="teclados-y-auriculares">Teclados y auriculares</h3>
-<p>Con un teclado, los atajos de escritorio para abrir libros, documentos recientes, Buscar, Ir a, la tabla de contenidos, contar palabras, información del documento, exportar y el temporizador de sueño funcionan todos, usando <code>Cmd</code> en lugar de <code>Ctrl</code> en iOS. También lo hacen las teclas de una sola letra para moverte por encabezado, página, enlace y el resto, y <code>Space</code> reproduce y pausa. Las teclas de marcador también coinciden con la versión de escritorio: <code>B</code> y <code>Shift+B</code> se mueven al siguiente y anterior marcador, <code>N</code> y <code>Shift+N</code> al siguiente y anterior nota, <code>Ctrl+Shift+B</code> agrega o quita un marcador, <code>Ctrl+Shift+N</code> agrega o edita una nota, y <code>Ctrl+B</code> abre la lista de Marcadores. En iOS, las teclas de una sola letra solo llegan a Paperback mientras la Quick Nav de una sola letra de VoiceOver está desactivada.</p>
-<p>En Android, un botón de auricular reproduce y pausa con una pulsación, avanza con dos, y retrocede con tres.</p>
+<p>Con un teclado, los atajos de escritorio para abrir libros, Documentos recientes, Buscar, Ir a, Tabla de Contenidos, Contar Palabras, Información del Documento, Exportar y Temporizador de Reposo funcionan todos, usando <code>Cmd</code> en lugar de <code>Ctrl</code> en iOS. También funcionan las teclas de una sola letra para moverse por encabezado, página, enlace y el resto, y <code>Space</code> reproduce y pausa. Las teclas de marcador coinciden con las del escritorio: <code>B</code> y <code>Shift+B</code> se mueven al siguiente y anterior Marcador, <code>N</code> y <code>Shift+N</code> al siguiente y anterior Nota, <code>Ctrl+Shift+B</code> añade o elimina un Marcador, <code>Ctrl+Shift+N</code> añade o edita una Nota, y <code>Ctrl+B</code> abre la lista de Marcadores. En iOS, las teclas de una sola letra solo llegan a Paperback mientras la Quick Nav de una sola letra de VoiceOver esté desactivada.</p>
+<p>En Android, un botón de auriculares reproduce y pausa con una pulsación, avanza con dos y retrocede con tres.</p>
 <h2 id="idiomas-compatibles">Idiomas compatibles</h2>
-<p>Paperback se traduce a muchos idiomas diferentes, y se añaden más constantemente. A continuación se presenta una lista completa.</p>
-<p>Para aprender cómo contribuir, por favor lee nuestra <a href="translating.md">Guía de traducción</a>.</p>
+<p>Paperback está traducido a muchos idiomas diferentes, y se añaden más constantemente. A continuación se proporciona una lista completa.</p>
+<p>Para aprender cómo contribuir, consulte nuestra <a href="translating.md">Guía de traducción</a>.</p>
 <ul>
 <li>Bosnio</li>
 <li>Checo</li>
@@ -392,11 +446,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="desarrollo">Desarrollo</h3>
 <ul>
 <li>Quin Gillespie: desarrollador principal y fundador del proyecto.</li>
-<li>Aryan Choudhary: contribuidor principal.</li>
+<li>Aryan Choudhary: colaborador principal.</li>
 </ul>
 <h3 id="donaciones">Donaciones</h3>
-<p>Las siguientes personas han realizado donaciones de diversos montos al desarrollo de Paperback. Si haces una donación, tu nombre no se añadirá automáticamente aquí; solo añado a las personas que desean que su donación sea pública.</p>
-<p>Nota: Considero que ser un patrocinador público de GitHub es motivo suficiente para la inclusión automática en esta lista.</p>
+<p>Las siguientes personas han realizado donaciones de algún tipo al desarrollo de Paperback. Si haces una donación, tu nombre no se añadirá automáticamente aquí; solo añado a las personas que quieren que su donación sea pública.</p>
+<p>Nota: Considero que ser patrocinador público en GitHub es motivo para inclusión automática en esta lista.</p>
 <ul>
 <li>Alex Hall</li>
 <li>Brandon McGinty</li>
@@ -419,74 +473,74 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h2 id="registro-de-cambios">Registro de cambios</h2>
 <h3 id="versión-11">Versión 1.1</h3>
-<h4 id="agregado">Agregado</h4>
+<h4 id="añadido">Añadido</h4>
 <h5 id="general">General</h5>
 <ul>
-<li>Una traducción al húngaro y una guía de usuario.</li>
-<li>Abrir un documento desde un enlace, en todas las plataformas. <code>F5</code> lo descarga nuevamente.</li>
+<li>Una traducción al húngaro y guía de usuario.</li>
+<li>Abrir un documento desde un enlace, en todas las plataformas. <code>F5</code> lo descarga de nuevo.</li>
 <li><code>F5</code> recarga el documento.</li>
-<li><code>Ctrl+1</code> a <code>Ctrl+9</code> saltan a tus primeros nueve documentos abiertos.</li>
-<li><code>Ctrl+Tab</code> y <code>Ctrl+Shift+Tab</code> cambian documentos en macOS y Linux.</li>
-<li>El diálogo Abrir y Todos los documentos abren cada documento que elijas, cada uno en su propia pestaña.</li>
-<li>Guardar una imagen desde el menú contextual.</li>
-<li>Exportar marcapáginas y notas como texto o HTML.</li>
+<li><code>Ctrl+1</code> a <code>Ctrl+9</code> saltan a tus nueve primeros documentos abiertos.</li>
+<li><code>Ctrl+Tab</code> y <code>Ctrl+Shift+Tab</code> cambian de documento en macOS y Linux.</li>
+<li>El diálogo Abrir documento y Todos los documentos abren todos los documentos que selecciones, cada uno en su propia pestaña.</li>
+<li>Guarda una imagen desde el menú contextual.</li>
+<li>Exporta marcapáginas y notas como texto o HTML.</li>
 <li>Configuración para el nivel de registro, y para si Buscar selecciona su coincidencia.</li>
-<li>La tecla de acceso directo de la ventana puede ser cualquier tecla, configurada en la nueva pestaña En todo el sistema de Personalizar atajos de teclado.</li>
-<li>Copiar dice cuánto copió, y el texto permanece en el portapapeles después de que Paperback se cierra.</li>
-<li>Cada elemento del menú tiene su propia tecla de acceso en todos los idiomas.</li>
-<li>Un archivo ZIP ilegible se abre como una lista de los documentos dentro.</li>
+<li>La tecla de acceso rápido de la ventana puede ser cualquier tecla, establecida en la nueva pestaña En todo el sistema de Atajos de teclado.</li>
+<li>Copiar indica cuánto copió, y el texto permanece en el portapapeles después de que Paperback se cierre.</li>
+<li>Cada elemento de menú tiene su propia tecla de acceso en todos los idiomas.</li>
+<li>Un archivo zip ilegible se abre como una lista de los documentos dentro.</li>
 </ul>
-<h5 id="nuevos-formatos">Nuevos formatos</h5>
+<h5 id="nuevos-formatos">Nuevos Formatos</h5>
 <ul>
 <li>Word para Windows 1 y 2, Word para DOS, Word para Mac 4 y 5, y las ediciones Unicode de Word 6 y 95.</li>
 <li>PowerPoint 95.</li>
 <li>FictionBook comprimido (<code>.fb2.zip</code>).</li>
-<li>Libros DAISY 3 que son solo un DTBook en un archivo zip, o solo audio.</li>
+<li>Libros DAISY 3 que son solo un DTBook en un zip, o solo audio.</li>
 </ul>
 <h5 id="ocr">OCR</h5>
 <ul>
 <li>OCR en Linux, a través de Tesseract.</li>
-<li>Reconocer página actual (<code>Ctrl+Shift+R</code>) lee la página en la que estás nuevamente, incluso si tiene texto.</li>
+<li>Reconocer página actual (<code>Ctrl+Shift+R</code>) lee de nuevo la página en la que estás, incluso si tiene texto.</li>
 <li><code>Enter</code> en una imagen lee su texto.</li>
-<li>El texto reconocido sigue el diseño de la página, y se recuerda, por lo que un documento escaneado se abre con su texto.</li>
-<li>OCR por lotes puede rehacer páginas que tengan texto, lee varias páginas a la vez, y se detiene cuando cierras el documento.</li>
+<li>El texto reconocido sigue la disposición de la página y se recuerda, por lo que un documento escaneado se abre con su texto.</li>
+<li>OCR por lotes puede rehacer páginas que tienen texto, lee varias páginas a la vez y se detiene cuando cierras el documento.</li>
 </ul>
-<h5 id="audiolibros">Audiolibros</h5>
+<h5 id="libros-de-audio">Libros de Audio</h5>
 <ul>
-<li>Velocidades de hasta 4x en todas partes, recordadas entre sesiones.</li>
+<li>Velocidades hasta 4x en todas partes, recordadas entre sesiones.</li>
 <li>Controles de volumen.</li>
 </ul>
 <h5 id="documentos-pdf">Documentos PDF</h5>
 <ul>
-<li>Un nuevo motor PDF: más rápido, utiliza todos los núcleos de CPU, y no necesita biblioteca pdfium.</li>
-<li>Encabezados encontrados en páginas sin etiquetar, y títulos mejores.</li>
-<li>Una configuración para mantener encabezados y pies de página de página repetidos.</li>
+<li>Un nuevo motor PDF: más rápido, utiliza todos los núcleos de CPU y no requiere biblioteca pdfium.</li>
+<li>Encabezados encontrados en páginas sin etiquetar, y títulos mejorados.</li>
+<li>Una configuración para mantener encabezados y pies de página repetidos.</li>
 </ul>
 <h5 id="otros-documentos">Otros documentos</h5>
 <ul>
-<li>Word: listas numeradas y con viñetas, notas al pie, notas finales, comentarios, texto alternativo de imagen, navegación de listas, y páginas propias de Word.</li>
+<li>Word: listas numeradas y con viñetas, notas al pie, notas finales, comentarios, texto alternativo de imágenes, navegación de listas y páginas propias de Word.</li>
 <li>OpenDocument: notas al pie y comentarios después del texto.</li>
 <li>Títulos y autores de los metadatos del documento en Word, PowerPoint, OpenDocument, RTF, Markdown y reStructuredText.</li>
-<li>Cómics: título, escritor, tipos de página y marcadores de ComicInfo.xml.</li>
-<li>FB2: encabezados, tabla de contenidos, y líneas de verso separadas.</li>
+<li>Comics: título, escritor, tipos de página y marcadores de ComicInfo.xml.</li>
+<li>FB2: encabezados, tabla de contenidos y líneas de verso separadas.</li>
 <li>Las imágenes en libros MOBI, KF8 y DAISY comprimidos se pueden guardar y leer con OCR.</li>
-<li>Matemáticas delimitadas por dólares en Markdown.</li>
+<li>Matemáticas delimitadas por dólar en Markdown.</li>
 <li>Directivas Sphinx en reStructuredText.</li>
-<li>Las imágenes sin descripción se muestran como [Imagen].</li>
+<li>Las imágenes sin descripción se muestran como [Image].</li>
 </ul>
 <h5 id="ios-y-android-1">iOS y Android</h5>
 <ul>
 <li>Una fila Idioma en Configuración.</li>
-<li>Información del documento muestra tu progreso, y el recuento de archivos de un audiolibro y su tiempo de ejecución.</li>
+<li>Información del documento muestra tu progreso y, en un audiolibro, el número de archivos y el tiempo de duración.</li>
 <li>El modo de texto se recuerda.</li>
-<li>Continúa leyendo después de Buscar.</li>
-<li>iOS: modo de texto reconstruido para VoiceOver. Leer todo recorre todo el libro, los rotores llegan a todo, las listas y tablas son listas y tablas reales, los gestos de tres dedos giran páginas, y el toque de tres dedos da la página y el porcentaje.</li>
+<li>Continúa leyendo sin interrupción después de Buscar.</li>
+<li>iOS: modo de texto reconstruido para VoiceOver. Leer todo recorre todo el libro, los rotores llegan a todas partes, las listas y tablas son listas y tablas reales, los gestos de tres dedos pasan páginas y el toque de tres dedos muestra la página y el porcentaje.</li>
 <li>iOS: una voz, velocidad y tono por libro, desde Voz para este libro.</li>
-<li>iOS: documentos protegidos por contraseña.</li>
+<li>iOS: documentos protegidos con contraseña.</li>
 <li>iOS: comparte libros DAISY comprimidos y audiolibros MP3 con Paperback.</li>
-<li>iOS: el temporizador de sueño detiene los audiolibros.</li>
+<li>iOS: el temporizador de reposo detiene los audiolibros.</li>
 <li>iOS: eslovaco y ucraniano.</li>
-<li>Android: los cambios de velocidad y tono se aplican al párrafo que se está leyendo, y funcionan con el motor predeterminado del sistema.</li>
+<li>Android: los cambios de velocidad y tono se aplican al párrafo que se está leyendo y funcionan con el motor predeterminado del sistema.</li>
 <li>Android: se ejecuta en dispositivos x86_64.</li>
 </ul>
 <h5 id="macos">macOS</h5>
@@ -498,246 +552,246 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Convertir por página, una carpeta completa, una lista de archivos (<code>--files-from</code>), o un enlace.</li>
 </ul>
-<h4 id="cambiado">Cambiado</h4>
+<h4 id="changed">Changed</h4>
 <ul>
-<li>La barra de menú se reorganiza en ocho menús.</li>
-<li>La barra de estado dice “Progreso” en lugar de “Leyendo”.</li>
-<li>Los comandos del menú anuncian lo que hicieron, en lugar de ser ahogados cuando se cierra el menú.</li>
-<li>Las actualizaciones cierran Paperback normalmente y lo traen al frente.</li>
-<li>Los archivos de texto enormes se abren con una fracción de la memoria, y el límite de 4 GB se ha ido.</li>
-<li>La conversión de MOBI, Word e HTML, Buscar todo y la búsqueda de Todos los documentos son más rápidas.</li>
-<li>El ejecutable de Windows es 3 MB más pequeño.</li>
+<li>The menu bar is reorganized into eight menus.</li>
+<li>The status bar says “Progreso” instead of “Leyendo”.</li>
+<li>Menu commands announce what they did, instead of being drowned out as the menu closes.</li>
+<li>Updates close Paperback normally and bring it back to the front.</li>
+<li>Huge text files open with a fraction of the memory, and the 4 GB limit is gone.</li>
+<li>MOBI, Word, and HTML conversion, Buscar todo, and Todos los documentos search are faster.</li>
+<li>The Windows executable is 3 MB smaller.</li>
 </ul>
-<h4 id="corregido">Corregido</h4>
+<h4 id="correcciones">Correcciones</h4>
 <h5 id="general-1">General</h5>
 <ul>
-<li>Atajos de puntuación en diseños de teclado que necesitan Mayús para ellos; Personalizar atajos de teclado marca cualquiera que tu diseño no pueda escribir.</li>
-<li>El enfoque vuelve al documento después de <code>Win+D</code>.</li>
-<li>Bloqueos al abrir marcapáginas para un documento nuevo, en Buscar todo, y en algunos archivos MOBI dañados.</li>
-<li>Buscar Regex selecciona la coincidencia completa.</li>
-<li>La barra de estado de un audiolibro ya no se voltea entre el progreso de audio y texto.</li>
+<li>Atajos de puntuación en distribuciones de teclado que requieren Shift; Atajos flags cualquiera que tu distribución no pueda escribir.</li>
+<li>El foco vuelve al documento después de <code>Win+D</code>.</li>
+<li>Bloqueos al abrir marcadores para un documento nuevo, en Buscar todo, y en algunos archivos MOBI dañados.</li>
+<li>Buscar con expresiones regulares selecciona la coincidencia completa.</li>
+<li>La barra de estado de un audiolibro ya no alterna entre progreso de audio y texto.</li>
 <li>El recuento de palabras incluye texto leído con OCR.</li>
 <li>Las páginas escaneadas ya no anuncian su propia imagen.</li>
 <li>La opción PATH del instalador.</li>
-<li>Las actualizaciones de Linux encuentran sus descargas, y una AppImage se actualiza como una AppImage.</li>
-<li>La línea de comentario en archivos Word y OpenDocument está traducida.</li>
+<li>Las actualizaciones en Linux encuentran sus descargas, y una AppImage se actualiza como AppImage.</li>
+<li>La línea de comentario en archivos Word y OpenDocument se traduce.</li>
 </ul>
 <h5 id="documentos">Documentos</h5>
 <ul>
-<li>Archivos Windows Write que se abrían como binarios.</li>
-<li>PDF: texto repetido en saltos de página en PDF etiquetados, segundo las columnas se leen primero, espacios perdidos y guiones al final de línea, texto en fuentes Tipo 3, y líderes de puntos de contenido.</li>
+<li>Archivos de Windows Write que se abrieron como binarios.</li>
+<li>PDF: texto repetido en saltos de página en PDF etiquetados, columnas segundas leídas primero, espacios perdidos y guiones al final de línea, texto en fuentes Type 3, y puntos líderes de contenidos.</li>
 <li>RTF: terminaciones de línea CR desnudas, listas con viñetas de guión, texto antes del primer párrafo, texto acentuado y CJK, texto perdido después de una barra invertida escapada, y RTF guardado como <code>.doc</code>.</li>
-<li>Archivos Word y PowerPoint con contenedores dañados que Word aún abre.</li>
+<li>Archivos de Word y PowerPoint con contenedores dañados que Word aún abre.</li>
 <li>Texto de Word en cambios rastreados, campos y celdas de tabla.</li>
 <li>Enlaces de PowerPoint, diapositivas sin texto y emoji.</li>
 <li><code>&lt;</code> y <code>&amp;</code> en celdas de tabla de Word, PowerPoint y OpenDocument.</li>
-<li>Archivos OpenDocument protegidos por contraseña de LibreOffice actual.</li>
+<li>Archivos OpenDocument protegidos con contraseña de LibreOffice actual.</li>
 <li>Archivos CHM en su página de códigos, y archivos HTML y DAISY en su codificación declarada.</li>
-<li>Libros DAISY comprimidos cuyas referencias usan mayúsculas incorrectas, y libros DAISY 2.02 que leen solo la primera frase de una sección.</li>
-<li>Páginas de manual que redirigen con <code>.so</code>.</li>
-<li>Portada de Markdown leída como texto.</li>
+<li>Libros DAISY comprimidos cuyas referencias usan mayúsculas y minúsculas incorrectas, y libros DAISY 2.02 leyendo solo la primera frase de una sección.</li>
+<li>Páginas del manual que redirigen con <code>.so</code>.</li>
+<li>Primera materia Markdown leída como texto.</li>
 </ul>
 <h5 id="macos-1">macOS</h5>
 <ul>
-<li>Navegación de inicio de línea, activación de teclado y anuncios de copia.</li>
-<li>El comando del menú contextual de VoiceOver abre el propio de Paperback.</li>
-<li>Los atajos del menú ya no se anuncian sobre lo que hacen.</li>
+<li>Navegación al inicio de línea, activación por teclado y anuncios de copias.</li>
+<li>El comando del menú de contexto de VoiceOver abre el propio de Paperback.</li>
+<li>Los atajos de menú ya no se anuncian sobre lo que hacen.</li>
 </ul>
 <h5 id="ios-y-android-2">iOS y Android</h5>
 <ul>
-<li>iOS: el lanzamiento ya no se mata mientras se restauran libros grandes.</li>
-<li>iOS: se reabre en la pestaña que estabas leyendo, cerrar una pestaña ya no lee el libro anterior, y Documentos recientes mantienen su orden.</li>
+<li>iOS: el lanzamiento ya no se detiene al restaurar libros grandes.</li>
+<li>iOS: se reabre en la pestaña que estabas leyendo, cerrar una pestaña ya no lee el libro anterior, y los Documentos recientes mantienen su orden.</li>
 <li>iOS: los audiolibros ya no se extraen nuevamente en cada lanzamiento.</li>
-<li>iOS: las reglas de expresión regular del diccionario de voz toman <code>\1</code>.</li>
-<li>Android: lectura en voz alta desde documentos protegidos por contraseña.</li>
-<li>Android: Anterior en la parte superior ya no relee el primer párrafo, y el modo de texto ya no ajusta su desplazamiento.</li>
-<li>Android: menor uso de batería mientras se lee y se pausa.</li>
+<li>iOS: las reglas de expresión regular del diccionario de voz aceptan <code>\1</code>.</li>
+<li>Android: leer en voz alta desde documentos protegidos con contraseña.</li>
+<li>Android: la opción Anterior en la parte superior ya no relee el primer párrafo, y el modo de texto ya no ajusta su desplazamiento.</li>
+<li>Android: menor consumo de batería mientras se lee y en pausa.</li>
 </ul>
 <h3 id="versión-10">Versión 1.0</h3>
 <p>1.0 es el primer lanzamiento en las cinco plataformas: Windows, macOS, Linux, iOS y Android, con las aplicaciones de iOS y Android en la App Store y Google Play.</p>
-<h4 id="añadido">Añadido</h4>
+<h4 id="añadido-1">Añadido</h4>
 <h5 id="general-2">General</h5>
 <ul>
-<li>Compatibilidad con Linux, como AppImage o tar.gz, con integración de escritorio para que los documentos se abran desde tu gestor de archivos.</li>
-<li>Marca el comienzo de una selección con <code>Alt+F9</code>, copia todo desde ahí hasta donde hayas llegado con <code>Alt+F10</code>, y vuelve a la marca con <code>Alt+Shift+F9</code>, para copiar un largo fragmento de texto sin usar mayúscula y flechas. Los tres están en Herramientas &gt; Seleccionar y copiar.</li>
-<li>El atajo <code>=</code> ahora anuncia la página además del porcentaje, por ejemplo “15%, página 30”, y sigue siendo como era para documentos sin números de página.</li>
+<li>Compatibilidad con Linux, como AppImage o tar.gz, con integración de escritorio para que los documentos se abran desde el administrador de archivos.</li>
+<li>Marca el inicio de una selección con <code>Alt+F9</code>, copia todo desde allí hasta donde hayas llegado con <code>Alt+F10</code>, y vuelve a la marca con <code>Alt+Shift+F9</code>, para copiar un largo tramo de texto sin pasar por él con Shift+flecha. Los tres están en Herramientas &gt; Seleccionar y copiar.</li>
+<li>El atajo <code>=</code> ahora anuncia la página además del porcentaje, p. ej. “15%, página 30”, y permanece como estaba para documentos sin números de página.</li>
 <li>El cuadro Acerca de ahora muestra la licencia de Paperback y todos los traductores.</li>
 <li>Una traducción al ucraniano.</li>
 </ul>
-<h5 id="nuevos-formatos-1">Nuevos formatos</h5>
+<h5 id="nuevos-formatos-1">Nuevos Formatos</h5>
 <ul>
-<li>Archivos de historietas (<code>.cbz</code>).</li>
+<li>Archivos de cómics (<code>.cbz</code>).</li>
 <li>Audiolibros M4B, divididos en sus capítulos.</li>
-<li>Páginas de manual, tanto <code>man</code> como <code>mdoc</code> de BSD, comprimidas o no.</li>
-<li>Audiolibros MP3, divididos en capítulos cuando el archivo los tiene.</li>
+<li>Páginas de manual, tanto <code>man</code> como BSD <code>mdoc</code>, comprimidas o no.</li>
+<li>Audiolibros MP3, divididos en capítulos cuando el archivo los contiene.</li>
 <li>Documentos reStructuredText.</li>
-<li>Archivos Windows Write (<code>.wri</code>).</li>
-<li>Archivos WinHelp (<code>.hlp</code>).</li>
-<li>Documentos Word 6 y Word 95.</li>
+<li>Archivos de Windows Write (<code>.wri</code>).</li>
+<li>Archivos de WinHelp (<code>.hlp</code>).</li>
+<li>Documentos de Word 6 y Word 95.</li>
 </ul>
 <h5 id="ocr-1">OCR</h5>
 <ul>
-<li>Las páginas PDF escaneadas ahora pueden reconocerse con el OCR integrado en Windows y macOS. Presiona <code>Enter</code> en una página escaneada para reconocerla, o usa OCR por lotes (<code>Ctrl+Shift+O</code>) para un rango de páginas.</li>
+<li>Las páginas PDF escaneadas ahora se pueden reconocer con el OCR integrado en Windows y macOS. Presiona <code>Enter</code> en una página escaneada para reconocerla, o utiliza Batch OCR (<code>Ctrl+Shift+O</code>) para un rango de páginas.</li>
 </ul>
 <h5 id="navegación">Navegación</h5>
 <ul>
-<li>Las fórmulas MathML en EPUB y HTML se representan como AsciiMath usando MathCAT. Usa <code>M</code> o <code>Shift+M</code> para navegar fórmulas, luego <code>Enter</code> o <code>Space</code> para abrir el MathML original en Vista de fórmulas.</li>
-<li>Un botón Buscar todo en el diálogo Buscar, que lista cada línea con una coincidencia para que puedas saltar directamente a la que quieras.</li>
-<li>Vistas de tablas, listas y páginas en la lista de elementos (<code>F7</code>).</li>
-<li>Ir a línea, Ir a página e Ir a porcentaje ahora aceptan <code>+n</code> y <code>-n</code> para moverte relativamente desde donde estés.</li>
-<li>Libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación de encabezados de su tabla de contenidos.</li>
-<li>Los libros KF8 (AZW3) ahora admiten navegación de secciones.</li>
-<li>Las páginas EPUB que son solo una imagen ahora muestran una línea para ella, para que puedas llegar a ellas en lugar de saltarlas directamente.</li>
+<li>Las fórmulas MathML en EPUB y HTML se renderizan como AsciiMath utilizando MathCAT. Utiliza <code>M</code> o <code>Shift+M</code> para navegar por fórmulas, luego <code>Enter</code> o <code>Space</code> para abrir el MathML original en Vista de fórmula.</li>
+<li>Un botón Buscar todo en el diálogo Buscar, que enumera cada línea con una coincidencia para que puedas saltar directamente a la que desees.</li>
+<li>Vistas de Tablas, Listas y Páginas en la lista de elementos (<code>F7</code>).</li>
+<li>Ir a Línea, Ir a Página e Ir a Porcentaje ahora aceptan <code>+n</code> y <code>-n</code> para moverte relativamente desde donde estás.</li>
+<li>Los libros EPUB, MOBI y CHM sin encabezados propios ahora obtienen navegación de encabezados de su tabla de contenidos.</li>
+<li>Los libros KF8 (AZW3) ahora admiten navegación por secciones.</li>
+<li>Las páginas EPUB que son solo una imagen ahora muestran una línea para ella, para que puedas aterrizar en ellas en lugar de saltarlas directamente.</li>
 </ul>
-<h5 id="audiolibros-1">Audiolibros</h5>
+<h5 id="audiolibros">Audiolibros</h5>
 <ul>
-<li>Controles de velocidad de reproducción, desde media velocidad hasta tres veces más rápido. Usa <code>Ctrl+Shift+.</code> y <code>Ctrl+Shift+,</code>, o el menú Herramientas.</li>
-<li>Los marcadores y notas en libros solo de audio ahora recuerdan la hora exacta en que los estableciste.</li>
+<li>Controles de velocidad de reproducción, desde media velocidad hasta tres veces más rápido. Use <code>Ctrl+Shift+.</code> y <code>Ctrl+Shift+,</code>, o el menú Herramientas.</li>
+<li>Marcapáginas y notas en libros solo de audio ahora recuerdan la hora exacta en la que los configuró.</li>
 <li>Posición siguiente y anterior (<code>Alt+Left</code> y <code>Alt+Right</code>) ahora funcionan en audiolibros.</li>
-<li>El progreso a través de un audiolibro ahora se mide por su grabación, por lo que Ir a porcentaje y la barra de estado coinciden con cuán avanzado estés realmente.</li>
+<li>El progreso a través de un audiolibro ahora se mide por su grabación, por lo que Ir a Porcentaje y la barra de estado coinciden con qué tan avanzado realmente está.</li>
 </ul>
 <h5 id="documentos-recientes">Documentos recientes</h5>
 <ul>
-<li>Un elemento Borrar documentos recientes en el submenú Documentos recientes.</li>
+<li>Un elemento Limpiar documentos recientes en el submenú Documentos recientes.</li>
 </ul>
 <h5 id="documentos-pdf-1">Documentos PDF</h5>
 <ul>
-<li>Una configuración para mantener cada línea de un PDF separada, en lugar de unirlas en párrafos.</li>
-<li>Las imágenes y figuras en PDFs ahora se anuncian.</li>
-<li>Los PDFs que llevan estructura de lectura pero no etiquetan ninguna de sus imágenes ahora anuncian esas imágenes, en lugar de omitirlas completamente del libro.</li>
+<li>Una configuración para mantener cada línea de un PDF separada, en lugar de agruparlas en párrafos.</li>
+<li>Las imágenes y figuras en PDF ahora se anuncian.</li>
+<li>Los PDF que contienen estructura de lectura pero no etiquetan sus imágenes ahora anuncian esas imágenes, en lugar de omitirlas completamente del libro.</li>
 </ul>
 <h5 id="vista-web">Vista web</h5>
 <ul>
-<li>Cualquier documento ahora puede abrirse en la vista web, no solo EPUB, HTML y Markdown.</li>
+<li>Ahora cualquier documento puede abrirse en la vista web, no solo EPUB, HTML y Markdown.</li>
 </ul>
 <h5 id="legibilidad">Legibilidad</h5>
 <ul>
-<li>Los encabezados ahora se dibujan en un tamaño que coincide con su nivel, y las imágenes y tablas se separan del texto que las rodea.</li>
+<li>Los encabezados ahora se dibujan con un tamaño que coincide con su nivel, y las imágenes y tablas se separan del texto que las rodea.</li>
 </ul>
 <h5 id="pb-1">pb</h5>
 <ul>
-<li><code>pb --list-formats</code> lista todos los formatos que pb puede leer.</li>
+<li><code>pb --list-formats</code> enumera todos los formatos que pb puede leer.</li>
 <li>pb ahora indica qué archivo no pudo leer y por qué.</li>
 </ul>
-<h4 id="corregido-1">Corregido</h4>
+<h4 id="corregido">Corregido</h4>
 <h5 id="general-3">General</h5>
 <ul>
-<li>Un libro reabierto al iniciar ahora se lee inmediatamente, en lugar de permanecer en silencio hasta que se cierre y se abra de nuevo.</li>
-<li>Un documento cuyo archivo se ha perdido ahora se puede eliminar de Todos los documentos, en lugar de permanecer en la lista sin importar cuántas veces confirmes.</li>
+<li>Un libro reabierto al iniciar ahora se lee de inmediato, en lugar de permanecer en silencio hasta que se cierre y se abra nuevamente.</li>
+<li>Un documento cuyo archivo ha desaparecido ahora se puede eliminar de Todos los documentos, en lugar de permanecer en la lista sin importar cuántas veces confirmes.</li>
 <li>Se corrigió un bloqueo al cerrar Paperback.</li>
-<li>Cerrar Paperback ahora oculta la ventana inmediatamente, en lugar de dejarla en pantalla mientras se guarda.</li>
+<li>Cerrar Paperback ahora oculta la ventana de inmediato, en lugar de dejarla en pantalla mientras se guarda.</li>
 <li>Los libros grandes con poco formato ahora se abren en aproximadamente la mitad del tiempo.</li>
 <li>Los mensajes elegidos de un menú, como “Este documento no tiene audio”, ya no se cortan por el lector de pantalla antes de que los escuches.</li>
-<li>Abrir un documento ya no deja habilitada la opción Reabrir el último cerrado cuando no hay nada que reabrir.</li>
-<li>Paperback ya no sigue reintentando documentos en tu lista reciente que se han perdido, y limita cuántos documentos recientes almacena.</li>
-<li>El archivo de configuración INI antiguo ahora se elimina una vez que se ha movido al nuevo formato.</li>
-<li>Los títulos de los diálogos de fuente y color, y el menú Exportar como en vietnamita, ahora están traducidos.</li>
-<li>La actualización ahora trae la ventana relanzada al frente, en lugar de dejarla detrás de todas las demás ventanas en <code>Alt+Tab</code>.</li>
-<li>El ajuste de línea ahora se aplica inmediatamente en documentos grandes, en lugar de recargar todo.</li>
+<li>Abrir un documento ya no deja Reabrír último cerrado habilitado cuando no hay nada que reabrir.</li>
+<li>Paperback ya no sigue reintentando documentos en tu lista reciente que han desaparecido, y limita cuántos documentos recientes almacena.</li>
+<li>El antiguo archivo de configuración INI ahora se elimina una vez que se ha movido al nuevo formato.</li>
+<li>Los títulos de los cuadros de diálogo de fuente y color, y el menú Exportar como en vietnamita, ahora están traducidos.</li>
+<li>La actualización ahora trae la ventana relanzada al frente, en lugar de dejarla detrás de todas las otras ventanas en Alt+Tab.</li>
+<li>El ajuste de texto ahora se aplica de inmediato en documentos grandes, en lugar de recargar todo.</li>
 </ul>
 <h5 id="navegación-1">Navegación</h5>
 <ul>
-<li><code>Alt+Left</code> ahora vuelve a donde saltaste, en lugar de a una posición anterior.</li>
-<li>Los sonidos de marcapáginas ahora solo se reproducen cuando te mueves sobre un marcapáginas, no cuando aterrizas en la línea donde se encuentra.</li>
-<li>Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir ahora te lleva directamente a la línea en la que aterrizas, en lugar de hacerte escuchar que el lector de pantalla lea la ventana de nuevo.</li>
-<li>Ir a línea, Ir a página e Ir a porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.</li>
+<li><code>Alt+Left</code> ahora vuelve a donde saltaste, en lugar de ir a una posición anterior.</li>
+<li>Los sonidos de marcapáginas ahora solo se reproducen cuando te mueves sobre un marcador, no cuando llegas a la línea en la que está.</li>
+<li>Cerrar la tabla de contenidos, la lista de elementos y los diálogos Ir a ahora te lleva directamente a la línea en la que aterrizas, en lugar de hacer que escuches de nuevo la lectura de la ventana del lector de pantalla.</li>
+<li>Ir a la línea, Ir a la página e Ir a porcentaje ahora rechazan números fuera del documento en lugar de ir silenciosamente a otro lugar.</li>
 <li>NVDA ya no corta el anuncio cuando un documento no tiene páginas.</li>
-<li>Presionar Aceptar en la tabla de contenidos sin movimiento ahora va a la entrada que ya estaba seleccionada.</li>
-<li>La tabla de contenidos, la lista de elementos y la lista de marcapáginas ya no se retrasan ni se cuelgan en libros con miles de entradas.</li>
-<li>Las flechas Arriba y Abajo ahora recuerdan su columna por documento, en lugar de llevarla cuando cambias de pestaña.</li>
+<li>Presionar Aceptar en la tabla de contenidos sin moverte ahora va a la entrada que ya estaba seleccionada.</li>
+<li>La tabla de contenidos, la lista de elementos y la lista de marcapáginas ya no se ralentizan ni se cuelgan en libros con miles de entradas.</li>
+<li>Las flechas Arriba y Abajo ahora recuerdan su columna por documento, en lugar de mantenerla cuando cambias de pestañas.</li>
 </ul>
-<h5 id="audiolibros-2">Audiolibros</h5>
+<h5 id="libros-de-audio-1">Libros de Audio</h5>
 <ul>
-<li>La reproducción de audio ahora usa <code>Control+Space</code> en macOS, ya que <code>Command+Space</code> pertenece a Spotlight.</li>
+<li>La reproducción de Audio ahora usa <code>Control+Space</code> en macOS, ya que <code>Command+Space</code> pertenece a Spotlight.</li>
 </ul>
 <h5 id="documentos-pdf-2">Documentos PDF</h5>
 <ul>
-<li>Se corrigieron los PDF exportados desde Apple Pages que se leían como texto sin formato, sin los encabezados y listas con los que se escribieron.</li>
-<li>Se corrigieron los párrafos y encabezados PDF que se dividían en cada línea, y palabras que se dividían en espacios.</li>
-<li>Se corrigieron los encabezados PDF numerados que se ejecutaban juntos en un encabezado.</li>
-<li>Se corrigieron los PDF cuyo árbol de estructura no lleva a ningún texto y se abrían vacíos.</li>
-<li>Las líneas configuradas en una fuente monoespaciada, como código, ya no se unen en párrafos.</li>
+<li>Se corrigió que los PDF exportados desde Apple Pages se leyeran como texto sin formato, sin los encabezados ni las listas con los que fueron escritos.</li>
+<li>Se corrigió que los párrafos y encabezados de PDF se dividieran en cada línea, y que las palabras se dividieran en espacios.</li>
+<li>Se corrigió que los encabezados numerados de PDF se ejecutaran juntos en un único encabezado.</li>
+<li>Se corrigió que los PDF cuyo árbol de estructura no lleva a texto abrieran vacíos.</li>
+<li>Las líneas establecidas en una fuente monoespaciada, como código, ya no se unen en párrafos.</li>
 <li>Los encabezados y pies de página ya no se leen en cada página de PDF sin etiquetar.</li>
 <li>Los PDF que etiquetan sus encabezados y pies de página como texto ordinario ya no repiten el título y el número de página entre dos párrafos en cada página.</li>
-<li>Los PDF ahora muestran su título real, en lugar del nombre de archivo.</li>
+<li>Los PDF ahora muestran su título real, en lugar de su nombre de archivo.</li>
 </ul>
 <h5 id="libros-mobiazw3">Libros MOBI/AZW3</h5>
 <ul>
-<li>Los libros MOBI grandes ya no se quedan sin memoria, y ya no se cortan después de 20 MB.</li>
+<li>Los libros MOBI grandes ya no se quedan sin memoria y ya no se cortan después de 20 MB.</li>
 <li>Los libros MOBI y AZW3 ahora se abren mucho más rápido.</li>
-<li>Se corrigió la pérdida de la lista de capítulos en libros MOBI.</li>
-<li>Se corrigió el texto distorsionado donde los libros MOBI cambian de un registro a otro.</li>
+<li>Se corrigió el problema de los libros MOBI que perdían su lista de capítulos.</li>
+<li>Se corrigió el texto distorsionado donde los libros MOBI pasan de un registro a otro.</li>
 </ul>
 <h5 id="vista-web-1">Vista web</h5>
 <ul>
-<li>La vista web ya no carga todo un libro enorme a la vez.</li>
+<li>La vista web ya no carga la totalidad de un libro enorme de una sola vez.</li>
 <li>La vista web ahora muestra documentos completos cuando el lector los muestra completos, en lugar de solo una parte de ellos.</li>
 </ul>
 <h5 id="otros-formatos">Otros formatos</h5>
 <ul>
-<li>Los libros FictionBook (.fb2) escritos en windows-1251, que es la mayoría de ellos, ahora se abren en lugar de no poder leerse.</li>
+<li>Los libros FictionBook (.fb2) escritos en windows-1251, que es la mayoría, ahora se abren en lugar de no poder leerse.</li>
 <li>Los libros FictionBook que usan un espacio de nombres o una entidad HTML que nunca declararon ahora se abren, en lugar de ser rechazados como rotos.</li>
 <li>Los libros en codificaciones heredadas ahora se abren mucho más rápido.</li>
-<li>Se corrigió que algunos archivos de texto en chino se abrieran como texto distorsionado.</li>
-<li>Los archivos OpenDocument protegidos con contraseña ahora solicitan su contraseña, en lugar de ser reportados como rotos.</li>
-<li>Los archivos PowerPoint heredados protegidos con contraseña ahora se abren, y las diapositivas PowerPoint heredadas ya no pierden su texto.</li>
-<li>Los archivos de texto sin formato guardados con una extensión <code>.rtf</code> ahora se abren como texto, en lugar de fallar con un error.</li>
+<li>Se corrigió que algunos archivos de texto en chino se abrieran como texto ilegible.</li>
+<li>Los archivos OpenDocument protegidos con <code>Contraseña</code> ahora solicitan su contraseña, en lugar de ser reportados como rotos.</li>
+<li>Los archivos PowerPoint heredados protegidos con contraseña ahora se abren, y las diapositivas de PowerPoint heredadas ya no pierden su texto.</li>
+<li>Los archivos de texto sin formato guardados con la extensión <code>.rtf</code> ahora se abren como texto, en lugar de fallar con un error.</li>
 <li>Las palabras de control RTF ya no aparecen como texto.</li>
 </ul>
 <h4 id="ios-y-android-3">iOS y Android</h4>
-<p>Las aplicaciones de iOS y Android abren todos los formatos que hace el escritorio, e incluyen:</p>
+<p>Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión de escritorio, e incluyen:</p>
 <ul>
-<li>Lectura en voz alta, con tu opción de voz, velocidad y tono, un control de velocidad de habla en la barra de lectura y una pausa opcional entre párrafos.</li>
-<li>Reproducción de audiolibros DAISY, M4B y MP3, que continúa en segundo plano y desde la pantalla de bloqueo.</li>
+<li>Lectura en voz alta, con tu elección de voz, velocidad y tono, un control de velocidad de voz justo en la barra de lectura, y una pausa opcional entre párrafos.</li>
+<li>Reproducción de audiolibros DAISY, M4B y MP3, que continúa funcionando en segundo plano y desde la pantalla de bloqueo.</li>
 <li>Navegación por encabezados, páginas, enlaces, tablas, listas y más desde la barra de lectura, además de la tabla de contenidos y Buscar.</li>
-<li>Un temporizador de sueño, recuento de palabras y exportación de documentos, además de un diccionario de habla en iOS. En iOS, la exportación se realiza a través de la hoja de compartir, por lo que un libro puede ir a otra aplicación o a Archivos, en otro formato o exactamente como es.</li>
+<li>Un temporizador de sueño, recuento de palabras y exportación de documentos, además de un diccionario de voz en iOS. En iOS, la exportación se realiza a través de la hoja de contenido compartido, por lo que un libro puede ir a otra aplicación o a Archivos, en otro formato o exactamente como está.</li>
 <li>Opciones de tamaño de texto, espaciado y texto de alto contraste.</li>
-<li>Atajos de teclado que coinciden con el escritorio.</li>
+<li>Atajos de teclado que coinciden con la versión de escritorio.</li>
 </ul>
 <h3 id="versión-092">Versión 0.9.2</h3>
 <ul>
 <li>Los audiolibros ya no hacen que el lector de pantalla lea una serie de espacios cuando enfocas el campo de texto.</li>
-<li>Los audiolibros ahora nombran el archivo mientras lo recorres por secciones.</li>
-<li>Los audiolibros ahora informan su duración real, en lugar de afirmar que cada archivo dura 24 horas.</li>
-<li>Cerrar la Vista Web con <code>Escape</code> ya no muestra una alerta de depuración después de haber seguido un enlace dentro de ella.</li>
-<li>Copiar después de Seleccionar todo ahora te da el documento completo, en lugar de solo la parte cargada actualmente.</li>
-<li>Buscar ahora va directamente a la línea encontrada, en lugar de obligarte a escuchar al lector de pantalla leyendo la ventana nuevamente cuando el enfoque regresa al libro.</li>
-<li>Se corrigieron los EPUB que llevan un bloque ZIP64 extraviado que se negaban a abrirse con “Invalid local file header”.</li>
-<li>Se corrigieron los documentos largos que volvían a su inicio mientras un lector de pantalla los leía continuamente.</li>
-<li>Los enlaces en la Vista Web ahora te llevan a la sección a la que apuntan, en lugar de fallar con “File not found”.</li>
-<li>El anuncio automático “Document reloaded” ya no interrumpe a tu lector de pantalla a mitad de oración, sino que espera a que termine lo que estaba diciendo.</li>
-<li>La pestaña General del diálogo Configuración ahora recorre sus opciones en el orden en que aparecen en la pantalla, con el canal de actualización directamente después de la opción de verificar actualizaciones.</li>
-<li>Windows ahora siempre mostrará “Paperback” en el menú Abrir con, en lugar de la línea de eslogan completa del programa.</li>
-<li>Recuento de palabras e Información del documento ahora muestran cuántos archivos contiene un audiolibro y su duración total.</li>
+<li>Los audiolibros ahora nombran el archivo mientras avanzas por secciones.</li>
+<li>Los audiolibros ahora informan de su duración real, en lugar de afirmar que cada archivo dura 24 horas.</li>
+<li>Cerrar Vista web con Escape ya no muestra una alerta de depuración después de haber seguido un enlace dentro de ella.</li>
+<li>Copiar después de Seleccionar Todo ahora te da el documento completo, en lugar de solo la parte cargada actualmente.</li>
+<li>Buscar ahora va directamente a la línea que encontró, en lugar de obligarte a esperar a que el lector de pantalla lea la ventana nuevamente cuando el enfoque vuelve al libro.</li>
+<li>Se corrigieron EPUB que llevan un bloque ZIP64 extraño y se negaban a abrirse con “Encabezado de archivo local no válido”.</li>
+<li>Se corrigieron documentos largos que retrocedían a su inicio mientras un lector de pantalla los leía continuamente.</li>
+<li>Los enlaces en Vista web ahora te llevan a la sección a la que apuntan, en lugar de fallar con “Archivo no encontrado”.</li>
+<li>El anuncio automático “Documento recargado” ya no corta al lector de pantalla a mitad de oración, sino que espera a que termine de decir lo que estaba diciendo.</li>
+<li>La pestaña General del diálogo Configuración ahora tabula a través de sus opciones en el orden en que aparecen en pantalla, con el canal de actualización directamente después de la opción de verificación de actualizaciones.</li>
+<li>Windows ahora siempre mostrará “Paperback” en el menú Abrir con, en lugar de la etiqueta completa del programa.</li>
+<li>Recuento de palabras e Información del documento ahora muestran cuántos archivos contiene un audiolibro y cuánto tiempo dura en total.</li>
 </ul>
 <h3 id="versión-091">Versión 0.9.1</h3>
 <ul>
-<li>Los sonidos de marcadores y notas ahora se reproducen en macOS.</li>
-<li>Los libros DAISY ahora reproducen su audio en macOS, en lugar de abrir y rastrear su cronología en silencio.</li>
-<li>Se corrigieron las comillas rizadas, guiones largos y caracteres similares que desaparecían de los documentos RTF, combinando las palabras circundantes.</li>
-<li>Se corrigieron las imágenes RTF que filtraban sus datos sin procesar en el documento como texto desordenado.</li>
-<li>Se corrigió el submenú Documentos recientes que mantenía entradas obsoletas hasta que algo más sucedía para reconstruirlo.</li>
-<li>Los aceleradores de teclado están de vuelta en todas las traducciones, por lo que los menús de ruso tienen acceso desde teclado nuevamente.</li>
+<li>Los sonidos de marcapáginas y notas ahora se reproducen en macOS.</li>
+<li>Los libros DAISY ahora reproducen su audio en macOS, en lugar de abrirse y rastrear su cronograma en silencio.</li>
+<li>Se corrigió el problema de que las comillas rizadas, rayas emparejadas y caracteres similares desaparecieran de los documentos RTF, uniendo las palabras circundantes al hacerlo.</li>
+<li>Se corrigió el problema de que las imágenes RTF filtraran sus datos sin procesar en el documento como texto desordenado.</li>
+<li>Se corrigió el problema de que el submenú Documentos recientes conservara entradas obsoletas hasta que algo más sucediera para reconstruirlo.</li>
+<li>Los aceleradores de teclado vuelven a estar en cada traducción, así que los menús del ruso tienen acceso por teclado de nuevo.</li>
 <li>Los documentos CHM grandes ahora se abren hasta siete veces más rápido.</li>
-<li>Los documentos abiertos ahora se registran con Windows, por lo que aparecen en la lista de saltos de la barra de tareas y en la lista reciente del menú Inicio.</li>
-<li>Options ha sido renombrado a Settings, coincidiendo con las aplicaciones móviles y, en macOS, con la convención de la plataforma.</li>
-<li>Paperback ahora recuerda la posición, tamaño y estado maximizado de su ventana entre ejecuciones.</li>
-<li>Las formas plurales ahora están traducidas, por lo que los mensajes que cuentan cosas se leen correctamente en idiomas que necesitan más de una forma.</li>
-<li>Seleccionar el archivo ncc.html de un libro DAISY ahora abre el audiolibro completo en lugar de solo su texto.</li>
-<li>Los nombres de acciones del diálogo Personalizar atajos de teclado ahora pueden ser traducidos.</li>
+<li>Los documentos abiertos ahora se registran con Windows, por lo que aparecen en la lista de accesos directos de la barra de tareas y en la lista reciente del menú Inicio.</li>
+<li>Configuración ha sido renombrado desde Opciones, coincidiendo con las aplicaciones móviles y, en macOS, la convención de la plataforma.</li>
+<li>Paperback ahora recuerda la posición, el tamaño y el estado maximizado de su ventana entre ejecuciones.</li>
+<li>Las formas plurales ahora se traducen, por lo que los mensajes que cuentan cosas se leen correctamente en idiomas que necesitan más de una forma.</li>
+<li>Seleccionar el archivo ncc.html de un libro DAISY ahora abre el libro de audio completo en lugar de solo su texto.</li>
+<li>Los nombres de acciones del diálogo Personalizar atajos de teclado ahora se pueden traducir.</li>
 <li>El título del documento ahora viene primero en la barra de título, por lo que los libros abiertos se pueden distinguir en la barra de tareas y Alt+Tab.</li>
 <li>El diálogo de actualización ahora está traducido.</li>
 </ul>
 <h3 id="versión-090">Versión 0.9.0</h3>
-<h4 id="agregado-1">Agregado</h4>
+<h4 id="añadido-2">Añadido</h4>
 <h5 id="general-4">General</h5>
 <ul>
-<li>Una herramienta de CLI, llamada pb, para convertir rápidamente cualquiera de los formatos compatibles de Paperback a HTML, Markdown o texto sin formato.</li>
+<li>Una herramienta CLI, llamada pb, para convertir rápidamente cualquiera de los formatos compatibles de Paperback a HTML, Markdown o texto sin formato.</li>
 <li>Una opción para recargar documentos que han sido modificados por otros programas en el disco.</li>
-<li>Una opción Ver origen para abrir el código fuente de un documento en una nueva pestaña, útil para editar Markdown por ejemplo.</li>
-<li>El texto del documento ahora está paginado, lo que significa que puede cargar libros con decenas de millones de palabras en solo un par de segundos. Por favor, informe de cualquier comportamiento extraño que encuentre.</li>
+<li>Una opción Ver Código Fuente para abrir el código fuente de un documento en una nueva pestaña, útil para editar Markdown por ejemplo.</li>
+<li>El texto del documento ahora está paginado, lo que significa que puede cargar libros con decenas de millones de palabras en solo un par de segundos. Por favor, Informar de un problema si encuentra alguna anomalía con esto.</li>
 </ul>
-<h5 id="compatibilidad-de-plataformas">Compatibilidad de plataformas</h5>
+<h5 id="compatibilidad-con-plataformas">Compatibilidad con plataformas</h5>
 <ul>
 <li>¡Compatibilidad con Windows ARM64!</li>
 <li>¡Compatibilidad nativa con macOS!</li>
@@ -745,381 +799,381 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h5 id="diálogo-todos-los-documentos">Diálogo Todos los documentos</h5>
 <ul>
-<li>Un botón localizar para ubicar libros faltantes que acaban de cambiar su ruta.</li>
-<li>Un filtro de estado y una barra de estado, para que pueda filtrar por estado del documento y ver cuántos documentos se muestran y se seleccionan.</li>
+<li>Un botón de localización para localizar libros faltantes que acaban de cambiar su ruta.</li>
+<li>Un filtro de estado y una barra de estado, para que puedas filtrar por estado del documento y ver cuántos documentos se muestran y se seleccionan.</li>
 <li>El atajo <code>Ctrl+Shift+A</code> para deseleccionar todos los documentos.</li>
 </ul>
-<h5 id="opciones-y-legibilidad">Opciones y legibilidad</h5>
+<h5 id="opciones-y-legibilidad">Opciones y Legibilidad</h5>
 <ul>
 <li>Una pestaña de legibilidad, con las siguientes opciones:
 <ul>
-<li>Ajuste de línea (movido de general);</li>
-<li>Renderizar tablas en línea (nuevo en esta versión, ver a continuación);</li>
+<li>Ajuste de texto (movido desde general);</li>
+<li>Mostrar tablas en línea (nuevo en esta versión, ver más abajo);</li>
 <li>Fuente;</li>
 <li>Color de fondo;</li>
-<li>Espaciado de línea;</li>
-<li>Espaciado de párrafo;</li>
-<li>Espaciado de letras;</li>
+<li>Interlineado;</li>
+<li>Espaciado entre párrafos;</li>
+<li>Eespaciado entre letras;</li>
 <li>Alineación de texto.</li>
 </ul>
 </li>
-<li>Un elemento del menú de ajuste de línea y su correspondiente tecla de atajo.</li>
-<li>Un botón para determinar cómo desea que se muestren las tablas, y se unificó cómo se muestran las tablas en todos los documentos.</li>
+<li>Un elemento de menú de ajuste de texto y su correspondiente atajo de teclado.</li>
+<li>Un control para determinar cómo deseas que se muestren las tablas, y se unificó cómo se muestran las tablas en todos los documentos.</li>
 </ul>
 <h5 id="navegación-2">Navegación</h5>
 <ul>
-<li>Compatibilidad con la navegación por contenedor.</li>
+<li>Soporte para navegar por contenedor.</li>
 <li>Una opción para mover automáticamente el cursor al inicio de la línea al navegar entre líneas, similar al modo de exploración en lectores de pantalla.</li>
-<li>El atajo de teclado de iguales para anunciar su porcentaje actual a través de un documento.</li>
+<li>El atajo de teclado igual para anunciar tu porcentaje actual en un documento.</li>
 </ul>
-<h5 id="marcadores">Marcadores</h5>
+<h5 id="marcadores-1">Marcadores</h5>
 <ul>
-<li>Marcadores temporales: puede tener uno por documento, y persisten. Use barra diagonal para establecer uno y barra invertida para saltar a él.</li>
+<li>Marcadores temporales: puedes tener uno por documento, y persisten. Usa barra inclinada para establecer uno e invertida para ir a él.</li>
 </ul>
 <h5 id="recuento-de-palabras">Recuento de palabras</h5>
 <ul>
-<li>Tiempo de lectura estimado en el diálogo de recuento de palabras, así como la capacidad de establecer su velocidad de lectura para que esta métrica sea realmente útil.</li>
-<li>Si hay una selección activa cuando abre el diálogo de recuento de palabras, ahora se mostrará cuántas palabras ha seleccionado.</li>
+<li>Tiempo de lectura estimado en el diálogo de recuento de palabras, así como la capacidad de establecer tu velocidad de lectura para hacer que esta métrica sea realmente útil.</li>
+<li>Si hay una selección activa cuando abres el diálogo de recuento de palabras, ahora se mostrará cuántas palabras tienes seleccionadas.</li>
 </ul>
 <h5 id="atajos-de-teclado-1">Atajos de teclado</h5>
 <ul>
-<li>La capacidad de personalizar todos los atajos de teclado en la aplicación a través de un diálogo simple.</li>
+<li>La capacidad de personalizar cada atajo de teclado en la aplicación a través de un diálogo simple.</li>
 <li>Un atajo de teclado configurable para restaurar Paperback desde la bandeja del sistema.</li>
 </ul>
-<h5 id="idiomas">Idiomas</h5>
+<h5 id="idioma">Idioma</h5>
 <ul>
 <li>Holandés, finlandés y polaco.</li>
 </ul>
 <h5 id="exportar">Exportar</h5>
 <ul>
-<li>Se expandió el elemento del menú de exportación para permitir exportar a HTML y Markdown, además de texto sin formato.</li>
+<li>Se amplió el elemento de menú Exportar para permitir la exportación a HTML y Markdown, además de texto sin formato.</li>
 </ul>
 <h5 id="actualizador">Actualizador</h5>
 <ul>
-<li>Un botón cancelar al diálogo de actualización en curso.</li>
-<li>El actualizador ahora valida que el archivo descargado no haya sido manipulado.</li>
+<li>Un botón Cancelar en el diálogo de actualización en progreso.</li>
+<li>El actualizador ahora valida que el archivo descargado no haya sido alterado.</li>
 </ul>
 <h5 id="vista-web-2">Vista web</h5>
 <ul>
-<li>La vista web ahora se abre en su posición de lectura actual.</li>
+<li>La vista web ahora se abre en tu posición de lectura actual.</li>
 </ul>
 <h5 id="libros-daisy">Libros DAISY</h5>
 <ul>
 <li>Compatibilidad con libros DAISY 2.0.</li>
 <li>Compatibilidad con reproducción de audio DAISY 2.02.</li>
 </ul>
-<h5 id="audiolibros-3">Audiolibros</h5>
+<h5 id="libros-de-audio-2">Libros de audio</h5>
 <ul>
-<li>La capacidad de reproducir audiolibros, actualmente compatible tanto con audio DAISY (incluyendo audio DAISY + texto) como con archivos ZIP de archivos de audio.</li>
-<li>Atajos de teclado y elementos del menú para reproducir/pausar la narración, avanzar y retroceder, y ajustar la cantidad de búsqueda.</li>
-<li>Opciones para sincronizar el cursor de lectura con la reproducción de audio, establecer la cantidad de búsqueda de audio y elegir si la búsqueda más allá del final de un capítulo continúa en el siguiente.</li>
+<li>La capacidad de reproducir libros de audio, compatibles actualmente con DAISY de audio (incluyendo DAISY de audio + texto) y archivos comprimidos de audio.</li>
+<li>Atajos de teclado y elementos de menú para reproducir/pausar la narración, desplazarse hacia adelante y hacia atrás, y ajustar la cantidad de desplazamiento.</li>
+<li>Opciones para sincronizar el cursor de lectura con la reproducción de audio, establecer la cantidad de desplazamiento de audio y elegir si desplazarse pasado el final de un capítulo continúa hacia el siguiente.</li>
 </ul>
 <h5 id="documentos-chm">Documentos CHM</h5>
 <ul>
-<li>Compatibilidad con listas, elementos de lista, figuras e imágenes.</li>
+<li>Soporte para listas, elementos de lista, figuras e imágenes.</li>
 </ul>
 <h5 id="powerpoint">PowerPoint</h5>
 <ul>
-<li>Los documentos de PowerPoint ahora son compatibles con tablas.</li>
+<li>Los documentos de PowerPoint ahora admiten tablas.</li>
 </ul>
-<h4 id="corregido-2">Corregido</h4>
+<h4 id="corregido-1">Corregido</h4>
 <h5 id="general-5">General</h5>
 <ul>
-<li>Los documentos codificados en conjuntos de caracteres CJK heredados, como GBK, Big5 y Shift_JIS, ahora se mostrarán correctamente en lugar de como mojibake.</li>
+<li>Los documentos codificados en codificaciones CJK heredadas, como GBK, Big5 y Shift_JIS, ahora se renderizarán correctamente en lugar de como un montón de caracteres ilegibles.</li>
 <li>“Reabrir última cerrada” intentando reabrir el archivo readme incluido.</li>
-<li>Tu pestaña seleccionada no se enfocaba correctamente después de reiniciar Paperback.</li>
-<li>El manejo de archivos en unidades de red de Windows en Paperback: presionar mostrar archivo en carpeta ahora enfoca correctamente el archivo en el almacenamiento de red, y las rutas ya no contienen caracteres extraños.</li>
-<li>Los archivos .paperback ya no se cargarán forzosamente en la restauración de documentos; en su lugar, se te pedirá confirmación cuando se encuentre uno.</li>
+<li>La pestaña seleccionada no recibía el enfoque correcto después de reiniciar Paperback.</li>
+<li>El manejo de Paperback de archivos en unidades de red de Windows: presionar mostrar archivo en carpeta ahora enfoca correctamente el archivo en el almacenamiento de red, y las rutas ya no contienen caracteres extraños.</li>
+<li>Los archivos .paperback ya no se cargarán forzosamente en la restauración del documento; en su lugar, se le pedirá confirmación cuando se encuentre uno.</li>
 <li>Abrir carpeta contenedora ahora enfoca el archivo dado en el explorador.</li>
-<li>Abrir el archivo readme ahora respetará tu idioma seleccionado.</li>
+<li>Abrir el archivo readme ahora respetará el idioma seleccionado.</li>
 <li>La interfaz de usuario de Paperback ahora se escalará correctamente en pantallas de alta resolución.</li>
-<li>El menú ahora se actualiza correctamente, y el enfoque se mueve al control de texto, al abrir la ayuda en Paperback.</li>
+<li>El menú ahora se actualiza correctamente, y el enfoque se mueve al control de texto, cuando se abre ayuda en Paperback.</li>
 <li>Se cambió a un método mucho más seguro de IPC en Windows.</li>
 <li>El título del documento activo ahora se leerá al cambiar entre pestañas.</li>
 <li>Se redujo el uso de memoria en documentos grandes reduciendo a la mitad el tamaño de las tablas de índice interno por carácter.</li>
 </ul>
 <h5 id="diálogo-todos-los-documentos-1">Diálogo Todos los documentos</h5>
 <ul>
-<li>Escape no cerraba los diálogos de Información del documento y Todos los documentos.</li>
+<li>Escape no cerraba los diálogos Información del documento y Todos los documentos.</li>
 <li>La barra de título no se actualizaba después de cerrar un documento desde el diálogo de todos los documentos.</li>
-<li>Readme.html ya no se añadirá a tu lista de todos los documentos cuando se abre mediante Shift+F1.</li>
+<li>Readme.html ya no se añadirá a tu lista de todos los documentos cuando se abra a través de Shift+F1.</li>
 <li>Eliminar documentos del diálogo de recientes ahora también cerrará su pestaña activa.</li>
-<li>Tu filtro de búsqueda ahora se preserva después de eliminar un documento.</li>
+<li>Tu filtro de búsqueda ahora se conserva después de eliminar un documento.</li>
 </ul>
 <h5 id="navegación-3">Navegación</h5>
 <ul>
-<li>La navegación de página anunciaba texto de línea incorrecto en algunas situaciones.</li>
-<li>Ir a línea, Ir a página e Ir a porcentaje colocaban el cursor en la posición incorrecta en documentos grandes.</li>
-<li>Buscar y Buscar siguiente no respetaban la ventana del documento cargado en documentos grandes.</li>
+<li>Navegación de página anunciando texto de línea incorrecto en algunas situaciones.</li>
+<li>Ir a Línea, Ir a Página e Ir a Porcentaje colocando el cursor en la posición incorrecta en documentos grandes.</li>
+<li>Buscar y Buscar el siguiente no respetando la ventana del documento cargado en documentos grandes.</li>
 </ul>
-<h5 id="marcadores-1">Marcadores</h5>
+<h5 id="marcadores-2">Marcadores</h5>
 <ul>
-<li>Los sonidos de marcador/nota ahora deberían reproducirse correctamente solo cuando navegues sobre una palabra que contenga uno.</li>
+<li>Los sonidos de Marcador/nota ahora deberían reproducirse correctamente de forma exclusiva cuando navegue sobre una palabra que contiene uno.</li>
 </ul>
 <h5 id="legibilidad-1">Legibilidad</h5>
 <ul>
-<li>Aplicar ajuste de palabras te lanzaba al inicio del documento.</li>
+<li>Aplicar Ajuste de texto te lleva al inicio de tu documento.</li>
 </ul>
 <h5 id="vista-web-3">Vista web</h5>
 <ul>
-<li>El diálogo de vista web no era redimensionable y aparecía con un tamaño inicial muy pequeño.</li>
-<li>Las imágenes ahora deberían mostrarse correctamente en la vista web integrada.</li>
+<li>El diálogo de Vista web no es redimensionable y aparece con un tamaño inicial muy pequeño.</li>
+<li>Las imágenes ahora deberían mostrarse correctamente en la Vista web incrustada.</li>
 </ul>
-<h5 id="actualizador-1">Actualizador</h5>
+<h5 id="updater">Updater</h5>
 <ul>
-<li>El actualizador ahora muestra correctamente el contenido de etiquetas de código markdown en las notas de la versión.</li>
+<li>El actualizador ahora muestra correctamente el contenido de las etiquetas de código Markdown en las notas de la versión.</li>
 </ul>
 <h5 id="libros-daisy-1">Libros DAISY</h5>
 <ul>
-<li>Los libros DAISY mostraban información incorrecta en la barra de estado.</li>
-<li>Cargando libros DAISY con declaraciones de codificación falsas.</li>
+<li>Los libros DAISY muestran información incorrecta en la barra de estado.</li>
+<li>Carga de libros DAISY con declaraciones de codificación falsas.</li>
 </ul>
 <h5 id="documentos-rtf">Documentos RTF</h5>
 <ul>
-<li>Análisis de documentos RTF con caracteres no latinos en ellos.</li>
-<li>Grupos RTF <code>\pict</code> para que los datos de imagen integrados ya no se filtren en el texto del documento.</li>
+<li>Análisis de documentos RTF con caracteres no latinos.</li>
+<li>Grupos RTF <code>\pict</code> para que los datos de imágenes incrustadas ya no se filtren al texto del documento.</li>
 </ul>
 <h5 id="libros-mobiazw3-1">Libros Mobi/AZW3</h5>
 <ul>
-<li>Los anclajes filepos en libros Mobi dividían etiquetas HTML e insertaban basura en el texto del libro.</li>
+<li>Las anclas de Filepos en libros Mobi dividen etiquetas HTML e introducen basura en el texto del libro.</li>
 <li>Enlaces en libros Mobi heredados.</li>
-<li>Análisis de AZW3 significativamente mejorado.</li>
+<li>Análisis de AZW3 muy mejorado.</li>
 </ul>
-<h5 id="documentos-word">Documentos Word</h5>
+<h5 id="documentos-de-word">Documentos de Word</h5>
 <ul>
-<li>Los documentos Word con nombres de estilos específicos de la configuración regional no mostraban correctamente sus encabezados.</li>
+<li>Documentos de Word con nombres de estilos específicos de la configuración regional que no renderizan correctamente sus encabezados.</li>
 </ul>
 <h5 id="documentos-htmlxhtml">Documentos HTML/XHTML</h5>
 <ul>
-<li>Los elementos dl, dt y dd no producían saltos de línea en documentos XHTML.</li>
+<li>Los elementos dl, dt y dd no producen saltos de línea en documentos XHTML.</li>
 </ul>
 <h5 id="documentos-pdf-3">Documentos PDF</h5>
 <ul>
-<li>Paperback ahora recurre a la extracción de texto sin formato para PDF etiquetados falsamente.</li>
-<li>Los documentos PDF que contienen caracteres de control en sus títulos y/o marcadores ya no harán que Paperback falle al abrirse.</li>
+<li>Paperback ahora recurre a la extracción de texto sin formato para PDF etiquetados incorrectamente.</li>
+<li>Los documentos PDF que contienen caracteres de control en sus títulos y/o marcadores ya no harán que Paperback se bloquee al abrirse.</li>
 </ul>
 <h3 id="versión-085">Versión 0.8.5</h3>
 <ul>
-<li>Se agregó soporte de página a libros epub.</li>
-<li>Se agregó soporte para documentos de Microsoft Office cifrados. Actualmente se admiten Word heredado, Word moderno y Powerpoint moderno, con Powerpoint heredado planeado para el futuro.</li>
-<li>¡Se agregó soporte para documentos de Microsoft Word heredados!</li>
-<li>¡Se agregó soporte para presentaciones de Powerpoint heredadas!</li>
-<li>¡Se agregó soporte para libros mobi y AZW3!</li>
-<li>¡Se agregó soporte para archivos PDF etiquetados!</li>
-<li>Se agregó el atajo <code>ctrl+q</code> para salir de la aplicación.</li>
-<li>¡Se agregó soporte para libros comprimidos de Bookshare (tanto DAISY como Word)!</li>
-<li>El texto alternativo para imágenes integradas ahora debería mostrarse correctamente.</li>
-<li>Los documentos CHM ahora admiten correctamente la navegación de enlaces internos.</li>
-<li>Se corrigió que ir a página estuviera desviado por 1.</li>
-<li>Se corrigió que la tecla Escape no funcionara para cerrar el diálogo de apertura como.</li>
+<li>Se añadió compatibilidad con páginas en libros epub.</li>
+<li>Se añadió compatibilidad con documentos cifrados de Microsoft Office. Actualmente se admiten Word heredado, Word moderno y Powerpoint moderno, con Powerpoint heredado planeado para el futuro.</li>
+<li>¡Se añadió compatibilidad con documentos de Microsoft Word heredados!</li>
+<li>¡Se añadió compatibilidad con presentaciones de Powerpoint heredadas!</li>
+<li>¡Se añadió compatibilidad con libros mobi y AZW3!</li>
+<li>¡Se añadió compatibilidad con archivos PDF etiquetados!</li>
+<li>Se añadió el atajo <code>Ctrl+Q</code> para salir de la aplicación.</li>
+<li>¡Se añadió compatibilidad con libros comprimidos de Bookshare (tanto DAISY como Word)!</li>
+<li>El texto alternativo para imágenes incrustadas ahora debe mostrarse correctamente.</li>
+<li>Los documentos CHM ahora permiten correctamente la navegación por enlaces internos.</li>
+<li>Se corrigió que ir a la página estuviera desplazado por 1.</li>
+<li>Se corrigió que la tecla Escape no funcionara para cerrar el diálogo de abrir como.</li>
 <li>Se corrigió que el menú contextual del lector no apareciera al hacer clic derecho o presionar la tecla Aplicaciones.</li>
 <li>Se corrigió que a veces se enfocara el documento incorrecto al abrir documentos desde la línea de comandos.</li>
-<li>Los PDF solo de imagen se detectan nuevamente y te alertan de su existencia.</li>
-<li>Ahora es posible navegar por imágenes y figuras con <code>g</code>/<code>Shift+G</code> y <code>f</code>/<code>Shift+F</code>, respectivamente.</li>
-<li>Paperback ahora respetará tu configuración de modo oscuro de la aplicación.</li>
-<li>Se eliminó el soporte DAISY XML, ya que ya no es necesario.</li>
-<li>Se volvió a cambiar a la navegación nativa Win32 de primera letra en el árbol de tabla de contenidos.</li>
+<li>Los PDF que contienen solo imágenes se detectan nuevamente y le alertan de su existencia.</li>
+<li>Ahora es posible navegar a través de imágenes y figuras con <code>g</code>/<code>Shift+G</code> y <code>f</code>/<code>Shift+F</code>, respectivamente.</li>
+<li>Paperback ahora respetará la configuración de modo oscuro de su aplicación.</li>
+<li>Se eliminó la compatibilidad con DAISY XML, ya que ya no es necesaria.</li>
+<li>Se volvió a cambiar a la navegación nativa por primera letra de Win32 en el árbol de tabla de contenidos.</li>
 <li>El diálogo de error de carga ahora muestra mensajes de error más detallados.</li>
-<li>La vista web ahora se abrirá mucho más rápido y suavemente.</li>
+<li>Vista web ahora se abrirá mucho más rápido y sin problemas.</li>
 </ul>
 <h3 id="versión-082">Versión 0.8.2</h3>
 <ul>
-<li>¡Se agregó soporte de página a documentos RTF!</li>
-<li>Se corrigió un error donde abrir la vista web en epubs que contienen enlaces externos los activaría automáticamente.</li>
-<li>Se corrigió un error donde el analizador RTF no colocaría un espacio entre palabras en casos raros.</li>
-<li>Se corrigieron párrafos divididos en varias líneas cortas en algunos documentos PDF.</li>
-<li>¡Los documentos PDF ahora tienen soporte básico para navegación de enlaces y encabezados!</li>
-<li>Las pestañas y saltos de línea RTF ahora se representan exactamente como aparecen en el documento.</li>
-<li>Se volvió a cambiar a la biblioteca pdfium probada y confiable para analizar PDF, haciendo que la representación de PDF sea mucho más confiable nuevamente.</li>
+<li>¡Se añadió compatibilidad de páginas a documentos RTF!</li>
+<li>Se corrigió un error donde abrir la vista web en EPUB que contienen enlaces externos los activaría automáticamente.</li>
+<li>Se corrigió un error donde el analizador RTF no insertaría un espacio entre palabras en casos raros.</li>
+<li>Se corrigieron párrafos divididos en múltiples líneas cortas en algunos documentos PDF.</li>
+<li>¡Los documentos PDF ahora tienen compatibilidad básica con navegación de enlaces y encabezados!</li>
+<li>Las tabulaciones y saltos de línea RTF ahora se renderizan exactamente como aparecen en el documento.</li>
+<li>Se volvió a cambiar a la comprobada biblioteca pdfium para analizar PDF, haciendo que el renderizado de PDF sea mucho más confiable nuevamente.</li>
 </ul>
 <h3 id="versión-081">Versión 0.8.1</h3>
 <ul>
-<li>Se agregó <code>Ctrl+Shift+T</code> para reabrir el último documento cerrado.</li>
-<li>El diálogo Todos los documentos ahora admite la selección de múltiples documentos para abrirlos a la vez.</li>
-<li>Se corrigieron algunos errores con el analizador RTF.</li>
-<li>Se corrigió que las rutas de archivo que contenían caracteres no ASCII (como š, č, ć, ž bosníacos) se corrompieran al abrir un archivo a través de una segunda instancia de Paperback.</li>
-<li>Se corrigió que el texto de PDF se leyera en el orden incorrecto y espaciado incorrecto alrededor de palabras en mayúsculas.</li>
+<li>Se añadió Ctrl+Shift+T para Reabrír último cerrado.</li>
+<li>El diálogo Todos los documentos ahora permite seleccionar varios documentos para abrir a la vez.</li>
+<li>Se corrigieron algunos errores del analizador RTF.</li>
+<li>Se corrigió la corrupción de rutas de archivo que contienen caracteres no ASCII (como š, č, ć, ž bosnios) al abrir un archivo a través de una segunda instancia de Paperback.</li>
+<li>Se corrigió la lectura del texto PDF en orden incorrecto y el espaciado incorrecto alrededor de palabras en mayúsculas.</li>
 <li>Se corrigió la carga lenta de documentos al abrir archivos grandes.</li>
-<li>Se corrigió la localización de los botones Sí/No en diálogos de confirmación.</li>
+<li>Se corrigió la localización de los botones Sí/No en los diálogos de confirmación.</li>
 </ul>
 <h3 id="versión-080">Versión 0.8.0</h3>
 <ul>
 <li>¡Se añadieron traducciones al japonés, chino simplificado y vietnamita!</li>
-<li>¡Se añadió un actualizador automático que ahora reemplazará tu versión instalada de Paperback en lugar de simplemente descargar la nueva versión!</li>
+<li>¡Se añadió un actualizador automático que ahora reemplazará tu versión instalada actualmente de Paperback en lugar de solo descargar la nueva versión!</li>
 <li>¡Se añadió retroalimentación de sonido opcional al alcanzar un marcador o una nota, gracias a Andre Louis por los sonidos!</li>
 <li>¡Se añadió compatibilidad con documentos RTF!</li>
 <li>Se añadió compatibilidad con documentos DAISY XML.</li>
-<li>Se añadió compatibilidad con archivos de Texto OpenDocument plano.</li>
-<li>Se añadió compatibilidad con presentaciones OpenDocument plano.</li>
-<li>Se añadió compatibilidad con separadores usando s y shift+s.</li>
-<li>Cualquier movimiento mayor a 300 caracteres ahora agregará automáticamente al historial de navegación.</li>
+<li>Se añadió compatibilidad con archivos de Texto de Documento Abierto Plano.</li>
+<li>Se añadió compatibilidad con presentaciones de Documento Abierto Plano.</li>
+<li>Se añadió compatibilidad para separadores con s y shift+s.</li>
+<li>Cualquier movimiento mayor a 300 caracteres ahora añadirá automáticamente a tu historial de navegación.</li>
 <li>Se corrigió la restauración de la ventana de Paperback desde la bandeja del sistema.</li>
-<li>Se corrigió que los documentos Markdown mostraran texto sin procesar en lugar de HTML renderizado en la vista web.</li>
-<li>Se corrigieron las tablas que no se renderizaban correctamente en archivos Markdown.</li>
-<li>Los PDF solo con imágenes ahora te advertirán sobre su existencia cuando intentes cargar uno.</li>
-<li>Se incrustó correctamente información de versión en el ejecutable de Paperback.</li>
+<li>Se corrigieron documentos Markdown mostrando texto sin procesar en lugar de HTML renderizado en la Vista web.</li>
+<li>Se corrigieron tablas que no se renderizaban correctamente en archivos Markdown.</li>
+<li>Los PDF solo con imágenes ahora te advertirán de su existencia cuando intentes cargar uno.</li>
+<li>Se insertó correctamente información de versión en el ejecutable de Paperback.</li>
 <li>Se dividió el diálogo de opciones en pestañas para facilitar el uso y la navegación.</li>
-<li>Se cambió a Hayro para analizar PDF, lo que genera mayor confiabilidad, velocidad y menos DLL.</li>
-<li>Se reescribió toda la aplicación en Rust. La nueva base de código es más segura, carga documentos más rápido y es más fácil de mantener y extender.</li>
+<li>Se cambió a Hayro para analizar PDFs, lo que genera más confiabilidad, velocidad y menos DLLs.</li>
+<li>Se reescribió toda la aplicación en Rust. La nueva base de código es más segura, carga documentos más rápido y es más fácil de mantener y ampliar.</li>
 <li>El menú contextual del control de texto ahora incluirá acciones específicas del lector en lugar de elementos genéricos como cortar y pegar.</li>
 </ul>
 <h3 id="versión-070">Versión 0.7.0</h3>
 <ul>
-<li>¡Se añadió compatibilidad con tablas para documentos basados en HTML y XHTML! Navega entre tablas usando T y Shift+T, y presiona Intro para ver una en una vista web.</li>
-<li>¡Se añadió una función básica de renderizado web! Presiona Ctrl+Shift+V para abrir la sección actual de tu documento en un renderizador basado en web, útil para contenido como formato complejo o ejemplos de código.</li>
-<li>¡Se añadió una traducción al ruso, gracias Ruslan Gulmagomedov!</li>
-<li>Se añadió un botón Borrar todo al diálogo Todos los documentos.</li>
-<li>El verificador de actualizaciones ahora muestra notas de la versión cuando hay una nueva versión disponible.</li>
+<li>¡Se agregó soporte de tablas para documentos basados en HTML y XHTML! Navega entre tablas usando T y Shift+T, y presiona Intro para ver una en una vista web.</li>
+<li>¡Se agregó una función básica de representación web! Presiona Ctrl+Shift+V para abrir la sección actual de tu documento en un procesador basado en web, útil para contenido como formato complejo o ejemplos de código.</li>
+<li>Se agregó una traducción al ruso, ¡gracias Ruslan Gulmagomedov!</li>
+<li>Se agregó un botón Borrar todo al diálogo Todos los documentos.</li>
+<li>El verificador de actualizaciones ahora muestra notas de lanzamiento cuando hay una nueva versión disponible.</li>
 <li>Se corrigió la restauración de la ventana desde la bandeja del sistema.</li>
 <li>Se corrigieron las traducciones de los botones Sí/No en diálogos de confirmación.</li>
-<li>Se corrigió la carga de configuraciones cuando se ejecuta como administrador.</li>
-<li>Se corrigió el manejo de comentarios en documentos XML e HTML.</li>
+<li>Se corrigió la carga de configuraciones al ejecutarse como administrador.</li>
+<li>Se corrigió el manejo de comentarios en documentos XML y HTML.</li>
 <li>Se corrigió el análisis de TOC en libros Epub 2.</li>
 <li>Se corrigió la navegación al siguiente elemento con la misma letra en la tabla de contenidos.</li>
-<li>Se corrigió que el diálogo de búsqueda no se ocultara correctamente al usar los botones siguiente/anterior.</li>
+<li>Se corrigió que el diálogo de búsqueda no se ocultara correctamente cuando se usan los botones siguiente/anterior.</li>
 <li>Se corrigió que el TOC de epub ocasionalmente te llevara al elemento incorrecto.</li>
-<li>Se corrigieron varios problemas de manejo de espacios en blanco en XML, HTML y etiquetas pre.</li>
-<li>Se corrigió error de uno en la navegación de enlaces.</li>
+<li>Se corrigieron varios problemas de manejo de espacios en blanco en etiquetas XML, HTML y pre.</li>
+<li>Se corrigió error de desplazamiento de uno en la navegación de enlaces.</li>
 <li>Se corrigió que algunos libros tuvieran espacios en blanco al final de sus líneas.</li>
 <li>Se corrigieron varios problemas del analizador.</li>
-<li>Los elementos de menú relacionados con marcadores así como la lista de elementos ahora se deshabilitan correctamente cuando no hay ningún documento abierto.</li>
+<li>Los elementos del menú relacionados con marcadores y la lista de elementos ahora se deshabilitan correctamente cuando no hay ningún documento abierto.</li>
 <li>Se mejoró el manejo de listas en varios formatos de documento.</li>
-<li>Se mejoró el flujo de trabajo de traducción para colaboradores.</li>
-<li>Muchas refactorizaciones internas, moviendo la mayoría de la lógica de negocio de la aplicación de C++ a Rust para mejorar el rendimiento y la mantenibilidad.</li>
+<li>Se mejoró el flujo de trabajo de traducción para los colaboradores.</li>
+<li>Muchas refactorizaciones internas, moviendo la mayoría de la lógica empresarial de la aplicación de C++ a Rust para mejorar el rendimiento y la mantenibilidad.</li>
 </ul>
 <h3 id="versión-061">Versión 0.6.1</h3>
 <ul>
-<li>¡Se añadió compatibilidad con PDF protegidos por contraseña!</li>
-<li>¡Se añadió una función muy básica de ir a la posición anterior/siguiente! Si presionas Intro en un enlace interno y mueve tu cursor, esa posición ahora será recordada y se puede navegar con alt+left/right arrows.</li>
-<li>¡Se añadió una lista de elementos! Actualmente solo muestra un árbol de todos los títulos en tu documento o una lista de enlaces, pero hay planes para expandirla en el futuro.</li>
-<li>Se añadió una opción para iniciar Paperback en modo maximizado por defecto.</li>
-<li>Se corrigieron enlaces en algunos documentos Epub que no funcionaban correctamente.</li>
+<li>¡Se añadió compatibilidad con PDF protegidos con contraseña!</li>
+<li>Se añadió una función muy básica para ir a la posición anterior/siguiente. Si presionas Intro en un enlace interno y se mueve tu cursor, esa posición se recordará ahora, y podrás navegar a ella con las teclas Alt+Left/Right.</li>
+<li>¡Se añadió una lista de elementos! Actualmente solo muestra un árbol de todos los encabezados en tu documento o una lista de enlaces, pero hay planes para ampliarlo en el futuro.</li>
+<li>Se añadió una opción para iniciar Paperback en modo maximizado de forma predeterminada.</li>
+<li>Se corrigió que los enlaces en algunos documentos Epub no funcionaran correctamente.</li>
 <li>Se corrigió el análisis de TOC de Epub que contenían rutas relativas.</li>
-<li>Se corrigió que algunos documentos epub no mostraran título ni autor.</li>
-<li>Se corrigieron los títulos de algunos capítulos de epub que no aparecían correctamente en el diálogo TOC.</li>
-<li>Se corrigió que no pudieras usar la barra espaciadora para activar los botones Aceptar/cancelar en el diálogo TOC.</li>
-<li>Se mejoró el manejo de títulos en documentos Word.</li>
+<li>Se corrigió que algunos documentos epub no mostraran título o autor.</li>
+<li>Se corrigió que los títulos de algunos capítulos epub no aparecieran correctamente en el diálogo de TOC.</li>
+<li>Se corrigió que no pudieras usar la barra espaciadora para activar los botones OK/cancelar en el diálogo de TOC.</li>
+<li>Se mejoró el manejo de encabezados en documentos Word.</li>
 <li>Ahora recibirás retroalimentación hablada si la lista de documentos recientes está vacía cuando intentes abrir el diálogo.</li>
 </ul>
 <h3 id="versión-060">Versión 0.6.0</h3>
 <ul>
-<li>Se ha añadido una nueva opción para mostrar el menú de navegación en una forma mucho más compacta en el diálogo de opciones, activada por defecto.</li>
-<li>Se ha añadido una opción para hacer que la navegación por elementos estructurales se envuelva.</li>
-<li>Se ha añadido una opción al menú de herramientas para abrir la carpeta contenedora del documento enfocado actualmente.</li>
+<li>Se ha añadido una nueva opción para mostrar el menú Ir a en una forma mucho más compacta al diálogo de opciones, activada por defecto.</li>
+<li>Se ha añadido una opción para que la navegación por elementos estructurales se reinicie.</li>
+<li>Se ha añadido una opción al menú Herramientas para abrir la carpeta que contiene el documento actualmente enfocado.</li>
 <li>Se ha añadido un sistema de actualización bastante simple, pero muy efectivo.</li>
-<li>Se ha añadido una función básica de temporizador de descanso, accesible con Ctrl+Shift+S.</li>
-<li>¡Se ha añadido soporte para analizar libros electrónicos FB2!</li>
-<li>¡Se ha añadido soporte para analizar presentaciones OpenDocument!</li>
-<li>¡Se ha añadido soporte para analizar archivos OpenDocument Text!</li>
-<li>Los marcadores ahora pueden marcar una línea completa, o marcar solo algún texto especificado. Si no tienes ninguna selección activa al colocar un marcador, el comportamiento es como el anterior a 0.6, y marcará la línea completa. Sin embargo, si seleccionas algún texto, solo ese texto se incluirá en el marcador.</li>
-<li>¡Los marcadores ahora pueden tener notas de texto opcionales adjuntas a ellos! Navega entre marcadores que contengan notas con N y Shift+N, o abre el diálogo de marcadores con todos los marcadores, solo notas, o solo no notas seleccionados con teclas de acceso rápido específicas.</li>
-<li>Los marcadores en el diálogo de marcadores ya no tendrán un molesto prefijo “marcador x”.</li>
-<li>Los libros Epub que contienen contenido HTML fingiendo ser XML ahora se manejarán correctamente.</li>
+<li>Se ha añadido una función básica de temporizador de reposo, accesible con Ctrl+Shift+S.</li>
+<li>¡Se ha añadido compatibilidad para analizar libros electrónicos FB2!</li>
+<li>¡Se ha añadido compatibilidad para analizar presentaciones OpenDocument!</li>
+<li>¡Se ha añadido compatibilidad para analizar archivos OpenDocument Text!</li>
+<li>Los marcapáginas ahora pueden establecerse para marcar una línea completa o para marcar solo texto específico. Si no tiene ninguna selección activa cuando coloca un marcapáginas, el comportamiento es como antes de la 0.6 y marcará la línea completa. Sin embargo, si selecciona texto, solo ese texto se incluirá en el marcapáginas.</li>
+<li>¡Los marcapáginas ahora pueden tener notas de texto opcionales adjuntas! Navegue entre marcapáginas que contienen notas con N y Shift+N, o abra el diálogo de marcapáginas con todos los marcapáginas, solo notas o solo no notas seleccionados con teclas de acceso rápido específicas.</li>
+<li>Los marcadores en el diálogo de marcapáginas ya no tendrán un prefijo molesto “marcapáginas x”.</li>
+<li>Los libros Epub que contienen contenido HTML haciéndose pasar por XML ahora se manejarán correctamente.</li>
 <li>Se ha corregido la carga de documentos Markdown grandes.</li>
-<li>Se ha corregido el problema de presionar espacio en la vista de árbol de la tabla de contenidos activando el botón Aceptar.</li>
-<li>Se ha corregido el manejo de espacios en blanco al principio de etiquetas pre tanto en documentos HTML como XHTML.</li>
-<li>Se ha corregido el problema del control de texto que a veces no recupera el enfoque al volver a la ventana de Paperback.</li>
-<li>Se ha corregido el campo de texto en el diálogo de ir al porcentaje que no actualiza el valor del control deslizante.</li>
-<li>Se ha corregido la representación de ID HTML personalizados en documentos Markdown.</li>
-<li>El HTML dentro de bloques de código Markdown ahora se representará correctamente.</li>
-<li>Si carga un libro con un parámetro de línea de comandos mientras se ejecuta una instancia de Paperback existente, ya no obtendrá un error si la carga de su documento tarda más de 5 segundos.</li>
+<li>Se ha corregido que al presionar la barra espaciadora en la vista de árbol de la tabla de contenidos se activaba el botón Aceptar.</li>
+<li>Se ha corregido el manejo de espacios en blanco al principio de etiquetas pre en documentos HTML y XHTML.</li>
+<li>Se ha corregido que el control de texto no recuperaba el enfoque a veces al volver a la ventana de Paperback.</li>
+<li>Se ha corregido que el campo de texto en el diálogo Ir a Porcentaje no actualizaba el valor del control deslizante.</li>
+<li>Se ha corregido la representación de IDs HTML personalizadas en documentos Markdown.</li>
+<li>HTML dentro de bloques de código Markdown ahora se renderizará correctamente.</li>
+<li>Si carga un libro con un parámetro de línea de comandos mientras se ejecuta una instancia existente de Paperback, ya no obtendrá un error si la carga del documento tarda más de 5 segundos.</li>
 <li>Si ejecuta Paperback como administrador, la configuración ahora se cargará y guardará correctamente.</li>
-<li>Ahora es posible eliminar un marcador directamente desde el diálogo de marcadores.</li>
-<li>Ahora es posible importar y exportar sus marcadores y posición de lectura para un documento en particular. El archivo generado se nombra según el archivo con una extensión .paperback. Si se encuentra un archivo de este tipo en el mismo directorio que un archivo mientras se carga, se cargará automáticamente. De lo contrario, puede importarlos manualmente usando un elemento en el menú de herramientas.</li>
-<li>¡Los enlaces dentro de documentos ahora son totalmente compatibles! Usa k y shift+k para avanzar y retroceder entre ellos, y presiona entrar para abrir/activar uno.</li>
-<li>Muchas refactorizaciones internas, haciendo la aplicación más rápida y el archivo binario más pequeño.</li>
-<li>El contenido Markdown ahora se preprocesa para ser compatible con CommonMark antes de representarse.</li>
-<li>¡La navegación por listas y sus elementos ahora es totalmente compatible! Usa L y Shift+L para ir por las listas mismas, e I y Shift+I para recorrer elementos de lista.</li>
-<li>Suprimir del teclado numérico ahora funciona para eliminar documentos de la barra de pestañas además de suprimir normal.</li>
-<li>¡Paperback ahora puede minimizarse opcionalmente a tu bandeja del sistema! Esta opción está desactivada por defecto, pero activarla hará que la opción minimizar en el menú del sistema coloque Paperback en tu bandeja, pudiendo ser restaurado haciendo clic en el icono generado.</li>
-<li>¡Paperback ahora es totalmente traducible! La lista de idiomas que soporta actualmente es bastante pequeña, ¡pero está creciendo constantemente!</li>
-<li>Paperback ahora tiene un sitio web oficial, en <a href="https://paperback.dev">paperback.dev</a>!</li>
+<li>¡Ahora es posible eliminar un marcapáginas directamente desde el diálogo de marcapáginas!</li>
+<li>Ahora es posible importar y exportar sus marcapáginas y posición de lectura para un documento en particular. El archivo generado se denomina según el archivo con una extensión .paperback. Si se encuentra un archivo de este tipo en el mismo directorio que un archivo al cargarlo, se cargará automáticamente. De lo contrario, puede importarlos manualmente usando un elemento en el menú Herramientas.</li>
+<li>¡Los enlaces dentro de documentos ahora son totalmente compatibles! Use k y shift+k para moverse hacia adelante y hacia atrás a través de ellos, y presione Intro para abrir/activar uno.</li>
+<li>Muchas refactorizaciones internas, haciendo que la aplicación sea más rápida y el archivo binario más pequeño.</li>
+<li>El contenido Markdown ahora se preprocesa para ser compatible con CommonMark antes de renderizarse.</li>
+<li>¡La navegación por listas y sus elementos ahora es totalmente compatible! Use L y Shift+L para ir por las listas en sí, e I y Shift+I para pasar por los elementos de la lista.</li>
+<li>Suprimir en el teclado numérico ahora funciona para eliminar documentos de la barra de pestañas además del borrado normal.</li>
+<li>¡Paperback ahora puede minimizarse opcionalmente a su bandeja del sistema! Esta opción está desactivada por defecto, pero activarla hará que la opción minimizar en el menú del sistema coloque Paperback en su bandeja, pudiendo restaurarse haciendo clic en el icono generado.</li>
+<li>¡Paperback ahora es totalmente traducible! La lista de idiomas que admite es actualmente bastante pequeña, pero crece constantemente.</li>
+<li>Paperback ahora tiene un sitio web oficial en <a href="https://paperback.dev">paperback.dev</a>.</li>
 <li>Los documentos PPTX ahora mostrarán una tabla de contenidos básica, que contiene todas las diapositivas.</li>
-<li>La ruta completa al documento abierto ahora se mostrará en el diálogo de información del documento.</li>
-<li>El instalador ahora incluye una opción para ver el archivo readme en tu navegador después de la instalación.</li>
-<li>¡La lista de documentos recientes se ha ampliado dramáticamente! En lugar de simplemente mostrarte los últimos 10 documentos que abriste, ahora mostrará una cantidad personalizable, con el resto de documentos que hayas abierto siendo accesibles a través de un pequeño diálogo.</li>
-<li>Varias pequeñas mejoras en los analizadores en general, incluyendo poner una línea en blanco entre diapositivas en presentaciones PPTX, corregir el manejo de saltos de línea dentro de párrafos en documentos de Word, y añadir viñetas a elementos de lista.</li>
+<li>La ruta completa del documento abierto ahora se mostrará en el diálogo Información del documento.</li>
+<li>El instalador ahora incluye una opción para ver el archivo de lectura en su navegador después de la instalación.</li>
+<li>¡La lista de documentos recientes se ha ampliado dramáticamente! En lugar de simplemente mostrarle los últimos 10 documentos que abrió, ahora le mostrará un número personalizable, siendo el resto de documentos que ha abierto alguna vez accesibles a través de un pequeño diálogo.</li>
+<li>Varias mejoras pequeñas en los analizadores en general, incluida la colocación de una línea en blanco entre diapositivas en presentaciones PPTX, la corrección del manejo de saltos de línea dentro de párrafos en documentos de Word y la adición de puntos de lista a elementos de lista.</li>
 </ul>
 <h3 id="versión-050">Versión 0.5.0</h3>
 <ul>
-<li>¡Se agregó compatibilidad con documentos de Microsoft Word!</li>
-<li>¡Se agregó compatibilidad con presentaciones de PowerPoint!</li>
+<li>¡Se añadió soporte para documentos de Microsoft Word!</li>
+<li>¡Se añadió soporte para presentaciones de PowerPoint!</li>
 <li>Se corrigieron ciertos elementos de menú que no se deshabilitaban sin documentos abiertos.</li>
-<li>Se corrigió la orientación del control deslizante de ir al porcentaje.</li>
+<li>Se corrigió la orientación del regulador de ir a porcentaje.</li>
 <li>Se corrigió la tabla de contenidos en libros Epub con rutas de archivo codificadas en URL y/o IDs de fragmento.</li>
-<li>Se corrigió el espaciado que se eliminaba de encabezados XHTML de formas extrañas.</li>
-<li>Se corrigió el manejo de espacios en blanco dentro de etiquetas pre anidadas en documentos HTML.</li>
-<li>¡Los documentos HTML y Markdown ahora admiten la función de tabla de contenidos! Cuando cargue un documento HTML/Markdown, Paperback construirá su propia tabla de contenidos a partir de la estructura de los encabezados en su documento, y se la mostrará en el diálogo <code>ctrl+t</code>.</li>
+<li>Se corrigió el espaciado en blanco que se eliminaba de los encabezados XHTML de formas extrañas.</li>
+<li>Se corrigió el manejo del espaciado en blanco dentro de etiquetas pre anidadas en documentos HTML.</li>
+<li>¡Los documentos HTML y Markdown ahora admiten la función tabla de contenidos! Cuando cargues un documento HTML/Markdown, Paperback construirá su propia tabla de contenidos a partir de la estructura de los encabezados de tu documento, y te la mostrará en el diálogo <code>ctrl+t</code>.</li>
 <li>Los documentos HTML ahora tendrán el título establecido en la etiqueta title, si existe. De lo contrario, continuarán usando el nombre de archivo sin la extensión.</li>
-<li>Se cambió de UniversalSpeech a usar una región en vivo para reportar voz. Esto significa que no se envían más DLL de lectores de pantalla junto con el programa, y ahora se admitirán más lectores de pantalla, como Microsoft Narrator.</li>
-<li>Se cambiaron las bibliotecas zip para permitir abrir una gama más amplia de libros epub.</li>
-<li>El diálogo que le pregunta si desea abrir su documento como texto sin formato ha sido completamente rehecho, y ahora le permite abrir su documento como texto sin formato, HTML o Markdown.</li>
-<li>El diálogo de ir al porcentaje ahora incluye un campo de texto que le permite ingresar manualmente un porcentaje al que saltar.</li>
+<li>Se cambió de UniversalSpeech para usar una región activa para informar sobre el contenido de voz. Esto significa que ya no se envían DLL de lector de pantalla junto con el programa, y ahora se admitirán más lectores de pantalla, como Microsoft Narrator.</li>
+<li>Se cambió la librería zip para permitir abrir una variedad más amplia de libros epub.</li>
+<li>El diálogo que te pregunta si deseas abrir tu documento como texto sin formato ha sido completamente rediseñado, y ahora te permite abrir tu documento como texto sin formato, HTML o Markdown.</li>
+<li>El diálogo de ir a porcentaje ahora incluye un campo de texto que te permite introducir manualmente un porcentaje al que saltar.</li>
 <li>El analizador HTML ahora reconocerá dd, dt y dl como elementos de lista.</li>
-<li>La tabla de contenidos en libros Epub se conservará exactamente una vez más.</li>
-<li>El espacio sin salto Unicode ahora se considera al eliminar líneas en blanco.</li>
-<li>Ya no se le preguntará cómo desea abrir un archivo no reconocido cada vez que lo cargue, solo la primera vez.</li>
+<li>La tabla de contenidos en libros Epub se preservará una vez más exactamente.</li>
+<li>El espacio de no separación Unicode ahora se considera al eliminar líneas en blanco.</li>
+<li>Ya no se te pedirá cómo deseas abrir un archivo no reconocido cada vez que lo cargues, solo la primera vez.</li>
 </ul>
 <h3 id="versión-041">Versión 0.4.1</h3>
 <ul>
 <li>Se agregó un icono de menú de inicio opcional al instalador.</li>
-<li>La tabla de contenidos debería ser más limpia en algunos casos; por ejemplo, si tiene un elemento hijo y padre con el mismo texto en la misma posición, ahora solo verá el elemento padre.</li>
+<li>La tabla de contenidos ahora debería ser más limpia en algunos casos; por ejemplo, si tiene un elemento secundario y un elemento principal con el mismo texto en la misma posición, ahora solo verá el elemento principal.</li>
 <li>Se corrigió la tabla de contenidos en ciertos documentos CHM.</li>
 <li>Se corrigió la tabla de contenidos en libros Epub 3 con rutas absolutas.</li>
-<li>Los documentos CHM ahora deben mostrar su título según se establece en el archivo de metadatos.</li>
+<li>Los documentos CHM ahora deberían mostrar su título según se establece en el archivo de metadatos.</li>
 </ul>
 <h3 id="versión-040">Versión 0.4.0</h3>
 <ul>
-<li>¡Se agregó compatibilidad con archivos CHM!</li>
-<li>¡Se agregó compatibilidad con marcadores! Puede tener tantos marcadores como desee en tantos documentos como desee. Puede saltar hacia adelante y hacia atrás a través de ellos con <code>b</code> y <code>shift+b</code>, establecer uno con <code>control+shift+b</code>, y abrir un diálogo para saltar a un marcador específico con <code>control+b</code>.</li>
-<li>¡Se agregó un instalador junto al archivo zip portátil! El instalador instalará Paperback en su directorio Archivos de programa y configurará automáticamente las asociaciones de archivo para usted.</li>
-<li>Los archivos de texto con BOM ahora se decodifican correctamente, y el BOM ya no se muestra al principio del texto tampoco.</li>
-<li>Se agregó mucha más información a la barra de estado. Ahora le mostrará su línea actual, carácter y porcentaje de lectura.</li>
+<li>¡Añadido soporte para archivos CHM!</li>
+<li>¡Añadido soporte para marcadores! Puedes tener tantos marcadores como desees en tantos documentos como quieras. Puedes saltar hacia adelante y hacia atrás entre ellos con b y shift+b, establecer uno con control+shift+b, y abrir un diálogo para saltar a un marcador específico con control+b.</li>
+<li>¡Añadido un instalador junto con el archivo zip portátil! El instalador instalará Paperback en tu directorio Archivos de Programa, y configurará automáticamente las asociaciones de archivo para ti.</li>
+<li>Los archivos de texto con BOM ahora deberían descodificarse correctamente, y el BOM ya no se mostrará al principio del texto tampoco.</li>
+<li>Añadida mucha más información a la barra de estado. Ahora te mostrará tu línea actual, carácter y porcentaje de lectura.</li>
 <li>Los comentarios HTML, así como el contenido de las etiquetas script y style, ya no se mostrarán en la salida de texto.</li>
-<li>Si pasa una ruta relativa a Paperback en la línea de comandos, ahora la resolverá correctamente.</li>
-<li>El movimiento de porcentaje ahora se maneja mediante su propio diálogo basado en control deslizante, accesible con <code>control+shift+g</code>.</li>
+<li>Si pasas una ruta relativa a Paperback en la línea de comandos, ahora la resolverá correctamente.</li>
+<li>El movimiento por porcentaje ahora se maneja mediante su propio diálogo basado en deslizador, accesible con control+shift+g.</li>
 <li>Los documentos sin títulos o autores conocidos ahora siempre tendrán un valor predeterminado.</li>
-<li>La lógica de guardado de posición ahora es mucho más inteligente y solo debe escribir en el disco cuando sea absolutamente necesario.</li>
-<li>El documento que tenía enfocado cuando cerró Paperback ahora se recuerda entre reinicios de la aplicación.</li>
-<li>La entrada en los diálogos ir a línea e ir a página ahora debe ser desinfectada más estrictamente.</li>
-<li>Se corrigió la navegación de la tabla de contenidos en libros epub 3 con rutas relativas en sus manifiestos.</li>
+<li>La lógica de guardado de posición ahora es mucho más inteligente y solo debería escribir en el disco cuando sea absolutamente necesario.</li>
+<li>El documento que tenías enfocado cuando cerraste Paperback ahora se recuerda en los reinicios de la aplicación.</li>
+<li>La entrada en los diálogos Ir a la línea e Ir a la página ahora debería desinfectarse de forma más estricta.</li>
+<li>Reparada la navegación de la tabla de contenidos en libros EPUB 3 con rutas relativas en sus manifiestos.</li>
 </ul>
 <h3 id="versión-030">Versión 0.3.0</h3>
 <ul>
-<li>Se corrigió la tabla de contenidos en libros epub con manifiestos codificados en URL.</li>
+<li>Se corrigió la tabla de contenidos en libros EPUB con manifiestos codificados por URL.</li>
 <li>Se corrigió la navegación de encabezados en documentos HTML que contienen caracteres Unicode multibyte.</li>
 <li>Se corrigió el alto uso de CPU en documentos con títulos largos debido a una regresión en wxWidgets.</li>
 <li>Se corrigió la carga de archivos de texto UTF-8.</li>
-<li>Se corrigieron elementos de TOC anidados en libros Epub poniendo su cursor en la posición incorrecta.</li>
+<li>Se corrigieron los elementos TOC anidados en libros EPUB que colocaban el cursor en la posición incorrecta.</li>
 <li>Se corrigió un bloqueo al salir de la aplicación en ciertos casos.</li>
-<li>¡Se agregó una casilla de verificación en el diálogo de opciones para habilitar o deshabilitar el ajuste de palabras!</li>
+<li>¡Se agregó una casilla de verificación en el diálogo de opciones para habilitar o deshabilitar el ajuste de texto!</li>
 <li>Ahora es posible donar al desarrollo de Paperback, ya sea a través del nuevo elemento donar en el menú de ayuda o a través del enlace patrocinar este proyecto en la parte inferior de la página principal del repositorio de GitHub.</li>
 <li>Los documentos Markdown ahora siempre tendrán un título, y Paperback ahora debería poder cargar prácticamente cualquier archivo Markdown.</li>
 <li>Los documentos PDF ahora siempre tendrán un título, incluso si faltan los metadatos.</li>
-<li>Se cambiaron las bibliotecas PDF a la utilizada en Chromium, lo que conduce a un análisis de PDF mucho más confiable en general.</li>
-<li>Ahora solo puede tener una instancia de Paperback ejecutándose a la vez. Ejecutar paperback.exe con un nombre de archivo mientras ya se está ejecutando abrirá ese documento en la instancia ya en ejecución.</li>
-<li>Ahora puede presionar suprimir en un documento en el control de pestaña para cerrarlo.</li>
+<li>Se cambió a la biblioteca PDF utilizada en Chromium, lo que da como resultado un análisis PDF mucho más confiable en todos los aspectos.</li>
+<li>Ahora solo puede ejecutar una instancia de Paperback a la vez. Ejecutar <code>paperback.exe</code> con un nombre de archivo mientras ya se está ejecutando abrirá ese documento en la instancia ya en ejecución.</li>
+<li>Ahora puede presionar Eliminar en un documento en el control de pestañas para cerrarlo.</li>
 </ul>
 <h3 id="versión-021">Versión 0.2.1</h3>
 <ul>
-<li>Se agregó el número total de páginas a la etiqueta de página en el diálogo ir a página.</li>
-<li>Permitir tabular desde el contenido del documento a su lista de documentos abiertos.</li>
-<li>Se corrigieron los pulsaciones de tecla de encabezado que a veces abrían documentos recientes si tenía suficientes.</li>
-<li>Paperback ahora eliminará guiones blandos innecesarios de la salida de texto.</li>
-<li>Se corrigió la navegación de encabezados que a veces lo ponía en el carácter incorrecto.</li>
+<li>Se añadió el número total de páginas a la etiqueta de página en el diálogo Ir a Página.</li>
+<li>Se permite tabular desde el contenido del documento a tu lista de documentos abiertos.</li>
+<li>Se corrigió que las pulsaciones de tecla de encabezados abrieran documentos recientes a veces si tenías suficientes.</li>
+<li>Paperback ahora eliminará los guiones blandos innecesarios de la salida de texto.</li>
+<li>Se corrigió que la navegación de encabezados a veces te pusiera en el carácter incorrecto.</li>
 </ul>
 <h3 id="versión-020">Versión 0.2.0</h3>
 <ul>
-<li>¡Se agregó soporte para documentos Markdown!</li>
-<li>¡Se agregó soporte para documentos PDF, incluida la capacidad de navegar entre páginas!</li>
-<li>Se agregaron pulsaciones de teclas para navegar por encabezados en contenido HTML, incluidos libros EPUB y documentos Markdown. Estas pulsaciones de teclas fueron diseñadas para funcionar de manera similar a un lector de pantalla.</li>
+<li>¡Se añadió compatibilidad con documentos Markdown!</li>
+<li>¡Se añadió compatibilidad con documentos PDF, incluida la capacidad de navegar entre páginas!</li>
+<li>Se añadieron atajos de teclado para navegar por encabezados en contenido HTML, incluidos libros EPUB y documentos Markdown. Estos atajos fueron diseñados para funcionar de manera similar a un lector de pantalla.</li>
 <li>Se corrigió la carga de EPUB con nombres de archivo codificados en URL en sus manifiestos.</li>
-<li>Se corrigió la carga de libros EPUB 3 con XHTML incrustado en ellos.</li>
-<li>Ahora se reproduce un mensaje si el documento no admite una tabla de contenidos o secciones, en lugar de que los elementos del menú se deshabiliten.</li>
-<li>¡Se agregó un menú de documentos recientes! Actualmente almacena sus últimos 10 documentos abiertos, y presionar Intro en uno los abrirá para lectura.</li>
-<li>Se reescribió completamente el diálogo Buscar, haciéndolo mucho más simple de usar, mientras se agregó un historial de sus últimas 25 búsquedas y soporte para expresiones regulares.</li>
-<li>Los documentos abiertos anteriormente ahora se recuerdan en los reinicios de la aplicación. Esto se puede configurar a través del nuevo elemento de opciones en el menú herramientas.</li>
-<li>Se agregó <code>Shift+F1</code> para abrir el archivo Léame directamente en Paperback.</li>
+<li>Se corrigió la carga de libros EPUB 3 con XHTML incrustado en su interior.</li>
+<li>Ahora se pronuncia un mensaje si el documento no es compatible con una tabla de contenidos o secciones, en lugar de desactivar los elementos del menú.</li>
+<li>¡Se añadió un menú de documentos recientes! Actualmente almacena los últimos 10 documentos que abrió, y presionar Enter en uno lo abrirá para leer.</li>
+<li>Se reescribió completamente el diálogo Buscar, haciéndolo mucho más simple de usar, además de añadir un historial de sus últimas 25 búsquedas y compatibilidad con expresiones regulares.</li>
+<li>Los documentos abiertos anteriormente ahora se recuerdan en los reinicios de la aplicación. Esto se puede configurar a través del nuevo elemento Opciones en el menú Herramientas.</li>
+<li>Se añadió Shift+F1 para abrir el archivo README directamente en Paperback.</li>
 </ul>
 <h3 id="versión-010">Versión 0.1.0</h3>
 <ul>
