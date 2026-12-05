@@ -16,9 +16,9 @@ fun speechAudioAttributes(): AudioAttributes = AudioAttributes
 /** Ducking is deliberately not handled: the system ducks on API 26+, and below that speech carries on at full volume. */
 class AudioFocusHolder(
 	context: Context,
-	private val isPlaying: () -> Boolean,
-	private val onPause: () -> Unit,
-	private val onResume: () -> Unit
+	isPlaying: () -> Boolean,
+	onPause: () -> Unit,
+	onResume: () -> Unit
 ) {
 	private val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 	private var focusRequest: AudioFocusRequest? = null

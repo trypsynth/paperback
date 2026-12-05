@@ -9,6 +9,8 @@ import android.util.Log
 
 private const val TAG = "PaperbackTts"
 
+private const val MS_PER_SECOND = 1000
+
 /**
  * One streaming track so speech starts on the engine's first chunk, paragraphs follow with no gap, and a pause resumes on the exact sample.
  * Engine callbacks arrive on binder threads and a feeder thread writes, hence the lock; [onSegmentPlayed] runs on the main thread.
@@ -20,12 +22,12 @@ internal class StreamedPlayback(
 	private data class Format(val sampleRateHz: Int, val encoding: Int, val channels: Int) {
 		val bytesPerFrame: Int
 			get() = channels * when (encoding) {
-				AudioFormat.ENCODING_PCM_8BIT -> 1
-				AudioFormat.ENCODING_PCM_FLOAT -> 4
-				else -> 2
+				AudioFormat.ENCODING_PCM_8BIT -> Byte.SIZE_BYTES
+				AudioFormat.ENCODING_PCM_FLOAT -> Float.SIZE_BYTES
+				else -> Short.SIZE_BYTES
 			}
 
-		fun bytesFor(ms: Long): Long = if (ms <= 0) 0 else ms * sampleRateHz / 1000 * bytesPerFrame
+		fun bytesFor(ms: Long): Long = if (ms <= 0) 0 else ms * sampleRateHz / MS_PER_SECOND * bytesPerFrame
 	}
 
 	private class Segment(val id: String, val skipMs: Long, val pauseMs: () -> Int) {
@@ -106,7 +108,7 @@ internal class StreamedPlayback(
 				playing == 0 -> lastHeardEnd
 				else -> ends.lastOrNull()?.frame ?: lastHeardEnd
 			}
-			return (head - start).coerceAtLeast(0) * 1000 / format.sampleRateHz
+			return (head - start).coerceAtLeast(0) * MS_PER_SECOND / format.sampleRateHz
 		}
 	}
 
@@ -164,7 +166,7 @@ internal class StreamedPlayback(
 	}
 
 	// The head counts frames as an unsigned 32-bit number.
-	private fun headFrame(): Long? = track?.let { it.playbackHeadPosition.toLong() and 0xFFFFFFFFL }
+	private fun headFrame(): Long? = track?.let { it.playbackHeadPosition.toUInt().toLong() }
 
 	private fun feed() {
 		while (true) {
@@ -252,6 +254,8 @@ internal class StreamedPlayback(
 	}
 
 	// Called with the lock held. A new format after a voice change waits for the old track to play out before getting its own.
+	// The format is whatever the installed engine asks for, and AudioTrack refuses one it can't play with a different exception per device and parameter, all of which mean no track.
+	@Suppress("TooGenericExceptionCaught")
 	private fun openTrackFor(format: Format): Boolean {
 		val current = track
 		if (current != null && trackFormat == format) return true

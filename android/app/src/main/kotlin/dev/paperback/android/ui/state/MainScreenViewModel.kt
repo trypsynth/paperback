@@ -43,8 +43,12 @@ import java.util.Locale
 private const val ACTIVE_DOCUMENT_KEY = "active_document"
 
 // The session offers no length of its own, but a hundred percent in is the end of the text.
-private fun DocumentSession.textLength(): Long = positionFromPercent(100)
+private const val END_PERCENT = 100
 
+private fun DocumentSession.textLength(): Long = positionFromPercent(END_PERCENT)
+
+// Reading, search, bookmarks and links already live in their own classes; what is left is the open tabs, which this is the one owner of.
+@Suppress("LargeClass")
 class MainScreenViewModel(application: Application) : AndroidViewModel(application) {
 	private val context get() = getApplication<Application>()
 
@@ -398,6 +402,32 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		}.start()
 	}
 
+	/** The local path the core reads and the name to show: a content URI is copied out first, since the core can only open files. Null when the provider gives no stream. */
+	private fun localFileFor(uri: Uri, uriString: String): Pair<String, String>? {
+		if (uri.scheme != "content") {
+			val absolutePath = uri.path ?: uriString
+			return absolutePath to File(absolutePath).name
+		}
+		val inputStream = context.contentResolver.openInputStream(uri) ?: return null
+		var name = ""
+		context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
+			if (cursor.moveToFirst()) {
+				val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+				if (nameIndex != -1) name = cursor.getString(nameIndex)
+			}
+		}
+		val ext = name.substringAfterLast('.', "epub").lowercase()
+		val tempDir = documentCache.directoryFor(uriString)
+		tempDir.deleteRecursively()
+		tempDir.mkdirs()
+		val tempFile = File(tempDir, name.ifBlank { "document.$ext" })
+		FileOutputStream(tempFile).use { inputStream.copyTo(it) }
+		inputStream.close()
+		return tempFile.absolutePath to name
+	}
+
+	// Opening reads a provider's stream, copies it and parses it in Rust, and whichever of them fails, the document just doesn't open.
+	@Suppress("TooGenericExceptionCaught")
 	private suspend fun prepareDocumentTabIO(
 		uri: Uri,
 		providedPassword: String? = null,
@@ -405,40 +435,11 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 	): DocumentTabState? = withContext(Dispatchers.IO) {
 		try {
 			val uriString = uri.toString()
-			val isContentUri = uri.scheme == "content"
-			val absolutePath: String
-			val displayName: String
-
-			if (isContentUri) {
-				val inputStream = context.contentResolver.openInputStream(uri) ?: return@withContext null
-				var name = ""
-				context.contentResolver.query(uri, null, null, null, null)?.use { cursor ->
-					if (cursor.moveToFirst()) {
-						val nameIndex = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-						if (nameIndex != -1) name = cursor.getString(nameIndex)
-					}
-				}
-				displayName = name
-				val ext = displayName.substringAfterLast('.', "epub").lowercase()
-				val tempDir = documentCache.directoryFor(uriString)
-				tempDir.deleteRecursively()
-				tempDir.mkdirs()
-				val tempFile = File(tempDir, displayName.ifBlank { "document.$ext" })
-				FileOutputStream(tempFile).use { inputStream.copyTo(it) }
-				inputStream.close()
-				absolutePath = tempFile.absolutePath
-				config.associateUriWithLocalFile(uriString, absolutePath)
-			} else {
-				absolutePath = uri.path ?: uriString
-				val file = File(absolutePath)
-				displayName = file.name
-				config.associateUriWithLocalFile(uriString, absolutePath)
-			}
-
+			val (absolutePath, displayName) = localFileFor(uri, uriString) ?: return@withContext null
+			config.associateUriWithLocalFile(uriString, absolutePath)
 			if (!isRestore && File(sidecarPathFor(absolutePath)).exists()) {
 				_importPromptPath.value = absolutePath
 			}
-
 			val docKey = config.getDocKey(uriString)
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
 			val session = DocumentSession.newFfi(absolutePath, password, "", false, config.pageLayoutFor(uriString))
@@ -471,7 +472,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 				ownPageLayout = config.getDocumentPageLayout(uriString)
 			)
 		} catch (e: Exception) {
-			val msg = e.message ?: ""
+			val msg = e.message.orEmpty()
 			if (msg.contains("[password_required]")) {
 				withContext(Dispatchers.Main) {
 					_passwordPromptUri.value = uri

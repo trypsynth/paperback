@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 private const val SECONDS_PER_MINUTE = 60
 
@@ -31,7 +32,7 @@ class SleepTimer(private val scope: CoroutineScope, private val onExpired: () ->
 			var secondsLeft = minutes * SECONDS_PER_MINUTE
 			_remaining.value = secondsLeft
 			while (secondsLeft > 0) {
-				delay(1000)
+				delay(1.seconds)
 				secondsLeft--
 				_remaining.value = secondsLeft
 			}

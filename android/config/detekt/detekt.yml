@@ -4,7 +4,44 @@ config:
   # Like Clippy here and Android Lint in the build, a warning fails the build rather than piling up.
   warningsAsErrors: true
 
+complexity:
+  CyclomaticComplexMethod:
+    # A composable's branches are mostly UI shown or not, counted the same as logic.
+    ignoreAnnotated: ['Composable']
+    # A when from a key or command to what it does is one flat table, not one path per entry.
+    ignoreSimpleWhenEntries: true
+  LongMethod:
+    # A screen or dialog is one composable that declares its whole layout.
+    ignoreAnnotated: ['Composable']
+  LongParameterList:
+    # Compose hoists state, so a composable takes its values and callbacks as parameters by design.
+    ignoreAnnotated: ['Composable']
+    # Parameters with defaults are passed by name, so a long list of them can't be mixed up.
+    ignoreDefaultParameters: true
+  NestedBlockDepth:
+    # A composable's nesting is its layout: a Column in a Row in a Dialog.
+    ignoreAnnotated: ['Composable']
+  # The classes that drive the reader have a function per reader command, so their width follows the command set.
+  TooManyFunctions:
+    active: false
+
+coroutines:
+  # The app has no dependency injection and its tests don't swap dispatchers, so a dispatcher parameter would never vary.
+  InjectDispatcher:
+    active: false
+
 naming:
   FunctionNaming:
     # Compose names its UI functions like types, in PascalCase.
     ignoreAnnotated: ['Composable']
+
+style:
+  # ktlint already holds code to 120 columns, and comments and translatable strings stay on one line, as CONTRIBUTING.md asks.
+  MaxLineLength:
+    active: false
+  # Early returns keep a function flat, the way ? does in the Rust; capping them trades each for a level of nesting.
+  ReturnCount:
+    active: false
+  # Wildcard imports are allowed, as ktlint is told in .editorconfig.
+  WildcardImport:
+    active: false

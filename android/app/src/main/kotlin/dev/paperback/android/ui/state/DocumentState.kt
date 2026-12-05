@@ -32,20 +32,20 @@ data class RecentDocumentItem(
 	val isMissing: Boolean = false
 )
 
-sealed class MainScreenUiState {
-	object Idle : MainScreenUiState()
+sealed interface MainScreenUiState {
+	object Idle : MainScreenUiState
 
-	object Loading : MainScreenUiState()
+	object Loading : MainScreenUiState
 
 	data class Success(
 		val tabs: List<DocumentTabState>,
 		val activeTabIndex: Int,
 		val recentDocuments: List<RecentDocumentItem> = emptyList()
-	) : MainScreenUiState() {
+	) : MainScreenUiState {
 		val activeTab: DocumentTabState? get() = tabs.getOrNull(activeTabIndex)
 	}
 
-	data class Error(val message: String) : MainScreenUiState()
+	data class Error(val message: String) : MainScreenUiState
 }
 
 val MainScreenUiState.activeTab: DocumentTabState?

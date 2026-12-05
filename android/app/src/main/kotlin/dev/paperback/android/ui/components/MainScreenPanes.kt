@@ -27,6 +27,7 @@ import dev.paperback.android.t
 import dev.paperback.android.ui.state.RecentDocumentItem
 import dev.paperback.android.ui.state.chapterProgressText
 import uniffi.paperback.ChapterProgressFfi
+import java.util.Locale
 import androidx.compose.foundation.lazy.items as lazyItems
 
 private const val RECENT_DOCUMENTS_PREVIEW_COUNT = 5
@@ -181,7 +182,7 @@ fun ReadAloudPane(
 		val seconds = sleepTimerRemaining % 60
 		Text(
 			// TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
-			t("Sleep timer: {}", "%d:%02d".format(minutes, seconds)),
+			t("Sleep timer: {}", "%d:%02d".format(Locale.getDefault(), minutes, seconds)),
 			style = MaterialTheme.typography.labelMedium,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			modifier = Modifier.semantics {

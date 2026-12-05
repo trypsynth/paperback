@@ -119,6 +119,12 @@ tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
 	exclude("**/uniffi/**")
 }
 
+// Excluding the bindings also takes them out of type resolution under AGP's built-in Kotlin (detekt/detekt#9304), and every use of them then reads as a compiler error that throws off the type-aware rules. The compiled classes put them back as a library.
+tasks.withType<dev.detekt.gradle.Detekt>().matching { it.name == "detektDebug" }.configureEach {
+	val compileDebugKotlin = tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile>("compileDebugKotlin")
+	libraries.from(compileDebugKotlin.flatMap { it.destinationDirectory })
+}
+
 dependencies {
 	val composeBom = platform(libs.androidx.compose.bom)
 	implementation(composeBom)

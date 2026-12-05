@@ -16,13 +16,6 @@ import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.paperback.android.t
-import dev.paperback.android.ui.dialogs.DocumentInfoDialog
-import dev.paperback.android.ui.dialogs.ExportDocumentDialog
-import dev.paperback.android.ui.dialogs.FindDialog
-import dev.paperback.android.ui.dialogs.GoToDialog
-import dev.paperback.android.ui.dialogs.PasswordDialog
-import dev.paperback.android.ui.dialogs.SleepTimerDialog
-import dev.paperback.android.ui.dialogs.WordCountDialog
 import dev.paperback.android.ui.state.DocumentTabState
 import dev.paperback.android.ui.state.MainScreenViewModel
 import dev.paperback.android.ui.state.NavUnit
@@ -120,7 +113,7 @@ fun DocumentTextDialogs(
 	if (findOpen) {
 		FindDialog(
 			configManager = viewModel.configManager,
-			initialQuery = activeQuery ?: "",
+			initialQuery = activeQuery.orEmpty(),
 			onDismiss = {
 				viewModel.navigation.findDialog.close()
 				lastMatchLine?.let(onFocusLine)

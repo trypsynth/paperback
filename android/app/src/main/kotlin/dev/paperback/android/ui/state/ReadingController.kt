@@ -25,6 +25,8 @@ import uniffi.paperback.StepUnitFfi
 private const val AUDIO_SEEK_AMOUNT_KEY = "audio_seek_amount_seconds"
 private const val DEFAULT_AUDIO_SEEK_SECONDS = 10
 
+// Each is a piece of MainScreenViewModel that reading drives or reports to; bundling them into one object would only move the list.
+@Suppress("LongParameterList")
 class ReadingController(
 	application: Application,
 	private val config: ConfigManagerFfi,
