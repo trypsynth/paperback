@@ -10,6 +10,8 @@ mod legacy_config;
 mod links;
 #[cfg(target_os = "linux")]
 mod linux_integration;
+#[cfg(target_os = "macos")]
+mod macos_audio;
 mod ocr;
 mod problem_report;
 mod read_aloud;

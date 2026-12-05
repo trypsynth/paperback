@@ -1,9 +1,11 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 use std::rc::Rc;
 
-use paperback_core::document::DocPos;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use paperback_core::config::ConfigManager;
 #[cfg(target_os = "windows")]
-use paperback_core::{config::ConfigManager, document::DocLen};
+use paperback_core::document::DocLen;
+use paperback_core::document::DocPos;
 #[cfg(target_os = "windows")]
 use wxdragon::prelude::*;
 
@@ -55,8 +57,8 @@ impl DocumentManager {
 		}
 	}
 
-	#[cfg(target_os = "windows")]
-	/// Moves everything playing, recorded or spoken, onto the system's current default output after Windows switched it, such as to or from Bluetooth headphones. Each stream stays on the output it was opened on, and goes silent if that goes away.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	/// Moves everything playing, recorded or spoken, onto the system's current default output after the system switched it, such as to or from Bluetooth headphones. Each stream stays on the output it was opened on, and goes silent if that goes away.
 	pub fn follow_default_audio_device(&mut self, config: &ConfigManager) {
 		let device = match crate::audio_player::reopen_shared_device() {
 			Ok(device) => device,
@@ -81,15 +83,15 @@ impl DocumentManager {
 		}
 	}
 
-	/// Moves what is playing to the new output once Windows has switched it. An Options dialog open holds the config for as long as it is, and locking it from here would freeze the window, so the move waits until the config is free.
-	#[cfg(target_os = "windows")]
+	/// Moves what is playing to the new output once the system has switched it. An Options dialog open holds the config for as long as it is, and locking it from here would freeze the window, so the move waits until the config is free.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	fn follow_output_change(&mut self) {
-		if !crate::windows_audio::take_output_change() {
+		if !crate::audio_player::take_output_change() {
 			return;
 		}
 		let config = Rc::clone(&self.config);
 		let Ok(config) = config.try_lock() else {
-			crate::windows_audio::note_output_change();
+			crate::audio_player::note_output_change();
 			return;
 		};
 		self.follow_default_audio_device(&config);
@@ -201,10 +203,9 @@ impl DocumentManager {
 
 	pub fn pump_audio(&mut self) {
 		#[cfg(target_os = "windows")]
-		{
-			crate::windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
-			self.follow_output_change();
-		}
+		crate::windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
+		#[cfg(any(target_os = "windows", target_os = "macos"))]
+		self.follow_output_change();
 		// `try_lock` because a dialog opened with the config locked pumps messages, and a blocking lock on this tick would then deadlock the UI thread.
 		let sync_enabled = self.config.try_lock().ok().map(|config| config.get_app_bool("sync_caret_to_audio", true));
 		let last_followed = self.last_followed_clip.get();

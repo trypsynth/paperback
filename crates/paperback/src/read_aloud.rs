@@ -217,7 +217,7 @@ impl Speaker {
 		self.sample = None;
 	}
 
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	/// Carries on speaking on `device` after the system's output changed, from the word being read, and still paused if it was. `book` is the open document being read, which is needed to carry on.
 	///
 	/// # Errors
