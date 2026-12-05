@@ -192,7 +192,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Plain text and log files (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
 <h2 id="scanning-documents">Scanning documents</h2>
-<p>File &gt; Scan Document scans paper with your scanner and opens it as a document you can read, search and export. Paperback uses your system’s own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system’s own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.</p>
+<p>File &gt; Scan Document scans paper with your scanner and opens it as a document you can read, search, and export. Paperback uses your system’s own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system’s own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.</p>
 <h3 id="choosing-a-scanner">Choosing a scanner</h3>
 <p>The first time, Paperback looks for scanners, which can take a few seconds, and lists them. After that it uses the scanner you used last, so a scan is one menu item and one press of Enter. To use a different scanner, choose Find Other Scanners in the Scan Document dialog.</p>
 <p>In the Scan Document dialog you choose:</p>
@@ -204,11 +204,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Paperback remembers these settings for each scanner separately.</p>
 <h3 id="scanning-from-the-flatbed">Scanning from the flatbed</h3>
-<p>Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document and tells you the page number and how many words it found, for example “Page 1: 245 words.” For languages written without spaces between words, such as Chinese, Japanese or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you’re taken to the document, at the first page.</p>
+<p>Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document, and tells you the page number and how many words it found, for example “Page 1: 245 words.” For languages written without spaces between words, such as Chinese, Japanese, or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you’re taken to the document, at the first page.</p>
 <h3 id="scanning-from-the-document-feeder">Scanning from the document feeder</h3>
 <p>Load the pages and choose Scan. Paperback scans them all, announces the first page as its text is read, and then says how many pages it has so far every few seconds, so speech doesn’t fall behind the feeder. Every page is kept; one with nothing on it is noted as looking blank, since it might be face down. When the feeder is empty it tells you how many pages it scanned, followed by anything it noticed about particular pages (turned, blank, not lined up). To scan more pages into the same document, load them and press Enter; press Escape to finish. If you press Escape while the feeder is still scanning, Paperback asks before stopping it.</p>
 <p>Document feeder, both sides, scans the front and back of every sheet and keeps both.</p>
-<p>If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can’t read, such as a photo, handwriting, a table of figures or a language the OCR isn’t set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example “5 sheets, 7 pages, 3 blank sides skipped.” If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.</p>
+<p>If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can’t read, such as a photo, handwriting, a table of figures, or a language the OCR isn’t set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example “5 sheets, 7 pages, 3 blank sides skipped.” If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.</p>
 <p>The document opens after the first page has been read, and later pages appear in it as they’re read, so you can look at what’s there while the rest are scanned. While the Scanning window is open the document catches up every second or so; after you close it, the pages still being read are added once they’re all done, so the text under your cursor doesn’t change while you read, and Paperback tells you the final page count then. Until that point you can’t save or close the scan, and quitting asks first, since the last pages would be lost.</p>
 <p>If a page can’t be saved, for example because the disk is full, Paperback stops the scan and says so; the pages before it are safe.</p>
 <h3 id="when-a-page-needs-attention">When a page needs attention</h3>
@@ -316,7 +316,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="audio-menu">Audio menu</h3>
 <ul>
 <li><code>Ctrl+Space</code> (macOS: <code>Control+Space</code>, i.e. the physical Control key, since Cmd+Space opens Spotlight): Play/pause audio narration.</li>
-<li><code>Ctrl+J</code>: Go to a time in the recording. Type it as <code>1:23:45</code>, <code>23:45</code> or <code>45</code> seconds, or put <code>+</code> or <code>-</code> in front to move from where you are, e.g. <code>+5:00</code>. The dialog shows how far in you are and how long the book runs.</li>
+<li><code>Ctrl+J</code>: Go to a time in the recording. Type it as <code>1:23:45</code>, <code>23:45</code>, or <code>45</code> seconds, or put <code>+</code> or <code>-</code> in front to move from where you are, e.g. <code>+5:00</code>. The dialog shows how far in you are and how long the book runs.</li>
 <li><code>Shift+=</code>: Say how far into this chapter you are and how much of it is left, e.g. “Chapter 3, 4:10 of 12:00, 7:50 left”. In a book without recorded audio, the percentage through the chapter and the words left in it, e.g. “Chapter 3, 42%, 1850 words left”.</li>
 <li><code>'</code>: Seek audio narration forward.</li>
 <li><code>;</code>: Seek audio narration backward.</li>
@@ -352,7 +352,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> or <code>Space</code> in the document text: Follow a link or open a table or formula view at the cursor.</li>
 <li><code>Enter</code> on a scanned PDF page: Recognize the page with OCR.</li>
 <li><code>Enter</code> on a picture that is not a link: Show the text recognized in the picture, in a view <code>Escape</code> closes. The picture itself is left alone, and the document’s text is not changed.</li>
-<li><code>Shift+F10</code> or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2 or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.</li>
+<li><code>Shift+F10</code> or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2, or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.</li>
 </ul>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>Scribe for Documents is Pneuma Solutions’ online service for making documents accessible: it reads scanned pages and describes pictures. On Windows and macOS, Paperback can send it a document and read what comes back. You need a Scribe account, and converting uses one of your Scribe pages for each page of the document.</p>
@@ -405,6 +405,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Find:</strong> type what to look for, or pick an earlier search from Search History, and choose whether to match case, match whole words only, or use a regular expression. Find Previous and Find Next jump to a match and say where it landed, and Find stays open so you can keep going. In read aloud mode, Find also shows up as a navigation unit on the reading bar, so you can step through the matches from there too. <strong>Stop reading after search matches</strong> in Settings under Text to Speech is on by default and stops after reading the paragraph containing a match. Turn it off to keep reading from the match while the reading bar’s previous and next controls still navigate by Find.</li>
 <li><strong>Go To:</strong> jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.</li>
 <li><strong>Recent Documents:</strong> every document you’ve opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.</li>
+<li><strong>Close All:</strong> closes every open document.</li>
 <li><strong>Word Count:</strong> the number of words in the document.</li>
 <li><strong>Document Info:</strong> the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.</li>
 <li><strong>Export:</strong> saves the document as plain text, HTML, or Markdown.</li>
@@ -608,7 +609,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Android: less battery use while reading and paused.</li>
 </ul>
 <h3 id="version-10">Version 1.0</h3>
-<p>1.0 is the first release on all five platforms: Windows, macOS, Linux, iOS and Android, with the iOS and Android apps in the App Store and Google Play.</p>
+<p>1.0 is the first release on all five platforms: Windows, macOS, Linux, iOS, and Android, with the iOS and Android apps in the App Store and Google Play.</p>
 <h4 id="added-1">Added</h4>
 <h5 id="general-2">General</h5>
 <ul>
@@ -637,9 +638,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>MathML formulas in EPUB and HTML are rendered as AsciiMath using MathCAT. Use <code>M</code> or <code>Shift+M</code> to navigate formulas, then <code>Enter</code> or <code>Space</code> to open the original MathML in Formula View.</li>
 <li>A Find All button in the Find dialog, listing every line with a match so you can jump straight to the one you want.</li>
-<li>Tables, Lists and Pages views in the elements list (<code>F7</code>).</li>
-<li>Go to Line, Go to Page and Go to Percent now take <code>+n</code> and <code>-n</code> to move relative to where you are.</li>
-<li>EPUB, MOBI and CHM books with no headings of their own now get heading navigation from their table of contents.</li>
+<li>Tables, Lists, and Pages views in the elements list (<code>F7</code>).</li>
+<li>Go to Line, Go to Page, and Go to Percent now take <code>+n</code> and <code>-n</code> to move relative to where you are.</li>
+<li>EPUB, MOBI, and CHM books with no headings of their own now get heading navigation from their table of contents.</li>
 <li>KF8 (AZW3) books now support section navigation.</li>
 <li>EPUB pages that are only a picture now show a line for it, so you can land on them instead of skipping straight past.</li>
 </ul>
@@ -662,7 +663,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h5 id="web-view">Web View</h5>
 <ul>
-<li>Any document can now be opened in the web view, not only EPUB, HTML and Markdown.</li>
+<li>Any document can now be opened in the web view, not only EPUB, HTML, and Markdown.</li>
 </ul>
 <h5 id="readability">Readability</h5>
 <ul>
@@ -693,11 +694,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><code>Alt+Left</code> now goes back to where you jumped from, rather than to an older position.</li>
 <li>Bookmark sounds now only play when you move over a bookmark, not when you land on the line it is on.</li>
-<li>Closing the table of contents, the elements list and the Go dialogs now takes you straight to the line you land on, rather than making you sit through the screen reader reading out the window again.</li>
-<li>Go to Line, Go to Page and Go to Percent now refuse numbers outside the document instead of quietly going somewhere else.</li>
+<li>Closing the table of contents, the elements list, and the Go dialogs now takes you straight to the line you land on, rather than making you sit through the screen reader reading out the window again.</li>
+<li>Go to Line, Go to Page, and Go to Percent now refuse numbers outside the document instead of quietly going somewhere else.</li>
 <li>NVDA no longer cuts off the announcement when a document has no pages.</li>
 <li>Pressing OK in the table of contents without moving now goes to the entry that was already selected.</li>
-<li>The table of contents, the elements list and the bookmarks list no longer lag or freeze on books with thousands of entries.</li>
+<li>The table of contents, the elements list, and the bookmarks list no longer lag or freeze on books with thousands of entries.</li>
 <li>Up and Down arrow now remember their column per document, instead of carrying it over when you switch tabs.</li>
 </ul>
 <h5 id="audio-books-2">Audio Books</h5>
@@ -741,9 +742,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h4 id="ios-and-android-3">iOS and Android</h4>
 <p>The iOS and Android apps open every format the desktop does, and include:</p>
 <ul>
-<li>Read aloud, with your choice of voice, rate and pitch, a speech rate control right on the reading bar, and an optional pause between paragraphs.</li>
-<li>Playback of DAISY, M4B and MP3 audio books, which keeps going in the background and from the lock screen.</li>
-<li>Navigation by headings, pages, links, tables, lists and more from the reading bar, plus the table of contents and Find.</li>
+<li>Read aloud, with your choice of voice, rate, and pitch; a speech rate control right on the reading bar; and an optional pause between paragraphs.</li>
+<li>Playback of DAISY, M4B, and MP3 audio books, which keeps going in the background and from the lock screen.</li>
+<li>Navigation by headings, pages, links, tables, lists, and more from the reading bar, plus the table of contents and Find.</li>
 <li>A sleep timer, word count, and document export, plus a speech dictionary on iOS. On iOS, export goes through the share sheet, so a book can go to another app or to Files, in another format or exactly as it is.</li>
 <li>Text size, spacing, and high contrast text options.</li>
 <li>Keyboard shortcuts that match the desktop.</li>
@@ -768,7 +769,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Bookmark and note sounds now play on macOS.</li>
 <li>DAISY books now play their audio on macOS, rather than opening and tracking their timeline in silence.</li>
-<li>Fixed curly quotes, em dashes and similar characters vanishing from RTF documents, running the surrounding words together as they went.</li>
+<li>Fixed curly quotes, em dashes, and similar characters vanishing from RTF documents, running the surrounding words together as they went.</li>
 <li>Fixed RTF pictures leaking their raw data into the document as garbled text.</li>
 <li>Fixed the Recent Documents submenu keeping stale entries until something else happened to rebuild it.</li>
 <li>Keyboard accelerators are back in every translation, so Russian’s menus have keyboard access again.</li>
@@ -955,9 +956,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="version-085">Version 0.8.5</h3>
 <ul>
 <li>Added page support to epub books.</li>
-<li>Added support for encrypted Microsoft Office documents. Currently Legacy word, modern Word and modern Powerpoint are supported, with legacy Powerpoint planned for the future.</li>
+<li>Added support for encrypted Microsoft Office documents. Currently legacy Word, modern Word, and modern PowerPoint are supported, with legacy PowerPoint planned for the future.</li>
 <li>Added support for legacy Microsoft Word documents!</li>
-<li>Added support for legacy Powerpoint presentations!</li>
+<li>Added support for legacy PowerPoint presentations!</li>
 <li>Added support for mobi and AZW3 books!</li>
 <li>Added support for tagged PDF files!</li>
 <li>Added the ctrl+q shortcut to exit the app.</li>
