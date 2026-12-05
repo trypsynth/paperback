@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:17+0000\n"
+"POT-Creation-Date: 2026-12-04 16:56-0700\n"
 "PO-Revision-Date: 2026-02-26 00:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -259,6 +259,228 @@ msgstr "Aucune langue OCR n'est installée. Ajoutez-en une dans les paramètres 
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
 msgstr "Aucune langue ROC n'est installée. Installez un paquet de langue Tesseract à partir de votre gestionnaire de paquets."
 
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+#, fuzzy
+msgid "Flatbed"
+msgstr "Plaque vitrée"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+#, fuzzy
+msgid "Document feeder, one side"
+msgstr "Chargeur de documents, un côté"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+#, fuzzy
+msgid "Document feeder, both sides"
+msgstr "Chargeur de documents, deux côtés"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+#, fuzzy
+msgid "Page %d: no text found."
+msgstr "Page %d : aucun texte trouvé."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+#, fuzzy
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Page %d : %d caractère."
+msgstr[1] "Page %d : %d caractères."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+#, fuzzy
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Page %d : %d mot."
+msgstr[1] "Page %d : %d mots."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+#, fuzzy
+msgid "Page %d was upside down; corrected."
+msgstr "Page %d était à l'envers ; corrigée."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+#, fuzzy
+msgid "Page %d was sideways; corrected."
+msgstr "Page %d était de travers ; corrigée."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+#, fuzzy
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "Du texte touche le bord, la page pourrait mal être alignée."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+#, fuzzy
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "Peu de texte trouvé, la page pourrait mal être alignée."
+
+#, fuzzy
+msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+msgstr "Pour la scanner à nouveau, redressez-la et choisissez Rescanner. Sinon appuyez sur Entrée pour passer à la page suivante."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+#, fuzzy
+msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "Page %d semble vierge. Si elle est face contre le verre, retournez-la et choisissez Rescanner. Sinon choisissez Ignorer pour l'omettre."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
+#, fuzzy
+msgid "It looks blank; it might be face down."
+msgstr "Elle semble vierge ; elle pourrait être face contre le verre."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+#, fuzzy
+msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
+msgstr "Toutes les pages étaient vierges. Les pages pourraient être face contre le verre. Retournez la pile et scannez à nouveau."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+#, fuzzy
+msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+msgstr "Posez la page suivante sur la plaque et appuyez sur Entrée pour la scanner, ou appuyez sur Échap pour terminer."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+#, fuzzy
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "%d page numérisée."
+msgstr[1] "Numérisé %d pages."
+
+#, fuzzy
+msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d page vierge omise. Elle était peut-être à l'envers ; retournez-la et choisissez Numériser plus pour la numériser à nouveau."
+msgstr[1] "%d pages vierges omises. Elles étaient peut-être à l'envers ; retournez-les et choisissez Numériser plus pour les numériser à nouveau."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+#, fuzzy
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d feuille"
+msgstr[1] "%d feuilles"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+#, fuzzy
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d page"
+msgstr[1] "%d pages"
+
+#, fuzzy
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "%d face vierge ignorée"
+msgstr[1] "%d faces vierges ignorées"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+#, fuzzy
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+#, fuzzy
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr "Pour scanner davantage, chargez-les et appuyez sur Entrée. Appuyez sur Échap pour terminer."
+
+#. TRANSLATORS: Said when a scan starts
+#, fuzzy
+msgid "Scanning."
+msgstr "Numérisation en cours."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+#, fuzzy
+msgid "Looking for scanners..."
+msgstr "Recherche de scanneurs..."
+
+#, fuzzy
+msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
+msgstr "Aucun scanner trouvé. Vérifiez que le scanner est allumé et connecté, et que l'application de numérisation du système le voit, puis réessayez."
+
+#. TRANSLATORS: Said when the reader stops a scan
+#, fuzzy
+msgid "Scan stopped."
+msgstr "Numérisation arrêtée."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+#, fuzzy
+msgid "A scan is already running."
+msgstr "Une numérisation est déjà en cours."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+#, fuzzy
+msgid "The scan stopped: %s"
+msgstr "La numérisation s'est arrêtée : %s"
+
+#, fuzzy
+msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
+msgstr "La numérisation nécessite SANE. Installez le paquet sane-utils et sane-airscan pour les scanneurs réseau à partir de votre gestionnaire de paquets."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+#, fuzzy
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Document numérisé, %d page."
+msgstr[1] "Document numérisé, %d pages."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+#, fuzzy
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr "Finalisation de la numérisation. Paperback annoncera quand le document sera complet."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+#, fuzzy
+msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+msgstr "Cette numérisation est toujours en cours de lecture. Enregistrez-la ou fermez-la une fois que Paperback dit que le document est complet."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+#, fuzzy
+msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
+msgstr "Une numérisation est toujours en cours de lecture. Quitter quand même ? Les pages déjà ajoutées sont conservées ; les pages non encore lues sont perdues."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+#, fuzzy
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Arrêter la numérisation ? Les pages scannées jusqu'à présent sont conservées."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+#, fuzzy
+msgid "Page %d could not be saved: %s."
+msgstr "Page %d n'a pas pu être enregistrée : %s."
+
+#, fuzzy
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "Numérisation arrêtée. La %d page avant celle-ci est en sécurité."
+msgstr[1] "Numérisation arrêtée. Les %d pages avant celle-ci sont en sécurité."
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+#, fuzzy
+msgid "A scanned page could not be read and was left out."
+msgstr "Une page scannée n'a pas pu être lue et a été omise."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+#, fuzzy
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "%d page jusqu'à présent."
+msgstr[1] "%d pages jusqu'à présent."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+#, fuzzy
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "%d page supplémentaire avait une note."
+msgstr[1] "%d pages supplémentaires avaient une note."
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+#, fuzzy
+msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
+msgstr "Plusieurs pages d'affilée ne contenaient pas de texte lisible. La langue OCR pourrait ne pas correspondre au document."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+#, fuzzy
+msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
+msgstr "ce dossier est l'endroit où Paperback conserve les numérisations en cours. Choisissez un autre dossier."
+
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 #, fuzzy
 msgid "No next paragraph."
@@ -474,6 +696,26 @@ msgstr "Ouvrir depuis une &URL..."
 #, fuzzy
 msgid "Open documents from web links"
 msgstr "Ouvrir des documents à partir de liens web"
+
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+#, fuzzy
+msgid "&Scan Document..."
+msgstr "&Scanner un document..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+#, fuzzy
+msgid "Scan pages from a scanner and read them"
+msgstr "Scanner des pages depuis un scanner et les lire"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+#, fuzzy
+msgid "Sa&ve Scan As..."
+msgstr "En&registrer la numérisation sous..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+#, fuzzy
+msgid "Save the scanned document to keep it"
+msgstr "Enregistrer le document numérisé pour le conserver"
 
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 #, fuzzy
@@ -1040,6 +1282,7 @@ msgid "Missing"
 msgstr "Manquant"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Ouvrir"
 
@@ -2200,6 +2443,180 @@ msgstr "Scribe"
 msgid "Advanced"
 msgstr "Avancé"
 
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+#, fuzzy
+msgid "Scan Document"
+msgstr "Scanner un document"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+#, fuzzy
+msgid "Sc&anner:"
+msgstr "Sc&anneur :"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+#, fuzzy
+msgid "%s (not responding)"
+msgstr "%s (ne répond pas)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+#, fuzzy
+msgid "So&urce:"
+msgstr "So&urce :"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+#, fuzzy
+msgid "C&olor:"
+msgstr "C&ouleur :"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+#, fuzzy
+msgid "Grayscale"
+msgstr "Niveaux de gris"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+#, fuzzy
+msgid "Color"
+msgstr "Couleur"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+#, fuzzy
+msgid "&Resolution:"
+msgstr "&Résolution :"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+#, fuzzy
+msgid "%d DPI"
+msgstr "%d PPP"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+#, fuzzy
+msgid "S&kip blank pages"
+msgstr "Ignorer les pages &vierges"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+#, fuzzy
+msgid "&Find Other Scanners..."
+msgstr "&Chercher d'autres scanneurs..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+#, fuzzy
+msgid "&Scan"
+msgstr "&Scanner"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#, fuzzy
+msgid "Scanning"
+msgstr "Numérisation"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+#, fuzzy
+msgid "Scan &More"
+msgstr "Scanner &plus"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+#, fuzzy
+msgid "Scan &Next Page"
+msgstr "Scanner la page &suivante"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+#, fuzzy
+msgid "&Rescan"
+msgstr "&Rescanner"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+#, fuzzy
+msgid "S&kip"
+msgstr "I&gnorer"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+#, fuzzy
+msgid "S&top"
+msgstr "A&rrêter"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+#, fuzzy
+msgid "&Done"
+msgstr "&Terminé"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#, fuzzy
+msgid "Save Scan"
+msgstr "Enregistrer la numérisation"
+
+#, fuzzy
+msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
+msgstr "%s n'a pas été enregistré. L'enregistrer avant de fermer ? Si vous ne le faites pas, la numérisation est supprimée."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+#, fuzzy
+msgid "&Save..."
+msgstr "&Enregistrer..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+#, fuzzy
+msgid "&Don't Save"
+msgstr "&Ne pas enregistrer"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+#, fuzzy
+msgid "Save Scan As"
+msgstr "Enregistrer la numérisation sous"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+#, fuzzy
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Archives de livres illustrés (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#, fuzzy
+msgid "%s already exists. Replace it?"
+msgstr "%s existe déjà. Le remplacer ?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+#, fuzzy
+msgid "Unsaved Scans"
+msgstr "Numérisations non enregistrées"
+
+#, fuzzy
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "Paperback a trouvé %d numérisation non enregistrée de la dernière fois."
+msgstr[1] "Paperback a trouvé %d numérisations non enregistrées de la dernière fois."
+
+#, fuzzy
+msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
+msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
+msgstr[0] "%d a été interrompue quand Paperback s'est fermé de manière inattendue, et ses pages complètes ont été récupérées."
+msgstr[1] "%d ont été interrompues quand Paperback s'est fermé de manière inattendue, et leurs pages complètes ont été récupérées."
+
+#, fuzzy
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "%d n'a pas pu être ouvert à l'instant ; il est conservé tel quel."
+msgstr[1] "%d n'ont pas pu être ouverts à l'instant ; ils sont conservés tels quels."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+#, fuzzy
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "Les ouvrir maintenant ? « Garder pour plus tard » pose à nouveau la question la prochaine fois."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+#, fuzzy
+msgid "&Delete..."
+msgstr "&Supprimer..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+#, fuzzy
+msgid "&Keep for Later"
+msgstr "&Garder pour plus tard"
+
+#, fuzzy
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "Supprimer %d numérisation non enregistrée ? Cette action ne peut pas être annulée."
+msgstr[1] "Supprimer %d numérisations non enregistrées ? Cette action ne peut pas être annulée."
+
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 #, fuzzy
 msgid "My Scribe Documents"
@@ -2224,13 +2641,6 @@ msgstr "Titre"
 #, fuzzy
 msgid "Added"
 msgstr "Ajouté"
-
-#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
-#, fuzzy
-msgid "%d page"
-msgid_plural "%d pages"
-msgstr[0] "%d page"
-msgstr[1] "%d pages"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 #, fuzzy
@@ -2357,6 +2767,11 @@ msgstr "Importer les données d'un document"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Un mot de passe est requis."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#, fuzzy
+msgid "The scan could not be saved: %s"
+msgstr "La numérisation n'a pas pu être enregistrée : %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3542,6 +3957,35 @@ msgstr "Aller au &pourcentage"
 msgid "Go to percent"
 msgstr "Aller au pourcentage"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+#, fuzzy
+msgid "Scan"
+msgstr "Numérisation"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+#, fuzzy
+msgid "Save Scan As is for scanned documents."
+msgstr "« Enregistrer la numérisation sous » est destiné aux documents numérisés."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#, fuzzy
+msgid "Saved as %s."
+msgstr "Enregistré sous %s."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+#, fuzzy
+msgid "Recovering scans that were cut short..."
+msgstr "Récupération des numérisations interrompues..."
+
+#, fuzzy
+msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
+msgstr "%s a été interrompu à la fermeture de Paperback ; ses pages complètes ont été récupérées."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+#, fuzzy
+msgid "%s could not be opened just now. It has been kept."
+msgstr "%s n'a pas pu être ouvert pour l'instant. Il a été conservé."
+
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 #, fuzzy
 msgid "Convert with Scribe"
@@ -3738,6 +4182,16 @@ msgstr "Ouvrir..."
 #, fuzzy
 msgid "Open from URL..."
 msgstr "Ouvrir depuis une URL..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Scan Document..."
+msgstr "Numériser le document..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Save Scan As..."
+msgstr "Enregistrer la numérisation sous..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
