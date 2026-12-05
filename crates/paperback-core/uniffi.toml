@@ -1,3 +1,5 @@
 [bindings.kotlin]
 cdylib-name = "paperback_core"
 android_cleaner = true
+# Reference.reachabilityFence is Android 9 and later, and the app goes back to Android 7, where it would crash; this keeps an object alive through each call with a volatile field instead.
+java_8_compatible = true

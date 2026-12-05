@@ -566,7 +566,7 @@ mod collector {
 			let from_app =
 				sender.as_ref().is_some_and(|sender| unsafe { sender.CachedProcessId() }.is_ok_and(|p| p == self.pid));
 			if from_app {
-				self.received.lock().expect("notification log").push((display.to_string(), processing));
+				self.received.lock().expect("notification log").push((display.display().to_string(), processing));
 			}
 			Ok(())
 		}
