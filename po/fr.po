@@ -339,7 +339,7 @@ msgstr "Placez la page suivante sur la vitre et appuyez sur Enter pour la numér
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
 msgstr[0] "%d page numérisée."
-msgstr[1] "Numérisé %d pages."
+msgstr[1] "%d pages numérisées."
 
 #, fuzzy
 msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
@@ -446,8 +446,8 @@ msgstr "La page %d n'a pas pu être enregistrée : %s."
 #, fuzzy
 msgid "Scanning stopped. The %d page before it is safe."
 msgid_plural "Scanning stopped. The %d pages before it are safe."
-msgstr[0] "Numérisation arrêtée. La %d page avant celle-ci est en sécurité."
-msgstr[1] "Numérisation arrêtée. Les %d pages avant celle-ci sont en sécurité."
+msgstr[0] "Numérisation arrêtée. La %d page numérisée avant l'arrêt est conservée."
+msgstr[1] "Numérisation arrêtée. Les %d pages numérisées avant l'arrêt sont conservées."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 #, fuzzy
@@ -1331,7 +1331,7 @@ msgstr "Aucun document."
 msgid "%d document."
 msgid_plural "%d documents."
 msgstr[0] "%d document."
-msgstr[1] "Tous les %d documents."
+msgstr[1] "%d documents."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog when the only document in the list is selected
 #, fuzzy
@@ -1342,15 +1342,15 @@ msgstr "1 document sélectionné."
 #, fuzzy
 msgid "All %d document selected."
 msgid_plural "All %d documents selected."
-msgstr[0] "Tous les %d documents sélectionnés."
-msgstr[1] "Tous les %d documents sélectionnés."
+msgstr[0] "Tout est sélectionné : %d document."
+msgstr[1] "Tout est sélectionné : %d documents."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog showing how many of the total documents are selected. The first %d is the selected count, the second %d is the total count. Plural form is chosen by the total count.
 #, fuzzy
 msgid "%d of %d document selected."
 msgid_plural "%d of %d documents selected."
-msgstr[0] "%d de %d documents sélectionnés."
-msgstr[1] "%d de %d documents sélectionnés."
+msgstr[0] "%d sur %d document sélectionné."
+msgstr[1] "%d sur %d documents sélectionnés."
 
 #. TRANSLATORS: Message/prompt shown in the file picker dialog to locate a missing book
 #, fuzzy
@@ -2578,20 +2578,20 @@ msgstr "Numérisations non enregistrées"
 #, fuzzy
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
-msgstr[0] "Paperback a trouvé %d numérisation non enregistrée de la dernière fois."
-msgstr[1] "Paperback a trouvé %d numérisations non enregistrées de la dernière fois."
+msgstr[0] "Paperback a trouvé %d numérisation non enregistrée de la dernière session."
+msgstr[1] "Paperback a trouvé %d numérisations non enregistrées de la dernière session."
 
 #, fuzzy
 msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
 msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
-msgstr[0] "%d a été interrompue quand Paperback s'est fermé de manière inattendue, et ses pages complètes ont été récupérées."
-msgstr[1] "%d ont été interrompues quand Paperback s'est fermé de manière inattendue, et leurs pages complètes ont été récupérées."
+msgstr[0] "%d d'entre elles a été interrompue lorsque Paperback s'est fermé de façon inattendue ; ses pages complètes ont été récupérées."
+msgstr[1] "%d d'entre elles ont été interrompues lorsque Paperback s'est fermé de façon inattendue ; leurs pages complètes ont été récupérées."
 
 #, fuzzy
 msgid "%d of them could not be opened just now; it is kept as it is."
 msgid_plural "%d of them could not be opened just now; they are kept as they are."
-msgstr[0] "%d n'a pas pu être ouvert à l'instant ; il est conservé tel quel."
-msgstr[1] "%d n'ont pas pu être ouverts à l'instant ; ils sont conservés tels quels."
+msgstr[0] "%d d'entre elles n'a pas pu être ouverte pour le moment ; elle est conservée telle quelle."
+msgstr[1] "%d d'entre elles n'ont pas pu être ouvertes pour le moment ; elles sont conservées telles quelles."
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 #, fuzzy
@@ -2695,8 +2695,8 @@ msgstr "Nombre de mots"
 #, fuzzy
 msgid "This document contains %d audio file."
 msgid_plural "This document contains %d audio files."
-msgstr[0] "Ce document contient %d mot."
-msgstr[1] "Ce document contient %d mots."
+msgstr[0] "Ce document contient %d fichier audio."
+msgstr[1] "Ce document contient %d fichiers audio."
 
 #. TRANSLATORS: Prompt showing an audio-only document's total playback duration across all its files. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 #, fuzzy
@@ -4010,8 +4010,8 @@ msgstr "C&hoisir un autre fichier..."
 #, fuzzy
 msgid "You have %d page left."
 msgid_plural "You have %d pages left."
-msgstr[0] "Vous avez %d page restante."
-msgstr[1] "Vous avez %d pages restantes."
+msgstr[0] "Il vous reste %d page."
+msgstr[1] "Il vous reste %d pages."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
 #, fuzzy
@@ -4029,8 +4029,8 @@ msgstr "Scribe ne convertira qu'un aperçu gratuit de ses premières pages."
 #, fuzzy
 msgid "Converting it uses %d page."
 msgid_plural "Converting it uses %d pages."
-msgstr[0] "La conversion en utilise %d page."
-msgstr[1] "La conversion en utilise %d pages."
+msgstr[0] "Sa conversion utilise %d page."
+msgstr[1] "Sa conversion utilise %d pages."
 
 #, fuzzy
 msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
@@ -4142,7 +4142,7 @@ msgstr "Minuterie de veille annulée."
 #, fuzzy
 msgid "Sleep timer set for %d minute."
 msgid_plural "Sleep timer set for %d minutes."
-msgstr[0] "Minuterie de veille réglée sur %d minutes."
+msgstr[0] "Minuterie de veille réglée sur %d minute."
 msgstr[1] "Minuterie de veille réglée sur %d minutes."
 
 #. TRANSLATORS: Status bar label for the current line number, e.g. "Line 5, Character 120, Progress 45%"
