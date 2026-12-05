@@ -132,7 +132,7 @@ Each language's strings are in `po/<lang>.po`, and its user guide is in `doc/rea
 
 ## Pre-commit hooks
 
-Paperback uses [prek](https://github.com/j178/prek) to run the hooks in `prek.toml`. The hooks remove trailing whitespace, end files with a newline, and format the Rust code. To install them, run the following commands:
+Paperback uses [prek](https://github.com/j178/prek) to run the hooks in `prek.toml`. The hooks remove trailing whitespace, end files with a newline, and format the Rust and Swift code. To install them, run the following commands:
 
 ```
 cargo install prek
