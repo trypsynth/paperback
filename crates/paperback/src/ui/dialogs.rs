@@ -93,5 +93,5 @@ pub use zip_entries::{ZipChoice, show_zip_entries_dialog};
 #[cfg_attr(not(target_os = "macos"), expect(unused_variables, reason = "only macOS needs the link"))]
 fn link_spin_label(spin: SpinCtrl, label: StaticText) {
 	#[cfg(target_os = "macos")]
-	spin_label::link_label(spin, label);
+	spin_label::link_label(spin, &label.get_label());
 }
