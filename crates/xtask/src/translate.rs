@@ -12,6 +12,7 @@ pub fn translate() -> Result<(), Box<dyn Error>> {
 			"--dry-run" => options.dry_run = true,
 			"--repair" => options.repair = true,
 			"--repair-copies" => options.repair_copies = true,
+			"--retranslate-unreviewed" => options.retranslate_unreviewed = true,
 			_ => {
 				crate::print_help();
 				return Err(format!("Unknown argument for translate: {arg}").into());
