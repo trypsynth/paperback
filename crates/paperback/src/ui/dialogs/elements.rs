@@ -1,9 +1,10 @@
 use std::{
 	cell::{Cell, RefCell},
+	collections::HashMap,
 	rc::Rc,
 };
 #[cfg(not(target_os = "windows"))]
-use std::{collections::HashMap, ffi::c_void};
+use std::ffi::c_void;
 
 use paperback_core::{document::DocPos, session::DocumentSession, types::HeadingTree};
 use patois::t;
