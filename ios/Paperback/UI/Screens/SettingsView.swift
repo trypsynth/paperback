@@ -10,6 +10,7 @@ func voiceName(_ identifier: String?, in voices: [AVSpeechSynthesisVoice]) -> St
 }
 
 /// Doubles as the presets menu and the screen reader's adjustable value for the row.
+@MainActor
 private func percentMenu(_ label: String, percent: Binding<Int>, presets: [Int]) -> some View {
 	SpeechPercentMenu(accessibilityLabel: label, percent: percent, presets: presets) {
 		Text("\(percent.wrappedValue)%")

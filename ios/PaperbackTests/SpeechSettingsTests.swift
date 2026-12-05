@@ -7,8 +7,8 @@ import XCTest
 final class SpeechSettingsTests: XCTestCase {
 	private var configPath = ""
 
-	override func setUp() {
-		super.setUp()
+	override func setUp() async throws {
+		try await super.setUp()
 		configPath = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).ini").path(
 			percentEncoded: false)
 	}

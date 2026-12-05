@@ -158,7 +158,9 @@ struct DocumentMenu: View {
 			// TRANSLATORS: Menu item to open the list of recently opened documents
 			Label(t("Recent Documents"), systemImage: "clock")
 		}
-		Button { viewModel.closeAllTabs() } label: {
+		Button {
+			viewModel.closeAllTabs()
+		} label: {
 			// TRANSLATORS: Menu item / accessibility action closing every open document
 			Label(t("Close All"), systemImage: "xmark.circle")
 		}
