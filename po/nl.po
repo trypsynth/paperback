@@ -268,18 +268,18 @@ msgstr "Leg de pagina recht en kies Opnieuw scannen om opnieuw te scannen. Druk 
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
-msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "Pagina %d lijkt leeg. Als de pagina met de bedrukte kant naar beneden ligt, draai je hem om en kies je Opnieuw scannen. Kies anders Overslaan om de pagina weg te laten."
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "Pagina %d lijkt leeg. Als hij verkeerd om ligt, draai je hem om en kies je Opnieuw scannen. Kies anders Overslaan om de pagina weg te laten."
 
-#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
 #, fuzzy
-msgid "It looks blank; it might be face down."
-msgstr "De pagina lijkt leeg; hij ligt mogelijk met de bedrukte kant naar beneden."
+msgid "It looks blank; it might be the wrong side up."
+msgstr "De pagina lijkt leeg; hij ligt mogelijk verkeerd om."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
 #, fuzzy
-msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
-msgstr "Alle pagina's waren leeg. De pagina's liggen mogelijk met de bedrukte kant naar beneden. Draai de stapel om en scan opnieuw."
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "Alle pagina's waren leeg. De pagina's liggen mogelijk verkeerd om. Draai de stapel om en scan opnieuw."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 #, fuzzy
@@ -294,10 +294,10 @@ msgstr[0] "%d pagina gescand."
 msgstr[1] "%d pagina's gescand."
 
 #, fuzzy
-msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
-msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
-msgstr[0] "%d lege pagina weggelaten. Misschien lag hij met de voorkant naar beneden; draai hem om en kies Meer scannen om hem opnieuw te scannen."
-msgstr[1] "%d lege pagina's weggelaten. Misschien lagen ze met de voorkant naar beneden; draai ze om en kies Meer scannen om ze opnieuw te scannen."
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d lege pagina weggelaten. Misschien lag hij verkeerd om; draai hem om en kies Meer scannen om hem opnieuw te scannen."
+msgstr[1] "%d lege pagina's weggelaten. Misschien lagen ze verkeerd om; draai ze om en kies Meer scannen om ze opnieuw te scannen."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 #, fuzzy
