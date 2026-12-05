@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:56-0700\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
 "PO-Revision-Date: 2026-11-04 14:11+0100\n"
 "Last-Translator: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language-Team: Steffen Schultz <steffenschultz@mailbox.org>\n"
@@ -146,7 +146,10 @@ msgid ""
 "%s\n"
 "\n"
 "Would you like to save the report to a file, so you can send it another way?"
-msgstr "%s\n\nMöchtest du den Bericht in einer Datei speichern, um ihn auf anderem Weg zu senden?"
+msgstr ""
+"%s\n"
+"\n"
+"Möchtest du den Bericht in einer Datei speichern, um ihn auf anderem Weg zu senden?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 #, fuzzy
@@ -305,18 +308,18 @@ msgstr "Um sie erneut zu scannen, richte sie gerade aus und wähle „Erneut sca
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
-msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "Seite %d scheint leer zu sein. Falls sie mit der Vorderseite nach unten liegt, drehe sie um und wähle „Erneut scannen“. Wähle andernfalls „Überspringen“, um sie wegzulassen."
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "Seite %d wirkt leer. Liegt sie falsch herum, drehe sie um und wähle „Erneut scannen“. Andernfalls wähle „Überspringen“, um sie wegzulassen."
 
-#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
 #, fuzzy
-msgid "It looks blank; it might be face down."
-msgstr "Sie scheint leer zu sein; vielleicht liegt sie falsch herum."
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Die Seite wirkt leer; sie liegt möglicherweise falsch herum."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
 #, fuzzy
-msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
-msgstr "Alle Seiten waren leer. Die Seiten liegen möglicherweise falsch herum. Drehe den Stapel um und scanne erneut."
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "Alle Seiten waren leer. Möglicherweise liegen sie falsch herum. Drehe den Stapel um und scanne erneut."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 #, fuzzy
@@ -331,10 +334,10 @@ msgstr[0] "%d Seite gescannt."
 msgstr[1] "%d Seiten gescannt."
 
 #, fuzzy
-msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
-msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
-msgstr[0] "%d leere Seite ausgelassen. Sie lag vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
-msgstr[1] "%d leere Seiten ausgelassen. Sie lagen vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d leere Seite ausgelassen. Sie lag möglicherweise falsch herum; umdrehen und „Weiter scannen“ wählen, um sie erneut zu scannen."
+msgstr[1] "%d leere Seiten ausgelassen. Sie lagen möglicherweise falsch herum; umdrehen und „Weiter scannen“ wählen, um sie erneut zu scannen."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 #, fuzzy
@@ -6428,6 +6431,24 @@ msgstr "Regel bearbeiten"
 #, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Mit „Regel hinzufügen“ lässt sich ändern, wie ein Wort oder Muster vorgelesen wird."
+
+#, fuzzy
+#~ msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+#~ msgstr "Seite %d scheint leer zu sein. Falls sie mit der Vorderseite nach unten liegt, drehe sie um und wähle „Erneut scannen“. Wähle andernfalls „Überspringen“, um sie wegzulassen."
+
+#, fuzzy
+#~ msgid "It looks blank; it might be face down."
+#~ msgstr "Sie scheint leer zu sein; vielleicht liegt sie falsch herum."
+
+#, fuzzy
+#~ msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
+#~ msgstr "Alle Seiten waren leer. Die Seiten liegen möglicherweise falsch herum. Drehe den Stapel um und scanne erneut."
+
+#, fuzzy
+#~ msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
+#~ msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
+#~ msgstr[0] "%d leere Seite ausgelassen. Sie lag vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
+#~ msgstr[1] "%d leere Seiten ausgelassen. Sie lagen vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
 
 #~ msgid "Play &sounds on bookmarks and notes"
 #~ msgstr "&Sounds an Lesezeichen und Notizen abspielen"

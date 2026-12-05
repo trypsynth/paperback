@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback - versie 1.1
 
@@ -104,7 +104,7 @@ Plaats een pagina met de voorkant naar beneden op het glas en kies Scannen. Pape
 
 ### Scannen vanuit de documentinvoer
 
-Laad de pagina's en kies Scannen. Paperback scant ze allemaal, meldt de eerste pagina terwijl de tekst wordt gelezen, en zegt vervolgens om de paar seconden hoeveel pagina's het tot nu toe heeft, zodat spraak niet achterblijft op de invoer. Elke pagina wordt bewaard; een pagina met niets erop wordt genoteerd als leeg ogend, omdat deze mogelijk ondersteboven kan liggen. Als de invoer leeg is, vertelt het hoeveel pagina's het heeft gescand, gevolgd door alles wat het over bepaalde pagina's heeft opgemerkt (omgedraaid, leeg, niet goed uitgelijnd). Laad ze en druk Enter om meer pagina's in hetzelfde document te scannen; druk Escape om af te ronden. Als je Escape ingedrukt houdt terwijl de invoer nog bezig is met scannen, vraagt Paperback eerst voordat het stopt.
+Laad de pagina's en kies Scannen. Paperback scant ze allemaal, meldt de eerste pagina terwijl de tekst wordt gelezen, en zegt vervolgens om de paar seconden hoeveel pagina's het tot nu toe heeft, zodat spraak niet achterblijft op de invoer. Elke pagina wordt bewaard; een pagina met niets erop wordt genoteerd als leeg ogend, omdat deze mogelijk ondersteboven kan liggen. Als de invoer leeg is, vertelt het hoeveel pagina's het heeft gescand, gevolgd door alles wat het over bepaalde pagina's heeft opgemerkt (omgedraaid, leeg, niet goed uitgelijnd). Om meer pagina's in hetzelfde document te scannen, laad je ze en druk je op Enter; druk op Escape om af te ronden. Als je op Escape drukt terwijl de invoer nog bezig is met scannen, vraagt Paperback eerst voordat het stopt.
 
 Documentinvoer, beide zijden, scant voor- en achterkant van elk vel en bewaart beide.
 
@@ -119,7 +119,7 @@ Als een pagina niet kan worden opgeslagen, bijvoorbeeld omdat de schijf vol is, 
 Paperback vertelt je in duidelijke woorden wanneer er iets met een pagina niet klopt:
 
 * Een pagina ondersteboven of zijwaarts wordt automatisch rechtop gezet, en Paperback meldt dit kort, bijvoorbeeld "Pagina 3 stond ondersteboven; gecorrigeerd." Je hoeft niets te doen.
-* Een lege pagina is meestal één die omgekeerd is neergelegd. Op het vlakbed stopt Paperback en vraagt: draai de pagina om en kies Opnieuw scannen, of kies Overslaan om deze over te slaan. Uit de documentinvoer wordt een lege pagina bewaard en aangekondigd als leeg, tenzij Blanco pagina's overslaan aanstaat, in welk geval deze wordt overgeslagen en geteld.
+* Een lege pagina is meestal een pagina die verkeerd om is neergelegd. Op het vlakbed stopt Paperback en vraagt: draai de pagina om en kies Opnieuw scannen, of kies Overslaan om de pagina over te slaan. Uit de documentinvoer wordt een lege pagina bewaard en aangekondigd als leeg ogend, tenzij Lege pagina's overslaan aan staat, in welk geval de pagina wordt overgeslagen en geteld.
 * Zeer weinig tekst, of tekst die tegen de rand van de scan aanraakt, kan betekenen dat de pagina niet goed is uitgelijnd. Paperback meldt dit maar stopt niet: op het vlakbed verschijnt een knop Opnieuw scannen naast Volgende pagina scannen. Zet de pagina recht en kies Opnieuw scannen om deze opnieuw op dezelfde plaats in te scannen, of druk gewoon op Enter om naar de volgende pagina te gaan. Uit de documentinvoer vertelt het je welke pagina het was.
 
 ### Wat je hebt gescand opslaan
