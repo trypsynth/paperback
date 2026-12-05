@@ -48,7 +48,8 @@ fun PasswordDialog(onConfirm: (String) -> Unit, onDismiss: () -> Unit) {
 				onValueChange = { password = it },
 				// TRANSLATORS: Label for the password input field
 				label = { Text(t("Password:")) },
-				visualTransformation = PasswordVisualTransformation(),
+				// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+				visualTransformation = @Suppress("DEPRECATION") PasswordVisualTransformation(),
 				keyboardOptions = KeyboardOptions(
 					keyboardType = KeyboardType.Password,
 					imeAction = ImeAction.Done

@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.paperback.android.t
+import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.dialogs.SpeechRuleDialog
 import dev.paperback.android.ui.state.DictionaryEntry
 import dev.paperback.android.ui.state.DictionaryVoice
@@ -106,7 +107,7 @@ fun SpeechDictionaryScreen(viewModel: MainScreenViewModel = viewModel(), onDismi
 	LaunchedEffect(focusAdd) {
 		if (focusAdd) {
 			focusAdd = false
-			runCatching { addFocus.requestFocus() }
+			addFocus.requestFocusIfPlaced()
 		}
 	}
 	// TRANSLATORS: Title of the screen listing the speech dictionary's rules, opened from the Text-to-Speech section of Settings
@@ -204,7 +205,7 @@ private fun RuleRow(
 	val focusRequester = remember { FocusRequester() }
 	LaunchedEffect(focusNow) {
 		if (focusNow) {
-			runCatching { focusRequester.requestFocus() }
+			focusRequester.requestFocusIfPlaced()
 			onFocused()
 		}
 	}
