@@ -16,8 +16,10 @@ fn text_view(text_ctrl: ReaderCtrl) -> Option<Retained<NSTextView>> {
 }
 
 // Cocoa's `PositionToXY` counts paragraphs, not wrapped lines, and movement commands do nothing on a read-only `NSTextView`, so this asks the layout manager.
-// `None`: position unknown; `Some(None)`: target is outside the loaded window, as in reader_input's retry.
-#[allow(clippy::option_option)]
+#[expect(
+	clippy::option_option,
+	reason = "None: the position is unknown; Some(None): the target is outside the loaded window, as in reader_input's retry"
+)]
 pub(super) fn try_adjacent_line_start(text_ctrl: ReaderCtrl, going_down: bool) -> Option<Option<(CtrlPos, i64)>> {
 	let text_view = text_view(text_ctrl)?;
 	// wxWidgets' text view lays out with TextKit 1, so asking for its layout manager doesn't switch it over.

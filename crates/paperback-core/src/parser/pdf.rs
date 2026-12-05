@@ -250,7 +250,7 @@ fn read_pages(
 	let runs = page_count.div_ceil(RUN_LENGTH);
 	let threads = thread::available_parallelism().map_or(1, NonZeroUsize::get).clamp(1, runs.max(1));
 	let (read, words): (Vec<_>, Vec<_>) = thread::scope(|scope| {
-		#[allow(clippy::needless_collect, reason = "every thread has to be started before the first one is waited on")]
+		#[expect(clippy::needless_collect, reason = "every thread has to be started before the first one is waited on")]
 		let handles: Vec<_> = (0..threads)
 			.map(|thread| {
 				scope.spawn(move || {

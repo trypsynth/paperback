@@ -1,4 +1,4 @@
-#![allow(dead_code)]
+#![expect(dead_code, reason = "each test uses some of the shared helpers")]
 use std::{
 	env, fs, mem,
 	process::{self, ExitStatus},
@@ -544,7 +544,7 @@ impl Drop for Notifications {
 }
 
 mod collector {
-	#![allow(clippy::pedantic)]
+	#![expect(clippy::pedantic, reason = "the implement macro generates code the pedantic lints flag")]
 	use windows::{
 		Win32::UI::Accessibility::{
 			IUIAutomationElement, IUIAutomationNotificationEventHandler, IUIAutomationNotificationEventHandler_Impl,

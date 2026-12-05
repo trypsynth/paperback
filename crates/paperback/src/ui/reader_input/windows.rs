@@ -2,7 +2,7 @@ use super::DocumentTab;
 use crate::text_window::CtrlPos;
 
 /// `None` if the position has no line/column; `Some(None)` if the target line is outside the loaded window, so the caller reloads and retries.
-#[allow(
+#[expect(
 	clippy::option_option,
 	reason = "the outer None and the inner None mean different things to reader_input's retry"
 )]

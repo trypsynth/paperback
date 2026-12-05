@@ -17,11 +17,11 @@ pub mod activation;
 pub mod dialog_activation;
 
 #[cfg(target_os = "macos")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/mac_shortcuts.rs"]
 mod mac_shortcuts;
 #[cfg(target_os = "macos")]
-#[allow(dead_code, unused_imports)]
+#[expect(unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/menu_ids.rs"]
 pub mod menu_ids;
 #[cfg(target_os = "macos")]

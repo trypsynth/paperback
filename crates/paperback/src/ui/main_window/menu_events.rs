@@ -17,7 +17,6 @@ use crate::ui::scribe_conversion;
 use crate::{problem_report, ui::navigation::announce_for_command};
 
 impl MainWindow {
-	#[allow(clippy::too_many_lines)]
 	pub(super) fn bind_menu_events(
 		frame: &Frame,
 		doc_manager: &Rc<Mutex<DocumentManager>>,

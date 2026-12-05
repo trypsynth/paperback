@@ -260,7 +260,6 @@ fn check_links_between(books: &[Book]) {
 			}
 		}
 		let total = found + broken.len();
-		#[expect(clippy::cast_precision_loss, reason = "a share of link counts")]
 		let share = if total == 0 { 0.0 } else { broken.len() as f64 / total as f64 };
 		assert!(
 			share <= MAX_BROKEN_SHARE,

@@ -121,7 +121,7 @@ pub fn decode_image(bytes: &[u8], max_dimension: u32) -> Result<RenderedPage> {
 	Ok(RenderedPage { width: rgba.width(), height: rgba.height(), rgba: rgba.into_raw() })
 }
 
-#[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss, clippy::cast_sign_loss)]
+#[expect(clippy::cast_possible_truncation, reason = "a page's width in pixels is far inside an i32")]
 fn pixel_width(width_pt: f64, height_pt: f64, max_dimension: u32) -> i32 {
 	if width_pt <= 0.0 || height_pt <= 0.0 {
 		return FALLBACK_WIDTH;

@@ -138,7 +138,7 @@ struct Session {
 	/// The run going on, until the OCR thread has finished with its last page.
 	run: Option<Arc<Run>>,
 	run_started: Instant,
-	/// The flatbed page came out blank, probably face down, and the window waits for Rescan or Skip.
+	/// The flatbed page came out blank, probably the wrong side up, and the window waits for Rescan or Skip.
 	asking_blank: bool,
 	/// A flatbed page that may not be lined up, offered for Rescan; scanning the next page goes on without it.
 	rescan: Option<usize>,
@@ -1396,7 +1396,7 @@ mod tests {
 		DynamicImage::ImageLuma8(sheet(false, false, true))
 	}
 
-	#[allow(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
+	#[expect(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
 	fn engine(image: &DynamicImage) -> Result<pages::Reading, OcrError> {
 		let gray = image.to_luma8();
 		let readable = gray.get_pixel(0, 0).0[0] == 0 && gray.get_pixel(1, 0).0[0] == 100;

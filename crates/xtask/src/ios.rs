@@ -42,13 +42,14 @@ enum IosCommand {
 struct RunArgs {
 	/// Run on a paired iPhone or iPad, optionally selected by name or UDID
 	#[arg(long, value_name = "NAME", conflicts_with = "simulator")]
-	// Clap uses nested Options for an absent flag, a bare flag, and a flag with a value.
-	#[allow(clippy::option_option)]
+	#[expect(clippy::option_option, reason = "clap tells an absent flag, a bare flag and a flag with a value apart")]
 	device: Option<Option<String>>,
 	/// Select a simulator by name or UDID (default: the booted one, else the newest iPhone)
 	#[arg(long, value_name = "NAME")]
-	// Clap must track flag presence to reject --device together with a bare --simulator.
-	#[allow(clippy::option_option)]
+	#[expect(
+		clippy::option_option,
+		reason = "clap must track the flag's presence to reject --device together with a bare --simulator"
+	)]
 	simulator: Option<Option<String>>,
 	/// Sign with this team instead of the one signed in to Xcode
 	#[arg(long, value_name = "ID", requires = "device")]

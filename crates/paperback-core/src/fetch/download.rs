@@ -116,9 +116,8 @@ impl LinkDownload {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl LinkDownload {
-	// Owned `String` params (not `&str`) because that is the signature UniFFI generates for.
 	#[uniffi::constructor]
-	#[allow(clippy::needless_pass_by_value)]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new(link: String) -> Result<Arc<Self>, LinkDownloadError> {
 		Self::connect(&link).map(Arc::new)
 	}
@@ -134,7 +133,7 @@ impl LinkDownload {
 		LinkDownloadInfoFfi { file_name: self.info.file_name.clone(), size: to_i64(self.info.size), warning }
 	}
 
-	#[allow(clippy::needless_pass_by_value, reason = "UniFFI generates an owned String")]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI generates an owned String")]
 	pub fn save(&self, folder: String) -> Result<String, LinkDownloadError> {
 		self.save_into(Path::new(&folder)).map(|path| path.to_string_lossy().into_owned())
 	}

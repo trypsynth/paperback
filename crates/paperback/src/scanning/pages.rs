@@ -38,9 +38,9 @@ pub fn is_blank(page: &DynamicImage) -> bool {
 /// How a run treats each page it's handed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mode {
-	/// A blank page is asked about: it's probably face down.
+	/// A blank page is asked about: it's probably the wrong side up.
 	Flatbed,
-	/// One side of each sheet, every page kept; a blank one is said to look blank, since it may be face down.
+	/// One side of each sheet, every page kept; a blank one is said to look blank, since it may be the wrong side up.
 	Feeder,
 	/// One side of each sheet, leaving out blank pages (opt-in): a page with no ink, or whose only ink is show-through from the other side. A page with ink that OCR can't read (a photo, handwriting, another script) is kept.
 	FeederSkip,
@@ -318,7 +318,7 @@ mod tests {
 	}
 
 	/// Reads a paragraph only when the two-pixel marker is at the top left.
-	#[allow(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
+	#[expect(clippy::unnecessary_wraps, reason = "stands in for the OCR engine, which can fail")]
 	fn mirror_aware(image: &DynamicImage) -> Result<Reading, OcrError> {
 		let gray = image.to_luma8();
 		let readable = gray.get_pixel(0, 0).0[0] == 0 && gray.get_pixel(1, 0).0[0] == 100;

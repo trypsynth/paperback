@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:56-0700\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -253,15 +253,15 @@ msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter 
 msgstr ""
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
-msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
 msgstr ""
 
-#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
-msgid "It looks blank; it might be face down."
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
 msgstr ""
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
-msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
 msgstr ""
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
@@ -274,8 +274,8 @@ msgid_plural "Scanned %d pages."
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
-msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
 msgstr[0] ""
 msgstr[1] ""
 

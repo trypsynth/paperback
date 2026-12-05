@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # A Paperback alkalmazás – 1.1-es verzió
 
@@ -104,7 +104,7 @@ Helyezze az oldalt lefelé fordítva az üvegre, és válassza a Beolvasás lehe
 
 ### Szkennelés a dokumentumadagolóból
 
-Helyezzen be lapokat, és válassza a Dokumentum szkenneléséből lehetőséget. A Paperback mindegyiket beszkenneli, bejelenti az első oldalt annak szövegének felolvasásakor, majd pár másodpercenként közli, eddig hány oldalt szkeннelt, hogy a beszéd ne maradjon le az adagoló mögött. Minden oldal megmarad; az, amelyen semmi nincs, üresnek van jelölve, mivel fordítva is lehet. Amikor az adagoló üres, azt közli, hány oldalt szkeннelt, majd közöl bármit, amit az egyes oldalakról észrevett (elforgatott, üres, nem megfelelően igazított). Ha több oldalt szeretne ugyanabba a dokumentumba szkenneazni, helyezzen be lapokat, és nyomja meg az Enter billentyűt; az Esc billentyűvel fejezheti be. Ha az Esc billentyűt nyomja meg, miközben az adagoló még szkennel, a Paperback megkérdezi az abbahagyás előtt.
+Helyezze be az oldalakat, és válassza a Beolvasás lehetőséget. A Paperback mindet beolvassa, bejelenti az első oldalt, amint a szövegét felismeri, majd pár másodpercenként közli, eddig hány oldala van, hogy a beszéd ne maradjon le az adagoló mögött. Minden oldal megmarad; az, amelyiken nincs semmi, üresnek tűnőként van jelölve, mivel lehet, hogy fordítva volt betöltve. Amikor az adagoló kiürül, közli, hány oldalt olvasott be, majd mindazt, amit az egyes oldalakról észrevett (elforgatott, üres, nem megfelelően igazított). Ha további oldalakat szeretne ugyanabba a dokumentumba beolvasni, töltse be őket, és nyomja meg az Enter billentyűt; a befejezéshez nyomja meg az Escape billentyűt. Ha az Escape billentyűt megnyomja, miközben az adagoló még olvas be, a Paperback megkérdezi, mielőtt leállítaná.
 
 Dokumentumadagoló, mindkét oldal: az adagoló minden lap elő- és hátoldalát beszkenneli, és mindkettőt megőrzi.
 
@@ -119,7 +119,7 @@ Ha egy oldal nem menthető, például mert a lemez megtelt, a Paperback megáll�
 A Paperback egyszerű szavakkal közli, ha egy oldallal valami nem stimmel:
 
 * Az fejjel lefelé vagy oldalvást fordított oldal automatikusan a helyes helyzetbe kerül, és a Paperback röviden ezt is jelzi, például „3. oldal fejjel lefelé volt; javítva." Nem kell semmit tennie.
-* Az üres oldal általában az, amelyik fejjel lefelé helyezkedik el. A síkágyas szkenner esetén a Paperback megáll, és arra kéri: fordítsa meg az oldalt, és válassza az Újraszkennelést, vagy válassza a Kihagyást, hogy hagja ki. A dokumentumadagolóból származó üres oldal rögzítésre kerül, és üresnek közlik, hacsak az Üres oldalak kihagyása nincs bekapcsolva, akkor pedig kihagyásra kerül és számlálásra.
+* Az üres oldal általában olyan, amelyet fordítva helyeztek be. Síkágyas szkenneren a Paperback megáll, és megkérdezi: fordítsa meg az oldalt, és válassza az Újraolvasás lehetőséget, vagy válassza a Kihagyás lehetőséget, hogy kimaradjon. Dokumentumadagolóból az üres oldal megmarad, és üresnek tűnőként jelenti be, kivéve, ha az Üres oldalak kihagyása be van kapcsolva; ekkor kimarad, de megszámolja.
 * Nagyon kevés szöveg, vagy az a szöveg, amely a vizsgálat szélére érinti, azt jelezheti, hogy az oldal nincs megfelelően igazítva. A Paperback ezt közli, de nem áll meg: a síkágyas szkenner esetén az Újraszkennelés gomb megjelenik a Következő oldal szkenneléséből mellett. Igazítsa ki az oldalt, és válassza az Újraszkennelést az ismételt beolvasáshoz a helyén, vagy csak nyomja meg az Enter billentyűt a következő oldalhoz való lépéshez. A dokumentumadagolóból azt közli, hogy melyik oldalról volt szó.
 
 ### Beszkennelt dokumentum mentése

@@ -73,21 +73,21 @@ pub fn not_lined_up(cut_off: bool, can_rescan: bool) -> String {
 #[must_use]
 pub fn blank_on_flatbed(number: usize) -> String {
 	// TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
-	t("Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out.")
+	t("Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out.")
 		.replacen("%d", &number.to_string(), 1)
 }
 
 /// A one-sided feeder keeps blank pages unless asked to skip them; this is said with the page.
 #[must_use]
 pub fn looks_blank() -> String {
-	// TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
-	t("It looks blank; it might be face down.")
+	// TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+	t("It looks blank; it might be the wrong side up.")
 }
 
 #[must_use]
 pub fn all_blank() -> String {
 	// TRANSLATORS: Said when every page from the document feeder came out blank
-	t("Every page was blank. The pages might be face down. Turn the stack over and scan again.")
+	t("Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again.")
 }
 
 #[must_use]
@@ -103,8 +103,8 @@ pub fn feeder_finished(pages: usize, blanks: usize) -> String {
 	if blanks > 0 {
 		// TRANSLATORS: Said at the end of a one-sided document feeder scan; %d is the number of blank pages that were not added
 		let left_out = nt(
-			"%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again.",
-			"%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again.",
+			"%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again.",
+			"%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again.",
 			count(blanks),
 		)
 		.replacen("%d", &blanks.to_string(), 1);
@@ -307,7 +307,8 @@ mod tests {
 	fn the_feeder_summary_counts_pages_and_blanks() {
 		assert!(feeder_finished(12, 0).starts_with("Scanned 12 pages. To scan more"));
 		assert!(
-			feeder_finished(1, 2).starts_with("Scanned 1 page. 2 blank pages left out. They might have been face down")
+			feeder_finished(1, 2)
+				.starts_with("Scanned 1 page. 2 blank pages left out. They might have been the wrong side up")
 		);
 	}
 

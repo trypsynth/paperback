@@ -31,11 +31,12 @@ enum Written {
 		utf16_start: usize,
 		utf16_len: usize,
 	},
+	/// The utterance is finished or cancelled. Only the delegate can say so: an empty buffer can come between sentences, with more audio after it.
 	Done,
 }
 
 define_class!(
-	/// The synthesizer's delegate, which is told of each word as its audio is written. Its markers would say where too, but macOS sends none.
+	/// The synthesizer's delegate, which is told of each word as its audio is written and of the utterance's end. Its markers would say where too, but macOS sends none.
 	#[unsafe(super(NSObject))]
 	#[name = "PaperbackSpeechWords"]
 	#[ivars = mpsc::Sender<Written>]
@@ -47,6 +48,16 @@ define_class!(
 		#[unsafe(method(speechSynthesizer:willSpeakRangeOfSpeechString:utterance:))]
 		fn will_speak(&self, _synthesizer: &AVSpeechSynthesizer, range: NSRange, _utterance: &AVSpeechUtterance) {
 			let _ = self.ivars().send(Written::Word { utf16_start: range.location, utf16_len: range.length });
+		}
+
+		#[unsafe(method(speechSynthesizer:didFinishSpeechUtterance:))]
+		fn did_finish(&self, _synthesizer: &AVSpeechSynthesizer, _utterance: &AVSpeechUtterance) {
+			let _ = self.ivars().send(Written::Done);
+		}
+
+		#[unsafe(method(speechSynthesizer:didCancelSpeechUtterance:))]
+		fn did_cancel(&self, _synthesizer: &AVSpeechSynthesizer, _utterance: &AVSpeechUtterance) {
+			let _ = self.ivars().send(Written::Done);
 		}
 	}
 );
@@ -83,11 +94,11 @@ impl SpeechEngine for AvSpeech {
 		let on_audio = RcBlock::new(move |buffer: NonNull<AVAudioBuffer>| {
 			// The synthesizer lends each buffer for the duration of the callback.
 			let buffer = unsafe { buffer.as_ref() };
-			let written = buffer.downcast_ref::<AVAudioPCMBuffer>().map_or(Written::Done, |buffer| {
-				let (sample_rate, samples) = unsafe { mono_samples(buffer) };
-				if samples.is_empty() { Written::Done } else { Written::Audio { sample_rate, samples } }
-			});
-			let _ = sender.send(written);
+			let Some(buffer) = buffer.downcast_ref::<AVAudioPCMBuffer>() else { return };
+			let (sample_rate, samples) = unsafe { mono_samples(buffer) };
+			if !samples.is_empty() {
+				let _ = sender.send(Written::Audio { sample_rate, samples });
+			}
 		});
 		// Kept until the paragraph is written, as the synthesizer only holds its delegate weakly.
 		let synthesizer;
@@ -140,7 +151,7 @@ impl SpeechEngine for AvSpeech {
 unsafe fn mono_samples(buffer: &AVAudioPCMBuffer) -> (u32, Vec<i16>) {
 	unsafe {
 		let format = buffer.format();
-		#[allow(
+		#[expect(
 			clippy::cast_possible_truncation,
 			clippy::cast_sign_loss,
 			reason = "speech is sampled well under 4 GHz"
@@ -156,7 +167,7 @@ unsafe fn mono_samples(buffer: &AVAudioPCMBuffer) -> (u32, Vec<i16>) {
 				if channels.is_null() {
 					Vec::new()
 				} else {
-					#[allow(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
+					#[expect(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
 					slice::from_raw_parts((*channels).as_ptr(), frames)
 						.iter()
 						.map(|&sample| (sample * 32_768.0).round().clamp(-32_768.0, 32_767.0) as i16)

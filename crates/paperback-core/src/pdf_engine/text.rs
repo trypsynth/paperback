@@ -3,13 +3,12 @@
 //! Portions are derived from `PDFium`, used under its BSD-style license:
 //! Copyright 2014 The `PDFium` Authors. Original code copyright 2014 Foxit Software Inc. <http://www.foxitsoftware.com>
 
-// The arithmetic follows pdfium's own float and integer conversions, and fusing its multiply-adds would round differently from pdfium.
-#![allow(
+#![expect(
 	clippy::cast_possible_truncation,
-	clippy::cast_precision_loss,
 	clippy::cast_sign_loss,
 	clippy::float_cmp,
-	clippy::suboptimal_flops
+	clippy::suboptimal_flops,
+	reason = "the arithmetic follows pdfium's own float and integer conversions, and fusing its multiply-adds would round differently from pdfium"
 )]
 use std::{
 	cell::{Cell, RefCell},
@@ -160,7 +159,10 @@ struct Matrix {
 impl Matrix {
 	const IDENTITY: Self = Self { a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: 0.0, f: 0.0 };
 
-	#[allow(clippy::many_single_char_names)]
+	#[expect(
+		clippy::many_single_char_names,
+		reason = "a PDF matrix's six entries, named as the PDF specification names them"
+	)]
 	const fn from_array([a, b, c, d, e, f]: [f32; 6]) -> Self {
 		Self { a, b, c, d, e, f }
 	}

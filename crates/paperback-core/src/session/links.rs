@@ -36,7 +36,7 @@ impl DocumentSession {
 
 	/// The Bookmarks screen's rows, each with the text it marks. `path` is where the settings are kept: the link, for a document opened from one.
 	#[must_use]
-	#[allow(clippy::needless_pass_by_value)]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn bookmark_rows(
 		&self,
 		config: &ConfigManagerFfi,
