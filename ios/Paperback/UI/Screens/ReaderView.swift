@@ -102,10 +102,12 @@ struct ReaderView: View {
 			allowsMultipleSelection: true
 		) { result in
 			guard case .success(let urls) = result else { return }
+			if let first = urls.first { viewModel.rememberPickerFolder(of: first) }
 			for url in urls {
 				viewModel.openDocument(url: url)
 			}
 		}
+		.fileDialogDefaultDirectory(viewModel.pickerFolder)
 		// TRANSLATORS: Title of the alert shown when a document fails to open
 		.alert(t("Open Error"), isPresented: Binding(
 			get: { viewModel.debugMessage != nil },

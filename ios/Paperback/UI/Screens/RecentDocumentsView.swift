@@ -72,7 +72,9 @@ struct RecentDocumentsView: View {
 		) { result in
 			defer { locateTarget = nil }
 			guard case .success(let urls) = result, let newURL = urls.first, let target = locateTarget else { return }
+			viewModel.rememberPickerFolder(of: newURL)
 			viewModel.locateRecentDocument(target.url, at: newURL)
 		}
+		.fileDialogDefaultDirectory(viewModel.pickerFolder)
 	}
 }

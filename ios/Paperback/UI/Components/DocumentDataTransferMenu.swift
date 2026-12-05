@@ -48,6 +48,7 @@ struct DocumentDataTransferMenu: ViewModifier {
 			) { result in
 				switch result {
 				case .success(let urls):
+					if let url = urls.first { viewModel.rememberPickerFolder(of: url) }
 					if let url = urls.first, viewModel.importActiveDocumentSettings(from: url) {
 						// TRANSLATORS: Confirmation shown after importing a document's settings and bookmarks from a .paperback file
 						resultMessage = t("Settings imported")
@@ -60,6 +61,7 @@ struct DocumentDataTransferMenu: ViewModifier {
 					resultMessage = t("Failed to import settings")
 				}
 			}
+			.fileDialogDefaultDirectory(viewModel.pickerFolder)
 			// TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
 			.alert(t("Document Data"), isPresented: Binding(
 				get: { resultMessage != nil },
