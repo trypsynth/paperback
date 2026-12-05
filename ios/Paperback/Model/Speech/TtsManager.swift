@@ -634,10 +634,10 @@ final class TtsManager: NSObject {
 		let outCapacity = AVAudioFrameCount(Double(totalFrames) * ratio) + 512
 		guard let outBuf = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: outCapacity) else { return nil }
 
-		var inputConsumed = false
 		var error: NSError?
-		// The converter calls the input block synchronously, before convert() returns, so the buffer never leaves this thread.
+		// The converter calls the input block synchronously, before convert() returns, so neither the buffer nor the flag leaves this thread.
 		nonisolated(unsafe) let input = synthBuf
+		nonisolated(unsafe) var inputConsumed = false
 		converter.convert(to: outBuf, error: &error) { _, outStatus in
 			if inputConsumed {
 				// Signal end-of-stream so the resampler flushes its tail; .noDataNow would discard it.
@@ -655,7 +655,8 @@ final class TtsManager: NSObject {
 
 /// Ends each written utterance on whichever comes first: the zero-length buffer, which the iOS 27.3 beta stopped sending and which comes twice on 26.5, or didFinish, which some older iOS versions are said to send unreliably for writes.
 private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
-	private final class Pending {
+	// Unchecked because `buffers` and `ended` are only touched under the tracker's lock, and `speaker` is a weak reference set once at init.
+	private final class Pending: @unchecked Sendable {
 		let utterance: AVSpeechUtterance
 		let synthesizer: ObjectIdentifier
 		weak var speaker: AVSpeechSynthesizer?
@@ -706,16 +707,16 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 		}
 	}
 	private func end(_ entry: Pending) {
-		let buffers: [AVAudioPCMBuffer]? = lock.withLock {
-			guard !entry.ended else { return nil }
+		let ended: Bool = lock.withLock {
+			guard !entry.ended else { return false }
 			entry.ended = true
 			pending.removeValue(forKey: ObjectIdentifier(entry.utterance))
-			return entry.buffers
+			return true
 		}
-		guard let buffers else { return }
+		guard ended else { return }
 		startNext(after: entry)
-		let done = entry.done
-		DispatchQueue.main.async { done(buffers) }
+		// Read on the main queue rather than carried there, because once `ended` is set nothing appends to the buffers again.
+		DispatchQueue.main.async { [self] in entry.done(lock.withLock { entry.buffers }) }
 	}
 	private func startNext(after entry: Pending) {
 		let next: Pending? = lock.withLock {
