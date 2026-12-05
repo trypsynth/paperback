@@ -4,7 +4,7 @@ use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex};
 
 use paperback_core::config::ConfigManager;
 use patois::t;
-use ship_shape::ui;
+use ship_shape::ui::bring_to_front_after_update;
 use wx_utils::tray::Visibility;
 use wxdragon::{prelude::*, timer::Timer};
 
@@ -18,6 +18,8 @@ use super::{
 	readability::build_font_from_readability,
 	sleep_timer, window_geometry,
 };
+#[cfg(target_os = "macos")]
+use crate::macos_audio;
 #[cfg(target_os = "windows")]
 use crate::windows_audio;
 use crate::{
@@ -116,6 +118,8 @@ impl MainWindow {
 		let find_dialog = Rc::new(Mutex::new(None));
 		#[cfg(target_os = "windows")]
 		windows_audio::watch_default_output();
+		#[cfg(target_os = "macos")]
+		macos_audio::watch_default_output();
 		#[cfg(target_os = "windows")]
 		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey().as_ref())));
 		let timers = Self::bind_menu_events(
@@ -180,7 +184,7 @@ impl MainWindow {
 	pub fn show(&self) {
 		window_geometry::restore(&self.frame, &self.config.lock().unwrap());
 		self.frame.show(true);
-		let raised = ui::bring_to_front_after_update(&self.frame);
+		let raised = bring_to_front_after_update(&self.frame);
 		if ship_shape::relaunched_after_update() {
 			tracing::info!(raised, "relaunched after an update");
 		}

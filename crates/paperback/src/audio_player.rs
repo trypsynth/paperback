@@ -1,3 +1,5 @@
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::{
 	cell::RefCell,
 	collections::hash_map::DefaultHasher,
@@ -98,8 +100,8 @@ impl AudioPlayer {
 		&self.timeline
 	}
 
-	#[cfg(target_os = "windows")]
-	/// Carries on from the same place on `device`, because a sink stays on the output it was opened on when Windows changes the default, and goes silent when that output goes away.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	/// Carries on from the same place on `device`, because a sink stays on the output it was opened on when the system changes the default, and goes silent when that output goes away.
 	pub fn move_to_device(&mut self, device: Rc<MixerDeviceSink>) {
 		let position = self.resume_point_ms();
 		self.device = device;
@@ -385,10 +387,26 @@ pub(crate) fn shared_device() -> Result<Rc<MixerDeviceSink>> {
 	})
 }
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 /// Opens the system's current default output even though one is already open, for everything playing to move onto with `move_to_device`. Whatever is opened afterwards shares it.
 pub(crate) fn reopen_shared_device() -> Result<Rc<MixerDeviceSink>> {
 	AUDIO_DEVICE.with_borrow_mut(open_shared_device)
+}
+
+/// Set by the system's watcher when the default output changes, and taken by the audio tick, which moves what is playing once it can lock what it needs.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+static OUTPUT_CHANGED: AtomicBool = AtomicBool::new(false);
+
+/// Records that the default output changed, for the audio tick to act on. Safe to call from any thread.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+pub(crate) fn note_output_change() {
+	OUTPUT_CHANGED.store(true, Ordering::SeqCst);
+}
+
+/// Whether the default output has changed since this last returned `true`. Whoever takes it and can't act on it at once should call [`note_output_change`] again.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+pub(crate) fn take_output_change() -> bool {
+	OUTPUT_CHANGED.swap(false, Ordering::SeqCst)
 }
 
 fn open_shared_device(slot: &mut Weak<MixerDeviceSink>) -> Result<Rc<MixerDeviceSink>> {
@@ -607,7 +625,7 @@ mod tests {
 		);
 	}
 
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	/// What happens when the user switches from Bluetooth headphones to the speakers and back (#1266): playback has to carry on from the same place on the new output.
 	#[test]
 	fn moving_to_a_reopened_device_keeps_playing_from_the_same_place() {
@@ -641,7 +659,7 @@ mod tests {
 		);
 	}
 
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	#[test]
 	fn moving_a_paused_player_to_a_reopened_device_keeps_it_paused_at_the_same_place() {
 		if !has_audio_device() {
