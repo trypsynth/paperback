@@ -353,7 +353,7 @@ final class DaisyAudioPlayer {
 
 	private func startPolling() {
 		stopPolling()
-		let timer = Timer(timeInterval: pollInterval, repeats: true) { _ in
+		let timer = Timer(timeInterval: pollInterval, repeats: true) { [weak self] _ in
 			Task { @MainActor [weak self] in self?.pollTick() }
 		}
 		RunLoop.main.add(timer, forMode: .common)
