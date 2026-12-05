@@ -326,6 +326,22 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		}
 	}
 
+	// One job for every tab, as opening several does, so they don't race to write the config.
+	fun closeAllTabs() {
+		if (currentTabs.isEmpty()) return
+		val closedTabs = currentTabs.toList()
+		currentTabs.clear()
+		currentActiveIndex = -1
+		viewModelScope.launch(Dispatchers.IO) {
+			closedTabs.forEach { forgetClosedTabIO(it) }
+			config.saveSoon()
+			updateRecentDocuments()
+			withContext(Dispatchers.Main) {
+				showTabAfterClose(wasActive = true)
+			}
+		}
+	}
+
 	private fun forgetClosedTabIO(closedTab: DocumentTabState) {
 		config.removeOpenedDocument(closedTab.documentUri)
 		config.setDocumentOpened(closedTab.documentUri, false)

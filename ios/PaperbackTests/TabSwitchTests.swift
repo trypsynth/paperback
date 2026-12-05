@@ -33,6 +33,22 @@ final class TabSwitchTests: XCTestCase {
 		viewModel.closeTab(try XCTUnwrap(viewModel.activeTab))
 	}
 
+	func testClosingAllTabsLeavesNothingOpenAtTheNextLaunch() throws {
+		let books = try ["Alpha", "Beta", "Gamma"].map { try book("\($0).txt", "\($0) paragraph.") }
+		let viewModel = AppViewModel()
+		for url in books { XCTAssertTrue(viewModel.openDocument(url: url)) }
+		viewModel.setActiveTab(try XCTUnwrap(viewModel.tabs.first { $0.url == books[1] }))
+		viewModel.closeAllTabs()
+		XCTAssertTrue(viewModel.tabs.isEmpty)
+		XCTAssertNil(viewModel.activeTab)
+		viewModel.configManager.flush()
+		let paths = books.map { $0.path(percentEncoded: false) }
+		let opened = AppViewModel().configManager.getOpenedDocuments()
+		XCTAssertFalse(paths.contains { opened.contains($0) }, "still opened at launch: \(opened)")
+		for path in paths { viewModel.configManager.removeDocumentHistory(path: path) }
+		viewModel.configManager.flush()
+	}
+
 	func testOpeningABookAlreadyOpenReadsFromIt() throws {
 		let first = try book("first.txt", "Alpha paragraph.")
 		let second = try book("second.txt", "Beta paragraph.")

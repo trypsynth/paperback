@@ -330,6 +330,7 @@ fun MainScreen(
 					onTocOpen = { viewModel.navigation.tocRequest.request() },
 					onTabSelect = { viewModel.setActiveTab(it) },
 					onTabClose = { viewModel.closeTab(it) },
+					onCloseAll = { viewModel.closeAllTabs() },
 					onToggleTextMode = { settings.textMode.set(!isTextMode) },
 					onTogglePlayPause = { viewModel.reading.togglePlayPause() },
 					onRecentsOpen = { onItemClick(AllDocumentsRoute) },

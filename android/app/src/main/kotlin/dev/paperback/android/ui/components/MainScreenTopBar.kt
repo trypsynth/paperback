@@ -78,6 +78,7 @@ fun MainScreenTopBar(
 	onTocOpen: () -> Unit,
 	onTabSelect: (Int) -> Unit,
 	onTabClose: (Int) -> Unit,
+	onCloseAll: () -> Unit,
 	onToggleTextMode: () -> Unit,
 	onTogglePlayPause: () -> Unit,
 	onRecentsOpen: () -> Unit,
@@ -251,6 +252,13 @@ fun MainScreenTopBar(
 							// TRANSLATORS: Menu item / accessibility action to open the list of recently opened documents
 							t("Recent Documents"),
 							onRecentsOpen
+						)
+					)
+					add(
+						MenuAction(
+							// TRANSLATORS: Menu item / accessibility action closing every open document
+							t("Close All"),
+							onCloseAll
 						)
 					)
 					if (!isAudioOnly) {

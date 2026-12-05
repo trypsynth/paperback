@@ -26,6 +26,7 @@ struct DocumentMenu: View {
 	private var fullMenu: some View {
 		fullMenuAccessibilityBase
 			.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
+			.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 			.accessibilityAction(named: t("Go To")) { viewModel.navigation.showGoTo = true }
 			.accessibilityAction(named: t("Find")) { viewModel.navigation.showFind = true }
 			.accessibilityAction(named: t("Elements")) { viewModel.navigation.showElements = true }
@@ -142,6 +143,10 @@ struct DocumentMenu: View {
 		Button { viewModel.navigation.showRecents = true } label: {
 			// TRANSLATORS: Menu item to open the list of recently opened documents
 			Label(t("Recent Documents"), systemImage: "clock")
+		}
+		Button { viewModel.closeAllTabs() } label: {
+			// TRANSLATORS: Menu item / accessibility action closing every open document
+			Label(t("Close All"), systemImage: "xmark.circle")
 		}
 		Divider()
 		Button { viewModel.navigation.showWordCount = true } label: {
