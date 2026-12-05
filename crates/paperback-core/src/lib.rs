@@ -14,6 +14,8 @@ pub mod scan;
 pub mod scribe;
 pub mod session;
 pub mod speech;
+#[cfg(any(feature = "fetch", feature = "scribe"))]
+pub mod tls;
 pub mod types;
 pub mod util;
 pub mod version;

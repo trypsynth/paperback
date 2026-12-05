@@ -8,7 +8,7 @@ use std::{
 };
 
 use patois::t;
-use ureq::{Agent, Body, ResponseExt, config::Config, http::Response};
+use ureq::{Agent, Body, ResponseExt, config::Config, http::Response, tls::TlsConfig};
 
 use super::{Verdict, disposition_file_name, file_name_for, verdict};
 use crate::version::user_agent;
@@ -94,6 +94,7 @@ fn config_for(url: &str) -> Config {
 		.timeout_connect(Some(CONNECT_TIMEOUT))
 		.timeout_global(Some(OVERALL_TIMEOUT))
 		.https_only(url.get(..8).is_some_and(|scheme| scheme.eq_ignore_ascii_case("https://")))
+		.tls_config(TlsConfig::builder().unversioned_rustls_crypto_provider(crate::tls::provider()).build())
 		.build()
 }
 

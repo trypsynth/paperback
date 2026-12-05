@@ -10,12 +10,13 @@ use std::{
 	fs,
 	io::{Cursor, Read},
 	path::{Path, PathBuf},
+	sync::Arc,
 	time::Duration,
 };
 
 use rayon::prelude::*;
 use sha1::{Digest, Sha1};
-use ureq::Agent;
+use ureq::{Agent, tls::TlsConfig};
 
 use super::check::{Book, read_book, split_qthelp};
 
@@ -33,6 +34,11 @@ fn agent() -> Agent {
 		.user_agent("paperback-tests")
 		.timeout_connect(Some(Duration::from_secs(30)))
 		.timeout_global(Some(Duration::from_mins(10)))
+		.tls_config(
+			TlsConfig::builder()
+				.unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
+				.build(),
+		)
 		.build()
 		.into()
 }

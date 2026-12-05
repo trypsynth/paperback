@@ -22,7 +22,7 @@ path = "src/bin/uniffi-bindgen.rs"
 required-features = ["uniffi"]
 
 [features]
-fetch = ["dep:ureq"]
+fetch = ["dep:ureq", "dep:rustls"]
 scribe = ["dep:scribe-client", "dep:rustls", "dep:futures-util", "dep:tokio"]
 uniffi = ["dep:uniffi"]
 
@@ -73,7 +73,8 @@ roxmltree = "0.21.2"
 rtf-parser = "0.5.0"
 rustc-hash = "2.1.4"
 # Only to choose ring as the process-wide crypto provider for the Scribe feature, see `scribe::Scribe::with_base_url`.
-rustls = { version = "0.23.48", default-features = false, features = ["ring", "std"], optional = true }
+# aws-lc-rs for its post-quantum key exchange, which ring lacks.
+rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std"], optional = true }
 # Pneuma Solutions' Scribe for Documents. Async, on reqwest and Tokio, which only this feature pulls in. Without a crypto provider of its own, so it shares ureq's ring rather than adding aws-lc.
 scribe-client = { version = "0.4.1", default-features = false, features = ["rustls-no-provider"], optional = true }
 # To load the lists the Scribe settings choose from at once.
@@ -93,7 +94,7 @@ toml = { workspace = true }
 tracing = { workspace = true }
 unicode-bidi = "0.3.18"
 uniffi = { version = "0.33.0", features = ["cli"], optional = true }
-ureq = { version = "3.5.2", default-features = false, features = ["rustls"], optional = true }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"], optional = true }
 web_atoms = "0.3.0"
 zip = { workspace = true }
 
@@ -111,8 +112,9 @@ rstest = { workspace = true }
 tar = { version = "0.4.46", default-features = false }
 # Runs the Scribe module's async calls in its tests.
 tokio = { version = "1.54.1", features = ["rt", "macros"] }
-# The same client as the fetch feature, for the tests that download documents.
-ureq = { version = "3.5.2", default-features = false, features = ["rustls"] }
+# The same client and crypto as the fetch feature, for the tests that download documents.
+rustls = { version = "0.23.48", default-features = false, features = ["aws_lc_rs", "prefer-post-quantum", "std"] }
+ureq = { version = "3.5.2", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
 zip = { workspace = true, features = ["aes-crypto"] }
 
 [target.'cfg(windows)'.dev-dependencies]

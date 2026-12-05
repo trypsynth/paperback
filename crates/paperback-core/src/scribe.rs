@@ -83,8 +83,8 @@ impl Scribe {
 
 	#[must_use]
 	pub fn with_base_url(store: Box<dyn TokenStore>, locale: &str, base_url: Url) -> Self {
-		// scribe-client's reqwest and WebSocket take rustls's process-wide provider, which is ring, as ureq already uses; it is already set when this runs twice.
-		let _ = rustls::crypto::ring::default_provider().install_default();
+		// scribe-client's reqwest and WebSocket take rustls's process-wide provider rather than one passed in.
+		crate::tls::install_default();
 		let saved = store.load();
 		let scribe = Self {
 			http: reqwest::Client::new(),
