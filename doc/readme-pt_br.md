@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 0702b1593fb6cfda; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - versão 1.1
 
@@ -489,6 +489,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * O número do capítulo de uma entrada de conteúdo é anunciado com seu título.
 * No macOS e Linux, um documento muito longo para carregar de uma vez não avança mais até o final e salva isso como a posição de leitura.
 * No macOS, a reprodução muda para o novo dispositivo de saída padrão, como quando os fones de ouvido são desconectados, em vez de ficar em silêncio até o Paperback reiniciar.
+* No macOS, o VoiceOver lê os controles de cada grupo de Configurações dentro do grupo, nomeia campos numéricos como Velocidade de leitura de acordo com seus rótulos e não lê mais duas vezes o nome de uma lista suspensa.
 
 ##### Documentos
 * Páginas que usam uma tabela para seu layout são lidas como texto, portanto Localizar, `Enter` e títulos funcionam nelas.
