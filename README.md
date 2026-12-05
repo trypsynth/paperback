@@ -120,6 +120,8 @@ cargo android --debug
 
 `cargo android` builds the reading engine and generates the Kotlin bindings and translations. The `--debug` and `--release` options also build the app, and `--install-debug` installs it on a connected device. To work in Android Studio, run `cargo android` once, and then open the `android/` directory.
 
+To check the Kotlin code as CI does, run `./gradlew ktlintCheck detektMain detektTest lintDebug` in the `android/` directory. ktlint checks the formatting, detekt looks for bugs, complexity, and unused code, and Android Lint checks accessibility, API levels, and the manifest.
+
 ## Translations
 
 Paperback uses gettext catalogs through [patois](https://github.com/accessware/patois). Strings marked with `t()` in Rust, Swift, and Kotlin are collected into `po/paperback.pot`. To update the template, run the following command:

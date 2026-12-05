@@ -98,11 +98,14 @@ jobs:
           restore-keys: gradle-
       # Android Lint covers what ktlint does not: accessibility, API levels below minSdk, and the
       # manifest. Its warnings fail the build (see the lint block in app/build.gradle.kts).
+      # detekt covers what neither does: likely bugs, complexity, and unused or dead code. It runs
+      # as detektMain and detektTest rather than plain detekt, because only those resolve types,
+      # and a good share of its rules need them. Any finding fails the build.
       - name: Check formatting, lint and run unit tests
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew ktlintCheck lintDebug testDebugUnitTest
+          ./gradlew ktlintCheck detektMain detektTest lintDebug testDebugUnitTest
       - name: Upload test and lint reports
         if: failure()
         uses: actions/upload-artifact@v7
@@ -111,6 +114,7 @@ jobs:
           path: |
             android/app/build/reports/tests/
             android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/detekt/
           retention-days: 7
 
   android-instrumented:

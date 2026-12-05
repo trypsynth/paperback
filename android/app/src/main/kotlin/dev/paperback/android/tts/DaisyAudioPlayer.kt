@@ -15,7 +15,7 @@ import java.io.File
 
 private const val POLL_INTERVAL_MS = 250L
 
-class DaisyAudioPlayer(private val context: Context) : RecordedPlayer {
+class DaisyAudioPlayer(context: Context) : RecordedPlayer {
 	private val scope = CoroutineScope(Dispatchers.Main)
 	private val cacheDir = File(context.cacheDir, "paperback_daisy_audio_cache")
 
@@ -135,10 +135,7 @@ class DaisyAudioPlayer(private val context: Context) : RecordedPlayer {
 				it.stop()
 			} catch (_: Exception) {
 			}
-			try {
-				it.release()
-			} catch (_: Exception) {
-			}
+			releaseQuietly(it)
 		}
 		mediaPlayer = null
 		currentSource = null
@@ -309,10 +306,7 @@ class DaisyAudioPlayer(private val context: Context) : RecordedPlayer {
 		val myGeneration = ++loadGeneration
 		val oldPlayer = mediaPlayer
 		mediaPlayer = null
-		try {
-			oldPlayer?.release()
-		} catch (_: Exception) {
-		}
+		oldPlayer?.let { releaseQuietly(it) }
 		// Off the main thread because a zip-embedded source is extracted to disk.
 		scope.launch {
 			val path = withContext(Dispatchers.IO) { resolveSourcePath(session, sourceIndex) }
@@ -335,41 +329,7 @@ class DaisyAudioPlayer(private val context: Context) : RecordedPlayer {
 		try {
 			player.setAudioAttributes(speechAudioAttributes())
 			player.setDataSource(path)
-			player.setOnPreparedListener { mp ->
-				if (myGeneration != loadGeneration) {
-					try {
-						mp.release()
-					} catch (_: Exception) {
-					}
-					return@setOnPreparedListener
-				}
-				mediaPlayer = mp
-				val requestedMs = when (seek) {
-					is SourceSeek.FromStart -> seek.ms
-					is SourceSeek.FromEnd -> {
-						val lengthMs = try {
-							mp.duration.toLong()
-						} catch (_: Exception) {
-							0L
-						}
-						lengthMs - seek.ms
-					}
-				}
-				val landedMs = seekWithinPlayer(mp, requestedMs)
-				lastSeekTarget = sourceIndex to landedMs
-				if (playing) {
-					try {
-						startAtSpeed(mp)
-					} catch (_: Exception) {
-					}
-					onPlaybackStateChanged?.invoke(true)
-					startPolling()
-				}
-				// The decoder is the authority on the resume point again (see `resumePointMs`).
-				pendingTargetMs = null
-				reportClipAtSourcePosition(sourceIndex, landedMs)
-				reportSeeked(sourceIndex, landedMs)
-			}
+			player.setOnPreparedListener { mp -> onPlayerPrepared(mp, sourceIndex, seek, myGeneration) }
 			player.setOnCompletionListener {
 				if (myGeneration == loadGeneration) onSourceCompleted(sourceIndex)
 			}
@@ -378,19 +338,53 @@ class DaisyAudioPlayer(private val context: Context) : RecordedPlayer {
 					if (mediaPlayer === mp) mediaPlayer = null
 					resetAfterLoadFailure()
 				}
-				try {
-					mp.release()
-				} catch (_: Exception) {
-				}
+				releaseQuietly(mp)
 				true
 			}
 			player.prepareAsync()
 		} catch (_: Exception) {
 			if (myGeneration == loadGeneration) resetAfterLoadFailure()
+			releaseQuietly(player)
+		}
+	}
+
+	private fun onPlayerPrepared(mp: MediaPlayer, sourceIndex: Int, seek: SourceSeek, myGeneration: Int) {
+		if (myGeneration != loadGeneration) {
+			releaseQuietly(mp)
+			return
+		}
+		mediaPlayer = mp
+		val requestedMs = when (seek) {
+			is SourceSeek.FromStart -> seek.ms
+			is SourceSeek.FromEnd -> {
+				val lengthMs = try {
+					mp.duration.toLong()
+				} catch (_: Exception) {
+					0L
+				}
+				lengthMs - seek.ms
+			}
+		}
+		val landedMs = seekWithinPlayer(mp, requestedMs)
+		lastSeekTarget = sourceIndex to landedMs
+		if (playing) {
 			try {
-				player.release()
+				startAtSpeed(mp)
 			} catch (_: Exception) {
 			}
+			onPlaybackStateChanged?.invoke(true)
+			startPolling()
+		}
+		// The decoder is the authority on the resume point again (see `resumePointMs`).
+		pendingTargetMs = null
+		reportClipAtSourcePosition(sourceIndex, landedMs)
+		reportSeeked(sourceIndex, landedMs)
+	}
+
+	private fun releaseQuietly(player: MediaPlayer) {
+		try {
+			player.release()
+		} catch (_: Exception) {
 		}
 	}
 

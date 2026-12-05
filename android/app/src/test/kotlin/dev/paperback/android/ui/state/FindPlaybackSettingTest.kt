@@ -21,7 +21,9 @@ private class FindPlaybackConfig : ConfigManagerFfi(NoHandle) {
 		booleans[key] = value
 	}
 
-	override fun flush() {}
+	override fun flush() {
+		// Held in memory only, so there is nothing to write.
+	}
 }
 
 class FindPlaybackSettingTest {

@@ -19,7 +19,9 @@ private class RulesConfig(var rules: List<SpeechRule>) : ConfigManagerFfi(NoHand
 		this.rules = rules
 	}
 
-	override fun flush() {}
+	override fun flush() {
+		// Held in memory only, so there is nothing to write.
+	}
 }
 
 private fun rule(pattern: String) = newSpeechRule().copy(pattern = pattern)

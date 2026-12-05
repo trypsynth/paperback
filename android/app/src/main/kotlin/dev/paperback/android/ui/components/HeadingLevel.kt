@@ -2,6 +2,8 @@ package dev.paperback.android.ui.components
 
 import uniffi.paperback.MarkerType
 
+// The numbers are the heading levels themselves, as in <h1> to <h6>.
+@Suppress("MagicNumber")
 internal fun headingLevelOf(markerType: MarkerType): Int? = when (markerType) {
 	MarkerType.HEADING1 -> 1
 	MarkerType.HEADING2 -> 2

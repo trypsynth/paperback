@@ -3,6 +3,7 @@ plugins {
 	alias(libs.plugins.compose.compiler)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.ktlint)
+	alias(libs.plugins.detekt)
 }
 
 android {
@@ -104,6 +105,14 @@ ktlint {
 	filter {
 		exclude("**/uniffi/**")
 	}
+}
+
+detekt {
+	buildUponDefaultConfig = true
+	// The config leaves out the uniffi bindings, rather than the task as ktlint does: a file the task skips is also missing from type resolution under AGP's built-in Kotlin (detekt/detekt#9304), and every use of the bindings would then read as a compiler error.
+	config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+	// Release compiles the same sources as debug, so checking both would only report everything twice.
+	ignoredBuildTypes = listOf("release")
 }
 
 dependencies {

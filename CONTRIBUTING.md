@@ -65,6 +65,12 @@ Run Clippy before you open a pull request, and fix any warnings your change adds
 cargo clippy --release --workspace --all-targets
 ```
 
+For the Android app, run ktlint and detekt from the `android/` directory. Fix everything they report; CI fails on any finding:
+
+```
+./gradlew ktlintCheck detektMain detektTest
+```
+
 ### Strings
 
 Every string a user sees goes through `t()`, so that it can be translated. When a string could be read more than one way, put a comment directly above it that starts with `TRANSLATORS:` and explains where the string appears.

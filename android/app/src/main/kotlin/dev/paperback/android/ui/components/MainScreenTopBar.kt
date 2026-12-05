@@ -32,6 +32,12 @@ import dev.paperback.android.ui.state.MainScreenUiState
 import uniffi.paperback.BookmarkFfi
 import uniffi.paperback.PageLayout
 
+private const val TITLE_TRAVERSAL_INDEX = 0f
+private const val OPEN_BOOK_TRAVERSAL_INDEX = 1f
+private const val BOOKMARK_TRAVERSAL_INDEX = 1.5f
+private const val MORE_OPTIONS_TRAVERSAL_INDEX = 2f
+private const val TABS_TRAVERSAL_INDEX = 3f
+
 /** One definition for both the visible menu item and the TalkBack custom action, so the two can't drift out of sync. */
 private data class MenuAction(val label: String, val onClick: () -> Unit)
 
@@ -137,7 +143,7 @@ fun MainScreenTopBar(
 			fontWeight = FontWeight.Bold,
 			modifier = Modifier.padding(bottom = 16.dp).semantics {
 				heading()
-				traversalIndex = 0f
+				traversalIndex = TITLE_TRAVERSAL_INDEX
 			}
 		)
 		Row(
@@ -160,7 +166,7 @@ fun MainScreenTopBar(
 								// TRANSLATORS: TalkBack action label for a long press that opens the import and export menu
 								onLongClickLabel = t("show import and export options")
 							).semantics {
-								traversalIndex = 1f
+								traversalIndex = OPEN_BOOK_TRAVERSAL_INDEX
 								customActions = bookMenuActions.toCustomActions()
 							}
 					) {
@@ -307,7 +313,7 @@ fun MainScreenTopBar(
 						IconButton(
 							onClick = { moreOptionsExpanded = true },
 							modifier = Modifier.semantics {
-								traversalIndex = 2f
+								traversalIndex = MORE_OPTIONS_TRAVERSAL_INDEX
 								// TRANSLATORS: TalkBack action on the top bar's overflow button, which opens its menu
 								this.onClick(label = t("Show all options in a menu")) {
 									moreOptionsExpanded = true
@@ -347,7 +353,7 @@ fun MainScreenTopBar(
 					IconButton(
 						onClick = { emptyMenuExpanded = true },
 						modifier = Modifier.semantics {
-							traversalIndex = 2f
+							traversalIndex = MORE_OPTIONS_TRAVERSAL_INDEX
 							// TRANSLATORS: TalkBack action on the top bar's overflow button, which opens its menu
 							this.onClick(label = t("Show all options in a menu")) {
 								emptyMenuExpanded = true
@@ -373,7 +379,7 @@ fun MainScreenTopBar(
 				edgePadding = 8.dp,
 				modifier = Modifier.fillMaxWidth().semantics {
 					isTraversalGroup = true
-					traversalIndex = 3f
+					traversalIndex = TABS_TRAVERSAL_INDEX
 				}
 			) {
 				state.tabs.forEachIndexed { index, tab ->
@@ -443,7 +449,7 @@ private fun BookmarkTopBarButton(here: BookmarkFfi?, onToggle: () -> Unit, onNot
 					// TRANSLATORS: TalkBack action label for a long press on the bookmark button, which opens its note and list options
 					onLongClickLabel = t("show note and bookmark options")
 				).semantics {
-					traversalIndex = 1.5f
+					traversalIndex = BOOKMARK_TRAVERSAL_INDEX
 					selected = here != null
 					// TRANSLATORS: TalkBack state of the bookmark button when the bookmark at the current paragraph has a note
 					if (hasNote) stateDescription = t("Has note")

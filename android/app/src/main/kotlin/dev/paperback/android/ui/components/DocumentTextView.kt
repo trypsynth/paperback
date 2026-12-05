@@ -38,6 +38,7 @@ import androidx.core.net.toUri
 import dev.paperback.android.t
 import dev.paperback.android.ui.state.DocumentTabState
 import dev.paperback.android.ui.state.lineIndexFor
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import uniffi.paperback.LinkAction
 import uniffi.paperback.MarkerType
@@ -238,7 +239,8 @@ fun DocumentTextView(
 					LaunchedEffect(Unit) {
 						try {
 							bringIntoViewRequester.bringIntoView()
-						} catch (e: Exception) {
+						} catch (_: CancellationException) {
+							// A newer bringIntoView interrupts this one, and the line still has to stop being the focus target.
 						}
 						isTemporaryFocusTarget = false
 						if (lineIndexToFocus == index) {

@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import dev.paperback.android.t
 import dev.paperback.android.ui.state.RecentDocumentItem
 import dev.paperback.android.ui.state.chapterProgressText
+import dev.paperback.android.ui.state.formatCountdown
 import uniffi.paperback.ChapterProgressFfi
 import androidx.compose.foundation.lazy.items as lazyItems
 
@@ -177,11 +178,9 @@ fun ReadAloudPane(
 		}
 		if (sleepTimerRemaining == null) return@Column
 		Spacer(modifier = Modifier.height(16.dp))
-		val minutes = sleepTimerRemaining / 60
-		val seconds = sleepTimerRemaining % 60
 		Text(
 			// TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
-			t("Sleep timer: {}", "%d:%02d".format(minutes, seconds)),
+			t("Sleep timer: {}", formatCountdown(sleepTimerRemaining)),
 			style = MaterialTheme.typography.labelMedium,
 			color = MaterialTheme.colorScheme.onSurfaceVariant,
 			modifier = Modifier.semantics {
