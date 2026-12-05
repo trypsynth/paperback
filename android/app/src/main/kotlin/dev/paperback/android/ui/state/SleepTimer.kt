@@ -10,9 +10,14 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.util.Locale
 import kotlin.time.Duration.Companion.seconds
 
 private const val SECONDS_PER_MINUTE = 60
+
+/** Minutes keep counting past an hour, since the timer is set in minutes. Digits follow the device's locale, read here rather than in a composable, where lint wants it read observably. */
+fun formatCountdown(totalSeconds: Int): String =
+	String.format(Locale.getDefault(), "%d:%02d", totalSeconds / SECONDS_PER_MINUTE, totalSeconds % SECONDS_PER_MINUTE)
 
 /** [onExpired] runs before [expired] is emitted, so a listener (an announcement, say) can count on playback already being stopped. */
 class SleepTimer(private val scope: CoroutineScope, private val onExpired: () -> Unit) {

@@ -4,7 +4,12 @@ config:
   # Like Clippy here and Android Lint in the build, a warning fails the build rather than piling up.
   warningsAsErrors: true
 
+# The uniffi bindings are generated, so every rule set leaves them out.
+comments:
+  excludes: &generated ['**/uniffi/**']
+
 complexity:
+  excludes: *generated
   CyclomaticComplexMethod:
     # A composable's branches are mostly UI shown or not, counted the same as logic.
     ignoreAnnotated: ['Composable']
@@ -26,16 +31,19 @@ complexity:
     active: false
 
 coroutines:
+  excludes: *generated
   # The app has no dependency injection and its tests don't swap dispatchers, so a dispatcher parameter would never vary.
   InjectDispatcher:
     active: false
 
 naming:
+  excludes: *generated
   FunctionNaming:
     # Compose names its UI functions like types, in PascalCase.
     ignoreAnnotated: ['Composable']
 
 style:
+  excludes: *generated
   # ktlint already holds code to 120 columns, and comments and translatable strings stay on one line, as CONTRIBUTING.md asks.
   MaxLineLength:
     active: false
@@ -45,3 +53,18 @@ style:
   # Wildcard imports are allowed, as ktlint is told in .editorconfig.
   WildcardImport:
     active: false
+
+empty-blocks:
+  excludes: *generated
+
+exceptions:
+  excludes: *generated
+
+performance:
+  excludes: *generated
+
+potential-bugs:
+  excludes: *generated
+
+standard-library:
+  excludes: *generated
