@@ -12,7 +12,10 @@ use std::{
 use clap::{Args, Parser, Subcommand};
 use serde::Deserialize;
 
-use crate::workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root};
+use crate::{
+	docs,
+	workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root},
+};
 
 #[derive(Parser)]
 #[command(
@@ -172,7 +175,7 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 			}
 		}
 	}
-	crate::docs::write_app_readmes(&ios_dir.join("Readmes"))?;
+	docs::write_app_readmes(&ios_dir.join("Readmes"))?;
 	Ok(())
 }
 
@@ -701,6 +704,8 @@ fn home_dir() -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+	use std::iter;
+
 	use clap::{CommandFactory, error::ErrorKind};
 
 	use super::*;
@@ -761,7 +766,7 @@ mod tests {
 			(vec!["run", "--typo"], ErrorKind::UnknownArgument),
 			(vec!["unknown-command"], ErrorKind::InvalidSubcommand),
 		] {
-			let error = IosArgs::try_parse_from(std::iter::once("ios").chain(args.iter().copied()))
+			let error = IosArgs::try_parse_from(iter::once("ios").chain(args.iter().copied()))
 				.err()
 				.unwrap_or_else(|| panic!("accepted {args:?}"));
 			assert_eq!(error.kind(), kind, "{args:?}: {error}");

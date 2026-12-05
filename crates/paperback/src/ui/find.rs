@@ -5,7 +5,7 @@ use std::{
 };
 
 use paperback_core::{
-	config::ConfigManager,
+	config::{ConfigManager, FindSettings},
 	document::DocPos,
 	reader_core::{self, SearchOptions},
 	session::FindAllLine,
@@ -140,7 +140,7 @@ impl FindDialogState {
 	}
 
 	pub fn save_settings(&self, config: &Rc<Mutex<ConfigManager>>) {
-		let settings = paperback_core::config::FindSettings {
+		let settings = FindSettings {
 			match_case: self.match_case.is_checked(),
 			whole_word: self.whole_word.is_checked(),
 			use_regex: self.use_regex.is_checked(),

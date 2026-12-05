@@ -1,13 +1,13 @@
 //! A comic has no text, so every page is an OCR placeholder with the same [`MarkerType::ImageOnlyPage`] marker a scanned PDF page gets, so Enter runs OCR on it like a scan.
-
 use std::{
 	cmp::Ordering,
 	collections::HashMap,
 	fs::File,
-	io::{BufReader, Read},
+	io::{self, BufReader, Read, Seek},
 };
 
 use anyhow::{Context, Result};
+use roxmltree::Document as XmlDocument;
 use zip::ZipArchive;
 
 use crate::{
@@ -54,7 +54,7 @@ struct ComicPage {
 }
 
 /// Only the root counts: an omnibus zip can carry an issue's own `ComicInfo.xml` in each folder.
-fn comic_info<R: std::io::Read + std::io::Seek>(archive: &mut ZipArchive<R>) -> Option<ComicInfo> {
+fn comic_info<R: io::Read + Seek>(archive: &mut ZipArchive<R>) -> Option<ComicInfo> {
 	let name = archive
 		.file_names()
 		.filter_map(Result::ok)
@@ -66,7 +66,7 @@ fn comic_info<R: std::io::Read + std::io::Seek>(archive: &mut ZipArchive<R>) -> 
 }
 
 fn parse_comic_info(xml: &str) -> Option<ComicInfo> {
-	let document = roxmltree::Document::parse(xml).ok()?;
+	let document = XmlDocument::parse(xml).ok()?;
 	let root = document.root_element();
 	let field = |name: &str| {
 		root.children()
@@ -157,7 +157,7 @@ pub(crate) fn is_zip(file_path: &str) -> bool {
 }
 
 /// Shared with [`crate::ocr`], which reopens the archive to render a page and has to number the pages exactly as this parser did.
-pub fn page_names<R: std::io::Read + std::io::Seek>(archive: &mut ZipArchive<R>) -> Vec<String> {
+pub fn page_names<R: io::Read + Seek>(archive: &mut ZipArchive<R>) -> Vec<String> {
 	let mut names = Vec::new();
 	for i in 0..archive.len() {
 		let Ok(entry) = archive.by_index_raw(i) else { continue };
@@ -239,7 +239,12 @@ fn split_digits(s: &[u8]) -> (&[u8], &[u8]) {
 
 #[cfg(test)]
 mod tests {
+	use std::iter;
+
+	use zip::{ZipWriter, write::SimpleFileOptions};
+
 	use super::*;
+	use crate::util::test_support::TempDir;
 
 	fn build_plain(pages: &[String]) -> DocumentBuffer {
 		build(pages, &ComicInfo::default()).0
@@ -293,11 +298,11 @@ mod tests {
 	#[test]
 	fn a_cbz_takes_its_title_author_and_contents_from_its_comic_info() {
 		use std::io::Write;
-		let dir = crate::util::test_support::TempDir::new("cbz-comic-info");
+		let dir = TempDir::new("cbz-comic-info");
 		let path = dir.join_str("issue.cbz");
-		let mut zip = zip::ZipWriter::new(File::create(&path).unwrap());
+		let mut zip = ZipWriter::new(File::create(&path).unwrap());
 		for (name, contents) in [("ComicInfo.xml", COMIC_INFO), ("001.jpg", "a"), ("002.jpg", "b"), ("003.jpg", "c")] {
-			zip.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+			zip.start_file(name, SimpleFileOptions::default()).unwrap();
 			zip.write_all(contents.as_bytes()).unwrap();
 		}
 		zip.finish().unwrap();
@@ -400,7 +405,7 @@ mod tests {
 	#[test]
 	fn the_ocr_marker_sits_at_the_start_of_its_placeholder_line() {
 		let buffer = build_plain(&["001.jpg".to_string(), "002.jpg".to_string()]);
-		let line_starts: Vec<usize> = std::iter::once(0)
+		let line_starts: Vec<usize> = iter::once(0)
 			.chain(buffer.content.char_indices().filter(|(_, c)| *c == '\n').map(|(i, _)| i + 1))
 			.collect();
 		for marker in buffer.markers.iter().filter(|m| m.mtype == MarkerType::ImageOnlyPage) {

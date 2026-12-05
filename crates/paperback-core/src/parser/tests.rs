@@ -4,6 +4,7 @@ use rstest::rstest;
 
 use super::*;
 use crate::{
+	document,
 	document::DocPos,
 	types::{BlockInfo, FormatInfo, HeadingInfo, LinkInfo, ListInfo, ListItemInfo, SeparatorInfo, TableInfo},
 };
@@ -451,7 +452,7 @@ fn an_entry_whose_section_wrote_its_own_heading_is_left_alone() {
 	];
 	add_heading_markers_where(&mut buffer, &items, 1, &|offset| offset != 6);
 	let positions: Vec<DocPos> =
-		buffer.markers.iter().filter(|m| crate::document::is_heading_marker(m.mtype)).map(|m| m.position).collect();
+		buffer.markers.iter().filter(|m| document::is_heading_marker(m.mtype)).map(|m| m.position).collect();
 	assert_eq!(positions, vec![6, 0, 11], "the one already there, then the two filled in");
 	assert_eq!(positions.iter().filter(|p| **p == 6).count(), 1, "the marked-up section is not doubled");
 }

@@ -11,9 +11,10 @@
 	clippy::float_cmp,
 	clippy::suboptimal_flops
 )]
-
 use std::{
 	cell::{Cell, RefCell},
+	mem,
+	ops::Range,
 	rc::Rc,
 	sync::Arc,
 };
@@ -27,6 +28,7 @@ use hayro_syntax::{
 	content::{TypedIter, ops::TypedInstruction},
 	object::{Array, Dict, Name, Object, Stream},
 };
+use icu_normalizer::ComposingNormalizerBorrowed;
 use rustc_hash::FxHashMap;
 use smallvec::{SmallVec, smallvec};
 
@@ -782,7 +784,7 @@ fn unicode_normalization(c: u32) -> Vec<u32> {
 	if !matches!(c, 0xFB00..=0xFDFF | 0xFE70..=0xFEFF) {
 		return vec![c];
 	}
-	let normalizer = icu_normalizer::ComposingNormalizerBorrowed::new_nfkc();
+	let normalizer = ComposingNormalizerBorrowed::new_nfkc();
 	let normalized: Vec<u32> = normalizer.normalize(ch.encode_utf8(&mut [0; 4])).chars().map(u32::from).collect();
 	if normalized.is_empty() { vec![c] } else { normalized }
 }
@@ -1444,8 +1446,8 @@ impl<'p> Builder<'p> {
 		}
 		self.temp_char_list.truncate(write);
 		self.temp_text_buf.truncate(write);
-		let mut text = std::mem::take(&mut self.temp_text_buf);
-		let mut chars = std::mem::take(&mut self.temp_char_list);
+		let mut text = mem::take(&mut self.temp_text_buf);
+		let mut chars = mem::take(&mut self.temp_char_list);
 		let order = bidi::BidiString::new(&text);
 		let mut current = order.overall_direction();
 		for segment in order.segments() {
@@ -1676,7 +1678,7 @@ impl TextPage {
 	}
 
 	/// The text of a range of characters, which is what a run of them reads as: a generated hyphen, for one, has no text.
-	pub fn text(&self, range: std::ops::Range<usize>) -> String {
+	pub fn text(&self, range: Range<usize>) -> String {
 		let start = i32::try_from(range.start).unwrap_or(i32::MAX);
 		let count = i32::try_from(range.len()).unwrap_or(i32::MAX);
 		self.page_text(start, count).into_iter().filter_map(char::from_u32).collect()

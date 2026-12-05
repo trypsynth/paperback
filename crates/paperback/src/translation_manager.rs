@@ -1,7 +1,7 @@
 use std::sync::{Mutex, OnceLock};
 
 pub use patois::LanguageInfo;
-use patois::wx::WxTranslationManager;
+use patois::{LanguageManager, wx::WxTranslationManager};
 
 use crate::WxStdCatalogLoader;
 
@@ -20,7 +20,7 @@ impl TranslationManager {
 		if self.initialized {
 			return true;
 		}
-		let raw_sys_lang = patois::LanguageManager::system_language();
+		let raw_sys_lang = LanguageManager::system_language();
 		self.inner.initialize(WxStdCatalogLoader);
 		self.initialized = true;
 		// A system language with a region can be served by another region's catalogue, so ask patois rather than guess from the code.
@@ -64,6 +64,7 @@ impl TranslationManager {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::test_locale;
 
 	#[test]
 	fn new_manager_has_english_available_by_default() {
@@ -91,7 +92,7 @@ mod tests {
 	#[test]
 	fn dependency_owned_strings_translate_through_the_app_catalog() {
 		patois::set_default_domain("paperback");
-		let _locale = crate::test_locale::pinned_to("fr");
+		let _locale = test_locale::pinned_to("fr");
 		// "Downloading update..." exists only in ship-shape, so it catches dependency strings missing from the pot.
 		for msgid in ["&Yes", "&No", "Downloading update..."] {
 			assert_ne!(patois::t(msgid), msgid, "{msgid} is missing from the French catalog");

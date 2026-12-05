@@ -1,5 +1,4 @@
 //! For the plain-text load paths (`rtf::build_rtf` writes the same into its markup); screen readers report these through the Text Object Model as headings and list items.
-
 use std::{ffi::c_void, ptr::null_mut};
 
 use paperback_core::{document::DocPos, session::ParagraphFormat};
@@ -14,7 +13,7 @@ use windows::{
 			WindowsAndMessaging::SendMessageW,
 		},
 	},
-	core::Interface,
+	core::{Interface, Result},
 };
 use wxdragon::prelude::*;
 
@@ -62,7 +61,7 @@ pub(super) fn text_range(
 	place: &impl Fn(DocPos) -> CtrlPos,
 	start: DocPos,
 	end: DocPos,
-) -> windows::core::Result<ITextRange> {
+) -> Result<ITextRange> {
 	let position = |offset: DocPos| i32::try_from(place(offset).get()).unwrap_or(i32::MAX);
 	unsafe { document.Range(position(start), position(end)) }
 }
@@ -82,11 +81,7 @@ pub(super) fn text_document(text_ctrl: TextCtrl) -> Option<ITextDocument> {
 	unsafe { IRichEditOle::from_raw(ole) }.cast().ok()
 }
 
-fn apply(
-	document: &ITextDocument,
-	place: &impl Fn(DocPos) -> CtrlPos,
-	paragraph: &ParagraphFormat,
-) -> windows::core::Result<()> {
+fn apply(document: &ITextDocument, place: &impl Fn(DocPos) -> CtrlPos, paragraph: &ParagraphFormat) -> Result<()> {
 	unsafe {
 		let para = text_range(document, place, paragraph.start, paragraph.end)?.GetPara()?;
 		// Whole format changed and applied in one go, since setting only the style would also apply RichEdit's own heading spacing.

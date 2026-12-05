@@ -7,6 +7,8 @@ use std::{collections::HashMap, ffi::c_void};
 
 use paperback_core::{document::DocPos, session::DocumentSession, types::HeadingTree};
 use patois::t;
+#[cfg(not(target_os = "windows"))]
+use wxdragon::id::ID_OK;
 use wxdragon::prelude::*;
 
 mod flat;
@@ -103,7 +105,7 @@ fn show_elements_dialog_dv(parent: &Frame, data: ElementsData) -> Option<(DocPos
 	super::bind_enter_button(dialog, ok_button);
 	finalize_elements_layout(dialog, content_sizer, ok_button, cancel_button);
 	headings_tree.set_focus();
-	if dialog.show_modal() == wxdragon::id::ID_OK {
+	if dialog.show_modal() == ID_OK {
 		let kind = ElementsKind::from_view(view_choice.get_selection().unwrap_or(VIEW_HEADINGS));
 		selected_offset.get().map(|offset| (offset, kind))
 	} else {
@@ -267,7 +269,7 @@ fn bind_elements_activation_dv(
 		{
 			event.event.skip(false);
 			selected_for_tree.set(Some(offset));
-			dialog_for_tree.end_modal(wxdragon::id::ID_OK);
+			dialog_for_tree.end_modal(ID_OK);
 		}
 	});
 	let view_for_list = view_choice;
@@ -285,7 +287,7 @@ fn bind_elements_activation_dv(
 			#[cfg(target_os = "macos")]
 			event.event.skip(false);
 			selected_for_list.set(Some(offset));
-			dialog_for_list.end_modal(wxdragon::id::ID_OK);
+			dialog_for_list.end_modal(ID_OK);
 		}
 	});
 }
@@ -315,11 +317,11 @@ fn bind_elements_ok_action_dv(
 				&& let Some(&offset) = offsets_for_ok.get(&(id_ptr as usize))
 			{
 				selected_for_ok.set(Some(offset));
-				dialog_for_ok.end_modal(wxdragon::id::ID_OK);
+				dialog_for_ok.end_modal(ID_OK);
 			}
 		} else if let Some(offset) = flat_selected_offset(selection, list_for_ok, &views_for_ok) {
 			selected_for_ok.set(Some(offset));
-			dialog_for_ok.end_modal(wxdragon::id::ID_OK);
+			dialog_for_ok.end_modal(ID_OK);
 		}
 	});
 }
@@ -416,14 +418,14 @@ fn populate_elements_dialog(tree_data: &HeadingTree, headings_tree: TreeCtrl) ->
 	}
 	// TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 	let label = |text: &str| if text.is_empty() { t("Untitled") } else { text.to_string() };
-	let mut siblings: std::collections::HashMap<i32, Vec<usize>> = std::collections::HashMap::new();
+	let mut siblings: HashMap<i32, Vec<usize>> = HashMap::new();
 	let mut positions = Vec::with_capacity(tree_data.items.len());
 	for (index, item) in tree_data.items.iter().enumerate() {
 		let group = siblings.entry(item.parent_index).or_default();
 		positions.push(group.len());
 		group.push(index);
 	}
-	let mut open_groups: std::collections::HashMap<i32, TreeItemId> = std::collections::HashMap::new();
+	let mut open_groups: HashMap<i32, TreeItemId> = HashMap::new();
 	for (index, item) in tree_data.items.iter().enumerate() {
 		let mut parent_id = if item.parent_index >= 0 {
 			usize::try_from(item.parent_index)

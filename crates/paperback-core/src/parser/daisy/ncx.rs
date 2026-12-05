@@ -1,6 +1,7 @@
 use std::collections::HashMap;
 
 use roxmltree::{Document as XmlDocument, Node, NodeType, ParsingOptions};
+use scraper::{Html, Selector};
 
 use crate::{
 	document::{DocPos, TocItem},
@@ -10,8 +11,8 @@ use crate::{
 
 /// Case-insensitive, since some producers write `dc:Title`.
 pub(super) fn parse_daisy2_ncc_metadata(ncc_content: &str) -> (Option<String>, Option<String>) {
-	let doc = scraper::Html::parse_document(ncc_content);
-	let selector = scraper::Selector::parse("meta[name][content]").unwrap();
+	let doc = Html::parse_document(ncc_content);
+	let selector = Selector::parse("meta[name][content]").unwrap();
 	let mut title = None;
 	let mut author = None;
 	for element in doc.select(&selector) {
@@ -32,8 +33,8 @@ pub(super) fn parse_daisy2_ncc_metadata(ncc_content: &str) -> (Option<String>, O
 
 pub(super) fn extract_daisy2_links(ncc_content: &str) -> Vec<String> {
 	let mut links = Vec::new();
-	let scraper = scraper::Html::parse_document(ncc_content);
-	let selector = scraper::Selector::parse("a[href]").unwrap();
+	let scraper = Html::parse_document(ncc_content);
+	let selector = Selector::parse("a[href]").unwrap();
 	for element in scraper.select(&selector) {
 		if let Some(href) = element.value().attr("href") {
 			let file_path = href.split('#').next().unwrap_or(href);
@@ -51,9 +52,9 @@ pub(super) fn parse_daisy2_ncc_headings(
 	id_positions: &HashMap<String, DocPos>,
 	smil_anchors: &HashMap<String, DocPos>,
 ) -> Vec<HeadingInfo> {
-	let doc = scraper::Html::parse_document(ncc_content);
-	let heading_selector = scraper::Selector::parse("h1, h2, h3, h4, h5, h6").unwrap();
-	let link_selector = scraper::Selector::parse("a[href]").unwrap();
+	let doc = Html::parse_document(ncc_content);
+	let heading_selector = Selector::parse("h1, h2, h3, h4, h5, h6").unwrap();
+	let link_selector = Selector::parse("a[href]").unwrap();
 	let mut headings = Vec::new();
 	for element in doc.select(&heading_selector) {
 		let level = element.value().name()[1..].parse::<i32>().unwrap_or(1);

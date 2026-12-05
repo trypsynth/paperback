@@ -398,6 +398,7 @@ mod tests {
 		io::{Cursor, Write},
 	};
 
+	use image::{DynamicImage, ImageFormat};
 	use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};
 
 	use super::{
@@ -420,8 +421,8 @@ mod tests {
 
 	fn png(width: u32, height: u32) -> Vec<u8> {
 		let mut bytes = Vec::new();
-		image::DynamicImage::new_luma8(width, height)
-			.write_to(&mut Cursor::new(&mut bytes), image::ImageFormat::Png)
+		DynamicImage::new_luma8(width, height)
+			.write_to(&mut Cursor::new(&mut bytes), ImageFormat::Png)
 			.expect("encode a png");
 		bytes
 	}

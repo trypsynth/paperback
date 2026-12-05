@@ -1,4 +1,4 @@
-use std::io::Cursor;
+use std::{fs, io::Cursor};
 
 use zip::ZipArchive;
 
@@ -9,6 +9,7 @@ use crate::{
 		Parser, ParserRegistry,
 		xps::package::{Package, zip_bytes},
 	},
+	util::test_support::TempDir,
 };
 
 const ROOT_RELS: &str = r#"<Relationships>
@@ -48,9 +49,9 @@ fn both_extensions_reach_the_parser() {
 
 #[test]
 fn a_file_that_is_not_a_zip_is_refused() {
-	let dir = crate::util::test_support::TempDir::new("xps");
+	let dir = TempDir::new("xps");
 	let path = dir.path().join("broken.xps");
-	std::fs::write(&path, "not a zip").expect("write");
+	fs::write(&path, "not a zip").expect("write");
 	let context = ParserContext::new(path.to_string_lossy().into_owned());
 	assert!(XpsParser.parse(&context).is_err());
 }

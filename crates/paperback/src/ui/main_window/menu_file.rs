@@ -1,4 +1,4 @@
-use std::{path::Path, rc::Rc, sync::Mutex};
+use std::{fs, path::Path, rc::Rc, sync::Mutex};
 
 use paperback_core::{
 	config::ConfigManager,
@@ -272,7 +272,7 @@ pub(super) fn handle_export_notes_and_bookmarks(
 	} else {
 		AnnotationFormat::Text
 	};
-	if let Err(e) = std::fs::write(&path, render_annotations(&title, &entries, choice.options, format)) {
+	if let Err(e) = fs::write(&path, render_annotations(&title, &entries, choice.options, format)) {
 		tracing::error!(path = %path, error = %e, "failed to export notes and bookmarks");
 		// TRANSLATORS: Error dialog shown when exporting notes and bookmarks as text or HTML fails
 		MessageDialog::builder(frame, &t("Failed to export notes and bookmarks."), &t("Error"))

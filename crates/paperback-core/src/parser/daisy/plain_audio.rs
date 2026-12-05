@@ -6,7 +6,7 @@ use std::{
 	str::Chars,
 };
 
-use lofty::prelude::*;
+use lofty::{prelude::*, probe::Probe};
 use zip::ZipArchive;
 
 use crate::{
@@ -64,7 +64,7 @@ fn take_number(chars: &mut Peekable<Chars>) -> u64 {
 /// A container and tag probe, no full decode; `None` (WMA, which `lofty` does not know, or a bad entry) gets a placeholder rather than failing the whole document.
 fn probe_duration_ms<R: Read + Seek>(archive: &mut ZipArchive<R>, entry: &str, password: Option<&str>) -> Option<u64> {
 	let bytes = read_zip_entry_bytes_with_password(archive, entry, password).ok()?;
-	let tagged_file = lofty::probe::Probe::new(Cursor::new(bytes)).guess_file_type().ok()?.read().ok()?;
+	let tagged_file = Probe::new(Cursor::new(bytes)).guess_file_type().ok()?.read().ok()?;
 	u64::try_from(tagged_file.properties().duration().as_millis()).ok()
 }
 

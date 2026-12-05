@@ -1,4 +1,5 @@
 use std::{
+	fs,
 	io::{BufRead, BufReader, Write},
 	net::TcpListener,
 	thread,
@@ -61,15 +62,15 @@ fn a_document_downloads_into_the_folder_under_its_own_name() {
 	let dir = TempDir::new("link-download");
 	let saved = download.save_into(dir.path()).unwrap();
 	assert_eq!(saved, dir.path().join("notes.txt"));
-	assert_eq!(std::fs::read_to_string(&saved).unwrap(), "Hello from the server.");
+	assert_eq!(fs::read_to_string(&saved).unwrap(), "Hello from the server.");
 	assert_eq!(download.progress(), LinkProgressFfi { done: 22, total: 22 });
 }
 
 #[test]
 fn a_second_download_of_the_same_name_gets_a_number_rather_than_replacing_the_first() {
 	let dir = TempDir::new("link-download-names");
-	std::fs::write(dir.path().join("book.epub"), "first").unwrap();
-	std::fs::write(dir.path().join("book (2).epub"), "second").unwrap();
+	fs::write(dir.path().join("book.epub"), "first").unwrap();
+	fs::write(dir.path().join("book (2).epub"), "second").unwrap();
 	assert_eq!(free_path(dir.path(), "book.epub"), dir.path().join("book (3).epub"));
 	assert_eq!(free_path(dir.path(), "README"), dir.path().join("README"));
 }

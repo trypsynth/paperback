@@ -4,6 +4,8 @@ use std::{collections::HashMap, ffi::c_void};
 
 use paperback_core::document::TocItem;
 use patois::t;
+#[cfg(not(target_os = "windows"))]
+use wxdragon::id::ID_OK;
 use wxdragon::prelude::*;
 
 #[cfg(target_os = "windows")]
@@ -48,7 +50,7 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 	super::bind_enter_button(dialog, ok_button);
 	bind_toc_layout_dv(dialog, tree, ok_button, cancel_button);
 	tree.set_focus();
-	if dialog.show_modal() == wxdragon::id::ID_OK {
+	if dialog.show_modal() == ID_OK {
 		let offset = selected_offset.get();
 		if offset >= 0 { Some(offset) } else { None }
 	} else {
@@ -112,7 +114,7 @@ fn bind_toc_activation_dv(
 		{
 			event.event.skip(false);
 			selected_offset.set(offset);
-			dialog_for_activate.end_modal(wxdragon::id::ID_OK);
+			dialog_for_activate.end_modal(ID_OK);
 		}
 	});
 }

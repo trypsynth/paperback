@@ -292,7 +292,7 @@ impl ConfigManager {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::session::SegmentTypeFfi;
+	use crate::{config::settings::DocumentConfig, session::SegmentTypeFfi};
 
 	#[test]
 	fn a_documents_own_start_position_is_taken_once_and_never_over_paperbacks() {
@@ -353,8 +353,7 @@ mod tests {
 		assert_eq!(config.page_layout_for("novel.pdf"), PageLayout::Lines);
 		config.set_document_page_layout("pattern.pdf", None);
 		assert_eq!(config.page_layout_for("pattern.pdf"), PageLayout::Lines);
-		let document =
-			crate::config::settings::DocumentConfig { page_layout: Some(PageLayout::Columns), ..Default::default() };
+		let document = DocumentConfig { page_layout: Some(PageLayout::Columns), ..Default::default() };
 		let json = serde_json::to_string(&document).expect("serialize");
 		assert!(json.contains(r#""page_layout":"columns""#), "{json}");
 	}
@@ -362,10 +361,10 @@ mod tests {
 	#[test]
 	fn a_navigation_unit_survives_a_save() {
 		let unit = NavigationUnit::Segment { segment_type: SegmentTypeFfi::ListItem };
-		let document = crate::config::settings::DocumentConfig { navigation_unit: Some(unit), ..Default::default() };
+		let document = DocumentConfig { navigation_unit: Some(unit), ..Default::default() };
 		let json = serde_json::to_string(&document).expect("serialize");
 		assert!(json.contains(r#""navigation_unit":{"segment":{"segment_type":"list_item"}}"#), "{json}");
-		let back: crate::config::settings::DocumentConfig = serde_json::from_str(&json).expect("deserialize");
+		let back: DocumentConfig = serde_json::from_str(&json).expect("deserialize");
 		assert_eq!(back.navigation_unit, Some(unit));
 	}
 

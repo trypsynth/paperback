@@ -1,8 +1,10 @@
 //! pdfium reaches a page's elements through `/ParentTree` and so loses the whole tree of a PDF exported without one, as Apple Pages exports are, so here the tree is read from `/StructTreeRoot` down while each page still sees what pdfium would show it.
+use std::{collections::HashMap, mem};
 
-use std::collections::HashMap;
-
-use hayro_syntax::object::{Dict, Name, Object, ObjectIdentifier};
+use hayro_syntax::{
+	object,
+	object::{Dict, Name, Object, ObjectIdentifier},
+};
 
 use super::{Document, decode_text_string};
 
@@ -56,8 +58,8 @@ impl Structure {
 			Some(kid) => vec![reader.kid(kid, None, None, 0).0],
 			None => Vec::new(),
 		};
-		let mut nodes = std::mem::take(&mut reader.nodes);
-		let direct = std::mem::take(&mut reader.direct_content);
+		let mut nodes = mem::take(&mut reader.nodes);
+		let direct = mem::take(&mut reader.direct_content);
 		let mut state = vec![Visit::Unvisited; nodes.len()];
 		for index in 0..nodes.len() {
 			gather_pages(index, &mut nodes, &direct, &mut state);
@@ -187,9 +189,7 @@ impl<'a> Reader<'_, 'a> {
 }
 
 fn text_field(dict: &Dict<'_>, key: &[u8]) -> Option<String> {
-	dict.get::<hayro_syntax::object::String<'_>>(key)
-		.map(|text| decode_text_string(text.as_bytes()))
-		.filter(|text| !text.is_empty())
+	dict.get::<object::String<'_>>(key).map(|text| decode_text_string(text.as_bytes())).filter(|text| !text.is_empty())
 }
 
 /// A page's view of the document's structure tree.

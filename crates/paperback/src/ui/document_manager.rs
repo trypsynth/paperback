@@ -7,7 +7,11 @@ use std::{
 };
 
 use paperback_core::{
-	config::ConfigManager, document::DocPos, parser::is_remote_url, session::DocumentSession, util::html::MATHML_STYLES,
+	config::ConfigManager,
+	document::DocPos,
+	parser::is_remote_url,
+	session::{DocumentSession, LinkAction},
+	util::html::MATHML_STYLES,
 };
 use patois::t;
 use wxdragon::prelude::*;
@@ -15,6 +19,7 @@ use wxdragon::prelude::*;
 use super::navigation::{move_to_offset_and_record_history, persist_navigation_history};
 use crate::{
 	audio_player::AudioPlayer,
+	read_aloud::Speaker,
 	text_window::TextWindow,
 	ui::{bookmark_sounds::Unit, navigation::announce, reader_ctrl::ReaderCtrl},
 	working_copy::WorkingCopy,
@@ -117,7 +122,7 @@ pub struct DocumentManager {
 	next_job_id: Cell<u64>,
 	image_ocr_job: Option<(u64, PathBuf, bool)>,
 	/// Made the first time read aloud is asked for, and kept, since starting the speech engine takes a moment.
-	speaker: Option<crate::read_aloud::Speaker>,
+	speaker: Option<Speaker>,
 	/// The document being read aloud, so reading stops when another becomes active.
 	speaker_tab: Option<PathBuf>,
 	/// The word being read while the caret stays behind it, since `VoiceOver` reads every caret move over the reading voice.
@@ -242,15 +247,15 @@ impl DocumentManager {
 				return;
 			}
 			match result.action {
-				paperback_core::session::LinkAction::Internal => {
+				LinkAction::Internal => {
 					let update = move_to_offset_and_record_history(tab, result.offset);
 					tab.track.then_some(update)
 				}
-				paperback_core::session::LinkAction::External => {
+				LinkAction::External => {
 					launch_default_browser(&result.url, BrowserLaunchFlags::Default);
 					return;
 				}
-				paperback_core::session::LinkAction::NotFound => return,
+				LinkAction::NotFound => return,
 			}
 		};
 		// TRANSLATORS: Announcement read by screen readers after following an internal link within the document

@@ -1,4 +1,7 @@
+use std::fs;
+
 use rstest::{fixture, rstest};
+use scraper::{Html, Selector};
 
 use super::*;
 use crate::{document::DocLen, util::test_support::TempDir};
@@ -46,8 +49,8 @@ fn markdown_web_view_renders_formulas_as_mathml(markdown: MarkdownSession) {
 	let first = markdown.session.navigate_formula(0.into(), false, true);
 	let formula = markdown.session.get_formula_at_position(first.offset).expect("formula view content");
 	let target = markdown.session.webview_target_path(first.offset, markdown.temp_path()).expect("Markdown web view");
-	let html = scraper::Html::parse_document(&std::fs::read_to_string(target.path).unwrap());
-	let math = scraper::Selector::parse("math").unwrap();
+	let html = Html::parse_document(&fs::read_to_string(target.path).unwrap());
+	let math = Selector::parse("math").unwrap();
 	let formulas: Vec<_> = html.select(&math).collect();
 	assert_eq!(formulas.len(), 2);
 	assert_eq!(formulas[0].html(), formula);
@@ -59,7 +62,7 @@ fn markdown_web_view_keeps_dollars_when_dollar_math_is_off(
 	#[with(ParseSettings { markdown_dollar_math: false, ..ParseSettings::default() })] markdown: MarkdownSession,
 ) {
 	let target = markdown.session.webview_target_path(0.into(), markdown.temp_path()).expect("Markdown web view");
-	let html = std::fs::read_to_string(target.path).unwrap();
+	let html = fs::read_to_string(target.path).unwrap();
 	assert!(!html.contains("<math"), "{html}");
 	assert!(html.contains("Before $x^2$."), "{html}");
 }
@@ -70,7 +73,7 @@ fn markdown_source_view_maps_positions_past_formulas(markdown: MarkdownSession) 
 	let after = content.find("After.").unwrap();
 	let position = DocLen::of(&content[..after]).as_pos();
 	let view = markdown.session.view_source(position, markdown.temp_path()).expect("Markdown source view");
-	assert_eq!(std::fs::read_to_string(view.path).unwrap(), MARKDOWN_SOURCE);
+	assert_eq!(fs::read_to_string(view.path).unwrap(), MARKDOWN_SOURCE);
 	assert_eq!(view.caret, MARKDOWN_SOURCE.find("After.").unwrap());
 }
 

@@ -1,3 +1,5 @@
+#[cfg(feature = "uniffi")]
+use crate::document::PageLayout;
 use crate::{
 	audio::AudioTimeline,
 	document::{
@@ -346,7 +348,7 @@ impl DocumentSession {
 		password: String,
 		forced_extension: String,
 		render_tables_inline: bool,
-		page_layout: crate::document::PageLayout,
+		page_layout: PageLayout,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
 		let settings = ParseSettings { render_tables_inline, page_layout, ..ParseSettings::default() };

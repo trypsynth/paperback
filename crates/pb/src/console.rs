@@ -1,10 +1,16 @@
+#[cfg(windows)]
+use std::ptr;
+
+#[cfg(windows)]
+use windows_sys::Win32::{Globalization::GetACP, System::Console::GetConsoleCP};
+
 /// The console's input code page is what cmd's own commands write into a pipe.
 #[must_use]
 pub fn text(bytes: &[u8]) -> Option<String> {
 	#[cfg(windows)]
 	{
 		// SAFETY: GetConsoleCP takes no arguments and returns 0 when there is no console.
-		let code_page = unsafe { windows_sys::Win32::System::Console::GetConsoleCP() };
+		let code_page = unsafe { GetConsoleCP() };
 		if code_page == 0 {
 			return None;
 		}
@@ -23,7 +29,7 @@ pub fn ansi_text(bytes: &[u8]) -> Option<String> {
 	#[cfg(windows)]
 	{
 		// SAFETY: GetACP takes no arguments and cannot fail.
-		decode_code_page(unsafe { windows_sys::Win32::Globalization::GetACP() }, bytes)
+		decode_code_page(unsafe { GetACP() }, bytes)
 	}
 	#[cfg(not(windows))]
 	{
@@ -37,9 +43,8 @@ fn decode_code_page(code_page: u32, bytes: &[u8]) -> Option<String> {
 	use windows_sys::Win32::Globalization::{MB_ERR_INVALID_CHARS, MultiByteToWideChar};
 	let length = i32::try_from(bytes.len()).ok().filter(|&length| length > 0)?;
 	// SAFETY: the input pointer and length describe `bytes`; a null output buffer with size 0 asks only for the size needed.
-	let needed = unsafe {
-		MultiByteToWideChar(code_page, MB_ERR_INVALID_CHARS, bytes.as_ptr(), length, std::ptr::null_mut(), 0)
-	};
+	let needed =
+		unsafe { MultiByteToWideChar(code_page, MB_ERR_INVALID_CHARS, bytes.as_ptr(), length, ptr::null_mut(), 0) };
 	let mut wide = vec![0u16; usize::try_from(needed).ok().filter(|&needed| needed > 0)?];
 	// SAFETY: `wide` holds exactly `needed` units, the size the first call asked for.
 	let written = unsafe {

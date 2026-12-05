@@ -1,7 +1,7 @@
 use std::{env, error::Error, process::Command};
 
 use crate::{
-	print_help,
+	docs, print_help,
 	workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root},
 };
 
@@ -84,7 +84,7 @@ pub fn android() -> Result<(), Box<dyn Error>> {
 	{
 		println!("Warning: could not generate Android translations: {e}");
 	}
-	if let Err(e) = crate::docs::write_app_readmes(&assets_dir.join("readmes")) {
+	if let Err(e) = docs::write_app_readmes(&assets_dir.join("readmes")) {
 		println!("Warning: could not generate the Help documents: {e}");
 	}
 	if gradle_tasks.is_empty() && !build_aab {

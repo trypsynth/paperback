@@ -13,6 +13,8 @@ use crate::ui::{
 	navigation::doc_caret,
 };
 #[cfg(target_os = "windows")]
+use crate::{audio_player, ui::reader_units, windows_audio};
+#[cfg(target_os = "windows")]
 use crate::{
 	text_window::CtrlPos,
 	ui::{bookmark_sounds::sound_for_external_move, reader_units::visual_line_at},
@@ -24,7 +26,7 @@ fn unit_at_caret(tab: &DocumentTab, unit: MoveUnit) -> Option<Unit> {
 	let caret = tab.text_ctrl.get_insertion_point();
 	let (start, end) = match unit {
 		MoveUnit::Character => return None,
-		MoveUnit::Word => (caret, crate::ui::reader_units::word_end(tab.text_ctrl, caret)),
+		MoveUnit::Word => (caret, reader_units::word_end(tab.text_ctrl, caret)),
 		MoveUnit::Line => visual_line_at(tab.text_ctrl, caret)?,
 		MoveUnit::Paragraph => {
 			let (start, end) = tab.session.line_bounds_at(tab.window.to_doc(caret))?;
@@ -58,7 +60,7 @@ impl DocumentManager {
 	#[cfg(target_os = "windows")]
 	/// Moves everything playing, recorded or spoken, onto the system's current default output after Windows switched it, such as to or from Bluetooth headphones. Each stream stays on the output it was opened on, and goes silent if that goes away.
 	pub fn follow_default_audio_device(&mut self, config: &ConfigManager) {
-		let device = match crate::audio_player::reopen_shared_device() {
+		let device = match audio_player::reopen_shared_device() {
 			Ok(device) => device,
 			Err(error) => {
 				tracing::warn!(%error, "audio: couldn't open the new default output device");
@@ -84,12 +86,12 @@ impl DocumentManager {
 	/// Moves what is playing to the new output once Windows has switched it. An Options dialog open holds the config for as long as it is, and locking it from here would freeze the window, so the move waits until the config is free.
 	#[cfg(target_os = "windows")]
 	fn follow_output_change(&mut self) {
-		if !crate::windows_audio::take_output_change() {
+		if !windows_audio::take_output_change() {
 			return;
 		}
 		let config = Rc::clone(&self.config);
 		let Ok(config) = config.try_lock() else {
-			crate::windows_audio::note_output_change();
+			windows_audio::note_output_change();
 			return;
 		};
 		self.follow_default_audio_device(&config);
@@ -202,7 +204,7 @@ impl DocumentManager {
 	pub fn pump_audio(&mut self) {
 		#[cfg(target_os = "windows")]
 		{
-			crate::windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
+			windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
 			self.follow_output_change();
 		}
 		// `try_lock` because a dialog opened with the config locked pumps messages, and a blocking lock on this tick would then deadlock the UI thread.

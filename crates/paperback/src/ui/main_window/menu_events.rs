@@ -12,7 +12,9 @@ use super::{
 	DocumentManager, FindDialogState, MainWindow, background, commands, dialogs, find, get_update_channel, help, menu,
 	menu_edit, menu_file, menu_go, menu_ids, menu_tools, menu_view, sleep_timer, update_title_from_manager, updater,
 };
-use crate::ui::navigation::announce_for_command;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use crate::ui::scribe_conversion;
+use crate::{problem_report, ui::navigation::announce_for_command};
 
 impl MainWindow {
 	#[allow(clippy::too_many_lines)]
@@ -156,11 +158,11 @@ impl MainWindow {
 				}
 				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::CONVERT_WITH_SCRIBE => {
-					crate::ui::scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
+					scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
 				}
 				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::MY_SCRIBE_DOCUMENTS => {
-					crate::ui::scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
+					scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
 				}
 				menu_ids::WORD_COUNT => {
 					menu_tools::handle_word_count(&frame_copy, &dm, &config);
@@ -237,7 +239,7 @@ impl MainWindow {
 				menu_ids::DONATE => {
 					help::handle_donate(&frame_copy);
 				}
-				menu_ids::REPORT_PROBLEM => crate::problem_report::show(&frame_copy),
+				menu_ids::REPORT_PROBLEM => problem_report::show(&frame_copy),
 				menu_ids::COPY => {
 					// Other macOS controls keep Cocoa's responder-chain copy; only the reader needs our handling and announcement.
 					#[cfg(target_os = "macos")]

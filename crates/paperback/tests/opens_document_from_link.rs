@@ -1,4 +1,5 @@
 #![cfg(target_os = "windows")]
+use std::time::Duration;
 
 mod common;
 
@@ -39,7 +40,7 @@ fn open_from_url_opens_the_link_typed_into_it() {
 	common::wait_for_title(app.pid, "Paperback");
 
 	common::press_ctrl('L');
-	common::wait_for_focus(app.pid, std::time::Duration::from_secs(10), |_, name| name == "Link:");
+	common::wait_for_focus(app.pid, Duration::from_secs(10), |_, name| name == "Link:");
 	common::press_ctrl('A');
 	common::type_text(&server.link());
 	common::enter();

@@ -1,3 +1,5 @@
+use std::slice;
+
 use super::{
 	page::Page,
 	structure::{Block, Fragment, FragmentKind},
@@ -120,7 +122,7 @@ impl<'a> PageWriter<'a> {
 	fn item_in_cell(&mut self, item: &[Block]) -> String {
 		let mut parts = vec![self.item_text(item)];
 		for block in item.iter().filter(|block| !matches!(block, Block::Paragraph(_))) {
-			parts.push(self.cell_text(std::slice::from_ref(block)));
+			parts.push(self.cell_text(slice::from_ref(block)));
 		}
 		joined(parts)
 	}

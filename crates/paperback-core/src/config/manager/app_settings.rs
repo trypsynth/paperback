@@ -1,4 +1,5 @@
 //! Unknown keys fall through to `AppSettings::extra`, so a front end can add a setting without a schema change.
+use toml::Value;
 
 use super::ConfigManager;
 use crate::document::PageLayout;
@@ -31,7 +32,7 @@ impl ConfigManager {
 			"find_whole_word" => data.app.find_whole_word,
 			"find_use_regex" => data.app.find_use_regex,
 			"highlight_found_text" => data.app.highlight_found_text,
-			_ => data.app.extra.get(key).and_then(toml::Value::as_bool).unwrap_or(default_value),
+			_ => data.app.extra.get(key).and_then(Value::as_bool).unwrap_or(default_value),
 		}
 	}
 
@@ -54,7 +55,7 @@ impl ConfigManager {
 					.app
 					.extra
 					.get(key)
-					.and_then(toml::Value::as_integer)
+					.and_then(Value::as_integer)
 					.and_then(|i| i32::try_from(i).ok())
 					.unwrap_or(default_value);
 			}
@@ -76,7 +77,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.extra.insert(key.to_string(), toml::Value::String(value.to_string()));
+		self.data.borrow_mut().app.extra.insert(key.to_string(), Value::String(value.to_string()));
 		self.dirty.set(true);
 	}
 
@@ -98,7 +99,7 @@ impl ConfigManager {
 				"find_use_regex" => data.app.find_use_regex = value,
 				"highlight_found_text" => data.app.highlight_found_text = value,
 				_ => {
-					data.app.extra.insert(key.to_string(), toml::Value::Boolean(value));
+					data.app.extra.insert(key.to_string(), Value::Boolean(value));
 				}
 			}
 		}
@@ -112,7 +113,7 @@ impl ConfigManager {
 		}
 		let data = self.data.borrow();
 		data.app.page_layout.unwrap_or_else(|| {
-			let joined = data.app.extra.get(OLD_JOIN_KEY).and_then(toml::Value::as_bool).unwrap_or(true);
+			let joined = data.app.extra.get(OLD_JOIN_KEY).and_then(Value::as_bool).unwrap_or(true);
 			if joined { PageLayout::Automatic } else { PageLayout::Lines }
 		})
 	}
@@ -144,7 +145,7 @@ impl ConfigManager {
 				"letter_spacing" => data.app.letter_spacing = i64::from(value),
 				"text_alignment" => data.app.text_alignment = i64::from(value),
 				_ => {
-					data.app.extra.insert(key.to_string(), toml::Value::Integer(i64::from(value)));
+					data.app.extra.insert(key.to_string(), Value::Integer(i64::from(value)));
 				}
 			}
 		}

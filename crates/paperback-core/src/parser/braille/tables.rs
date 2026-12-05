@@ -1,6 +1,5 @@
 //! The liblouis tables the build packs into the binary, and the back-translators built from them.
-
-use std::{collections::HashMap, io::Read, path::Path};
+use std::{cmp::Reverse, collections::HashMap, io::Read, path::Path};
 
 use anyhow::{Context, Result};
 use flate2::read::GzDecoder;
@@ -145,7 +144,7 @@ pub fn table_for_code(code: BrailleCode) -> Option<&'static str> {
 			if get("direction").is_none_or(|direction| direction != "forward") {
 				score += 1;
 			}
-			Some((score, std::cmp::Reverse(name.len()), *name))
+			Some((score, Reverse(name.len()), *name))
 		})
 		.max()
 		.map(|(_, _, name)| name)

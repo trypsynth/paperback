@@ -1,6 +1,8 @@
 //! A screen reader reads headings and list items from `EM_GETPARAFORMAT`, and links from `CFE_LINK` or the Text Object Model's `tomLink` unit.
 //! Paragraph formats must not change anything a sighted reader sees.
 //! The word and visual line a key moves to are measured the way the control lays out the text.
+#[cfg(target_os = "windows")]
+use wxdragon::app;
 
 // The included modules' own unit tests compile here too, unused.
 #[cfg(target_os = "windows")]
@@ -407,7 +409,7 @@ fn main() {
 		units::run(text_ctrl);
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	})
 	.unwrap();
 	assert!(passed.get(), "reader format checks did not complete");

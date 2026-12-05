@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs, io::Cursor, path::Path};
+use std::{borrow::Cow, collections::HashMap, fs, io::Cursor, path::Path};
 
 use anyhow::{Context, Result};
 use roxmltree::{Document as XmlDocument, Node, NodeType};
@@ -41,7 +41,7 @@ pub(super) fn parse_pptx(context: &ParserContext) -> Result<Document> {
 		.with_context(|| format!("Failed to read PPTX as zip '{}'", context.file_path))?;
 	// A name zip 9 cannot decode cannot be a slide part, so it is dropped rather than failing the file.
 	let mut slides = (0..archive.len())
-		.filter_map(|i| archive.by_index(i).ok().and_then(|entry| entry.name().ok().map(std::borrow::Cow::into_owned)))
+		.filter_map(|i| archive.by_index(i).ok().and_then(|entry| entry.name().ok().map(Cow::into_owned)))
 		.filter(|name| {
 			name.starts_with("ppt/slides/slide")
 				&& Path::new(name).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("xml"))

@@ -1,4 +1,4 @@
-use std::{path::Path, rc::Rc, sync::Mutex};
+use std::{path::Path, rc::Rc, slice, sync::Mutex};
 
 use paperback_core::{
 	config::ConfigManager,
@@ -105,7 +105,7 @@ pub fn download_again(
 					}
 				}
 				Outcome::Failed { .. } => {
-					show_error(&frame, links::report(std::slice::from_ref(&outcome)).join("\n"), &t("Reload"));
+					show_error(&frame, links::report(slice::from_ref(&outcome)).join("\n"), &t("Reload"));
 				}
 				Outcome::Skipped => {}
 			}

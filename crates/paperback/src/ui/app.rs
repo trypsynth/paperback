@@ -13,15 +13,18 @@ use std::{
 };
 
 use paperback_core::config::ConfigManager;
-use wxdragon::prelude::*;
+use wxdragon::{app, prelude::*};
 
 use super::MainWindow;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 use crate::ipc::commands_from_message;
+#[cfg(target_os = "linux")]
+use crate::linux_integration;
 use crate::{
 	config_ext::{config_toml_path, get_update_channel},
 	ipc::target_for_argument,
 	legacy_config::migrate_if_needed,
+	problem_report,
 	translation_manager::TranslationManager,
 };
 
@@ -55,7 +58,7 @@ impl PaperbackApp {
 		listen_for_other_copies();
 		main_window.show();
 		#[cfg(target_os = "linux")]
-		crate::linux_integration::maybe_run_first_run_setup(main_window.frame(), &config);
+		linux_integration::maybe_run_first_run_setup(main_window.frame(), &config);
 		#[cfg(target_os = "macos")]
 		app.on_should_terminate(|| {
 			tracing::debug!("allowing native macOS termination request");
@@ -82,7 +85,7 @@ impl PaperbackApp {
 		// Queued so the main window is up and focused before the question takes the focus.
 		wx_utils::post_to_ui(|| {
 			if let Some(window) = main_window_from_ptr() {
-				crate::problem_report::offer_after_crash(window.frame());
+				problem_report::offer_after_crash(window.frame());
 			}
 		});
 		let (check_updates, channel) = {
@@ -173,8 +176,8 @@ pub fn quit_for_update() {
 		window.announce_update_restart();
 	}
 	// macOS posts live-region announcements on the next run-loop iteration, so the window stays alive briefly without blocking the UI thread.
-	std::thread::spawn(|| {
-		std::thread::sleep(std::time::Duration::from_secs(2));
+	thread::spawn(|| {
+		thread::sleep(Duration::from_secs(2));
 		wx_utils::post_to_ui(finish_quit_for_update);
 	});
 }
@@ -185,7 +188,7 @@ fn finish_quit_for_update() {
 		window.frame().close(true);
 	}
 	tracing::info!("ending the event loop for the update");
-	if let Some(app) = wxdragon::app::get_app_instance() {
+	if let Some(app) = app::get_app_instance() {
 		app.exit_main_loop();
 	}
 }

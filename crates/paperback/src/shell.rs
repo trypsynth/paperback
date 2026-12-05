@@ -1,5 +1,8 @@
 use std::path::Path;
 
+#[cfg(target_os = "macos")]
+use wx_utils::mac;
+
 /// Fills the taskbar jump list, which stays empty for an app that never tells the shell what it opened.
 #[cfg(target_os = "windows")]
 pub fn add_recent_document(path: &Path) {
@@ -16,7 +19,7 @@ pub fn add_recent_document(path: &Path) {
 /// Fills the Dock icon's menu and Apple menu > Recent Items.
 #[cfg(target_os = "macos")]
 pub fn add_recent_document(path: &Path) {
-	wx_utils::mac::note_recent_document(path);
+	mac::note_recent_document(path);
 }
 
 /// GTK's recent-document registry isn't reachable through wx.

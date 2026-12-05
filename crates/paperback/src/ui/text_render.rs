@@ -4,7 +4,7 @@ use paperback_core::{
 	document::{DocLen, DocPos},
 	session::{DocumentSession, WindowSlice},
 };
-use wxdragon::prelude::*;
+use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
 #[cfg(target_os = "windows")]
 use super::reader_ctrl::ctrl_len;
@@ -236,7 +236,7 @@ fn apply_formatting_markers_to_ctrl_from_segments(
 	let base_font = text_ctrl.get_font();
 	text_ctrl.freeze();
 	for seg in segments {
-		let mut attr = wxdragon::widgets::textctrl::TextAttr::new();
+		let mut attr = TextAttr::new();
 		if let Some(base) = &base_font {
 			let style = if seg.italic { FontStyle::Italic } else { base.get_style() };
 			let weight = if seg.bold { FontWeight::Bold } else { base.get_weight() };

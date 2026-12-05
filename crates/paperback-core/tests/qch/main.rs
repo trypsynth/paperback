@@ -1,4 +1,5 @@
 //! Qt help files as Qt made them. The fixtures are qttools' own test files, under the GPL as `fixtures/qch/README.md` explains; `latest` downloads the newest Qt and CMake documentation and is opt-in.
+use std::collections::BTreeSet;
 
 mod check;
 mod latest;
@@ -65,7 +66,7 @@ fn qt_qml_module_from_qt_6() {
 	// `qtqml-module.html` links to a `#namespaces` its page doesn't have.
 	assert_eq!(book.report.links_broken_in_qt, 1);
 	assert_eq!(book.report.links_to_other_books, 2206);
-	let folders: std::collections::BTreeSet<&str> =
+	let folders: BTreeSet<&str> =
 		book.foreign_links.iter().filter_map(|link| split_qthelp(link)).map(|(_, folder, _)| folder).collect();
 	assert!(folders.contains("qtquick") && folders.contains("qtcore"), "links into other modules: {folders:?}");
 }

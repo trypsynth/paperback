@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::{iter, path::Path};
 
 use rusqlite::{Connection, params};
 
@@ -115,7 +115,7 @@ fn text_at(text: &str, offset: usize, length: usize) -> String {
 }
 
 fn flatten(items: &[TocItem]) -> Vec<&TocItem> {
-	items.iter().flat_map(|item| std::iter::once(item).chain(flatten(&item.children))).collect()
+	items.iter().flat_map(|item| iter::once(item).chain(flatten(&item.children))).collect()
 }
 
 #[test]

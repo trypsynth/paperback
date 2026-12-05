@@ -1,7 +1,7 @@
 use std::{
 	fs::{self, File},
 	io::BufReader,
-	path::Path,
+	path::{Path, PathBuf},
 };
 
 use anyhow::{Context, Result};
@@ -16,6 +16,7 @@ use super::DocumentSession;
 use crate::{
 	document::{DocPos, MarkerType},
 	parser::{cbz, fb2, ipf, is_data_uri, is_external_url, mobi, qch},
+	pdf_engine::Document,
 	t,
 	util::{
 		rar,
@@ -88,7 +89,7 @@ impl DocumentSession {
 		if source.starts_with("pdf:") {
 			let (page_index, path) = parse_pdf_image_reference(source)?;
 			let password = (!self.password.is_empty()).then_some(self.password.as_str());
-			let document = crate::pdf_engine::Document::open(&self.file_path, password)?;
+			let document = Document::open(&self.file_path, password)?;
 			let page = document.page(page_index)?;
 			return path
 				.parse()
@@ -126,7 +127,7 @@ impl DocumentSession {
 }
 
 /// Resolved relative to the document, as a browser would.
-fn local_image_path(document_path: &str, source: &str) -> std::path::PathBuf {
+fn local_image_path(document_path: &str, source: &str) -> PathBuf {
 	let source = source.split(['#', '?']).next().unwrap_or_default();
 	let source = url_decode(source);
 	let source = source.strip_prefix("file:///").or_else(|| source.strip_prefix("file://")).unwrap_or(&source);
@@ -197,6 +198,8 @@ fn pdf_image_file_name(source: &str, fallback: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+	use std::path::Path;
+
 	use rstest::rstest;
 
 	use super::{decode_data_uri, image_file_name, local_image_path};
@@ -229,6 +232,6 @@ mod tests {
 	#[test]
 	fn a_local_picture_resolves_against_the_document_folder() {
 		let path = local_image_path("/books/guide/index.html", "img/fig%201.png#x");
-		assert_eq!(path, std::path::Path::new("/books/guide").join("img/fig 1.png"));
+		assert_eq!(path, Path::new("/books/guide").join("img/fig 1.png"));
 	}
 }

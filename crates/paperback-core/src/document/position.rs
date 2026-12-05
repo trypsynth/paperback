@@ -1,7 +1,8 @@
 //! Scalar positions and content byte offsets are separate types so the compiler, not a doc comment, keeps them apart (#1062).
-
 use std::{
+	fmt::{self, Display, Formatter},
 	iter::Sum,
+	num::TryFromIntError,
 	ops::{Add, AddAssign, Sub, SubAssign},
 };
 
@@ -148,20 +149,20 @@ impl Sum for DocLen {
 	}
 }
 
-impl std::fmt::Display for DocPos {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for DocPos {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		self.0.fmt(f)
 	}
 }
 
-impl std::fmt::Display for DocLen {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for DocLen {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		self.0.fmt(f)
 	}
 }
 
 impl TryFrom<DocPos> for i64 {
-	type Error = std::num::TryFromIntError;
+	type Error = TryFromIntError;
 
 	fn try_from(pos: DocPos) -> Result<Self, Self::Error> {
 		Self::try_from(pos.0)
@@ -169,7 +170,7 @@ impl TryFrom<DocPos> for i64 {
 }
 
 impl TryFrom<DocLen> for i64 {
-	type Error = std::num::TryFromIntError;
+	type Error = TryFromIntError;
 
 	fn try_from(len: DocLen) -> Result<Self, Self::Error> {
 		Self::try_from(len.0)

@@ -7,9 +7,10 @@ use std::{
 };
 
 use flate2::{Compression, write::GzEncoder};
+use shipfitter::build;
 
 fn main() {
-	shipfitter::build::embed_commit_info("PAPERBACK");
+	build::embed_commit_info("PAPERBACK");
 	pack_braille_tables();
 }
 

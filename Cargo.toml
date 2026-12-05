@@ -39,6 +39,8 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("cargo-cli
 all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
+# From the restriction group: a path from a crate root, like std::fs::write or crate::ui::menu, is imported instead.
+absolute_paths = "warn"
 assert_is_empty = "allow"
 cast_precision_loss = "allow"
 items_after_statements = "allow"

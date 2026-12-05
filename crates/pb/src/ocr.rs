@@ -233,7 +233,10 @@ fn page_edits(doc: &Document, selection: Selection) -> Vec<PageEdit> {
 
 #[cfg(test)]
 mod tests {
-	use paperback_core::document::{DocLen, DocumentBuffer, Marker};
+	use paperback_core::{
+		document::{DocLen, DocumentBuffer, DocumentHandle, Marker},
+		export::{self, ExportFormat},
+	};
 
 	use super::*;
 
@@ -429,11 +432,7 @@ mod tests {
 			vec![DocPos::ZERO, DocLen::of("balloon one\n").as_pos()],
 			"a page's break has to stay at the head of its own page"
 		);
-		let html = paperback_core::export::render(
-			&paperback_core::document::DocumentHandle::new(doc),
-			paperback_core::export::ExportFormat::Html,
-		)
-		.into_owned();
+		let html = export::render(&DocumentHandle::new(doc), ExportFormat::Html).into_owned();
 		let text_at = html.find("balloon one").unwrap_or(0);
 		let rule_at = html.find("<hr").unwrap_or(0);
 		assert!(rule_at < text_at, "the page's rule came after its text in the HTML: {html}");

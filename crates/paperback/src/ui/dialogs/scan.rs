@@ -1,6 +1,5 @@
 //! The two windows of File > Scan document: the settings, and the Scanning window that stays open while pages come in. Neither shows anything of the scanner's own; every step is spoken instead.
-
-use std::{cell::RefCell, rc::Rc};
+use std::{cell::RefCell, ffi::OsStr, path::PathBuf, rc::Rc};
 
 use patois::t;
 use wxdragon::prelude::*;
@@ -312,7 +311,7 @@ pub fn ask_to_save_scan(parent: &dyn WxWidget, title: &str) -> CloseChoice {
 }
 
 /// Where to save a scan, as a comic book archive, which is what it is.
-pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<std::path::PathBuf> {
+pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<PathBuf> {
 	// TRANSLATORS: Title of the file picker for saving a scanned document
 	let caption = t("Save Scan As");
 	// TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
@@ -326,7 +325,7 @@ pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<std::path:
 	if dialog.show_modal() != ID_OK {
 		return None;
 	}
-	let chosen = std::path::PathBuf::from(dialog.get_path()?);
+	let chosen = PathBuf::from(dialog.get_path()?);
 	let path = with_cbz_extension(chosen.clone());
 	// The picker asked about overwriting the name as typed; a name it never saw gets asked about here.
 	if path != chosen && path.exists() {
@@ -344,11 +343,11 @@ pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<std::path:
 }
 
 /// The archive is a comic book archive whatever the reader typed, so Paperback and other readers know it. `.cbz` is added to the name, never put in place of what follows its last dot: "Dr. Smith letter" stays itself.
-fn with_cbz_extension(path: std::path::PathBuf) -> std::path::PathBuf {
+fn with_cbz_extension(path: PathBuf) -> PathBuf {
 	if path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("cbz")) {
 		return path;
 	}
-	let mut name = path.file_name().map(std::ffi::OsStr::to_os_string).unwrap_or_default();
+	let mut name = path.file_name().map(OsStr::to_os_string).unwrap_or_default();
 	name.push(".cbz");
 	path.with_file_name(name)
 }

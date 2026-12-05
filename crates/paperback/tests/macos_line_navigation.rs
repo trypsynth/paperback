@@ -1,4 +1,6 @@
 #[cfg(target_os = "macos")]
+use wxdragon::app;
+#[cfg(target_os = "macos")]
 #[path = "../src/ui/reader_input/macos.rs"]
 pub mod macos;
 
@@ -86,7 +88,7 @@ fn main() {
 		assert_eq!(adjacent_line_start(false), Some(None));
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	}).unwrap();
 	assert!(passed.get(), "native navigation checks did not complete");
 	println!("Passed real wxWidgets/macOS navigation checks");

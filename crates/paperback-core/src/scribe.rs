@@ -1,5 +1,4 @@
 //! Scribe for Documents, Pneuma Solutions' conversion service. The calls are async to run on a Tokio runtime, such as wx-utils' `background`, since scribe-client is built on reqwest.
-
 use std::{
 	collections::{BTreeMap, HashMap},
 	io::{self, Read, Write},
@@ -11,6 +10,11 @@ use std::{
 	thread,
 	time::{Duration, Instant},
 };
+
+use futures_util::future;
+use serde_json::Value;
+
+use crate::tls;
 
 mod conversion;
 
@@ -84,7 +88,7 @@ impl Scribe {
 	#[must_use]
 	pub fn with_base_url(store: Box<dyn TokenStore>, locale: &str, base_url: Url) -> Self {
 		// scribe-client's reqwest and WebSocket take rustls's process-wide provider rather than one passed in.
-		crate::tls::install_default();
+		tls::install_default();
 		let saved = store.load();
 		let scribe = Self {
 			http: reqwest::Client::new(),
@@ -277,8 +281,7 @@ impl Scribe {
 	/// [`Error::NotSignedIn`], or what the server said.
 	pub async fn catalog(&self) -> Result<Catalog, Error> {
 		let (languages, dialects, voices, braille_tables) =
-			futures_util::future::try_join4(self.languages(), self.dialects(), self.voices(), self.braille_tables())
-				.await?;
+			future::try_join4(self.languages(), self.dialects(), self.voices(), self.braille_tables()).await?;
 		Ok(Catalog { languages, dialects, voices, braille_tables })
 	}
 
@@ -372,7 +375,7 @@ impl VoiceChoice {
 fn string_map(value: &serde_json::Value) -> BTreeMap<String, String> {
 	let parsed;
 	let value = match value {
-		serde_json::Value::String(json) => {
+		Value::String(json) => {
 			parsed = serde_json::from_str(json).unwrap_or_default();
 			&parsed
 		}

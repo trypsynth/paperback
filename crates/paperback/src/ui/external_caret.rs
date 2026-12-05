@@ -1,6 +1,5 @@
 //! Reports each caret move in the reading control, and whether another process, such as a screen reader, made it through the Text Object Model.
-
-use std::cell::Cell;
+use std::{cell::Cell, ptr};
 
 use windows::Win32::{
 	Foundation::{HWND, LPARAM, LRESULT, WPARAM},
@@ -54,7 +53,7 @@ pub fn watch_caret(text_ctrl: ReaderCtrl, on_move: impl Fn(CaretMove) + 'static)
 	let id = hwnd.0.addr();
 	let data = Box::into_raw(Box::new(watch)).expose_provenance();
 	if !unsafe { SetWindowSubclass(parent, Some(parent_proc), id, data) }.as_bool() {
-		drop(unsafe { Box::from_raw(std::ptr::with_exposed_provenance_mut::<Watch>(data)) });
+		drop(unsafe { Box::from_raw(ptr::with_exposed_provenance_mut::<Watch>(data)) });
 		return;
 	}
 	let events = unsafe { SendMessageW(hwnd, EM_GETEVENTMASK, None, None) };
@@ -72,7 +71,7 @@ pub fn watch_caret(text_ctrl: ReaderCtrl, on_move: impl Fn(CaretMove) + 'static)
 /// Frees the watch once its subclass is removed; a second call finds none and does nothing.
 fn unwatch(parent: HWND, id: usize, data: usize) {
 	if unsafe { RemoveWindowSubclass(parent, Some(parent_proc), id) }.as_bool() {
-		drop(unsafe { Box::from_raw(std::ptr::with_exposed_provenance_mut::<Watch>(data)) });
+		drop(unsafe { Box::from_raw(ptr::with_exposed_provenance_mut::<Watch>(data)) });
 	}
 }
 
@@ -86,9 +85,9 @@ unsafe extern "system" fn parent_proc(
 	data: usize,
 ) -> LRESULT {
 	if message == WM_NOTIFY {
-		let header = unsafe { &*std::ptr::with_exposed_provenance::<NMHDR>(lparam.0.cast_unsigned()) };
+		let header = unsafe { &*ptr::with_exposed_provenance::<NMHDR>(lparam.0.cast_unsigned()) };
 		if header.code == EN_SELCHANGE && header.hwndFrom.0.addr() == id {
-			unsafe { &*std::ptr::with_exposed_provenance::<Watch>(data) }.selection_changed();
+			unsafe { &*ptr::with_exposed_provenance::<Watch>(data) }.selection_changed();
 		}
 	} else if message == WM_NCDESTROY {
 		unwatch(hwnd, id, data);

@@ -1,4 +1,7 @@
 //! Read aloud on the desktop: the speech engine, and core's read-aloud audio played on the output device audio books use.
+use std::time::Duration;
+
+use rodio::buffer::SamplesBuffer;
 
 #[cfg(target_os = "macos")]
 pub mod avspeech;
@@ -22,7 +25,7 @@ use paperback_core::{
 	},
 };
 use rodio::{ChannelCount, MixerDeviceSink, Player, SampleRate, Source};
-use rubato::{Fft, FixedSync, Resampler, audioadapter_buffers::direct::InterleavedSlice};
+use rubato::{Fft, FixedSync, Resampler, audioadapter_buffers::direct};
 
 use crate::audio_player;
 
@@ -204,7 +207,7 @@ impl Speaker {
 			match spoken {
 				Ok((rate, samples)) => {
 					if let Some(player) = pending.upgrade() {
-						player.append(rodio::buffer::SamplesBuffer::new(NonZero::<u16>::MIN, rate, samples));
+						player.append(SamplesBuffer::new(NonZero::<u16>::MIN, rate, samples));
 					}
 				}
 				Err(error) => tracing::warn!(%error, "read aloud: couldn't play the sample"),
@@ -464,7 +467,7 @@ fn resample(samples: &[i16], from: u32, to: u32) -> Result<Vec<i16>> {
 	}
 	let input: Vec<f32> = samples.iter().map(|&sample| f32::from(sample) / 32_768.0).collect();
 	let mut resampler = Fft::<f32>::new(usize::try_from(from)?, usize::try_from(to)?, 1024, 1, FixedSync::Input)?;
-	let output = resampler.process_all(&InterleavedSlice::new(&input, 1, input.len())?, input.len(), None)?;
+	let output = resampler.process_all(&direct::InterleavedSlice::new(&input, 1, input.len())?, input.len(), None)?;
 	Ok(output
 		.take_data()
 		.into_iter()
@@ -502,13 +505,15 @@ impl Source for FeedSource {
 		NonZero::new(self.0.sample_rate()).unwrap_or(NonZero::<u32>::MIN)
 	}
 
-	fn total_duration(&self) -> Option<std::time::Duration> {
+	fn total_duration(&self) -> Option<Duration> {
 		None
 	}
 }
 
 #[cfg(test)]
 mod tests {
+	use std::f32::consts::TAU;
+
 	use super::*;
 
 	#[test]
@@ -519,9 +524,8 @@ mod tests {
 	)]
 	fn speech_is_resampled_to_the_devices_rate() {
 		// A tenth of a second of a 440 Hz tone at 16 kHz.
-		let tone: Vec<i16> = (0..1600)
-			.map(|n| (f32::sin(n as f32 * 440.0 * std::f32::consts::TAU / 16_000.0) * 10_000.0) as i16)
-			.collect();
+		let tone: Vec<i16> =
+			(0..1600).map(|n| (f32::sin(n as f32 * 440.0 * TAU / 16_000.0) * 10_000.0) as i16).collect();
 		let resampled = resample(&tone, 16_000, 48_000).unwrap();
 		assert!((4790..=4810).contains(&resampled.len()), "{} samples", resampled.len());
 		let peak = resampled.iter().map(|sample| sample.unsigned_abs()).max().unwrap();

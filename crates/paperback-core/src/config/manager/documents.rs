@@ -163,6 +163,8 @@ impl ConfigManager {
 
 #[cfg(test)]
 mod tests {
+	use std::fs;
+
 	use super::*;
 
 	fn config_with_limit(limit: i32) -> ConfigManager {
@@ -181,7 +183,7 @@ mod tests {
 		config.add_recent_document(&path);
 		config.set_document_position(&path, 42.into());
 		assert_eq!(config.get_all_documents(), vec![path.clone()]);
-		std::fs::remove_file(&path).expect("remove the document's file");
+		fs::remove_file(&path).expect("remove the document's file");
 		// In the reported case the file was hashed again while already missing, so no mapping papers over the mismatch.
 		config.data.borrow_mut().path_hashes.clear();
 		config.remove_document_history(&path);

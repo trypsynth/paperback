@@ -1,4 +1,9 @@
-use std::path::{Path, PathBuf};
+use std::{
+	fs::{self, File},
+	path::{Path, PathBuf},
+};
+
+use zip::{ZipWriter, write::SimpleFileOptions};
 
 pub const HTML_NAME: &str = "ui-test.html";
 pub const TITLE: &str = "UI test book";
@@ -7,7 +12,7 @@ pub const H2_FIRST: &str = "Introduction";
 pub const H2_LAST: &str = "Conclusion";
 
 pub fn write_html(dir: &Path) -> PathBuf {
-	std::fs::create_dir_all(dir).expect("create fixture dir");
+	fs::create_dir_all(dir).expect("create fixture dir");
 	let path = dir.join(HTML_NAME);
 	let html = format!(
 		"<!DOCTYPE html>\n<html><head><title>{TITLE}</title></head><body>\n\
@@ -21,7 +26,7 @@ pub fn write_html(dir: &Path) -> PathBuf {
 		<p>The last words of the book.</p>\n\
 		</body></html>\n"
 	);
-	std::fs::write(&path, html).expect("write fixture");
+	fs::write(&path, html).expect("write fixture");
 	path
 }
 
@@ -30,10 +35,10 @@ pub const COMIC_WORDS: &str = "quick brown fox";
 
 pub fn write_comic(dir: &Path) -> PathBuf {
 	use std::io::Write as _;
-	std::fs::create_dir_all(dir).expect("create fixture dir");
+	fs::create_dir_all(dir).expect("create fixture dir");
 	let path = dir.join(COMIC_NAME);
-	let mut zip = zip::ZipWriter::new(std::fs::File::create(&path).expect("create comic"));
-	zip.start_file("001.png", zip::write::SimpleFileOptions::default()).expect("start page");
+	let mut zip = ZipWriter::new(File::create(&path).expect("create comic"));
+	zip.start_file("001.png", SimpleFileOptions::default()).expect("start page");
 	zip.write_all(include_bytes!("ocr-sample.png")).expect("write page");
 	zip.finish().expect("finish comic");
 	path

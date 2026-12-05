@@ -1,11 +1,12 @@
 //! MOBI stores links and TOC targets as raw byte offsets into the decoded content rather than element ids, so they are rewritten into real anchors.
-
 use std::{
 	collections::{BTreeSet, HashMap},
 	fmt::Write as _,
 	str,
 	sync::LazyLock,
 };
+
+use regex::Regex;
 
 use super::{
 	pictures::record_bytes,
@@ -113,7 +114,7 @@ pub(super) fn rewrite_internal_links(
 	extra_targets: &BTreeSet<usize>,
 ) -> String {
 	static RE_LINKS: LazyLock<regex::Regex> = LazyLock::new(|| {
-		regex::Regex::new(r#"(?i)<a\b[^>]*?(?:filepos\s*=\s*['"]?(\d+)|href\s*=\s*['"]?kindle:pos:(?:fid:([0-9A-Va-v]+):)?off:([0-9A-Va-v]+))[^>]*>"#).unwrap()
+		Regex::new(r#"(?i)<a\b[^>]*?(?:filepos\s*=\s*['"]?(\d+)|href\s*=\s*['"]?kindle:pos:(?:fid:([0-9A-Va-v]+):)?off:([0-9A-Va-v]+))[^>]*>"#).unwrap()
 	});
 	let mut links: Vec<(usize, usize, usize)> = Vec::new();
 	let mut targets = extra_targets.clone();

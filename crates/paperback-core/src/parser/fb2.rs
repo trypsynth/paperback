@@ -430,8 +430,17 @@ fn resolve_html_entities(xml: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
+	use std::io::{self, Cursor};
+
+	use zip::{ZipWriter, write::SimpleFileOptions};
+
 	use super::*;
-	use crate::{document::MarkerType, util::test_support::TempDir};
+	use crate::{
+		document,
+		document::MarkerType,
+		parser::{self, util::toc},
+		util::test_support::TempDir,
+	};
 
 	const BODY: &str = r"<body><section><title><p>Chapter One</p></title><p>Opening line.</p></section></body>";
 
@@ -450,16 +459,16 @@ mod tests {
 
 	#[test]
 	fn a_zipped_book_opens_through_the_zip_extension() {
-		let mut zipped = std::io::Cursor::new(Vec::new());
+		let mut zipped = Cursor::new(Vec::new());
 		{
-			let mut writer = zip::ZipWriter::new(&mut zipped);
-			writer.start_file("book.fb2", zip::write::SimpleFileOptions::default()).unwrap();
-			std::io::Write::write_all(&mut writer, fb2_document("", BODY).as_bytes()).unwrap();
+			let mut writer = ZipWriter::new(&mut zipped);
+			writer.start_file("book.fb2", SimpleFileOptions::default()).unwrap();
+			io::Write::write_all(&mut writer, fb2_document("", BODY).as_bytes()).unwrap();
 			writer.finish().unwrap();
 		}
 		let dir = TempDir::new("fb2-zip");
 		let path = dir.write_str("book.fb2.zip", zipped.into_inner());
-		let doc = crate::parser::parse_document(&ParserContext::new(path)).expect("a zipped FB2 book opens");
+		let doc = parser::parse_document(&ParserContext::new(path)).expect("a zipped FB2 book opens");
 		assert!(doc.buffer.content.contains("Opening line."), "{}", doc.buffer.content);
 	}
 
@@ -602,8 +611,8 @@ mod tests {
 			.buffer
 			.markers
 			.iter()
-			.filter(|m| crate::document::is_heading_marker(m.mtype))
-			.map(|m| (crate::parser::util::toc::marker_type_to_heading_level(m.mtype), m.text.clone()))
+			.filter(|m| document::is_heading_marker(m.mtype))
+			.map(|m| (toc::marker_type_to_heading_level(m.mtype), m.text.clone()))
 			.collect()
 	}
 

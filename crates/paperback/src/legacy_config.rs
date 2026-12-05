@@ -207,12 +207,12 @@ fn decode_note(encoded: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-	use std::{env, fs, path::PathBuf};
+	use std::{env, fs, path::PathBuf, process};
 
 	use super::settle;
 
 	fn scratch(name: &str) -> PathBuf {
-		let dir = env::temp_dir().join(format!("paperback-legacy-config-{name}-{}", std::process::id()));
+		let dir = env::temp_dir().join(format!("paperback-legacy-config-{name}-{}", process::id()));
 		let _ = fs::remove_dir_all(&dir);
 		fs::create_dir_all(&dir).unwrap();
 		dir

@@ -10,7 +10,9 @@ use super::{
 	parse_settings, read_fingerprint, reading_path, title_or_filename,
 };
 use crate::{
+	audio_player,
 	audio_player::AudioPlayer,
+	scanning::{messages, store},
 	shell,
 	ui::{
 		dialogs::scan::{CloseChoice, ask_to_save_scan, choose_save_path},
@@ -18,7 +20,7 @@ use crate::{
 			apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_readability_format_to_ctrl,
 			build_font_from_readability,
 		},
-		reader_input,
+		reader_input, scan_session,
 		text_render::load_window_into_ctrl,
 	},
 	working_copy::WorkingCopy,
@@ -220,7 +222,7 @@ impl DocumentManager {
 		session.set_history(&nav_history.positions, nav_history.index);
 		let audio_player = session.audio().cloned().and_then(|timeline| match AudioPlayer::new(timeline) {
 			Ok(mut player) => {
-				player.set_speed(crate::audio_player::saved_speed(&config));
+				player.set_speed(audio_player::saved_speed(&config));
 				Some(player)
 			}
 			Err(err) => {
@@ -289,13 +291,13 @@ impl DocumentManager {
 			return false;
 		};
 		let path = tab.local_path().to_path_buf();
-		if !crate::scanning::store::is_in_progress(&path) || !path.exists() {
+		if !store::is_in_progress(&path) || !path.exists() {
 			return self.close_document_without_asking(index, save_state);
 		}
 		let title = super::display_title(tab);
 		// Its pages are still being read into it: closing now would lose them, and the run would have nowhere to put them.
-		if crate::ui::scan_session::is_busy_with(&path) {
-			wx_utils::show_info(&self.notebook, crate::scanning::messages::still_reading(), &title);
+		if scan_session::is_busy_with(&path) {
+			wx_utils::show_info(&self.notebook, messages::still_reading(), &title);
 			return false;
 		}
 		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
@@ -306,7 +308,7 @@ impl DocumentManager {
 					return false;
 				};
 				let title_path = destination.clone();
-				if let Err(error) = crate::scanning::store::save_copy(&path, &destination) {
+				if let Err(error) = store::save_copy(&path, &destination) {
 					// TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
 					let message = t("The scan could not be saved: %s").replacen("%s", &error.to_string(), 1);
 					show_error_dialog(&self.notebook, &message, &t("Error"));
@@ -325,7 +327,7 @@ impl DocumentManager {
 		if self.recently_closed.last().is_some_and(|last| last == path) {
 			self.recently_closed.pop();
 		}
-		crate::scanning::store::discard(path, &self.config.lock().unwrap());
+		store::discard(path, &self.config.lock().unwrap());
 		closed
 	}
 

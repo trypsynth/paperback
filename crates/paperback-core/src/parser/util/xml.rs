@@ -1,4 +1,8 @@
+use std::{fs, io};
+
 use roxmltree::{Node, NodeType};
+
+use crate::util::encoding;
 
 #[must_use]
 pub fn collect_element_text(node: Node) -> String {
@@ -47,15 +51,15 @@ pub fn find_child_element<'a, 'input>(node: Node<'a, 'input>, name: &str) -> Opt
 }
 
 /// Most FictionBooks are windows-1251, so the declared encoding is honoured rather than assuming UTF-8.
-pub fn read_xml_to_string(path: &str) -> std::io::Result<String> {
-	Ok(decode_xml(&std::fs::read(path)?))
+pub fn read_xml_to_string(path: &str) -> io::Result<String> {
+	Ok(decode_xml(&fs::read(path)?))
 }
 
 #[must_use]
 pub fn decode_xml(bytes: &[u8]) -> String {
-	let Some(encoding) = crate::util::encoding::xml_declared_encoding(bytes) else {
+	let Some(encoding) = encoding::xml_declared_encoding(bytes) else {
 		// A windows-1251 FictionBook saved without a declaration is still windows-1251, so it is sniffed like plain text.
-		return crate::util::encoding::convert_to_utf8(bytes);
+		return encoding::convert_to_utf8(bytes);
 	};
 	// `decode` follows a byte order mark over the declaration, as the XML specification asks.
 	let (text, _, _) = encoding.decode(bytes);

@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, iter};
 
 use rstest::rstest;
 use scraper::{ElementRef, Html, Selector};
@@ -241,7 +241,7 @@ fn xml_formula_fragments_work_for_mathcat_and_html(#[case] doctype: &str, #[case
 	let token = view.select(&selector).next().unwrap();
 	assert_eq!(token.text().collect::<String>(), "x");
 	assert!(
-		std::iter::once(token)
+		iter::once(token)
 			.chain(token.ancestors().take(2).filter_map(ElementRef::wrap))
 			.all(|element| { &*element.value().name.ns == "http://www.w3.org/1998/Math/MathML" })
 	);

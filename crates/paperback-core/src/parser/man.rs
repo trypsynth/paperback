@@ -1,8 +1,8 @@
 //! Only the small part of roff a manual page uses is read; a conditional is followed only when its condition can be known for plain text.
-
 use std::{
 	fs,
 	io::Read,
+	mem,
 	path::{Path, PathBuf},
 };
 
@@ -225,7 +225,7 @@ impl Reader<'_> {
 	}
 
 	fn text(&mut self, line: &str) {
-		match std::mem::replace(&mut self.pending, Pending::Nothing) {
+		match mem::replace(&mut self.pending, Pending::Nothing) {
 			Pending::Heading(level) => self.add_heading(&escape::plain(line), level),
 			Pending::Tag => {
 				let pieces = escape::pieces(line);
@@ -489,7 +489,7 @@ fn split_args(rest: &str) -> Vec<String> {
 			}
 			c if c.is_whitespace() && !in_quotes => {
 				if started {
-					args.push(std::mem::take(&mut current));
+					args.push(mem::take(&mut current));
 					started = false;
 				}
 			}

@@ -1,4 +1,9 @@
 #![cfg_attr(not(test), windows_subsystem = "windows")]
+#[cfg(any(target_os = "linux", target_os = "windows"))]
+use doorbell::Ring;
+#[cfg(target_os = "macos")]
+use homeport::InstallKind;
+use paperback_core::tls;
 
 patois::embed_domain!();
 patois::embed_wx_translations!();
@@ -41,8 +46,8 @@ fn main() {
 	// Before logging or wxWidgets start, so a second copy hands over its files and exits without touching the running copy's log.
 	#[cfg(any(target_os = "linux", target_os = "windows"))]
 	let door = match doorbell::ring(ipc::APP_NAME, &ipc::message_from_args(env::args().skip(1))) {
-		Ok(doorbell::Ring::Delivered) => return,
-		Ok(doorbell::Ring::First(door)) => Ok(door),
+		Ok(Ring::Delivered) => return,
+		Ok(Ring::First(door)) => Ok(door),
 		Err(e) => Err(e),
 	};
 	let _log_guard = Logkeeper::new(config_ext::config_dir(), "paperback")
@@ -50,7 +55,7 @@ fn main() {
 		.init(config_ext::log_level_from_disk());
 	tracing::info!(version = env!("CARGO_PKG_VERSION"), commit = version::COMMIT_HASH, "starting");
 	// The updater's client takes rustls's process-wide provider when there is one, so this gives update checks the same post-quantum key exchange as downloads and Scribe.
-	paperback_core::tls::install_default();
+	tls::install_default();
 	#[cfg(any(target_os = "linux", target_os = "windows"))]
 	match door {
 		Ok(door) => ui::keep_door(door),
@@ -88,7 +93,7 @@ fn promote_unbundled_to_regular_app() {
 	use objc2::MainThreadMarker;
 	use objc2_app_kit::{NSApplication, NSApplicationActivationPolicy};
 	// When in a bundle, MacOS handles this for us.
-	if config_ext::home().kind() == homeport::InstallKind::MacBundle {
+	if config_ext::home().kind() == InstallKind::MacBundle {
 		return;
 	}
 	let Some(main_thread) = MainThreadMarker::new() else { return };

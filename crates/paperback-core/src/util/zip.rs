@@ -276,7 +276,7 @@ pub fn extract_zip_to_dir<R: Read + Seek>(
 mod tests {
 	use std::io::{Cursor, Write};
 
-	use zip::{ZipWriter, write::FileOptions};
+	use zip::{AesMode, ZipWriter, write::FileOptions};
 
 	use super::*;
 	use crate::util::test_support::TempDir;
@@ -367,7 +367,7 @@ mod tests {
 		let mut cursor = Cursor::new(Vec::new());
 		{
 			let mut writer = ZipWriter::new(&mut cursor);
-			let options = FileOptions::<()>::default().with_aes_encryption(zip::AesMode::Aes256, "hunter2");
+			let options = FileOptions::<()>::default().with_aes_encryption(AesMode::Aes256, "hunter2");
 			writer.start_file("secret.mp3", options).expect("start file");
 			writer.write_all(b"secret-audio-bytes").expect("write file");
 			writer.finish().expect("finish zip");

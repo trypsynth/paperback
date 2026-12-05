@@ -1,11 +1,11 @@
 //! GNU Info manuals, the format `info` and Emacs read, which `makeinfo` writes from Texinfo.
 //!
 //! A manual is nodes separated by `^_` (0x1F), each opening with a header line naming it and the nodes around it. A large manual is split: its main file lists the pieces in an `Indirect:` table and gives every node and anchor a byte offset in a `Tag Table:`, counted as if the pieces were one file without their preambles.
-
 use std::{
 	collections::{HashMap, HashSet},
 	fs,
 	io::Read,
+	mem,
 	path::{Path, PathBuf},
 };
 
@@ -314,7 +314,7 @@ impl<'a> Builder<'a> {
 				id_positions.entry(name.clone()).or_insert(position);
 			}
 		}
-		for (name, line) in std::mem::take(&mut self.line_targets) {
+		for (name, line) in mem::take(&mut self.line_targets) {
 			if let Some(position) = self.line_position(&name, line) {
 				id_positions.insert(line_key(&name, line), position);
 			}
@@ -517,7 +517,7 @@ impl<'a> Builder<'a> {
 		if let [only] = *roots.as_slice()
 			&& nodes[only].name.eq_ignore_ascii_case("Top")
 		{
-			roots = std::mem::take(&mut children[only]);
+			roots = mem::take(&mut children[only]);
 			roots.insert(0, only);
 		}
 		roots.iter().map(|&i| self.toc_item(i, &children)).collect()

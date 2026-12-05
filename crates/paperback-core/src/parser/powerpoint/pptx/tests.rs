@@ -2,9 +2,13 @@ use std::collections::HashMap;
 
 use roxmltree::Document as XmlDocument;
 use rstest::rstest;
+use zip::{ZipWriter, write::SimpleFileOptions};
 
 use super::{extract_slide_number, extract_slide_text, extract_slide_title, is_title_shape};
-use crate::document::{DocLen, DocPos};
+use crate::{
+	document::{DocLen, DocPos, MarkerType, ParserContext},
+	util::test_support::TempDir,
+};
 
 #[rstest]
 #[case("ppt/slides/slide1.xml", 1)]
@@ -171,24 +175,24 @@ fn a_link_directly_in_a_run_does_not_repeat_its_text() {
 #[test]
 fn a_slide_with_no_text_is_kept_and_says_so() {
 	use std::{fs::File, io::Write};
-	let dir = crate::util::test_support::TempDir::new("pptx-empty-slide");
+	let dir = TempDir::new("pptx-empty-slide");
 	let path = dir.join_str("deck.pptx");
-	let mut zip = zip::ZipWriter::new(File::create(&path).unwrap());
+	let mut zip = ZipWriter::new(File::create(&path).unwrap());
 	for (name, body) in [
 		("ppt/slides/slide1.xml", "<sld><pic/></sld>"),
 		("ppt/slides/slide2.xml", "<sld><sp><txBody><p><r><t>Words</t></r></p></txBody></sp></sld>"),
 	] {
-		zip.start_file(name, zip::write::SimpleFileOptions::default()).unwrap();
+		zip.start_file(name, SimpleFileOptions::default()).unwrap();
 		zip.write_all(body.as_bytes()).unwrap();
 	}
 	zip.finish().unwrap();
-	let document = super::parse_pptx(&crate::document::ParserContext::new(path)).unwrap();
+	let document = super::parse_pptx(&ParserContext::new(path)).unwrap();
 	assert_eq!(document.buffer.content, "This slide has no text.\n\nWords\n");
 	let slides: Vec<(DocPos, &str)> = document
 		.buffer
 		.markers
 		.iter()
-		.filter(|marker| marker.mtype == crate::document::MarkerType::PageBreak)
+		.filter(|marker| marker.mtype == MarkerType::PageBreak)
 		.map(|marker| (marker.position, marker.text.as_str()))
 		.collect();
 	assert_eq!(slides, [(DocPos::ZERO, "Slide 1"), (DocLen::of("This slide has no text.\n\n").as_pos(), "Slide 2")]);

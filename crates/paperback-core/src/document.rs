@@ -1,4 +1,4 @@
-use std::{collections::HashMap, sync::OnceLock};
+use std::{collections::HashMap, path::Path, sync::OnceLock};
 
 pub use paperback_formats::ParserFlags;
 use serde::{Deserialize, Serialize};
@@ -126,8 +126,7 @@ impl PageLayout {
 	/// Whether the document at `path` is of a format read off laid-out pages, the only ones a page layout changes.
 	#[must_use]
 	pub fn applies_to(path: &str) -> bool {
-		let extension =
-			std::path::Path::new(path).extension().and_then(|extension| extension.to_str()).unwrap_or_default();
+		let extension = Path::new(path).extension().and_then(|extension| extension.to_str()).unwrap_or_default();
 		[&paperback_formats::PDF, &paperback_formats::XPS]
 			.iter()
 			.any(|format| format.extensions.iter().any(|known| extension.eq_ignore_ascii_case(known)))
@@ -248,6 +247,7 @@ impl ParserContext {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::audio::{AudioLocation, AudioTimelineBuilder};
 
 	#[test]
 	fn document_stats_uses_buffer_content() {
@@ -261,9 +261,9 @@ mod tests {
 
 	#[test]
 	fn document_stats_folds_in_audio_file_count_and_duration() {
-		let mut builder = crate::audio::AudioTimelineBuilder::new();
-		let source0 = builder.add_source(crate::audio::AudioLocation::File("a.mp3".to_string()), Some(2000));
-		let source1 = builder.add_source(crate::audio::AudioLocation::File("b.mp3".to_string()), Some(3000));
+		let mut builder = AudioTimelineBuilder::new();
+		let source0 = builder.add_source(AudioLocation::File("a.mp3".to_string()), Some(2000));
+		let source1 = builder.add_source(AudioLocation::File("b.mp3".to_string()), Some(3000));
 		builder.add_clip(source0, 0, 2000, 0.into(), 1.into());
 		builder.add_clip(source1, 0, 3000, 1.into(), 2.into());
 		let mut doc = Document::new();
@@ -275,9 +275,9 @@ mod tests {
 
 	#[test]
 	fn document_stats_has_no_audio_duration_when_a_file_length_is_unknown() {
-		let mut builder = crate::audio::AudioTimelineBuilder::new();
-		let source0 = builder.add_source(crate::audio::AudioLocation::File("a.mp3".to_string()), Some(2000));
-		let source1 = builder.add_source(crate::audio::AudioLocation::File("b.mp3".to_string()), None);
+		let mut builder = AudioTimelineBuilder::new();
+		let source0 = builder.add_source(AudioLocation::File("a.mp3".to_string()), Some(2000));
+		let source1 = builder.add_source(AudioLocation::File("b.mp3".to_string()), None);
 		builder.add_clip(source0, 0, 2000, 0.into(), 1.into());
 		builder.add_clip(source1, 0, 3000, 1.into(), 2.into());
 		let mut doc = Document::new();

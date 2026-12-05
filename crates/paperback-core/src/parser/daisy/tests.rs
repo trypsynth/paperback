@@ -1,4 +1,7 @@
-use std::io::{Cursor, Write};
+use std::{
+	io::{Cursor, Write},
+	iter,
+};
 
 use zip::{ZipWriter, write::FileOptions};
 
@@ -39,6 +42,6 @@ fn make_wav(sample_rate: u32, num_samples: u32) -> Vec<u8> {
 	wav.extend_from_slice(&8u16.to_le_bytes()); // bits per sample
 	wav.extend_from_slice(b"data");
 	wav.extend_from_slice(&data_size.to_le_bytes());
-	wav.extend(std::iter::repeat_n(128u8, data_size as usize));
+	wav.extend(iter::repeat_n(128u8, data_size as usize));
 	wav
 }

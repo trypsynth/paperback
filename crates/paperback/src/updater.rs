@@ -1,10 +1,17 @@
 use std::{env, sync::Arc};
 
+use homeport::InstallKind as HomeInstallKind;
 use paperback_core::version;
-use ship_shape::{InstallKind, UpdateChannel as ShipChannel, UpdaterConfig, ui::CheckTrigger};
+use ship_shape::{
+	InstallKind, UpdateChannel as ShipChannel, UpdaterConfig,
+	ui::{CheckTrigger, run_update_check_with_exit_handler},
+};
 use wxdragon::prelude::*;
 
-use crate::config_ext::{UpdateChannel, home};
+use crate::{
+	config_ext::{UpdateChannel, home},
+	ui::quit_for_update,
+};
 
 const PAPERBACK_GITHUB_REPO: &str = "trypsynth/paperback";
 const PAPERBACK_MINISIGN_KEY: &str = "RWQasnbWXwK2dhno9ThUm8HONEIo85iiDBZvw3jlNs574QJHEkoRiGX7";
@@ -43,16 +50,10 @@ pub fn run_update_check(parent: &Frame, silent: bool, channel: UpdateChannel) {
 		UpdateChannel::Dev => ShipChannel::Dev,
 	};
 	let trigger = if silent { CheckTrigger::Automatic } else { CheckTrigger::Manual };
-	ship_shape::ui::run_update_check_with_exit_handler(
-		config,
-		parent,
-		ship_channel,
-		trigger,
-		crate::ui::quit_for_update,
-	);
+	run_update_check_with_exit_handler(config, parent, ship_channel, trigger, quit_for_update);
 }
 
 pub fn is_installer_distribution() -> bool {
 	// The portable tar.gz would be extracted beside an executable in the AppImage's read-only mount, so the AppImage file itself is replaced.
-	matches!(home().kind(), homeport::InstallKind::Installed | homeport::InstallKind::AppImage)
+	matches!(home().kind(), HomeInstallKind::Installed | HomeInstallKind::AppImage)
 }

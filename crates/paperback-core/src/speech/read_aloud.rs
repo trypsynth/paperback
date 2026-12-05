@@ -1,9 +1,9 @@
 //! Continuous reading: paragraphs from the document, synthesized ahead on a worker thread, played through a feed the platform's audio output pulls from.
 //!
 //! The session stays on the UI thread, since OCR and navigation change it there, so [`ReadAloud`] reads paragraphs from it there and hands only their text to the worker. Each [`ReadAloud::start`] gives an [`AudioFeed`] for the audio thread, which records which paragraph and word is playing, for the UI to follow.
-
 use std::{
 	collections::VecDeque,
+	mem,
 	sync::{
 		Arc, Mutex, MutexGuard, PoisonError,
 		atomic::{AtomicBool, AtomicU64, AtomicUsize, Ordering},
@@ -236,7 +236,7 @@ impl ReadAloud {
 	/// What the engine reported going wrong since the last call, such as a paragraph it couldn't speak. Reading carries on past it.
 	#[must_use]
 	pub fn take_errors(&self) -> Vec<String> {
-		std::mem::take(&mut *self.shared.errors.lock().unwrap_or_else(PoisonError::into_inner))
+		mem::take(&mut *self.shared.errors.lock().unwrap_or_else(PoisonError::into_inner))
 	}
 
 	fn queue(&self, paragraph: SpeechParagraph) {

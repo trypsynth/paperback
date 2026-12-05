@@ -1,9 +1,8 @@
 //! WinHelp stores a hotspot's destination as the hash of the target's context string, never an offset, so links resolve through the file's `|CONTEXT` index into [`Document::id_positions`] keys.
-
 use std::{collections::HashMap, fs};
 
 use anyhow::{Context, Result};
-use libhlp::{Block, Format, HlpFile, Paragraph, Run, Table, Target, Topic};
+use libhlp::{Block, Format, HlpError, HlpFile, Paragraph, Run, Table, Target, Topic};
 
 use crate::{
 	document::{
@@ -32,7 +31,7 @@ impl Parser for HlpParser {
 		}
 		let hlp = match HlpFile::from_bytes(bytes) {
 			Ok(hlp) => hlp,
-			Err(error @ libhlp::HlpError::BadMagic) => {
+			Err(error @ HlpError::BadMagic) => {
 				return plain_text(&context.file_path)
 					.map(|text| text_document(&context.file_path, text))
 					.ok_or_else(|| failed(&context.file_path, &error));

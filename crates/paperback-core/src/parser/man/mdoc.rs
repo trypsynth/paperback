@@ -1,9 +1,11 @@
 //! An `mdoc` macro's arguments can be macros themselves, so `.Op Fl f Ar file` reads `[-f file]` and has to be evaluated rather than looked up; punctuation is an argument of its own, set against the word beside it, so `.Xr ls 1 ,` reads `ls(1),`.
+use std::mem;
 
 use super::{
 	escape::{Font, Piece},
 	render::Renderer,
 };
+use crate::document::{DocumentBuffer, TocItem};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Style {
@@ -82,16 +84,16 @@ pub(super) struct Reader<'a> {
 	names: Names,
 	lists: Vec<List>,
 	in_synopsis: bool,
-	pub(super) toc: Vec<crate::document::TocItem>,
+	pub(super) toc: Vec<TocItem>,
 	lines: Vec<&'a str>,
 	index: usize,
 	render_tables_inline: bool,
 }
 
 pub(super) struct Page {
-	pub(super) buffer: crate::document::DocumentBuffer,
+	pub(super) buffer: DocumentBuffer,
 	pub(super) title: Option<String>,
-	pub(super) toc: Vec<crate::document::TocItem>,
+	pub(super) toc: Vec<TocItem>,
 }
 
 pub(super) fn is_mdoc(source: &str) -> bool {
@@ -236,7 +238,7 @@ impl Reader<'_> {
 		let Some(position) = self.renderer.heading(&text, level) else {
 			return;
 		};
-		let item = crate::document::TocItem::new(text, String::new(), position);
+		let item = TocItem::new(text, String::new(), position);
 		match self.toc.last_mut() {
 			Some(section) if level > 1 => section.children.push(item),
 			_ => self.toc.push(item),
@@ -606,7 +608,7 @@ fn split_words(rest: &str) -> Vec<Word> {
 	for c in rest.chars() {
 		match c {
 			'"' if quoted => {
-				words.push(Word::Quoted(std::mem::take(&mut current)));
+				words.push(Word::Quoted(mem::take(&mut current)));
 				quoted = false;
 				started = false;
 			}
@@ -616,7 +618,7 @@ fn split_words(rest: &str) -> Vec<Word> {
 			}
 			c if c.is_whitespace() && !quoted => {
 				if started {
-					words.push(Word::Bare(std::mem::take(&mut current)));
+					words.push(Word::Bare(mem::take(&mut current)));
 					started = false;
 				}
 			}

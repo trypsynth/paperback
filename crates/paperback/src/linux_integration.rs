@@ -1,8 +1,8 @@
 //! First-launch stand-in for the installer's Tasks page, since AppImages have no install step; a `.deb` or `.rpm` ships its own desktop file and associations instead.
-
 use std::{
 	env, fs,
 	io::{self, Write},
+	os::unix::fs::symlink,
 	path::{Path, PathBuf},
 	process,
 	process::Command,
@@ -14,7 +14,10 @@ use paperback_formats::FormatMeta;
 use patois::t;
 use wxdragon::prelude::Frame;
 
-use crate::ui::{AssociationChoice, ChoiceAction, show_linux_setup_dialog};
+use crate::{
+	problem_report,
+	ui::{AssociationChoice, ChoiceAction, show_linux_setup_dialog},
+};
 
 /// Left unset on Cancel, so declining offers setup again next launch rather than skipping it for good.
 const SETUP_DONE_KEY: &str = "linux_file_associations_setup_done";
@@ -61,7 +64,7 @@ pub fn maybe_run_first_run_setup(parent: &Frame, config: &Mutex<ConfigManager>) 
 	let choices = association_choices();
 	// Cancel quits rather than dropping the user into a main window they never asked to open.
 	let Some(selections) = show_linux_setup_dialog(parent, &choices) else {
-		crate::problem_report::end_session();
+		problem_report::end_session();
 		process::exit(0);
 	};
 	if let Err(err) = apply_selections(&appimage_path, &choices, &selections) {
@@ -141,7 +144,7 @@ fn add_pb_to_local_bin(appimage_path: &str) {
 	}
 	let link_path = bin_dir.join("pb");
 	let _ = fs::remove_file(&link_path);
-	if let Err(err) = std::os::unix::fs::symlink(appimage_path, &link_path) {
+	if let Err(err) = symlink(appimage_path, &link_path) {
 		tracing::debug!(error = %err, "failed to symlink pb into ~/.local/bin");
 	}
 }

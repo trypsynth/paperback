@@ -1,7 +1,6 @@
 //! NLS BARD's braille books: a zip, or a folder, of BRF volumes and a braille package (`.bopf`), an Open eBook 1.0 package that names the book, its braille code and its volumes in order.
 //!
 //! The code is in `brl:brailleCode` ("EBAE") in older packages and `brl:code` ("ueb") in newer ones, with the grade in `brl:contractionLevel`, and `dc:Format` says it again ("BRF/UEB contracted"). Reading a book with the table its code names matters most for the many older books in EBAE, which UEB, the reader's table by default, garbles.
-
 use std::{
 	fs::{self, File},
 	io::BufReader,
@@ -9,7 +8,7 @@ use std::{
 };
 
 use anyhow::{Context, Result};
-use roxmltree::{Document as XmlDocument, ParsingOptions};
+use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use zip::ZipArchive;
 
 use super::{Page, back_translate, likeliest_pages, tables, volume_toc};
@@ -118,7 +117,7 @@ impl Package {
 		let document =
 			XmlDocument::parse_with_options(xml, ParsingOptions { allow_dtd: true, ..ParsingOptions::default() })
 				.context("The braille package isn't XML")?;
-		let elements = || document.descendants().filter(roxmltree::Node::is_element);
+		let elements = || document.descendants().filter(Node::is_element);
 		let named = |name: &str| {
 			elements()
 				.find(|node| node.tag_name().name().eq_ignore_ascii_case(name))
@@ -193,6 +192,7 @@ impl Package {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::util::test_support::TempDir;
 
 	const EBAE: &str = r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <package xmlns="http://openebook.org/namespaces/oeb-package/1.0/" xmlns:dc="http://purl.org/dc/elements/1.0/">
@@ -241,7 +241,7 @@ mod tests {
 
 	#[test]
 	fn a_lone_volume_takes_the_table_of_the_package_that_lists_it() {
-		let dir = crate::util::test_support::TempDir::new("bopf-beside");
+		let dir = TempDir::new("bopf-beside");
 		dir.write_str("13478.bopf", EBAE);
 		dir.write_str("26528.bopf", UEB);
 		let volume = dir.write_str("26528v02.brf", ",HELLO\r\n");

@@ -6,6 +6,7 @@ use super::shortcuts::{KeyChord, ShortcutsConfig, default_window_hotkey};
 use crate::{
 	document::{DocPos, PageLayout},
 	session::SegmentTypeFfi,
+	speech::SpeechRule,
 };
 
 const CONFIG_VERSION: u32 = 4;
@@ -287,7 +288,7 @@ pub struct ConfigData {
 	pub path_hashes: HashMap<String, String>,
 	/// The speech dictionary, in the order its rules apply.
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
-	pub speech_rules: Vec<crate::speech::SpeechRule>,
+	pub speech_rules: Vec<SpeechRule>,
 }
 
 impl Default for ConfigData {

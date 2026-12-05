@@ -1,5 +1,5 @@
 use std::{
-	fmt,
+	error, fmt,
 	fs::{self, File},
 	io::{self, Read, Write},
 	path::{Path, PathBuf},
@@ -8,10 +8,10 @@ use std::{
 };
 
 use patois::t;
-use ureq::{Agent, Body, ResponseExt, config::Config, http::Response, tls::TlsConfig};
+use ureq::{Agent, Body, Error, ResponseExt, config::Config, http::Response, tls::TlsConfig};
 
 use super::{Verdict, disposition_file_name, file_name_for, verdict};
-use crate::version::user_agent;
+use crate::{tls, version::user_agent};
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(30);
 const OVERALL_TIMEOUT: Duration = Duration::from_mins(10);
@@ -71,13 +71,13 @@ impl fmt::Display for FetchError {
 	}
 }
 
-impl std::error::Error for FetchError {}
+impl error::Error for FetchError {}
 
 impl From<ureq::Error> for FetchError {
 	fn from(error: ureq::Error) -> Self {
 		match error {
-			ureq::Error::StatusCode(code) => Self::Http(code),
-			ureq::Error::RequireHttpsOnly(_) => Self::Insecure,
+			Error::StatusCode(code) => Self::Http(code),
+			Error::RequireHttpsOnly(_) => Self::Insecure,
 			other => Self::Network(other.to_string()),
 		}
 	}
@@ -94,7 +94,7 @@ fn config_for(url: &str) -> Config {
 		.timeout_connect(Some(CONNECT_TIMEOUT))
 		.timeout_global(Some(OVERALL_TIMEOUT))
 		.https_only(url.get(..8).is_some_and(|scheme| scheme.eq_ignore_ascii_case("https://")))
-		.tls_config(TlsConfig::builder().unversioned_rustls_crypto_provider(crate::tls::provider()).build())
+		.tls_config(TlsConfig::builder().unversioned_rustls_crypto_provider(tls::provider()).build())
 		.build()
 }
 

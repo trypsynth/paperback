@@ -1,6 +1,7 @@
 use super::DocumentSession;
 use crate::{
 	document::{DocLen, DocPos, MarkerType},
+	reader_core,
 	reader_core::SearchOptions,
 };
 
@@ -22,7 +23,7 @@ impl DocumentSession {
 	#[must_use]
 	pub fn find_all_lines(&self, query: &str, options: SearchOptions) -> Vec<FindAllLine> {
 		let buffer = &self.handle.document().buffer;
-		let matches = crate::reader_core::reader_search_all(buffer, query, options);
+		let matches = reader_core::reader_search_all(buffer, query, options);
 		if matches.is_empty() {
 			return Vec::new();
 		}
