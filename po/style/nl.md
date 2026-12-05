@@ -7,6 +7,18 @@
 - "Go to ...", "Go back" and "Go forward" keep the verb first: `Ga naar regel`, `Ga naar begin van regel`, `Ga terug`, `Ga vooruit`. "Jump to ..." is `Naar ... springen`.
 - "Failed to X" is `X mislukt`: `Document laden mislukt.`, `Bestandslocatie openen mislukt.`
 - "Could not X" is `Kan ... niet X`: `Kan de afbeelding niet lezen.`, `Kan de updateserver niet bereiken: %s`
+- "Couldn't X", "X couldn't be done" and "X could not be read" are also `Kan ... niet X`, in the present tense with the reader's verb, never `kon`, `kon niet worden` or a passive: "The report couldn't be sent: %s" is `Kan het rapport niet verzenden: %s`, "Paperback couldn't open your browser." is `Paperback kan je browser niet openen.`, "The picture could not be read." is `Kan de afbeelding niet lezen.`
+- "Try again" is `Probeer het opnieuw`, with `het`.
+- A count with a past participle puts the number first and the participle last: "Selected %d character." is `%d teken geselecteerd.`, "Copied %d characters." is `%d tekens gekopieerd.`
+- A status that something is in progress is the bare infinitive, not `wordt ...`: "Sending the report..." is `Rapport verzenden...`. "Waiting in line at Scribe..." is `In de wachtrij bij Scribe...`
+- A checkbox label in the English imperative is still an infinitive at the end, with the object first and no article the English doesn't have: "Email me when a conversion is complete" is `Me een e-mail sturen wanneer een conversie klaar is`, "Keep braille books in braille" is `Brailleboeken in braille laten`, "Number the entries" is `Items nummeren`.
+- A window title that asks the reader to do something is an infinitive too: "Choose a Document to Convert with Scribe" is `Document kiezen om met Scribe te converteren`.
+- Keep the ellipsis on a menu item or button whenever the English has one: "Table of Contents..." is `Inhoudsopgave...`, "Document Info..." is `Documentinformatie...`
+- Name a tab, menu or dialog with its name after the noun, not as a compound: "on the Scribe tab of Settings" is `op het tabblad Scribe van Instellingen`, "the Bookmarks menu" is `het menu Bladwijzers`.
+- Follow the English's first letter on short labels and states: "Add Bookmark" is `Bladwijzer plaatsen`, "On" is `Aan`, "Has note" is `Met notitie`. Only TalkBack action labels written in lower case in the English (see below) start in lower case.
+- "Progress" of a book or chapter is `voortgang in`: "Show chapter progress" is `Voortgang in hoofdstuk tonen`, never `vorderingen`.
+- A server is `hij`, not `het`: "The server does not say what it sends." is `De server geeft niet aan wat hij stuurt.`
+- "Thank you" is `Dankjewel`.
 - Say what just happened in the present perfect, not the simple past: "the download was cancelled" is `de download is geannuleerd`, "so it was not downloaded" is `en is dus niet gedownload`.
 - Drop "Please": "Please select a bookmark" is `Selecteer een bladwijzer`.
 - Sentence-style capitalisation: only the first word of a label or title is capitalised. Product and format names keep their own capitalisation.
