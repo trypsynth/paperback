@@ -935,9 +935,9 @@ The iOS and Android apps open every format the desktop does, and include:
 
 ### Version 0.8.5
 * Added page support to epub books.
-* Added support for encrypted Microsoft Office documents. Currently Legacy word, modern Word, and modern Powerpoint are supported, with legacy Powerpoint planned for the future.
+* Added support for encrypted Microsoft Office documents. Currently legacy Word, modern Word, and modern PowerPoint are supported, with legacy PowerPoint planned for the future.
 * Added support for legacy Microsoft Word documents!
-* Added support for legacy Powerpoint presentations!
+* Added support for legacy PowerPoint presentations!
 * Added support for mobi and AZW3 books!
 * Added support for tagged PDF files!
 * Added the ctrl+q shortcut to exit the app.
