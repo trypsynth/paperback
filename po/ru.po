@@ -331,7 +331,7 @@ msgstr "Положите следующую страницу на стекло �
 #, fuzzy
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
-msgstr[0] "Отсканировано %d страницу."
+msgstr[0] "Отсканирована %d страница."
 msgstr[1] "Отсканировано %d страницы."
 msgstr[2] "Отсканировано %d страниц."
 
@@ -445,9 +445,9 @@ msgstr "Страницу %d не удалось сохранить: %s."
 #, fuzzy
 msgid "Scanning stopped. The %d page before it is safe."
 msgid_plural "Scanning stopped. The %d pages before it are safe."
-msgstr[0] "Сканирование остановлено. %d страница перед ним в безопасности."
-msgstr[1] "Сканирование остановлено. %d страницы перед ним в безопасности."
-msgstr[2] "Сканирование остановлено. %d страниц перед ним в безопасности."
+msgstr[0] "Сканирование остановлено. %d страница перед этим сохранена."
+msgstr[1] "Сканирование остановлено. %d страницы перед этим сохранены."
+msgstr[2] "Сканирование остановлено. %d страниц перед этим сохранено."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 #, fuzzy
@@ -458,17 +458,17 @@ msgstr "Отсканированную страницу не удалось пр
 #, fuzzy
 msgid "%d page so far."
 msgid_plural "%d pages so far."
-msgstr[0] "%d страница пока что."
-msgstr[1] "%d страницы пока что."
-msgstr[2] "%d страниц пока что."
+msgstr[0] "Пока %d страница."
+msgstr[1] "Пока %d страницы."
+msgstr[2] "Пока %d страниц."
 
 #. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
 #, fuzzy
 msgid "%d more page had a note."
 msgid_plural "%d more pages had a note."
-msgstr[0] "%d страница ещё получила примечание."
-msgstr[1] "%d страницы ещё получили примечание."
-msgstr[2] "%d страниц ещё получили примечание."
+msgstr[0] "Ещё у %d страницы была заметка."
+msgstr[1] "Ещё у %d страниц была заметка."
+msgstr[2] "Ещё у %d страниц была заметка."
 
 #. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
 #, fuzzy
@@ -1336,8 +1336,8 @@ msgstr "Нет документов."
 msgid "%d document."
 msgid_plural "%d documents."
 msgstr[0] "%d документ."
-msgstr[1] "документов: %d."
-msgstr[2] "документов: %d."
+msgstr[1] "%d документа."
+msgstr[2] "%d документов."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog when the only document in the list is selected
 #, fuzzy
@@ -1348,17 +1348,17 @@ msgstr "Выбран 1 документ."
 #, fuzzy
 msgid "All %d document selected."
 msgid_plural "All %d documents selected."
-msgstr[0] "Выбран %d документ."
-msgstr[1] "Выбрано %d документа."
-msgstr[2] "Выбрано %d документов."
+msgstr[0] "Выбраны все документы: %d."
+msgstr[1] "Выбраны все документы: %d."
+msgstr[2] "Выбраны все документы: %d."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog showing how many of the total documents are selected. The first %d is the selected count, the second %d is the total count. Plural form is chosen by the total count.
 #, fuzzy
 msgid "%d of %d document selected."
 msgid_plural "%d of %d documents selected."
-msgstr[0] "%d из %d документа выбран."
-msgstr[1] "Выбрано %d из %d документов."
-msgstr[2] "Выбрано %d из %d документов."
+msgstr[0] "Выбрано документов: %d из %d."
+msgstr[1] "Выбрано документов: %d из %d."
+msgstr[2] "Выбрано документов: %d из %d."
 
 #. TRANSLATORS: Message/prompt shown in the file picker dialog to locate a missing book
 #, fuzzy
@@ -2278,7 +2278,7 @@ msgstr "Вы не вошли в Scribe."
 #, fuzzy
 msgid "Signed in as %s. %d page left."
 msgid_plural "Signed in as %s. %d pages left."
-msgstr[0] "Вы вошли как %s. Осталось %d страница."
+msgstr[0] "Вы вошли как %s. Осталась %d страница."
 msgstr[1] "Вы вошли как %s. Осталось %d страницы."
 msgstr[2] "Вы вошли как %s. Осталось %d страниц."
 
@@ -2586,23 +2586,23 @@ msgstr "Несохранённые сканы"
 #, fuzzy
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
-msgstr[0] "Paperback нашёл %d несохранённое сканирование с прошлого раза."
-msgstr[1] "Paperback нашёл %d несохранённых сканирования с прошлого раза."
-msgstr[2] "Paperback нашёл %d несохранённых сканирований с прошлого раза."
+msgstr[0] "С прошлого раза найдено %d несохранённое сканирование."
+msgstr[1] "С прошлого раза найдено %d несохранённых сканирования."
+msgstr[2] "С прошлого раза найдено %d несохранённых сканирований."
 
 #, fuzzy
 msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
 msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
-msgstr[0] "%d из них было прервано при неожиданном закрытии Paperback, и его полные страницы были восстановлены."
-msgstr[1] "%d из них были прерваны при неожиданном закрытии Paperback, и их полные страницы были восстановлены."
-msgstr[2] "%d из них были прерваны при неожиданном закрытии Paperback, и их полные страницы были восстановлены."
+msgstr[0] "%d из них было прервано из-за неожиданного закрытия Paperback; его полные страницы восстановлены."
+msgstr[1] "%d из них были прерваны из-за неожиданного закрытия Paperback; их полные страницы восстановлены."
+msgstr[2] "%d из них были прерваны из-за неожиданного закрытия Paperback; их полные страницы восстановлены."
 
 #, fuzzy
 msgid "%d of them could not be opened just now; it is kept as it is."
 msgid_plural "%d of them could not be opened just now; they are kept as they are."
-msgstr[0] "%d из них не удалось открыть прямо сейчас; оно сохранено в том виде, в котором оно находится."
-msgstr[1] "%d из них не удалось открыть прямо сейчас; они сохранены в том виде, в котором они находятся."
-msgstr[2] "%d из них не удалось открыть прямо сейчас; они сохранены в том виде, в котором они находятся."
+msgstr[0] "%d из них сейчас не удалось открыть; оно сохранено без изменений."
+msgstr[1] "%d из них сейчас не удалось открыть; они сохранены без изменений."
+msgstr[2] "%d из них сейчас не удалось открыть; они сохранены без изменений."
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 #, fuzzy
@@ -2622,9 +2622,9 @@ msgstr "&Оставить на потом"
 #, fuzzy
 msgid "Delete %d unsaved scan? This can't be undone."
 msgid_plural "Delete %d unsaved scans? This can't be undone."
-msgstr[0] "Удалить %d несохранённое сканирование? Это не может быть отменено."
-msgstr[1] "Удалить %d несохранённых сканирования? Это не может быть отменено."
-msgstr[2] "Удалить %d несохранённых сканирований? Это не может быть отменено."
+msgstr[0] "Удалить %d несохранённое сканирование? Это действие нельзя отменить."
+msgstr[1] "Удалить %d несохранённых сканирования? Это действие нельзя отменить."
+msgstr[2] "Удалить %d несохранённых сканирований? Это действие нельзя отменить."
 
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 #, fuzzy
@@ -2706,9 +2706,9 @@ msgstr "Количество слов"
 #, fuzzy
 msgid "This document contains %d audio file."
 msgid_plural "This document contains %d audio files."
-msgstr[0] "Документ содержит %d слово."
-msgstr[1] "Документ содержит %d слова."
-msgstr[2] "Документ содержит %d слов."
+msgstr[0] "Документ содержит %d аудиофайл."
+msgstr[1] "Документ содержит %d аудиофайла."
+msgstr[2] "Документ содержит %d аудиофайлов."
 
 #. TRANSLATORS: Prompt showing an audio-only document's total playback duration across all its files. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 #, fuzzy
@@ -5244,7 +5244,7 @@ msgstr "{} из {}"
 #, fuzzy
 msgid "%d word left"
 msgid_plural "%d words left"
-msgstr[0] "Остался %d слово"
+msgstr[0] "Осталось %d слово"
 msgstr[1] "Осталось %d слова"
 msgstr[2] "Осталось %d слов"
 

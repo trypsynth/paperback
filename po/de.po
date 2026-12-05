@@ -327,13 +327,14 @@ msgstr "Lege die nächste Seite auf das Glas und drücke Enter zum Scannen oder 
 #, fuzzy
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
-msgstr[0] "Gescannt: %d Seite."
-msgstr[1] "Gescannt: %d Seiten."
+msgstr[0] "%d Seite gescannt."
+msgstr[1] "%d Seiten gescannt."
 
+#, fuzzy
 msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
 msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d leere Seite ausgelassen. Sie lag vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
+msgstr[1] "%d leere Seiten ausgelassen. Sie lagen vielleicht verkehrt herum; dreh sie um und wähle „Mehr scannen“, um sie erneut zu scannen."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 #, fuzzy
@@ -434,8 +435,8 @@ msgstr "Seite %d konnte nicht gespeichert werden: %s."
 #, fuzzy
 msgid "Scanning stopped. The %d page before it is safe."
 msgid_plural "Scanning stopped. The %d pages before it are safe."
-msgstr[0] "Scannen beendet. Die %d Seite davor ist sicher."
-msgstr[1] "Scannen beendet. Die %d Seiten davor sind sicher."
+msgstr[0] "Scannen gestoppt. Die %d Seite davor ist gesichert."
+msgstr[1] "Scannen gestoppt. Die %d Seiten davor sind gesichert."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 #, fuzzy
@@ -2064,8 +2065,8 @@ msgstr "Nicht bei Scribe angemeldet."
 #, fuzzy
 msgid "Signed in as %s. %d page left."
 msgid_plural "Signed in as %s. %d pages left."
-msgstr[0] "Anmelden als %s. %d Seite übrig."
-msgstr[1] "Anmelden als %s. %d Seiten übrig."
+msgstr[0] "Angemeldet als %s. %d Seite übrig."
+msgstr[1] "Angemeldet als %s. %d Seiten übrig."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
 #, fuzzy
@@ -2362,20 +2363,20 @@ msgstr "Nicht gespeicherte Scans"
 #, fuzzy
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
-msgstr[0] "Paperback hat %d ungespeicherte Scan von letztem Mal gefunden."
-msgstr[1] "Paperback hat %d ungespeicherte Scans von letztem Mal gefunden."
+msgstr[0] "Paperback hat %d nicht gespeicherten Scan vom letzten Mal gefunden."
+msgstr[1] "Paperback hat %d nicht gespeicherte Scans vom letzten Mal gefunden."
 
 #, fuzzy
 msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
 msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
-msgstr[0] "%d davon wurde unterbrochen, als Paperback unerwartet geschlossen wurde, und die vollständigen Seiten wurden wiederhergestellt."
-msgstr[1] "%d davon wurden unterbrochen, als Paperback unerwartet geschlossen wurde, und die vollständigen Seiten wurden wiederhergestellt."
+msgstr[0] "%d davon wurde unterbrochen, als Paperback unerwartet beendet wurde; seine vollständigen Seiten wurden wiederhergestellt."
+msgstr[1] "%d davon wurden unterbrochen, als Paperback unerwartet beendet wurde; ihre vollständigen Seiten wurden wiederhergestellt."
 
 #, fuzzy
 msgid "%d of them could not be opened just now; it is kept as it is."
 msgid_plural "%d of them could not be opened just now; they are kept as they are."
-msgstr[0] "%d davon konnte gerade nicht geöffnet werden; es bleibt so, wie es ist."
-msgstr[1] "%d davon konnten gerade nicht geöffnet werden; sie bleiben so, wie sie sind."
+msgstr[0] "%d davon konnte gerade nicht geöffnet werden und bleibt unverändert erhalten."
+msgstr[1] "%d davon konnten gerade nicht geöffnet werden und bleiben unverändert erhalten."
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 #, fuzzy
@@ -2395,8 +2396,8 @@ msgstr "&Später behalten"
 #, fuzzy
 msgid "Delete %d unsaved scan? This can't be undone."
 msgid_plural "Delete %d unsaved scans? This can't be undone."
-msgstr[0] "Lösche %d ungespeicherten Scan? Das lässt sich nicht rückgängig machen."
-msgstr[1] "Lösche %d ungespeicherte Scans? Das lässt sich nicht rückgängig machen."
+msgstr[0] "%d nicht gespeicherten Scan löschen? Das lässt sich nicht rückgängig machen."
+msgstr[1] "%d nicht gespeicherte Scans löschen? Das lässt sich nicht rückgängig machen."
 
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 #, fuzzy
@@ -3664,8 +3665,8 @@ msgstr[1] "Du hast %d Seiten übrig."
 #, fuzzy
 msgid "Converting it all takes %d page."
 msgid_plural "Converting it all takes %d pages."
-msgstr[0] "Konvertieren aller Seiten benötigt %d Seite."
-msgstr[1] "Konvertieren aller Seiten benötigt %d Seiten."
+msgstr[0] "Die gesamte Konvertierung benötigt %d Seite."
+msgstr[1] "Die gesamte Konvertierung benötigt %d Seiten."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
 #, fuzzy
@@ -3676,8 +3677,8 @@ msgstr "Scribe konvertiert nur eine kostenlose Vorschau der ersten Seiten."
 #, fuzzy
 msgid "Converting it uses %d page."
 msgid_plural "Converting it uses %d pages."
-msgstr[0] "Konvertieren benötigt %d Seite."
-msgstr[1] "Konvertieren benötigt %d Seiten."
+msgstr[0] "Die Konvertierung benötigt %d Seite."
+msgstr[1] "Die Konvertierung benötigt %d Seiten."
 
 #, fuzzy
 msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
@@ -4646,8 +4647,8 @@ msgstr "{} von {}"
 #, fuzzy
 msgid "%d word left"
 msgid_plural "%d words left"
-msgstr[0] "%d Wort verbleibend"
-msgstr[1] "%d Wörter verbleibend"
+msgstr[0] "%d Wort übrig"
+msgstr[1] "%d Wörter übrig"
 
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 msgid "image"
