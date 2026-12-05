@@ -6233,3 +6233,382 @@ msgstr "Program %s otworzy obraz dysku z aktualizacją, po czym się zamknie. Pr
 
 msgid "Could not reach the update server. Check your internet connection and try again."
 msgstr "Nie udało się połączyć z serwerem aktualizacji. Sprawdź połączenie z internetem i spróbuj ponownie."
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "Szyba skanera"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+msgid "Document feeder, one side"
+msgstr "Podajnik dokumentów, jednostronnie"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "Podajnik dokumentów, dwustronnie"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+msgid "Page %d: no text found."
+msgstr "Strona %d: nie znaleziono tekstu."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Strona %d: %d znak."
+msgstr[1] "Strona %d: %d znaki."
+msgstr[2] "Strona %d: %d znaków."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Strona %d: %d słowo."
+msgstr[1] "Strona %d: %d słowa."
+msgstr[2] "Strona %d: %d słów."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "Strona %d była do góry nogami. Obrócono ją."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "Strona %d była obrócona na bok. Poprawiono jej orientację."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "Część tekstu dochodzi do krawędzi skanu. Kartka może leżeć krzywo."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "Znaleziono mało tekstu. Kartka może leżeć krzywo."
+
+msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+msgstr "Aby zeskanować tę stronę ponownie, ułóż kartkę prosto i wybierz Skanuj ponownie. Aby przejść do następnej strony, naciśnij Enter."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "Strona %d wygląda na pustą. Jeśli kartka leży niewłaściwą stroną, odwróć ją i wybierz Skanuj ponownie. W przeciwnym razie wybierz Pomiń."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Strona wygląda na pustą. Kartka mogła być ułożona niewłaściwą stroną."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "Wszystkie zeskanowane strony były puste. Kartki mogły być ułożone niewłaściwą stroną. Odwróć stos i zeskanuj go ponownie."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+msgstr "Połóż następną kartkę na szybie i naciśnij Enter, aby ją zeskanować. Aby zakończyć, naciśnij Escape."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "Zeskanowano %d stronę."
+msgstr[1] "Zeskanowano %d strony."
+msgstr[2] "Zeskanowano %d stron."
+
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "Pominięto %d pustą stronę. Kartka mogła być ułożona niewłaściwą stroną. Odwróć ją i wybierz Skanuj więcej, aby zeskanować ją ponownie."
+msgstr[1] "Pominięto %d puste strony. Kartki mogły być ułożone niewłaściwą stroną. Odwróć je i wybierz Skanuj więcej, aby zeskanować je ponownie."
+msgstr[2] "Pominięto %d pustych stron. Kartki mogły być ułożone niewłaściwą stroną. Odwróć je i wybierz Skanuj więcej, aby zeskanować je ponownie."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d kartka"
+msgstr[1] "%d kartki"
+msgstr[2] "%d kartek"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "pominięto %d pustą stronę"
+msgstr[1] "pominięto %d puste strony"
+msgstr[2] "pominięto %d pustych stron"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr "Aby zeskanować więcej stron, włóż kartki do podajnika i naciśnij Enter. Aby zakończyć, naciśnij Escape."
+
+#. TRANSLATORS: Said when a scan starts
+msgid "Scanning."
+msgstr "Skanowanie."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "Wyszukiwanie skanerów..."
+
+msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
+msgstr "Nie znaleziono skanerów. Sprawdź, czy skaner jest włączony i podłączony oraz czy wykrywa go systemowa aplikacja do skanowania. Następnie spróbuj ponownie."
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "Zatrzymano skanowanie."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "Skanowanie już trwa."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "Skanowanie zostało przerwane: %s"
+
+msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
+msgstr "Do skanowania potrzebny jest SANE. Zainstaluj pakiet sane-utils za pomocą menedżera pakietów, a jeśli używasz skanera sieciowego, zainstaluj także sane-airscan."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Zeskanowany dokument: %d strona."
+msgstr[1] "Zeskanowany dokument: %d strony."
+msgstr[2] "Zeskanowany dokument: %d stron."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr "Kończenie skanowania. Paperback poinformuje, gdy dokument będzie gotowy."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+msgstr "Trwa jeszcze rozpoznawanie tekstu w tym skanie. Możesz go zapisać lub zamknąć, gdy Paperback poinformuje, że dokument jest gotowy."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
+msgstr "Trwa jeszcze rozpoznawanie tekstu w skanie. Czy mimo to zamknąć Paperbacka? Dodane już strony zostaną zachowane, ale strony, których tekst nie został jeszcze rozpoznany, przepadną."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Zatrzymać skanowanie? Zeskanowane do tej pory strony zostaną zachowane."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+msgid "Page %d could not be saved: %s."
+msgstr "Nie udało się zapisać strony %d: %s."
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "Zatrzymano skanowanie. Zachowano %d wcześniejszą stronę."
+msgstr[1] "Zatrzymano skanowanie. Zachowano %d wcześniejsze strony."
+msgstr[2] "Zatrzymano skanowanie. Zachowano %d wcześniejszych stron."
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "Nie udało się odczytać obrazu zeskanowanej strony, więc ją pominięto."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "Do tej pory: %d strona."
+msgstr[1] "Do tej pory: %d strony."
+msgstr[2] "Do tej pory: %d stron."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "Dalsze uwagi dotyczą %d strony."
+msgstr[1] "Dalsze uwagi dotyczą %d stron."
+msgstr[2] "Dalsze uwagi dotyczą %d stron."
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
+msgstr "Na kilku stronach z rzędu nie udało się rozpoznać tekstu. Język rozpoznawania tekstu może nie odpowiadać językowi dokumentu."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
+msgstr "w tym folderze Paperback przechowuje skany w toku. Wybierz inny folder."
+
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+msgid "&Scan Document..."
+msgstr "&Skanuj dokument..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "Zeskanuj strony i rozpoznaj w nich tekst"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+msgid "Sa&ve Scan As..."
+msgstr "Zapisz skan &jako..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "Zapisz zeskanowany dokument, aby go zachować"
+
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+msgid "Scan Document"
+msgstr "Skanuj dokument"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "Skan&er:"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s (nie odpowiada)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+msgid "So&urce:"
+msgstr "Źró&dło:"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "&Kolor:"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "Skala szarości"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "Kolor"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+msgid "&Resolution:"
+msgstr "&Rozdzielczość:"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%d DPI"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "&Pomijaj puste strony"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "&Szukaj innych skanerów..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "Sk&anuj"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+msgid "Scanning"
+msgstr "Skanowanie"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "Skanuj &więcej"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+msgid "Scan &Next Page"
+msgstr "Skanuj &następną stronę"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "&Skanuj ponownie"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "&Pomiń"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "Za&trzymaj"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+msgid "&Done"
+msgstr "&Zakończ"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+msgid "Save Scan"
+msgstr "Zapisz skan"
+
+msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
+msgstr "Dokument „%s” nie został zapisany. Zapisać go przed zamknięciem? Jeśli go nie zapiszesz, skan zostanie usunięty."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+msgid "&Save..."
+msgstr "&Zapisz..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+msgid "&Don't Save"
+msgstr "&Nie zapisuj"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+msgid "Save Scan As"
+msgstr "Zapisz skan jako"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Archiwa komiksów (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "Plik „%s” już istnieje. Zastąpić go?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "Niezapisane skany"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "Paperback znalazł %d niezapisany skan z poprzedniej sesji."
+msgstr[1] "Paperback znalazł %d niezapisane skany z poprzedniej sesji."
+msgstr[2] "Paperback znalazł %d niezapisanych skanów z poprzedniej sesji."
+
+msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
+msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
+msgstr[0] "Nieoczekiwane zamknięcie Paperbacka przerwało zapis %d z tych skanów. Odzyskano wszystkie zapisane w całości strony tego skanu."
+msgstr[1] "Nieoczekiwane zamknięcie Paperbacka przerwało zapis %d z tych skanów. Odzyskano wszystkie zapisane w całości strony tych skanów."
+msgstr[2] "Nieoczekiwane zamknięcie Paperbacka przerwało zapis %d z tych skanów. Odzyskano wszystkie zapisane w całości strony tych skanów."
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "Teraz nie udało się otworzyć %d z tych skanów. Pozostawiono go bez zmian."
+msgstr[1] "Teraz nie udało się otworzyć %d z tych skanów. Pozostawiono je bez zmian."
+msgstr[2] "Teraz nie udało się otworzyć %d z tych skanów. Pozostawiono je bez zmian."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "Otworzyć je teraz? Jeśli wybierzesz Zachowaj na później, pytanie pojawi się przy następnym uruchomieniu."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+msgid "&Delete..."
+msgstr "&Usuń..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "&Zachowaj na później"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "Usunąć %d niezapisany skan? Tej operacji nie można cofnąć."
+msgstr[1] "Usunąć %d niezapisane skany? Tej operacji nie można cofnąć."
+msgstr[2] "Usunąć %d niezapisanych skanów? Tej operacji nie można cofnąć."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Nie udało się zapisać skanu: %s"
+
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "Skan"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr "Polecenie Zapisz skan jako dotyczy tylko zeskanowanych dokumentów."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Zapisano jako „%s”."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr "Odzyskiwanie przerwanych skanów..."
+
+msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
+msgstr "Zapis skanu „%s” został przerwany przy zamknięciu Paperbacka. Odzyskano wszystkie strony zapisane w całości."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "Teraz nie udało się otworzyć skanu „%s”. Nie został usunięty."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Scan Document..."
+msgstr "Skanuj dokument..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Save Scan As..."
+msgstr "Zapisz skan jako..."
