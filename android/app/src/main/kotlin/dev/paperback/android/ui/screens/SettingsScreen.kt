@@ -31,6 +31,7 @@ import dev.paperback.android.tts.MIN_PARAGRAPH_PAUSE_MS
 import dev.paperback.android.tts.PARAGRAPH_PAUSE_STEP_MS
 import dev.paperback.android.ui.components.PickerMenuItem
 import dev.paperback.android.ui.components.pickerAnchorColors
+import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.state.MainScreenViewModel
 import dev.paperback.android.ui.state.ReaderSettings
 import uniffi.paperback.PageLayout
@@ -107,7 +108,8 @@ private fun PercentSetting(label: String, percentage: Int, onChange: (Int) -> Un
 		}
 	) {
 		Text("$label: $percentage%", style = MaterialTheme.typography.labelLarge)
-		Slider(
+		// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+		@Suppress("DEPRECATION") Slider(
 			value = percentage.toFloat(),
 			onValueChange = { onChange(it.roundToInt()) },
 			valueRange = PERCENT_RANGE,
@@ -194,7 +196,7 @@ fun SettingsScreen(
 	LaunchedEffect(Unit) {
 		if (openedSpeechDictionary) {
 			openedSpeechDictionary = false
-			runCatching { speechDictionaryFocus.requestFocus() }
+			speechDictionaryFocus.requestFocusIfPlaced()
 		}
 	}
 
@@ -355,7 +357,8 @@ fun SettingsScreen(
 				) {
 					Text("$textSizeLabel: $textScalePercent%", style = MaterialTheme.typography.labelLarge)
 					// Ticks at this many steps read as a dotted line; snapScale and the semantics step count above do the stepping instead.
-					Slider(
+					// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+					@Suppress("DEPRECATION") Slider(
 						value = textScalePercent.toFloat(),
 						onValueChange = { settings.textScalePercent.set(snapScale(it)) },
 						valueRange = MIN_SCALE..MAX_SCALE,
@@ -546,7 +549,8 @@ fun SettingsScreen(
 					}
 				) {
 					Text("$paragraphPauseLabel: $paragraphPauseValue", style = MaterialTheme.typography.labelLarge)
-					Slider(
+					// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+					@Suppress("DEPRECATION") Slider(
 						value = paragraphPauseMs.toFloat(),
 						onValueChange = { viewModel.ttsManager.setParagraphPause(it.roundToInt()) },
 						valueRange = PAUSE_RANGE,
