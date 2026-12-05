@@ -384,7 +384,7 @@ fn navigate_line_by_column(
 }
 
 #[cfg(target_os = "macos")]
-#[allow(clippy::option_option, reason = "the outer None and the inner None mean different things to the retry above")]
+#[expect(clippy::option_option, reason = "the outer None and the inner None mean different things to the retry above")]
 fn try_navigate_line_by_column(
 	tab: &DocumentTab,
 	going_down: bool,

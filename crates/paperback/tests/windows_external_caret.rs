@@ -6,12 +6,12 @@ use std::{env, process};
 use wxdragon::app;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_window.rs"]
 pub mod text_window;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code)]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/reader_ctrl.rs"]
 pub mod reader_ctrl;
 

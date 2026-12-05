@@ -39,7 +39,6 @@ fn starts_body(token: &Token) -> bool {
 	}
 }
 
-#[allow(clippy::too_many_lines)]
 pub(super) fn extract_content_from_tokens(tokens: &[Token]) -> DocumentBuffer {
 	let mut buffer = DocumentBuffer::new();
 	let mut in_header = true;

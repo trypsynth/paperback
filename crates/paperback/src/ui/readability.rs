@@ -86,7 +86,7 @@ pub fn apply_text_alignment_to_ctrl(text_ctrl: TextCtrl, alignment: i32) {
 }
 
 #[cfg(target_os = "windows")]
-#[allow(
+#[expect(
 	clippy::cast_possible_truncation,
 	clippy::cast_possible_wrap,
 	reason = "Win32 struct sizes and caret offsets fit the message parameters"
@@ -139,10 +139,13 @@ pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
 }
 
-#[allow(
-	clippy::cast_possible_truncation,
-	clippy::cast_possible_wrap,
-	reason = "Win32 struct sizes and caret offsets fit the message parameters"
+#[cfg_attr(
+	target_os = "windows",
+	expect(
+		clippy::cast_possible_truncation,
+		clippy::cast_possible_wrap,
+		reason = "Win32 struct sizes and caret offsets fit the message parameters"
+	)
 )]
 pub fn apply_readability_format_to_ctrl(
 	text_ctrl: TextCtrl,

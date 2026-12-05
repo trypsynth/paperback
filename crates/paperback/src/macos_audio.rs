@@ -29,7 +29,6 @@ pub fn watch_default_output() {
 		mScope: kAudioObjectPropertyScopeGlobal,
 		mElement: kAudioObjectPropertyElementMain,
 	};
-	#[allow(clippy::cast_sign_loss, reason = "the system object's ID is 1")]
 	let system = kAudioObjectSystemObject as AudioObjectID;
 	// Core Audio copies the address, and the listener is never removed, so nothing here has to outlive the call.
 	let status = unsafe {

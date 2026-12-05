@@ -200,7 +200,7 @@ fn parse_archive(context: &ParserContext, path: &Path) -> Result<Document> {
 	}
 	tracing::warn!(opf_found, ncc_found, "exhausted daisy 3 and daisy 2.02 detection attempts in zip archive");
 	// A DTBook on its own, without the package file a full DAISY 3 book has, is how the DAISY Consortium publishes some text samples.
-	#[allow(clippy::needless_collect, reason = "the names borrow the archive the search then reads from")]
+	#[expect(clippy::needless_collect, reason = "the names borrow the archive the search then reads from")]
 	let xml_names: Vec<String> = archive
 		.file_names()
 		.flatten()

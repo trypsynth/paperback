@@ -25,13 +25,12 @@ mod page;
 mod tags;
 mod text;
 
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use hayro_interpret::{font::FontFlags, kurbo::Point};
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use page::{AnnotationLink, ImageId, LinkTarget, ObjectKind, Page, PageBitmap, PageCache, PageImage, PageObject};
-#[allow(unused_imports)]
 pub use tags::{Tag, TagChild, TagTree};
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use text::{CharFont, PageChar, Rect, TextMatrix, TextPage, WebLink};
 
 /// Why a document or page could not be read.
@@ -60,7 +59,6 @@ impl error::Error for Error {}
 
 /// A document's title and the like, as its info dictionary gives them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-#[allow(dead_code, reason = "Paperback reads only the title and author so far")]
 pub struct Metadata {
 	pub title: Option<String>,
 	pub author: Option<String>,
@@ -115,7 +113,7 @@ impl Document {
 	}
 
 	/// Lets the pages one thread loads share the fonts they read.
-	#[allow(clippy::unused_self, reason = "ties the cache's lifetime to this document")]
+	#[expect(clippy::unused_self, reason = "ties the cache's lifetime to this document")]
 	pub fn page_cache(&self) -> PageCache<'_> {
 		PageCache::new()
 	}

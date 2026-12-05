@@ -98,7 +98,7 @@ pub fn decode_pages(input: impl BufRead) -> Vec<(i32, Vec<RecognizedLine>)> {
 	pages.into_iter().collect()
 }
 
-#[allow(clippy::cast_possible_truncation, reason = "a box in an image is far inside an i32")]
+#[expect(clippy::cast_possible_truncation, reason = "a box in an image is far inside an i32")]
 fn kept(line: &RecognizedLine) -> Line {
 	let words = line
 		.words
@@ -111,7 +111,6 @@ fn kept(line: &RecognizedLine) -> Line {
 	Line { text: line.text.clone(), words }
 }
 
-#[allow(clippy::cast_precision_loss, reason = "a box in an image is far inside what an f32 counts exactly")]
 fn read(line: Line) -> RecognizedLine {
 	let words = line
 		.words

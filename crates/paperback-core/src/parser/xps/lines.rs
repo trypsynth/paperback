@@ -44,7 +44,7 @@ fn gap_space(runs: &[(&Run, RunStyle)], index: usize) -> Option<f64> {
 	(to - from > after.size * MIN_WORD_GAP && !in_between).then_some(f64::midpoint(from, to))
 }
 
-#[allow(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
+#[expect(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
 fn positioned_characters(runs: &[(&Run, RunStyle)]) -> Vec<(char, f32)> {
 	let mut characters = Vec::new();
 	for (index, (run, style)) in runs.iter().enumerate() {

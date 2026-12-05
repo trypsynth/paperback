@@ -8,7 +8,7 @@ use crate::{
 impl DocumentSession {
 	// `query: String` (not `&str`) because that is the signature UniFFI generates for.
 	#[must_use]
-	#[allow(clippy::needless_pass_by_value)]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn search_ffi(&self, query: String, start_position: DocPos, options: SearchOptionsFfi) -> SearchResultFfi {
 		let mut search_options = SearchOptions::empty();
 		if options.match_case {

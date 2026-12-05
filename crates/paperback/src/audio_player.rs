@@ -297,7 +297,7 @@ impl AudioPlayer {
 	fn position_ms(&self) -> Option<u64> {
 		let player = self.player.as_ref()?;
 		let played_ms = duration_ms(player.get_pos());
-		#[allow(
+		#[expect(
 			clippy::cast_possible_truncation,
 			clippy::cast_sign_loss,
 			reason = "a play position in milliseconds, never negative, and a float cast saturates"

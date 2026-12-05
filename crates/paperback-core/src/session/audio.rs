@@ -45,7 +45,7 @@ impl DocumentSession {
 
 	/// For platforms whose player needs a real local path.
 	#[must_use]
-	#[allow(clippy::needless_pass_by_value, reason = "uniffi hands strings over by value")]
+	#[expect(clippy::needless_pass_by_value, reason = "uniffi hands strings over by value")]
 	pub fn audio_extract_source_ffi(&self, index: i32, output_path: String) -> bool {
 		let Some(timeline) = self.audio() else { return false };
 		let Ok(index) = usize::try_from(index) else { return false };
@@ -155,7 +155,7 @@ impl DocumentSession {
 
 	/// What was typed into Go to Time, in milliseconds from the start: `-1` when it isn't a time, `-2` when it falls outside the recording, and `-3` when the recording's length isn't known. A leading `+` or `-` moves from `current_ms`.
 	#[must_use]
-	#[allow(clippy::needless_pass_by_value, reason = "uniffi hands strings over by value")]
+	#[expect(clippy::needless_pass_by_value, reason = "uniffi hands strings over by value")]
 	pub fn audio_time_entry_ffi(&self, text: String, current_ms: i64) -> i64 {
 		let Some(timeline) = self.audio().filter(|timeline| timeline.durations_are_known()) else {
 			return -3;
@@ -197,7 +197,7 @@ impl DocumentSession {
 		}
 		let progress = timeline.progress(TimelinePoint::new(DocPos::ZERO, elapsed_ms));
 		// Truncated so a book is not 100% with half a minute left to play.
-		#[allow(clippy::cast_possible_truncation, reason = "truncated on purpose, and a float cast saturates")]
+		#[expect(clippy::cast_possible_truncation, reason = "truncated on purpose, and a float cast saturates")]
 		let percent = (progress * 100.0) as i32;
 		Some(percent)
 	}
