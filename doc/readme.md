@@ -81,7 +81,7 @@ Paperback supports the following formats and extensions:
 
 ## Scanning documents
 
-File > Scan Document scans paper with your scanner and opens it as a document you can read, search and export. Paperback uses your system's own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system's own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.
+File > Scan Document scans paper with your scanner and opens it as a document you can read, search, and export. Paperback uses your system's own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system's own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.
 
 ### Choosing a scanner
 
@@ -98,7 +98,7 @@ Paperback remembers these settings for each scanner separately.
 
 ### Scanning from the flatbed
 
-Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document and tells you the page number and how many words it found, for example "Page 1: 245 words." For languages written without spaces between words, such as Chinese, Japanese or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you're taken to the document, at the first page.
+Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document, and tells you the page number and how many words it found, for example "Page 1: 245 words." For languages written without spaces between words, such as Chinese, Japanese, or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you're taken to the document, at the first page.
 
 ### Scanning from the document feeder
 
@@ -106,7 +106,7 @@ Load the pages and choose Scan. Paperback scans them all, announces the first pa
 
 Document feeder, both sides, scans the front and back of every sheet and keeps both.
 
-If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can't read, such as a photo, handwriting, a table of figures or a language the OCR isn't set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example "5 sheets, 7 pages, 3 blank sides skipped." If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.
+If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can't read, such as a photo, handwriting, a table of figures, or a language the OCR isn't set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example "5 sheets, 7 pages, 3 blank sides skipped." If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.
 
 The document opens after the first page has been read, and later pages appear in it as they're read, so you can look at what's there while the rest are scanned. While the Scanning window is open the document catches up every second or so; after you close it, the pages still being read are added once they're all done, so the text under your cursor doesn't change while you read, and Paperback tells you the final page count then. Until that point you can't save or close the scan, and quitting asks first, since the last pages would be lost.
 
@@ -228,7 +228,7 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 ### Audio menu
 
 * `Ctrl+Space` (macOS: `Control+Space`, i.e. the physical Control key, since Cmd+Space opens Spotlight): Play/pause audio narration.
-* `Ctrl+J`: Go to a time in the recording. Type it as `1:23:45`, `23:45` or `45` seconds, or put `+` or `-` in front to move from where you are, e.g. `+5:00`. The dialog shows how far in you are and how long the book runs.
+* `Ctrl+J`: Go to a time in the recording. Type it as `1:23:45`, `23:45`, or `45` seconds, or put `+` or `-` in front to move from where you are, e.g. `+5:00`. The dialog shows how far in you are and how long the book runs.
 * `Shift+=`: Say how far into this chapter you are and how much of it is left, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". In a book without recorded audio, the percentage through the chapter and the words left in it, e.g. "Chapter 3, 42%, 1850 words left".
 * `'`: Seek audio narration forward.
 * `;`: Seek audio narration backward.
@@ -264,7 +264,7 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Enter` or `Space` in the document text: Follow a link or open a table or formula view at the cursor.
 * `Enter` on a scanned PDF page: Recognize the page with OCR.
 * `Enter` on a picture that is not a link: Show the text recognized in the picture, in a view `Escape` closes. The picture itself is left alone, and the document's text is not changed.
-* `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2 or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
+* `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2, or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
 
 ## Scribe for Documents
 
@@ -405,7 +405,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 #### Added
 
 ##### Scanning
-* File > Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system's own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search and export.
+* File > Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system's own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search, and export.
 * Rescan replaces a page that came out badly, blank sides can be left out of two-sided scans, and Save Scan As keeps the scan, with its text, where you choose. A scan cut short by a crash is recovered up to its last complete page.
 
 ##### Read Aloud
@@ -633,7 +633,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 ### Version 1.0
 
-1.0 is the first release on all five platforms: Windows, macOS, Linux, iOS and Android, with the iOS and Android apps in the App Store and Google Play.
+1.0 is the first release on all five platforms: Windows, macOS, Linux, iOS, and Android, with the iOS and Android apps in the App Store and Google Play.
 
 #### Added
 
@@ -660,9 +660,9 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 ##### Navigation
 * MathML formulas in EPUB and HTML are rendered as AsciiMath using MathCAT. Use `M` or `Shift+M` to navigate formulas, then `Enter` or `Space` to open the original MathML in Formula View.
 * A Find All button in the Find dialog, listing every line with a match so you can jump straight to the one you want.
-* Tables, Lists and Pages views in the elements list (`F7`).
-* Go to Line, Go to Page and Go to Percent now take `+n` and `-n` to move relative to where you are.
-* EPUB, MOBI and CHM books with no headings of their own now get heading navigation from their table of contents.
+* Tables, Lists, and Pages views in the elements list (`F7`).
+* Go to Line, Go to Page, and Go to Percent now take `+n` and `-n` to move relative to where you are.
+* EPUB, MOBI, and CHM books with no headings of their own now get heading navigation from their table of contents.
 * KF8 (AZW3) books now support section navigation.
 * EPUB pages that are only a picture now show a line for it, so you can land on them instead of skipping straight past.
 
@@ -681,7 +681,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * PDFs that carry reading structure but tag none of their pictures now announce those pictures, rather than leaving them out of the book entirely.
 
 ##### Web View
-* Any document can now be opened in the web view, not only EPUB, HTML and Markdown.
+* Any document can now be opened in the web view, not only EPUB, HTML, and Markdown.
 
 ##### Readability
 * Headings are now drawn at a size that matches their level, and images and tables are set apart from the text around them.
@@ -709,11 +709,11 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 ##### Navigation
 * `Alt+Left` now goes back to where you jumped from, rather than to an older position.
 * Bookmark sounds now only play when you move over a bookmark, not when you land on the line it is on.
-* Closing the table of contents, the elements list and the Go dialogs now takes you straight to the line you land on, rather than making you sit through the screen reader reading out the window again.
-* Go to Line, Go to Page and Go to Percent now refuse numbers outside the document instead of quietly going somewhere else.
+* Closing the table of contents, the elements list, and the Go dialogs now takes you straight to the line you land on, rather than making you sit through the screen reader reading out the window again.
+* Go to Line, Go to Page, and Go to Percent now refuse numbers outside the document instead of quietly going somewhere else.
 * NVDA no longer cuts off the announcement when a document has no pages.
 * Pressing OK in the table of contents without moving now goes to the entry that was already selected.
-* The table of contents, the elements list and the bookmarks list no longer lag or freeze on books with thousands of entries.
+* The table of contents, the elements list, and the bookmarks list no longer lag or freeze on books with thousands of entries.
 * Up and Down arrow now remember their column per document, instead of carrying it over when you switch tabs.
 
 ##### Audio Books
@@ -753,9 +753,9 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 The iOS and Android apps open every format the desktop does, and include:
 
-* Read aloud, with your choice of voice, rate and pitch, a speech rate control right on the reading bar, and an optional pause between paragraphs.
-* Playback of DAISY, M4B and MP3 audio books, which keeps going in the background and from the lock screen.
-* Navigation by headings, pages, links, tables, lists and more from the reading bar, plus the table of contents and Find.
+* Read aloud, with your choice of voice, rate, and pitch; a speech rate control right on the reading bar; and an optional pause between paragraphs.
+* Playback of DAISY, M4B, and MP3 audio books, which keeps going in the background and from the lock screen.
+* Navigation by headings, pages, links, tables, lists, and more from the reading bar, plus the table of contents and Find.
 * A sleep timer, word count, and document export, plus a speech dictionary on iOS. On iOS, export goes through the share sheet, so a book can go to another app or to Files, in another format or exactly as it is.
 * Text size, spacing, and high contrast text options.
 * Keyboard shortcuts that match the desktop.
@@ -778,7 +778,7 @@ The iOS and Android apps open every format the desktop does, and include:
 ### Version 0.9.1
 * Bookmark and note sounds now play on macOS.
 * DAISY books now play their audio on macOS, rather than opening and tracking their timeline in silence.
-* Fixed curly quotes, em dashes and similar characters vanishing from RTF documents, running the surrounding words together as they went.
+* Fixed curly quotes, em dashes, and similar characters vanishing from RTF documents, running the surrounding words together as they went.
 * Fixed RTF pictures leaking their raw data into the document as garbled text.
 * Fixed the Recent Documents submenu keeping stale entries until something else happened to rebuild it.
 * Keyboard accelerators are back in every translation, so Russian's menus have keyboard access again.
@@ -935,7 +935,7 @@ The iOS and Android apps open every format the desktop does, and include:
 
 ### Version 0.8.5
 * Added page support to epub books.
-* Added support for encrypted Microsoft Office documents. Currently Legacy word, modern Word and modern Powerpoint are supported, with legacy Powerpoint planned for the future.
+* Added support for encrypted Microsoft Office documents. Currently Legacy word, modern Word, and modern Powerpoint are supported, with legacy Powerpoint planned for the future.
 * Added support for legacy Microsoft Word documents!
 * Added support for legacy Powerpoint presentations!
 * Added support for mobi and AZW3 books!
