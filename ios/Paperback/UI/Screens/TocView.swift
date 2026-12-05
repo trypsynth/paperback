@@ -78,7 +78,8 @@ private struct TocTree: View {
 		let expansionState = isParent ? (isExpanded ? t("Expanded") : t("Collapsed")) : ""
 		// TRANSLATORS: VoiceOver description of a table of contents entry: its title, then how deep it sits
 		let template = t("{}, Level {}")
-		let withTitle = template.range(of: "{}").map { template.replacingCharacters(in: $0, with: entry.title) } ?? template
+		let withTitle =
+			template.range(of: "{}").map { template.replacingCharacters(in: $0, with: entry.title) } ?? template
 		let spokenLabel = withTitle.replacingOccurrences(of: "{}", with: "\(entry.level + 1)")
 		return HStack(spacing: 8) {
 			if isParent {

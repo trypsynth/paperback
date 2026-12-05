@@ -1,6 +1,6 @@
+import MediaPlayer
 import SwiftUI
 import UIKit
-import MediaPlayer
 
 @MainActor
 protocol ReadingContext: AnyObject {
@@ -148,7 +148,9 @@ final class ReadingController {
 		case .paragraph, .line:
 			return currentSegmentText
 		default:
-			return activeSession?.readingStep(position: ttsPosition, unit: .segment(segmentType: .paragraph), direction: .current).text ?? ""
+			return activeSession?.readingStep(
+				position: ttsPosition, unit: .segment(segmentType: .paragraph), direction: .current
+			).text ?? ""
 		}
 	}
 
@@ -180,7 +182,8 @@ final class ReadingController {
 		}
 		if hasAudio { return navigateRecordedSegment(currentSegmentType, direction: direction) }
 		guard let session = activeSession else { return false }
-		let step = session.readingStep(position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: direction)
+		let step = session.readingStep(
+			position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: direction)
 		guard step.found else { return false }
 		land(on: step)
 		if speak {
@@ -332,9 +335,12 @@ final class ReadingController {
 	@discardableResult
 	private func findMatch(forward: Bool, skipCurrent: Bool) -> Bool {
 		guard let session = activeSession, let query = activeSearchQuery else { return false }
-		let options = SearchOptionsFfi(matchCase: searchOptions.matchCase, wholeWord: searchOptions.wholeWord, regex: searchOptions.regex, forward: forward)
+		let options = SearchOptionsFfi(
+			matchCase: searchOptions.matchCase, wholeWord: searchOptions.wholeWord, regex: searchOptions.regex,
+			forward: forward)
 		let direction: SegmentDirectionFfi = !forward ? .previous : skipCurrent ? .next : .current
-		let step = session.readingStep(position: ttsPosition, unit: .find(query: query, options: options), direction: direction)
+		let step = session.readingStep(
+			position: ttsPosition, unit: .find(query: query, options: options), direction: direction)
 		guard step.found else { return false }
 		land(on: step)
 		return true
@@ -345,8 +351,12 @@ final class ReadingController {
 
 	/// The unit holding the next or previous match of the active search, for the Find rotor. Rotors stop at the ends rather than wrapping, as the others in text mode do.
 	func findUnit(from unit: Int, forward: Bool, in model: BookModel) -> Int? {
-		guard let session = activeSession, let query = activeSearchQuery, unit >= -1, unit < model.count else { return nil }
-		let options = SearchOptionsFfi(matchCase: searchOptions.matchCase, wholeWord: searchOptions.wholeWord, regex: searchOptions.regex, forward: forward)
+		guard let session = activeSession, let query = activeSearchQuery, unit >= -1, unit < model.count else {
+			return nil
+		}
+		let options = SearchOptionsFfi(
+			matchCase: searchOptions.matchCase, wholeWord: searchOptions.wholeWord, regex: searchOptions.regex,
+			forward: forward)
 		// Forward counts a match at its start, so it starts at the next unit; back finds a match ending at or before its start, so it starts at this one.
 		var start: Int64
 		if forward {
@@ -443,7 +453,8 @@ final class ReadingController {
 
 	/// Whether the progress under the reading bar is the chapter's rather than the book's.
 	var showsChapterProgress = false
-	@ObservationIgnored private var countedChapterProgress: (session: ObjectIdentifier, position: Int64, progress: ChapterProgressFfi)?
+	@ObservationIgnored private var countedChapterProgress:
+		(session: ObjectIdentifier, position: Int64, progress: ChapterProgressFfi)?
 
 	/// False only for a book that is all audio whose files' lengths aren't known, which has no chapter to measure.
 	var canShowChapterProgress: Bool {
@@ -456,7 +467,8 @@ final class ReadingController {
 		guard let session = activeSession else { return nil }
 		let elapsed = audioElapsedMs()
 		let id = ObjectIdentifier(session)
-		if elapsed == nil, let counted = countedChapterProgress, counted.session == id, counted.position == ttsPosition {
+		if elapsed == nil, let counted = countedChapterProgress, counted.session == id, counted.position == ttsPosition
+		{
 			return counted.progress
 		}
 		let progress = session.chapterProgressFfi(position: ttsPosition, elapsedMs: elapsed ?? -1)
@@ -519,7 +531,10 @@ final class ReadingController {
 		}
 		ensureNavUnitSupported()
 		ttsPosition = tab.currentPosition
-		currentSegmentText = session.readingStep(position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: .current).text
+		currentSegmentText =
+			session.readingStep(
+				position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: .current
+			).text
 	}
 
 	/// So a seek staying inside the same file doesn't repeat its name.
@@ -552,7 +567,10 @@ final class ReadingController {
 
 	func refreshCurrentSegment() {
 		guard let session = activeSession else { return }
-		currentSegmentText = session.readingStep(position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: .current).text
+		currentSegmentText =
+			session.readingStep(
+				position: ttsPosition, unit: .segment(segmentType: currentSegmentType), direction: .current
+			).text
 	}
 
 	func toggleTextMode() {

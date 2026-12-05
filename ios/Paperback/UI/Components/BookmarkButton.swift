@@ -13,10 +13,14 @@ struct BookmarkButton: View {
 	private func button(here: BookmarkFfi?) -> some View {
 		let hasNote = !(here?.note.isEmpty ?? true)
 		return Menu {
-			Button { openNote() } label: {
+			Button {
+				openNote()
+			} label: {
 				Label(noteTitle(hasNote: hasNote), systemImage: "square.and.pencil")
 			}
-			Button { viewModel.navigation.showBookmarks = true } label: {
+			Button {
+				viewModel.navigation.showBookmarks = true
+			} label: {
 				// TRANSLATORS: Menu item / accessibility action opening the list of the document's bookmarks and notes
 				Label(t("Bookmarks"), systemImage: "list.bullet")
 			}
@@ -40,7 +44,7 @@ struct BookmarkButton: View {
 		.alert(t("Remove this bookmark and its note?"), isPresented: $confirmingRemove) {
 			// TRANSLATORS: Button confirming removal of a bookmark and its note
 			Button(t("Remove"), role: .destructive) { viewModel.reading.toggleBookmark() }
-			Button(t("Cancel"), role: .cancel) { }
+			Button(t("Cancel"), role: .cancel) {}
 		} message: {
 			Text(here?.note ?? "")
 		}

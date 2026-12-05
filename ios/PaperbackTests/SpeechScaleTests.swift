@@ -1,5 +1,6 @@
 import AVFoundation
 import XCTest
+
 @testable import Paperback
 
 final class SpeechScaleTests: XCTestCase {
@@ -65,8 +66,10 @@ final class PitchScaleTests: XCTestCase {
 }
 
 final class PluralFormTests: XCTestCase {
-	private let polish = "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"
-	private let serbian = "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"
+	private let polish =
+		"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"
+	private let serbian =
+		"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);"
 	private let czech = "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;"
 
 	private func form(_ count: Int, _ header: String?) -> String {
@@ -137,7 +140,11 @@ final class PluralFormTests: XCTestCase {
 	func testEveryShippedCatalogueHasARuleThatWorks() {
 		var checked = 0
 		for language in Bundle.main.localizations {
-			guard let path = Bundle.main.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language), let strings = NSDictionary(contentsOfFile: path) else {
+			guard
+				let path = Bundle.main.path(
+					forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: language),
+				let strings = NSDictionary(contentsOfFile: path)
+			else {
 				continue
 			}
 			XCTAssertNotNil(PluralRule(header: strings[""] as? String)?.formIndex(21), language)

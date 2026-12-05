@@ -50,7 +50,11 @@ struct TtsRule: Decodable {
 		case .voices(let ids): filter = .voices(ids)
 		}
 		let isRegex = scope == .paragraph && matchType == .regex
-		return SpeechRule(enabled: isEnabled, scope: scope == .word ? .word : .paragraph, matchType: matchType == .regex ? .regex : .literal, pattern: pattern, replacement: isRegex ? Self.nvdaReplacement(replacement) : replacement, wholeWord: wholeWord, voiceFilter: filter)
+		return SpeechRule(
+			enabled: isEnabled, scope: scope == .word ? .word : .paragraph,
+			matchType: matchType == .regex ? .regex : .literal, pattern: pattern,
+			replacement: isRegex ? Self.nvdaReplacement(replacement) : replacement, wholeWord: wholeWord,
+			voiceFilter: filter)
 	}
 
 	/// iOS read a regex replacement as an NSRegularExpression template after turning `\1` into `$1`, so `$1` was a group too and other escapes dropped their backslash; core reads only `\1`.
@@ -77,7 +81,9 @@ struct TtsRule: Decodable {
 
 /// Runs once: the key goes when the rules are in core, but stays if they can't be read, so a failed decode loses nothing.
 func migrateLegacySpeechRules(from defaults: UserDefaults, into config: ConfigManagerFfi) {
-	guard let data = defaults.data(forKey: legacySpeechRulesKey), let legacy = try? JSONDecoder().decode([TtsRule].self, from: data) else { return }
+	guard let data = defaults.data(forKey: legacySpeechRulesKey),
+		let legacy = try? JSONDecoder().decode([TtsRule].self, from: data)
+	else { return }
 	if !legacy.isEmpty, config.getSpeechRules().isEmpty {
 		config.setSpeechRules(rules: legacy.map(\.speechRule))
 		config.flush()

@@ -27,7 +27,8 @@ struct FindView: View {
 					.submitLabel(.search)
 					.onSubmit { find(forward: true) }
 					// Selects the last search when Find opens, so typing replaces it. Only that first time: tapping back into the field later puts the caret where the tap was, as usual.
-					.onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) { note in
+					.onReceive(NotificationCenter.default.publisher(for: UITextField.textDidBeginEditingNotification)) {
+						note in
 						guard selectQueryOnFocus, let field = note.object as? UITextField else { return }
 						selectQueryOnFocus = false
 						// The field sets its own caret after this notification, so select on the next turn of the run loop.
@@ -55,13 +56,17 @@ struct FindView: View {
 		}
 		.safeAreaInset(edge: .bottom) {
 			HStack {
-				Button { find(forward: false) } label: {
+				Button {
+					find(forward: false)
+				} label: {
 					// TRANSLATORS: Button that searches backward and jumps to the previous match
 					Label(t("Find Previous"), systemImage: "chevron.up")
 						.labelStyle(.titleAndIcon)
 						.frame(maxWidth: .infinity)
 				}
-				Button { find(forward: true) } label: {
+				Button {
+					find(forward: true)
+				} label: {
 					// TRANSLATORS: Button that searches forward and jumps to the next match
 					Label(t("Find Next"), systemImage: "chevron.down")
 						.labelStyle(.titleAndIcon)

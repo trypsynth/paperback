@@ -1,6 +1,7 @@
 import AVFoundation
 import Observation
 import XCTest
+
 @testable import Paperback
 
 private final class SectionAudioSession: DocumentSession, @unchecked Sendable {
@@ -13,7 +14,8 @@ private final class SectionAudioSession: DocumentSession, @unchecked Sendable {
 	override func readingStep(position: Int64, unit: StepUnitFfi, direction: SegmentDirectionFfi) -> ReadingStepFfi {
 		let destination = position + (direction == .next ? 1 : direction == .previous ? -1 : 0)
 		let found = (0..<3).contains(destination)
-		return ReadingStepFfi(found: found, position: found ? destination : position, text: found ? "Chapter \(destination + 1)" : "")
+		return ReadingStepFfi(
+			found: found, position: found ? destination : position, text: found ? "Chapter \(destination + 1)" : "")
 	}
 	override func sectionTitleAt(position: Int64) -> String {
 		(0..<3).contains(position) ? "Chapter \(position + 1)" : ""
@@ -22,10 +24,15 @@ private final class SectionAudioSession: DocumentSession, @unchecked Sendable {
 		AudioPointFfi(found: (0..<3).contains(position), position: position, timeMs: position * 10_000)
 	}
 	override func audioCursorAtElapsedFfi(elapsedMs: Int64) -> AudioCursorFfi {
-		AudioCursorFfi(found: (0..<30_000).contains(elapsedMs), clipIndex: Int32(elapsedMs / 10_000), seekMs: sharedSource ? elapsedMs : elapsedMs % 10_000)
+		AudioCursorFfi(
+			found: (0..<30_000).contains(elapsedMs), clipIndex: Int32(elapsedMs / 10_000),
+			seekMs: sharedSource ? elapsedMs : elapsedMs % 10_000)
 	}
 	override func audioClipFfi(index: Int32) -> AudioClipFfi {
-		AudioClipFfi(found: (0..<3).contains(index), source: sharedSource ? 0 : index, clipBeginMs: sharedSource ? Int64(index) * 10_000 : 0, clipEndMs: sharedSource ? Int64(index + 1) * 10_000 : 10_000, start: Int64(index), end: Int64(index + 1))
+		AudioClipFfi(
+			found: (0..<3).contains(index), source: sharedSource ? 0 : index,
+			clipBeginMs: sharedSource ? Int64(index) * 10_000 : 0,
+			clipEndMs: sharedSource ? Int64(index + 1) * 10_000 : 10_000, start: Int64(index), end: Int64(index + 1))
 	}
 	override func audioElapsedForSourcePositionFfi(source: Int32, rawMs: Int64) -> Int64 {
 		(sharedSource ? 0 : Int64(source) * 10_000) + rawMs

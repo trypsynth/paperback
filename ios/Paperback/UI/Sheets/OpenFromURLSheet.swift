@@ -53,13 +53,19 @@ struct OpenFromURLSheet: View {
 						.disabled(!isEntering || link.trimmingCharacters(in: .whitespaces).isEmpty)
 				}
 			}
-			.alert(t("Security Warning"), isPresented: Binding(get: { warning != nil }, set: { if !$0 { stage = .entering } })) {
-				Button(withoutAccelerator(t("&Yes"))) { if case .confirming(let download, _) = stage { save(download) } }
+			.alert(
+				t("Security Warning"),
+				isPresented: Binding(get: { warning != nil }, set: { if !$0 { stage = .entering } })
+			) {
+				Button(withoutAccelerator(t("&Yes"))) {
+					if case .confirming(let download, _) = stage { save(download) }
+				}
 				Button(withoutAccelerator(t("&No")), role: .cancel) { stage = .entering }
 			} message: {
 				Text(warning ?? "")
 			}
-			.alert(t("Open from URL"), isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } })) {
+			.alert(t("Open from URL"), isPresented: Binding(get: { failure != nil }, set: { if !$0 { failure = nil } }))
+			{
 				Button(t("OK")) { failure = nil }
 			} message: {
 				Text(failure ?? "")

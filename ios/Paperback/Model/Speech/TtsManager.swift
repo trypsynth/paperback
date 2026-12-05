@@ -219,8 +219,9 @@ final class TtsManager: NSObject {
 
 	@objc private func handleRouteChange(_ notification: Notification) {
 		guard let info = notification.userInfo,
-		      let reasonValue = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
-		      let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue) else { return }
+			let reasonValue = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
+			let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue)
+		else { return }
 		Task { @MainActor [weak self] in
 			guard let self else { return }
 			switch reason {
@@ -270,8 +271,9 @@ final class TtsManager: NSObject {
 
 	@objc private func handleInterruption(_ notification: Notification) {
 		guard let info = notification.userInfo,
-		      let typeValue = info[AVAudioSessionInterruptionTypeKey] as? UInt,
-		      let type = AVAudioSession.InterruptionType(rawValue: typeValue) else { return }
+			let typeValue = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+			let type = AVAudioSession.InterruptionType(rawValue: typeValue)
+		else { return }
 
 		Task { @MainActor [weak self] in
 			guard let self else { return }
@@ -660,7 +662,10 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 		let done: @MainActor ([AVAudioPCMBuffer]) -> Void
 		var buffers: [AVAudioPCMBuffer] = []
 		var ended = false
-		init(utterance: AVSpeechUtterance, synthesizer: AVSpeechSynthesizer, done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void) {
+		init(
+			utterance: AVSpeechUtterance, synthesizer: AVSpeechSynthesizer,
+			done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void
+		) {
 			self.utterance = utterance
 			self.synthesizer = ObjectIdentifier(synthesizer)
 			self.speaker = synthesizer
@@ -675,7 +680,10 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 	private var waiting: [ObjectIdentifier: [Pending]] = [:]
 	/// `done` runs once on the main queue with the utterance's audio, and never if the synthesizer is stopped first.
 	/// Writes to one synthesizer go one at a time: on iOS 27.3 a second write queued behind the first cancels a third-party voice's first after its first buffer, and the cut-short paragraph is still reported finished.
-	func write(_ utterance: AVSpeechUtterance, on synthesizer: AVSpeechSynthesizer, done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void) {
+	func write(
+		_ utterance: AVSpeechUtterance, on synthesizer: AVSpeechSynthesizer,
+		done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void
+	) {
 		let entry = Pending(utterance: utterance, synthesizer: synthesizer, done: done)
 		let startNow: Bool = lock.withLock {
 			pending[ObjectIdentifier(utterance)] = entry

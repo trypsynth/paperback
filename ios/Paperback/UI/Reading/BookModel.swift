@@ -25,7 +25,10 @@ struct ParsedTable: Equatable {
 		headerRowCount = Int(table.headerRowCount)
 		var rows = Array(repeating: [Cell](), count: Int(table.rowCount))
 		for cell in table.cells where rows.indices.contains(Int(cell.row)) {
-			rows[Int(cell.row)].append(Cell(text: cell.text, isHeader: cell.isHeader, row: Int(cell.row), column: Int(cell.column), rowSpan: Int(cell.rowSpan), columnSpan: Int(cell.columnSpan)))
+			rows[Int(cell.row)].append(
+				Cell(
+					text: cell.text, isHeader: cell.isHeader, row: Int(cell.row), column: Int(cell.column),
+					rowSpan: Int(cell.rowSpan), columnSpan: Int(cell.columnSpan)))
 		}
 		self.rows = rows
 	}
@@ -33,7 +36,9 @@ struct ParsedTable: Equatable {
 	/// The cell covering a grid position, wherever its spans start it.
 	func cell(row: Int, column: Int) -> Cell? {
 		for candidates in rows.prefix(row + 1) {
-			if let cell = candidates.first(where: { $0.row <= row && row < $0.row + $0.rowSpan && $0.column <= column && column < $0.column + $0.columnSpan }) {
+			if let cell = candidates.first(where: {
+				$0.row <= row && row < $0.row + $0.rowSpan && $0.column <= column && column < $0.column + $0.columnSpan
+			}) {
 				return cell
 			}
 		}
