@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fc484b48396b5aed; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,0271933f,9cb3862e,9cb7f76f,77b4e1b6,d3762a01,e9860ee8,e9ff4922); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
 
 # Paperback - versie 1.1
 
@@ -83,7 +83,7 @@ Paperback ondersteunt de volgende indelingen en extensies:
 
 ## Documenten scannen
 
-Bestand > Document scannen scant papier met jouw scanner en opent het als een document dat je kunt lezen, zoeken en exporteren. Paperback gebruikt de scansupport van jouw systeem: Windows Image Acquisition op Windows, Image Capture op macOS en SANE op Linux. Netwerksscanners die werken met de scapapp van jouw systeem werken hier ook, zonder extra stuurprogramma's. Er verschijnt nooit een scannervenster: Paperback spreekt elke stap in plaats daarvan uit.
+Bestand > Document scannen scant papier met jouw scanner en opent het als een document dat je kunt lezen, doorzoeken en exporteren. Paperback gebruikt de eigen scansupport van jouw systeem: Windows Image Acquisition op Windows, Image Capture op macOS en SANE op Linux. Netwerkscanners die werken met de eigen scanapp van jouw systeem werken hier ook, zonder extra stuurprogramma's. Een scannervenster verschijnt nooit: Paperback spreekt in plaats daarvan elke stap uit.
 
 ### Scanner kiezen
 
@@ -100,7 +100,7 @@ Paperback onthouden deze instellingen voor iedere scanner apart.
 
 ### Scannen vanaf het vlakbed
 
-Plaats een pagina met de voorkant naar beneden op het glas en kies Scannen. Paperback scant het, leest het met OCR, opent het document en meldt je het paginanummer en hoeveel woorden het heeft gevonden, bijvoorbeeld "Pagina 1: 245 woorden." Voor talen die zonder spaties tussen woorden worden geschreven, zoals Chinees, Japans of Thais, telt het in plaats daarvan tekens. Plaats vervolgens de volgende pagina op het glas en druk op Enter om het te scannen, of druk op Escape om te voltooien. Wanneer je klaar bent, ga je naar het document, op de eerste pagina.
+Plaats een pagina met de voorkant naar beneden op het glas en kies Scannen. Paperback scant de pagina, leest die met OCR, opent het document en meldt je het paginanummer en hoeveel woorden het heeft gevonden, bijvoorbeeld "Pagina 1: 245 woorden." Voor talen die zonder spaties tussen woorden worden geschreven, zoals Chinees, Japans of Thais, telt het in plaats daarvan tekens. Plaats vervolgens de volgende pagina op het glas en druk op Enter om die te scannen, of druk op Escape om af te ronden. Wanneer je klaar bent, ga je naar het document, op de eerste pagina.
 
 ### Scannen vanuit de documentinvoer
 
@@ -108,7 +108,7 @@ Laad de pagina's en kies Scannen. Paperback scant ze allemaal, meldt de eerste p
 
 Documentinvoer, beide zijden, scant voor- en achterkant van elk vel en bewaart beide.
 
-Als je Blanco pagina's overslaan aanvinkt, laat Paperback de lege pagina's of zijden weg, zodat een stapel die aan één zijde is afgedrukt alleen als geprinte pagina's verschijnt, en met beide zijden, ongeacht hoe je het hebt geladen. Een pagina telt als leeg als er geen inkt op staat, of als de enige inkt doorslag is van de andere kant van dun papier. Een pagina met inkt die OCR niet kan lezen, zoals een foto, handschrift, een tabel met cijfers of een taal waarvoor OCR niet is ingesteld, wordt bewaard en genoteerd als geen tekst gevonden. De optie is standaard uit, omdat een pagina met alleen een zwakke handtekening nog leeg kan lijken. Als deze aan staat, vat Paperback aan het eind samen, bijvoorbeeld '5 vellen, 7 pagina's, 3 lege zijden overgeslagen.' Als meerdere pagina's achter elkaar inkt hebben maar geen leesbare tekst, vermeldt Paperback dat de OCR-taal mogelijk niet overeenkomt met het document.
+Als je Lege pagina's overslaan aanvinkt, laat Paperback de lege pagina's of zijden weg, zodat een stapel die aan één zijde is bedrukt alleen de bedrukte pagina's oplevert, en met beide zijden, ongeacht hoe je de stapel hebt geladen. Een pagina telt als leeg als er geen inkt op staat, of als de enige inkt doorslag is van de andere kant van dun papier. Een pagina met inkt die OCR niet kan lezen, zoals een foto, handschrift, een tabel met cijfers of een taal waarvoor OCR niet is ingesteld, wordt bewaard en genoteerd als geen tekst gevonden. De optie staat standaard uit, omdat een pagina met alleen een vage handtekening nog steeds leeg kan lijken. Als de optie aan staat, vat Paperback aan het eind samen, bijvoorbeeld "5 vellen, 7 pagina's, 3 lege zijden overgeslagen." Als meerdere pagina's achter elkaar inkt hebben maar geen leesbare tekst, vermeldt Paperback dat de OCR-taal mogelijk niet overeenkomt met het document.
 
 Het document wordt geopend nadat de eerste pagina is gelezen, en latere pagina's verschijnen erin naarmate ze worden gelezen, zodat je kunt zien wat er is terwijl de rest wordt gescand. Terwijl het venster Bezig met scannen open is, haalt het document zich om de seconde of zo in; nadat je het sluit, worden de pagina's die nog worden gelezen toegevoegd zodra ze klaar zijn, zodat de tekst onder je cursor niet verandert terwijl je leest, en Paperback vertelt je dan het aantal eindpagina's. Tot dat moment kun je de scan niet opslaan of sluiten, en afsluiten vraagt eerst, omdat de laatste pagina's verloren zouden gaan.
 
@@ -230,7 +230,7 @@ Sneltoetsen met leestekens zijn genoemd naar de toetsen van een US-toetsenbord. 
 ### Audiomenu
 
 * `Ctrl+Space` (macOS: `Control+Space`, dus de fysieke Control-toets, omdat Cmd+Space Spotlight opent): Audio afspelen/pauzeren.
-* `Ctrl+J`: Ga naar tijd in de opname. Typ het als `1:23:45`, `23:45` of `45` seconden, of plaats `+` of `-` ervoor om vanuit je huidige positie te verplaatsen, bijvoorbeeld `+5:00`. Het dialoogvenster toont hoe ver je bent en hoe lang het boek duurt.
+* `Ctrl+J`: Ga naar tijd in de opname. Typ het als `1:23:45`, `23:45` of `45` seconden, of zet `+` of `-` ervoor om vanuit je huidige positie te verplaatsen, bijvoorbeeld `+5:00`. Het dialoogvenster toont hoe ver je bent en hoe lang het boek duurt.
 * `Shift+=`: Meld hoe ver je in dit hoofdstuk bent en hoeveel ervan nog over is, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". In een boek zonder opgenomen audio: het percentage door het hoofdstuk en hoeveel woorden er nog in staan, bijvoorbeeld "Hoofdstuk 3, 42%, 1850 woorden resterend".
 * `'`: Audiospoelen vooruit.
 * `;`: Audiospoelen achteruit.
@@ -266,7 +266,7 @@ Sneltoetsen met leestekens zijn genoemd naar de toetsen van een US-toetsenbord. 
 * `Enter` of `Space` in de documenttekst: Link volgen of tabelweergave of formuleweergave bij de cursor openen.
 * `Enter` op een gescande PDF-pagina: Pagina herkennen met OCR.
 * `Enter` op een afbeelding die geen link is: Tekstweergave tonen die in de afbeelding wordt herkend. `Escape` sluit deze weergave. De afbeelding zelf blijft ongewijzigd en de documenttekst verandert niet.
-* `Shift+F10` of Menu/Toepassingstoets in de documenttekst: Contextmenu openen. Op een afbeelding in een PDF, EPUB, HTML, Markdown, CHM, FB2 of comicboek kunt je ook de afbeelding naar een bestand opslaan, en op Windows en macOS de tekst erin lezen, waarmee je een afbeelding leest die ook een link is.
+* `Shift+F10` of de Menu/Toepassingstoets in de documenttekst: Contextmenu openen. Op een afbeelding in een PDF, EPUB, HTML, Markdown, CHM, FB2 of comicboek kun je ook de afbeelding naar een bestand opslaan, en op Windows en macOS de tekst erin lezen, waarmee je een afbeelding leest die ook een link is.
 
 ## Scribe voor documenten
 
@@ -332,6 +332,7 @@ Het menu Meer opties is waar al het overige zich bevindt. Sommige onderdelen wer
 * **Zoeken:** typ wat je zoekt, of selecteer een eerdere zoekopdracht uit Zoekgeschiedenis, en kies of je hoofdlettergevoelig wilt zoeken, alleen hele woorden wilt zoeken, of een reguliere expressie wilt gebruiken. Vorige zoeken en Volgende zoeken springen naar een overeenkomst en zeggen waar deze zich bevindt, en Zoeken blijft geopend zodat je verder kunt gaan. In voorleesmodus verschijnt Zoeken ook als navigatie-eenheid op de leesbalk, zodat je van daar uit door de overeenkomsten kunt stappen. **Stop met lezen na zoekovereenkoms** in Instellingen onder Tekst-naar-spraak staat standaard aan en stopt na het lezen van de alinea met een overeenkomst. Zet het uit om verder te lezen vanaf de overeenkomst terwijl de vorige en volgende bedieningselementen van de leesbalk nog steeds door Zoeken navigeren.
 * **Ga naar:** spring naar een regel, een pagina, of een percentage door het document. Kies welke met de moduskiezer.
 * **Recente documenten:** elk document dat je hebt geopend, elk aangemerkt als momenteel geopend, gesloten, of bestand ontbreekt. Elk ervan heeft twee schermlezersacties: Verwijderen haalt het van de lijst, en Terugvinden laat je een document vinden waarvan het bestand is verplaatst. Recente documenten wissen maakt de lijst leeg zonder documenten te verwijderen.
+* **Alles sluiten:** sluit elk geopend document.
 * **Woordenaantal:** het aantal woorden in het document.
 * **Documentinformatie:** de titel, de auteur, de bestandsnaam, hoe ver je door het document bent, en het woord-, regel- en tekenenaantal. Voor een audioboek toont het ook hoeveel bestanden het heeft en, wanneer Paperback het kan bepalen, hoe lang ze in totaal en gemiddeld duren.
 * **Exporteren:** slaat het document op als platte tekst, HTML of Markdown.
@@ -408,7 +409,7 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 #### Toegevoegd
 
 ##### Bezig met scannen
-* Bestand > Document scannen scant papier van een vlakbedscanner of documentinvoer, één zijde of beide zijden, via de eigen scanondersteuning van het systeem, inclusief netwerkScanners. Paperback meldt elke stap hardop, leest elke pagina met OCR als deze aankomt, draait pagina's die ondersteboven of scheef zijn ingevoerd, en opent de scan als een document dat je kunt lezen, zoeken en exporteren.
+* Bestand > Document scannen scant papier van een vlakbedscanner of een scanner met documentinvoer, één zijde of beide zijden, via de eigen scanondersteuning van het systeem, netwerkscanners inbegrepen. Paperback meldt elke stap hardop, leest elke pagina met OCR zodra deze binnenkomt, draait pagina's die ondersteboven of zijwaarts zijn ingevoerd, en opent de scan als een document dat je kunt lezen, doorzoeken en exporteren.
 * Opnieuw scannen vervangt een pagina die slecht is uitgevallen, blanco zijden kunnen uit twee-zijdige scans worden weggelaten, en Scan opslaan als bewaart de scan, met de bijbehorende tekst, waar jij dat wilt. Een scan die door een crash is onderbroken, wordt hersteld tot de laatst voltooide pagina.
 
 ##### Voorlezen
@@ -458,6 +459,7 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 ##### iOS en Android
 * Ga naar heeft een Tijd-modus voor audioboeken, met `Cmd+J` op een iPad-toetsenbord, en het afspeelscherm toont hoe ver je bent en hoe lang het boek loopt.
 * Elk boek onthoud zijn navigatie-eenheid.
+* Alles sluiten, in het menu Meer opties, sluit elk geopend document.
 * Bladwijzers en notities, via een knop in de bovenbalk van de lezer: houd deze ingedrukt, of gebruik de acties van de schermlezer, om een notitie toe te voegen of de Bladwijzers-lijst te openen. Dit zijn dezelfde bladwijzers die het bureaublad bijhoudt, dus ze gaan mee in `.paperback`-bestanden, en de sneltoetsen van het bureaublad werken met een toetsenbord.
 * Tikken op de voortgang onder de voorlezesbalk schakelt deze over naar die van het hoofdstuk: de naam, percentage en resterende woorden, of de tijdstippen in een audioboek.
 * De pagina-instellinginstelling voor PDF's die buiten volgorde worden gelezen, staat in Instellingen, en in het menu Meer opties voor één PDF- of XPS-document.
@@ -476,7 +478,6 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 #### Opgelost
 
 ##### Algemeen
-* Voorlezen met een SAPI 5-stem die in de Windows-codeerpagina werkt, zoals Mikropuhe, vervormde letters zoals ä en ö niet langer.
 * Leestekenshortcuts werken op elke toetsenborindeling, afgestemd op de plaats van de toets op een Amerikaans toetsenbord.
 * Paperback loopt niet langer vast wanneer een sneltoets met `Shift` en een leesteken Instellingen opent, wanneer een bestand dat niet kan worden gelezen via de opdrachtregel wordt geopend, of wanneer OCR-resultaten, een bestand uit een ander exemplaar, of de slaaptimer binnenkomen terwijl er een dialoogvenster open is.
 * Zeer diep geneste HTML- en XML-documenten veroorzaken niet langer crashes.
@@ -712,7 +713,7 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 ##### Navigatie
 * `Alt+Left` gaat nu terug naar waar je vandaan bent gesprongen, in plaats van naar een ouder moment.
 * Bladwijzergeluiden worden nu alleen afgespeeld als je over een bladwijzer beweegt, niet wanneer je op de regel belandt waar die zich bevindt.
-* Het sluiten van de inhoudsopgave, de elementenlijst en de Ga naar-dialogen voert je nu rechtstreeks naar de regel waar je belandt, in plaats van je door de schermlezer laten laten voorlezen van het venster.
+* Het sluiten van de inhoudsopgave, de elementenlijst en de Ga naar-dialogen voert je nu rechtstreeks naar de regel waar je belandt, in plaats van dat je het venster opnieuw door de schermlezer moet laten voorlezen.
 * Ga naar regel, Ga naar pagina en Ga naar percentage weigeren nu nummers buiten het document, in plaats van stil ergens anders heen te gaan.
 * NVDA snijdt de melding niet meer af wanneer een document geen pagina's heeft.
 * OK indrukken in de inhoudsopgave zonder te bewegen gaat nu naar de vermelding die al was geselecteerd.
@@ -756,7 +757,7 @@ Notitie: ik beschouw een openbare GitHub-sponsor als reden voor automatische opn
 
 De iOS- en Android-apps openen elk formaat dat de desktopversie ondersteunt en bevatten:
 
-* Voorlezen, met keuze van stem, snelheid en toonhoogte, een spraaksnelheidsregeling direct op de leesbalk, en een optionele pauze tussen alinea's.
+* Voorlezen, met keuze van stem, snelheid en toonhoogte; een spraaksnelheidsregeling direct op de leesbalk; en een optionele pauze tussen alinea's.
 * Afspelen van DAISY-, M4B- en MP3-audioboeken, die op de achtergrond en vanaf het vergrendelingsscherm doorgaan.
 * Navigatie via koppen, pagina's, links, tabellen, lijsten en meer vanaf de leesbalk, plus de inhoudsopgave en Zoeken.
 * Een slaaptimer, woordenaantal en documentexport, plus een uitspraakwoordenboek op iOS. Op iOS verloopt export via het deelmenu, zodat een boek naar een andere app of naar Bestanden kan gaan, in een ander formaat of precies zoals het is.
@@ -781,7 +782,7 @@ De iOS- en Android-apps openen elk formaat dat de desktopversie ondersteunt en b
 ### Versie 0.9.1
 * Bladwijzer- en notitiegeluiden worden nu afgespeeld op macOS.
 * DAISY-boeken spelen hun audio nu af op macOS, in plaats van deze in stilte te openen en te volgen.
-* Krullende aanhalingstekens, em-dashes en soortgelijke tekens verdwijnen niet meer uit RTF-documenten en voegen de omringende woorden niet langer samen.
+* Krullende aanhalingstekens, em-dashes en soortgelijke tekens verdwijnen niet meer uit RTF-documenten, waarbij de omringende woorden aan elkaar kwamen te zitten.
 * RTF-afbeeldingen lekken hun ruwe gegevens niet meer als vervormd tekst in het document.
 * Het submenu Recente documenten houdt verouderde vermeldingen niet langer aan totdat iets anders dit opnieuw opbouwt.
 * Toetsenbordsneltoetsen zijn terug in elke vertaling, dus de menu's van het Russisch hebben weer toetsenbordtoegang.
@@ -938,9 +939,9 @@ De iOS- en Android-apps openen elk formaat dat de desktopversie ondersteunt en b
 
 ### Version 0.8.5
 * Paginaondersteuning toegevoegd voor EPUB-boeken.
-* Ondersteuning toegevoegd voor versleutelde Microsoft Office-documenten. Momenteel worden klassiek Word, modern Word en modern Powerpoint ondersteund, met klassiek Powerpoint gepland voor de toekomst.
+* Ondersteuning toegevoegd voor versleutelde Microsoft Office-documenten. Momenteel worden klassiek Word, modern Word en modern PowerPoint ondersteund, met klassiek PowerPoint gepland voor de toekomst.
 * Ondersteuning toegevoegd voor klassieke Microsoft Word-documenten!
-* Ondersteuning toegevoegd voor klassieke Powerpoint-presentaties!
+* Ondersteuning toegevoegd voor klassieke PowerPoint-presentaties!
 * Ondersteuning toegevoegd voor MOBI- en AZW3-boeken!
 * Ondersteuning toegevoegd voor gemarkeerde PDF-bestanden!
 * Sneltoets Ctrl+Q toegevoegd om de applicatie af te sluiten.

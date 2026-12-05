@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fc484b48396b5aed; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,0271933f,9cb3862e,9cb7f76f,77b4e1b6,d3762a01,e9860ee8,e9ff4922); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
 
 # Paperback – Version 1.1
 
@@ -83,7 +83,7 @@ Paperback unterstützt die folgenden Formate und Dateitypen:
 
 ## Dokumente scannen
 
-Menü „Datei" > „Dokument scannen" scannt Papier mit deinem Scanner und öffnet es als Dokument, das du lesen, durchsuchen und exportieren kannst. Paperback nutzt die Scan-Unterstützung deines Systems: Windows Image Acquisition unter Windows, Image Capture auf macOS und SANE unter Linux. Netzwerk-Scanner, die mit der Scan-App deines Systems funktionieren, funktionieren auch hier, ohne zusätzliche Treiber. Es wird nie ein Scanner-Fenster angezeigt: Paperback kündigt stattdessen jeden Schritt an.
+Menü „Datei“ > „Dokument scannen“ scannt Papier mit deinem Scanner und öffnet es als Dokument, das du lesen, durchsuchen und exportieren kannst. Paperback nutzt die Scan-Unterstützung deines Systems: Windows Image Acquisition unter Windows, Image Capture auf macOS und SANE unter Linux. Netzwerk-Scanner, die mit der Scan-App deines Systems funktionieren, funktionieren auch hier, ohne zusätzliche Treiber. Es wird nie ein Scanner-Fenster angezeigt: Paperback kündigt stattdessen jeden Schritt an.
 
 ### Scanner auswählen
 
@@ -100,7 +100,7 @@ Paperback merkt sich diese Einstellungen für jeden Scanner separat.
 
 ### Scannen vom Flachbett
 
-Lege eine Seite mit der Vorderseite nach unten auf das Glas und wähle Scannen. Paperback scannt sie, liest sie mit Texterkennung, öffnet das Dokument und teilt dir die Seitennummer und die Anzahl der gefundenen Worte mit, zum Beispiel „Seite 1: 245 Worte." Für Sprachen ohne Leerzeichen zwischen Worten, wie Chinesisch, Japanisch oder Thai, zählt es stattdessen Zeichen. Lege dann die nächste Seite auf das Glas und drücke `Enter`, um sie zu scannen, oder drücke `Esc`, um zu beenden. Wenn du fertig bist, wirst du zum Dokument gebracht, auf der ersten Seite.
+Lege eine Seite mit der Vorderseite nach unten auf das Glas und wähle Scannen. Paperback scannt sie, liest sie mit Texterkennung, öffnet das Dokument und teilt dir die Seitennummer und die Anzahl der gefundenen Worte mit, zum Beispiel „Seite 1: 245 Worte.“ Für Sprachen ohne Leerzeichen zwischen Worten, wie Chinesisch, Japanisch oder Thai, zählt es stattdessen Zeichen. Lege dann die nächste Seite auf das Glas und drücke Enter, um sie zu scannen, oder drücke Escape, um zu beenden. Wenn du fertig bist, wirst du zum Dokument gebracht, auf der ersten Seite.
 
 ### Scannen aus dem Dokumenteneinzug
 
@@ -108,7 +108,7 @@ Lege die Seiten ein und wähle Scannen. Paperback scannt sie alle, kündigt die 
 
 Dokumenteneinzug, beide Seiten scannt die Vorder- und Rückseite jedes Blattes und behält beide.
 
-Wenn du „Leere Seiten überspringen" aktivierst, lässt Paperback die leeren Seiten oder Seiten aus, sodass ein einseitig bedruckter Stapel nur als seine bedruckten Seiten herauskommen und bei beiden Seiten, wie auch immer du ihn eingelegt hast. Eine Seite zählt als leer, wenn sie keine Tinte darauf hat oder wenn ihre einzige Tinte ein Durchschlag von der anderen Seite dünnen Papiers ist. Eine Seite mit Tinte, die die Texterkennung nicht lesen kann, etwa ein Foto, Handschrift, eine Zahlentabelle oder eine Sprache, für die die Texterkennung nicht eingerichtet ist, wird behalten und als ohne gefundenen Text vermerkt. Die Option ist standardmäßig deaktiviert, da eine Seite mit nur einer schwachen Unterschrift immer noch leer aussehen könnte. Wenn sie aktiviert ist, fasst Paperback am Ende zusammen, etwa „5 Blätter, 7 Seiten, 3 leere Seiten übersprungen." Wenn mehrere Seiten hintereinander Tinte haben, aber keinen lesbaren Text, erwähnt Paperback, dass die Sprache der Texterkennung möglicherweise nicht zum Dokument passt.
+Wenn du „Leere Seiten überspringen“ aktivierst, lässt Paperback die leeren Seiten oder Seitenseiten aus, sodass ein einseitig bedruckter Stapel nur mit seinen bedruckten Seiten herauskommt, und bei beidseitigem Scan ebenso, wie auch immer du ihn eingelegt hast. Eine Seite zählt als leer, wenn sie keine Tinte darauf hat oder wenn ihre einzige Tinte ein Durchschlag von der anderen Seite dünnen Papiers ist. Eine Seite mit Tinte, die die Texterkennung nicht lesen kann, etwa ein Foto, Handschrift, eine Zahlentabelle oder eine Sprache, für die die Texterkennung nicht eingerichtet ist, wird behalten und als ohne gefundenen Text vermerkt. Die Option ist standardmäßig deaktiviert, da eine Seite mit nur einer schwachen Unterschrift immer noch leer aussehen könnte. Wenn sie aktiviert ist, fasst Paperback am Ende zusammen, etwa „5 Blätter, 7 Seiten, 3 leere Seiten übersprungen.“ Wenn mehrere Seiten hintereinander Tinte haben, aber keinen lesbaren Text, erwähnt Paperback, dass die Sprache der Texterkennung möglicherweise nicht zum Dokument passt.
 
 Das Dokument öffnet sich, nachdem die erste Seite gelesen wurde, und später erscheinen darin weitere Seiten, während sie gelesen werden, sodass du sehen kannst, was bereits vorhanden ist, während der Rest gescannt wird. Während das Fenster „Scannen" offen ist, wird das Dokument etwa alle Sekunde aktualisiert; nachdem du es schließt, werden die noch gelesenen Seiten hinzugefügt, sobald sie alle fertig sind, sodass sich der Text unter deinem Cursor während des Lesens nicht ändert, und Paperback teilt dir dann die endgültige Seitenzahl mit. Bis dahin kannst du den Scan nicht speichern oder schließen, und das Beenden fragt nach, da die letzten Seiten verloren gingen.
 
@@ -291,11 +291,11 @@ Die iOS- und Android-Apps verwenden dasselbe Lesemodul wie die Desktop-Version, 
 
 ### Lesen und Hören
 
-Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Wechsle zwischen ihnen über das Menü „Weitere Optionen".
+Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Wechsle zwischen ihnen über das Menü „Weitere Optionen“.
 
 Hörbücher wie DAISY, M4B und MP3-Bücher spielen stattdessen ihre eigene Aufnahme ab.
 
-Im Vorlesen-Modus zeigt der Bildschirm, wie weit du im Buch vorangekommen bist. Tippe darauf, um stattdessen das Kapitel zu sehen: seinen Namen, wie weit du darin vorangekommen bist, und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig". In einem Hörbuch wird die Zeit angezeigt, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig". Tippe erneut darauf, um zur Gesamtansicht des Buches zurückzukehren.
+Im Vorlesen-Modus zeigt der Bildschirm, wie weit du im Buch vorangekommen bist. Tippe darauf, um stattdessen das Kapitel zu sehen: seinen Namen, wie weit du darin vorangekommen bist, und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig“. In einem Hörbuch wird die Zeit angezeigt, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig“. Tippe erneut darauf, um zur Gesamtansicht des Buches zurückzukehren.
 
 ### Die Leiste zum Lesen
 
@@ -305,7 +305,7 @@ Die Leiste am unteren Bildschirmrand hat von links nach rechts:
 * Schaltflächen für Zurück, Abspielen und Weiter. Zurück und Weiter bewegen sich um die Navigationseinheit.
 * Die Sprechgeschwindigkeit. Wische nach oben oder unten, um zu ändern, wie schnell Paperback vorliest.
 
-Du kannst auch nach oben oder unten auf die Abspielen-Schaltfläche wischen, um dich um die Navigationseinheit zu bewegen, ohne nach den Schaltflächen für Zurück und Weiter greifen zu müssen. Falls du nur das nutzt, nimmt die Einstellung „Schaltflächen ‚Zurück' und ‚Weiter' ausblenden" sie aus dem Weg deines Bildschirmlesers. Die Einstellung „Hochwischen bewegt vorwärts" bestimmt, in welche Richtung eine Wischgeste geht.
+Du kannst auch nach oben oder unten auf die Abspielen-Schaltfläche wischen, um dich um die Navigationseinheit zu bewegen, ohne nach den Schaltflächen für Zurück und Weiter greifen zu müssen. Falls du nur das nutzt, nimmt die Einstellung „Schaltflächen ‚Zurück‘ und ‚Weiter‘ ausblenden“ sie aus dem Weg deines Bildschirmlesers. Die Einstellung „Hochwischen bewegt vorwärts“ bestimmt, in welche Richtung eine Wischgeste geht.
 
 ### Lesezeichen und Notizen
 
@@ -323,7 +323,7 @@ Lesezeichen und Notizen sind dieselben, die der Desktop verwendet, daher wandern
 
 ### Weitere Optionen
 
-Das Menü „Weitere Optionen" enthält alles Übrige. Einige Einträge funktionieren auf jeder App etwas anders.
+Das Menü „Weitere Optionen“ enthält alles Übrige. Einige Einträge funktionieren auf jeder App etwas anders.
 
 * **In den TTS-Modus wechseln oder In den Textmodus wechseln:** wechselt zwischen dem Vorlesen-Modus und dem Textmodus, die oben beschrieben sind. Im Textmodus startet und pausiert ein Vorlesen-Eintrag das Vorlesen, ohne den Textmodus zu verlassen.
 * **Inhaltsverzeichnis:** die Kapitel des Buches, geöffnet beim aktuellen Kapitel. Wähle eines aus, um direkt dorthin zu gehen. Einträge mit Kapiteln darunter können mit den Aktionen des Bildschirmlesers ein- und ausgeklappt werden.
@@ -332,16 +332,16 @@ Das Menü „Weitere Optionen" enthält alles Übrige. Einige Einträge funktion
 * **Suchen:** gib ein, was du suchen möchtest, oder wähle eine frühere Suche aus dem Suchverlauf, und entscheide, ob Groß-/Kleinschreibung beachtet werden soll, nur ganze Wörter gefunden werden sollen oder ein regulärer Ausdruck verwendet werden soll. Vorheriges finden und Nächstes finden springen zu einer Übereinstimmung und sagen, wo sie gelandet ist, und Suchen bleibt offen, damit du weitermachen kannst. Im Vorlesen-Modus erscheint Suchen auch als Navigationseinheit in der Leseleiste, damit du die Übereinstimmungen von dort aus durchlaufen kannst. **Nach Suchergebnissen stoppen** in Einstellungen unter Sprachausgabe ist standardmäßig aktiviert und stoppt nach dem Vorlesen des Absatzes, der eine Übereinstimmung enthält. Deaktiviere es, um vom Suchergebnis aus weiterzulesen, während die Steuerelemente der Leseleiste zum Navigieren weiterhin Suchen verwenden.
 * **Gehe zu:** springe zu einer Zeile, einer Seite oder einem Prozentsatz durch das Dokument. Wähle mit dem Modus-Picker, was.
 * **Zuletzt geöffnete Dokumente:** jedes Dokument, das du geöffnet hast, jeweils als aktuell offen, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: Entfernen nimmt es aus der Liste, und Finden lässt dich ein Dokument finden, dessen Datei verschoben wurde. Zuletzt geöffnete Dokumente aufräumen leert die Liste, ohne Dokumente zu löschen.
+* **Alle schließen:** schließt jedes geöffnete Dokument.
 * **Wortanzahl:** die Anzahl der Wörter im Dokument.
 * **Dokumentinfo:** der Titel, der Autor, der Dateiname, wie weit du durch das Dokument gekommen bist, und die Anzahl der Wörter, Zeilen und Zeichen. Für ein Hörbuch zeigt es auch, wie viele Dateien es hat und, wenn Paperback es erkennen kann, wie lange sie insgesamt und im Durchschnitt laufen.
 * **Exportieren:** speichert das Dokument als reinen Text, HTML oder Markdown.
 * **Einschlaftimer:** stoppt das Vorlesen nach 5, 10, 15, 30, 45 oder 60 Minuten oder einer eigenen Zeit. Öffne es erneut, während es läuft, um zu sehen, wie lange noch bleibt, oder um es zu beenden.
 * **Hilfe:** öffnet diese Readme.
 * **Einstellungen:**
-    * **Sprachausgabe:** die Stimme, die Sprechgeschwindigkeit und die Tonhöhe, eine Schaltfläche „Beispiel abspielen", um sie zu hören, und die Pause zwischen Absätzen. Android lässt dich auch die Sprachausgabe-Engine wählen. Auf iOS ist dies auch der Ort, wo das Sprachwörterbuch ist: Regeln, die ändern, wie Wörter gesprochen werden, für jede Stimme oder nur für einige.
+    * **Sprachausgabe:** die Stimme, die Sprechgeschwindigkeit und die Tonhöhe, eine Schaltfläche „Beispiel abspielen“, um sie zu hören, und die Pause zwischen Absätzen. Android lässt dich auch die Sprachausgabe-Engine wählen. Auf iOS ist dies auch der Ort, wo das Sprachwörterbuch ist: Regeln, die ändern, wie Wörter gesprochen werden, für jede Stimme oder nur für einige.
     * **Lesbarkeit:** Textgröße, Zeilenabstand, Absatzabstand, Ausrichtung und hochkontrastiger Text. iOS hat auch eine helle und dunkle Darstellung.
-    * **Verhalten:** ob deine Dokumente erneut geöffnet werden sollen, wenn die App startet, in welche Richtung eine Wischgeste auf der Abspielen-Schaltfläche bewegt, und ob die Schaltflächen „Zurück" und „Weiter" ausgeblendet werden sollen. Android hat auch den In-App-Dateibrowser hier.
-</document>
+    * **Verhalten:** ob deine Dokumente erneut geöffnet werden sollen, wenn die App startet, in welche Richtung eine Wischgeste auf der Abspielen-Schaltfläche bewegt, und ob die Schaltflächen „Zurück“ und „Weiter“ ausgeblendet werden sollen. Android hat auch den In-App-Dateibrowser hier.
 
 ### Tastaturen und Headsets
 
@@ -409,7 +409,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 #### Hinzugefügt
 
 ##### Scannen
-* Datei > Dokument scannen scannt Papier aus einem Flachbettscanner oder Dokumenteneinzug, eine oder beide Seiten, über die Scanunterstützung des Systems, einschließlich Netzwerkscannern. Paperback sagt jeden Schritt an, liest jede Seite mit Texterkennung, wenn sie ankommt, dreht Seiten, die verkehrt herum oder seitwärts eingezogen wurden, und öffnet den Scan als ein Dokument, das du lesen, durchsuchen und exportieren kannst.
+* Menü „Datei" > Dokument scannen scannt Papier aus einem Flachbettscanner oder Dokumenteneinzug, eine oder beide Seiten, über die Scanunterstützung des Systems, einschließlich Netzwerkscannern. Paperback sagt jeden Schritt an, liest jede Seite mit Texterkennung, sobald sie ankommt, dreht Seiten, die verkehrt herum oder seitwärts eingezogen wurden, und öffnet den Scan als Dokument, das du lesen, durchsuchen und exportieren kannst.
 * Erneut scannen ersetzt eine Seite, die schlecht herauskam, leere Seiten können aus doppelseitigen Scans weggelassen werden, und Scan speichern unter bewahrt den Scan mit seinem Text dort auf, wo du es wählst. Ein Scan, der durch einen Absturz unterbrochen wurde, wird bis zu seiner letzten vollständigen Seite wiederhergestellt.
 
 ##### Vorlesen
@@ -459,6 +459,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 ##### iOS und Android
 * Menü „Gehe zu" hat einen Zeitmodus für Hörbücher, mit `Cmd+J` auf einer iPad-Tastatur, und der Wiedergabebildschirm zeigt an, wie weit du fortgeschritten bist und wie lange das Buch dauert.
 * Jedes Buch merkt sich seine Navigationseinheit.
+* Alle schließen im Menü „Weitere Optionen" schließt jedes geöffnete Dokument.
 * Lesezeichen und Notizen über eine Schaltfläche in der oberen Leiste des Readers: Halten, oder nutze die Aktionen des Bildschirmlesers, um eine Notiz hinzuzufügen oder die Lesezeichen-Liste zu öffnen. Es sind dieselben Lesezeichen, die der Desktop speichert, sodass sie in `.paperback`-Dateien mitgenommen werden, und die Tastenkombinationen des Desktops funktionieren mit einer Tastatur.
 * Tippen auf den Fortschritt unter der Vorlesen-Leiste wechselt ihn zu dem des Kapitels: dessen Name, Prozentsatz und verbleibende Worte, oder dessen Zeiten in einem Hörbuch.
 * Die Seitenlayout-Einstellung für PDFs, die außer der Reihe gelesen werden, befindet sich in den Einstellungen und im Menü „Weitere Optionen" für ein PDF- oder XPS-Dokument.
@@ -477,7 +478,6 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 #### Behoben
 
 ##### Allgemein
-* Vorlesen mit einer SAPI-5-Stimme, die in der Windows-Codepage funktioniert, z. B. Mikropuhe, entstellt Buchstaben wie ä und ö nicht mehr.
 * Tastenkombinationen für Satzzeichen funktionieren auf jedem Tastaturlayout, erkannt nach der Position der Taste auf einer US-Tastatur.
 * Paperback hängt nicht mehr, wenn eine Tastenkombination mit `Shift` und Satzzeichen die Einstellungen öffnet, wenn eine Datei, die nicht gelesen werden kann, von der Befehlszeile aus geöffnet wird, oder wenn Texterkennung-Ergebnisse, eine Datei aus einer anderen Kopie oder der Schlaf-Timer ankommen, während ein Dialog offen ist.
 * Sehr tief verschachtelte HTML- und XML-Dokumente führen nicht mehr zu Abstürzen.
@@ -713,11 +713,11 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 ##### Navigation
 * `Alt+Left` geht nun zurück zu der Stelle, von der du gesprungen bist, statt zu einer älteren Position.
 * Lesezeichen-Töne erklingen nun nur noch, wenn du dich über ein Lesezeichen bewegst, nicht wenn du auf der Zeile landest, auf der es sich befindet.
-* Das Schließen des Inhaltsverzeichnisses, der Elementeliste und der Gehe-Dialoge führt dich nun direkt zur Zeile, auf der du landest, statt dich den Bildschirmleser das Fenster erneut vorlesen zu lassen.
-* „Gehe zu Zeile", „Gehe zu Seite" und „Gehe zu Prozent" lehnen nun Zahlen außerhalb des Dokuments ab, statt stillschweigend woanders hin zu gehen.
+* Das Schließen des Inhaltsverzeichnisses, der Elementliste und der Gehe-zu-Dialoge führt dich nun direkt zur Zeile, auf der du landest, statt dich den Bildschirmleser das Fenster erneut vorlesen zu lassen.
+* Gehe zu Zeile, Gehe zu Seite und Gehe zu Prozent lehnen nun Zahlen außerhalb des Dokuments ab, statt stillschweigend woanders hin zu gehen.
 * NVDA kürzt die Ankündigung nicht mehr ab, wenn ein Dokument keine Seiten hat.
 * Das Drücken von OK im Inhaltsverzeichnis ohne Bewegung geht nun zum Eintrag, der bereits ausgewählt war.
-* Das Inhaltsverzeichnis, die Elementeliste und die Lesezeichen-Liste lagern oder frieren nicht mehr bei Büchern mit tausenden Einträgen.
+* Das Inhaltsverzeichnis, die Elementliste und die Lesezeichen-Liste ruckeln oder frieren bei Büchern mit tausenden Einträgen nicht mehr ein.
 * Pfeiltasten nach oben und unten merken sich nun ihre Spalte pro Dokument, statt sie beizubehalten, wenn du die Reiter wechselst.
 
 ##### Audio Books
@@ -757,9 +757,9 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 
 Die iOS- und Android-Apps öffnen jedes Format, das auch die Desktop-Version öffnet, und bieten:
 
-* Vorlesen mit wählbarer Stimme, Geschwindigkeit und Tonhöhe, ein Geschwindigkeitsregler direkt in der Leiste zum Lesen und eine optionale Absatzpause.
-* Wiedergabe von DAISY-, M4B- und MP3-Hörbüchern, die im Hintergrund und vom Sperrbildschirm aus weitergehen.
-* Navigation nach Überschriften, Seiten, Links, Tabellen, Listen und mehr über die Leiste zum Lesen, plus Inhaltsverzeichnis und Suchen.
+* Vorlesen mit wählbarer Stimme, Geschwindigkeit und Tonhöhe, ein Geschwindigkeitsregler direkt in der Leseleiste und eine optionale Pause zwischen Absätzen.
+* Wiedergabe von DAISY-, M4B- und MP3-Hörbüchern, die im Hintergrund und vom Sperrbildschirm aus weiterläuft.
+* Navigation nach Überschriften, Seiten, Links, Tabellen, Listen und mehr über die Leseleiste, plus Inhaltsverzeichnis und Suchen.
 * Ein Schlaf-Timer, Wortanzahl und Dokumentexport, plus ein Sprach-Wörterbuch auf iOS. Auf iOS erfolgt der Export über das Freigabe-Menü, sodass ein Buch in eine andere App oder zu Dateien gehen kann, in einem anderen Format oder genau wie es ist.
 * Textgröße, Abstände und Optionen für kontrastreichen Text.
 * Tastenkombinationen, die der Desktop-Version entsprechen.
@@ -782,7 +782,7 @@ Die iOS- und Android-Apps öffnen jedes Format, das auch die Desktop-Version öf
 ### Version 0.9.1
 * Lesezeichen- und Notiztöne spielen jetzt unter macOS ab.
 * DAISY-Bücher spielen ihre Audiodaten jetzt unter macOS ab, statt sie zu öffnen und ihre Zeitleiste lautlos zu verfolgen.
-* Curly Quotes, Gedankenstriche und ähnliche Zeichen, die aus RTF-Dokumenten verschwunden sind und die umgebenden Wörter zusammenlaufen ließen, wurden behoben.
+* Behoben: Typografische Anführungszeichen, Gedankenstriche und ähnliche Zeichen verschwanden aus RTF-Dokumenten und ließen die umgebenden Wörter zusammenlaufen.
 * RTF-Bilder, die ihre Rohdaten als verschlüsselte Zeichen in das Dokument einbanden, wurden behoben.
 * Das Untermenü „Zuletzt geöffnete Dokumente", das veraltete Einträge behielt, bis etwas anderes es neu erstellte, wurde behoben.
 * Tastenkombinationen sind in jeder Übersetzung zurück, daher hat Russisch wieder Tastaturzugriff auf Menüs.
@@ -939,9 +939,9 @@ Die iOS- und Android-Apps öffnen jedes Format, das auch die Desktop-Version öf
 
 ### Version 0.8.5
 * Seitenunterstützung für EPUB-Bücher hinzugefügt.
-* Unterstützung für verschlüsselte Microsoft Office-Dokumente hinzugefügt. Derzeit werden Legacy Word, modernes Word und modernes Powerpoint unterstützt, Legacy Powerpoint ist für die Zukunft geplant.
+* Unterstützung für verschlüsselte Microsoft-Office-Dokumente hinzugefügt. Derzeit werden ältere Word-Dokumente, moderne Word-Dokumente und moderne PowerPoint-Dokumente unterstützt, ältere PowerPoint-Dokumente sind für die Zukunft geplant.
 * Unterstützung für Legacy Microsoft Word-Dokumente hinzugefügt!
-* Unterstützung für Legacy Powerpoint-Präsentationen hinzugefügt!
+* Unterstützung für ältere PowerPoint-Präsentationen hinzugefügt!
 * Unterstützung für MOBI- und AZW3-Bücher hinzugefügt!
 * Unterstützung für getaggte PDF-Dateien hinzugefügt!
 * `Ctrl+Q`-Tastenkombination zum Beenden der App hinzugefügt.

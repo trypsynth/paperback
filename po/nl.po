@@ -211,7 +211,7 @@ msgstr "Geen OCR-taal geïnstalleerd. Installeer een Tesseract-taalpakket via je
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 #, fuzzy
 msgid "Flatbed"
-msgstr "Vlakbed"
+msgstr "Flatbed"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
 #, fuzzy
@@ -245,59 +245,59 @@ msgstr[1] "Pagina %d: %d woorden."
 #. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
 #, fuzzy
 msgid "Page %d was upside down; corrected."
-msgstr "Pagina %d stond ondersteboven; gecorrigeerd."
+msgstr "Pagina %d lag ondersteboven; gecorrigeerd."
 
 #. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
 #, fuzzy
 msgid "Page %d was sideways; corrected."
-msgstr "Pagina %d stond schuin; gecorrigeerd."
+msgstr "Pagina %d lag zijwaarts; gecorrigeerd."
 
 #. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
 #, fuzzy
 msgid "Some text touches the edge, so the page might not be lined up."
-msgstr "Enige tekst raakt de rand, dus de pagina is mogelijk niet recht."
+msgstr "Er raakt tekst aan de rand, dus de pagina ligt mogelijk scheef."
 
 #. TRANSLATORS: Said after a scanned page on which only a few words were found
 #, fuzzy
 msgid "Only a little text was found, so the page might not be lined up."
-msgstr "Slechts weinig tekst is gevonden, dus de pagina is mogelijk niet recht."
+msgstr "Er is maar weinig tekst gevonden, dus de pagina ligt mogelijk scheef."
 
 #, fuzzy
 msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "Om deze opnieuw in te scannen, zet je deze recht en kies je Opnieuw scannen. Anders druk je op Enter om naar de volgende pagina te gaan."
+msgstr "Leg de pagina recht en kies Opnieuw scannen om opnieuw te scannen. Druk anders op Enter om door te gaan naar de volgende pagina."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
 msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "Pagina %d ziet er blanco uit. Staat deze ondersteboven, keer deze om en kies Opnieuw scannen. Kies anders Overslaan om deze uit te laten."
+msgstr "Pagina %d lijkt leeg. Als de pagina met de bedrukte kant naar beneden ligt, draai je hem om en kies je Opnieuw scannen. Kies anders Overslaan om de pagina weg te laten."
 
 #. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
 #, fuzzy
 msgid "It looks blank; it might be face down."
-msgstr "Deze ziet er blanco uit; deze staat mogelijk ondersteboven."
+msgstr "De pagina lijkt leeg; hij ligt mogelijk met de bedrukte kant naar beneden."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
 #, fuzzy
 msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
-msgstr "Alle pagina's waren blanco. De pagina's staan mogelijk ondersteboven. Keer de stapel om en scan opnieuw."
+msgstr "Alle pagina's waren leeg. De pagina's liggen mogelijk met de bedrukte kant naar beneden. Draai de stapel om en scan opnieuw."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 #, fuzzy
 msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "Leg de volgende pagina op het glas en druk op Enter om in te scannen, of druk op Escape om af te sluiten."
+msgstr "Leg de volgende pagina op het glas en druk op Enter om te scannen, of druk op Escape om te stoppen."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 #, fuzzy
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
-msgstr[0] "Gescand: %d pagina."
-msgstr[1] "Gescand: %d pagina's."
+msgstr[0] "%d pagina gescand."
+msgstr[1] "%d pagina's gescand."
 
 #, fuzzy
 msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
 msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
-msgstr[0] "%d blanco pagina overgeslagen. Deze lag misschien ondersteboven; draai hem om en kies Meer scannen om het opnieuw te proberen."
-msgstr[1] "%d blanco pagina's overgeslagen. Deze lagen misschien ondersteboven; draai ze om en kies Meer scannen om het opnieuw te proberen."
+msgstr[0] "%d lege pagina weggelaten. Misschien lag hij met de voorkant naar beneden; draai hem om en kies Meer scannen om hem opnieuw te scannen."
+msgstr[1] "%d lege pagina's weggelaten. Misschien lagen ze met de voorkant naar beneden; draai ze om en kies Meer scannen om ze opnieuw te scannen."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 #, fuzzy
@@ -316,8 +316,8 @@ msgstr[1] "%d pagina's"
 #, fuzzy
 msgid "%d blank side skipped"
 msgid_plural "%d blank sides skipped"
-msgstr[0] "%d blanco zijde overgeslagen"
-msgstr[1] "%d blanco zijden overgeslagen"
+msgstr[0] "%d lege zijde overgeslagen"
+msgstr[1] "%d lege zijden overgeslagen"
 
 #. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
 #, fuzzy
@@ -327,12 +327,12 @@ msgstr "{}, {}, {}."
 #. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
 #, fuzzy
 msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr "Laad meer documenten en druk op Enter om in te scannen. Druk op Escape om af te sluiten."
+msgstr "Plaats meer pagina's en druk op Enter om verder te scannen. Druk op Escape om te stoppen."
 
 #. TRANSLATORS: Said when a scan starts
 #, fuzzy
 msgid "Scanning."
-msgstr "Bezig met scannen."
+msgstr "Scannen."
 
 #. TRANSLATORS: Shown while Paperback asks the system which scanners there are
 #, fuzzy
@@ -341,17 +341,17 @@ msgstr "Scanners zoeken..."
 
 #, fuzzy
 msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
-msgstr "Geen scanners gevonden. Controleer of de scanner is ingeschakeld en verbonden, en of de eigen scannapp van het systeem deze kan zien, en probeer het opnieuw."
+msgstr "Geen scanners gevonden. Controleer of de scanner aanstaat en is aangesloten en of de scanapp van het systeem de scanner ziet. Probeer het daarna opnieuw."
 
 #. TRANSLATORS: Said when the reader stops a scan
 #, fuzzy
 msgid "Scan stopped."
-msgstr "Scan gestopt."
+msgstr "Scannen gestopt."
 
 #. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
 #, fuzzy
 msgid "A scan is already running."
-msgstr "Een scan wordt al uitgevoerd."
+msgstr "Er loopt al een scan."
 
 #. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
 #, fuzzy
@@ -360,7 +360,7 @@ msgstr "De scan is gestopt: %s"
 
 #, fuzzy
 msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
-msgstr "Voor scannen is SANE nodig. Installeer het pakket sane-utils en sane-airscan voor netwerkcanners uit je pakketbeheerder."
+msgstr "Voor scannen is SANE nodig. Installeer het pakket sane-utils, en sane-airscan voor netwerkscanners, via je pakketbeheerder."
 
 #. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
 #, fuzzy
@@ -372,27 +372,27 @@ msgstr[1] "Gescand document, %d pagina's."
 #. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
 #, fuzzy
 msgid "Finishing the scan. Paperback will say when the document is complete."
-msgstr "Scan afronden. Paperback meldt wanneer het document klaar is."
+msgstr "Scan afronden. Paperback meldt wanneer het document compleet is."
 
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
 #, fuzzy
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "Deze scan wordt nog gelezen. Sla op of sluit deze zodra Paperback meldt dat het document klaar is."
+msgstr "Deze scan wordt nog gelezen. Sla hem op of sluit hem zodra Paperback meldt dat het document compleet is."
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 #, fuzzy
 msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
-msgstr "Een scan wordt nog gelezen. Toch afsluiten? Pagina's die al zijn toegevoegd, blijven; pagina's die nog niet zijn gelezen, gaan verloren."
+msgstr "Er wordt nog een scan gelezen. Toch afsluiten? Pagina's die al zijn toegevoegd blijven behouden; pagina's die nog niet zijn gelezen gaan verloren."
 
 #. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
 #, fuzzy
 msgid "Stop scanning? The pages scanned so far are kept."
-msgstr "Scannen stoppen? De pagina's die tot nu toe zijn gescand, blijven."
+msgstr "Scannen stoppen? De pagina's die tot nu toe zijn gescand blijven behouden."
 
 #. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
 #, fuzzy
 msgid "Page %d could not be saved: %s."
-msgstr "Pagina %d kon niet worden opgeslagen: %s."
+msgstr "Kan pagina %d niet opslaan: %s."
 
 #, fuzzy
 msgid "Scanning stopped. The %d page before it is safe."
@@ -403,31 +403,31 @@ msgstr[1] "Scannen gestopt. De %d pagina's daarvoor zijn veilig."
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 #, fuzzy
 msgid "A scanned page could not be read and was left out."
-msgstr "Een gescande pagina kon niet worden gelezen en is uit gelaten."
+msgstr "Kan een gescande pagina niet lezen; de pagina is weggelaten."
 
 #. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
 #, fuzzy
 msgid "%d page so far."
 msgid_plural "%d pages so far."
-msgstr[0] "%d pagina tot nu toe."
-msgstr[1] "%d pagina's tot nu toe."
+msgstr[0] "Tot nu toe %d pagina."
+msgstr[1] "Tot nu toe %d pagina's."
 
 #. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
 #, fuzzy
 msgid "%d more page had a note."
 msgid_plural "%d more pages had a note."
-msgstr[0] "%d extra pagina had een notitie."
-msgstr[1] "%d extra pagina's hadden een notitie."
+msgstr[0] "Nog %d pagina had een opmerking."
+msgstr[1] "Nog %d pagina's hadden een opmerking."
 
 #. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
 #, fuzzy
 msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
-msgstr "Verschillende pagina's achter elkaar hadden geen tekst die kon worden gelezen. De OCR-taal komt mogelijk niet overeen met het document."
+msgstr "Meerdere pagina's achter elkaar hadden geen leesbare tekst. De OCR-taal komt mogelijk niet overeen met het document."
 
 #. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
 #, fuzzy
 msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
-msgstr "Deze map is waar Paperback scans in voorbereiding bewaart. Kies een andere map."
+msgstr "in die map bewaart Paperback scans die nog bezig zijn. Kies een andere map."
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
@@ -624,22 +624,22 @@ msgstr "Documenten openen via weblinks"
 #. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
 #, fuzzy
 msgid "&Scan Document..."
-msgstr "&Document scannen..."
+msgstr "Document &scannen..."
 
 #. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
 #, fuzzy
 msgid "Scan pages from a scanner and read them"
-msgstr "Pagina's van een scanner scannen en lezen"
+msgstr "Pagina's scannen met een scanner en lezen"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 #, fuzzy
 msgid "Sa&ve Scan As..."
-msgstr "Gescande &scan opslaan als..."
+msgstr "Scan opsla&an als..."
 
 #. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
 #, fuzzy
 msgid "Save the scanned document to keep it"
-msgstr "Het gescande document opslaan om het te behouden"
+msgstr "Het gescande document opslaan om het te bewaren"
 
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
@@ -2110,12 +2110,12 @@ msgstr "Sc&anner:"
 #. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
 #, fuzzy
 msgid "%s (not responding)"
-msgstr "%s (geen respons)"
+msgstr "%s (reageert niet)"
 
 #. TRANSLATORS: Label for the choice of where the scanner takes the paper from
 #, fuzzy
 msgid "So&urce:"
-msgstr "Bro&n:"
+msgstr "B&ron:"
 
 #. TRANSLATORS: Label for the choice between scanning in grayscale or in color
 #, fuzzy
@@ -2125,7 +2125,7 @@ msgstr "K&leur:"
 #. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
 #, fuzzy
 msgid "Grayscale"
-msgstr "Grijstinten"
+msgstr "Grijswaarden"
 
 #. TRANSLATORS: A choice in the Scan Document dialog: scan in color
 #, fuzzy
@@ -2145,7 +2145,7 @@ msgstr "%d DPI"
 #. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
 #, fuzzy
 msgid "S&kip blank pages"
-msgstr "Bl&anco pagina's overslaan"
+msgstr "Lege pagina's o&verslaan"
 
 #. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
 #, fuzzy
@@ -2160,7 +2160,7 @@ msgstr "&Scannen"
 #. TRANSLATORS: Title of the window that stays open while pages are scanned
 #, fuzzy
 msgid "Scanning"
-msgstr "Bezig met scannen"
+msgstr "Scannen"
 
 #. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
 #, fuzzy
@@ -2170,7 +2170,7 @@ msgstr "&Meer scannen"
 #. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
 #, fuzzy
 msgid "Scan &Next Page"
-msgstr "Volgende &pagina scannen"
+msgstr "&Volgende pagina scannen"
 
 #. TRANSLATORS: Button in the Scanning window that scans the last page again
 #, fuzzy
@@ -2199,7 +2199,7 @@ msgstr "Scan opslaan"
 
 #, fuzzy
 msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
-msgstr "%s is niet opgeslagen. Opslaan voordat je sluit? Ga je niet akkoord, dan gaat de scan verloren."
+msgstr "%s is niet opgeslagen. Opslaan voordat je sluit? Anders wordt de scan verwijderd."
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
 #, fuzzy
@@ -2219,7 +2219,7 @@ msgstr "Scan opslaan als"
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
 #, fuzzy
 msgid "Comic book archives (*.cbz)|*.cbz"
-msgstr "Comicarchief-bestanden (*.cbz)|*.cbz"
+msgstr "Comicarchieven (*.cbz)|*.cbz"
 
 #. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
 #, fuzzy
@@ -2234,25 +2234,25 @@ msgstr "Niet-opgeslagen scans"
 #, fuzzy
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
-msgstr[0] "Paperback heeft %d onopgeslagen scan van vorige keer gevonden."
-msgstr[1] "Paperback heeft %d onopgeslagen scans van vorige keer gevonden."
+msgstr[0] "Paperback heeft %d niet-opgeslagen scan van de vorige keer gevonden."
+msgstr[1] "Paperback heeft %d niet-opgeslagen scans van de vorige keer gevonden."
 
 #, fuzzy
 msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
 msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
-msgstr[0] "%d ervan is onderbroken toen Paperback onverwacht sloot, en de volledige pagina's zijn hersteld."
-msgstr[1] "%d ervan waren onderbroken toen Paperback onverwacht sloot, en de volledige pagina's zijn hersteld."
+msgstr[0] "%d daarvan is afgebroken toen Paperback onverwacht sloot. De complete pagina's zijn hersteld."
+msgstr[1] "%d daarvan zijn afgebroken toen Paperback onverwacht sloot. De complete pagina's zijn hersteld."
 
 #, fuzzy
 msgid "%d of them could not be opened just now; it is kept as it is."
 msgid_plural "%d of them could not be opened just now; they are kept as they are."
-msgstr[0] "%d ervan kon zojuist niet worden geopend; het blijft zoals het is."
-msgstr[1] "%d ervan konden zojuist niet worden geopend; ze blijven zoals ze zijn."
+msgstr[0] "%d daarvan kon zojuist niet worden geopend; die blijft zoals hij is."
+msgstr[1] "%d daarvan konden zojuist niet worden geopend; ze blijven zoals ze zijn."
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 #, fuzzy
 msgid "Open them now? Keep for Later asks again next time."
-msgstr "Deze nu openen? Met 'Voor later bewaren' wordt opnieuw gevraagd volgende keer."
+msgstr "Nu openen? Met Later bewaren word je de volgende keer opnieuw gevraagd."
 
 #. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
 #, fuzzy
@@ -2262,13 +2262,13 @@ msgstr "&Verwijderen..."
 #. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
 #, fuzzy
 msgid "&Keep for Later"
-msgstr "&Voor later bewaren"
+msgstr "&Later bewaren"
 
 #, fuzzy
 msgid "Delete %d unsaved scan? This can't be undone."
 msgid_plural "Delete %d unsaved scans? This can't be undone."
-msgstr[0] "Wil je %d onopgeslagen scan verwijderen? Dit kan niet ongedaan worden gemaakt."
-msgstr[1] "Wil je %d onopgeslagen scans verwijderen? Dit kan niet ongedaan worden gemaakt."
+msgstr[0] "%d niet-opgeslagen scan verwijderen? Dit kan niet ongedaan worden gemaakt."
+msgstr[1] "%d niet-opgeslagen scans verwijderen? Dit kan niet ongedaan worden gemaakt."
 
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 msgid "My Scribe Documents"
@@ -2400,7 +2400,7 @@ msgstr "Wachtwoord is vereist."
 #. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
 #, fuzzy
 msgid "The scan could not be saved: %s"
-msgstr "Scan kan niet worden opgeslagen: %s"
+msgstr "Kan de scan niet opslaan: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3466,16 +3466,16 @@ msgstr "Opgeslagen als %s."
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 #, fuzzy
 msgid "Recovering scans that were cut short..."
-msgstr "Scans die zijn afgebroken worden hersteld..."
+msgstr "Afgebroken scans herstellen..."
 
 #, fuzzy
 msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
-msgstr "%s is afgebroken toen Paperback onverwacht sloot; de volledige pagina's zijn hersteld."
+msgstr "%s is afgebroken toen Paperback werd gesloten; de volledige pagina's zijn hersteld."
 
 #. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
 #, fuzzy
 msgid "%s could not be opened just now. It has been kept."
-msgstr "%s kan nu niet worden geopend. Het is bewaard gebleven."
+msgstr "Kan %s nu niet openen. Het document is bewaard."
 
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 msgid "Convert with Scribe"

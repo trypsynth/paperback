@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fc484b48396b5aed; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,0271933f,9cb3862e,9cb7f76f,77b4e1b6,d3762a01,e9860ee8,e9ff4922); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
 
 # Paperback - versão 1.1
 
@@ -83,7 +83,7 @@ Paperback suporta os seguintes formatos e extensões:
 
 ## Digitalizando documentos
 
-Arquivo > Digitalizar Documento digitaliza papel com seu scanner e o abre como um documento que você pode ler, procurar e exportar. O Paperback usa o suporte de digitalização do seu sistema: Windows Image Acquisition no Windows, Image Capture no macOS e SANE no Linux. Scanners de rede que funcionam com o aplicativo de digitalização do seu sistema também funcionam aqui, sem drivers extras. Nenhuma janela de scanner jamais aparece: o Paperback fala cada etapa em vez disso.
+Arquivo > Digitalizar documento digitaliza papel com seu scanner e o abre como um documento que você pode ler, procurar e exportar. O Paperback usa o suporte de digitalização do seu sistema: Windows Image Acquisition no Windows, Image Capture no macOS e SANE no Linux. Scanners de rede que funcionam com o aplicativo de digitalização do seu sistema também funcionam aqui, sem drivers extras. Nenhuma janela de scanner aparece: o Paperback fala cada etapa em vez disso.
 
 ### Escolhendo um scanner
 
@@ -100,7 +100,7 @@ Paperback lembra dessas configurações para cada scanner separadamente.
 
 ### Digitalizando da plataforma
 
-Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback a digitaliza, lê com OCR, abre o documento e informa o número da página e quantas palavras encontrou, por exemplo "Página 1: 245 palavras." Para idiomas escritos sem espaços entre palavras, como chinês, japonês ou tailandês, ele conta caracteres em vez disso. Coloque a próxima página no vidro e pressione Enter para digitalizá-la, ou pressione Escape para terminar. Quando terminar, você será levado ao documento, na primeira página.
+Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback a digitaliza, lê com OCR, abre o documento e informa o número da página e quantas palavras encontrou, por exemplo "Página 1: 245 palavras." Para idiomas escritos sem espaços entre palavras, como chinês, japonês ou tailandês, ele conta caracteres em vez disso. Em seguida, coloque a próxima página no vidro e pressione Enter para digitalizá-la, ou pressione Escape para terminar. Quando terminar, você será levado ao documento, na primeira página.
 
 ### Digitalização pela alimentação de documentos
 
@@ -108,7 +108,7 @@ Carregue as páginas e escolha Digitalizar. O Paperback digitaliza todas elas, a
 
 Alimentação de documentos, ambos os lados, digitaliza a frente e o verso de cada folha e mantém ambos.
 
-Se você marcar Pular páginas em branco, o Paperback deixa de fora as páginas ou lados vazios, para que uma pilha impressa em um lado saia apenas com suas páginas impressas e, com ambos os lados, de qualquer forma que você a tenha carregado. Uma página conta como vazia se não tiver tinta nela, ou se sua única tinta for show-through do outro lado do papel fino. Uma página com tinta que o OCR não consegue ler, como uma foto, escrita à mão, uma tabela de figuras ou um idioma para o qual o OCR não está configurado, é mantida e anotada como não tendo texto encontrado. A opção está desativada por padrão, já que uma página com apenas uma assinatura fraca ainda pode parecer vazia. Com ela ativada, no final o Paperback resume, por exemplo, "5 folhas, 7 páginas, 3 lados vazios pulados." Se várias páginas seguidas tiverem tinta mas nenhum texto legível, o Paperback menciona que o idioma do OCR pode não corresponder ao documento.
+Se você marcar Ignorar páginas em branco, o Paperback deixa de fora as páginas ou lados vazios, para que uma pilha impressa em um lado saia apenas com suas páginas impressas e, com ambos os lados, de qualquer forma que você a tenha carregado. Uma página conta como vazia se não tiver tinta nela, ou se sua única tinta for a que transparece do outro lado do papel fino. Uma página com tinta que o OCR não consegue ler, como uma foto, escrita à mão, uma tabela de figuras ou um idioma para o qual o OCR não está configurado, é mantida e anotada como não tendo texto encontrado. A opção está desativada por padrão, já que uma página com apenas uma assinatura fraca ainda pode parecer vazia. Com ela ativada, no final o Paperback resume, por exemplo, "5 folhas, 7 páginas, 3 lados vazios ignorados." Se várias páginas seguidas tiverem tinta mas nenhum texto legível, o Paperback menciona que o idioma do OCR pode não corresponder ao documento.
 
 O documento abre após a primeira página ter sido lida, e as páginas posteriores aparecem nele conforme são lidas, para que você possa ver o que está lá enquanto o resto é digitalizado. Enquanto a janela Digitalizando está aberta, o documento se atualiza a cada segundo mais ou menos; depois que você a fecha, as páginas ainda sendo lidas são adicionadas assim que estiverem todas prontas, para que o texto sob seu cursor não mude enquanto você lê, e o Paperback informa a contagem final de páginas. Até esse ponto você não pode salvar ou fechar a digitalização, e sair pergunta primeiro, já que as últimas páginas seriam perdidas.
 
@@ -230,7 +230,7 @@ Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado do
 ### Menu Áudio
 
 * `Ctrl+Space` (macOS: `Control+Space`, ou seja, a tecla Control física, já que Cmd+Space abre o Spotlight): Reproduzir/pausar narração de áudio.
-* `Ctrl+J`: Ir para um tempo na gravação. Digite como `1:23:45`, `23:45` ou `45` segundos, ou coloque `+` ou `-` na frente para se mover de onde você está, por exemplo `+5:00`. A caixa de diálogo mostra o quanto você já ouviu e quanto tempo o livro tem.
+* `Ctrl+J`: Ir para um tempo na gravação. Digite-o como `1:23:45`, `23:45` ou `45` segundos, ou coloque `+` ou `-` na frente para se mover a partir de onde você está, por exemplo `+5:00`. O diálogo mostra o quanto você já ouviu e quanto tempo o livro tem.
 * `Shift+=`: Diga o quanto você já ouviu deste capítulo e quanto falta, por exemplo "Capítulo 3, 4:10 de 12:00, 7:50 restantes". Em um livro sem áudio gravado, a porcentagem do capítulo e as palavras restantes nele, por exemplo "Capítulo 3, 42%, 1850 palavras restantes".
 * `'`: Avançar a narração de áudio.
 * `;`: Retroceder a narração de áudio.
@@ -266,7 +266,7 @@ Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado do
 * `Enter` ou `Space` no texto do documento: Seguir um link ou abrir uma exibição de tabela ou fórmula no cursor.
 * `Enter` em uma página PDF digitalizada: Reconhecer a página com OCR.
 * `Enter` em uma imagem que não é um link: Mostrar o texto reconhecido na imagem, em uma exibição que `Escape` fecha. A imagem em si é deixada intacta, e o texto do documento não é alterado.
-* `Shift+F10` ou a tecla Menu/Aplicação no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou história em quadrinhos, também oferece salvar a imagem em um arquivo e no Windows e macOS ler o texto nela, que é como ler uma imagem que também é um link.
+* `Shift+F10` ou a tecla Menu/Aplicativo no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou livro de quadrinhos, também oferece salvar a imagem em um arquivo e, no Windows e no macOS, ler o texto nela, que é como ler uma imagem que também é um link.
 
 ## Scribe para Documentos
 
@@ -332,6 +332,7 @@ O menu Mais opções é onde tudo mais fica. Alguns itens funcionam um pouco dif
 * **Localizar:** digite o que procurar, ou escolha uma pesquisa anterior do Histórico de pesquisas, e escolha se quer corresponder maiúsculas e minúsculas, corresponder apenas palavras inteiras ou usar uma expressão regular. Localizar Anterior e Localizar Próxima pulam para uma correspondência e dizem onde ela chegou, e Localizar fica aberto para você continuar. No modo de leitura em voz alta, Localizar também aparece como uma unidade de navegação na barra de leitura, para que você possa avançar pelas correspondências de lá também. **Stop reading after search matches** em Configurações em Síntese de Fala está ativada por padrão e para após ler o parágrafo contendo uma correspondência. Desative para continuar lendo a partir da correspondência enquanto os controles anterior e próximo da barra de leitura ainda navegam por Localizar.
 * **Ir para:** pule para uma linha, uma página ou uma porcentagem através do documento. Escolha qual com o seletor Mode.
 * **Documentos Recentes:** todos os documentos que você abriu, cada um marcado como aberto, fechado ou arquivo faltando. Cada um tem duas ações do leitor de tela: Remover o tira da lista, e Localizar deixa você encontrar um documento cujo arquivo se moveu. Limpar Documentos Recentes esvazia a lista sem deletar nenhum documento.
+* **Fechar todos:** fecha todos os documentos abertos.
 * **Contagem de Palavras:** o número de palavras no documento.
 * **Informações do Documento:** o título, o autor, o nome do arquivo, quanto você avançou no documento e as contagens de palavras, linhas e caracteres. Para um audiolivro, também mostra quantos arquivos ele tem e, quando o Paperback consegue saber, quanto tempo eles executam no total e em média.
 * **Exportar:** salva o documento como texto simples, HTML ou Markdown.
@@ -408,7 +409,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 #### Adicionado
 
 ##### Digitalização
-* File > Digitalizar Documento digitaliza papel de um scanner de cama plana ou alimentador de documentos, um ou ambos os lados, através do suporte de digitalização do próprio sistema, incluindo scanners de rede. Paperback anuncia cada etapa em voz alta, lê todas as páginas com OCR conforme chegam, vira páginas que entraram de cabeça para baixo ou de lado, e abre a digitalização como um documento que você pode ler, procurar e exportar.
+* Arquivo > Digitalizar documento digitaliza papel de um scanner de mesa ou com alimentador de documentos, um lado ou ambos, por meio do suporte de digitalização do próprio sistema, incluindo scanners de rede. O Paperback anuncia cada etapa em voz alta, lê cada página com OCR conforme ela chega, gira páginas que entraram de cabeça para baixo ou de lado e abre a digitalização como um documento que você pode ler, procurar e exportar.
 * Redigitalizar substitui uma página que saiu ruim, páginas em branco podem ser deixadas de fora de digitalizações de dois lados, e Salvar Digitalização Como mantém a digitalização, com seu texto, onde você escolher. Uma digitalização interrompida por uma falha é recuperada até sua última página completa.
 
 ##### Leitura em voz alta
@@ -458,6 +459,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 ##### iOS e Android
 * Ir para tem um modo de Tempo para audiolivros, com `Cmd+J` em um teclado de iPad, e a tela de reprodução mostra o quanto você avançou e quanto tempo o livro dura.
 * Cada livro lembra sua unidade de navegação.
+* Fechar tudo, no menu Mais opções, fecha todos os documentos abertos.
 * Marcadores e anotações, a partir de um botão na barra superior do leitor: mantenha-o pressionado ou use as ações do leitor de tela para adicionar uma anotação ou abrir a lista de Marcadores. São os mesmos marcadores que o desktop mantém, portanto eles viajam em arquivos `.paperback`, e as teclas de marcador do desktop funcionam com um teclado.
 * Tocar no progresso sob a barra de leitura em voz alta muda para o do capítulo: seu nome, percentagem e palavras restantes, ou seus tempos em um audiolivro.
 * A configuração de disposição de página para PDFs lidos fora de ordem está em Configurações e no menu Mais opções para um documento PDF ou XPS.
@@ -476,7 +478,6 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 #### Corrigido
 
 ##### Geral
-* Leitura em voz alta com uma voz SAPI 5 que funciona na página de código do Windows, como Mikropuhe, não distorce mais letras como ä e ö.
 * Atalhos de pontuação funcionam em qualquer disposição de teclado, combinados pela posição da tecla em um teclado americano.
 * Paperback não trava mais quando um atalho com `Shift` e pontuação abre Configurações, quando um arquivo que não consegue ler é aberto pela linha de comando, ou quando resultados de OCR, um arquivo de outra cópia, ou o cronômetro de suspensão chegam enquanto um diálogo está aberto.
 * Documentos HTML e XML muito profundamente aninhados não causam mais falha.
@@ -636,7 +637,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 
 ### Versão 1.0
 
-1.0 é o primeiro lançamento em todas as cinco plataformas: Windows, macOS, Linux, iOS e Android, com os aplicativos iOS e Android na App Store e Google Play.
+1.0 é o primeiro lançamento em todas as cinco plataformas: Windows, macOS, Linux, iOS e Android, com os aplicativos para iOS e Android na App Store e no Google Play.
 
 #### Adicionado
 
@@ -664,8 +665,8 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * Fórmulas MathML em EPUB e HTML são renderizadas como AsciiMath usando MathCAT. Use `M` ou `Shift+M` para navegar por fórmulas, depois `Enter` ou `Space` para abrir o MathML original em Visualização de Fórmula.
 * Um botão Localizar Tudo no diálogo Localizar, listando cada linha com uma correspondência para que você possa pular direto para a que deseja.
 * Visualizações de Tabelas, Listas e Páginas na lista de elementos (`F7`).
-* Ir para Linha, Ir para página e Ir para Porcentagem agora aceitam `+n` e `-n` para se mover relativamente a onde você está.
-* Livros EPUB, MOBI e CHM sem títulos próprios agora obtêm navegação por títulos a partir do seu índice.
+* Ir para linha, Ir para página e Ir para porcentagem agora aceitam `+n` e `-n` para se mover em relação a onde você está.
+* Livros EPUB, MOBI e CHM sem títulos próprios agora têm navegação por títulos a partir do índice.
 * Livros KF8 (AZW3) agora suportam navegação por seção.
 * Páginas EPUB que são apenas uma imagem agora mostram uma linha para ela, para que você possa pousar nelas em vez de pular direto.
 
@@ -684,7 +685,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * PDFs que possuem estrutura de leitura mas não marcam suas imagens agora anunciam essas imagens, em vez de omiti-las do livro completamente.
 
 ##### Visualização da Web
-* Qualquer documento agora pode ser aberto na visualização da web, não apenas EPUB, HTML e Markdown.
+* Qualquer documento agora pode ser aberto na visualização web, não apenas EPUB, HTML e Markdown.
 
 ##### Legibilidade
 * Títulos agora são desenhados em um tamanho que corresponde ao seu nível, e imagens e tabelas são separadas do texto ao redor delas.
@@ -712,11 +713,11 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 ##### Navegação
 * `Alt+Left` agora volta para onde você saltou, em vez de ir para uma posição mais antiga.
 * Sons de marcador agora tocam apenas quando você se move sobre um marcador, não quando você chega à linha onde ele está.
-* Fechar o índice, a lista de elementos e os diálogos Ir para agora o leva direto para a linha onde você chega, em vez de fazer você esperar enquanto o leitor de tela lê a janela novamente.
-* Ir para a Linha, Ir para Página e Ir para Porcentagem agora recusam números fora do documento em vez de ir silenciosamente para outro lugar.
+* Fechar o índice, a lista de elementos e os diálogos Ir para agora leva direto à linha de destino, em vez de fazer você esperar o leitor de tela ler a janela novamente.
+* Ir para linha, Ir para página e Ir para porcentagem agora recusam números fora do documento, em vez de ir silenciosamente para outro lugar.
 * NVDA não mais corta o aviso quando um documento não tem páginas.
 * Pressionar OK no índice sem se mover agora vai para a entrada que já estava selecionada.
-* O índice, a lista de elementos e a lista de marcadores não mais travam ou congelam em livros com milhares de entradas.
+* O índice, a lista de elementos e a lista de marcadores não ficam mais lentos nem travam em livros com milhares de entradas.
 * Seta para Cima e Seta para Baixo agora lembram sua coluna por documento, em vez de carregar quando você muda de abas.
 
 ##### Audiobooks
@@ -756,9 +757,9 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 
 Os aplicativos iOS e Android abrem todos os formatos que o desktop abre e incluem:
 
-* Leitura em voz alta, com sua escolha de voz, velocidade e tom, um controle de velocidade de fala direto na barra de leitura e uma pausa opcional entre parágrafos.
-* Reprodução de livros de áudio DAISY, M4B e MP3, que continua em segundo plano e na tela de bloqueio.
-* Navegação por títulos, páginas, links, tabelas, listas e muito mais a partir da barra de leitura, além do sumário e Localizar.
+* Leitura em voz alta, com sua escolha de voz, velocidade e tom; um controle de velocidade de fala direto na barra de leitura; e uma pausa opcional entre parágrafos.
+* Reprodução de audiolivros DAISY, M4B e MP3, que continua em segundo plano e a partir da tela de bloqueio.
+* Navegação por títulos, páginas, links, tabelas, listas e mais a partir da barra de leitura, além do índice e de Localizar.
 * Um temporizador de sono, contagem de palavras e exportação de documentos, além de um dicionário de fala no iOS. No iOS, a exportação ocorre através da folha de compartilhamento, para que um livro possa ir para outro aplicativo ou para Arquivos, em outro formato ou exatamente como está.
 * Opções de tamanho de texto, espaçamento e texto de alto contraste.
 * Atalhos de teclado que correspondem ao desktop.
@@ -781,7 +782,7 @@ Os aplicativos iOS e Android abrem todos os formatos que o desktop abre e inclue
 ### Versão 0.9.1
 * Marcador e nota sons agora tocam no macOS.
 * Livros DAISY agora reproduzem seu áudio no macOS, em vez de abrir e rastrear sua linha do tempo em silêncio.
-* Corrigidas aspas curvas, travessões e caracteres similares desaparecendo de documentos RTF, unindo as palavras ao redor deles.
+* Corrigidas aspas curvas, travessões e caracteres semelhantes que sumiam de documentos RTF, juntando as palavras ao redor.
 * Corrigido vazamento de dados brutos de imagens RTF no documento como texto distorcido.
 * Corrigido o submenu Documentos Recentes mantendo entradas obsoletas até que algo mais acontecesse para reconstruí-lo.
 * Os aceleradores de teclado estão de volta em cada tradução, então os menus do russo têm acesso ao teclado novamente.
@@ -938,9 +939,9 @@ Os aplicativos iOS e Android abrem todos os formatos que o desktop abre e inclue
 
 ### Versão 0.8.5
 * Adicionado suporte de página a livros epub.
-* Adicionado suporte para documentos Microsoft Office criptografados. Atualmente Word legado, Word moderno e Powerpoint moderno são suportados, com Powerpoint legado planejado para o futuro.
+* Adicionado suporte a documentos criptografados do Microsoft Office. Atualmente há suporte para Word legado, Word moderno e PowerPoint moderno, com o PowerPoint legado planejado para o futuro.
 * Adicionado suporte para documentos Microsoft Word legados!
-* Adicionado suporte para apresentações Powerpoint legadas!
+* Adicionado suporte a apresentações legadas do PowerPoint!
 * Adicionado suporte para livros mobi e AZW3!
 * Adicionado suporte para arquivos PDF marcados!
 * Adicionado o atalho ctrl+q para sair do aplicativo.
