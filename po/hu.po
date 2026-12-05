@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:17+0000\n"
+"POT-Creation-Date: 2026-12-04 16:56-0700\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -238,6 +238,226 @@ msgstr "Nincs telepítve szövegfelismerési nyelv. Adjon hozzá egyet a rendsze
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
 msgstr "Nincs telepítve szövegfelismerési nyelv. Telepítsen egy Tesseract-nyelvcsomagot a csomagkezelővel."
 
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+#, fuzzy
+msgid "Flatbed"
+msgstr "Síkágyas szkenner"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+#, fuzzy
+msgid "Document feeder, one side"
+msgstr "Dokumentumadagoló, egy oldal"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+#, fuzzy
+msgid "Document feeder, both sides"
+msgstr "Dokumentumadagoló, mindkét oldal"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+#, fuzzy
+msgid "Page %d: no text found."
+msgstr "%d. oldal: nincs szöveg."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+#, fuzzy
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Oldal %d: %d karakter."
+msgstr[1] "Oldal %d: %d karakter."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+#, fuzzy
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Oldal %d: %d szó."
+msgstr[1] "Oldal %d: %d szó."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+#, fuzzy
+msgid "Page %d was upside down; corrected."
+msgstr "%d. oldal fejjel lefelé volt; kijavítva."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+#, fuzzy
+msgid "Page %d was sideways; corrected."
+msgstr "%d. oldal oldalra fordítva volt; kijavítva."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+#, fuzzy
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "Néhány szöveg hozzáér az oldalhoz, ezért az oldal nem lehet jól illesztve."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+#, fuzzy
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "Csak kevés szöveg került felismerésre, ezért az oldal nem lehet jól illesztve."
+
+#, fuzzy
+msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+msgstr "Az újbóli szkenneléshez egyenesítse meg, és válassza az Újraszkennelés lehetőséget. Ellenkező esetben az Enter billentyű megnyomásával folytassa a következő oldallal."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+#, fuzzy
+msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "%d. oldal üresnek tűnik. Ha fejjel lefelé van, fordítsa meg, és válassza az Újraszkennelés lehetőséget. Ellenkező esetben válassza a Kihagyás lehetőséget."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
+#, fuzzy
+msgid "It looks blank; it might be face down."
+msgstr "Üresnek tűnik; fejjel lefelé lehet."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+#, fuzzy
+msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
+msgstr "Minden oldal üres volt. Az oldalak fejjel lefelé lehetnek. Fordítsa meg a vermet, és szkennelj újra."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+#, fuzzy
+msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+msgstr "Helyezze a következő oldalt az üvegre, és az Enter billentyű megnyomásával szkennelhet, vagy az Escape billentyű megnyomásával fejezhet be."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+#, fuzzy
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "Beszkennelve: %d oldal."
+msgstr[1] "Beszkennelve: %d oldal."
+
+#, fuzzy
+msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d üres oldal kihagyva. Lehet, hogy fejjel lefelé voltak; fordítsa meg, és válassza a További szkennelést a szkenneléséhez."
+msgstr[1] "Üres oldalak kihagyva: %d. Lehet, hogy fejjel lefelé voltak; fordítsa meg, és válassza a További szkennelést a szkenneléséhez."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+#, fuzzy
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d oldal"
+msgstr[1] "%d oldal"
+
+#, fuzzy
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "%d üres oldal kihagyva"
+msgstr[1] "%d üres oldal kihagyva"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+#, fuzzy
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+#, fuzzy
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr "További szkenneléshez töltse be az oldalakat, és nyomja meg az Enter billentyűt. Az Escape billentyű megnyomásával fejezhet be."
+
+#. TRANSLATORS: Said when a scan starts
+#, fuzzy
+msgid "Scanning."
+msgstr "Szkennelés folyamatban."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+#, fuzzy
+msgid "Looking for scanners..."
+msgstr "Szkennerek keresése…"
+
+#, fuzzy
+msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
+msgstr "Nem találhatók szkennerek. Ellenőrizze, hogy a szkenner be van kapcsolva és csatlakoztatva, valamint hogy a rendszer saját szkennelési alkalmazása látja-e, majd próbálja újra."
+
+#. TRANSLATORS: Said when the reader stops a scan
+#, fuzzy
+msgid "Scan stopped."
+msgstr "Szkennelés leállítva."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+#, fuzzy
+msgid "A scan is already running."
+msgstr "A szkennelés már folyamatban van."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+#, fuzzy
+msgid "The scan stopped: %s"
+msgstr "A szkennelés leállt: %s"
+
+#, fuzzy
+msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
+msgstr "A szkenneléshez SANE szükséges. Telepítse a sane-utils csomagot, illetve a sane-airscan csomagot hálózati szkennerekhez a csomagkezelővel."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+#, fuzzy
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Beszkennelt dokumentum, %d oldal."
+msgstr[1] "Beszkennelt dokumentum, %d oldal."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+#, fuzzy
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr "A szkennelés befejezése folyamatban van. A Paperback bejelenti, amikor a dokumentum kész."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+#, fuzzy
+msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+msgstr "Ez a szkennelés még feldolgozás alatt van. Mentse vagy zárja be, amikor a Paperback bejelenti, hogy a dokumentum kész."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+#, fuzzy
+msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
+msgstr "A szkennelés még feldolgozás alatt van. Kilépés így is? A már felvett oldalak megmaradnak; az még nem feldolgozott oldalak törlődnek."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+#, fuzzy
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Leállítja a szkennelést? Az eddig beszkennelt oldalak megmaradnak."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+#, fuzzy
+msgid "Page %d could not be saved: %s."
+msgstr "%d. oldal nem menthető: %s."
+
+#, fuzzy
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "A szkennelés leállt. Az előtte lévő %d oldal biztonságban van."
+msgstr[1] "A szkennelés leállt. Az előtte lévő %d oldal biztonságban van."
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+#, fuzzy
+msgid "A scanned page could not be read and was left out."
+msgstr "Egy beszkennelt oldal nem volt olvasható, és ki lett hagyva."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+#, fuzzy
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "%d oldal eddig."
+msgstr[1] "%d oldal eddig."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+#, fuzzy
+msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
+msgstr "Több egymást követő oldal nem tartalmazott olvasható szöveget. Az OCR-nyelv nem egyezhet meg a dokumentummal."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+#, fuzzy
+msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
+msgstr "Ez a mappa az, ahol a Paperback a folyamatban lévő szkenneléseket tárolja. Válasszon másik mappát."
+
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 #, fuzzy
 msgid "No next paragraph."
@@ -434,6 +654,26 @@ msgstr "Megnyitás &webcímről..."
 #. TRANSLATORS: Status-bar help text for the File > Open from URL menu item.
 msgid "Open documents from web links"
 msgstr "Dokumentumok megnyitása webhivatkozásokból"
+
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+#, fuzzy
+msgid "&Scan Document..."
+msgstr "&Dokumentum szkenneléséből…"
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+#, fuzzy
+msgid "Scan pages from a scanner and read them"
+msgstr "Oldalak szkenneléséből a szkennerből és azok olvasása"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+#, fuzzy
+msgid "Sa&ve Scan As..."
+msgstr "Beszkennelt &dokumentum mentése másként…"
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+#, fuzzy
+msgid "Save the scanned document to keep it"
+msgstr "A beszkennelt dokumentum mentése a megőrzéshez"
 
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
@@ -914,6 +1154,7 @@ msgid "Missing"
 msgstr "Hiányzik"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Megnyitás"
 
@@ -1975,6 +2216,180 @@ msgstr "Scribe"
 msgid "Advanced"
 msgstr "Speciális"
 
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+#, fuzzy
+msgid "Scan Document"
+msgstr "Dokumentum szkenneléséből"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+#, fuzzy
+msgid "Sc&anner:"
+msgstr "S&zkenner:"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+#, fuzzy
+msgid "%s (not responding)"
+msgstr "%s (nem válaszol)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+#, fuzzy
+msgid "So&urce:"
+msgstr "F&orrás:"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+#, fuzzy
+msgid "C&olor:"
+msgstr "S&zín:"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+#, fuzzy
+msgid "Grayscale"
+msgstr "Szürkeárnyalatos"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+#, fuzzy
+msgid "Color"
+msgstr "Szín"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+#, fuzzy
+msgid "&Resolution:"
+msgstr "&Felbontás:"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+#, fuzzy
+msgid "%d DPI"
+msgstr "%d DPI"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+#, fuzzy
+msgid "S&kip blank pages"
+msgstr "Üres &oldalak kihagyása"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+#, fuzzy
+msgid "&Find Other Scanners..."
+msgstr "&Egyéb szkennerek keresése…"
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+#, fuzzy
+msgid "&Scan"
+msgstr "S&zkennelés"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#, fuzzy
+msgid "Scanning"
+msgstr "Szkennelés"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+#, fuzzy
+msgid "Scan &More"
+msgstr "Továbá &b saskennelés"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+#, fuzzy
+msgid "Scan &Next Page"
+msgstr "Következő &oldal szkenneléséből"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+#, fuzzy
+msgid "&Rescan"
+msgstr "&Újraszkennelés"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+#, fuzzy
+msgid "S&kip"
+msgstr "&Kihagyás"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+#, fuzzy
+msgid "S&top"
+msgstr "Le&állítás"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+#, fuzzy
+msgid "&Done"
+msgstr "&Kész"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#, fuzzy
+msgid "Save Scan"
+msgstr "Beszkennelt dokumentum mentése"
+
+#, fuzzy
+msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
+msgstr "%s nincs mentve. Mentse a bezárás előtt? Ha nem, a szkennelés törlődik."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+#, fuzzy
+msgid "&Save..."
+msgstr "&Mentés…"
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+#, fuzzy
+msgid "&Don't Save"
+msgstr "&Ne mentse"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+#, fuzzy
+msgid "Save Scan As"
+msgstr "Beszkennelt dokumentum mentése másként"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+#, fuzzy
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Képregény-archívumok (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#, fuzzy
+msgid "%s already exists. Replace it?"
+msgstr "%s már létezik. Lecseréli?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+#, fuzzy
+msgid "Unsaved Scans"
+msgstr "Mentetlen vizsgálatok"
+
+#, fuzzy
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "A Paperback %d mentetlen szkennelést talált az előző alkalomból."
+msgstr[1] "A Paperback %d mentetlen szkennelést talált az előző alkalomból."
+
+#, fuzzy
+msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
+msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
+msgstr[0] "%d közülük rövidre szakadt, amikor a Paperback váratlanul bezárult, és a teljes oldalai helyreállítva lettek."
+msgstr[1] "%d közülük rövidre szakadt, amikor a Paperback váratlanul bezárult, és a teljes oldalai helyreállítva lettek."
+
+#, fuzzy
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "%d közülük nem nyitható meg most; az úgy marad, ahogy van."
+msgstr[1] "%d közülük nem nyitható meg most; az úgy marad, ahogy van."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+#, fuzzy
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "Megnyitja őket most? A Később megnyitás ismét megkérdezi legközelebb."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+#, fuzzy
+msgid "&Delete..."
+msgstr "&Törlés..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+#, fuzzy
+msgid "&Keep for Later"
+msgstr "&Később megnyitás"
+
+#, fuzzy
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "Törlödjon %d mentetlen szkennelés? Ez nem vonható vissza."
+msgstr[1] "Törlödjon %d mentetlen szkennelés? Ez nem vonható vissza."
+
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 #, fuzzy
 msgid "My Scribe Documents"
@@ -1998,13 +2413,6 @@ msgstr "Cím"
 #, fuzzy
 msgid "Added"
 msgstr "Hozzáadva"
-
-#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
-#, fuzzy
-msgid "%d page"
-msgid_plural "%d pages"
-msgstr[0] "%d oldal"
-msgstr[1] "%d oldal"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 #, fuzzy
@@ -2115,6 +2523,11 @@ msgstr "Dokumentumadatok importálása"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "A jelszó megadása kötelező."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#, fuzzy
+msgid "The scan could not be saved: %s"
+msgstr "A vizsgálat nem menthető: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3180,6 +3593,35 @@ msgstr "Ugrás adott s&zázalékra"
 msgid "Go to percent"
 msgstr "Ugrás adott százalékra"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+#, fuzzy
+msgid "Scan"
+msgstr "Vizsgálat"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+#, fuzzy
+msgid "Save Scan As is for scanned documents."
+msgstr "A Vizsgálat mentése másként csak beolvasott dokumentumokhoz érhető el."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#, fuzzy
+msgid "Saved as %s."
+msgstr "Mentve: %s."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+#, fuzzy
+msgid "Recovering scans that were cut short..."
+msgstr "A megszakított vizsgálatok helyreállítása..."
+
+#, fuzzy
+msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
+msgstr "A %s megszakadt, amikor a Paperback váratlanul bezárult; az összes teljes oldala helyreállt."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+#, fuzzy
+msgid "%s could not be opened just now. It has been kept."
+msgstr "A %s nem nyitható meg most. Megtartva lett."
+
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 #, fuzzy
 msgid "Convert with Scribe"
@@ -3367,6 +3809,16 @@ msgstr "Megnyitás..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "Megnyitás webcímről..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Scan Document..."
+msgstr "Dokumentum beolvasása..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Save Scan As..."
+msgstr "Vizsgálat mentése másként..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
