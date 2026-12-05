@@ -12,6 +12,7 @@ coroutines = "1.11.0"
 junit = "4.13.2"
 kotlin = "2.5.0"
 ktlintPlugin = "14.2.0"
+detekt = "2.0.0-alpha.7"
 nav3Core = "1.2.2"
 lifecycleViewmodelNav3 = "2.11.1"
 media3 = "1.11.1"
@@ -49,3 +50,4 @@ android-application = { id = "com.android.application", version.ref = "androidGr
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }

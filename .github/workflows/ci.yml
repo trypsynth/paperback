@@ -102,7 +102,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew ktlintCheck lintDebug testDebugUnitTest
+          ./gradlew --continue ktlintCheck detekt detektMain detektTest lintDebug testDebugUnitTest
       - name: Upload test and lint reports
         if: failure()
         uses: actions/upload-artifact@v7
@@ -111,6 +111,7 @@ jobs:
           path: |
             android/app/build/reports/tests/
             android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/detekt/
           retention-days: 7
 
   android-instrumented:

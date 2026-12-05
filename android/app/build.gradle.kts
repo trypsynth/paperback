@@ -3,6 +3,7 @@ plugins {
 	alias(libs.plugins.compose.compiler)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.ktlint)
+	alias(libs.plugins.detekt)
 }
 
 android {
@@ -104,6 +105,18 @@ ktlint {
 	filter {
 		exclude("**/uniffi/**")
 	}
+}
+
+detekt {
+	buildUponDefaultConfig = true
+	config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+	source.setFrom("src/main/kotlin", "src/test/kotlin", "src/androidTest/kotlin")
+	// Release compiles the same sources as debug, so checking both would only report everything twice.
+	ignoredBuildTypes = listOf("release")
+}
+
+tasks.withType<dev.detekt.gradle.Detekt>().configureEach {
+	exclude("**/uniffi/**")
 }
 
 dependencies {

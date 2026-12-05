@@ -1,0 +1,10 @@
+# Only the differences from detekt's default configuration, which the build layers this on top of.
+
+config:
+  # Like Clippy here and Android Lint in the build, a warning fails the build rather than piling up.
+  warningsAsErrors: true
+
+naming:
+  FunctionNaming:
+    # Compose names its UI functions like types, in PascalCase.
+    ignoreAnnotated: ['Composable']
