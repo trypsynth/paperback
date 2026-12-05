@@ -1,8 +1,8 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-private extension UTType {
-	static let paperbackData = UTType(filenameExtension: "paperback") ?? .data
+extension UTType {
+	fileprivate static let paperbackData = UTType(filenameExtension: "paperback") ?? .data
 }
 
 struct DocumentDataTransferMenu: ViewModifier {
@@ -26,15 +26,21 @@ struct DocumentDataTransferMenu: ViewModifier {
 	private func withPickersAndFeedback(_ content: Content) -> some View {
 		content
 			.contextMenu {
-				Button { viewModel.navigation.showOpenFromURL = true } label: {
+				Button {
+					viewModel.navigation.showOpenFromURL = true
+				} label: {
 					Label(t("Open from URL..."), systemImage: "link")
 				}
-				Button { beginExport() } label: {
+				Button {
+					beginExport()
+				} label: {
 					// TRANSLATORS: Long-press menu item to export a document's saved settings and bookmarks to a .paperback file
 					Label(t("Export Document Data"), systemImage: "square.and.arrow.up")
 				}
 				.disabled(viewModel.activeTab == nil)
-				Button { showImportPicker = true } label: {
+				Button {
+					showImportPicker = true
+				} label: {
 					// TRANSLATORS: Long-press menu item to import a document's saved settings and bookmarks from a .paperback file
 					Label(t("Import Document Data"), systemImage: "square.and.arrow.down")
 				}
@@ -63,10 +69,13 @@ struct DocumentDataTransferMenu: ViewModifier {
 			}
 			.fileDialogDefaultDirectory(viewModel.pickerFolder)
 			// TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
-			.alert(t("Document Data"), isPresented: Binding(
-				get: { resultMessage != nil },
-				set: { if !$0 { resultMessage = nil } }
-			)) {
+			.alert(
+				t("Document Data"),
+				isPresented: Binding(
+					get: { resultMessage != nil },
+					set: { if !$0 { resultMessage = nil } }
+				)
+			) {
 				// TRANSLATORS: OK button dismissing the document import/export result alert
 				Button(t("OK")) { resultMessage = nil }
 			} message: {

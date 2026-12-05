@@ -61,7 +61,8 @@ func buildSections(from voices: [AVSpeechSynthesisVoice]) -> [VoiceSection] {
 	}
 
 	return byLang.map { lang, families -> VoiceSection in
-		let items = families
+		let items =
+			families
 			.sorted { $0.key < $1.key }
 			.flatMap { baseName, voices -> [VoiceItem] in
 				let sorted = voices.sorted { $0.quality.rawValue < $1.quality.rawValue }

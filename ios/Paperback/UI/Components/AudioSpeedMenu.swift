@@ -7,7 +7,9 @@ struct AudioSpeedMenu: View {
 	var body: some View {
 		Menu {
 			ForEach(audioSpeedPresets, id: \.self) { preset in
-				Button { narration.setSpeed(preset) } label: {
+				Button {
+					narration.setSpeed(preset)
+				} label: {
 					if preset == narration.speed {
 						Label(audioSpeedLabel(preset), systemImage: "checkmark")
 					} else {

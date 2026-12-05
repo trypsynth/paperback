@@ -47,14 +47,17 @@ struct BookmarksView: View {
 		.navigationTitle(t("Bookmarks"))
 		.navigationBarTitleDisplayMode(.inline)
 		// TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
-		.alert(t("Remove this bookmark and its note?"), isPresented: Binding(
-			get: { pendingDelete != nil },
-			set: { if !$0 { pendingDelete = nil } }
-		)) {
+		.alert(
+			t("Remove this bookmark and its note?"),
+			isPresented: Binding(
+				get: { pendingDelete != nil },
+				set: { if !$0 { pendingDelete = nil } }
+			)
+		) {
 			Button(t("Remove"), role: .destructive) {
 				if let row = pendingDelete { delete(row, confirmed: true) }
 			}
-			Button(t("Cancel"), role: .cancel) { }
+			Button(t("Cancel"), role: .cancel) {}
 		} message: {
 			Text(pendingDelete?.note ?? "")
 		}

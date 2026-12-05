@@ -20,7 +20,8 @@ final class SpeechSettings {
 		self.tts = tts
 		let voice = config.getAppString(key: "tts_voice_identifier", defaultValue: "")
 		defaultVoice = voice.isEmpty ? nil : voice
-		defaultRate = Float(config.getAppString(key: "tts_speech_rate", defaultValue: "")) ?? AVSpeechUtteranceDefaultSpeechRate
+		defaultRate =
+			Float(config.getAppString(key: "tts_speech_rate", defaultValue: "")) ?? AVSpeechUtteranceDefaultSpeechRate
 		defaultPitch = Float(config.getAppString(key: "tts_pitch", defaultValue: "")) ?? 1.0
 		apply()
 		// The reading bar changes whatever is in effect: the book's own setting if it has one, else the app's.
@@ -44,7 +45,9 @@ final class SpeechSettings {
 
 	func load(bookAt path: String?) {
 		bookPath = path
-		book = path.flatMap { config?.getDocumentSpeech(path: $0) } ?? DocumentSpeech(voice: nil, ratePercent: nil, pitchPercent: nil)
+		book =
+			path.flatMap { config?.getDocumentSpeech(path: $0) }
+			?? DocumentSpeech(voice: nil, ratePercent: nil, pitchPercent: nil)
 		apply()
 	}
 

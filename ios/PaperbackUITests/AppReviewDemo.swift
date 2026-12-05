@@ -60,7 +60,8 @@ final class AppReviewDemo: XCTestCase {
 
 	// Matches on label rather than type, because SwiftUI surfaces the same control as a button, a cell or a menu item depending on where it sits. Contents rows read "V, Level 1", hence the prefix.
 	private func matches(_ label: String) -> XCUIElementQuery {
-		app.descendants(matching: .any).matching(NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, "\(label), "))
+		app.descendants(matching: .any).matching(
+			NSPredicate(format: "label == %@ OR label BEGINSWITH %@", label, "\(label), "))
 	}
 
 	// isHittable cannot go in a query predicate, and the same label can also sit on something hidden behind a sheet or menu.
@@ -73,7 +74,8 @@ final class AppReviewDemo: XCTestCase {
 	}
 
 	private func tap(_ label: String, file: StaticString = #filePath, line: UInt = #line) {
-		XCTAssertTrue(matches(label).firstMatch.waitForExistence(timeout: 10), "no \"\(label)\" to tap", file: file, line: line)
+		XCTAssertTrue(
+			matches(label).firstMatch.waitForExistence(timeout: 10), "no \"\(label)\" to tap", file: file, line: line)
 		element(label).tap()
 	}
 

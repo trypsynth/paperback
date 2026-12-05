@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import Paperback
 
 @MainActor
@@ -25,7 +26,8 @@ final class PlayByMarkerUnitTests: XCTestCase {
 		let html = "<html><head><title>Book</title></head><body>\(chapters.joined())</body></html>"
 		let url = FileManager.default.temporaryDirectory.appendingPathComponent("play-by-marker-unit.html")
 		try html.write(to: url, atomically: true, encoding: .utf8)
-		return try DocumentSession.newFfi(filePath: url.path, password: "", forcedExtension: "", renderTablesInline: false, pageLayout: .automatic)
+		return try DocumentSession.newFfi(
+			filePath: url.path, password: "", forcedExtension: "", renderTablesInline: false, pageLayout: .automatic)
 	}
 
 	private func reader(at position: (DocumentSession) -> Int64) throws -> ReadingController {

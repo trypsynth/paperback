@@ -120,25 +120,26 @@ struct GoToSheet: View {
 
 	private var canGo: Bool {
 		switch mode {
-		case .line:    return Int64(lineValue) != nil
-		case .page:    return Int64(pageValue) != nil
+		case .line: return Int64(lineValue) != nil
+		case .page: return Int64(pageValue) != nil
 		case .percent: return true
-		case .time:    return !timeValue.trimmingCharacters(in: .whitespaces).isEmpty
+		case .time: return !timeValue.trimmingCharacters(in: .whitespaces).isEmpty
 		}
 	}
 
 	private func populate() {
 		let initialMode = viewModel.navigation.goToInitialMode
 		// A selection the picker doesn't offer would leave it showing nothing.
-		mode = if initialMode == .time {
-			hasTime ? .time : .percent
-		} else if isAudioOnly {
-			.percent
-		} else if initialMode == .page && !hasPages {
-			.line
-		} else {
-			initialMode
-		}
+		mode =
+			if initialMode == .time {
+				hasTime ? .time : .percent
+			} else if isAudioOnly {
+				.percent
+			} else if initialMode == .page && !hasPages {
+				.line
+			} else {
+				initialMode
+			}
 
 		guard let session else { return }
 		let pos = viewModel.reading.ttsPosition
@@ -156,10 +157,16 @@ struct GoToSheet: View {
 	private func go() {
 		switch mode {
 		case .line:
-			guard let n = Int64(lineValue) else { dismiss(); return }
+			guard let n = Int64(lineValue) else {
+				dismiss()
+				return
+			}
 			viewModel.reading.goToLine(n)
 		case .page:
-			guard let n = Int64(pageValue) else { dismiss(); return }
+			guard let n = Int64(pageValue) else {
+				dismiss()
+				return
+			}
 			viewModel.reading.goToPage(Int32(n), announce: true)
 		case .percent:
 			// Falls back to the text when the recording's file lengths are not all known.
@@ -167,10 +174,14 @@ struct GoToSheet: View {
 				viewModel.reading.goToPercent(Int32(percentValue), announce: true)
 			}
 		case .time:
-			guard let session else { dismiss(); return }
+			guard let session else {
+				dismiss()
+				return
+			}
 			let targetMs = session.audioTimeEntryFfi(text: timeValue, currentMs: currentMs)
 			guard targetMs >= 0 else {
-				let error = targetMs == -1
+				let error =
+					targetMs == -1
 					// TRANSLATORS: Announced when what was typed in the Go to Time dialog is not a time
 					? t("Type a time like 1:23:45, 23:45 or 45.")
 					// TRANSLATORS: Announced when the time typed in the Go to Time dialog is past the end of the recording, or before its start

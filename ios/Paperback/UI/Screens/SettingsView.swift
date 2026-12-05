@@ -1,5 +1,5 @@
-import SwiftUI
 import AVFoundation
+import SwiftUI
 
 let speechSampleText = "This is a sample of the current voice and speed settings."
 
@@ -116,7 +116,9 @@ private struct TtsSettingsSection<VoiceDestination: View>: View {
 						.monospacedDigit()
 				}
 			}
-			.adjustableStepper(label: t("Paragraph Pause"), value: paragraphPauseLabel, number: $ttsManager.paragraphPauseMs, in: paragraphPauseRangeMs, step: paragraphPauseStepMs)
+			.adjustableStepper(
+				label: t("Paragraph Pause"), value: paragraphPauseLabel, number: $ttsManager.paragraphPauseMs,
+				in: paragraphPauseRangeMs, step: paragraphPauseStepMs)
 			Toggle(isOn: $stopAfterFindMatch) {
 				// TRANSLATORS: Toggle controlling whether TTS stops after the paragraph containing a Find match while Find is the navigation unit
 				Text(t("Stop reading after search matches"))
@@ -156,7 +158,9 @@ private struct ReadabilitySettingsSection: View {
 						.monospacedDigit()
 				}
 			}
-			.adjustableStepper(label: t("Text Size"), value: "\(viewModel.textScalePercent)%", number: $viewModel.textScalePercent, in: textScaleRangePercent, step: textScaleStepPercent)
+			.adjustableStepper(
+				label: t("Text Size"), value: "\(viewModel.textScalePercent)%", number: $viewModel.textScalePercent,
+				in: textScaleRangePercent, step: textScaleStepPercent)
 			// TRANSLATORS: Label for the picker choosing how much space sits between lines of text
 			Picker(t("Line Spacing"), selection: $viewModel.lineSpacingChoice) {
 				// TRANSLATORS: Default spacing option, shown in the line and paragraph spacing pickers
@@ -209,20 +213,26 @@ struct SettingsView: View {
 		Form {
 			Section {
 				// TRANSLATORS: Toggle to reopen previously open documents on next launch
-				Toggle(t("Restore last open documents"), isOn: Binding(
-					get: { viewModel.restorePreviousDocuments },
-					set: { viewModel.restorePreviousDocuments = $0 }
-				))
+				Toggle(
+					t("Restore last open documents"),
+					isOn: Binding(
+						get: { viewModel.restorePreviousDocuments },
+						set: { viewModel.restorePreviousDocuments = $0 }
+					))
 				// TRANSLATORS: Toggle controlling whether an upward swipe advances (vs. reverses) navigation
-				Toggle(t("Swipe up moves forward"), isOn: Binding(
-					get: { viewModel.swipeUpMovesForward },
-					set: { viewModel.swipeUpMovesForward = $0 }
-				))
+				Toggle(
+					t("Swipe up moves forward"),
+					isOn: Binding(
+						get: { viewModel.swipeUpMovesForward },
+						set: { viewModel.swipeUpMovesForward = $0 }
+					))
 				// TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
-				Toggle(t("Hide previous and next buttons"), isOn: Binding(
-					get: { viewModel.hidePrevNextButtons },
-					set: { viewModel.hidePrevNextButtons = $0 }
-				))
+				Toggle(
+					t("Hide previous and next buttons"),
+					isOn: Binding(
+						get: { viewModel.hidePrevNextButtons },
+						set: { viewModel.hidePrevNextButtons = $0 }
+					))
 			} header: {
 				// TRANSLATORS: Section header in Settings grouping general app behavior toggles
 				Text(t("Behavior"))
@@ -252,7 +262,10 @@ struct SettingsView: View {
 			// TRANSLATORS: Section header in Settings grouping how documents are read in
 			Section(t("Documents")) {
 				// TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
-				Picker(t("Page layout of PDF and XPS documents"), selection: Binding(get: { viewModel.pageLayout }, set: { viewModel.pageLayout = $0 })) {
+				Picker(
+					t("Page layout of PDF and XPS documents"),
+					selection: Binding(get: { viewModel.pageLayout }, set: { viewModel.pageLayout = $0 })
+				) {
 					// TRANSLATORS: Page layout choice in Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 					Text(t("Automatic")).tag(PageLayout.automatic)
 					// TRANSLATORS: Page layout choice in Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
@@ -288,7 +301,8 @@ struct SettingsView: View {
 	}
 
 	private var voicePicker: some View {
-		VoicePickerView(ttsManager: viewModel.reading.ttsManager, selected: viewModel.speech.defaultVoice) { identifier in
+		VoicePickerView(ttsManager: viewModel.reading.ttsManager, selected: viewModel.speech.defaultVoice) {
+			identifier in
 			viewModel.speech.setDefaultVoice(identifier)
 		}
 	}
@@ -296,7 +310,9 @@ struct SettingsView: View {
 
 extension View {
 	/// One adjustable element for a screen reader, swiped up or down by `step`, rather than the stepper's separate decrement and increment buttons.
-	fileprivate func adjustableStepper(label: String, value: String, number: Binding<Int>, in range: ClosedRange<Int>, step: Int) -> some View {
+	fileprivate func adjustableStepper(
+		label: String, value: String, number: Binding<Int>, in range: ClosedRange<Int>, step: Int
+	) -> some View {
 		accessibilityElement(children: .ignore)
 			.accessibilityLabel(label)
 			.accessibilityValue(value)

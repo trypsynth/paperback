@@ -1,5 +1,6 @@
 import AVFoundation
 import XCTest
+
 @testable import Paperback
 
 @MainActor
@@ -8,7 +9,8 @@ final class SpeechSettingsTests: XCTestCase {
 
 	override func setUp() {
 		super.setUp()
-		configPath = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).ini").path(percentEncoded: false)
+		configPath = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).ini").path(
+			percentEncoded: false)
 	}
 
 	private func settings() -> (SpeechSettings, TtsManager, ConfigManagerFfi) {

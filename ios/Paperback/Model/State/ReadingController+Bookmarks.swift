@@ -30,7 +30,8 @@ final class BookmarkSnapshot {
 
 	/// The first text bookmark starting in `start..<end`, or exactly at `start` for an empty range, as the core's `text_bookmark_in` finds it.
 	func bookmark(from start: Int64, to end: Int64) -> BookmarkFfi? {
-		var low = 0, high = text.count
+		var low = 0
+		var high = text.count
 		while low < high {
 			let mid = (low + high) / 2
 			if text[mid].start < start { low = mid + 1 } else { high = mid }
@@ -47,7 +48,8 @@ extension ReadingController {
 		let revision = bookmarksRevision
 		guard let context, let path = context.activeDocPath else { return nil }
 		if let snapshot = bookmarkSnapshot, snapshot.path == path, snapshot.revision == revision { return snapshot }
-		let snapshot = BookmarkSnapshot(path: path, revision: revision, bookmarks: context.configManager.bookmarks(path: path))
+		let snapshot = BookmarkSnapshot(
+			path: path, revision: revision, bookmarks: context.configManager.bookmarks(path: path))
 		bookmarkSnapshot = snapshot
 		return snapshot
 	}
@@ -72,7 +74,8 @@ extension ReadingController {
 		guard let snapshot = bookmarks else { return nil }
 		// An audio-only book's bookmarks are told apart by time, which moves as it plays, so the core finds the one within reach.
 		if let audioMs = bookmarkAudioMs, let context {
-			let found = context.configManager.bookmarkAt(path: snapshot.path, start: ttsPosition, end: ttsPosition, audioMs: audioMs)
+			let found = context.configManager.bookmarkAt(
+				path: snapshot.path, start: ttsPosition, end: ttsPosition, audioMs: audioMs)
 			return found.found ? found : nil
 		}
 		let (start, end) = paragraphBounds(at: ttsPosition)
@@ -92,7 +95,9 @@ extension ReadingController {
 		let id = ObjectIdentifier(session)
 		if let cached = paragraphBoundsCache, cached.session == id, cached.position == position { return cached.bounds }
 		let paragraph = session.getTextSegment(position: position, segmentType: .paragraph, direction: .current)
-		let bounds = paragraph.found && paragraph.startPos <= position ? (paragraph.startPos, max(paragraph.endPos, position)) : (position, position)
+		let bounds =
+			paragraph.found && paragraph.startPos <= position
+			? (paragraph.startPos, max(paragraph.endPos, position)) : (position, position)
 		paragraphBoundsCache = (id, position, bounds)
 		return bounds
 	}
@@ -108,7 +113,8 @@ extension ReadingController {
 		guard let context, let path = context.activeDocPath else { return false }
 		let added: Bool
 		if let existing {
-			context.configManager.removeBookmark(path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs)
+			context.configManager.removeBookmark(
+				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs)
 			added = false
 		} else {
 			context.configManager.addBookmark(path: path, position: position, audioMs: audioMs, note: "")
@@ -141,7 +147,9 @@ extension ReadingController {
 
 	func noteTarget(for row: BookmarkRowFfi) -> BookmarkNoteTarget {
 		let existing = BookmarkFfi(found: true, start: row.start, end: row.end, note: row.note, audioMs: row.audioMs)
-		return BookmarkNoteTarget(existing: existing, position: row.start, audioMs: row.audioMs, passage: row.audioMs.map(formatDuration) ?? row.snippet, resumeAfter: false)
+		return BookmarkNoteTarget(
+			existing: existing, position: row.start, audioMs: row.audioMs,
+			passage: row.audioMs.map(formatDuration) ?? row.snippet, resumeAfter: false)
 	}
 
 	private func bookmarkPassage(start: Int64, audioMs: Int64?) -> String {
@@ -154,9 +162,11 @@ extension ReadingController {
 		guard let context, let path = context.activeDocPath else { return }
 		let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
 		if let existing = target.existing {
-			context.configManager.setBookmarkNote(path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs, note: note)
+			context.configManager.setBookmarkNote(
+				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs, note: note)
 		} else {
-			context.configManager.addBookmark(path: path, position: target.position, audioMs: target.audioMs, note: note)
+			context.configManager.addBookmark(
+				path: path, position: target.position, audioMs: target.audioMs, note: note)
 		}
 		bookmarksChanged()
 		if target.existing != nil && note.isEmpty {
@@ -215,10 +225,14 @@ extension ReadingController {
 
 	/// The previous or next bookmark, or note with `notesOnly`. Reading carries on from it when `speak`; otherwise it's announced as desktop announces it.
 	@discardableResult
-	func stepBookmark(forward: Bool, notesOnly: Bool = false, speak: Bool? = nil, announce shouldAnnounce: Bool = true) -> Bool {
+	func stepBookmark(forward: Bool, notesOnly: Bool = false, speak: Bool? = nil, announce shouldAnnounce: Bool = true)
+		-> Bool
+	{
 		guard let context, let path = context.activeDocPath else { return false }
 		let wrap = context.configManager.getAppBool(key: "navigation_wrap", defaultValue: false)
-		let step = context.configManager.stepBookmark(path: path, position: ttsPosition, audioMs: bookmarkAudioMs, wrap: wrap, next: forward, notesOnly: notesOnly)
+		let step = context.configManager.stepBookmark(
+			path: path, position: ttsPosition, audioMs: bookmarkAudioMs, wrap: wrap, next: forward, notesOnly: notesOnly
+		)
 		guard step.found else {
 			announce(nothingToStepTo(any: step.any, forward: forward, notesOnly: notesOnly))
 			return false
@@ -237,7 +251,8 @@ extension ReadingController {
 		if let audioMs = step.audioMs {
 			place = formatDuration(audioMs)
 		} else {
-			place = activeSession?.getLineText(position: step.start).trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+			place =
+				activeSession?.getLineText(position: step.start).trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
 		}
 		let content = step.note.isEmpty ? place : (place.isEmpty ? step.note : "\(step.note), \(place)")
 		// TRANSLATORS: Announcement when landing on a bookmark; %s is the bookmark/line text, %d is the bookmark's 1-based index
@@ -315,7 +330,8 @@ extension ReadingController {
 			},
 			UIAccessibilityCustomAction(name: noteTitle(hasNote: hasNote)) { [weak self] _ in
 				guard let self else { return false }
-				onRequestBookmarkNote?(noteTarget(existing: bookmarks?.bookmark(from: start, to: end), position: start, audioMs: nil))
+				onRequestBookmarkNote?(
+					noteTarget(existing: bookmarks?.bookmark(from: start, to: end), position: start, audioMs: nil))
 				return true
 			},
 		]

@@ -75,7 +75,9 @@ struct TtsControlBar: View {
 			}
 			.padding(.leading, 16)
 
-			Button { viewModel.reading.playPrevSegment(speak: viewModel.reading.isPlayingNow) } label: {
+			Button {
+				viewModel.reading.playPrevSegment(speak: viewModel.reading.isPlayingNow)
+			} label: {
 				Image(systemName: "backward.fill").font(.title2)
 			}
 			.accessibilityLabel(prevLabel)
@@ -83,7 +85,9 @@ struct TtsControlBar: View {
 			.contentShape(Rectangle())
 			.accessibilityHidden(viewModel.hidePrevNextButtons)
 
-			Button { viewModel.reading.togglePlayPause() } label: {
+			Button {
+				viewModel.reading.togglePlayPause()
+			} label: {
 				Image(systemName: viewModel.reading.isPlayingNow ? "pause.fill" : "play.fill").font(.title)
 			}
 			// TRANSLATORS: Accessibility label for the play/pause button, which toggles between these two states
@@ -97,7 +101,8 @@ struct TtsControlBar: View {
 				case .decrement: tryingNext = !forward
 				@unknown default: return
 				}
-				let moved = tryingNext
+				let moved =
+					tryingNext
 					? viewModel.reading.playNextSegment(speak: wasPlaying, announce: !wasPlaying)
 					: viewModel.reading.playPrevSegment(speak: wasPlaying, announce: !wasPlaying)
 				if !moved {
@@ -112,7 +117,9 @@ struct TtsControlBar: View {
 			.frame(maxWidth: .infinity, minHeight: 64)
 			.contentShape(Rectangle())
 
-			Button { viewModel.reading.playNextSegment(speak: viewModel.reading.isPlayingNow) } label: {
+			Button {
+				viewModel.reading.playNextSegment(speak: viewModel.reading.isPlayingNow)
+			} label: {
 				Image(systemName: "forward.fill").font(.title2)
 			}
 			.accessibilityLabel(nextLabel)

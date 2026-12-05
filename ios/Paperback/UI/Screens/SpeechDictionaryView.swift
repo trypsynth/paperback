@@ -46,7 +46,9 @@ struct SpeechDictionaryView: View {
 							}
 						}
 					}
-					Button { showAddRule = true } label: {
+					Button {
+						showAddRule = true
+					} label: {
 						Image(systemName: "plus")
 					}
 					// TRANSLATORS: Accessibility label for the "+" button that adds a new speech dictionary rule
@@ -98,7 +100,8 @@ struct SpeechDictionaryView: View {
 
 	private func moveDown(_ rule: EditableRule) {
 		guard let idx = rules.firstIndex(where: { $0.id == rule.id }),
-		      idx < rules.count - 1 else { return }
+			idx < rules.count - 1
+		else { return }
 		change { $0.swapAt(idx, idx + 1) }
 	}
 

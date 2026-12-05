@@ -38,12 +38,16 @@ struct ExportDocumentSheet: View {
 	var body: some View {
 		List {
 			Section {
-				Button { shareOriginal() } label: {
+				Button {
+					shareOriginal()
+				} label: {
 					// TRANSLATORS: Export option that shares the document's own file, exactly as it is, rather than converting it
 					Label(t("Original file"), systemImage: "doc")
 				}
 				ForEach(viewModel.supportedExportFormats, id: \.self) { format in
-					Button { export(format) } label: {
+					Button {
+						export(format)
+					} label: {
 						Label(format.menuLabel, systemImage: format.systemImage)
 					}
 				}

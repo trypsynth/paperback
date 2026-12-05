@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import Paperback
 
 @MainActor
@@ -83,7 +84,9 @@ final class TabSwitchTests: XCTestCase {
 	}
 
 	func testRelaunchingKeepsRecentsInReadingOrder() async throws {
-		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map { $0.path(percentEncoded: false) }
+		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map {
+			$0.path(percentEncoded: false)
+		}
 		let config = AppViewModel().configManager
 		for path in paths { config.addOpenedDocument(path: path) }
 		for path in paths.reversed() { config.addRecentDocument(path: path) }
@@ -92,13 +95,17 @@ final class TabSwitchTests: XCTestCase {
 		await relaunched.restoreTask?.value
 		XCTAssertEqual(relaunched.tabs.filter { paths.contains($0.url.path(percentEncoded: false)) }.count, 2)
 		XCTAssertEqual(Array(relaunched.configManager.getRecentDocuments().prefix(2)), paths)
-		for tab in relaunched.tabs where paths.contains(tab.url.path(percentEncoded: false)) { relaunched.closeTab(tab) }
+		for tab in relaunched.tabs where paths.contains(tab.url.path(percentEncoded: false)) {
+			relaunched.closeTab(tab)
+		}
 		for path in paths { relaunched.configManager.removeDocumentHistory(path: path) }
 		relaunched.configManager.flush()
 	}
 
 	func testABookOpenedWhileTabsAreRestoringKeepsTheReader() async throws {
-		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map { $0.path(percentEncoded: false) }
+		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map {
+			$0.path(percentEncoded: false)
+		}
 		let opened = try book("opened.txt", "Gamma paragraph.")
 		let config = AppViewModel().configManager
 		for path in paths { config.addOpenedDocument(path: path) }
@@ -115,7 +122,9 @@ final class TabSwitchTests: XCTestCase {
 	}
 
 	func testRelaunchingReturnsToTheTabBeingRead() async throws {
-		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map { $0.path(percentEncoded: false) }
+		let paths = try [book("first.txt", "Alpha paragraph."), book("second.txt", "Beta paragraph.")].map {
+			$0.path(percentEncoded: false)
+		}
 		let config = AppViewModel().configManager
 		for path in paths { config.addOpenedDocument(path: path) }
 		config.setAppString(key: "active_document", value: paths[0])
@@ -124,7 +133,9 @@ final class TabSwitchTests: XCTestCase {
 		await relaunched.restoreTask?.value
 		XCTAssertEqual(relaunched.activeTab?.url.path(percentEncoded: false), paths[0])
 		XCTAssertTrue(relaunched.reading.currentSegmentText.contains("Alpha"), relaunched.reading.currentSegmentText)
-		for tab in relaunched.tabs where paths.contains(tab.url.path(percentEncoded: false)) { relaunched.closeTab(tab) }
+		for tab in relaunched.tabs where paths.contains(tab.url.path(percentEncoded: false)) {
+			relaunched.closeTab(tab)
+		}
 		relaunched.configManager.flush()
 	}
 
@@ -132,7 +143,8 @@ final class TabSwitchTests: XCTestCase {
 	func testClosingABookRestoredFromAMovedPathKeepsItClosed() async throws {
 		let book = try book("downloaded.txt", "Delta paragraph.")
 		let newPath = book.path(percentEncoded: false)
-		let oldPath = dir.deletingLastPathComponent().appending(path: "old-container/downloaded.txt").path(percentEncoded: false)
+		let oldPath = dir.deletingLastPathComponent().appending(path: "old-container/downloaded.txt").path(
+			percentEncoded: false)
 		UserDefaults.standard.set(try book.bookmarkData(options: .minimalBookmark), forKey: "pb_bm_\(oldPath)")
 		let config = AppViewModel().configManager
 		config.addOpenedDocument(path: oldPath)

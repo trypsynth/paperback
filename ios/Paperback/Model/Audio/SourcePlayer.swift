@@ -45,7 +45,9 @@ final class SourcePlayer {
 	}
 
 	private var currentFrame: AVAudioFramePosition {
-		guard node.isPlaying, let nodeTime = node.lastRenderTime, staleRender.map({ nodeTime.sampleTime > $0 }) ?? true, let playerTime = node.playerTime(forNodeTime: nodeTime) else { return heldFrame }
+		guard node.isPlaying, let nodeTime = node.lastRenderTime, staleRender.map({ nodeTime.sampleTime > $0 }) ?? true,
+			let playerTime = node.playerTime(forNodeTime: nodeTime)
+		else { return heldFrame }
 		return min(startFrame + max(playerTime.sampleTime, 0), file.length)
 	}
 
@@ -87,7 +89,9 @@ final class SourcePlayer {
 		heldFrame = frame
 		let remaining = AVAudioFrameCount(clamping: file.length - frame)
 		guard remaining > 0 else { return }
-		node.scheduleSegment(file, startingFrame: frame, frameCount: remaining, at: nil, completionCallbackType: .dataPlayedBack) { [weak self] _ in
+		node.scheduleSegment(
+			file, startingFrame: frame, frameCount: remaining, at: nil, completionCallbackType: .dataPlayedBack
+		) { [weak self] _ in
 			Task { @MainActor [weak self] in
 				guard let self, self.generation == mine else { return }
 				self.heldFrame = self.file.length

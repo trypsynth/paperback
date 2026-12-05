@@ -1,5 +1,6 @@
 import UIKit
 import XCTest
+
 @testable import Paperback
 
 @MainActor
@@ -7,7 +8,9 @@ final class ReadingScreenTests: XCTestCase {
 	private func model(_ contents: String, as fileExtension: String = "html") throws -> BookModel {
 		let url = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).\(fileExtension)")
 		try contents.write(to: url, atomically: true, encoding: .utf8)
-		let session = try DocumentSession.newFfi(filePath: url.path(percentEncoded: false), password: "", forcedExtension: "", renderTablesInline: false, pageLayout: .automatic)
+		let session = try DocumentSession.newFfi(
+			filePath: url.path(percentEncoded: false), password: "", forcedExtension: "", renderTablesInline: false,
+			pageLayout: .automatic)
 		return BookModel(session: session, layout: ReadingLayout(session: session))
 	}
 
@@ -58,7 +61,8 @@ final class ReadingScreenTests: XCTestCase {
 		XCTAssertEqual(view.accessibilityElementCount(), 3)
 		let list = try XCTUnwrap(view.accessibilityElement(at: 1) as? ListElement)
 		XCTAssertEqual(list.accessibilityElementCount(), 2)
-		XCTAssertEqual((list.accessibilityElement(at: 1) as? ParagraphElement)?.accessibilityLabel?.hasSuffix("Two"), true)
+		XCTAssertEqual(
+			(list.accessibilityElement(at: 1) as? ParagraphElement)?.accessibilityLabel?.hasSuffix("Two"), true)
 		XCTAssertEqual((view.accessibilityElement(at: 2) as? ParagraphElement)?.accessibilityLabel, "After")
 	}
 
@@ -67,22 +71,32 @@ final class ReadingScreenTests: XCTestCase {
 		let table = try XCTUnwrap(view.accessibilityElement(at: 0) as? TableElement)
 		XCTAssertEqual(table.accessibilityRowCount(), 2)
 		XCTAssertEqual(table.accessibilityColumnCount(), 2)
-		XCTAssertEqual((table.accessibilityDataTableCellElement(forRow: 1, column: 0) as? TableCellElement)?.accessibilityLabel, "Tea")
-		XCTAssertEqual((table.accessibilityDataTableCellElement(forRow: 1, column: 1) as? TableCellElement)?.accessibilityLabel, t("Blank"))
-		XCTAssertEqual((table.accessibilityHeaderElements(forColumn: 1)?.first as? TableCellElement)?.accessibilityLabel, "Cost")
+		XCTAssertEqual(
+			(table.accessibilityDataTableCellElement(forRow: 1, column: 0) as? TableCellElement)?.accessibilityLabel,
+			"Tea")
+		XCTAssertEqual(
+			(table.accessibilityDataTableCellElement(forRow: 1, column: 1) as? TableCellElement)?.accessibilityLabel,
+			t("Blank"))
+		XCTAssertEqual(
+			(table.accessibilityHeaderElements(forColumn: 1)?.first as? TableCellElement)?.accessibilityLabel, "Cost")
 	}
 
 	func testAHeadingCarriesItsLevel() throws {
 		let view = try book("<h2>Part</h2><p>Text</p>")
 		let heading = try XCTUnwrap(view.accessibilityElement(at: 0) as? ParagraphElement)
 		XCTAssertTrue(heading.accessibilityTraits.contains(.header))
-		XCTAssertEqual(heading.accessibilityAttributedLabel?.attribute(.accessibilityTextHeadingLevel, at: 0, effectiveRange: nil) as? Int, 2)
+		XCTAssertEqual(
+			heading.accessibilityAttributedLabel?.attribute(.accessibilityTextHeadingLevel, at: 0, effectiveRange: nil)
+				as? Int, 2)
 	}
 
 	func testAParagraphThatIsOneLinkIsALink() throws {
-		let view = try book("<p><a href=\"https://example.com\">Example</a></p><p>Go <a href=\"https://example.com\">here</a> now</p>")
-		XCTAssertTrue((view.accessibilityElement(at: 0) as? ParagraphElement)?.accessibilityTraits.contains(.link) == true)
-		XCTAssertFalse((view.accessibilityElement(at: 1) as? ParagraphElement)?.accessibilityTraits.contains(.link) == true)
+		let view = try book(
+			"<p><a href=\"https://example.com\">Example</a></p><p>Go <a href=\"https://example.com\">here</a> now</p>")
+		XCTAssertTrue(
+			(view.accessibilityElement(at: 0) as? ParagraphElement)?.accessibilityTraits.contains(.link) == true)
+		XCTAssertFalse(
+			(view.accessibilityElement(at: 1) as? ParagraphElement)?.accessibilityTraits.contains(.link) == true)
 		XCTAssertEqual(view.element(forLink: 0, inUnit: 1)?.accessibilityLabel, "here")
 	}
 
@@ -90,7 +104,9 @@ final class ReadingScreenTests: XCTestCase {
 		let plain = try book(paragraphs(3))
 		XCTAssertEqual(plain.accessibilityCustomRotors?.count, 0)
 		// A table of one row is page layout, and read as its cells' text, so this one is a table of data.
-		let structured = try book("<h1>A</h1><p><a href=\"#b\">to B</a></p><table><tr><th>X</th><th>Y</th></tr><tr><td>1</td><td>2</td></tr></table><h2 id=\"b\">B</h2>")
+		let structured = try book(
+			"<h1>A</h1><p><a href=\"#b\">to B</a></p><table><tr><th>X</th><th>Y</th></tr><tr><td>1</td><td>2</td></tr></table><h2 id=\"b\">B</h2>"
+		)
 		let types = structured.accessibilityCustomRotors?.map(\.systemRotorType) ?? []
 		XCTAssertTrue(types.contains(.heading))
 		XCTAssertTrue(types.contains(.link))

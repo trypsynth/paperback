@@ -35,11 +35,14 @@ struct TtsModeView: View {
 				let reading = viewModel.reading
 				let chapter = reading.showsChapterProgress ? reading.chapterProgress() : nil
 				if let chapter {
-					progressBlock(percent: Int(chapter.percent), lines: [chapterProgressText(chapter)], showsChapter: true)
+					progressBlock(
+						percent: Int(chapter.percent), lines: [chapterProgressText(chapter)], showsChapter: true)
 				} else if let percent = reading.progressPercent() {
 					// TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
 					let through = t("{}% through").replacingOccurrences(of: "{}", with: "\(percent)")
-					progressBlock(percent: percent, lines: [through, reading.audioTimeText()].compactMap { $0 }, showsChapter: false)
+					progressBlock(
+						percent: percent, lines: [through, reading.audioTimeText()].compactMap { $0 },
+						showsChapter: false)
 				}
 			}
 			if let remaining = viewModel.reading.sleepTimerRemaining {
@@ -87,10 +90,14 @@ struct TtsModeView: View {
 		.padding(.horizontal, 24)
 		.contentShape(Rectangle())
 		if viewModel.reading.canShowChapterProgress {
-			Button { viewModel.reading.toggleChapterProgress() } label: { block }
-				.buttonStyle(.plain)
-				// TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-				.accessibilityHint(showsChapter ? t("Show book progress") : t("Show chapter progress"))
+			Button {
+				viewModel.reading.toggleChapterProgress()
+			} label: {
+				block
+			}
+			.buttonStyle(.plain)
+			// TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+			.accessibilityHint(showsChapter ? t("Show book progress") : t("Show chapter progress"))
 		} else {
 			block
 		}

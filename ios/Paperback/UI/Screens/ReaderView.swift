@@ -39,7 +39,7 @@ struct ReaderView: View {
 		// TRANSLATORS: Title of the alert dialog showing the current document's word count
 		.alert(t("Word Count"), isPresented: $navigation.showWordCount) {
 			// TRANSLATORS: Button dismissing the word count alert
-			Button(t("OK"), role: .cancel) { }
+			Button(t("OK"), role: .cancel) {}
 		} message: {
 			if let stats = viewModel.activeSession?.getStatsFfi() {
 				// TRANSLATORS: The document's word count; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
@@ -74,17 +74,21 @@ struct ReaderView: View {
 			BookmarkNoteSheet(target: target).environment(viewModel)
 		}
 		// TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
-		.alert(t("Remove this bookmark and its note?"), isPresented: Binding(
-			get: { viewModel.navigation.bookmarkRemoval != nil },
-			set: { if !$0 { viewModel.navigation.bookmarkRemoval = nil } }
-		)) {
+		.alert(
+			t("Remove this bookmark and its note?"),
+			isPresented: Binding(
+				get: { viewModel.navigation.bookmarkRemoval != nil },
+				set: { if !$0 { viewModel.navigation.bookmarkRemoval = nil } }
+			)
+		) {
 			// TRANSLATORS: Button confirming removal of a bookmark and its note
 			Button(t("Remove"), role: .destructive) {
 				if let bookmark = viewModel.navigation.bookmarkRemoval {
-					viewModel.reading.deleteBookmark(start: bookmark.start, end: bookmark.end, audioMs: bookmark.audioMs)
+					viewModel.reading.deleteBookmark(
+						start: bookmark.start, end: bookmark.end, audioMs: bookmark.audioMs)
 				}
 			}
-			Button(t("Cancel"), role: .cancel) { }
+			Button(t("Cancel"), role: .cancel) {}
 		} message: {
 			Text(viewModel.navigation.bookmarkRemoval?.note ?? "")
 		}
@@ -109,10 +113,13 @@ struct ReaderView: View {
 		}
 		.fileDialogDefaultDirectory(viewModel.pickerFolder)
 		// TRANSLATORS: Title of the alert shown when a document fails to open
-		.alert(t("Open Error"), isPresented: Binding(
-			get: { viewModel.debugMessage != nil },
-			set: { if !$0 { viewModel.debugMessage = nil } }
-		)) {
+		.alert(
+			t("Open Error"),
+			isPresented: Binding(
+				get: { viewModel.debugMessage != nil },
+				set: { if !$0 { viewModel.debugMessage = nil } }
+			)
+		) {
 			// TRANSLATORS: Button dismissing the document-open-error alert
 			Button(t("OK")) { viewModel.debugMessage = nil }
 		} message: {
@@ -161,7 +168,9 @@ struct ReaderView: View {
 			if viewModel.activeTab != nil {
 				BookmarkButton().environment(viewModel)
 			}
-			Button { viewModel.navigation.showFilePicker = true } label: {
+			Button {
+				viewModel.navigation.showFilePicker = true
+			} label: {
 				Image(systemName: "folder")
 			}
 			// TRANSLATORS: Accessibility label for the toolbar button that opens a file picker to choose a document

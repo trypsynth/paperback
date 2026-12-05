@@ -1,13 +1,18 @@
 import XCTest
+
 @testable import Paperback
 
 @MainActor
 final class PasswordTests: XCTestCase {
 	/// The core's own encrypted fixture, whose password is "password"; the simulator reads it straight from the checkout.
-	private let protected = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../../crates/paperback-core/src/parser/odf_crypto/lo-legacy-aes-cbc.odt").standardized
+	private let protected = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(
+		path: "../../crates/paperback-core/src/parser/odf_crypto/lo-legacy-aes-cbc.odt"
+	).standardized
 
 	func testAProtectedDocumentAsksForItsPasswordAndKeepsTheRightOne() throws {
-		try XCTSkipUnless(FileManager.default.fileExists(atPath: protected.path(percentEncoded: false)), "needs the checkout's fixture")
+		try XCTSkipUnless(
+			FileManager.default.fileExists(atPath: protected.path(percentEncoded: false)),
+			"needs the checkout's fixture")
 		let viewModel = AppViewModel()
 		let path = protected.path(percentEncoded: false)
 		viewModel.configManager.setDocumentPassword(path: path, password: "")

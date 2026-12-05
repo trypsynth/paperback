@@ -49,8 +49,11 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 			swipe.direction = direction
 			view.addGestureRecognizer(swipe)
 		}
-		NotificationCenter.default.addObserver(self, selector: #selector(willEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
-		NotificationCenter.default.addObserver(self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
+		NotificationCenter.default.addObserver(
+			self, selector: #selector(willEnterForeground), name: UIApplication.willEnterForegroundNotification,
+			object: nil)
+		NotificationCenter.default.addObserver(
+			self, selector: #selector(didBecomeActive), name: UIApplication.didBecomeActiveNotification, object: nil)
 		// Laid out on the saved place before VoiceOver's first query, so the restored unit owns the screen from the start.
 		bookView.reveal(currentUnit, startingPage: true)
 		restoreTarget = currentUnit
@@ -69,7 +72,9 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 	}
 
 	private func postRestoreFocus() {
-		guard UIAccessibility.isVoiceOverRunning, let element = bookView.focusTarget(forUnit: restoreTarget) else { return }
+		guard UIAccessibility.isVoiceOverRunning, let element = bookView.focusTarget(forUnit: restoreTarget) else {
+			return
+		}
 		UIAccessibility.post(notification: .screenChanged, argument: element)
 	}
 
@@ -111,7 +116,8 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 		bookView.reveal(unit)
 		restoreTarget = unit
 		restoreUntil = nil
-		guard view.window != nil, UIAccessibility.isVoiceOverRunning, let element = bookView.focusTarget(forUnit: unit) else { return }
+		guard view.window != nil, UIAccessibility.isVoiceOverRunning, let element = bookView.focusTarget(forUnit: unit)
+		else { return }
 		UIAccessibility.post(notification: .layoutChanged, argument: element)
 	}
 
@@ -147,7 +153,8 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 		let page = model.session.currentPage(position: currentPosition)
 		// The same words as desktop's position shortcut, whose translations this shares.
 		guard page > 0 else { return t("{} percent").replacingOccurrences(of: "{}", with: "\(percent)") }
-		return t("%s, page %d").replacingOccurrences(of: "%s", with: "\(percent)%").replacingOccurrences(of: "%d", with: "\(page)")
+		return t("%s, page %d").replacingOccurrences(of: "%s", with: "\(percent)%").replacingOccurrences(
+			of: "%d", with: "\(page)")
 	}
 
 	func accessibilityScrollStatus(for scrollView: UIScrollView) -> String? {
@@ -211,7 +218,8 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 	}
 
 	@objc private func handleSwipe(_ gesture: UISwipeGestureRecognizer) {
-		turnPageWithoutVoiceOver(forward: (gesture.direction == .left) != (view.effectiveUserInterfaceLayoutDirection == .rightToLeft))
+		turnPageWithoutVoiceOver(
+			forward: (gesture.direction == .left) != (view.effectiveUserInterfaceLayoutDirection == .rightToLeft))
 	}
 
 	private func turnPageWithoutVoiceOver(forward: Bool) {
