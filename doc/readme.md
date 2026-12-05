@@ -485,6 +485,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * The document's title is announced when it opens without a dialog closing first.
 * A contents entry's chapter number is announced with its title.
 * On macOS and Linux, a document too long to load at once no longer runs ahead to its end and saves that as the reading position.
+* On macOS, playback moves to the new default output device, such as when headphones are unplugged, instead of going silent until Paperback restarts.
 
 ##### Documents
 * Pages that use a table for their layout read as text, so Find, `Enter`, and headings work in them.
