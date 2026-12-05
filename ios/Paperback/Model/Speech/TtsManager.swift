@@ -634,10 +634,10 @@ final class TtsManager: NSObject {
 		let outCapacity = AVAudioFrameCount(Double(totalFrames) * ratio) + 512
 		guard let outBuf = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: outCapacity) else { return nil }
 
-		var inputConsumed = false
 		var error: NSError?
-		// The converter calls the input block synchronously, before convert() returns, so the buffer never leaves this thread.
+		// The converter calls the input block synchronously, before convert() returns, so neither the buffer nor the flag leaves this thread.
 		nonisolated(unsafe) let input = synthBuf
+		nonisolated(unsafe) var inputConsumed = false
 		converter.convert(to: outBuf, error: &error) { _, outStatus in
 			if inputConsumed {
 				// Signal end-of-stream so the resampler flushes its tail; .noDataNow would discard it.
