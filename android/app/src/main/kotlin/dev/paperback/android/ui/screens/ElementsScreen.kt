@@ -77,7 +77,7 @@ fun ElementsScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -
 			}
 
 			if (selectedTabIndex == 0) {
-				val items = headings?.items ?: emptyList()
+				val items = headings?.items.orEmpty()
 				val levels = remember(items) { items.map { calculateDepth(items, it.parentIndex) } }
 				val levelAt = remember(levels) { { index: Int -> levels[index] } }
 				val visibleHeadingIndices = remember(items, expandedHeadingIndices) {
