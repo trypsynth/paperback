@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback - versión 1.1
 
@@ -488,6 +488,7 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 * El título del documento se anuncia cuando se abre sin que un diálogo se cierre primero.
 * El número de capítulo de una entrada de contenidos se anuncia junto con su título.
 * En macOS y Linux, un documento demasiado largo para cargarse de una vez ya no se adelanta a su final y lo guarda como la posición de lectura.
+* En macOS, la reproducción se mueve al nuevo dispositivo de salida predeterminado, por ejemplo cuando se desconectan los auriculares, en lugar de quedarse en silencio hasta que Paperback se reinicie.
 
 ##### Documentos
 * Las páginas que utilizan una tabla para su diseño se leen como texto, por lo que Buscar, `Enter` y los encabezados funcionan en ellas.

@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ace281099187783f; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,ef72e2a2); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
 
 # Paperback - version 1.1
 
@@ -488,6 +488,7 @@ Note : Je considère un sponsor public GitHub comme une raison automatique d'inc
 * Le titre du document est annoncé quand il s'ouvre sans qu'une boîte de dialogue ne se ferme d'abord.
 * Le numéro de chapitre d'une entrée de contenu est annoncé avec son titre.
 * Sur macOS et Linux, un document trop long pour être chargé en une seule fois ne s'exécute plus jusqu'à sa fin et n'enregistre plus cela comme position de lecture.
+* Sur macOS, la lecture bascule vers le nouveau périphérique de sortie par défaut, par exemple quand un casque est débranché, au lieu de devenir silencieuse jusqu'au redémarrage de Paperback.
 
 ##### Documents
 * Les pages qui utilisent un tableau pour leur mise en page se lisent comme du texte, donc Rechercher, `Enter`, et Titres fonctionnent dans celles-ci.
