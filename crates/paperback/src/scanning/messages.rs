@@ -307,7 +307,8 @@ mod tests {
 	fn the_feeder_summary_counts_pages_and_blanks() {
 		assert!(feeder_finished(12, 0).starts_with("Scanned 12 pages. To scan more"));
 		assert!(
-			feeder_finished(1, 2).starts_with("Scanned 1 page. 2 blank pages left out. They might have been the wrong side up")
+			feeder_finished(1, 2)
+				.starts_with("Scanned 1 page. 2 blank pages left out. They might have been the wrong side up")
 		);
 	}
 
