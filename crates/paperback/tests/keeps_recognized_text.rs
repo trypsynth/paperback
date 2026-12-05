@@ -1,4 +1,5 @@
 #![cfg(target_os = "windows")]
+use std::fs;
 
 mod common;
 
@@ -26,7 +27,7 @@ fn a_page_read_by_ocr_is_there_when_the_document_is_opened_again() {
 	common::alt_f4();
 	let status = app.wait_exit(Duration::from_secs(10));
 	assert!(status.success(), "app exited with {status:?}");
-	let saved = std::fs::read_dir(app.config_dir().join("ocr")).map_or(0, Iterator::count);
+	let saved = fs::read_dir(app.config_dir().join("ocr")).map_or(0, Iterator::count);
 	assert_eq!(saved, 1, "the page should be kept for the next time");
 	let app = app.relaunch();
 	common::wait_for_reader_focus(app.pid);

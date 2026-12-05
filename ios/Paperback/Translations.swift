@@ -16,10 +16,17 @@ struct PluralRule {
 	private let expression: String
 
 	init?(header: String?) {
-		guard let line = header?.split(whereSeparator: \.isNewline).first(where: { $0.hasPrefix("Plural-Forms:") }).map(String.init), let formsAt = line.range(of: "nplurals="), let expressionAt = line.range(of: "plural=", range: formsAt.upperBound..<line.endIndex), let forms = Int(line[formsAt.upperBound...].prefix(while: \.isNumber)), forms > 0 else {
+		guard
+			let line = header?.split(whereSeparator: \.isNewline).first(where: { $0.hasPrefix("Plural-Forms:") }).map(
+				String.init), let formsAt = line.range(of: "nplurals="),
+			let expressionAt = line.range(of: "plural=", range: formsAt.upperBound..<line.endIndex),
+			let forms = Int(line[formsAt.upperBound...].prefix(while: \.isNumber)), forms > 0
+		else {
 			return nil
 		}
-		let expression = (line[expressionAt.upperBound...].split(separator: ";", omittingEmptySubsequences: false).first ?? "").trimmingCharacters(in: .whitespaces)
+		let expression =
+			(line[expressionAt.upperBound...].split(separator: ";", omittingEmptySubsequences: false).first ?? "")
+			.trimmingCharacters(in: .whitespaces)
 		guard !expression.isEmpty else {
 			return nil
 		}
@@ -40,10 +47,13 @@ struct PluralRule {
 		guard let question = topLevelIndex(of: "?", in: text) else {
 			return Int(text) ?? boolean(text, n).map { $0 ? 1 : 0 }
 		}
-		guard let colon = topLevelIndex(of: ":", in: text, from: text.index(after: question)), let condition = boolean(String(text[..<question]), n) else {
+		guard let colon = topLevelIndex(of: ":", in: text, from: text.index(after: question)),
+			let condition = boolean(String(text[..<question]), n)
+		else {
 			return nil
 		}
-		return ternary(String(condition ? text[text.index(after: question)..<colon] : text[text.index(after: colon)...]), n)
+		return ternary(
+			String(condition ? text[text.index(after: question)..<colon] : text[text.index(after: colon)...]), n)
 	}
 
 	private static func boolean(_ expression: String, _ n: Int) -> Bool? {
@@ -64,7 +74,9 @@ struct PluralRule {
 			guard let at = topLevelIndex(of: op, in: text) else {
 				continue
 			}
-			guard let left = arithmetic(String(text[..<at]), n), let right = arithmetic(String(text[text.index(at, offsetBy: op.count)...]), n) else {
+			guard let left = arithmetic(String(text[..<at]), n),
+				let right = arithmetic(String(text[text.index(at, offsetBy: op.count)...]), n)
+			else {
 				return nil
 			}
 			switch op {
@@ -82,7 +94,9 @@ struct PluralRule {
 	private static func arithmetic(_ expression: String, _ n: Int) -> Int? {
 		let text = withoutEnclosingParentheses(expression)
 		if let modulo = topLevelIndex(of: "%", in: text) {
-			guard let left = arithmetic(String(text[..<modulo]), n), let right = arithmetic(String(text[text.index(after: modulo)...]), n), right != 0 else {
+			guard let left = arithmetic(String(text[..<modulo]), n),
+				let right = arithmetic(String(text[text.index(after: modulo)...]), n), right != 0
+			else {
 				return nil
 			}
 			return left % right
@@ -114,7 +128,9 @@ struct PluralRule {
 		return false
 	}
 
-	private static func topLevelIndex(of token: String, in text: String, from start: String.Index? = nil) -> String.Index? {
+	private static func topLevelIndex(of token: String, in text: String, from start: String.Index? = nil) -> String
+		.Index?
+	{
 		var depth = 0
 		var index = start ?? text.startIndex
 		while index < text.endIndex {
@@ -138,7 +154,9 @@ struct PluralRule {
 
 /// The po header is the entry with the empty msgid, which `NSLocalizedString` can't look up, so it's read from the file. English has no catalogue.
 private let catalogueRule: PluralRule? = {
-	guard let path = Bundle.main.path(forResource: "Localizable", ofType: "strings"), let strings = NSDictionary(contentsOfFile: path) else {
+	guard let path = Bundle.main.path(forResource: "Localizable", ofType: "strings"),
+		let strings = NSDictionary(contentsOfFile: path)
+	else {
 		return nil
 	}
 	return PluralRule(header: strings[""] as? String)

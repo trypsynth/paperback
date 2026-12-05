@@ -1,4 +1,5 @@
 import XCTest
+
 @testable import Paperback
 
 final class FormatDurationTests: XCTestCase {

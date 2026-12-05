@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.paperback.android.t
+import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.dialogs.BookmarkRemoveDialog
 import dev.paperback.android.ui.state.MainScreenViewModel
 import dev.paperback.android.ui.state.formatDuration
@@ -91,7 +92,7 @@ fun BookmarksScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () 
 			val closestFocus = remember { FocusRequester() }
 			LaunchedEffect(filter) {
 				// So TalkBack starts on the bookmark nearest the reader rather than the top of a long list.
-				if (closest >= 0) runCatching { closestFocus.requestFocus() }
+				if (closest >= 0) closestFocus.requestFocusIfPlaced()
 			}
 			// Otherwise the navigation bar half covers the last row; the top bar pads itself.
 			LazyColumn(

@@ -23,7 +23,8 @@ func chapterProgressText(_ progress: ChapterProgressFfi) -> String {
 			parts.append(withElapsed.replacingOccurrences(of: "{}", with: formatDuration(progress.totalMs)))
 		}
 		// TRANSLATORS: Announced with how far into an audiobook's chapter the reader is: the time left in it; {} is written like 12:05
-		parts.append(t("{} left").replacingOccurrences(of: "{}", with: formatDuration(progress.totalMs - progress.elapsedMs)))
+		parts.append(
+			t("{} left").replacingOccurrences(of: "{}", with: formatDuration(progress.totalMs - progress.elapsedMs)))
 	}
 	return parts.joined(separator: ", ")
 }

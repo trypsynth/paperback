@@ -1,7 +1,7 @@
 use std::{
 	collections::HashMap,
 	fs::File,
-	io::{Cursor, Read},
+	io::{Cursor, Read, Seek},
 };
 
 use anyhow::{Context, Result};
@@ -125,7 +125,7 @@ fn decrypt_if_encrypted(compound: &mut CompoundFile<File>, context: &ParserConte
 }
 
 /// An empty result is not an error: a file without this stream is read as it lies. It is taken from the same storage as the document stream it points into.
-fn read_current_user_stream<F: Read + std::io::Seek>(compound: &mut CompoundFile<F>) -> Vec<u8> {
+fn read_current_user_stream<F: Read + Seek>(compound: &mut CompoundFile<F>) -> Vec<u8> {
 	for stream_path in
 		["PP97_DUALSTORAGE/Current User", "/PP97_DUALSTORAGE/Current User", "Current User", "/Current User"]
 	{
@@ -140,7 +140,7 @@ fn read_current_user_stream<F: Read + std::io::Seek>(compound: &mut CompoundFile
 }
 
 /// A file saved for both PowerPoint 95 and 97 keeps the 95 format at the top and the 97 one in `PP97_DUALSTORAGE`, which is the one this reads.
-fn read_ppt_document_stream<F: Read + std::io::Seek>(compound: &mut CompoundFile<F>) -> Result<Vec<u8>> {
+fn read_ppt_document_stream<F: Read + Seek>(compound: &mut CompoundFile<F>) -> Result<Vec<u8>> {
 	for stream_path in [
 		"PP97_DUALSTORAGE/PowerPoint Document",
 		"/PP97_DUALSTORAGE/PowerPoint Document",

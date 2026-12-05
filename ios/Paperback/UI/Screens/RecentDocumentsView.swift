@@ -48,7 +48,9 @@ struct RecentDocumentsView: View {
 		.toolbar {
 			if !viewModel.recentDocuments.isEmpty {
 				ToolbarItem(placement: .topBarTrailing) {
-					Button(role: .destructive) { confirmingClear = true } label: {
+					Button(role: .destructive) {
+						confirmingClear = true
+					} label: {
 						// TRANSLATORS: Button that empties the recent documents list
 						Label(t("Clear Recent Documents"), systemImage: "trash")
 					}
@@ -60,7 +62,7 @@ struct RecentDocumentsView: View {
 			// TRANSLATORS: Button that empties the recent documents list
 			Button(t("Clear"), role: .destructive) { viewModel.clearRecentDocuments() }
 			// TRANSLATORS: Button to close the clear-recent-documents dialog without clearing
-			Button(t("Cancel"), role: .cancel) { }
+			Button(t("Cancel"), role: .cancel) {}
 		} message: {
 			// TRANSLATORS: Body of the dialog confirming that the recent documents list should be emptied
 			Text(t("This empties the list. The documents themselves are not deleted."))
@@ -72,7 +74,9 @@ struct RecentDocumentsView: View {
 		) { result in
 			defer { locateTarget = nil }
 			guard case .success(let urls) = result, let newURL = urls.first, let target = locateTarget else { return }
+			viewModel.rememberPickerFolder(of: newURL)
 			viewModel.locateRecentDocument(target.url, at: newURL)
 		}
+		.fileDialogDefaultDirectory(viewModel.pickerFolder)
 	}
 }

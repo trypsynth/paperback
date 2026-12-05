@@ -1,17 +1,21 @@
+use paperback_core::{config::ActionId, document::PageLayout};
 use wx_utils::seq_ids;
-use wxdragon::id::{ID_ABOUT, ID_EXIT, ID_HIGHEST};
+use wxdragon::{
+	ffi::{WXD_ID_COPY, WXD_ID_PREFERENCES, WXD_ID_SELECTALL},
+	id::{ID_ABOUT, ID_EXIT, ID_HIGHEST},
+};
 
 pub const EXIT: i32 = ID_EXIT;
 pub const ABOUT: i32 = ID_ABOUT;
-#[allow(clippy::cast_possible_truncation)]
-pub const PREFERENCES: i32 = wxdragon::ffi::WXD_ID_PREFERENCES as i32;
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
+pub const PREFERENCES: i32 = WXD_ID_PREFERENCES as i32;
 
 // Real stock ids so wxWidgets binds each to its native macOS selector with a nil target, routing it through the responder chain to the focused control (and letting AppKit add Emoji & Symbols and Dictation).
 #[cfg(target_os = "macos")]
 pub use edit_ids::*;
 #[cfg(target_os = "macos")]
 mod edit_ids {
-	#![allow(clippy::cast_possible_truncation)]
+	#![expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
 	use wxdragon::ffi;
 	pub const UNDO: i32 = ffi::WXD_ID_UNDO as i32;
 	pub const REDO: i32 = ffi::WXD_ID_REDO as i32;
@@ -20,15 +24,15 @@ mod edit_ids {
 	pub const DELETE: i32 = ffi::WXD_ID_CLEAR as i32;
 }
 
-#[allow(clippy::cast_possible_truncation)]
-pub const COPY: i32 = wxdragon::ffi::WXD_ID_COPY as i32;
-#[allow(clippy::cast_possible_truncation)]
-pub const SELECT_ALL: i32 = wxdragon::ffi::WXD_ID_SELECTALL as i32;
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
+pub const COPY: i32 = WXD_ID_COPY as i32;
+#[expect(clippy::cast_possible_truncation, reason = "wxWidgets' stock ids run from 5000 to 5999")]
+pub const SELECT_ALL: i32 = WXD_ID_SELECTALL as i32;
 
 // Above wxWidgets' stock ids, which run from 5000 to 5999. One of ours landing on a stock id takes on its meaning: on macOS wxID_CUT, wxID_COPY, wxID_PASTE and wxID_CLEAR are bound to the native cut:, copy:, paste: and delete: actions instead of to our handler.
 const BASE: i32 = ID_HIGHEST + 1;
 
-seq_ids!(BASE => OPEN, CLOSE, CLOSE_ALL, SHOW_ALL_DOCUMENTS, REOPEN_LAST_CLOSED, CLEAR_RECENT_DOCUMENTS, RELOAD, OPEN_FROM_URL);
+seq_ids!(BASE => OPEN, CLOSE, CLOSE_ALL, SHOW_ALL_DOCUMENTS, REOPEN_LAST_CLOSED, CLEAR_RECENT_DOCUMENTS, RELOAD, OPEN_FROM_URL, SCAN_DOCUMENT, SAVE_SCAN_AS);
 
 pub const RECENT_DOCUMENT_BASE: i32 = BASE + 100;
 pub const RECENT_DOCUMENT_MAX: i32 = BASE + 199;
@@ -102,13 +106,13 @@ seq_ids!(BASE + 500 => VIEW_HELP_BROWSER, VIEW_HELP_PAPERBACK, CHECK_FOR_UPDATES
 
 seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES);
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 pub const MY_SCRIBE_DOCUMENTS: i32 = BASE + 521;
 
 /// The View menu's page layout items and what each gives the open document, `None` following the app's own.
-pub const PAGE_LAYOUTS: [(i32, Option<paperback_core::document::PageLayout>); 4] = {
+pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 4] = {
 	use paperback_core::document::PageLayout;
 	[
 		(PAGE_LAYOUT_SHARED, None),
@@ -118,7 +122,7 @@ pub const PAGE_LAYOUTS: [(i32, Option<paperback_core::document::PageLayout>); 4]
 	]
 };
 
-pub const fn action_to_menu_id(action: paperback_core::config::ActionId) -> i32 {
+pub const fn action_to_menu_id(action: ActionId) -> i32 {
 	use paperback_core::config::ActionId;
 	match action {
 		ActionId::Open => OPEN,
@@ -213,6 +217,8 @@ pub const fn action_to_menu_id(action: paperback_core::config::ActionId) -> i32 
 		ActionId::Options => OPTIONS,
 		ActionId::SleepTimer => SLEEP_TIMER,
 		ActionId::BatchOcr => BATCH_OCR,
+		ActionId::ScanDocument => SCAN_DOCUMENT,
+		ActionId::SaveScanAs => SAVE_SCAN_AS,
 		ActionId::RecognizeCurrentPage => RECOGNIZE_CURRENT_PAGE,
 		ActionId::CustomizeShortcuts => CUSTOMIZE_SHORTCUTS,
 		ActionId::ImportDocumentData => IMPORT_DOCUMENT_DATA,

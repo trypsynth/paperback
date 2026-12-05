@@ -1,3 +1,5 @@
+use paperback_core::document::DocPos;
+
 use super::{DocumentManager, DocumentTab};
 use crate::{
 	text_window::{self, CtrlPos},
@@ -12,10 +14,12 @@ impl DocumentManager {
 	///
 	/// It only ever appends. Say-All keeps its own offsets into the control, and recentring or compacting here once walked a Say-All back to the top of a large file. Compaction happens where the user moves instead (see [`Self::compact_window_after_user_move`]).
 	pub fn pump_window_extend(&mut self) {
+		let Some(doc_pos) = self.reading_position() else {
+			return;
+		};
 		let Some(tab) = self.active_tab_mut() else {
 			return;
 		};
-		let doc_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let doc_len = tab.session.document_len();
 		if !tab.window.wants_extension_for(doc_pos, doc_len) {
 			return;
@@ -125,8 +129,7 @@ impl DocumentManager {
 			let Some(tab) = self.active_tab_mut() else {
 				return;
 			};
-			let offset =
-				if to_end { tab.session.document_len().as_pos() } else { paperback_core::document::DocPos::ZERO };
+			let offset = if to_end { tab.session.document_len().as_pos() } else { DocPos::ZERO };
 			let update = move_to_offset_and_record_history(tab, offset);
 			(tab.track, update)
 		};

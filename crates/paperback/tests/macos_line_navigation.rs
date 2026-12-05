@@ -1,14 +1,15 @@
 #[cfg(target_os = "macos")]
+use wxdragon::app;
+#[cfg(target_os = "macos")]
 #[path = "../src/ui/reader_input/macos.rs"]
 pub mod macos;
 
 #[cfg(target_os = "macos")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_window.rs"]
 pub mod text_window;
 
 #[cfg(target_os = "macos")]
-#[allow(dead_code)]
 #[path = "../src/ui/reader_ctrl.rs"]
 pub mod reader_ctrl;
 
@@ -86,7 +87,7 @@ fn main() {
 		assert_eq!(adjacent_line_start(false), Some(None));
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	}).unwrap();
 	assert!(passed.get(), "native navigation checks did not complete");
 	println!("Passed real wxWidgets/macOS navigation checks");

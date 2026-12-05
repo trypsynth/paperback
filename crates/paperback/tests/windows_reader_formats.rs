@@ -1,15 +1,17 @@
 //! A screen reader reads headings and list items from `EM_GETPARAFORMAT`, and links from `CFE_LINK` or the Text Object Model's `tomLink` unit.
 //! Paragraph formats must not change anything a sighted reader sees.
 //! The word and visual line a key moves to are measured the way the control lays out the text.
+#[cfg(target_os = "windows")]
+use wxdragon::app;
 
 // The included modules' own unit tests compile here too, unused.
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_format.rs"]
 pub mod text_format;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/rtf.rs"]
 pub mod rtf;
 
@@ -30,12 +32,11 @@ pub mod paragraph_format;
 pub mod link_format;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_window.rs"]
 pub mod text_window;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code)]
 #[path = "../src/ui/reader_ctrl.rs"]
 pub mod reader_ctrl;
 
@@ -75,7 +76,7 @@ mod support {
 		HWND(text_ctrl.get_handle())
 	}
 
-	#[allow(clippy::cast_possible_truncation, reason = "Win32 struct sizes fit a u32")]
+	#[expect(clippy::cast_possible_truncation, reason = "Win32 struct sizes fit a u32")]
 	pub fn characters_at(text_ctrl: TextCtrl, position: i64) -> CHARFORMATW {
 		let mut cf = CHARFORMAT2W::default();
 		cf.Base.cbSize = size_of::<CHARFORMAT2W>() as u32;
@@ -139,7 +140,7 @@ mod paragraph_styles {
 		},
 	];
 
-	#[allow(clippy::cast_possible_truncation, reason = "Win32 struct sizes fit a u32")]
+	#[expect(clippy::cast_possible_truncation, reason = "Win32 struct sizes fit a u32")]
 	fn paragraph_at(text_ctrl: TextCtrl, position: i64) -> PARAFORMAT2 {
 		let mut pf = PARAFORMAT2::default();
 		pf.Base.cbSize = size_of::<PARAFORMAT2>() as u32;
@@ -407,7 +408,7 @@ fn main() {
 		units::run(text_ctrl);
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	})
 	.unwrap();
 	assert!(passed.get(), "reader format checks did not complete");

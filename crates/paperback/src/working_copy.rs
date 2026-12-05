@@ -3,7 +3,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use tempfile::TempDir;
+use tempfile::{Builder, TempDir};
 
 /// Dropping it deletes the folder, so the copy lasts exactly as long as whatever reads it; it's never reused as a cache.
 pub struct WorkingCopy {
@@ -13,7 +13,7 @@ pub struct WorkingCopy {
 
 impl WorkingCopy {
 	pub fn new(file_name: &str) -> io::Result<Self> {
-		let dir = tempfile::Builder::new().prefix("paperback-").tempdir()?;
+		let dir = Builder::new().prefix("paperback-").tempdir()?;
 		let path = dir.path().join(file_name);
 		Ok(Self { _dir: dir, path })
 	}

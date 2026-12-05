@@ -17,9 +17,10 @@ use paperback_core::{
 };
 use patois::t;
 use wxdragon::prelude::*;
+use zip::ZipArchive;
 
 use super::dialogs;
-use crate::ui::{dialogs::ZipChoice, document_manager::prompt_for_password};
+use crate::ui::{app, dialogs::ZipChoice, document_manager::prompt_for_password};
 
 pub fn choose_format(frame: &Frame, path: &Path, config: &Rc<Mutex<ConfigManager>>) -> bool {
 	ensure_parser_for_unknown_file(frame, path, config)
@@ -83,7 +84,7 @@ pub fn browse_zip(frame: &Frame, path: &Path, quit_if_closed: bool) -> Option<Pa
 	}
 	let Some(names) = File::open(path)
 		.ok()
-		.and_then(|file| zip::ZipArchive::new(BufReader::new(file)).ok())
+		.and_then(|file| ZipArchive::new(BufReader::new(file)).ok())
 		.and_then(|archive| zip_books_to_browse(&archive))
 	else {
 		return Some(path.to_path_buf());
@@ -95,7 +96,7 @@ pub fn browse_zip(frame: &Frame, path: &Path, quit_if_closed: bool) -> Option<Pa
 			if quit_if_closed {
 				// Queued so the frame closes from the event loop, not from inside this open call.
 				wxdragon::call_after(Box::new(|| {
-					if let Some(window) = crate::ui::app::main_window_from_ptr() {
+					if let Some(window) = app::main_window_from_ptr() {
 						window.frame().close(false);
 					}
 				}));

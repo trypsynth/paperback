@@ -1,6 +1,5 @@
 //! The braille ASCII of countries whose braille files are often written with another table than the one liblouis displays braille with, such as by DAISY Pipeline, whose tables come from Dotify's braille-utils. Each gives the character for each of the 64 cells, in the order of the cell's dots as bits, as `BRAILLE_ASCII` does.
-
-use std::{borrow::Cow, collections::HashMap};
+use std::{borrow::Cow, collections::HashMap, str};
 
 use encoding_rs::{WINDOWS_1250, WINDOWS_1252};
 
@@ -53,7 +52,7 @@ impl NationalAscii {
 
 	/// A file that isn't UTF-8 is read in the code page the table's embossers use.
 	pub fn decode<'a>(&self, bytes: &'a [u8]) -> Cow<'a, str> {
-		if let Ok(text) = std::str::from_utf8(bytes) {
+		if let Ok(text) = str::from_utf8(bytes) {
 			return Cow::Borrowed(text);
 		}
 		match self.encoding {

@@ -10,7 +10,7 @@ license = "MIT"
 repository = "https://github.com/trypsynth/paperback"
 
 [workspace.dependencies]
-anyhow = "1.0.104"
+anyhow = "1.0.105"
 base64 = "0.23.1"
 bitflags = "2.13.2"
 image = { version = "0.25.10", default-features = false }
@@ -20,16 +20,16 @@ paperback-formats = { path = "crates/paperback-formats" }
 patois = "0.3.3"
 patois-build = "0.1.21"
 rayon = "1.12.0"
-rstest = "0.28.0"
+rstest = "0.29.1"
 serde_json = "1.0.154"
-shipfitter = "0.2.5"
+shipfitter = "0.2.6"
 tempfile = "3.27.0"
-toml = "1.2.1"
+toml = "1.2.3"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
-windows = "0.62.2"
-windows-core = "0.62.2"
-zip = { version = "9.6.0", default-features = false, features = ["deflate"] }
+windows = "0.101.0"
+windows-core = "0.101.0"
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 
 [workspace.lints.rust]
 # objc's msg_send! checks a cargo-clippy feature no crate defines.
@@ -39,6 +39,11 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("cargo-cli
 all = { level = "deny", priority = -1 }
 pedantic = { level = "warn", priority = -1 }
 nursery = { level = "warn", priority = -1 }
+# From the restriction group: a path from a crate root, like std::fs::write or crate::ui::menu, is imported instead.
+absolute_paths = "warn"
+# An exception says why, and is an expect: it fails once the warning it silences is gone, so a stale one is noticed.
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
 assert_is_empty = "allow"
 cast_precision_loss = "allow"
 items_after_statements = "allow"

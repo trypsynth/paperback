@@ -1,4 +1,4 @@
-use std::{collections::HashSet, fmt::Write};
+use std::{collections::HashSet, fmt::Write, mem};
 
 use ego_tree::NodeRef;
 use scraper::{ElementRef, Html, Node, node};
@@ -328,7 +328,7 @@ impl HtmlToText {
 			let heading_offset = self.text.get_current_text_position();
 			let heading_text = Self::get_element_text(node, document);
 			if !heading_text.is_empty() {
-				#[allow(clippy::cast_possible_wrap)]
+				#[expect(clippy::cast_possible_wrap, reason = "a heading level is 1 to 6")]
 				self.headings.push(HeadingInfo { offset: heading_offset, level: level as i32, text: heading_text });
 			}
 		}
@@ -340,7 +340,7 @@ impl HtmlToText {
 			if !self.current_link_text.is_empty() {
 				let collapsed_text = collapse_whitespace(&self.current_link_text);
 				let mut searched = 0;
-				for (image_text, mut info, is_figure) in std::mem::take(&mut self.current_link_images) {
+				for (image_text, mut info, is_figure) in mem::take(&mut self.current_link_images) {
 					let Some(found) = collapsed_text[searched..].find(&image_text) else { continue };
 					let start = searched + found;
 					info.offset = self.link_start_pos + DocLen::of(&collapsed_text[..start]);
@@ -358,7 +358,7 @@ impl HtmlToText {
 				let written = self.text.get_current_text_position().since(written_from);
 				let leading = DocLen::of(&collapsed_text[..collapsed_text.len() - collapsed_text.trim_start().len()]);
 				let dropped = DocLen::of(&collapsed_text).saturating_sub(written).min(leading);
-				for formula in std::mem::take(&mut self.current_link_formulas) {
+				for formula in mem::take(&mut self.current_link_formulas) {
 					let Some(start) =
 						place_in_collapsed(&self.current_link_text, formula.raw_start, &collapsed_text, &formula.text)
 					else {

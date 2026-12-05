@@ -1,4 +1,4 @@
-use std::{error::Error, fmt::Write as _, fs, path::Path};
+use std::{env, error::Error, fmt::Write as _, fs, path::Path};
 
 use patois::language_name;
 use patois_build::po::PoDocument;
@@ -24,7 +24,7 @@ pub fn write_app_readmes(out_dir: &Path) -> Result<(), Box<dyn Error>> {
 
 /// Runs after cobalt has built the rest of the site, writing into it.
 pub fn site_docs() -> Result<(), Box<dyn Error>> {
-	let out_dir = std::env::args().nth(2).map_or_else(|| project_root().join("web/_site"), Into::into);
+	let out_dir = env::args().nth(2).map_or_else(|| project_root().join("web/_site"), Into::into);
 	fs::create_dir_all(&out_dir)?;
 	let readmes = readmes(&project_root().join("doc"))?;
 	let released =

@@ -1,5 +1,5 @@
-import SwiftUI
 import Combine
+import SwiftUI
 import UIKit
 
 @MainActor
@@ -66,14 +66,26 @@ final class AppViewModel {
 		didSet {
 			guard pageLayout != oldValue else { return }
 			configManager.setPageLayout(layout: pageLayout)
-			readAgain(tabs.filter { tab in
-				let path = tab.url.path(percentEncoded: false)
-				return configManager.pageLayoutAppliesTo(path: path) && configManager.getDocumentPageLayout(path: path) == nil
-			})
+			readAgain(
+				tabs.filter { tab in
+					let path = tab.url.path(percentEncoded: false)
+					return configManager.pageLayoutAppliesTo(path: path)
+						&& configManager.getDocumentPageLayout(path: path) == nil
+				})
 		}
 	}
 
 	var recentDocuments: [RecentDocument] = []
+
+	/// Every file picker opens in the folder the last picked file came from, as the system open dialogs do on Windows and macOS. iOS on its own reopens the last folder browsed, which cancelling or locating a book elsewhere moves.
+	private(set) var pickerFolder: URL? = UserDefaults.standard.url(forKey: AppViewModel.pickerFolderKey)
+	private static let pickerFolderKey = "picker_folder"
+
+	func rememberPickerFolder(of url: URL) {
+		let folder = url.deletingLastPathComponent()
+		pickerFolder = folder
+		UserDefaults.standard.set(folder, forKey: Self.pickerFolderKey)
+	}
 
 	let configManager = ConfigManagerFfi()
 	@ObservationIgnored private var cancellables = Set<AnyCancellable>()
@@ -126,7 +138,8 @@ final class AppViewModel {
 
 		let savedPause = configManager.getAppString(key: "tts_paragraph_pause_ms", defaultValue: "")
 		if let ms = Int(savedPause) {
-			ttsManager.paragraphPauseMs = min(max(ms, paragraphPauseRangeMs.lowerBound), paragraphPauseRangeMs.upperBound)
+			ttsManager.paragraphPauseMs = min(
+				max(ms, paragraphPauseRangeMs.lowerBound), paragraphPauseRangeMs.upperBound)
 		}
 
 		loadRecentsFromConfig()
@@ -180,7 +193,9 @@ final class AppViewModel {
 		let scopeStarted = url.startAccessingSecurityScopedResource()
 		let path = url.path(percentEncoded: false)
 		do {
-			let session = try Self.openSession(path: path, password: password ?? configManager.getDocumentPassword(path: path), pageLayout: configManager.pageLayoutFor(path: path))
+			let session = try Self.openSession(
+				path: path, password: password ?? configManager.getDocumentPassword(path: path),
+				pageLayout: configManager.pageLayoutFor(path: path))
 			activeTabId = addTab(url: url, session: session, scopeStarted: scopeStarted)
 			if track {
 				configManager.addRecentDocument(path: path)
@@ -198,8 +213,11 @@ final class AppViewModel {
 		}
 	}
 
-	nonisolated private static func openSession(path: String, password: String, pageLayout: PageLayout) throws -> DocumentSession {
-		try DocumentSession.newFfi(filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout)
+	nonisolated private static func openSession(path: String, password: String, pageLayout: PageLayout) throws
+		-> DocumentSession
+	{
+		try DocumentSession.newFfi(
+			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.
@@ -231,17 +249,24 @@ final class AppViewModel {
 	private func readAgain(_ readTabs: [DocumentTab]) {
 		let requests = readTabs.map { tab in
 			let path = tab.url.path(percentEncoded: false)
-			return ReadAgainRequest(id: tab.id, path: path, password: configManager.getDocumentPassword(path: path), pageLayout: configManager.pageLayoutFor(path: path))
+			return ReadAgainRequest(
+				id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
+				pageLayout: configManager.pageLayoutFor(path: path))
 		}
 		guard !requests.isEmpty else { return }
 		let previous = readAgainTask
 		readAgainTask = Task {
 			await previous?.value
 			let sessions = await Task.detached {
-				requests.map { request in try? Self.openSession(path: request.path, password: request.password, pageLayout: request.pageLayout) }
+				requests.map { request in
+					try? Self.openSession(
+						path: request.path, password: request.password, pageLayout: request.pageLayout)
+				}
 			}.value
 			for (request, session) in zip(requests, sessions) {
-				guard let session, configManager.pageLayoutFor(path: request.path) == request.pageLayout else { continue }
+				guard let session, configManager.pageLayoutFor(path: request.path) == request.pageLayout else {
+					continue
+				}
 				replaceSession(ofTab: request.id, with: session)
 			}
 		}
@@ -250,7 +275,8 @@ final class AppViewModel {
 	private func replaceSession(ofTab id: UUID, with session: DocumentSession) {
 		guard let index = tabs.firstIndex(where: { $0.id == id }), let old = tabs[index].session else { return }
 		let isActive = id == activeTabId
-		let position = positionAfterReadingAgain(isActive ? reading.ttsPosition : tabs[index].currentPosition, from: old, to: session)
+		let position = positionAfterReadingAgain(
+			isActive ? reading.ttsPosition : tabs[index].currentPosition, from: old, to: session)
 		bookModels[id] = nil
 		tabs[index].session = session
 		tabs[index].currentPosition = position
@@ -295,12 +321,18 @@ final class AppViewModel {
 			guard let url = resolvedURL(forPath: path) else { return nil }
 			let password = configManager.getDocumentPassword(path: url.path(percentEncoded: false))
 			let pageLayout = configManager.pageLayoutFor(path: url.path(percentEncoded: false))
-			return RestoreRequest(path: path, url: url, password: password, pageLayout: pageLayout, scopeStarted: url.startAccessingSecurityScopedResource())
+			return RestoreRequest(
+				path: path, url: url, password: password, pageLayout: pageLayout,
+				scopeStarted: url.startAccessingSecurityScopedResource())
 		}
 		restoreTask = Task {
 			let results = await Task.detached {
 				requests.map { request in
-					Result { try Self.openSession(path: request.url.path(percentEncoded: false), password: request.password, pageLayout: request.pageLayout) }
+					Result {
+						try Self.openSession(
+							path: request.url.path(percentEncoded: false), password: request.password,
+							pageLayout: request.pageLayout)
+					}
 				}
 			}.value
 			// A book opened while these parsed keeps the reader; the restored tabs go in behind it.
@@ -334,7 +366,8 @@ final class AppViewModel {
 		let preferred = Bundle.main.preferredLocalizations.first ?? "en"
 		let lang = preferred.split(separator: "-").first.map(String.init) ?? preferred
 		// Probing the bundle rather than a hardcoded language list, which drifted out of sync with the readme files that exist.
-		let localizedURL = Bundle.main.url(forResource: "readme-\(lang)", withExtension: "html", subdirectory: "Readmes")
+		let localizedURL = Bundle.main.url(
+			forResource: "readme-\(lang)", withExtension: "html", subdirectory: "Readmes")
 		let fallbackURL = Bundle.main.url(forResource: "readme", withExtension: "html", subdirectory: "Readmes")
 		guard let url = localizedURL ?? fallbackURL else {
 			// TRANSLATORS: Shown when the bundled Help document fails to load
@@ -424,6 +457,16 @@ final class AppViewModel {
 		}
 	}
 
+	/// The active tab closes last, so the reader isn't switched to each of the others on the way.
+	func closeAllTabs() {
+		for tab in tabs where tab.id != activeTabId {
+			closeTab(tab)
+		}
+		if let active = activeTab {
+			closeTab(active)
+		}
+	}
+
 	func setActiveTab(_ tab: DocumentTab) {
 		activeTabId = tab.id
 	}
@@ -490,12 +533,17 @@ final class AppViewModel {
 	private func movePathSettings(from oldPath: String, to newPath: String) {
 		configManager.renameDocumentPath(oldPath: oldPath, newPath: newPath)
 		let defaults = UserDefaults.standard
-		if let bookmark = defaults.data(forKey: bookmarkKey(oldPath)) { defaults.set(bookmark, forKey: bookmarkKey(newPath)) }
+		if let bookmark = defaults.data(forKey: bookmarkKey(oldPath)) {
+			defaults.set(bookmark, forKey: bookmarkKey(newPath))
+		}
 		defaults.removeObject(forKey: bookmarkKey(oldPath))
 	}
 
 	private func saveBookmark(for url: URL, path: String) {
-		guard let data = try? url.bookmarkData(options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil) else { return }
+		guard
+			let data = try? url.bookmarkData(
+				options: .minimalBookmark, includingResourceValuesForKeys: nil, relativeTo: nil)
+		else { return }
 		UserDefaults.standard.set(data, forKey: bookmarkKey(path))
 	}
 
@@ -505,7 +553,8 @@ final class AppViewModel {
 
 	private func updateTabPosition(_ position: Int64) {
 		guard let id = activeTabId,
-		      let idx = tabs.firstIndex(where: { $0.id == id }) else { return }
+			let idx = tabs.firstIndex(where: { $0.id == id })
+		else { return }
 		tabs[idx].currentPosition = position
 		let path = tabs[idx].url.path(percentEncoded: false)
 		configManager.setDocumentPosition(path: path, position: position)
@@ -540,7 +589,7 @@ enum NavUnit: Hashable {
 	init(_ stored: NavigationUnit) {
 		switch stored {
 		case .segment(segmentType: let type): self = .segment(type)
-		case .seconds(seconds: let seconds): self = .time(seconds: Int(seconds))
+		case .seconds(let seconds): self = .time(seconds: Int(seconds))
 		}
 	}
 

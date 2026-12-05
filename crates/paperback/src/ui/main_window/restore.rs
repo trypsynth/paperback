@@ -6,6 +6,7 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, ensure_parser_ready_for_path, links::open_links_then, rebuild_menu_bar, update_title_from_manager,
 };
+use crate::ui::scan_session;
 
 #[derive(Default)]
 struct RestoreState {
@@ -17,9 +18,12 @@ pub(super) fn schedule_restore_documents(
 	frame: Frame,
 	doc_manager: Rc<Mutex<DocumentManager>>,
 	config: Rc<Mutex<ConfigManager>>,
+	live_region_label: StaticText,
 ) {
 	let restore = config.lock().unwrap().get_app_bool("restore_previous_documents", true);
 	if !restore {
+		// Nothing is reopened, so scans in progress left from last time are offered once the window is up.
+		offer_unsaved_scans_soon(frame, doc_manager, config);
 		return;
 	}
 	let state = Rc::new(Mutex::new(RestoreState::default()));
@@ -57,6 +61,9 @@ pub(super) fn schedule_restore_documents(
 				tracing::info!(path = %path.display(), "previously open document is missing; forgetting it");
 				return false;
 			}
+			if !scan_session::prepare_to_reopen(path, live_region_label) {
+				return false;
+			}
 			if !ensure_parser_ready_for_path(&frame, path, &config) {
 				return false;
 			}
@@ -79,9 +86,26 @@ pub(super) fn schedule_restore_documents(
 			dm.lock().unwrap().restore_focus();
 			// A large book keeps the window busy for seconds, and a screen reader told about focus meanwhile is left silent on it (#920); repeating it costs nothing otherwise.
 			focus_again_once_settled(&frame, &dm);
+			scan_session::offer_unsaved_scans(frame, &dm, &cfg);
 		});
 	});
 }
+
+fn offer_unsaved_scans_soon(frame: Frame, doc_manager: Rc<Mutex<DocumentManager>>, config: Rc<Mutex<ConfigManager>>) {
+	let timer_holder: Rc<RefCell<Option<Timer<Frame>>>> = Rc::new(RefCell::new(None));
+	let holder = Rc::clone(&timer_holder);
+	let timer = Timer::new(&frame);
+	timer.on_tick(move |_event| {
+		*holder.borrow_mut() = None;
+		scan_session::offer_unsaved_scans(frame, &doc_manager, &config);
+	});
+	if timer.start(OFFER_DELAY_MS, true) {
+		*timer_holder.borrow_mut() = Some(timer);
+	}
+}
+
+/// After the window has come up and the screen reader has spoken it.
+const OFFER_DELAY_MS: i32 = 1500;
 
 const RESTORE_DOWNLOAD_LIMIT: u64 = 2 * 1024 * 1024;
 

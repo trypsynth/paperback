@@ -1,11 +1,11 @@
 //! An unpacked EPUB or eBraille book, a folder of files opened by its package document, read by zipping the files it names into a cache once, so it is read as a packaged book is.
 //!
 //! Only the package documents and the files their manifests list go in, so opening a stray `.opf` in a folder of other things doesn't zip the folder.
-
 use std::{
 	collections::BTreeSet,
 	env,
 	fs::{self, File},
+	io,
 	io::{BufWriter, Write},
 	path::{Path, PathBuf},
 	time::UNIX_EPOCH,
@@ -14,7 +14,7 @@ use std::{
 use anyhow::{Context, Result};
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use percent_encoding::percent_decode_str;
-use roxmltree::{Document as XmlDocument, ParsingOptions};
+use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use sha1::{Digest, Sha1};
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
@@ -49,7 +49,7 @@ pub fn is_braille_package(package: &str) -> bool {
 	else {
 		return false;
 	};
-	document.descendants().filter(roxmltree::Node::is_element).any(|node| {
+	document.descendants().filter(Node::is_element).any(|node| {
 		let text = node.text().unwrap_or_default().trim();
 		match node.tag_name().name() {
 			"language" => text.split('-').any(|subtag| subtag.eq_ignore_ascii_case("Brai")),
@@ -209,7 +209,7 @@ fn write_zip(root: &Path, container: &str, files: &BTreeSet<String>, output: &Pa
 	for name in files.iter().filter(|name| name.as_str() != CONTAINER && name.as_str() != "mimetype") {
 		zip.start_file(name.as_str(), options)?;
 		let mut source = File::open(root.join(name)).with_context(|| format!("Failed to read '{name}'"))?;
-		std::io::copy(&mut source, &mut zip).with_context(|| format!("Failed to copy '{name}'"))?;
+		io::copy(&mut source, &mut zip).with_context(|| format!("Failed to copy '{name}'"))?;
 	}
 	zip.finish()?.flush()?;
 	Ok(())
@@ -243,7 +243,10 @@ mod tests {
 
 #[cfg(test)]
 mod book_tests {
-	use std::fs;
+	use std::{
+		fs,
+		path::{Path, PathBuf},
+	};
 
 	use crate::{
 		document::{MarkerType, ParserContext},
@@ -252,7 +255,7 @@ mod book_tests {
 	};
 
 	fn write(dir: &TempDir, name: &str, contents: &[u8]) {
-		let path = std::path::PathBuf::from(dir.join_str(name));
+		let path = PathBuf::from(dir.join_str(name));
 		fs::create_dir_all(path.parent().expect("a folder")).expect("create the folder");
 		fs::write(path, contents).expect("write a file");
 	}
@@ -268,7 +271,7 @@ mod book_tests {
 		assert!(document.buffer.content.contains("Max at the Zoo"), "{}", document.buffer.content);
 		let picture =
 			document.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Image).expect("a picture");
-		let path = std::path::Path::new(&picture.reference);
+		let path = Path::new(&picture.reference);
 		assert!(path.is_absolute() && path.is_file(), "{}", picture.reference);
 	}
 

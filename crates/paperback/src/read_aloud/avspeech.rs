@@ -1,8 +1,7 @@
 //! macOS's own voices, the ones System Settings lists under Spoken Content, through `AVSpeechSynthesizer`.
 //!
 //! The synthesizer hands over its audio, and says which word it has reached, on the main thread's run loop, so a paragraph is synthesized on another thread while the UI's event loop delivers it.
-
-use std::{ptr::NonNull, sync::mpsc, time::Duration};
+use std::{ptr::NonNull, slice, sync::mpsc, time::Duration};
 
 use anyhow::{Context, Result, bail};
 use block2::RcBlock;
@@ -141,7 +140,7 @@ impl SpeechEngine for AvSpeech {
 unsafe fn mono_samples(buffer: &AVAudioPCMBuffer) -> (u32, Vec<i16>) {
 	unsafe {
 		let format = buffer.format();
-		#[allow(
+		#[expect(
 			clippy::cast_possible_truncation,
 			clippy::cast_sign_loss,
 			reason = "speech is sampled well under 4 GHz"
@@ -157,8 +156,8 @@ unsafe fn mono_samples(buffer: &AVAudioPCMBuffer) -> (u32, Vec<i16>) {
 				if channels.is_null() {
 					Vec::new()
 				} else {
-					#[allow(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
-					std::slice::from_raw_parts((*channels).as_ptr(), frames)
+					#[expect(clippy::cast_possible_truncation, reason = "clamped to i16's range first")]
+					slice::from_raw_parts((*channels).as_ptr(), frames)
 						.iter()
 						.map(|&sample| (sample * 32_768.0).round().clamp(-32_768.0, 32_767.0) as i16)
 						.collect()
@@ -169,7 +168,7 @@ unsafe fn mono_samples(buffer: &AVAudioPCMBuffer) -> (u32, Vec<i16>) {
 				if channels.is_null() {
 					Vec::new()
 				} else {
-					std::slice::from_raw_parts((*channels).as_ptr(), frames).to_vec()
+					slice::from_raw_parts((*channels).as_ptr(), frames).to_vec()
 				}
 			}
 			_ => Vec::new(),

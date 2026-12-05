@@ -119,7 +119,8 @@ fun getNextUnitLabel(type: SegmentTypeFfi): String = when (type) {
 	SegmentTypeFfi.FIGURE -> t("Next Figure")
 }
 
-/** Matches the labels desktop shows for the same presets in its Options dialog. */
+/** Matches the labels desktop shows for the same presets in its Options dialog. The magic numbers are the seconds each label names. */
+@Suppress("MagicNumber")
 fun getSeekAmountName(seconds: Int): String = when (seconds) {
 	// TRANSLATORS: Audio seek amount, shown as a navigation unit in the read-aloud bar
 	5 -> t("5 seconds")

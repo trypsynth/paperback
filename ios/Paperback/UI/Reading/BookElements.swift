@@ -16,7 +16,8 @@ extension ReadingUnitFfi {
 	func range(of link: ReadingLinkFfi) -> Range<String.Index>? {
 		let scalars = text.unicodeScalars
 		guard let start = scalars.index(scalars.startIndex, offsetBy: Int(link.start), limitedBy: scalars.endIndex),
-		      let end = scalars.index(start, offsetBy: Int(link.length), limitedBy: scalars.endIndex) else { return nil }
+			let end = scalars.index(start, offsetBy: Int(link.length), limitedBy: scalars.endIndex)
+		else { return nil }
 		return start..<end
 	}
 }
@@ -38,7 +39,9 @@ final class ParagraphElement: UIAccessibilityElement, BookElement {
 		super.init(accessibilityContainer: container)
 		switch unit.kind {
 		case .heading:
-			accessibilityAttributedLabel = NSAttributedString(string: unit.description.isEmpty ? unit.text : unit.description, attributes: [.accessibilityTextHeadingLevel: Int(unit.level)])
+			accessibilityAttributedLabel = NSAttributedString(
+				string: unit.description.isEmpty ? unit.text : unit.description,
+				attributes: [.accessibilityTextHeadingLevel: Int(unit.level)])
 			accessibilityTraits = .header
 		case .image:
 			accessibilityLabel = unit.description.isEmpty ? t("Image") : unit.description
@@ -144,7 +147,8 @@ final class ListElement: UIAccessibilityElement {
 		isAccessibilityElement = false
 		accessibilityContainerType = .list
 		// TRANSLATORS: Spoken on entering a list in text mode; {} is how many items it has. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
-		accessibilityLabel = nt(t("{} item"), t("{} items"), t("{} items⁣"), units.count).replacingOccurrences(of: "{}", with: "\(units.count)")
+		accessibilityLabel = nt(t("{} item"), t("{} items"), t("{} items⁣"), units.count).replacingOccurrences(
+			of: "{}", with: "\(units.count)")
 	}
 
 	nonisolated override func isEqual(_ object: Any?) -> Bool {
@@ -204,7 +208,8 @@ final class TableElement: UIAccessibilityElement, UIAccessibilityContainerDataTa
 	override var accessibilityFrame: CGRect {
 		get {
 			guard let bookView else { return .zero }
-			return UIAccessibility.convertToScreenCoordinates(bookView.frame(forUnits: firstUnit..<firstUnit + table.rowCount), in: bookView)
+			return UIAccessibility.convertToScreenCoordinates(
+				bookView.frame(forUnits: firstUnit..<firstUnit + table.rowCount), in: bookView)
 		}
 		set {}
 	}
@@ -224,10 +229,12 @@ final class TableElement: UIAccessibilityElement, UIAccessibilityContainerDataTa
 
 	override func index(ofAccessibilityElement element: Any) -> Int {
 		guard let cell = element as? TableCellElement else { return NSNotFound }
-		return order.firstIndex { table.rows[$0.row][$0.cell].column == cell.column && $0.row == cell.row } ?? NSNotFound
+		return order.firstIndex { table.rows[$0.row][$0.cell].column == cell.column && $0.row == cell.row }
+			?? NSNotFound
 	}
 
-	func accessibilityDataTableCellElement(forRow row: Int, column: Int) -> (any UIAccessibilityContainerDataTableCell)? {
+	func accessibilityDataTableCellElement(forRow row: Int, column: Int) -> (any UIAccessibilityContainerDataTableCell)?
+	{
 		table.cell(row: row, column: column).flatMap(element)
 	}
 
@@ -286,7 +293,9 @@ final class TableCellElement: UIAccessibilityElement, BookElement, UIAccessibili
 	override var accessibilityFrame: CGRect {
 		get {
 			guard let bookView else { return .zero }
-			return UIAccessibility.convertToScreenCoordinates(bookView.frame(forCellAt: column, span: columnSpan, of: columnCount, rows: unit..<unit + rowSpan), in: bookView)
+			return UIAccessibility.convertToScreenCoordinates(
+				bookView.frame(forCellAt: column, span: columnSpan, of: columnCount, rows: unit..<unit + rowSpan),
+				in: bookView)
 		}
 		set {}
 	}

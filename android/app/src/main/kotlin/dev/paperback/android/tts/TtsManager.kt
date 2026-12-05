@@ -77,6 +77,9 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		const val KEY_PITCH = "tts_pitch"
 		const val KEY_PARAGRAPH_PAUSE = "tts_paragraph_pause_ms"
 		private const val RERENDER_DELAY_MS = 400L
+
+		// Long enough for the next paragraph to start, so moving on between paragraphs doesn't flip the play button to paused.
+		private const val SPEAKING_GRACE_MS = 400L
 		private const val SAMPLE_PREFIX = "TTS_SAMPLE_ID_"
 		private const val SYSTEM_SPEECH_SCALE = 100
 
@@ -167,9 +170,12 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		// Bound rather than started: startForegroundService() races the 5-second deadline against Media3's async wiring and intermittently throws ForegroundServiceDidNotStartInTimeException (androidx/media#167).
 		val connection = object : ServiceConnection {
 			override fun onServiceConnected(name: ComponentName, binder: IBinder?) {
+				// Binding is what keeps the service up; the session reaches it through PlaybackService.activeMediaSession, not the binder.
 			}
 
-			override fun onServiceDisconnected(name: ComponentName) {}
+			override fun onServiceDisconnected(name: ComponentName) {
+				// The binding stays, and the system reconnects it once the service is running again.
+			}
 		}
 		serviceConnection = connection
 		context.bindService(Intent(context, PlaybackService::class.java), connection, Context.BIND_AUTO_CREATE)
@@ -245,7 +251,9 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		}
 		if (status == TextToSpeech.SUCCESS) {
 			tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-				override fun onStart(utteranceId: String?) {}
+				override fun onStart(utteranceId: String?) {
+					// The stream opens in onBeginSynthesis, once the engine says what format its audio comes in.
+				}
 
 				override fun onBeginSynthesis(utteranceId: String?, sampleRateInHz: Int, audioFormat: Int, channelCount: Int) {
 					utteranceId?.let { playback.begin(it, sampleRateInHz, audioFormat, channelCount) }
@@ -333,7 +341,7 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		precachedText = null
 		stopSpeakingJob?.cancel()
 		stopSpeakingJob = ttsScope.launch {
-			delay(400)
+			delay(SPEAKING_GRACE_MS)
 			_isSpeaking.value = false
 			updatePlaybackState(false)
 		}
@@ -357,7 +365,7 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		if (utteranceId != currentContentUtteranceId || _isPaused.value) return
 		stopSpeakingJob?.cancel()
 		stopSpeakingJob = ttsScope.launch {
-			delay(400)
+			delay(SPEAKING_GRACE_MS)
 			_isSpeaking.value = false
 			updatePlaybackState(false)
 		}
@@ -616,16 +624,24 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 internal const val MIN_SPEECH_PERCENTAGE = 0
 internal const val MAX_SPEECH_PERCENTAGE = 100
 
+private const val SPEECH_SCALE_MIN = 0.1f
+
 /** 0.1x to 3.0x: slow enough to follow an unfamiliar word, fast enough for a practised listener. */
-internal fun speechRateFor(percentage: Int): Float =
-	0.1f + (percentage.coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE) / 100f) * 2.9f
+private const val SPEECH_RATE_SPAN = 2.9f
 
 /** Only up to 2.0x: past that a voice stops being understandable. */
-internal fun pitchFor(percentage: Int): Float =
-	0.1f + (percentage.coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE) / 100f) * 1.9f
+private const val PITCH_SPAN = 1.9f
 
-internal fun speechRatePercentageFor(rate: Float): Int =
-	((rate - 0.1f) / 2.9f * 100f).roundToInt().coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE)
+private fun sliderFraction(percentage: Int): Float =
+	percentage.coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE) / MAX_SPEECH_PERCENTAGE.toFloat()
 
-internal fun pitchPercentageFor(pitch: Float): Int =
-	((pitch - 0.1f) / 1.9f * 100f).roundToInt().coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE)
+private fun sliderPercentage(fraction: Float): Int =
+	(fraction * MAX_SPEECH_PERCENTAGE).roundToInt().coerceIn(MIN_SPEECH_PERCENTAGE, MAX_SPEECH_PERCENTAGE)
+
+internal fun speechRateFor(percentage: Int): Float = SPEECH_SCALE_MIN + sliderFraction(percentage) * SPEECH_RATE_SPAN
+
+internal fun pitchFor(percentage: Int): Float = SPEECH_SCALE_MIN + sliderFraction(percentage) * PITCH_SPAN
+
+internal fun speechRatePercentageFor(rate: Float): Int = sliderPercentage((rate - SPEECH_SCALE_MIN) / SPEECH_RATE_SPAN)
+
+internal fun pitchPercentageFor(pitch: Float): Int = sliderPercentage((pitch - SPEECH_SCALE_MIN) / PITCH_SPAN)

@@ -1,4 +1,4 @@
-use std::{io::Write as _, path::Path};
+use std::{fs, io::Write as _, path::Path};
 
 use flate2::{Compression, write::GzEncoder};
 
@@ -193,7 +193,7 @@ fn opening_a_piece_opens_its_whole_manual() {
 fn a_missing_piece_is_an_error_naming_it() {
 	let dir = TempDir::new("info-missing-piece");
 	write_split_manual(&dir);
-	std::fs::remove_file(dir.path().join("test.info-2.gz")).unwrap();
+	fs::remove_file(dir.path().join("test.info-2.gz")).unwrap();
 	let error = InfoParser.parse(&ParserContext::new(dir.join_str("test.info.gz"))).unwrap_err();
 	assert!(format!("{error:#}").contains("test.info-2"), "{error:#}");
 }

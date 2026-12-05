@@ -2,6 +2,7 @@
 use paperback_core::config::KeyChord;
 use paperback_core::config::{ActionId, ConfigManager, ShortcutCategory};
 use patois::t;
+use wx_utils::shortcuts;
 use wxdragon::prelude::*;
 
 use crate::ui::commands::{self, Enable};
@@ -13,7 +14,7 @@ mod edit_menu;
 mod file_menu;
 mod go_menu;
 mod help_menu;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 mod services_menu;
 mod state;
 mod tools_menu;
@@ -39,7 +40,7 @@ pub fn menus(config: &ConfigManager, compact_go: bool) -> Vec<TopMenu> {
 		TopMenu { category: Some(ShortcutCategory::Bookmarks), entries: bookmarks_menu::entries(config) },
 		TopMenu { category: Some(ShortcutCategory::Audio), entries: audio_menu::entries(config) },
 		TopMenu { category: Some(ShortcutCategory::Tools), entries: tools_menu::entries(config) },
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "macos"))]
 		TopMenu { category: None, entries: services_menu::entries() },
 		TopMenu { category: Some(ShortcutCategory::Help), entries: help_menu::entries(config) },
 	];
@@ -110,7 +111,7 @@ pub fn shortcut_for_key(
 		if u8::try_from(key).is_ok_and(|key| key.is_ascii_alphanumeric()) {
 			return None;
 		}
-		let us = wx_utils::shortcuts::us_punctuation_at(raw_key_flags?)?;
+		let us = shortcuts::us_punctuation_at(raw_key_flags?)?;
 		config.find_shortcut_action(i32::from(us as u8), ctrl, alt, shift)
 	})
 }

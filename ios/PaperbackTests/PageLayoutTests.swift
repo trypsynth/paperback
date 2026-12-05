@@ -1,17 +1,18 @@
 import UIKit
 import XCTest
+
 @testable import Paperback
 
 @MainActor
 final class PageLayoutTests: XCTestCase {
 	private var dir: URL!
 
-	override func setUpWithError() throws {
+	override func setUp() async throws {
 		dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
 		try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 	}
 
-	override func tearDownWithError() throws {
+	override func tearDown() async throws {
 		try? FileManager.default.removeItem(at: dir)
 	}
 
@@ -23,7 +24,9 @@ final class PageLayoutTests: XCTestCase {
 		try renderer.writePDF(to: url) { context in
 			for page in 1...3 {
 				context.beginPage()
-				("Page \(page) \(words)" as NSString).draw(in: CGRect(x: 72, y: 72, width: 200, height: 640), withAttributes: [.font: UIFont.systemFont(ofSize: 12)])
+				("Page \(page) \(words)" as NSString).draw(
+					in: CGRect(x: 72, y: 72, width: 200, height: 640),
+					withAttributes: [.font: UIFont.systemFont(ofSize: 12)])
 			}
 		}
 		return url
@@ -67,7 +70,9 @@ final class PageLayoutTests: XCTestCase {
 		XCTAssertFalse(apart === joined)
 		XCTAssertGreaterThan(apart.lineCount(), joined.lineCount())
 		XCTAssertEqual(apart.currentPage(position: viewModel.reading.ttsPosition), 2)
-		XCTAssertEqual(viewModel.configManager.getDocumentPosition(path: url.path(percentEncoded: false)), viewModel.reading.ttsPosition)
+		XCTAssertEqual(
+			viewModel.configManager.getDocumentPosition(path: url.path(percentEncoded: false)),
+			viewModel.reading.ttsPosition)
 		XCTAssertTrue(viewModel.reading.currentSegmentText.contains("Page 2"), viewModel.reading.currentSegmentText)
 		viewModel.setActiveDocumentPageLayout(nil)
 		await viewModel.readAgainTask?.value

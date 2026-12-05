@@ -1,4 +1,14 @@
 #[cfg(target_os = "macos")]
+use std::{env, fs, process};
+
+#[cfg(target_os = "macos")]
+use paperback_core::{
+	document::DocPos,
+	session::{DocumentSession, LinkAction},
+};
+#[cfg(target_os = "macos")]
+use wxdragon::app;
+#[cfg(target_os = "macos")]
 #[path = "../src/ui/reader_input/activation.rs"]
 pub mod activation;
 
@@ -7,11 +17,11 @@ pub mod activation;
 pub mod dialog_activation;
 
 #[cfg(target_os = "macos")]
-#[allow(dead_code, unused_imports)]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/mac_shortcuts.rs"]
 mod mac_shortcuts;
 #[cfg(target_os = "macos")]
-#[allow(dead_code, unused_imports)]
+#[expect(unused_imports, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/menu_ids.rs"]
 pub mod menu_ids;
 #[cfg(target_os = "macos")]
@@ -24,22 +34,22 @@ fn main() {}
 
 /// The test document is all in the Basic Multilingual Plane, so control units and positions count alike.
 #[cfg(target_os = "macos")]
-fn ctrl(position: paperback_core::document::DocPos) -> i64 {
+fn ctrl(position: DocPos) -> i64 {
 	i64::try_from(position).unwrap()
 }
 
 #[cfg(target_os = "macos")]
-fn doc(units: i64) -> paperback_core::document::DocPos {
-	paperback_core::document::DocPos::from_raw(usize::try_from(units).unwrap())
+fn doc(units: i64) -> DocPos {
+	DocPos::from_raw(usize::try_from(units).unwrap())
 }
 
 #[cfg(target_os = "macos")]
-fn link_session() -> paperback_core::session::DocumentSession {
+fn link_session() -> DocumentSession {
 	use std::{fs::File, io::Write};
 
 	use paperback_core::{document::ParseSettings, session::DocumentSession};
 	use zip::{ZipWriter, write::SimpleFileOptions};
-	let path = std::env::temp_dir().join(format!("paperback-link-checks-{}.epub", std::process::id()));
+	let path = env::temp_dir().join(format!("paperback-link-checks-{}.epub", process::id()));
 	let mut zip = ZipWriter::new(File::create(&path).unwrap());
 	for (name, content) in [
 		("mimetype", "application/epub+zip"),
@@ -67,7 +77,7 @@ fn link_session() -> paperback_core::session::DocumentSession {
 		ParseSettings { render_tables_inline: false, ..ParseSettings::default() },
 	)
 	.unwrap();
-	std::fs::remove_file(path).unwrap();
+	fs::remove_file(path).unwrap();
 	session
 }
 
@@ -136,7 +146,7 @@ fn main() {
 
 	let passed = Rc::new(Cell::new(false));
 	let passed_for_app = Rc::clone(&passed);
-	let config_path = std::env::temp_dir().join(format!("paperback-shortcut-checks-{}.toml", std::process::id()));
+	let config_path = env::temp_dir().join(format!("paperback-shortcut-checks-{}.toml", process::id()));
 	let config_path_for_app = config_path.clone();
 	wxdragon::main(move |_| {
 		let frame = Frame::builder().with_title("Paperback shortcut checks").build();
@@ -170,7 +180,7 @@ fn main() {
 				return;
 			}
 			let result = session_for_key.activate_link(position);
-			if result.action == paperback_core::session::LinkAction::Internal {
+			if result.action == LinkAction::Internal {
 				text.set_insertion_point(ctrl(result.offset));
 			}
 			activated_for_key.borrow_mut().push((enter, result));
@@ -188,7 +198,7 @@ fn main() {
 			received_for_menu.borrow_mut().push((event.get_id(), source_for_menu.replace(false)));
 			if event.get_id() == menu_ids::COPY {
 				event.skip(false);
-				assert!(wxdragon::clipboard::Clipboard::get().set_text(&text.get_string_selection()));
+				assert!(Clipboard::get().set_text(&text.get_string_selection()));
 				return;
 			}
 			let position = doc(text.get_insertion_point());
@@ -216,9 +226,13 @@ fn main() {
 			.build();
 		frame.set_menu_bar(MenuBar::builder().append(menu, "Commands").build());
 		let reader_focused_for_shortcuts = Rc::clone(&reader_focused);
-		mac_shortcuts::install(frame, Rc::clone(&config), Rc::clone(&from_keyboard), move || {
-			reader_focused_for_shortcuts.get()
-		});
+		mac_shortcuts::install(
+			frame,
+			Rc::clone(&config),
+			Rc::clone(&from_keyboard),
+			move || reader_focused_for_shortcuts.get(),
+			|| {},
+		);
 		frame.show(true);
 		text.set_focus();
 		expect_command(&received, frame, "g", COMMAND, 5, menu_ids::FIND_NEXT);
@@ -237,7 +251,7 @@ fn main() {
 			let results = activated.borrow();
 			assert_eq!(results.len(), 1, "{character:?} must activate exactly once");
 			assert_eq!(results[0].0, enter);
-			assert_eq!(results[0].1.action, paperback_core::session::LinkAction::Internal);
+			assert_eq!(results[0].1.action, LinkAction::Internal);
 			assert!(results[0].1.offset > link_position);
 			assert_eq!(text.get_insertion_point(), ctrl(results[0].1.offset));
 			assert!(session.get_line_text(results[0].1.offset).contains("Destination"));
@@ -249,7 +263,7 @@ fn main() {
 			send_key(frame, character, 0, hardware_key);
 			let results = activated.borrow();
 			assert_eq!(results.len(), 1);
-			assert_eq!(results[0].1.action, paperback_core::session::LinkAction::External);
+			assert_eq!(results[0].1.action, LinkAction::External);
 			assert_eq!(results[0].1.url, "https://example.com");
 		}
 		for (shortcut, key, id, kind, expected_html) in [
@@ -357,7 +371,7 @@ fn main() {
 		text.set_selection(0, 5);
 		assert!(bar.find_item(menu_ids::COPY).unwrap().is_enabled());
 		expect_command(&received, frame, "c", COMMAND, 8, menu_ids::COPY);
-		assert_eq!(wxdragon::clipboard::Clipboard::get().get_text().as_deref(), Some("Start"));
+		assert_eq!(Clipboard::get().get_text().as_deref(), Some("Start"));
 		assert_eq!(text.get_selection(), (0, 5), "copy must preserve the reader's selection");
 		assert!(!from_keyboard.get(), "copy must clear its keyboard source");
 		reader_focused.set(false);
@@ -367,10 +381,10 @@ fn main() {
 		assert!(!from_keyboard.get(), "a native copy must not leave the keyboard source set");
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	})
 	.unwrap();
-	std::fs::remove_file(config_path).unwrap();
+	fs::remove_file(config_path).unwrap();
 	assert!(passed.get(), "native shortcut checks did not complete");
 	println!("Passed real wxWidgets/macOS menu shortcut and EPUB element activation checks");
 }

@@ -49,6 +49,8 @@ fun ExportDocumentDialog(
 						// TRANSLATORS: Export format option to save the document as a Markdown file
 						ExportFormat.MARKDOWN -> t("Markdown (.md)") to Icons.AutoMirrored.Filled.Article
 					}
+					// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+					@Suppress("DEPRECATION")
 					ListItem(
 						headlineContent = { Text(label) },
 						leadingContent = { Icon(icon, contentDescription = null) },

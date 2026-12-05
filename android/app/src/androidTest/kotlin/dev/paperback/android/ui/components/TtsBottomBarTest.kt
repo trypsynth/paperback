@@ -10,6 +10,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performSemanticsAction
 import dev.paperback.android.ui.state.NavUnit
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import uniffi.paperback.SegmentTypeFfi
@@ -103,9 +104,9 @@ class TtsBottomBarTest {
 		bar(onNext = { forward++ }, onPrev = { back++ }, hidePrevNextButtons = true)
 
 		val play = compose.onNodeWithContentDescription("Play")
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(10000f)) }
 		assertEquals("swiping up moved forward", 1, forward)
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(0f)) }
 		assertEquals("swiping down moved back", 1, back)
 	}
 
@@ -116,9 +117,9 @@ class TtsBottomBarTest {
 		bar(onNext = { forward++ }, onPrev = { back++ }, swipeUpMovesForward = false)
 
 		val play = compose.onNodeWithContentDescription("Play")
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(10000f)) }
 		assertEquals("swiping up moved back", 1, back)
-		play.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		play.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(0f)) }
 		assertEquals("swiping down moved forward", 1, forward)
 	}
 
@@ -137,8 +138,8 @@ class TtsBottomBarTest {
 		bar(speechRatePercent = 50, onSpeechRateChange = { asked.add(it) })
 
 		val rate = compose.onNodeWithContentDescription("Speech Rate")
-		rate.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
-		rate.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		rate.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(10000f)) }
+		rate.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(0f)) }
 		assertEquals(listOf(51, 49), asked)
 	}
 
@@ -150,8 +151,8 @@ class TtsBottomBarTest {
 		compose.onNodeWithContentDescription("Speech Rate").assertDoesNotExist()
 		val speed = compose.onNodeWithContentDescription("Audio Speed")
 		speed.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "2.5x"))
-		speed.performSemanticsAction(SemanticsActions.SetProgress) { it(10000f) }
-		speed.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+		speed.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(10000f)) }
+		speed.performSemanticsAction(SemanticsActions.SetProgress) { assertTrue(it(0f)) }
 		assertEquals(listOf(2.6f, 2.4f), asked)
 	}
 

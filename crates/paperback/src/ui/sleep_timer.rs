@@ -1,5 +1,4 @@
 //! The countdown lives in atomics because the status bar and `document_manager` display it without holding the [`SleepTimer`].
-
 use std::{
 	rc::Rc,
 	sync::{
@@ -14,7 +13,10 @@ use patois::{nt, t};
 use wxdragon::prelude::*;
 
 use super::{dialogs, document_manager::DocumentManager, main_window::update_title_from_manager};
-use crate::ui::navigation::{announce, announce_for_command};
+use crate::ui::{
+	navigation::{announce, announce_for_command},
+	scan_session,
+};
 
 static START_MS: AtomicI64 = AtomicI64::new(0);
 static DURATION_MINUTES: AtomicI32 = AtomicI32::new(0);
@@ -58,8 +60,8 @@ impl SleepTimer {
 			if now_ms() < deadline_ms {
 				return;
 			}
-			// A modal dialog holding either lock would block the close handler forever, so wait for it to go.
-			if dm_for_tick.try_lock().is_err() || config_for_tick.try_lock().is_err() {
+			// A modal dialog holding either lock would block the close handler forever, so wait for it to go. Nobody is there to answer whether to stop a scan, so wait for that too.
+			if dm_for_tick.try_lock().is_err() || config_for_tick.try_lock().is_err() || scan_session::is_busy() {
 				timer_for_tick.start(1000, true);
 				return;
 			}

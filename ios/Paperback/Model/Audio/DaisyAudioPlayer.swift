@@ -162,7 +162,8 @@ final class DaisyAudioPlayer {
 		reportNextSeek = true
 		if spillAcrossFileBoundary(session, deltaMs: deltaMs) { return true }
 		let current = resumePointMs() ?? 0
-		let target = deltaMs >= 0
+		let target =
+			deltaMs >= 0
 			? min(current + deltaMs, session.audioTotalDurationMsFfi())
 			: max(current + deltaMs, 0)
 		let seeked = seekToMs(target)
@@ -353,7 +354,7 @@ final class DaisyAudioPlayer {
 
 	private func startPolling() {
 		stopPolling()
-		let timer = Timer(timeInterval: pollInterval, repeats: true) { _ in
+		let timer = Timer(timeInterval: pollInterval, repeats: true) { [weak self] _ in
 			Task { @MainActor [weak self] in self?.pollTick() }
 		}
 		RunLoop.main.add(timer, forMode: .common)

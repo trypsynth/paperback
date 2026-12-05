@@ -20,6 +20,11 @@ on:
         description: Re-translate machine translations that share their text with a different string
         type: boolean
         default: false
+      retranslate_unreviewed:
+        # A one-off, for when the model or a style note has improved: a reviewed entry isn't fuzzy, so it is kept.
+        description: Re-translate every machine translation nobody has reviewed
+        type: boolean
+        default: false
 # Runs that overlap race to push the same branch, and an older master's run pushing last re-translates text already merged.
 concurrency:
   group: auto-translate
@@ -54,13 +59,15 @@ jobs:
         continue-on-error: true
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # A larger model than patois-translate's Haiku default: it phrases things better, and follows the style notes in po/style more closely.
+          PATOIS_TRANSLATE_MODEL: claude-sonnet-5-5
         # --repair also re-translates entries whose existing translation provably dropped a
         # placeholder, an accelerator or a shortcut suffix. Self-limiting: once an entry passes
         # the checks it stops being flagged, so this only ever costs anything while there is
         # real damage to undo.
         run: |
           set -o pipefail
-          cargo run -p xtask --release -- translate --repair ${{ inputs.repair_copies && '--repair-copies' || '' }} 2>&1 | tee "$RUNNER_TEMP/translate.log"
+          cargo run -p xtask --release -- translate --repair ${{ inputs.repair_copies && '--repair-copies' || '' }} ${{ inputs.retranslate_unreviewed && '--retranslate-unreviewed' || '' }} 2>&1 | tee "$RUNNER_TEMP/translate.log"
       # `continue-on-error` above hides a real failure as well as a rate limit, and a manual that
       # keeps coming back missing sections is not something to find out about by reading logs.
       # Whatever the run could not write is put on the run summary and into the pull request.

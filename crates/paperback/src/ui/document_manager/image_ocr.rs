@@ -1,5 +1,4 @@
 //! Bytes are read on the UI thread because the session isn't `Send`; decoding and recognition go to a worker since the engine's first call costs a few hundred milliseconds.
-
 use std::{path::PathBuf, thread};
 
 use paperback_core::ocr::{decode_image, page_text};
@@ -9,6 +8,7 @@ use super::DocumentManager;
 use crate::{
 	ocr::{self, OcrError},
 	ui::{
+		app,
 		dialogs::show_image_text_dialog,
 		navigation::{announce_for_command, announce_waiting_for_command},
 	},
@@ -84,7 +84,7 @@ fn run_image_ocr(bytes: &[u8], max_dimension: u32, id: u64) {
 }
 
 fn post_image_ocr_result(id: u64, outcome: ImageOcrOutcome) {
-	crate::ui::app::when_unlocked(move |window| {
+	app::when_unlocked(move |window| {
 		// The lock is released before the dialog opens, since its handlers lock the manager again and would deadlock.
 		let (frame, label, from_keyboard) = {
 			let mut manager = window.document_manager().lock().unwrap();

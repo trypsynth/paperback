@@ -1,5 +1,5 @@
 use crate::{
-	document::{DocPos, DocumentHandle},
+	document::{DocPos, DocumentHandle, MarkerType},
 	parser::is_external_url,
 };
 
@@ -68,12 +68,12 @@ fn find_manifest_id_for_path(doc: &DocumentHandle, path: &str) -> Option<String>
 fn spine_section_bounds(doc: &DocumentHandle, spine_index: usize) -> (DocPos, DocPos) {
 	let start = i32::try_from(spine_index)
 		.ok()
-		.and_then(|idx| doc.get_marker_position_by_index(crate::document::MarkerType::SectionBreak, idx))
+		.and_then(|idx| doc.get_marker_position_by_index(MarkerType::SectionBreak, idx))
 		.unwrap_or(DocPos::ZERO);
 	let end = if spine_index + 1 < doc.document().spine_items.len() {
 		i32::try_from(spine_index + 1)
 			.ok()
-			.and_then(|idx| doc.get_marker_position_by_index(crate::document::MarkerType::SectionBreak, idx))
+			.and_then(|idx| doc.get_marker_position_by_index(MarkerType::SectionBreak, idx))
 			.unwrap_or_else(|| doc.document().buffer.end())
 	} else {
 		doc.document().buffer.end()
@@ -95,7 +95,7 @@ pub fn resolve_link(doc: &DocumentHandle, href: &str, current_position: DocPos) 
 	if href_trimmed == "#" {
 		let position = current_position.min(doc.document().buffer.end());
 		let offset = doc
-			.current_marker_index(position, crate::document::MarkerType::SectionBreak)
+			.current_marker_index(position, MarkerType::SectionBreak)
 			.map_or(DocPos::ZERO, |index| doc.document().buffer.markers[index].position);
 		return LinkNavigation { found: true, is_external: false, offset, url: String::new() };
 	}

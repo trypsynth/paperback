@@ -1,6 +1,8 @@
 //! Open from URL for the mobile apps, which run each step on a background thread of their own and poll for progress.
-
+#[cfg(feature = "uniffi")]
+use std::sync::Arc;
 use std::{
+	fs,
 	path::{Path, PathBuf},
 	sync::{
 		Mutex,
@@ -101,7 +103,7 @@ impl LinkDownload {
 		let Some(remote) = self.remote.lock().unwrap().take() else {
 			return Err(LinkDownloadError::Cancelled);
 		};
-		std::fs::create_dir_all(folder).map_err(|error| failed(&self.link, &FetchError::from(error)))?;
+		fs::create_dir_all(folder).map_err(|error| failed(&self.link, &FetchError::from(error)))?;
 		let path = free_path(folder, &self.info.file_name);
 		match remote.save(&path, &self.cancel, |done, _| self.done.store(done, Ordering::Relaxed)) {
 			Ok(_) => Ok(path),
@@ -114,11 +116,10 @@ impl LinkDownload {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl LinkDownload {
-	// Owned `String` params (not `&str`) because that is the signature UniFFI generates for.
 	#[uniffi::constructor]
-	#[allow(clippy::needless_pass_by_value)]
-	pub fn new(link: String) -> Result<std::sync::Arc<Self>, LinkDownloadError> {
-		Self::connect(&link).map(std::sync::Arc::new)
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
+	pub fn new(link: String) -> Result<Arc<Self>, LinkDownloadError> {
+		Self::connect(&link).map(Arc::new)
 	}
 }
 
@@ -132,7 +133,7 @@ impl LinkDownload {
 		LinkDownloadInfoFfi { file_name: self.info.file_name.clone(), size: to_i64(self.info.size), warning }
 	}
 
-	#[allow(clippy::needless_pass_by_value, reason = "UniFFI generates an owned String")]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI generates an owned String")]
 	pub fn save(&self, folder: String) -> Result<String, LinkDownloadError> {
 		self.save_into(Path::new(&folder)).map(|path| path.to_string_lossy().into_owned())
 	}

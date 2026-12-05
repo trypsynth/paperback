@@ -1,5 +1,4 @@
 //! `MathCAT`'s state is per thread, so it is initialized lazily, including on EPUB's rayon workers.
-
 use std::{
 	cell::OnceCell,
 	collections::HashMap,
@@ -7,6 +6,7 @@ use std::{
 };
 
 use roxmltree::Node;
+use scraper::node::Element;
 
 use crate::util::{
 	html::{escape, escape_attr},
@@ -22,7 +22,7 @@ pub(super) fn is_xml_formula(node: Node<'_, '_>) -> bool {
 		&& matches!(node.tag_name().namespace(), None | Some(MATHML_NAMESPACE))
 }
 
-pub(super) fn is_dom_formula(element: &scraper::node::Element) -> bool {
+pub(super) fn is_dom_formula(element: &Element) -> bool {
 	// HTML parsing gives bare <math> the MathML namespace even without xmlns, and checking it excludes same-named elements in other contexts such as SVG.
 	element.name() == "math" && &*element.name.ns == MATHML_NAMESPACE
 }

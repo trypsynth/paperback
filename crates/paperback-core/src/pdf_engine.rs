@@ -4,15 +4,17 @@
 //!
 //! hayro interprets a page's content stream once into a device rather than answering questions one at a time, so a page is read in full when it is loaded.
 //! The text layer is a port of pdfium's own (`core/fpdftext`) rather than a fresh design: Paperback read PDFs with pdfium before this, its heuristics were measured against the characters, inferred spaces, and line breaks pdfium produces, and they only hold if those come out the same.
-
 use std::{
 	collections::{HashMap, HashSet},
+	error,
+	fmt::{self, Display, Formatter},
+	fs,
 	path::Path,
 	sync::OnceLock,
 };
 
 use hayro_syntax::{
-	DecryptionError, LoadPdfError, Pdf,
+	DecryptionError, LoadPdfError, Pdf, object,
 	object::{Array, Dict, MaybeRef, Name, Object, ObjectIdentifier},
 };
 
@@ -23,13 +25,12 @@ mod page;
 mod tags;
 mod text;
 
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use hayro_interpret::{font::FontFlags, kurbo::Point};
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use page::{AnnotationLink, ImageId, LinkTarget, ObjectKind, Page, PageBitmap, PageCache, PageImage, PageObject};
-#[allow(unused_imports)]
 pub use tags::{Tag, TagChild, TagTree};
-#[allow(unused_imports)]
+#[expect(unused_imports, reason = "the engine's whole interface, of which the parsers use a part")]
 pub use text::{CharFont, PageChar, Rect, TextMatrix, TextPage, WebLink};
 
 /// Why a document or page could not be read.
@@ -44,8 +45,8 @@ pub enum Error {
 	PageOutOfRange,
 }
 
-impl std::fmt::Display for Error {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for Error {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		match self {
 			Self::PasswordRequired => write!(f, "the document is password protected"),
 			Self::CouldNotOpen => write!(f, "the document could not be opened"),
@@ -54,11 +55,10 @@ impl std::fmt::Display for Error {
 	}
 }
 
-impl std::error::Error for Error {}
+impl error::Error for Error {}
 
 /// A document's title and the like, as its info dictionary gives them.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-#[allow(dead_code, reason = "Paperback reads only the title and author so far")]
 pub struct Metadata {
 	pub title: Option<String>,
 	pub author: Option<String>,
@@ -84,7 +84,7 @@ impl Document {
 	///
 	/// [`Error::PasswordRequired`] when the file is encrypted and the password does not fit, and [`Error::CouldNotOpen`] for a file that cannot be read or is not readable as a PDF.
 	pub fn open(path: impl AsRef<Path>, password: Option<&str>) -> Result<Self, Error> {
-		let bytes = std::fs::read(path).map_err(|_| Error::CouldNotOpen)?;
+		let bytes = fs::read(path).map_err(|_| Error::CouldNotOpen)?;
 		Self::from_bytes(bytes, password)
 	}
 
@@ -113,7 +113,7 @@ impl Document {
 	}
 
 	/// Lets the pages one thread loads share the fonts they read.
-	#[allow(clippy::unused_self, reason = "ties the cache's lifetime to this document")]
+	#[expect(clippy::unused_self, reason = "ties the cache's lifetime to this document")]
 	pub fn page_cache(&self) -> PageCache<'_> {
 		PageCache::new()
 	}
@@ -165,7 +165,7 @@ impl Document {
 			{
 				return;
 			}
-			let title = item.get::<hayro_syntax::object::String<'_>>(b"Title").map(|title| decode_text_string(&title));
+			let title = item.get::<object::String<'_>>(b"Title").map(|title| decode_text_string(&title));
 			let page = self.destination_page(&item);
 			if let Some(title) = title.filter(|title| !title.is_empty())
 				&& let Some(page) = page

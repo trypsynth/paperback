@@ -154,7 +154,7 @@ impl DocumentBuffer {
 
 	/// Rebuilds the indexes once, since one edit at a time is quadratic and batch OCR of a long scan makes an edit per page.
 	/// Edits must not overlap. A marker strictly inside a replaced span is dropped, and so is an `ImageOnlyPage` marker at a span's start, whose placeholder the edit consumes.
-	#[allow(clippy::cast_possible_wrap)]
+	#[expect(clippy::cast_possible_wrap, reason = "a document's length is far inside an i64")]
 	pub fn replace_ranges(&mut self, mut edits: Vec<Edit>) -> ReplaceOutcome {
 		edits.sort_by_key(|edit| edit.start);
 		debug_assert!(

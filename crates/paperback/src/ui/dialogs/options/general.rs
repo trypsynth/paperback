@@ -1,9 +1,8 @@
 //! The General tab: how the app starts and behaves.
-
 use std::{cell::RefCell, rc::Rc};
 
 use paperback_core::config::{ConfigManager, KeyChord, ShortcutsConfig};
-use patois::{t, wx::populate_language_choice};
+use patois::{t, wx, wx::populate_language_choice};
 use wxdragon::prelude::*;
 
 use super::{OPTION_PADDING, labeled_row};
@@ -161,7 +160,7 @@ impl GeneralTab {
 			start_maximized: self.start_maximized.is_checked(),
 			minimize_to_tray: self.minimize_to_tray.is_checked(),
 			check_for_updates_on_startup: self.check_for_updates.is_checked(),
-			language: patois::wx::resolve_language_choice(&self.language, &self.language_codes)
+			language: wx::resolve_language_choice(&self.language, &self.language_codes)
 				.unwrap_or_else(|| self.current_language.clone()),
 			hotkey: self.hotkey.borrow().clone(),
 			shortcuts: self.shortcuts.borrow().clone(),

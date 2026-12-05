@@ -1,3 +1,5 @@
+use patois_build::credits;
+
 #[path = "build/docs.rs"]
 mod docs;
 #[path = "build/installer.rs"]
@@ -24,8 +26,7 @@ fn main() {
 	paths::track_packaging_inputs();
 	translations::build();
 	let translators = PathBuf::from(env::var("OUT_DIR").unwrap_or_default()).join("translators.rs");
-	patois_build::credits::write_translators_module(Path::new("../../po"), &translators)
-		.expect("writing the translator credits");
+	credits::write_translators_module(Path::new("../../po"), &translators).expect("writing the translator credits");
 	docs::build();
 	installer::configure();
 	let target = env::var("TARGET").unwrap_or_default();

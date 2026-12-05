@@ -1,4 +1,7 @@
+use live_region::Priority;
 use patois::t;
+#[cfg(target_os = "windows")]
+use windows::Win32::{Foundation::HWND, UI::Accessibility::NotifyWinEvent};
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, display_title};
@@ -55,10 +58,10 @@ impl DocumentManager {
 			return;
 		}
 		if let Some(tab) = self.active_tab() {
-			let hwnd = windows::Win32::Foundation::HWND(tab.text_ctrl.get_handle());
+			let hwnd = HWND(tab.text_ctrl.get_handle());
 			// EVENT_OBJECT_FOCUS = 0x8005, OBJID_CLIENT = -4, CHILDID_SELF = 0
 			unsafe {
-				windows::Win32::UI::Accessibility::NotifyWinEvent(0x8005, hwnd, -4, 0);
+				NotifyWinEvent(0x8005, hwnd, -4, 0);
 			}
 		}
 	}
@@ -100,11 +103,7 @@ impl DocumentManager {
 		{
 			// Medium so an unrequested reload waits for the current utterance instead of cutting the reader off.
 			// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-			live_region::announce_with_priority(
-				self.live_region_label,
-				&t("Document reloaded."),
-				live_region::Priority::Medium,
-			);
+			live_region::announce_with_priority(self.live_region_label, &t("Document reloaded."), Priority::Medium);
 		}
 		update_title_from_manager(&self.frame, self);
 		self.reset_sound_line();

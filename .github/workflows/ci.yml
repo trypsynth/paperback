@@ -51,7 +51,7 @@ jobs:
       # deliberate change with the reformat in the same commit.
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: nightly-2026-11-18
+          toolchain: nightly-2026-12-05
           components: rustfmt
       - name: Check formatting
         run: cargo fmt --check
@@ -98,11 +98,14 @@ jobs:
           restore-keys: gradle-
       # Android Lint covers what ktlint does not: accessibility, API levels below minSdk, and the
       # manifest. Its warnings fail the build (see the lint block in app/build.gradle.kts).
+      # detekt covers what neither does: likely bugs, complexity, and unused or dead code. It runs
+      # as detektMain and detektTest rather than plain detekt, because only those resolve types,
+      # and a good share of its rules need them. Any finding fails the build.
       - name: Check formatting, lint and run unit tests
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew ktlintCheck lintDebug testDebugUnitTest
+          ./gradlew ktlintCheck detektMain detektTest lintDebug testDebugUnitTest
       - name: Upload test and lint reports
         if: failure()
         uses: actions/upload-artifact@v7
@@ -111,6 +114,7 @@ jobs:
           path: |
             android/app/build/reports/tests/
             android/app/build/reports/lint-results-debug.html
+            android/app/build/reports/detekt/
           retention-days: 7
 
   android-instrumented:
@@ -186,6 +190,14 @@ jobs:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+      # First, so a formatting slip fails in seconds instead of after the Rust build. The
+      # swift-format that ships with Xcode, so there's nothing to install. Generated/ is
+      # uniffi's output and is left out.
+      - name: Check Swift formatting
+        run: >
+          xcrun swift-format lint --strict --recursive --configuration ios/.swift-format
+          ios/Paperback/App ios/Paperback/Model ios/Paperback/UI ios/Paperback/Translations.swift
+          ios/PaperbackTests ios/PaperbackUITests
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
@@ -343,7 +355,14 @@ jobs:
             libgtk-3-dev libpng-dev libjpeg-dev libgl1-mesa-dev libglu1-mesa-dev \
             libxkbcommon-dev libwayland-dev libexpat1-dev libtiff-dev \
             libwebkit2gtk-4.1-dev libxtst-dev libsm-dev libice-dev \
-            libasound2-dev
+            libasound2-dev libsane1 sane-utils
+      # SANE's virtual "test" scanner (a flatbed and a 10-sheet feeder), alone, for the scanning tests; real backends are never probed.
+      - name: Set up SANE's test scanner
+        run: |
+          mkdir -p "$RUNNER_TEMP/sane"
+          echo test > "$RUNNER_TEMP/sane/dll.conf"
+          echo "SANE_CONFIG_DIR=$RUNNER_TEMP/sane" >> "$GITHUB_ENV"
+          echo "PAPERBACK_SANE_TEST=1" >> "$GITHUB_ENV"
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable

@@ -1,7 +1,6 @@
 //! eBraille, the DAISY Consortium's EPUB 3 for braille, whose text is Unicode braille and whose package names its braille code.
 //!
 //! A book that carries its print as a second rendition is read in print, as written, unless the reader keeps braille books in braille. Otherwise its braille is back-translated with the table its code names, such as `en-ueb-g2.ctb` for `UEB grade2` in `en-Brai-US`, or with the reader's own table when none matches.
-
 use std::{
 	fs::{self, File},
 	io::BufReader,
@@ -9,7 +8,7 @@ use std::{
 };
 
 use anyhow::{Context, Result};
-use roxmltree::{Document as XmlDocument, ParsingOptions};
+use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use zip::ZipArchive;
 
 use crate::{
@@ -86,7 +85,7 @@ fn braille_code(package: &str) -> (String, String, Option<u8>) {
 		return (String::new(), String::new(), None);
 	};
 	let text = |node: roxmltree::Node| node.text().unwrap_or_default().trim().to_owned();
-	let elements = || document.descendants().filter(roxmltree::Node::is_element);
+	let elements = || document.descendants().filter(Node::is_element);
 	let language = elements()
 		.filter(|node| node.tag_name().name() == "language")
 		.map(text)

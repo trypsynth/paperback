@@ -1,6 +1,9 @@
 use std::collections::HashMap;
 
-use serde::{Deserialize, Deserializer, Serialize, de::value::StrDeserializer};
+use serde::{
+	Deserialize, Deserializer, Serialize,
+	de::{value, value::StrDeserializer},
+};
 
 mod action_id;
 
@@ -69,7 +72,7 @@ fn known_actions<'de, D: Deserializer<'de>>(deserializer: D) -> Result<HashMap<A
 	Ok(stored
 		.into_iter()
 		.filter_map(|(name, chord)| {
-			let action = ActionId::deserialize(StrDeserializer::<serde::de::value::Error>::new(&name)).ok()?;
+			let action = ActionId::deserialize(StrDeserializer::<value::Error>::new(&name)).ok()?;
 			Some((action, chord))
 		})
 		.collect())
@@ -262,6 +265,8 @@ mod tests {
 			[
 				ActionId::Open,
 				ActionId::OpenFromUrl,
+				ActionId::ScanDocument,
+				ActionId::SaveScanAs,
 				ActionId::Close,
 				ActionId::CloseAll,
 				ActionId::ReopenLastClosed,

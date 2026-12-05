@@ -1,3 +1,5 @@
+use std::mem;
+
 /// Roff sets one font at a time and `\fP` means whatever was in use before, so a renderer keeps the previous font rather than a stack.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(super) enum Font {
@@ -120,7 +122,7 @@ pub(super) fn pieces(line: &str) -> Vec<Piece> {
 				let (name, used) = escape_argument(&chars[index..]);
 				index += used;
 				if !text.is_empty() {
-					out.push(Piece::Text(std::mem::take(&mut text)));
+					out.push(Piece::Text(mem::take(&mut text)));
 				}
 				out.push(Piece::Font(font_named(&name)));
 			}

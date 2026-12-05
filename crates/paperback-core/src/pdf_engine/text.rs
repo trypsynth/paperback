@@ -3,17 +3,17 @@
 //! Portions are derived from `PDFium`, used under its BSD-style license:
 //! Copyright 2014 The `PDFium` Authors. Original code copyright 2014 Foxit Software Inc. <http://www.foxitsoftware.com>
 
-// The arithmetic follows pdfium's own float and integer conversions, and fusing its multiply-adds would round differently from pdfium.
-#![allow(
+#![expect(
 	clippy::cast_possible_truncation,
-	clippy::cast_precision_loss,
 	clippy::cast_sign_loss,
 	clippy::float_cmp,
-	clippy::suboptimal_flops
+	clippy::suboptimal_flops,
+	reason = "the arithmetic follows pdfium's own float and integer conversions, and fusing its multiply-adds would round differently from pdfium"
 )]
-
 use std::{
 	cell::{Cell, RefCell},
+	mem,
+	ops::Range,
 	rc::Rc,
 	sync::Arc,
 };
@@ -27,6 +27,7 @@ use hayro_syntax::{
 	content::{TypedIter, ops::TypedInstruction},
 	object::{Array, Dict, Name, Object, Stream},
 };
+use icu_normalizer::ComposingNormalizerBorrowed;
 use rustc_hash::FxHashMap;
 use smallvec::{SmallVec, smallvec};
 
@@ -158,7 +159,10 @@ struct Matrix {
 impl Matrix {
 	const IDENTITY: Self = Self { a: 1.0, b: 0.0, c: 0.0, d: 1.0, e: 0.0, f: 0.0 };
 
-	#[allow(clippy::many_single_char_names)]
+	#[expect(
+		clippy::many_single_char_names,
+		reason = "a PDF matrix's six entries, named as the PDF specification names them"
+	)]
 	const fn from_array([a, b, c, d, e, f]: [f32; 6]) -> Self {
 		Self { a, b, c, d, e, f }
 	}
@@ -782,7 +786,7 @@ fn unicode_normalization(c: u32) -> Vec<u32> {
 	if !matches!(c, 0xFB00..=0xFDFF | 0xFE70..=0xFEFF) {
 		return vec![c];
 	}
-	let normalizer = icu_normalizer::ComposingNormalizerBorrowed::new_nfkc();
+	let normalizer = ComposingNormalizerBorrowed::new_nfkc();
 	let normalized: Vec<u32> = normalizer.normalize(ch.encode_utf8(&mut [0; 4])).chars().map(u32::from).collect();
 	if normalized.is_empty() { vec![c] } else { normalized }
 }
@@ -1444,8 +1448,8 @@ impl<'p> Builder<'p> {
 		}
 		self.temp_char_list.truncate(write);
 		self.temp_text_buf.truncate(write);
-		let mut text = std::mem::take(&mut self.temp_text_buf);
-		let mut chars = std::mem::take(&mut self.temp_char_list);
+		let mut text = mem::take(&mut self.temp_text_buf);
+		let mut chars = mem::take(&mut self.temp_char_list);
 		let order = bidi::BidiString::new(&text);
 		let mut current = order.overall_direction();
 		for segment in order.segments() {
@@ -1676,7 +1680,7 @@ impl TextPage {
 	}
 
 	/// The text of a range of characters, which is what a run of them reads as: a generated hyphen, for one, has no text.
-	pub fn text(&self, range: std::ops::Range<usize>) -> String {
+	pub fn text(&self, range: Range<usize>) -> String {
 		let start = i32::try_from(range.start).unwrap_or(i32::MAX);
 		let count = i32::try_from(range.len()).unwrap_or(i32::MAX);
 		self.page_text(start, count).into_iter().filter_map(char::from_u32).collect()

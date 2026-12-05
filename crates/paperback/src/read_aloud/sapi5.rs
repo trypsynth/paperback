@@ -21,7 +21,7 @@ use windows::{
 			StructuredStorage::CreateStreamOnHGlobal,
 		},
 	},
-	core::{GUID, HSTRING, PCWSTR, PWSTR, w},
+	core::{GUID, HSTRING, PCWSTR, PWSTR, Result as WinResult, w},
 };
 
 /// SAPI's identifier for audio described by a `WAVEFORMATEX`, which the windows crate doesn't define.
@@ -233,7 +233,7 @@ fn language_tag(lcids: &str) -> String {
 }
 
 /// Takes a string SAPI allocated, and frees it.
-fn take_string(result: windows::core::Result<PWSTR>) -> windows::core::Result<String> {
+fn take_string(result: WinResult<PWSTR>) -> WinResult<String> {
 	let pointer = result?;
 	let text = unsafe { pointer.to_string() }.unwrap_or_default();
 	unsafe { CoTaskMemFree(Some(pointer.0.cast())) };

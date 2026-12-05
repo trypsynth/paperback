@@ -30,9 +30,9 @@ impl SpeechEngine for OneCore {
 			.into_iter()
 			.filter_map(|voice| {
 				Some(Voice {
-					id: voice.Id().ok()?.to_string(),
-					name: voice.DisplayName().ok()?.to_string(),
-					language: voice.Language().ok()?.to_string(),
+					id: voice.Id().ok()?.to_string_lossy(),
+					name: voice.DisplayName().ok()?.to_string_lossy(),
+					language: voice.Language().ok()?.to_string_lossy(),
 				})
 			})
 			.collect())
@@ -67,9 +67,9 @@ impl SpeechEngine for OneCore {
 				else {
 					continue;
 				};
-				let sample = start.Duration.max(0) * i64::from(sample_rate) / TICKS_PER_SECOND;
+				let sample = start.duration.max(0) * i64::from(sample_rate) / TICKS_PER_SECOND;
 				let text_offset = utf16_to_char_offset(&request.text, usize::try_from(position).unwrap_or(0));
-				let text_len = cue.Text().map_or(0, |text| text.to_string().chars().count());
+				let text_len = cue.Text().map_or(0, |text| text.to_string_lossy().chars().count());
 				words.push(WordBoundary { sample: usize::try_from(sample).unwrap_or(0), text_offset, text_len });
 			}
 		}

@@ -9,6 +9,7 @@ use std::{
 use anyhow::Result;
 use encoding_rs::WINDOWS_1252;
 use rayon::prelude::*;
+use regex::Regex;
 
 use crate::{
 	document::{Document, DocumentBuffer, Marker, MarkerType, ParserContext, TocItem},
@@ -129,7 +130,7 @@ impl Parser for MobiParser {
 		// One pass rather than five, since each was a full copy of a string reaching a hundred megabytes; a title or style element beats an `aid`/`cid` inside it as the leftmost match.
 		// KF8 / AZW3 files often leave `</body></html>` inside unclosed tags at fragment insertion points, which `scraper` cannot parse around.
 		static RE_STRIP: LazyLock<regex::Regex> = LazyLock::new(|| {
-			regex::Regex::new(
+			Regex::new(
 				r#"(?is)<title[^>]*>.*?</title>|<style[^>]*>.*?</style>|</body>|</html>|@page\s*\{[^<]+|\s[ac]id\s*=\s*["'][^"']*["']"#,
 			)
 			.unwrap()
@@ -218,9 +219,9 @@ impl Parser for MobiParser {
 /// The `<metadata>` block and its `dc:Creator`, which stands in for the EXTH author these books lack.
 fn take_palmdoc_metadata(mut html: String) -> (String, Option<String>) {
 	static METADATA: LazyLock<regex::Regex> =
-		LazyLock::new(|| regex::Regex::new(r"(?is)<metadata\b.*?</metadata\s*>").expect("metadata pattern is valid"));
+		LazyLock::new(|| Regex::new(r"(?is)<metadata\b.*?</metadata\s*>").expect("metadata pattern is valid"));
 	static CREATOR: LazyLock<regex::Regex> = LazyLock::new(|| {
-		regex::Regex::new(r"(?is)<dc:creator\b[^>]*>(.*?)</dc:creator\s*>").expect("creator pattern is valid")
+		Regex::new(r"(?is)<dc:creator\b[^>]*>(.*?)</dc:creator\s*>").expect("creator pattern is valid")
 	});
 	let Some(block) = METADATA.find(&html) else { return (html, None) };
 	let creator = CREATOR
@@ -239,6 +240,8 @@ fn looks_like_html(content: &[u8]) -> bool {
 
 #[cfg(test)]
 mod tests {
+	use std::iter;
+
 	use super::*;
 	use crate::util::test_support::TempDir;
 
@@ -256,8 +259,7 @@ mod tests {
 		record0.extend_from_slice(&u16::try_from(texts.len()).unwrap().to_be_bytes());
 		record0.extend_from_slice(&4096u16.to_be_bytes());
 		record0.extend_from_slice(&[0; 4]);
-		let bodies: Vec<&[u8]> =
-			std::iter::once(record0.as_slice()).chain(texts.iter().map(|t| t.as_bytes())).collect();
+		let bodies: Vec<&[u8]> = iter::once(record0.as_slice()).chain(texts.iter().map(|t| t.as_bytes())).collect();
 		let mut offset = 78 + records * 8;
 		let mut list = Vec::new();
 		for body in &bodies {

@@ -1,9 +1,10 @@
-use std::{env, fs::File, io::Write};
+use std::{env, fs, fs::File, io::Write};
 
 use zip::{ZipWriter, write::FileOptions};
 
 use super::*;
 use crate::{
+	ConfigManagerFfi,
 	config::ConfigManager,
 	document::DocLen,
 	types::{NavDirection, NavTarget},
@@ -303,7 +304,7 @@ fn bookmark_rows_carry_their_text_and_start_nearest_the_reader() {
 	let content = "first line\nsecond line\nthird";
 	let session = session_with_content(content);
 	let pos = |needle: &str| DocLen::of(&content[..content.find(needle).unwrap()]).as_pos();
-	let config = crate::ConfigManagerFfi::in_memory();
+	let config = ConfigManagerFfi::in_memory();
 	config.with(|c| {
 		c.add_bookmark("book.epub", pos("second"), pos("second"), "a note");
 		c.add_bookmark("book.epub", pos("line\nsecond"), pos("\nsecond"), "");
@@ -320,7 +321,7 @@ fn bookmark_rows_carry_their_text_and_start_nearest_the_reader() {
 #[test]
 fn navigate_section_names_each_file_of_a_real_plain_audio_zip() {
 	let dir = env::temp_dir().join("paperback-session-plain-audio-section-nav-test");
-	std::fs::create_dir_all(&dir).unwrap();
+	fs::create_dir_all(&dir).unwrap();
 	let zip_path = dir.join("Some Audiobook.zip");
 	{
 		let file = File::create(&zip_path).unwrap();

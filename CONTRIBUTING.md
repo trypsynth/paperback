@@ -47,16 +47,29 @@ Format Rust code with the nightly toolchain that CI uses:
 cargo +nightly fmt --all
 ```
 
+Format Swift code with the swift-format that comes with Xcode:
+
+```
+xcrun swift-format format --in-place --recursive --configuration ios/.swift-format ios/Paperback/App ios/Paperback/Model ios/Paperback/UI ios/Paperback/Translations.swift ios/PaperbackTests ios/PaperbackUITests
+```
+
 The [pre-commit hooks](README.md#pre-commit-hooks) do this for you. Beyond what the formatter enforces, Paperback's code follows these conventions in every language it uses:
 
 - Comments explain why the code does something, never what it does. Leave out comments that restate a name or narrate the steps.
 - Lines aren't wrapped by hand. Keep a call, a condition, or a shell command on one line, up to the formatter's 120 columns.
 - Functions have no blank lines inside them.
+- Rust code imports what it uses rather than naming it by a path from a crate root, such as `std::fs::write` or `crate::ui::menu`. Write `fs::write` after `use std::fs;`. Clippy's `absolute_paths` lint enforces this.
 
 Run Clippy before you open a pull request, and fix any warnings your change adds:
 
 ```
 cargo clippy --release --workspace --all-targets
+```
+
+For the Android app, run ktlint and detekt from the `android/` directory. Fix everything they report; CI fails on any finding:
+
+```
+./gradlew ktlintCheck detektMain detektTest
 ```
 
 ### Strings

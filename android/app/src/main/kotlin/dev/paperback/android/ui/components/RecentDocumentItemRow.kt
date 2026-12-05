@@ -38,6 +38,8 @@ fun RecentDocumentItemRow(
 		else -> null
 	}
 
+	// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
+	@Suppress("DEPRECATION")
 	ListItem(
 		modifier = Modifier
 			.clickable(

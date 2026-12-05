@@ -18,14 +18,14 @@ class SettingsTransfer(private val config: ConfigManagerFfi, private val cacheDi
 
 	fun exportTo(context: Context, documentUri: String, destination: Uri): Boolean {
 		val temporary = File(cacheDir, "temp_export.$SIDECAR_EXTENSION")
-		return try {
+		try {
 			config.exportDocumentSettings(settingsPathFor(documentUri), temporary.absolutePath)
 			context.contentResolver.openOutputStream(destination)?.use { out ->
 				temporary.inputStream().use { it.copyTo(out) }
 			}
-			true
+			return true
 		} catch (_: Exception) {
-			false
+			return false
 		} finally {
 			temporary.delete()
 		}
@@ -33,14 +33,14 @@ class SettingsTransfer(private val config: ConfigManagerFfi, private val cacheDi
 
 	fun importFrom(context: Context, documentUri: String, source: Uri): Boolean {
 		val temporary = File(cacheDir, "temp_import.$SIDECAR_EXTENSION")
-		return try {
+		try {
 			context.contentResolver.openInputStream(source)?.use { input ->
 				temporary.outputStream().use { input.copyTo(it) }
 			}
 			config.importSettingsFromFile(settingsPathFor(documentUri), temporary.absolutePath)
-			true
+			return true
 		} catch (_: Exception) {
-			false
+			return false
 		} finally {
 			temporary.delete()
 		}

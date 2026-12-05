@@ -7,7 +7,7 @@ use std::{
 use anyhow::{Context, Result};
 use cfb::CompoundFile;
 use office_crypto::decrypt_from_file;
-use roxmltree::{Node, NodeType};
+use roxmltree::{Document, Node, NodeType};
 use zip::ZipArchive;
 
 use crate::{
@@ -28,7 +28,7 @@ pub fn read_relationships<R: Read + Seek>(archive: &mut ZipArchive<R>, rels_path
 	let mut images = HashMap::new();
 	let part_folder = rels_path.rsplit_once("/_rels/").map_or("", |(folder, _)| folder);
 	if let Ok(content) = read_zip_entry_by_name(archive, rels_path)
-		&& let Ok(document) = roxmltree::Document::parse(&content)
+		&& let Ok(document) = Document::parse(&content)
 	{
 		for relationship in document.descendants().filter(|node| node.tag_name().name() == "Relationship") {
 			let is_image = relationship.attribute("Type").is_some_and(|kind| kind.ends_with("/image"));
@@ -52,7 +52,7 @@ pub fn read_core_properties<R: Read + Seek>(archive: &mut ZipArchive<R>) -> (Opt
 
 /// Apart from [`read_core_properties`] because an XPS package can keep the part anywhere.
 pub fn parse_core_properties(content: &str) -> (Option<String>, Option<String>) {
-	let Ok(document) = roxmltree::Document::parse(content) else { return (None, None) };
+	let Ok(document) = Document::parse(content) else { return (None, None) };
 	let field = |name: &str| {
 		document
 			.descendants()
@@ -71,7 +71,7 @@ pub fn read_ooxml_relationships<R: Read + Seek>(
 ) -> HashMap<String, String> {
 	let mut rels = HashMap::new();
 	match read_zip_entry_by_name(archive, rels_path) {
-		Ok(rels_content) => match roxmltree::Document::parse(&rels_content) {
+		Ok(rels_content) => match Document::parse(&rels_content) {
 			Ok(rels_doc) => {
 				for node in rels_doc.descendants() {
 					if node.node_type() == NodeType::Element && node.tag_name().name() == "Relationship" {
@@ -142,6 +142,7 @@ pub fn try_decrypt_office_file(path: &str, password: Option<&str>) -> Result<Opt
 mod tests {
 	use std::io::{Cursor, Write};
 
+	use roxmltree::Document;
 	use zip::{ZipWriter, write::FileOptions};
 
 	use super::*;
@@ -178,7 +179,7 @@ mod tests {
 	}
 
 	fn run_element_text(xml: &str) -> String {
-		let doc = roxmltree::Document::parse(xml).expect("parse run xml");
+		let doc = Document::parse(xml).expect("parse run xml");
 		let run = doc.descendants().find(|node| node.tag_name().name() == "r").expect("run element");
 		collect_ooxml_run_text(run)
 	}

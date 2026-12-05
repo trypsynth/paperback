@@ -1,4 +1,5 @@
 //! A tagged page that tags none of its images still gets them, placed by height through [`UnclaimedImages`], since trusting its tree would lose them all: the menu in #857 draws five and declares no figure.
+use std::collections::VecDeque;
 
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, Marker, MarkerType},
@@ -70,7 +71,7 @@ pub(super) fn page_largest_image_coverage(page: &Page) -> f64 {
 }
 
 pub(super) struct UnclaimedImages {
-	images: std::collections::VecDeque<(f64, String)>,
+	images: VecDeque<(f64, String)>,
 	page_index: usize,
 }
 

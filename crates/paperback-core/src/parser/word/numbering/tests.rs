@@ -1,3 +1,5 @@
+use std::collections::HashSet;
+
 use roxmltree::Document as XmlDocument;
 
 use super::{ListLabel, Numbering, format_number};
@@ -81,7 +83,7 @@ fn restarting_two_levels_at_once_numbers_the_same_every_time() {
 		</w:numbering>"#
 	);
 	// Each load hashes differently, so a hash-ordered restart disagreed with itself within a few tries.
-	let labels: std::collections::HashSet<Option<String>> = (0..32)
+	let labels: HashSet<Option<String>> = (0..32)
 		.map(|_| {
 			let mut numbering = Numbering::load(Some(&xml), None);
 			label(&mut numbering, &item(1, 1))

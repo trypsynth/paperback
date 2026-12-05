@@ -28,7 +28,8 @@ mod reader_input;
 mod reader_units;
 #[cfg(target_os = "windows")]
 mod rtf_stream;
-#[cfg(target_os = "windows")]
+mod scan_session;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_conversion;
 mod selection;
 mod sleep_timer;

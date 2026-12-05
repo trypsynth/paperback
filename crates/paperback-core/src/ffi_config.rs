@@ -60,7 +60,7 @@ impl ConfigManagerFfi {
 }
 
 // Owned `String` params, because UniFFI's scaffolding passes the values it has just lifted and a borrow would not compile against it.
-#[allow(clippy::needless_pass_by_value)]
+#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 #[cfg_attr(feature = "uniffi", uniffi::export)]
 impl ConfigManagerFfi {
 	pub fn initialize(&self, config_path: String) -> bool {

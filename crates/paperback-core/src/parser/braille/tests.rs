@@ -1,3 +1,5 @@
+use std::path::Path;
+
 use super::*;
 use crate::util::test_support::TempDir;
 
@@ -712,7 +714,7 @@ fn lists_the_tables_people_choose_by_name() {
 	assert!(ueb.display_name.contains("nified"), "{}", ueb.display_name);
 	assert!(
 		tables.iter().all(|table| {
-			!std::path::Path::new(table.file_name)
+			!Path::new(table.file_name)
 				.extension()
 				.is_some_and(|extension| extension.eq_ignore_ascii_case("cti") || extension.eq_ignore_ascii_case("uti"))
 		}),

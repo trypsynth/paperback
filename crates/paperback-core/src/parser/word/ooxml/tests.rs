@@ -1,6 +1,7 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, io::Cursor};
 
 use roxmltree::Document as XmlDocument;
+use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};
 
 use super::{super::numbering::Numbering, Annotations, PageSource, Walk, number_pages, traverse};
 use crate::{
@@ -307,14 +308,14 @@ fn explicit_breaks_are_not_counted_on_top_of_rendered_ones() {
 	assert_eq!(pages(&buffer), [(0, "Page 1".to_string()), (4, "Page 2".to_string())]);
 }
 
-fn docx(entries: &[(&str, &str)]) -> zip::ZipArchive<std::io::Cursor<Vec<u8>>> {
+fn docx(entries: &[(&str, &str)]) -> zip::ZipArchive<Cursor<Vec<u8>>> {
 	use std::io::Write;
-	let mut writer = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+	let mut writer = ZipWriter::new(Cursor::new(Vec::new()));
 	for (name, contents) in entries {
-		writer.start_file(*name, zip::write::SimpleFileOptions::default()).unwrap();
+		writer.start_file(*name, SimpleFileOptions::default()).unwrap();
 		writer.write_all(contents.as_bytes()).unwrap();
 	}
-	zip::ZipArchive::new(std::io::Cursor::new(writer.finish().unwrap().into_inner())).unwrap()
+	ZipArchive::new(Cursor::new(writer.finish().unwrap().into_inner())).unwrap()
 }
 
 /// #1123: Word keeps its notes in parts of their own, and reading only the document lost both the numbers and the notes.

@@ -1,3 +1,5 @@
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::{
 	cell::RefCell,
 	collections::hash_map::DefaultHasher,
@@ -13,6 +15,7 @@ use std::{
 use anyhow::{Context, Result};
 use paperback_core::{
 	audio::{AudioLocation, AudioTimeline, TimelinePoint},
+	config::ConfigManager,
 	document::DocPos,
 	util::zip::extract_zip_entry_to_file_with_password,
 };
@@ -31,7 +34,7 @@ const SPEED_STEP: f32 = 0.1;
 /// One speed for every recording, under the key the mobile apps use too.
 pub const SPEED_KEY: &str = "audio_speed";
 
-pub fn saved_speed(config: &paperback_core::config::ConfigManager) -> f32 {
+pub fn saved_speed(config: &ConfigManager) -> f32 {
 	config.get_app_string(SPEED_KEY, "1").parse().unwrap_or(1.0)
 }
 
@@ -97,8 +100,8 @@ impl AudioPlayer {
 		&self.timeline
 	}
 
-	#[cfg(target_os = "windows")]
-	/// Carries on from the same place on `device`, because a sink stays on the output it was opened on when Windows changes the default, and goes silent when that output goes away.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	/// Carries on from the same place on `device`, because a sink stays on the output it was opened on when the system changes the default, and goes silent when that output goes away.
 	pub fn move_to_device(&mut self, device: Rc<MixerDeviceSink>) {
 		let position = self.resume_point_ms();
 		self.device = device;
@@ -294,7 +297,7 @@ impl AudioPlayer {
 	fn position_ms(&self) -> Option<u64> {
 		let player = self.player.as_ref()?;
 		let played_ms = duration_ms(player.get_pos());
-		#[allow(
+		#[expect(
 			clippy::cast_possible_truncation,
 			clippy::cast_sign_loss,
 			reason = "a play position in milliseconds, never negative, and a float cast saturates"
@@ -384,10 +387,26 @@ pub(crate) fn shared_device() -> Result<Rc<MixerDeviceSink>> {
 	})
 }
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 /// Opens the system's current default output even though one is already open, for everything playing to move onto with `move_to_device`. Whatever is opened afterwards shares it.
 pub(crate) fn reopen_shared_device() -> Result<Rc<MixerDeviceSink>> {
 	AUDIO_DEVICE.with_borrow_mut(open_shared_device)
+}
+
+/// Set by the system's watcher when the default output changes, and taken by the audio tick, which moves what is playing once it can lock what it needs.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+static OUTPUT_CHANGED: AtomicBool = AtomicBool::new(false);
+
+/// Records that the default output changed, for the audio tick to act on. Safe to call from any thread.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+pub(crate) fn note_output_change() {
+	OUTPUT_CHANGED.store(true, Ordering::SeqCst);
+}
+
+/// Whether the default output has changed since this last returned `true`. Whoever takes it and can't act on it at once should call [`note_output_change`] again.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+pub(crate) fn take_output_change() -> bool {
+	OUTPUT_CHANGED.swap(false, Ordering::SeqCst)
 }
 
 fn open_shared_device(slot: &mut Weak<MixerDeviceSink>) -> Result<Rc<MixerDeviceSink>> {
@@ -464,6 +483,7 @@ fn cache_file_name(archive: &str, entry: &str) -> String {
 mod tests {
 	use std::{
 		io::{Cursor, Write},
+		sync::OnceLock,
 		thread::sleep,
 		time::Instant,
 	};
@@ -475,7 +495,7 @@ mod tests {
 
 	/// Asked once, because on Windows with no sound hardware (every CI runner) opening a device again after a failure crashes the test process.
 	fn has_audio_device() -> bool {
-		static AVAILABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+		static AVAILABLE: OnceLock<bool> = OnceLock::new();
 		*AVAILABLE.get_or_init(|| shared_device().is_ok())
 	}
 
@@ -605,7 +625,7 @@ mod tests {
 		);
 	}
 
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	/// What happens when the user switches from Bluetooth headphones to the speakers and back (#1266): playback has to carry on from the same place on the new output.
 	#[test]
 	fn moving_to_a_reopened_device_keeps_playing_from_the_same_place() {
@@ -639,7 +659,7 @@ mod tests {
 		);
 	}
 
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	#[test]
 	fn moving_a_paused_player_to_a_reopened_device_keeps_it_paused_at_the_same_place() {
 		if !has_audio_device() {

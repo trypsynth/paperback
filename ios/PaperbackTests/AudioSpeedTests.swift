@@ -1,5 +1,6 @@
 import AVFoundation
 import XCTest
+
 @testable import Paperback
 
 @MainActor
@@ -18,7 +19,9 @@ final class AudioSpeedTests: XCTestCase {
 
 	private func config() -> ConfigManagerFfi {
 		let config = ConfigManagerFfi()
-		_ = config.initialize(configPath: FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).toml").path(percentEncoded: false))
+		_ = config.initialize(
+			configPath: FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).toml").path(
+				percentEncoded: false))
 		return config
 	}
 

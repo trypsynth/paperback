@@ -68,6 +68,7 @@ pub fn install(
 	config: Rc<Mutex<ConfigManager>>,
 	from_keyboard: Rc<Cell<bool>>,
 	reader_has_focus: impl Fn() -> bool + 'static,
+	before_key: impl Fn() + 'static,
 ) {
 	let Some(main_thread) = MainThreadMarker::new() else { return };
 	let monitor = RcBlock::new(move |event_ptr: NonNull<NSEvent>| -> *mut NSEvent {
@@ -86,6 +87,8 @@ pub fn install(
 		{
 			return unchanged;
 		}
+		// Read aloud leaves the caret behind for VoiceOver, and the key acts from where reading is.
+		before_key();
 		let Some((modifiers, key)) = event_key(event) else { return unchanged };
 		let action =
 			config.try_lock().ok().and_then(|cfg| cfg.find_shortcut(|chord| chord_matches(chord, key, modifiers)));

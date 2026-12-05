@@ -20,6 +20,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import dev.paperback.android.t
+import dev.paperback.android.ui.state.formatCountdown
 
 private val presets = listOf(5, 10, 15, 30, 45, 60)
 
@@ -105,9 +106,7 @@ fun SleepTimerDialog(
 					}
 				} else {
 					if (remainingSeconds != null) {
-						val min = remainingSeconds / 60
-						val sec = remainingSeconds % 60
-						val timeText = "%d:%02d".format(min, sec)
+						val timeText = formatCountdown(remainingSeconds)
 						// TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 						val remainingAnnouncement = t("Active: {} remaining", timeText)
 						Surface(

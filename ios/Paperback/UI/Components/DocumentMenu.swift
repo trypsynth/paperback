@@ -26,6 +26,7 @@ struct DocumentMenu: View {
 	private var fullMenu: some View {
 		fullMenuAccessibilityBase
 			.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
+			.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 			.accessibilityAction(named: t("Go To")) { viewModel.navigation.showGoTo = true }
 			.accessibilityAction(named: t("Find")) { viewModel.navigation.showFind = true }
 			.accessibilityAction(named: t("Elements")) { viewModel.navigation.showElements = true }
@@ -79,7 +80,9 @@ struct DocumentMenu: View {
 		Menu {
 			modeToggleItem
 			if showsReadAloud {
-				Button { viewModel.reading.togglePlayPause() } label: {
+				Button {
+					viewModel.reading.togglePlayPause()
+				} label: {
 					Label(readAloudTitle, systemImage: viewModel.reading.isPlayingNow ? "pause" : "play")
 				}
 			}
@@ -90,7 +93,9 @@ struct DocumentMenu: View {
 			Divider()
 			sleepTimerItem
 			if speaksWithTts {
-				Button { viewModel.navigation.showBookSpeech = true } label: {
+				Button {
+					viewModel.navigation.showBookSpeech = true
+				} label: {
 					Label(t("Speech for This Book"), systemImage: "person.wave.2")
 				}
 			}
@@ -113,20 +118,28 @@ struct DocumentMenu: View {
 	}
 
 	@ViewBuilder private var navigationItems: some View {
-		Button { viewModel.navigation.showToc = true } label: {
+		Button {
+			viewModel.navigation.showToc = true
+		} label: {
 			// TRANSLATORS: Menu item to open the document's table of contents
 			Label(t("Table of Contents"), systemImage: "list.bullet")
 		}
-		Button { viewModel.navigation.showElements = true } label: {
+		Button {
+			viewModel.navigation.showElements = true
+		} label: {
 			// TRANSLATORS: Menu item to open the list of headings and links found in the document
 			Label(t("Elements"), systemImage: "list.dash")
 		}
-		Button { viewModel.navigation.showBookmarks = true } label: {
+		Button {
+			viewModel.navigation.showBookmarks = true
+		} label: {
 			// TRANSLATORS: Menu item / accessibility action opening the list of the document's bookmarks and notes
 			Label(t("Bookmarks"), systemImage: "bookmark")
 		}
 		Divider()
-		Button { viewModel.navigation.showFind = true } label: {
+		Button {
+			viewModel.navigation.showFind = true
+		} label: {
 			// TRANSLATORS: Menu item to open find-in-document search
 			Label(t("Find"), systemImage: "magnifyingglass")
 		}
@@ -139,20 +152,34 @@ struct DocumentMenu: View {
 	}
 
 	@ViewBuilder private var infoItems: some View {
-		Button { viewModel.navigation.showRecents = true } label: {
+		Button {
+			viewModel.navigation.showRecents = true
+		} label: {
 			// TRANSLATORS: Menu item to open the list of recently opened documents
 			Label(t("Recent Documents"), systemImage: "clock")
 		}
+		Button {
+			viewModel.closeAllTabs()
+		} label: {
+			// TRANSLATORS: Menu item / accessibility action closing every open document
+			Label(t("Close All"), systemImage: "xmark.circle")
+		}
 		Divider()
-		Button { viewModel.navigation.showWordCount = true } label: {
+		Button {
+			viewModel.navigation.showWordCount = true
+		} label: {
 			// TRANSLATORS: Menu item to show word/character/line count statistics for the document
 			Label(t("Word Count"), systemImage: "textformat.123")
 		}
-		Button { viewModel.navigation.showDocumentInfo = true } label: {
+		Button {
+			viewModel.navigation.showDocumentInfo = true
+		} label: {
 			// TRANSLATORS: Menu item to show document metadata (title, author, format, etc.)
 			Label(t("Document Info"), systemImage: "info.circle")
 		}
-		Button { viewModel.navigation.showExportDocument = true } label: {
+		Button {
+			viewModel.navigation.showExportDocument = true
+		} label: {
 			// TRANSLATORS: Menu item to save the current document in another file format
 			Label(t("Export Document"), systemImage: "square.and.arrow.up")
 		}
@@ -160,7 +187,9 @@ struct DocumentMenu: View {
 	}
 
 	private var modeToggleItem: some View {
-		Button { viewModel.reading.toggleTextMode() } label: {
+		Button {
+			viewModel.reading.toggleTextMode()
+		} label: {
 			// TRANSLATORS: Menu item toggling between spoken (TTS) reading mode and visual text reading mode; label reflects the mode it will switch TO
 			let title: String = viewModel.reading.isTextMode ? t("Switch to TTS Mode") : t("Switch to Text Mode")
 			let icon: String = viewModel.reading.isTextMode ? "speaker.wave.2" : "text.alignleft"
@@ -169,9 +198,12 @@ struct DocumentMenu: View {
 	}
 
 	private var sleepTimerItem: some View {
-		Button { viewModel.navigation.showSleepTimer = true } label: {
+		Button {
+			viewModel.navigation.showSleepTimer = true
+		} label: {
 			// TRANSLATORS: Menu item to open the sleep timer; the "(active)" variant is shown while a timer is currently counting down
-			let title: String = viewModel.reading.sleepTimerRemaining != nil ? t("Sleep Timer (active)") : t("Sleep Timer")
+			let title: String =
+				viewModel.reading.sleepTimerRemaining != nil ? t("Sleep Timer (active)") : t("Sleep Timer")
 			Label(title, systemImage: "timer")
 		}
 	}
@@ -195,11 +227,15 @@ struct DocumentMenu: View {
 	}
 
 	@ViewBuilder private var helpAndSettingsItems: some View {
-		Button { viewModel.openHelpDocument() } label: {
+		Button {
+			viewModel.openHelpDocument()
+		} label: {
 			// TRANSLATORS: Menu item to open the in-app help document
 			Label(t("Help"), systemImage: "questionmark.circle")
 		}
-		Button { viewModel.navigation.showSettings = true } label: {
+		Button {
+			viewModel.navigation.showSettings = true
+		} label: {
 			// TRANSLATORS: Menu item to open the app's settings
 			Label(t("Settings"), systemImage: "gear")
 		}

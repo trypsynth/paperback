@@ -100,6 +100,8 @@ pub fn report(outcomes: &[Outcome]) -> Vec<String> {
 
 #[cfg(test)]
 mod tests {
+	use std::time::Instant;
+
 	use rstest::rstest;
 
 	use super::*;
@@ -125,7 +127,7 @@ mod tests {
 	fn cancel_stops_waiting_on_a_step_that_is_still_blocked_and_tells_it() {
 		let told = Arc::new(AtomicBool::new(false));
 		let told_by_step = Arc::clone(&told);
-		let started = std::time::Instant::now();
+		let started = Instant::now();
 		let result = unless_cancelled(
 			|| started.elapsed() > CANCEL_POLL,
 			|_, _| {},

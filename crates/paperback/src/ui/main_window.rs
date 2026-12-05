@@ -4,6 +4,7 @@ use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex};
 
 use paperback_core::config::ConfigManager;
 use patois::t;
+use ship_shape::ui::bring_to_front_after_update;
 use wx_utils::tray::Visibility;
 use wxdragon::{prelude::*, timer::Timer};
 
@@ -17,6 +18,10 @@ use super::{
 	readability::build_font_from_readability,
 	sleep_timer, window_geometry,
 };
+#[cfg(target_os = "macos")]
+use crate::macos_audio;
+#[cfg(target_os = "windows")]
+use crate::windows_audio;
 use crate::{
 	config_ext::{UpdateChannel, get_update_channel},
 	ipc::Target,
@@ -112,7 +117,9 @@ impl MainWindow {
 		)));
 		let find_dialog = Rc::new(Mutex::new(None));
 		#[cfg(target_os = "windows")]
-		crate::windows_audio::watch_default_output();
+		windows_audio::watch_default_output();
+		#[cfg(target_os = "macos")]
+		macos_audio::watch_default_output();
 		#[cfg(target_os = "windows")]
 		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey().as_ref())));
 		let timers = Self::bind_menu_events(
@@ -129,9 +136,18 @@ impl MainWindow {
 		#[cfg(target_os = "macos")]
 		{
 			let dm = Rc::clone(&doc_manager);
-			super::mac_shortcuts::install(frame, Rc::clone(&config), Rc::clone(&from_keyboard), move || {
-				dm.try_lock().is_ok_and(|dm| dm.active_tab().is_some_and(|tab| tab.text_ctrl.has_focus()))
-			});
+			let dm_for_key = Rc::clone(&doc_manager);
+			super::mac_shortcuts::install(
+				frame,
+				Rc::clone(&config),
+				Rc::clone(&from_keyboard),
+				move || dm.try_lock().is_ok_and(|dm| dm.active_tab().is_some_and(|tab| tab.text_ctrl.has_focus())),
+				move || {
+					if let Ok(mut dm) = dm_for_key.try_lock() {
+						dm.catch_caret_up();
+					}
+				},
+			);
 		}
 		#[cfg(not(target_os = "windows"))]
 		window_events::bind_tab_cycling(&frame, &doc_manager);
@@ -149,7 +165,7 @@ impl MainWindow {
 			#[cfg(target_os = "windows")]
 			&hotkey_handle,
 		);
-		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config));
+		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config), live_region_label);
 		Self {
 			frame,
 			doc_manager,
@@ -168,7 +184,7 @@ impl MainWindow {
 	pub fn show(&self) {
 		window_geometry::restore(&self.frame, &self.config.lock().unwrap());
 		self.frame.show(true);
-		let raised = ship_shape::ui::bring_to_front_after_update(&self.frame);
+		let raised = bring_to_front_after_update(&self.frame);
 		if ship_shape::relaunched_after_update() {
 			tracing::info!(raised, "relaunched after an update");
 		}
@@ -239,10 +255,12 @@ pub(crate) fn close_active_document_announced(dm: &mut DocumentManager, live_reg
 		return;
 	};
 	let next = dm.active_index_after_closing(index).and_then(|i| dm.get_tab(i)).map(display_title);
-	if let Some(next) = &next {
+	// Only once it has closed: closing an unsaved scan asks first, and Cancel leaves the reader where they were.
+	if dm.close_document(index, true)
+		&& let Some(next) = &next
+	{
 		announce(live_region_label, next);
 	}
-	dm.close_document(index, true);
 }
 
 pub(crate) fn rebuild_menu_bar(

@@ -9,10 +9,13 @@ pub mod parser;
 mod pdf_engine;
 pub mod reader_core;
 pub mod reading;
+pub mod scan;
 #[cfg(feature = "scribe")]
 pub mod scribe;
 pub mod session;
 pub mod speech;
+#[cfg(any(feature = "fetch", feature = "scribe"))]
+pub mod tls;
 pub mod types;
 pub mod util;
 pub mod version;

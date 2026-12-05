@@ -5,8 +5,10 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use zip::{ZipWriter, write::FileOptions};
+
 use super::*;
-use crate::util::test_support::TempDir;
+use crate::{export::html, util::test_support::TempDir};
 
 #[test]
 fn webview_target_path_returns_none_for_missing_markdown_file() {
@@ -94,7 +96,7 @@ fn webview_target_path_renders_a_short_document_whole() {
 	let session = session_with_path("book.mobi");
 	let target = session.webview_target_path(0.into(), &dir.to_string_lossy()).expect("a web view target");
 	let html = fs::read_to_string(&target.path).unwrap();
-	assert_eq!(html, crate::export::html::render_with_anchor(&session.handle, Some(0.into())));
+	assert_eq!(html, html::render_with_anchor(&session.handle, Some(0.into())));
 }
 
 #[test]
@@ -264,8 +266,8 @@ fn webview_target_path_extracts_sibling_image_resources() {
 fn build_epub_with_linked_sections(dir: &Path) -> PathBuf {
 	let epub_path = dir.join("linked.epub");
 	let file = fs::File::create(&epub_path).unwrap();
-	let mut writer = zip::ZipWriter::new(file);
-	let opts = zip::write::FileOptions::<()>::default();
+	let mut writer = ZipWriter::new(file);
+	let opts = FileOptions::<()>::default();
 	writer.start_file("META-INF/container.xml", opts).unwrap();
 	writer
 		.write_all(

@@ -2,8 +2,11 @@
 use std::cell::RefCell;
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
+use live_region::Priority;
 use paperback_core::config::ConfigManager;
 use patois::t;
+#[cfg(target_os = "macos")]
+use wxdragon::utils;
 use wxdragon::{prelude::*, timer::Timer};
 
 #[cfg(target_os = "windows")]
@@ -12,7 +15,10 @@ use super::{
 	DocumentManager, close_active_document_announced, display_title, menu, tab_index_for_key,
 	update_title_from_manager, window_geometry,
 };
-use crate::ui::navigation::announce;
+use crate::{
+	problem_report,
+	ui::{navigation::announce, scan_session},
+};
 
 pub(super) fn bind_document_events(
 	frame: Frame,
@@ -79,11 +85,7 @@ pub(super) fn bind_document_events(
 				dm_ref.update_status_bar();
 				// Medium rather than the default high, for the same reason as the reload announcement on the page change path.
 				// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-				live_region::announce_with_priority(
-					live_region_label,
-					&t("Document reloaded."),
-					live_region::Priority::Medium,
-				);
+				live_region::announce_with_priority(live_region_label, &t("Document reloaded."), Priority::Medium);
 			}
 			activate_reload_guard.set(false);
 		}
@@ -166,6 +168,15 @@ pub(super) fn bind_teardown(
 			config_busy = config_for_close.try_lock().is_err(),
 			"closing the main window"
 		);
+		// Pages still being read into a scan would be lost; the ones already added are kept either way. Not on macOS, where a close that can be vetoed only hides the window and the scan goes on.
+		#[cfg(not(target_os = "macos"))]
+		if let WindowEventData::General(ref ev) = event
+			&& ev.can_veto()
+			&& !scan_session::confirm_quit(&frame)
+		{
+			ev.veto();
+			return;
+		}
 		let mut dm = dm_for_close.lock().unwrap();
 		{
 			let cfg = config_for_close.lock().unwrap();
@@ -194,10 +205,11 @@ pub(super) fn bind_teardown(
 			return;
 		}
 		// Only once really quitting: on macOS the window is only hidden above, and its documents stay open.
+		scan_session::stop_for_quit();
 		tracing::info!("removing working copies");
 		dm.remove_working_copies();
 		// Here rather than only after the event loop, since Windows may end the process once it has closed the window at shutdown.
-		crate::problem_report::end_session();
+		problem_report::end_session();
 		// Dropping the registration gives the chord back to the system.
 		#[cfg(target_os = "windows")]
 		drop(hotkey_for_close.borrow_mut().take());
@@ -217,7 +229,7 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 	frame.bind_internal(EventType::CHAR_HOOK, move |event| {
 		// wxWidgets reports Command as Control on macOS, so the physical Control key is read directly.
 		#[cfg(target_os = "macos")]
-		let control = wxdragon::utils::get_key_state(WXK_RAW_CONTROL) && !event.control_down();
+		let control = utils::get_key_state(WXK_RAW_CONTROL) && !event.control_down();
 		#[cfg(not(target_os = "macos"))]
 		let control = event.control_down();
 		if event.get_key_code() != Some(WXK_TAB) || !control || event.alt_down() {

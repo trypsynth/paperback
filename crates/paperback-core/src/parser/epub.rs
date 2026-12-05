@@ -1,4 +1,4 @@
-use std::{collections::HashMap, fs::File, io::BufReader};
+use std::{collections::HashMap, fs, fs::File, io::BufReader, path::Path};
 
 use anyhow::{Context, Result};
 use roxmltree::{Document as XmlDocument, NodeType, ParsingOptions};
@@ -29,12 +29,12 @@ pub struct EpubParser;
 
 impl Parser for EpubParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
-		let path = std::path::Path::new(&context.file_path);
+		let path = Path::new(&context.file_path);
 		if !unpacked::is_package_document(path) {
 			return parse_epub(context, None);
 		}
 		// An unpacked EPUB, opened by its package document, is read from a zip of it; a DAISY or eBraille book's package is left to its own parser.
-		let opf = String::from_utf8_lossy(&std::fs::read(path)?).into_owned();
+		let opf = String::from_utf8_lossy(&fs::read(path)?).into_owned();
 		if unpacked::is_daisy_package(&opf) || unpacked::is_braille_package(&opf) {
 			return Err(NotThisFormat("A DAISY or eBraille package").into());
 		}

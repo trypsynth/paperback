@@ -67,7 +67,9 @@ final class BookView: UIScrollView {
 		showsHorizontalScrollIndicator = false
 		contentInsetAdjustmentBehavior = .never
 		sizingLabel.numberOfLines = 0
-		registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitAccessibilityContrast.self, UITraitUserInterfaceStyle.self]) { (view: BookView, _) in
+		registerForTraitChanges([
+			UITraitPreferredContentSizeCategory.self, UITraitAccessibilityContrast.self, UITraitUserInterfaceStyle.self,
+		]) { (view: BookView, _) in
 			view.heights.removeAll()
 			view.setNeedsLayout()
 		}
@@ -93,7 +95,8 @@ final class BookView: UIScrollView {
 
 	/// Multiplies Dynamic Type rather than fixing a size, as the rest of the app's reading text does.
 	private var bodySize: CGFloat {
-		UIFontMetrics(forTextStyle: .body).scaledValue(for: 17, compatibleWith: traitCollection) * CGFloat(style.scalePercent) / 100
+		UIFontMetrics(forTextStyle: .body).scaledValue(for: 17, compatibleWith: traitCollection)
+			* CGFloat(style.scalePercent) / 100
 	}
 
 	private var paragraphGap: CGFloat {
@@ -157,14 +160,19 @@ final class BookView: UIScrollView {
 		let text = NSMutableAttributedString(string: unit.text, attributes: attributes(font: font(for: unit)))
 		for link in unit.links {
 			guard let range = unit.range(of: link) else { continue }
-			text.addAttributes([.foregroundColor: isHighContrast ? textColor : UIColor.link, .underlineStyle: NSUnderlineStyle.single.rawValue], range: NSRange(range, in: unit.text))
+			text.addAttributes(
+				[
+					.foregroundColor: isHighContrast ? textColor : UIColor.link,
+					.underlineStyle: NSUnderlineStyle.single.rawValue,
+				], range: NSRange(range, in: unit.text))
 		}
 		label.attributedText = text
 		label.numberOfLines = 0
 	}
 
 	private func configure(_ label: UILabel, forCell cell: ParsedTable.Cell, of unit: ReadingUnitFfi) {
-		label.attributedText = NSAttributedString(string: cell.text, attributes: attributes(font: font(for: unit, header: cell.isHeader)))
+		label.attributedText = NSAttributedString(
+			string: cell.text, attributes: attributes(font: font(for: unit, header: cell.isHeader)))
 		label.numberOfLines = 0
 	}
 
@@ -181,7 +189,11 @@ final class BookView: UIScrollView {
 			let unit = model.unit(index)
 			for cell in table.rows[row] {
 				configure(sizingLabel, forCell: cell, of: unit)
-				height = max(height, sizingLabel.sizeThatFits(CGSize(width: column * CGFloat(cell.columnSpan) - 6, height: .greatestFiniteMagnitude)).height)
+				height = max(
+					height,
+					sizingLabel.sizeThatFits(
+						CGSize(width: column * CGFloat(cell.columnSpan) - 6, height: .greatestFiniteMagnitude)
+					).height)
 			}
 			height = ceil(height)
 		} else {
@@ -194,7 +206,9 @@ final class BookView: UIScrollView {
 
 	/// A table's rows sit close together.
 	private func gap(after index: Int) -> CGFloat {
-		if model.tableRow(index) != nil, index + 1 < model.count, model.tableRow(index + 1) != nil, model.blockOfUnit(index) == model.blockOfUnit(index + 1) {
+		if model.tableRow(index) != nil, index + 1 < model.count, model.tableRow(index + 1) != nil,
+			model.blockOfUnit(index) == model.blockOfUnit(index + 1)
+		{
 			return paragraphGap / 3
 		}
 		return paragraphGap
@@ -257,7 +271,9 @@ final class BookView: UIScrollView {
 				for cell in table.rows[row] {
 					let label = nextLabel()
 					configure(label, forCell: cell, of: unit)
-					label.frame = cellFrame(column: cell.column, span: cell.columnSpan, of: table.columnCount, in: frame).insetBy(dx: 3, dy: 0)
+					label.frame = cellFrame(
+						column: cell.column, span: cell.columnSpan, of: table.columnCount, in: frame
+					).insetBy(dx: 3, dy: 0)
 					label.isHidden = false
 				}
 			} else {
@@ -298,7 +314,9 @@ final class BookView: UIScrollView {
 		if isOnPage(index) { return pageFrames[index - pageStart] }
 		let screen = max(bounds.height, 1)
 		let area = textArea
-		let y = index < pageStart ? -CGFloat(pageStart - index) * screen : CGFloat(index - pageStart - pageFrames.count + 1) * screen
+		let y =
+			index < pageStart
+			? -CGFloat(pageStart - index) * screen : CGFloat(index - pageStart - pageFrames.count + 1) * screen
 		return CGRect(x: area.minX, y: y, width: area.width, height: screen / 2)
 	}
 
@@ -310,7 +328,8 @@ final class BookView: UIScrollView {
 
 	private func cellFrame(column: Int, span: Int, of columns: Int, in row: CGRect) -> CGRect {
 		let width = row.width / CGFloat(max(columns, 1))
-		return CGRect(x: row.minX + CGFloat(column) * width, y: row.minY, width: width * CGFloat(span), height: row.height)
+		return CGRect(
+			x: row.minX + CGFloat(column) * width, y: row.minY, width: width * CGFloat(span), height: row.height)
 	}
 
 	func frame(forCellAt column: Int, span: Int, of columns: Int, rows: Range<Int>) -> CGRect {
@@ -332,7 +351,8 @@ final class BookView: UIScrollView {
 		storage.addLayoutManager(manager)
 		let location = convert(point, to: label)
 		let glyph = manager.glyphIndex(for: location, in: container)
-		guard manager.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container).contains(location) else { return (index, nil) }
+		guard manager.boundingRect(forGlyphRange: NSRange(location: glyph, length: 1), in: container).contains(location)
+		else { return (index, nil) }
 		let character = manager.characterIndexForGlyph(at: glyph)
 		let link = unit.links.firstIndex { link in
 			guard let range = unit.range(of: link) else { return false }
@@ -383,7 +403,9 @@ final class BookView: UIScrollView {
 	func focusTarget(forUnit index: Int) -> NSObject? {
 		guard index >= 0, index < model.count else { return nil }
 		guard let (_, row) = model.tableRow(index) else { return element(forUnit: index) }
-		guard let table = blockElement(model.blockOfUnit(index)) as? TableElement, let first = table.table.rows[row].first else { return nil }
+		guard let table = blockElement(model.blockOfUnit(index)) as? TableElement,
+			let first = table.table.rows[row].first
+		else { return nil }
 		return cellElement(row: row, column: first.column, table: table)
 	}
 
@@ -395,7 +417,8 @@ final class BookView: UIScrollView {
 	func element(forUnit index: Int) -> ParagraphElement? {
 		guard index >= 0, index < model.count, model.tableRow(index) == nil else { return nil }
 		if let live = liveElements[index] { return live }
-		let element = ParagraphElement(container: container(forUnit: index), bookView: self, unit: index, unit: model.unit(index))
+		let element = ParagraphElement(
+			container: container(forUnit: index), bookView: self, unit: index, unit: model.unit(index))
 		liveElements[index] = element
 		trimElements()
 		return element
@@ -406,7 +429,8 @@ final class BookView: UIScrollView {
 		let links = model.unit(unit).links
 		guard links.indices.contains(link) else { return nil }
 		if let live = liveLinks[unit]?[link] { return live }
-		let element = LinkElement(container: container(forUnit: unit), bookView: self, unit: unit, link: link, text: links[link].text)
+		let element = LinkElement(
+			container: container(forUnit: unit), bookView: self, unit: unit, link: link, text: links[link].text)
 		liveLinks[unit, default: [:]][link] = element
 		return element
 	}
@@ -425,7 +449,8 @@ final class BookView: UIScrollView {
 			return list
 		case .table:
 			if let live = liveBlocks[block] { return live }
-			let element = TableElement(bookView: self, block: block, table: model.table(Int(info.table)), firstUnit: units.lowerBound)
+			let element = TableElement(
+				bookView: self, block: block, table: model.table(Int(info.table)), firstUnit: units.lowerBound)
 			liveBlocks[block] = element
 			return element
 		}
@@ -465,7 +490,8 @@ final class BookView: UIScrollView {
 		switch element {
 		case let list as ListElement: return list.block
 		case let table as TableElement: return table.block
-		case let element as BookElement where element.unit >= 0 && element.unit < model.count: return model.blockOfUnit(element.unit)
+		case let element as BookElement where element.unit >= 0 && element.unit < model.count:
+			return model.blockOfUnit(element.unit)
 		default: return NSNotFound
 		}
 	}
@@ -489,11 +515,14 @@ final class BookView: UIScrollView {
 	override func accessibilityHitTest(_ point: CGPoint, event: UIEvent?) -> Any? {
 		guard let offset = pageFrames.firstIndex(where: { $0.contains(point) }) else { return nil }
 		let index = pageStart + offset
-		guard let (table, row) = model.tableRow(index), let element = blockElement(model.blockOfUnit(index)) as? TableElement else {
+		guard let (table, row) = model.tableRow(index),
+			let element = blockElement(model.blockOfUnit(index)) as? TableElement
+		else {
 			return element(forUnit: index)
 		}
 		let frame = pageFrames[offset]
-		let column = min(Int((point.x - frame.minX) / (frame.width / CGFloat(table.columnCount))), table.columnCount - 1)
+		let column = min(
+			Int((point.x - frame.minX) / (frame.width / CGFloat(table.columnCount))), table.columnCount - 1)
 		guard let cell = table.cell(row: row, column: column) else { return nil }
 		return cellElement(row: cell.row, column: cell.column, table: element)
 	}
@@ -547,11 +576,16 @@ final class BookView: UIScrollView {
 		(predicate.currentItem.targetElement as? BookElement)?.unit ?? focusedUnit
 	}
 
-	private func unitRotor(name: String? = nil, systemType: UIAccessibilityCustomRotor.SystemRotorType = .none, next: @escaping (BookView, Int, Bool) -> Int?) -> UIAccessibilityCustomRotor {
+	private func unitRotor(
+		name: String? = nil, systemType: UIAccessibilityCustomRotor.SystemRotorType = .none,
+		next: @escaping (BookView, Int, Bool) -> Int?
+	) -> UIAccessibilityCustomRotor {
 		let search: UIAccessibilityCustomRotor.Search = { [weak self] predicate in
 			guard let self else { return nil }
 			let from = origin(of: predicate)
-			guard let target = next(self, from, predicate.searchDirection == .next), let element = focusTarget(forUnit: target) else { return nil }
+			guard let target = next(self, from, predicate.searchDirection == .next),
+				let element = focusTarget(forUnit: target)
+			else { return nil }
 			return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
 		}
 		if let name { return UIAccessibilityCustomRotor(name: name, itemSearch: search) }
@@ -564,7 +598,9 @@ final class BookView: UIScrollView {
 			let current = predicate.currentItem.targetElement
 			let unit = (current as? BookElement)?.unit ?? focusedUnit
 			let link = (current as? LinkElement)?.link ?? -1
-			guard let found = model.linkStop(fromUnit: unit, link: link, forward: predicate.searchDirection == .next), let element = element(forLink: found.link, inUnit: found.unit) else { return nil }
+			guard let found = model.linkStop(fromUnit: unit, link: link, forward: predicate.searchDirection == .next),
+				let element = element(forLink: found.link, inUnit: found.unit)
+			else { return nil }
 			return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
 		}
 	}

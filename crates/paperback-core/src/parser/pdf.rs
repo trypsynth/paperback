@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, num::NonZeroUsize, panic, slice, thread};
 
 use anyhow::Result;
 use rayon::prelude::*;
@@ -248,9 +248,9 @@ fn read_pages(
 	layout: PageLayout,
 ) -> Vec<PageContent> {
 	let runs = page_count.div_ceil(RUN_LENGTH);
-	let threads = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get).clamp(1, runs.max(1));
-	let (read, words): (Vec<_>, Vec<_>) = std::thread::scope(|scope| {
-		#[allow(clippy::needless_collect, reason = "every thread has to be started before the first one is waited on")]
+	let threads = thread::available_parallelism().map_or(1, NonZeroUsize::get).clamp(1, runs.max(1));
+	let (read, words): (Vec<_>, Vec<_>) = thread::scope(|scope| {
+		#[expect(clippy::needless_collect, reason = "every thread has to be started before the first one is waited on")]
 		let handles: Vec<_> = (0..threads)
 			.map(|thread| {
 				scope.spawn(move || {
@@ -260,7 +260,7 @@ fn read_pages(
 					for run in (thread..runs).step_by(threads) {
 						let start = run * RUN_LENGTH;
 						for index in start..(start + RUN_LENGTH).min(page_count) {
-							let mut evidence = PageEvidence::new(index, std::slice::from_ref(&words));
+							let mut evidence = PageEvidence::new(index, slice::from_ref(&words));
 							let content = read_page(
 								document.page_with(index, &cache),
 								index,
@@ -277,7 +277,7 @@ fn read_pages(
 				})
 			})
 			.collect();
-		handles.into_iter().map(|handle| handle.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic))).unzip()
+		handles.into_iter().map(|handle| handle.join().unwrap_or_else(|panic| panic::resume_unwind(panic))).unzip()
 	});
 	let mut read: Vec<_> = read.into_iter().flatten().collect();
 	read.sort_unstable_by_key(|(index, ..)| *index);

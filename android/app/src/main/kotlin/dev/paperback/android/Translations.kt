@@ -5,7 +5,7 @@ import org.json.JSONObject
 import java.util.Locale
 
 object Translations {
-	internal var map: HashMap<String, String> = HashMap()
+	internal var map: Map<String, String> = emptyMap()
 
 	internal var pluralRule: PluralRule? = null
 
@@ -185,7 +185,7 @@ internal class PluralRule private constructor(private val nplurals: Int, private
 
 		private fun String.removeSurroundingParens(): String {
 			var text = trim()
-			while (text.length > 1 && text.startsWith("(") && text.endsWith(")") && text.outerParenSpansAll()) {
+			while (text.startsWith("(") && text.endsWith(")") && text.outerParenSpansAll()) {
 				text = text.substring(1, text.length - 1).trim()
 			}
 			return text

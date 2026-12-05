@@ -37,7 +37,9 @@ private struct TabChip: View {
 
 	var body: some View {
 		ZStack(alignment: .trailing) {
-			Button { viewModel.setActiveTab(tab) } label: {
+			Button {
+				viewModel.setActiveTab(tab)
+			} label: {
 				Text(tab.title)
 					.lineLimit(1)
 					.font(.subheadline)
@@ -52,7 +54,9 @@ private struct TabChip: View {
 			.accessibilityAddTraits(isActive ? .isSelected : [])
 			.accessibilityAction(named: t("Close")) { viewModel.closeTab(tab) }
 
-			Button { viewModel.closeTab(tab) } label: {
+			Button {
+				viewModel.closeTab(tab)
+			} label: {
 				Image(systemName: "xmark")
 					.font(.system(size: 10, weight: .semibold))
 					.foregroundStyle(.secondary)
@@ -74,9 +78,10 @@ private struct TabChipBackground: ViewModifier {
 		} else {
 			content.background(
 				RoundedRectangle(cornerRadius: 14)
-					.fill(isActive
-						? Color(.systemBackground)
-						: Color(.secondarySystemFill))
+					.fill(
+						isActive
+							? Color(.systemBackground)
+							: Color(.secondarySystemFill))
 			)
 		}
 	}

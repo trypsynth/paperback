@@ -1,4 +1,4 @@
-use std::collections::HashMap;
+use std::{collections::HashMap, mem};
 
 use anyhow::{Context, Result};
 use roxmltree::{Document as XmlDocument, Node};
@@ -273,7 +273,7 @@ impl<'a, 'input> Walk<'_, 'a, 'input> {
 	}
 
 	fn write_comments(&mut self) {
-		let comments = std::mem::take(&mut self.comments).into_iter().map(|(comment, _)| comment).collect();
+		let comments = mem::take(&mut self.comments).into_iter().map(|(comment, _)| comment).collect();
 		comments::write_comments(self.buffer, comments);
 	}
 
@@ -293,7 +293,7 @@ impl<'a, 'input> Walk<'_, 'a, 'input> {
 			.add_marker(Marker::new(heading_level_to_marker_type(1), heading_offset).with_text(heading).with_level(1));
 		// A note can cite another, so this runs until none are left.
 		while !self.notes.is_empty() {
-			for (id, citation, body) in std::mem::take(&mut self.notes) {
+			for (id, citation, body) in mem::take(&mut self.notes) {
 				self.id_positions.insert(id, self.buffer.end());
 				self.buffer.append(&format!("{citation}. "));
 				if let Some(body) = body {

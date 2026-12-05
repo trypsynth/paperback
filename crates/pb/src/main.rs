@@ -1,20 +1,21 @@
 use std::{
 	collections::HashMap,
-	env,
-	fmt::Write as _,
+	env, error,
+	fmt::{self, Display, Formatter, Write as _},
 	fs,
 	io::{self, IsTerminal as _, Read as _, Write as _},
 	path::{Path, PathBuf},
 	process,
 };
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Error, Result, bail};
 use clap::Parser;
 use paperback_core::{
 	document::{Document, DocumentHandle, ParserContext},
 	export::{self, ExportFormat},
 	parser::{PasswordRequired, braille, parse_document},
 };
+use rayon::ThreadPoolBuilder;
 
 mod cli;
 mod console;
@@ -233,10 +234,8 @@ fn convert_at_once<'s>(
 			eprintln!("{line}");
 		}
 	}
-	let pool = rayon::ThreadPoolBuilder::new()
-		.num_threads(cli.jobs)
-		.build()
-		.context("failed to start the threads to convert on")?;
+	let pool =
+		ThreadPoolBuilder::new().num_threads(cli.jobs).build().context("failed to start the threads to convert on")?;
 	let converted: Vec<(&Source, Result<PathBuf>)> = pool.install(|| {
 		use rayon::prelude::*;
 		claimed
@@ -318,13 +317,13 @@ impl Job<'_> {
 #[derive(Debug)]
 struct NeedsPassword;
 
-impl std::fmt::Display for NeedsPassword {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for NeedsPassword {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		f.write_str("needs a password; skipping (use -p to supply one)")
 	}
 }
 
-impl std::error::Error for NeedsPassword {}
+impl error::Error for NeedsPassword {}
 
 /// The password prefix is a sentinel between the parsers and pb, not something to show the reader.
 fn parse_failed(shown: &str, error: &anyhow::Error) -> anyhow::Error {
@@ -334,7 +333,7 @@ fn parse_failed(shown: &str, error: &anyhow::Error) -> anyhow::Error {
 }
 
 /// The marker is carried as a context, so callers search the chain rather than downcasting the root.
-fn is_needs_password(cause: &(dyn std::error::Error + 'static)) -> bool {
+fn is_needs_password(cause: &(dyn error::Error + 'static)) -> bool {
 	cause.is::<NeedsPassword>()
 }
 
@@ -395,14 +394,14 @@ impl<'a> Converter<'a> {
 			Ok(doc) => doc,
 			Err(e) if e.is::<PasswordRequired>() => {
 				if cli.no_prompt {
-					return Err(anyhow::Error::new(NeedsPassword).context(shown.to_string()));
+					return Err(Error::new(NeedsPassword).context(shown.to_string()));
 				}
 				// The parser can't tell a wrong password from a missing one, and without a terminal asking again would wait forever.
 				if self.password().is_some() {
 					return Err(parse_failed(shown, &e));
 				}
 				if !self.prompt {
-					return Err(anyhow::Error::new(NeedsPassword).context(shown.to_string()));
+					return Err(Error::new(NeedsPassword).context(shown.to_string()));
 				}
 				let password = rpassword::prompt_password("Password: ").context("failed to read password")?;
 				context.password = Some(password.clone());
@@ -551,6 +550,8 @@ mod tests {
 		process,
 		sync::atomic::{AtomicU64, Ordering},
 	};
+
+	use anyhow::Error;
 
 	use super::*;
 
@@ -782,8 +783,8 @@ mod tests {
 	/// Counted apart once, a run said "1 failed, 1 needing a password" about two documents that both failed on the password.
 	#[test]
 	fn a_refused_password_is_an_ordinary_failure() {
-		let error = anyhow::Error::msg("failed to parse locked.pdf")
-			.context("[password_required]Password required or incorrect");
+		let error =
+			Error::msg("failed to parse locked.pdf").context("[password_required]Password required or incorrect");
 		let counted_as_a_password_problem = error.chain().any(is_needs_password);
 		assert!(!counted_as_a_password_problem, "a refused password would be counted apart from the failures again");
 
@@ -794,7 +795,7 @@ mod tests {
 
 	#[test]
 	fn a_password_message_names_its_document_and_says_what_to_do() {
-		let needed = format!("{:#}", anyhow::Error::new(NeedsPassword).context("locked.pdf"));
+		let needed = format!("{:#}", Error::new(NeedsPassword).context("locked.pdf"));
 		assert!(needed.contains("locked.pdf"), "{needed}");
 		assert!(needed.contains("-p"), "{needed} does not say how to supply one");
 	}

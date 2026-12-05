@@ -2,7 +2,10 @@ use std::{
 	io::{Read, Write},
 	net::TcpStream,
 	sync::{Arc, Mutex},
+	thread::{self, JoinHandle},
 };
+
+use rustls::ClientConfig;
 
 use super::*;
 
@@ -110,7 +113,7 @@ fn the_calls_can_run_on_another_thread() {
 #[test]
 fn a_tls_connection_can_be_configured_without_naming_a_provider() {
 	let _scribe = offline(&MemoryStore::default());
-	let _config = rustls::ClientConfig::builder();
+	let _config = ClientConfig::builder();
 }
 
 /// Sends `target` to `uri`'s port as the browser would, and gives back the response.
@@ -123,8 +126,8 @@ fn visit(uri: &str, target: &str) -> String {
 	response
 }
 
-fn wait_in_background(loopback: Loopback) -> std::thread::JoinHandle<Option<Url>> {
-	std::thread::spawn(move || loopback.wait(&AtomicBool::new(false), Duration::from_secs(10), "de", "Fertig & zurück"))
+fn wait_in_background(loopback: Loopback) -> JoinHandle<Option<Url>> {
+	thread::spawn(move || loopback.wait(&AtomicBool::new(false), Duration::from_secs(10), "de", "Fertig & zurück"))
 }
 
 #[test]
@@ -158,7 +161,7 @@ fn a_request_that_arrives_in_pieces_is_read_whole() {
 	let waiting = wait_in_background(loopback);
 	let mut stream = TcpStream::connect(("127.0.0.1", port)).unwrap();
 	stream.write_all(b"GET ").unwrap();
-	std::thread::sleep(Duration::from_millis(200));
+	thread::sleep(Duration::from_millis(200));
 	write!(stream, "/oauth/scribe?code=abc HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\n\r\n").unwrap();
 	let mut response = String::new();
 	stream.read_to_string(&mut response).unwrap();

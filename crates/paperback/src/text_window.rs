@@ -1,4 +1,5 @@
 //! `RichEdit`'s relayout cost scales with how far into the loaded content the caret sits, so a huge document loads a bounded window; everything outside `text_ctrl` stays in document positions.
+use std::ops::Add;
 
 use paperback_core::{
 	document::{DocLen, DocPos},
@@ -34,7 +35,7 @@ impl CtrlPos {
 	}
 }
 
-impl std::ops::Add<i64> for CtrlPos {
+impl Add<i64> for CtrlPos {
 	type Output = Self;
 
 	fn add(self, units: i64) -> Self {

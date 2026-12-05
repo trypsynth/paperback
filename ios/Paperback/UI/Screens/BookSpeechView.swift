@@ -11,7 +11,11 @@ struct BookSpeechView: View {
 		Form {
 			Section {
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a voice of its own instead of the one in Settings
-				Toggle(t("Own Voice"), isOn: Binding(get: { speech.book.voice != nil }, set: { speech.setBookVoice($0 ? (speech.effectiveVoice ?? "") : nil) }))
+				Toggle(
+					t("Own Voice"),
+					isOn: Binding(
+						get: { speech.book.voice != nil },
+						set: { speech.setBookVoice($0 ? (speech.effectiveVoice ?? "") : nil) }))
 				if let voice = speech.book.voice {
 					NavigationLink {
 						VoicePickerView(ttsManager: ttsManager, selected: voice.isEmpty ? nil : voice) { identifier in
@@ -28,14 +32,28 @@ struct BookSpeechView: View {
 					}
 				}
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a speech rate of its own instead of the one in Settings
-				Toggle(t("Own Rate"), isOn: Binding(get: { speech.book.ratePercent != nil }, set: { speech.setBookRatePercent($0 ? percentForSpeechRate(speech.defaultRate) : nil) }))
+				Toggle(
+					t("Own Rate"),
+					isOn: Binding(
+						get: { speech.book.ratePercent != nil },
+						set: { speech.setBookRatePercent($0 ? percentForSpeechRate(speech.defaultRate) : nil) }))
 				if let percent = speech.book.ratePercent {
-					SpeechRateRow(rate: Binding(get: { speechRateForPercent(Int(percent)) }, set: { speech.setBookRatePercent(percentForSpeechRate($0)) }))
+					SpeechRateRow(
+						rate: Binding(
+							get: { speechRateForPercent(Int(percent)) },
+							set: { speech.setBookRatePercent(percentForSpeechRate($0)) }))
 				}
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a pitch of its own instead of the one in Settings
-				Toggle(t("Own Pitch"), isOn: Binding(get: { speech.book.pitchPercent != nil }, set: { speech.setBookPitchPercent($0 ? percentForPitch(speech.defaultPitch) : nil) }))
+				Toggle(
+					t("Own Pitch"),
+					isOn: Binding(
+						get: { speech.book.pitchPercent != nil },
+						set: { speech.setBookPitchPercent($0 ? percentForPitch(speech.defaultPitch) : nil) }))
 				if let percent = speech.book.pitchPercent {
-					SpeechPitchRow(pitch: Binding(get: { pitchForPercent(Int(percent)) }, set: { speech.setBookPitchPercent(percentForPitch($0)) }))
+					SpeechPitchRow(
+						pitch: Binding(
+							get: { pitchForPercent(Int(percent)) },
+							set: { speech.setBookPitchPercent(percentForPitch($0)) }))
 				}
 			} footer: {
 				// TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does

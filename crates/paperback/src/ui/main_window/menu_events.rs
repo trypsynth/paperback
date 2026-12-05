@@ -12,10 +12,11 @@ use super::{
 	DocumentManager, FindDialogState, MainWindow, background, commands, dialogs, find, get_update_channel, help, menu,
 	menu_edit, menu_file, menu_go, menu_ids, menu_tools, menu_view, sleep_timer, update_title_from_manager, updater,
 };
-use crate::ui::navigation::announce_for_command;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use crate::ui::scribe_conversion;
+use crate::{problem_report, ui::navigation::announce_for_command};
 
 impl MainWindow {
-	#[allow(clippy::too_many_lines)]
 	pub(super) fn bind_menu_events(
 		frame: &Frame,
 		doc_manager: &Rc<Mutex<DocumentManager>>,
@@ -39,7 +40,13 @@ impl MainWindow {
 		timers.push(sleep_timer_handle);
 		background::bind_resize(frame, doc_manager);
 		let (dm_for_open, config_for_open) = (Rc::clone(&dm), Rc::clone(&config));
-		frame.on_menu_opened(move |_| menu_view::sync_page_layout_items(&frame_copy, &dm_for_open, &config_for_open));
+		frame.on_menu_opened(move |_| {
+			// So a command picked from the menu acts on the word being read, not where the caret waited for VoiceOver.
+			if let Ok(mut dm) = dm_for_open.try_lock() {
+				dm.catch_caret_up();
+			}
+			menu_view::sync_page_layout_items(&frame_copy, &dm_for_open, &config_for_open);
+		});
 		frame.on_menu(move |event| {
 			let id = event.get_id();
 			if menu_view::handle_page_layout(&dm, id) {
@@ -148,13 +155,13 @@ impl MainWindow {
 				menu_ids::IMPORT_DOCUMENT_DATA => {
 					menu_file::handle_import_document_data(&frame_copy, &dm, &config);
 				}
-				#[cfg(target_os = "windows")]
+				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::CONVERT_WITH_SCRIBE => {
-					crate::ui::scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
+					scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
 				}
-				#[cfg(target_os = "windows")]
+				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::MY_SCRIBE_DOCUMENTS => {
-					crate::ui::scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
+					scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
 				}
 				menu_ids::WORD_COUNT => {
 					menu_tools::handle_word_count(&frame_copy, &dm, &config);
@@ -231,7 +238,7 @@ impl MainWindow {
 				menu_ids::DONATE => {
 					help::handle_donate(&frame_copy);
 				}
-				menu_ids::REPORT_PROBLEM => crate::problem_report::show(&frame_copy),
+				menu_ids::REPORT_PROBLEM => problem_report::show(&frame_copy),
 				menu_ids::COPY => {
 					// Other macOS controls keep Cocoa's responder-chain copy; only the reader needs our handling and announcement.
 					#[cfg(target_os = "macos")]

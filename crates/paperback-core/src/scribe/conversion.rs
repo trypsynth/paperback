@@ -1,10 +1,11 @@
 //! One document's conversion: the upload, then its pages as Scribe streams them. Uploading starts the conversion, and it is charged: the stream is the whole document, not a preview. A document reopened from the account comes back the same way where the server sends the pages again, and otherwise as HTML Scribe makes of it, which costs nothing more.
-
 use std::{collections::BTreeMap, path::Path, time::Duration};
 
 use scribe_client::{ChannelEvent, DocumentChannel, DocumentSource, DocumentSummary, OutputFormat, ScribeError, Stage};
+use tokio::time;
 
 use super::{Error, Scribe};
+use crate::pdf_engine::Document;
 
 /// Scribe drops a channel now and then, as when it restarts, and the conversion carries on without it.
 const RECONNECTS: u32 = 5;
@@ -147,7 +148,7 @@ impl Conversion {
 	/// Takes the pages a server sends again as the channel opens, until it goes quiet.
 	async fn await_replay(&mut self) -> Result<(), Error> {
 		let Some(mut channel) = self.channel.take() else { return Ok(()) };
-		while let Ok(event) = tokio::time::timeout(REPLAY_WAIT, channel.next_event()).await {
+		while let Ok(event) = time::timeout(REPLAY_WAIT, channel.next_event()).await {
 			// A dropped channel is opened again by the next call that needs it.
 			let Ok(event) = event else { return Ok(()) };
 			self.apply(event)?;
@@ -195,7 +196,7 @@ impl Conversion {
 			return Err(error.into());
 		}
 		tracing::warn!(%error, reconnects = self.reconnects, "lost the Scribe conversion channel");
-		tokio::time::sleep(Duration::from_secs(1 << self.reconnects)).await;
+		time::sleep(Duration::from_secs(1 << self.reconnects)).await;
 		self.reconnects += 1;
 		Ok(())
 	}
@@ -258,7 +259,7 @@ impl Conversion {
 pub fn pages_to_convert(path: &Path) -> Option<usize> {
 	let extension = path.extension()?.to_str()?.to_ascii_lowercase();
 	match extension.as_str() {
-		"pdf" => crate::pdf_engine::Document::open(path, None).ok().map(|document| document.page_count()),
+		"pdf" => Document::open(path, None).ok().map(|document| document.page_count()),
 		"jpg" | "jpeg" | "gif" | "png" | "bmp" | "pcx" | "jp2" | "jpx" | "jpf" | "j2k" | "j2c" | "jpc" => Some(1),
 		_ => None,
 	}
@@ -283,6 +284,8 @@ fn escape(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+	use std::{env, fs, process};
+
 	use super::*;
 
 	fn chunk(index: Option<u64>, content: &str) -> ChannelEvent {
@@ -354,10 +357,10 @@ mod tests {
 
 	#[test]
 	fn a_pdf_costs_its_pages_and_an_image_one() {
-		let pdf = std::env::temp_dir().join(format!("paperback-scribe-pages-{}.PDF", std::process::id()));
-		std::fs::write(&pdf, two_page_pdf()).unwrap();
+		let pdf = env::temp_dir().join(format!("paperback-scribe-pages-{}.PDF", process::id()));
+		fs::write(&pdf, two_page_pdf()).unwrap();
 		let pages = pages_to_convert(&pdf);
-		let _ = std::fs::remove_file(&pdf);
+		let _ = fs::remove_file(&pdf);
 		assert_eq!(pages, Some(2));
 		assert_eq!(pages_to_convert(Path::new("scan.jpeg")), Some(1));
 	}

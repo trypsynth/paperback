@@ -15,7 +15,8 @@ struct DocumentInfoSheet: View {
 			ScrollView {
 				VStack(spacing: 0) {
 					if let session = viewModel.activeSession {
-						let title = session.title().isEmpty
+						let title =
+							session.title().isEmpty
 							? (viewModel.activeTab?.title ?? "—")
 							: session.title()
 						let author = session.author()
@@ -34,7 +35,9 @@ struct DocumentInfoSheet: View {
 						if let percent = viewModel.reading.progressPercent() {
 							Divider().padding(.leading, 16)
 							// TRANSLATORS: Row label in the Document Info sheet for how far through the document the reader has got
-							infoRow(t("Progress"), value: t("{}% through").replacingOccurrences(of: "{}", with: "\(percent)"))
+							infoRow(
+								t("Progress"),
+								value: t("{}% through").replacingOccurrences(of: "{}", with: "\(percent)"))
 						}
 						Divider().padding(.leading, 16)
 						// TRANSLATORS: Row label for the document's total word count
@@ -59,7 +62,9 @@ struct DocumentInfoSheet: View {
 								infoRow(t("Total duration"), value: formatDuration(stats.audioTotalDurationMs))
 								Divider().padding(.leading, 16)
 								// TRANSLATORS: Row label for the average playback duration per audio file in the document
-								infoRow(t("Average duration"), value: formatDuration(stats.audioTotalDurationMs / stats.audioFileCount))
+								infoRow(
+									t("Average duration"),
+									value: formatDuration(stats.audioTotalDurationMs / stats.audioFileCount))
 							}
 						}
 					} else {

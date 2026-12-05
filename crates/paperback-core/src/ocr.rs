@@ -1,4 +1,4 @@
-use std::{fs::File, io::BufReader, path::Path};
+use std::{fs::File, io, io::BufReader, path::Path};
 
 use anyhow::{Context, Result};
 use zip::ZipArchive;
@@ -11,7 +11,7 @@ mod saved;
 
 pub use layout::{RecognizedLine, RecognizedWord, arrange, page_text};
 pub use pool::{Run, default_workers, recognize_pages};
-pub use saved::{load_pages, save_pages, saved_pages_file};
+pub use saved::{decode_pages, encode_pages, load_pages, save_pages, saved_pages_file};
 
 /// OCR finds these pages by their `ImageOnlyPage` marker, so this text is free to change and be translated.
 /// Literal [`t`] calls rather than a translated constant, because `xgettext` only sees string literals.
@@ -97,7 +97,7 @@ impl PageRenderer {
 				let name = pages.get(index).ok_or_else(|| anyhow::anyhow!("page {page_index} is out of range"))?;
 				let mut entry = archive.by_name(name)?;
 				let mut bytes = Vec::new();
-				std::io::copy(&mut entry, &mut bytes)?;
+				io::copy(&mut entry, &mut bytes)?;
 				decode_page(&bytes, max_dimension)
 			}
 		}
@@ -121,7 +121,7 @@ pub fn decode_image(bytes: &[u8], max_dimension: u32) -> Result<RenderedPage> {
 	Ok(RenderedPage { width: rgba.width(), height: rgba.height(), rgba: rgba.into_raw() })
 }
 
-#[allow(clippy::cast_possible_truncation, clippy::cast_precision_loss, clippy::cast_sign_loss)]
+#[expect(clippy::cast_possible_truncation, reason = "a page's width in pixels is far inside an i32")]
 fn pixel_width(width_pt: f64, height_pt: f64, max_dimension: u32) -> i32 {
 	if width_pt <= 0.0 || height_pt <= 0.0 {
 		return FALLBACK_WIDTH;
@@ -137,15 +137,16 @@ fn pixel_width(width_pt: f64, height_pt: f64, max_dimension: u32) -> i32 {
 mod tests {
 	use std::{env, fs, io::Write as _};
 
+	use image::{ExtendedColorType, ImageEncoder, codecs::png::PngEncoder};
 	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
 
 	fn png(width: u32, height: u32) -> Vec<u8> {
 		let mut buffer = Vec::new();
-		let encoder = image::codecs::png::PngEncoder::new(&mut buffer);
+		let encoder = PngEncoder::new(&mut buffer);
 		let pixels = vec![255u8; (width * height) as usize];
-		image::ImageEncoder::write_image(encoder, &pixels, width, height, image::ExtendedColorType::L8).unwrap();
+		ImageEncoder::write_image(encoder, &pixels, width, height, ExtendedColorType::L8).unwrap();
 		buffer
 	}
 

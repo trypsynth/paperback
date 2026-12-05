@@ -171,6 +171,8 @@ impl Fonts {
 
 #[cfg(test)]
 mod tests {
+	use std::{io::Cursor, slice, thread};
+
 	use super::*;
 
 	const GUID: &str = "2F909FF7-3927-4A67-97FC-C2A73886EE8B";
@@ -256,8 +258,8 @@ mod tests {
 		}
 	}
 
-	fn style_in(fonts: &Fonts, package: &mut Package<std::io::Cursor<Vec<u8>>>, page: &str, run: &Run) -> RunStyle {
-		fonts.styles_of(package, page, std::slice::from_ref(run)).remove(0)
+	fn style_in(fonts: &Fonts, package: &mut Package<Cursor<Vec<u8>>>, page: &str, run: &Run) -> RunStyle {
+		fonts.styles_of(package, page, slice::from_ref(run)).remove(0)
 	}
 
 	fn style_of(font: &[u8], part: &str, run: &Run) -> RunStyle {
@@ -374,7 +376,7 @@ mod tests {
 	fn workers_with_their_own_package_share_each_font_they_load() {
 		let font = test_font(400, false);
 		let fonts = Fonts::default();
-		std::thread::scope(|scope| {
+		thread::scope(|scope| {
 			for _ in 0..2 {
 				scope.spawn(|| {
 					let mut package = Package::from_bytes(&[("F.ttf", &font)]);

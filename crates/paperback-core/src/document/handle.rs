@@ -1,4 +1,5 @@
 //! Markers are sorted by position at construction, and every lookup here relies on that order.
+use std::ops::Range;
 
 use super::{
 	Document,
@@ -25,7 +26,7 @@ impl DocumentHandle {
 		&self.doc
 	}
 
-	pub fn replace_range(&mut self, range: std::ops::Range<DocPos>, replacement: &str) -> i64 {
+	pub fn replace_range(&mut self, range: Range<DocPos>, replacement: &str) -> i64 {
 		self.replace_ranges(vec![Edit { start: range.start, end: range.end, text: replacement.to_string() }])
 			.total_delta
 	}

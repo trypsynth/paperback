@@ -15,7 +15,7 @@ mod documents;
 mod font;
 mod general;
 mod reading;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe;
 mod speech_dictionary;
 
@@ -90,9 +90,9 @@ pub fn show_options_dialog(
 	let appearance = appearance::AppearanceTab::new(appearance_panel, dialog, &initial.appearance, padding);
 	let documents = documents::DocumentsTab::new(documents_panel, &initial.documents, padding);
 	let advanced = advanced::AdvancedTab::new(advanced_panel, initial.advanced, padding);
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	let scribe_panel = page();
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	let scribe = scribe::ScribeTab::new(scribe_panel, padding);
 	let mut tabs = vec![
 		// TRANSLATORS: Tab label for the General options panel
@@ -107,7 +107,7 @@ pub fn show_options_dialog(
 		(documents_panel, t("Documents")),
 	];
 	// TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	tabs.push((scribe_panel, t("Scribe")));
 	// TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 	tabs.push((advanced_panel, t("Advanced")));
@@ -132,7 +132,7 @@ pub fn show_options_dialog(
 		documents: documents.values(),
 		advanced: advanced.values(),
 	});
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	if result.is_some() {
 		scribe.save(*parent);
 	}

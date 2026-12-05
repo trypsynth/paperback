@@ -37,6 +37,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import dev.paperback.android.t
+import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.screens.ChoiceSetting
 import dev.paperback.android.ui.state.DictionaryVoice
 import dev.paperback.android.ui.state.normalized
@@ -68,7 +69,7 @@ fun SpeechRuleDialog(
 	var problem by remember { mutableStateOf<String?>(null) }
 	val filters = remember(voices) { voiceFilterChoices(voices, initial.voiceFilter) }
 	val patternFocus = remember { FocusRequester() }
-	LaunchedEffect(Unit) { runCatching { patternFocus.requestFocus() } }
+	LaunchedEffect(Unit) { patternFocus.requestFocusIfPlaced() }
 	val save: () -> Unit = {
 		val rule = SpeechRule(
 			enabled = enabled,
@@ -85,7 +86,7 @@ fun SpeechRuleDialog(
 		} else {
 			problem = ruleProblemMessage(found)
 			// The error is read as part of the field once focus lands there, which is also where it gets fixed.
-			runCatching { patternFocus.requestFocus() }
+			patternFocus.requestFocusIfPlaced()
 		}
 	}
 	val title = if (adding) {

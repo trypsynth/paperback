@@ -1,12 +1,16 @@
 //! Checks which caret moves count as external: another process's, through the Text Object Model or UI Automation, and none of the app's own, also while it handles another process's message.
+#[cfg(target_os = "windows")]
+use std::{env, process};
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code, unused_imports)]
+use wxdragon::app;
+
+#[cfg(target_os = "windows")]
+#[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/text_window.rs"]
 pub mod text_window;
 
 #[cfg(target_os = "windows")]
-#[allow(dead_code)]
 #[path = "../src/ui/reader_ctrl.rs"]
 pub mod reader_ctrl;
 
@@ -55,13 +59,13 @@ mod client {
 				WindowsAndMessaging::{GetParent, OBJID_NATIVEOM, RegisterWindowMessageW, SendMessageW},
 			},
 		},
-		core::{HSTRING, Interface},
+		core::{HSTRING, Interface, Result},
 	};
 
 	use crate::moves;
 
 	/// Moves the caret in `hwnd` by each of [`moves::EXTERNAL`], then asks its process for [`moves::OWN_FOR_CLIENT`].
-	pub fn move_caret(hwnd: usize) -> windows::core::Result<()> {
+	pub fn move_caret(hwnd: usize) -> Result<()> {
 		let hwnd = HWND(hwnd as *mut c_void);
 		unsafe { CoInitializeEx(None, COINIT_MULTITHREADED).ok()? };
 		let [(_, by_tom), (_, by_uia)] = moves::EXTERNAL;
@@ -74,7 +78,7 @@ mod client {
 		Ok(())
 	}
 
-	fn text_object_model(hwnd: HWND, position: i32) -> windows::core::Result<()> {
+	fn text_object_model(hwnd: HWND, position: i32) -> Result<()> {
 		let mut object: *mut c_void = null_mut();
 		let id = u32::from_ne_bytes(OBJID_NATIVEOM.0.to_ne_bytes());
 		unsafe { AccessibleObjectFromWindow(hwnd, id, &ITextDocument::IID, &raw mut object)? };
@@ -86,7 +90,7 @@ mod client {
 		}
 	}
 
-	fn ui_automation(hwnd: HWND, position: i32) -> windows::core::Result<()> {
+	fn ui_automation(hwnd: HWND, position: i32) -> Result<()> {
 		let automation: IUIAutomation = unsafe { CoCreateInstance(&CUIAutomation, None, CLSCTX_INPROC_SERVER)? };
 		let element = unsafe { automation.ElementFromHandle(hwnd)? };
 		let pattern: IUIAutomationTextPattern = unsafe { element.GetCurrentPatternAs(UIA_TextPatternId)? };
@@ -103,6 +107,7 @@ mod client {
 mod checks {
 	use std::{
 		cell::RefCell,
+		env,
 		ffi::c_void,
 		process::{Child, Command},
 		rc::Rc,
@@ -155,7 +160,7 @@ mod checks {
 		let parent = unsafe { GetParent(hwnd) }.expect("the control's parent");
 		let installed = unsafe { SetWindowSubclass(parent, Some(move_for_client), message as usize, hwnd.0.addr()) };
 		assert!(installed.as_bool(), "watching the parent for the client's message");
-		let client = Command::new(std::env::current_exe().expect("the test's own path"))
+		let client = Command::new(env::current_exe().expect("the test's own path"))
 			.args(["--move-caret", &hwnd.0.addr().to_string()])
 			.spawn()
 			.expect("starting the client");
@@ -227,13 +232,13 @@ fn main() {
 
 	use wxdragon::prelude::*;
 
-	let args: Vec<String> = std::env::args().collect();
+	let args: Vec<String> = env::args().collect();
 	if let [_, flag, hwnd] = args.as_slice()
 		&& flag == "--move-caret"
 	{
 		if let Err(error) = client::move_caret(hwnd.parse().unwrap()) {
 			eprintln!("the client couldn't move the caret: {error}");
-			std::process::exit(1);
+			process::exit(1);
 		}
 		return;
 	}
@@ -274,7 +279,7 @@ fn main() {
 			timer_for_tick.stop();
 			outcome_for_app.replace(Some(checked.map(drop)));
 			frame.close(true);
-			wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+			wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 		});
 		timer.start(20, false);
 	})

@@ -3,11 +3,15 @@ plugins {
 	alias(libs.plugins.compose.compiler)
 	alias(libs.plugins.kotlin.serialization)
 	alias(libs.plugins.ktlint)
+	alias(libs.plugins.detekt)
 }
 
 android {
 	namespace = "dev.paperback.android"
-	compileSdk = 37
+	// Compose 1.13 needs the 37.1 APIs to compile against. Only what the app can call changes: targetSdk and minSdk below set how it behaves and where it installs.
+	compileSdk {
+		version = release(37) { minorApiLevel = 1 }
+	}
 	// Bundle builds deliver per-ABI themselves; APK builds split by ABI instead. Gradle refuses
 	// to configure both at once, so each build picks exactly one of them below.
 	val isBundleBuild = gradle.startParameter.taskNames.any { it.contains("bundle", ignoreCase = true) }
@@ -101,6 +105,14 @@ ktlint {
 	filter {
 		exclude("**/uniffi/**")
 	}
+}
+
+detekt {
+	buildUponDefaultConfig = true
+	// The config leaves out the uniffi bindings, rather than the task as ktlint does: a file the task skips is also missing from type resolution under AGP's built-in Kotlin (detekt/detekt#9304), and every use of the bindings would then read as a compiler error.
+	config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+	// Release compiles the same sources as debug, so checking both would only report everything twice.
+	ignoredBuildTypes = listOf("release")
 }
 
 dependencies {

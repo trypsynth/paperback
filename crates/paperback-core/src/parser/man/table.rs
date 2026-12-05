@@ -1,4 +1,5 @@
 //! Only the grid is read; the rest of what `tbl` says is about how a table looks on paper (widths, alignment, rules, boxes) and is dropped.
+use std::mem;
 
 use super::escape;
 
@@ -52,7 +53,7 @@ fn split_cells(row: &str, separator: char) -> Vec<String> {
 			continue;
 		}
 		if c == separator && depth == 0 {
-			cells.push(std::mem::take(&mut current));
+			cells.push(mem::take(&mut current));
 			continue;
 		}
 		current.push(c);

@@ -11,6 +11,8 @@ use std::{
 	time::Duration,
 };
 
+use ureq::Error;
+
 use super::*;
 use crate::util::test_support::TempDir;
 
@@ -128,7 +130,7 @@ fn an_https_link_is_only_followed_to_https() {
 
 #[test]
 fn a_redirect_from_https_to_plain_http_is_reported_as_insecure() {
-	let error = FetchError::from(ureq::Error::RequireHttpsOnly("http://example.org/a.epub".to_string()));
+	let error = FetchError::from(Error::RequireHttpsOnly("http://example.org/a.epub".to_string()));
 	assert!(matches!(error, FetchError::Insecure), "{error:?}");
 }
 

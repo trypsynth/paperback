@@ -1,12 +1,11 @@
 //! Marks links with `RichEdit`'s link effect.
-
 use paperback_core::{
 	document::{DocPos, MarkerType},
 	session::LineMarker,
 };
 use windows::{
 	Win32::UI::Controls::RichEdit::{CFE_LINK, CFM_LINK, ITextDocument, ITextRange2, tomResume, tomSuspend},
-	core::Interface,
+	core::{Interface, Result},
 };
 use wxdragon::prelude::*;
 
@@ -74,7 +73,7 @@ fn mark_all(document: &ITextDocument, place: &impl Fn(DocPos) -> CtrlPos, links:
 	}
 }
 
-fn mark(document: &ITextDocument, place: &impl Fn(DocPos) -> CtrlPos, link: &LineMarker) -> windows::core::Result<()> {
+fn mark(document: &ITextDocument, place: &impl Fn(DocPos) -> CtrlPos, link: &LineMarker) -> Result<()> {
 	let range: ITextRange2 = text_range(document, place, link.position, link.position + link.length)?.cast()?;
 	unsafe { range.GetFont2()?.SetEffects(CFE_LINK.0.cast_signed(), CFM_LINK.0.cast_signed()) }
 }

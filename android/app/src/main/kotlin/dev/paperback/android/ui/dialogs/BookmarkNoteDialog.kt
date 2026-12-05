@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import dev.paperback.android.t
+import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.state.BookmarkNoteTarget
 import dev.paperback.android.ui.state.Bookmarks
 
@@ -29,7 +30,7 @@ import dev.paperback.android.ui.state.Bookmarks
 fun BookmarkNoteDialog(bookmarks: Bookmarks, target: BookmarkNoteTarget) {
 	var text by remember(target) { mutableStateOf(target.existing?.note.orEmpty()) }
 	val focusRequester = remember { FocusRequester() }
-	LaunchedEffect(target) { runCatching { focusRequester.requestFocus() } }
+	LaunchedEffect(target) { focusRequester.requestFocusIfPlaced() }
 	val hadNote = !target.existing?.note.isNullOrEmpty()
 	// TRANSLATORS: Title of the dialog for adding or editing a bookmark note
 	val title = t("Bookmark Note")

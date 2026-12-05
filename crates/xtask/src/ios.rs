@@ -12,7 +12,10 @@ use std::{
 use clap::{Args, Parser, Subcommand};
 use serde::Deserialize;
 
-use crate::workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root};
+use crate::{
+	docs,
+	workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root},
+};
 
 #[derive(Parser)]
 #[command(
@@ -39,13 +42,14 @@ enum IosCommand {
 struct RunArgs {
 	/// Run on a paired iPhone or iPad, optionally selected by name or UDID
 	#[arg(long, value_name = "NAME", conflicts_with = "simulator")]
-	// Clap uses nested Options for an absent flag, a bare flag, and a flag with a value.
-	#[allow(clippy::option_option)]
+	#[expect(clippy::option_option, reason = "clap tells an absent flag, a bare flag and a flag with a value apart")]
 	device: Option<Option<String>>,
 	/// Select a simulator by name or UDID (default: the booted one, else the newest iPhone)
 	#[arg(long, value_name = "NAME")]
-	// Clap must track flag presence to reject --device together with a bare --simulator.
-	#[allow(clippy::option_option)]
+	#[expect(
+		clippy::option_option,
+		reason = "clap must track the flag's presence to reject --device together with a bare --simulator"
+	)]
 	simulator: Option<Option<String>>,
 	/// Sign with this team instead of the one signed in to Xcode
 	#[arg(long, value_name = "ID", requires = "device")]
@@ -172,7 +176,7 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 			}
 		}
 	}
-	crate::docs::write_app_readmes(&ios_dir.join("Readmes"))?;
+	docs::write_app_readmes(&ios_dir.join("Readmes"))?;
 	Ok(())
 }
 
@@ -701,6 +705,8 @@ fn home_dir() -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+	use std::iter;
+
 	use clap::{CommandFactory, error::ErrorKind};
 
 	use super::*;
@@ -761,7 +767,7 @@ mod tests {
 			(vec!["run", "--typo"], ErrorKind::UnknownArgument),
 			(vec!["unknown-command"], ErrorKind::InvalidSubcommand),
 		] {
-			let error = IosArgs::try_parse_from(std::iter::once("ios").chain(args.iter().copied()))
+			let error = IosArgs::try_parse_from(iter::once("ios").chain(args.iter().copied()))
 				.err()
 				.unwrap_or_else(|| panic!("accepted {args:?}"));
 			assert_eq!(error.kind(), kind, "{args:?}: {error}");

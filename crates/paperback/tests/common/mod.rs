@@ -1,4 +1,12 @@
-#![allow(dead_code)]
+#![expect(dead_code, reason = "each test uses some of the shared helpers")]
+use std::{
+	env, fs, mem,
+	process::{self, ExitStatus},
+	thread,
+};
+
+use toml::Value;
+use uiautomation::patterns::UITextPattern;
 
 pub mod fixture;
 
@@ -32,8 +40,8 @@ use windows::{
 			},
 			Input::KeyboardAndMouse::{
 				INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
-				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DOWN, VK_F4,
-				VK_F5, VK_MENU, VK_OEM_1, VK_OEM_COMMA, VK_RETURN, VK_SHIFT,
+				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DOWN,
+				VK_ESCAPE, VK_F4, VK_F5, VK_MENU, VK_OEM_1, VK_OEM_COMMA, VK_RETURN, VK_SHIFT,
 			},
 		},
 	},
@@ -56,26 +64,26 @@ impl App {
 	}
 
 	pub fn logs(&self) -> String {
-		std::fs::read_to_string(self.config_dir().join("paperback.log")).unwrap_or_default()
+		fs::read_to_string(self.config_dir().join("paperback.log")).unwrap_or_default()
 	}
 
 	/// The returned `App` takes over the temp dir.
 	pub fn relaunch(mut self) -> Self {
 		assert!(self.child.try_wait().expect("try_wait").is_some(), "relaunch while the app is still running");
-		let base = std::mem::take(&mut self.base);
+		let base = mem::take(&mut self.base);
 		let child = spawn(&base.join("config"), None);
 		let pid = child.id();
 		Self { child, pid, base }
 	}
 
-	pub fn wait_exit(&mut self, timeout: Duration) -> std::process::ExitStatus {
+	pub fn wait_exit(&mut self, timeout: Duration) -> ExitStatus {
 		let deadline = Instant::now() + timeout;
 		loop {
 			if let Some(status) = self.child.try_wait().expect("try_wait") {
 				return status;
 			}
 			assert!(Instant::now() < deadline, "app did not exit within {timeout:?}");
-			std::thread::sleep(Duration::from_millis(200));
+			thread::sleep(Duration::from_millis(200));
 		}
 	}
 }
@@ -85,7 +93,7 @@ impl Drop for App {
 		let _ = self.child.kill();
 		let _ = self.child.wait();
 		if !self.base.as_os_str().is_empty() {
-			let _ = std::fs::remove_dir_all(&self.base);
+			let _ = fs::remove_dir_all(&self.base);
 		}
 	}
 }
@@ -116,14 +124,14 @@ pub fn launch_with_link(test_name: &str, configure: impl FnOnce(&mut ConfigData)
 }
 
 fn prepare(test_name: &str, configure: impl FnOnce(&mut ConfigData)) -> (PathBuf, PathBuf) {
-	let base = std::env::temp_dir().join(format!("paperback-ui-{test_name}-{}", std::process::id()));
-	let _ = std::fs::remove_dir_all(&base);
+	let base = env::temp_dir().join(format!("paperback-ui-{test_name}-{}", process::id()));
+	let _ = fs::remove_dir_all(&base);
 	let fixture = fixture::write_html(&base.join("fixture"));
 	let config_dir = base.join("config");
-	std::fs::create_dir_all(&config_dir).expect("create config dir");
+	fs::create_dir_all(&config_dir).expect("create config dir");
 	let mut config = seeded_config();
 	configure(&mut config);
-	std::fs::write(config_dir.join("Paperback.toml"), toml::to_string(&config).expect("serialize config"))
+	fs::write(config_dir.join("Paperback.toml"), toml::to_string(&config).expect("serialize config"))
 		.expect("write config");
 	(base, fixture)
 }
@@ -143,14 +151,14 @@ impl FixtureServer {
 	fn start(fixture: &Path) -> Self {
 		let listener = TcpListener::bind("127.0.0.1:0").expect("bind the fixture server");
 		let port = listener.local_addr().expect("fixture server address").port();
-		let body = std::fs::read(fixture).expect("read fixture");
+		let body = fs::read(fixture).expect("read fixture");
 		let requests = Arc::new(AtomicUsize::new(0));
 		let counted = Arc::clone(&requests);
-		std::thread::spawn(move || {
+		thread::spawn(move || {
 			for stream in listener.incoming().flatten() {
 				let body = body.clone();
 				let counted = Arc::clone(&counted);
-				std::thread::spawn(move || serve(stream, &body, &counted));
+				thread::spawn(move || serve(stream, &body, &counted));
 			}
 		});
 		Self { port, requests }
@@ -186,14 +194,17 @@ fn serve(mut stream: TcpStream, body: &[u8], requests: &AtomicUsize) {
 fn seeded_config() -> ConfigData {
 	let mut config = ConfigData::default();
 	config.app.restore_previous_documents = false;
-	config.app.extra.insert("check_for_updates_on_startup".to_string(), toml::Value::Boolean(false));
-	config.app.extra.insert("language".to_string(), toml::Value::String("en".to_string()));
+	config.app.extra.insert("check_for_updates_on_startup".to_string(), Value::Boolean(false));
+	config.app.extra.insert("language".to_string(), Value::String("en".to_string()));
 	config
 }
 
 fn spawn(config_dir: &Path, argument: Option<&OsStr>) -> Child {
 	assert_no_running_instance();
-	let mut command = Command::new(env!("CARGO_BIN_EXE_paperback"));
+	// A cross-built test binary run on another machine is pointed at that machine's copy of the app.
+	let exe =
+		env::var_os("PAPERBACK_TEST_EXE").map_or_else(|| PathBuf::from(env!("CARGO_BIN_EXE_paperback")), PathBuf::from);
+	let mut command = Command::new(exe);
 	if let Some(argument) = argument {
 		command.arg(argument);
 	}
@@ -244,7 +255,7 @@ pub fn wait_for_focus(
 			return (*control_type, name.clone());
 		}
 		assert!(Instant::now() < deadline, "expected focus not reached within {timeout:?}; focused element: {last:?}");
-		std::thread::sleep(Duration::from_millis(250));
+		thread::sleep(Duration::from_millis(250));
 		last = focused(pid);
 	}
 }
@@ -254,12 +265,12 @@ pub fn reader_text(pid: u32) -> Option<String> {
 	if element.get_process_id().ok()? != pid || element.get_control_type().ok()? != ControlType::Document {
 		return None;
 	}
-	element.get_pattern::<uiautomation::patterns::UITextPattern>().ok()?.get_document_range().ok()?.get_text(-1).ok()
+	element.get_pattern::<UITextPattern>().ok()?.get_document_range().ok()?.get_text(-1).ok()
 }
 
 pub fn wait_for_reader_focus(pid: u32) {
 	wait_for_focus(pid, Duration::from_secs(30), is_reader);
-	std::thread::sleep(Duration::from_secs(1));
+	thread::sleep(Duration::from_secs(1));
 	wait_for_focus(pid, Duration::from_secs(10), is_reader);
 }
 
@@ -301,7 +312,7 @@ pub fn wait_for_title(pid: u32, expected: &str) {
 			return;
 		}
 		assert!(Instant::now() < deadline, "title stayed at {title:?}, expected {expected:?}");
-		std::thread::sleep(Duration::from_millis(250));
+		thread::sleep(Duration::from_millis(250));
 	}
 }
 
@@ -335,7 +346,7 @@ pub fn wait_for_status_prefix(pid: u32, prefix: &str) -> String {
 			return text;
 		}
 		assert!(Instant::now() < deadline, "status bar stayed at {text:?}, expected it to start with {prefix:?}");
-		std::thread::sleep(Duration::from_millis(250));
+		thread::sleep(Duration::from_millis(250));
 	}
 }
 
@@ -393,6 +404,14 @@ pub fn enter() {
 	send_key(VK_RETURN, KEYBD_EVENT_FLAGS(0));
 }
 
+pub fn alt(key: char) {
+	chord(&[VK_MENU], letter(key));
+}
+
+pub fn escape() {
+	send_key(VK_ESCAPE, KEYBD_EVENT_FLAGS(0));
+}
+
 pub fn f5() {
 	send_key(VK_F5, KEYBD_EVENT_FLAGS(0));
 }
@@ -439,7 +458,7 @@ fn send_key(key: VIRTUAL_KEY, flags: KEYBD_EVENT_FLAGS) {
 }
 
 fn send_inputs(inputs: &[INPUT]) {
-	let size = i32::try_from(std::mem::size_of::<INPUT>()).expect("INPUT size");
+	let size = i32::try_from(mem::size_of::<INPUT>()).expect("INPUT size");
 	let sent = unsafe { SendInput(inputs, size) };
 	assert_eq!(sent as usize, inputs.len(), "SendInput rejected the key events");
 }
@@ -494,7 +513,24 @@ impl Notifications {
 				return;
 			}
 			assert!(Instant::now() < deadline, "no notification {text:?} with {processing:?}; unread: {unread:?}");
-			std::thread::sleep(Duration::from_millis(100));
+			thread::sleep(Duration::from_millis(100));
+		}
+	}
+}
+
+impl Notifications {
+	/// The first unread notification starting with `prefix`, however it is to be spoken; for text that depends on what was scanned.
+	pub fn wait_for_prefix(&self, prefix: &str, timeout: Duration) -> String {
+		let deadline = Instant::now() + timeout;
+		loop {
+			let received = self.received.lock().expect("notification log").clone();
+			let unread = &received[self.consumed.get()..];
+			if let Some(index) = unread.iter().position(|(t, _)| t.starts_with(prefix)) {
+				self.consumed.set(self.consumed.get() + index + 1);
+				return unread[index].0.clone();
+			}
+			assert!(Instant::now() < deadline, "no notification starting {prefix:?}; unread: {unread:?}");
+			thread::sleep(Duration::from_millis(200));
 		}
 	}
 }
@@ -508,14 +544,13 @@ impl Drop for Notifications {
 }
 
 mod collector {
-	#![allow(clippy::pedantic)]
-
+	#![expect(clippy::pedantic, reason = "the implement macro generates code the pedantic lints flag")]
 	use windows::{
 		Win32::UI::Accessibility::{
 			IUIAutomationElement, IUIAutomationNotificationEventHandler, IUIAutomationNotificationEventHandler_Impl,
 			NotificationKind, NotificationProcessing,
 		},
-		core::{BSTR, Ref, implement},
+		core::{BSTR, Ref, Result, implement},
 	};
 
 	use super::Received;
@@ -534,11 +569,11 @@ mod collector {
 			processing: NotificationProcessing,
 			display: &BSTR,
 			_activity: &BSTR,
-		) -> windows::core::Result<()> {
+		) -> Result<()> {
 			let from_app =
 				sender.as_ref().is_some_and(|sender| unsafe { sender.CachedProcessId() }.is_ok_and(|p| p == self.pid));
 			if from_app {
-				self.received.lock().expect("notification log").push((display.to_string(), processing));
+				self.received.lock().expect("notification log").push((display.display().to_string(), processing));
 			}
 			Ok(())
 		}
@@ -552,6 +587,6 @@ pub fn wait_until(timeout: Duration, mut condition: impl FnMut() -> bool, descri
 			return;
 		}
 		assert!(Instant::now() < deadline, "not reached within {timeout:?}: {}", describe());
-		std::thread::sleep(Duration::from_millis(250));
+		thread::sleep(Duration::from_millis(250));
 	}
 }

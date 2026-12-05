@@ -40,7 +40,7 @@ fun ElementsScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -
 	val headings by viewModel.currentHeadings.collectAsStateWithLifecycle()
 	val links by viewModel.currentLinks.collectAsStateWithLifecycle()
 	var selectedTabIndex by remember { mutableIntStateOf(0) }
-	var expandedHeadingIndices by remember { mutableStateOf(setOf<Int>()) }
+	var expandedHeadingIndices by remember { mutableStateOf(emptySet<Int>()) }
 	// The lists can be large and are only needed while this screen is up.
 	DisposableEffect(Unit) {
 		onDispose { viewModel.clearElements() }
@@ -77,7 +77,7 @@ fun ElementsScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -
 			}
 
 			if (selectedTabIndex == 0) {
-				val items = headings?.items ?: emptyList()
+				val items = headings?.items.orEmpty()
 				val levels = remember(items) { items.map { calculateDepth(items, it.parentIndex) } }
 				val levelAt = remember(levels) { { index: Int -> levels[index] } }
 				val visibleHeadingIndices = remember(items, expandedHeadingIndices) {

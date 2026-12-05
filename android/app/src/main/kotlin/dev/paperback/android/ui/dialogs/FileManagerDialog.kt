@@ -98,7 +98,7 @@ fun FileManagerDialog(
 			if (currentDirectory.absolutePath == "/storage") {
 				storageRoots.sortedBy { it.name.lowercase() }
 			} else {
-				var list = currentDirectory.listFiles()?.toList() ?: emptyList()
+				val list = currentDirectory.listFiles()?.toList().orEmpty()
 				val folders = list.filter { it.isDirectory && !it.isHidden }.sortedBy { it.name.lowercase() }
 				val docs = list
 					.filter { file ->

@@ -1,5 +1,5 @@
-import SwiftUI
 import AVFoundation
+import SwiftUI
 
 struct RuleEditSheet: View {
 	let original: SpeechRule?
@@ -12,7 +12,11 @@ struct RuleEditSheet: View {
 	init(rule: SpeechRule?, onSave: @escaping (SpeechRule) -> Void) {
 		self.original = rule
 		self.onSave = onSave
-		_rule = State(initialValue: rule ?? SpeechRule(enabled: true, scope: .word, matchType: .literal, pattern: "", replacement: "", wholeWord: false, voiceFilter: .all))
+		_rule = State(
+			initialValue: rule
+				?? SpeechRule(
+					enabled: true, scope: .word, matchType: .literal, pattern: "", replacement: "", wholeWord: false,
+					voiceFilter: .all))
 	}
 
 	private var problem: RuleProblem? { viewModel.configManager.speechRuleProblem(rule: rule) }
@@ -54,14 +58,18 @@ struct RuleEditSheet: View {
 					}
 					if rule.scope == .paragraph {
 						// TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
-						Toggle(t("Regular expression (\\1 = first capture group)"), isOn: Binding(
-							get: { rule.matchType == .regex },
-							set: { rule.matchType = $0 ? .regex : .literal }
-						))
+						Toggle(
+							t("Regular expression (\\1 = first capture group)"),
+							isOn: Binding(
+								get: { rule.matchType == .regex },
+								set: { rule.matchType = $0 ? .regex : .literal }
+							))
 						if case .invalidRegex(let reason) = problem {
 							// TRANSLATORS: Shown when a speech dictionary rule's regular expression doesn't parse; %s is why
-							Text(t("The regular expression isn't valid: %s").replacingOccurrences(of: "%s", with: reason))
-								.foregroundStyle(.red)
+							Text(
+								t("The regular expression isn't valid: %s").replacingOccurrences(of: "%s", with: reason)
+							)
+							.foregroundStyle(.red)
 						}
 					}
 					// TRANSLATORS: Toggle for whether this text-substitution rule is currently active

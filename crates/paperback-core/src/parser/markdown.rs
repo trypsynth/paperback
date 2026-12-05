@@ -170,6 +170,7 @@ impl Parser for MarkdownParser {
 
 #[cfg(test)]
 mod tests {
+	use roxmltree::Document as XmlDocument;
 	use rstest::rstest;
 	use scraper::{Html, Selector};
 
@@ -203,7 +204,7 @@ mod tests {
 		assert_eq!(formula.text, formula_text);
 		assert_eq!(formula.position, DocLen::of(prefix).as_pos());
 		assert_eq!(formula.length, DocLen::of(formula_text));
-		let mathml = roxmltree::Document::parse(&formula.reference).expect("valid MathML reference");
+		let mathml = XmlDocument::parse(&formula.reference).expect("valid MathML reference");
 		assert_eq!(mathml.root_element().tag_name().namespace(), Some("http://www.w3.org/1998/Math/MathML"));
 	}
 

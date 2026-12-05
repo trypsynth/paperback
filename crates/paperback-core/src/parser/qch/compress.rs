@@ -2,6 +2,8 @@ use std::io::Read;
 
 use anyhow::{Context, Result, bail};
 use flate2::read::ZlibDecoder;
+#[cfg(test)]
+use flate2::{Compression, write::ZlibEncoder};
 
 /// A length the file claims is only trusted this far for the first allocation; the stream itself decides how much there is.
 const MAX_PREALLOCATION: usize = 16 * 1024 * 1024;
@@ -38,7 +40,7 @@ pub(super) fn q_compress(data: &[u8]) -> Vec<u8> {
 		return vec![0; 4];
 	}
 	let mut output = u32::try_from(data.len()).unwrap().to_be_bytes().to_vec();
-	let mut encoder = flate2::write::ZlibEncoder::new(&mut output, flate2::Compression::default());
+	let mut encoder = ZlibEncoder::new(&mut output, Compression::default());
 	encoder.write_all(data).unwrap();
 	encoder.finish().unwrap();
 	output

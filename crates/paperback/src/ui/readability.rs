@@ -2,7 +2,7 @@
 use std::ptr::addr_of_mut;
 
 use paperback_core::config::{ConfigManager, ReadabilityFont};
-use wxdragon::prelude::*;
+use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
 pub struct ReadabilityStyle {
 	pub rf: ReadabilityFont,
@@ -25,7 +25,7 @@ pub fn readability_style(cfg: &ConfigManager) -> ReadabilityStyle {
 }
 
 pub fn apply_line_spacing_to_ctrl(text_ctrl: TextCtrl, line_spacing: i32) {
-	let mut attr = wxdragon::widgets::textctrl::TextAttr::new();
+	let mut attr = TextAttr::new();
 	attr.set_line_spacing(match line_spacing {
 		1 => 15,
 		2 => 20,
@@ -75,7 +75,7 @@ pub fn apply_bg_color_to_ctrl(text_ctrl: TextCtrl, color: i32) {
 }
 
 pub fn apply_text_alignment_to_ctrl(text_ctrl: TextCtrl, alignment: i32) {
-	let mut attr = wxdragon::widgets::textctrl::TextAttr::new();
+	let mut attr = TextAttr::new();
 	attr.set_alignment(match alignment {
 		1 => 2,
 		2 => 3,
@@ -86,7 +86,7 @@ pub fn apply_text_alignment_to_ctrl(text_ctrl: TextCtrl, alignment: i32) {
 }
 
 #[cfg(target_os = "windows")]
-#[allow(
+#[expect(
 	clippy::cast_possible_truncation,
 	clippy::cast_possible_wrap,
 	reason = "Win32 struct sizes and caret offsets fit the message parameters"
@@ -130,7 +130,7 @@ pub fn apply_letter_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 pub fn apply_letter_spacing_to_ctrl(_text_ctrl: TextCtrl, _spacing: i32) {}
 
 pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
-	let mut attr = wxdragon::widgets::textctrl::TextAttr::new();
+	let mut attr = TextAttr::new();
 	attr.set_paragraph_spacing_after(match spacing {
 		1 => 120,
 		2 => 240,
@@ -139,10 +139,13 @@ pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
 }
 
-#[allow(
-	clippy::cast_possible_truncation,
-	clippy::cast_possible_wrap,
-	reason = "Win32 struct sizes and caret offsets fit the message parameters"
+#[cfg_attr(
+	target_os = "windows",
+	expect(
+		clippy::cast_possible_truncation,
+		clippy::cast_possible_wrap,
+		reason = "Win32 struct sizes and caret offsets fit the message parameters"
+	)
 )]
 pub fn apply_readability_format_to_ctrl(
 	text_ctrl: TextCtrl,
@@ -179,7 +182,7 @@ pub fn apply_readability_format_to_ctrl(
 			Some((hwnd, caret))
 		}
 	};
-	let mut attr = wxdragon::widgets::textctrl::TextAttr::new();
+	let mut attr = TextAttr::new();
 	if line_spacing > 0 {
 		attr.set_line_spacing(match line_spacing {
 			1 => 15,

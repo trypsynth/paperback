@@ -8,7 +8,7 @@ use std::{
 
 use anyhow::{Context, Result, anyhow, bail};
 use paperback_core::fetch::{self, FetchError, RemoteInfo, Verdict};
-use tempfile::TempDir;
+use tempfile::{Builder, TempDir};
 
 type Prompt = Box<dyn FnMut(&str) -> bool>;
 
@@ -87,7 +87,7 @@ impl Downloads {
 		let root = if let Some(root) = &self.root {
 			root.path().to_path_buf()
 		} else {
-			let root = tempfile::Builder::new()
+			let root = Builder::new()
 				.prefix("pb-")
 				.tempdir_in(&self.parent)
 				.with_context(|| format!("failed to create a download folder in {}", self.parent.display()))?;

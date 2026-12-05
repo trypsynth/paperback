@@ -7,6 +7,18 @@
 - "Go to ...", "Go back" and "Go forward" keep the verb first: `Ga naar regel`, `Ga naar begin van regel`, `Ga terug`, `Ga vooruit`. "Jump to ..." is `Naar ... springen`.
 - "Failed to X" is `X mislukt`: `Document laden mislukt.`, `Bestandslocatie openen mislukt.`
 - "Could not X" is `Kan ... niet X`: `Kan de afbeelding niet lezen.`, `Kan de updateserver niet bereiken: %s`
+- "Couldn't X", "X couldn't be done" and "X could not be read" are also `Kan ... niet X`, in the present tense with the reader's verb, never `kon`, `kon niet worden` or a passive: "The report couldn't be sent: %s" is `Kan het rapport niet verzenden: %s`, "Paperback couldn't open your browser." is `Paperback kan je browser niet openen.`, "The picture could not be read." is `Kan de afbeelding niet lezen.`
+- "Try again" is `Probeer het opnieuw`, with `het`.
+- A count with a past participle puts the number first and the participle last: "Selected %d character." is `%d teken geselecteerd.`, "Copied %d characters." is `%d tekens gekopieerd.`
+- A status that something is in progress is the bare infinitive, not `wordt ...`: "Sending the report..." is `Rapport verzenden...`. "Waiting in line at Scribe..." is `In de wachtrij bij Scribe...`
+- A checkbox label in the English imperative is still an infinitive at the end, with the object first and no article the English doesn't have: "Email me when a conversion is complete" is `Me een e-mail sturen wanneer een conversie klaar is`, "Keep braille books in braille" is `Brailleboeken in braille laten`, "Number the entries" is `Items nummeren`.
+- A window title that asks the reader to do something is an infinitive too: "Choose a Document to Convert with Scribe" is `Document kiezen om met Scribe te converteren`.
+- Keep the ellipsis on a menu item or button whenever the English has one: "Table of Contents..." is `Inhoudsopgave...`, "Document Info..." is `Documentinformatie...`
+- Name a tab, menu or dialog with its name after the noun, not as a compound: "on the Scribe tab of Settings" is `op het tabblad Scribe van Instellingen`, "the Bookmarks menu" is `het menu Bladwijzers`.
+- Follow the English's first letter on short labels and states: "Add Bookmark" is `Bladwijzer plaatsen`, "On" is `Aan`, "Has note" is `Met notitie`. Only TalkBack action labels written in lower case in the English (see below) start in lower case.
+- "Progress" of a book or chapter is `voortgang in`: "Show chapter progress" is `Voortgang in hoofdstuk tonen`, never `vorderingen`.
+- A server is `hij`, not `het`: "The server does not say what it sends." is `De server geeft niet aan wat hij stuurt.`
+- "Thank you" is `Dankjewel`.
 - Say what just happened in the present perfect, not the simple past: "the download was cancelled" is `de download is geannuleerd`, "so it was not downloaded" is `en is dus niet gedownload`.
 - Drop "Please": "Please select a bookmark" is `Selecteer een bladwijzer`.
 - Sentence-style capitalisation: only the first word of a label or title is capitalised. Product and format names keep their own capitalisation.
@@ -23,6 +35,7 @@ English → Dutch. Use these consistently.
 - announce → melden
 - appearance (iOS setting) → uiterlijk
 - application → applicatie on desktop; app on iOS and Android
+- applies to (speech dictionary rule) → geldt voor
 - audio narration → audio
 - audio seek amount → audiospoelstap; seek (audio) → spoelen; seek forward/backward → vooruitspoelen/terugspoelen
 - audio speed → audiosnelheid
@@ -32,7 +45,7 @@ English → Dutch. Use these consistently.
 - braille display → brailleleesregel
 - braille code → braillecode; braille table → brailletabel; back-translate → terugvertalen; print (as opposed to braille) → zwartschrift
 - volume (of a braille book) → band
-- command line, command-line tool → terminal, terminalprogramma
+- command line, command-line tool → terminal, terminalprogramma; the pb command → het commando pb
 - comic archive → comicarchief; comic book page → comicpagina; front cover → voorkaft; inside cover → binnenkant kaft; back cover → achterkaft
 - comment (in a document) → opmerking; speaker notes → sprekersnotities
 - container → container; list → lijst; list item → lijstitem; bulleted list → lijst met opsommingstekens; table → tabel; figure → figuur; image, picture → afbeelding
@@ -46,14 +59,15 @@ English → Dutch. Use these consistently.
 - file manager → bestandsbeheerder; in-app file browser → bestandsbrowser in de app; file picker → bestandskiezer
 - front matter (Markdown) → frontmatter
 - find → zoeken; find next/previous → volgende/vorige zoeken; match (search result) → overeenkomst; search match → zoekovereenkomst; match case → hoofdlettergevoelig; whole word → heel woord
-- File menu → Bestand; Edit menu → Bewerken; View menu → Beeld; Go menu → Ga; Bookmarks menu → Bladwijzers; Audio menu → Audio; Tools menu → Extra; Help menu → Help
-- menu bar access keys: `&Bestand`, `Be&werken`, `Bee&ld`, `&Ga`, `Bla&dwijzers`, `&Audio`, `E&xtra`, `&Help`
+- File menu → Bestand; Edit menu → Bewerken; View menu → Beeld; Go menu → Ga; Bookmarks menu → Bladwijzers; Audio menu → Audio; Tools menu → Extra; Services menu → Diensten; Help menu → Help
+- menu bar access keys: `&Bestand`, `Be&werken`, `Bee&ld`, `&Ga`, `Bla&dwijzers`, `&Audio`, `E&xtra`, `Dien&sten`, `&Help`
 - menu command → menuopdracht
 - metadata → metadata, never metagegevens
 - headers and footers (of a page) → kop- en voetteksten
 - heading → kop (plural koppen); heading level 2 → kop niveau 2
 - help file → helpbestand
 - keyboard shortcut → toetsenbordsneltoets; shortcut (on its own) → sneltoets; customize keyboard shortcuts → toetsenbordsneltoetsen aanpassen; window hotkey → venstersneltoets
+- large print → grootletter
 - legacy (file format) → klassiek; legacy (encoding) → verouderd
 - link → link, never koppeling; web link → weblink; from a link → via een link
 - locate (a missing file) → terugvinden
@@ -61,6 +75,7 @@ English → Dutch. Use these consistently.
 - monospaced font → monospacelettertype
 - open from URL → URL openen; open from archive → uit archief openen
 - page → pagina; line → regel; character → teken; word count → woordenaantal
+- page layout (of PDF and XPS documents) → pagina-indeling; by columns → per kolom
 - parse, parser → verwerken, verwerker
 - permission → toestemming; grant → toestaan
 - package manager → pakketbeheerder
@@ -71,6 +86,7 @@ English → Dutch. Use these consistently.
 - render tables inline → tabellen in de tekst weergeven
 - restore (open documents at startup) → heropenen; restore (a window from the tray) → herstellen
 - reveal file in folder → bestandslocatie openen
+- rotor item (VoiceOver) → rotoronderdeel; "the Bookmarks rotor" is `het rotoronderdeel Bladwijzers`
 - sample (of a voice) → voorbeeld, never monster; play sample → voorbeeld afspelen
 - screen reader → schermlezer; browse mode → bladermodus
 - section → sectie; separator → scheiding
@@ -78,14 +94,17 @@ English → Dutch. Use these consistently.
 - settings → instellingen; option → optie
 - share sheet (iOS) → deelmenu
 - show → tonen; view (a note) → bekijken; view source → bron weergeven
+- sign in, sign out → aanmelden, afmelden
 - sleep timer → slaaptimer
 - speech engine → spraakengine; speech dictionary → uitspraakwoordenboek; speech rate → spraaksnelheid, never spreeksnelheid (that can mean the pace of recorded speech); rate (of speech) → snelheid; pitch → toonhoogte; text to speech → tekst-naar-spraak
+- Start Menu → startmenu
 - system tray → systeemvak
 - system-wide → systeembreed
 - table of contents → inhoudsopgave
 - text mode → tekstmodus
 - go to time (the command) → ga naar tijd; time (the Go To mode) → tijd; a time in a recording → tijdstip
 - toggle bookmark → bladwijzer plaatsen/verwijderen; toggle word wrap → automatische terugloop in-/uitschakelen
+- trash (of an online account, such as Scribe's) → prullenbak, in lower case
 - web view → webweergave; table view → tabelweergave; formula view → formuleweergave
 - word wrap → automatische terugloop
 - wrap around (navigation) → rondlopen

@@ -71,7 +71,6 @@ fun MainScreen(
 	val goToInitialMode by viewModel.navigation.goToInitialMode.collectAsStateWithLifecycle()
 	var lineIndexToFocus by remember { mutableStateOf<Int?>(null) }
 	val settings = viewModel.settings
-	val restorePreviousDocuments by settings.restorePreviousDocuments.state.collectAsStateWithLifecycle()
 	val useInAppFileBrowser by settings.useInAppFileBrowser.state.collectAsStateWithLifecycle()
 	val swipeUpMovesForward by settings.swipeUpMovesForward.state.collectAsStateWithLifecycle()
 	val hidePrevNextButtons by settings.hidePrevNextButtons.state.collectAsStateWithLifecycle()
@@ -136,7 +135,6 @@ fun MainScreen(
 		textAlignment,
 		highContrastText
 	)
-	var ttsConfigDialogOpen by remember { mutableStateOf(false) }
 	val bookmarkRevision by viewModel.bookmarks.revision.collectAsStateWithLifecycle()
 	// An audio-only book's bookmarks are times, so whether one is here changes as it plays.
 	val activeUri = state.activeTab?.documentUri
@@ -330,6 +328,7 @@ fun MainScreen(
 					onTocOpen = { viewModel.navigation.tocRequest.request() },
 					onTabSelect = { viewModel.setActiveTab(it) },
 					onTabClose = { viewModel.closeTab(it) },
+					onCloseAll = { viewModel.closeAllTabs() },
 					onToggleTextMode = { settings.textMode.set(!isTextMode) },
 					onTogglePlayPause = { viewModel.reading.togglePlayPause() },
 					onRecentsOpen = { onItemClick(AllDocumentsRoute) },
@@ -358,17 +357,13 @@ fun MainScreen(
 			},
 			bottomBar = {
 				val activeTab = state.activeTab
-				val searchDocState = if (
-					isTextMode && activeSearchQuery != null && activeSearchOptions != null && !isTouchExplorationEnabled
-				) {
-					activeTab
-				} else {
-					null
-				}
-				val searchListState = searchDocState?.let { listStates[it.documentUri] }
 				val searchQuery = activeSearchQuery
 				val searchOptions = activeSearchOptions
-				if (searchDocState != null && searchListState != null && searchQuery != null && searchOptions != null) {
+				val searchShown =
+					isTextMode && searchQuery != null && searchOptions != null && !isTouchExplorationEnabled
+				val searchDocState = if (searchShown) activeTab else null
+				val searchListState = searchDocState?.let { listStates[it.documentUri] }
+				if (searchShown && searchDocState != null && searchListState != null) {
 					SearchBottomBar(
 						docState = searchDocState,
 						listState = searchListState,

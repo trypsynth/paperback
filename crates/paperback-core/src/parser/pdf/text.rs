@@ -1,6 +1,7 @@
 use std::{
 	cell::Cell,
 	collections::{HashMap, HashSet},
+	iter,
 };
 
 use smallvec::SmallVec;
@@ -60,7 +61,7 @@ impl HyphenEvidence {
 		let evidence = self;
 		let mut word = String::new();
 		let mut broken = false;
-		for &ch in chars.iter().chain(std::iter::once(&' ')) {
+		for &ch in chars.iter().chain(iter::once(&' ')) {
 			if ch.is_alphanumeric() || ch == '-' {
 				word.extend(ch.to_lowercase());
 				continue;
@@ -312,7 +313,7 @@ fn ends_line(ch: char, prev: Option<char>) -> bool {
 	ch == '\r' || (ch == '\n' && prev != Some('\r'))
 }
 
-#[allow(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
+#[expect(clippy::cast_possible_truncation, reason = "a page coordinate fits an f32")]
 fn char_x_origin(text_page: &TextPage, i: usize) -> f32 {
 	text_page.char(i).map_or(0.0, |ch| ch.origin().x as f32)
 }
@@ -473,6 +474,8 @@ fn line_is_monospaced(text_page: &TextPage, sampled: &[usize]) -> bool {
 
 #[cfg(test)]
 mod tests {
+	use std::slice;
+
 	use super::{
 		PageEvidence, Rect, WordPages, confirms, covering_hides, ends_line, looks_monospaced, sanitize_pdf_text,
 		space_is_invisible,
@@ -505,7 +508,7 @@ mod tests {
 		first.add_chars(&chars("Built on OpenSolaris."));
 		let mut every_page = WordPages::default();
 		every_page.add(0, first.finish().0);
-		let every_page = std::slice::from_ref(&every_page);
+		let every_page = slice::from_ref(&every_page);
 		let wrapped = chars("Open\u{0002}Solaris");
 		let mut alone = PageEvidence::new(1, &[]);
 		alone.add_chars(&wrapped);

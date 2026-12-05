@@ -1,15 +1,15 @@
 //! The account's defaults for new conversions, which the website and the Scribe apps share, saved on OK like the rest of Settings.
-
-use std::{cell::RefCell, rc::Rc};
+use std::{cell::RefCell, ops::RangeInclusive, rc::Rc};
 
 use paperback_core::scribe::{Catalog, Settings, SettingsUpdate, VoiceChoice};
 use patois::t;
+use serde_json::Value;
 use wxdragon::prelude::*;
 
 use super::super::{OPTION_PADDING, labeled_choice, labeled_row};
 
 /// Scribe's speaking rates, in tenths of normal speed, as the iOS app offers them.
-const RATES: std::ops::RangeInclusive<u32> = 5..=20;
+const RATES: RangeInclusive<u32> = 5..=20;
 const BRAILLE_SIZES: (i32, i32) = (1, 200);
 
 struct Loaded {
@@ -194,7 +194,7 @@ impl Defaults {
 
 	pub(super) fn fill(&self, settings: &Settings, catalog: Catalog) {
 		let choice = VoiceChoice::from_settings(settings);
-		*self.loaded.borrow_mut() = Some(Loaded { catalog, choice, unchanged: serde_json::Value::Null });
+		*self.loaded.borrow_mut() = Some(Loaded { catalog, choice, unchanged: Value::Null });
 		if let Some(loaded) = self.loaded.borrow().as_ref() {
 			fill_with_automatic(self.language, &loaded.languages(), loaded.choice.language.as_deref());
 			let mut tables: Vec<(String, String)> =
@@ -316,7 +316,7 @@ fn chosen(choice: Choice, entries: &[(&str, &str)]) -> Option<String> {
 /// The nearest of `RATES` to `rate`, since the website takes any rate.
 fn rate_index(rate: f64) -> u32 {
 	let tenths = (rate * 10.0).round().clamp(f64::from(*RATES.start()), f64::from(*RATES.end()));
-	#[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to RATES first")]
+	#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to RATES first")]
 	let tenths = tenths as u32;
 	tenths - RATES.start()
 }
