@@ -136,9 +136,20 @@ final class ReadingController {
 	}
 
 	func playCurrentSegment() {
-		guard !currentSegmentText.isEmpty else { return }
-		ttsManager.speak(currentSegmentText)
+		let text = textToStartReadingFrom
+		guard !text.isEmpty else { return }
+		ttsManager.speak(text)
 		prefetchAdjacentSegments(around: ttsPosition)
+	}
+
+	/// A heading or page found from a position is the next one, and there is none past the last, so reading by one starts with the paragraph here instead; otherwise Play spoke the next marker's title, or nothing at all (#1363).
+	private var textToStartReadingFrom: String {
+		switch currentSegmentType {
+		case .paragraph, .line:
+			return currentSegmentText
+		default:
+			return activeSession?.readingStep(position: ttsPosition, unit: .segment(segmentType: .paragraph), direction: .current).text ?? ""
+		}
 	}
 
 	private func seekAudioByNavUnit(forward: Bool) -> Bool {
