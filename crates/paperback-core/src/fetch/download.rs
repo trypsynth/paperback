@@ -1,6 +1,8 @@
 //! Open from URL for the mobile apps, which run each step on a background thread of their own and poll for progress.
-
+#[cfg(feature = "uniffi")]
+use std::sync::Arc;
 use std::{
+	fs,
 	path::{Path, PathBuf},
 	sync::{
 		Mutex,
@@ -101,7 +103,7 @@ impl LinkDownload {
 		let Some(remote) = self.remote.lock().unwrap().take() else {
 			return Err(LinkDownloadError::Cancelled);
 		};
-		std::fs::create_dir_all(folder).map_err(|error| failed(&self.link, &FetchError::from(error)))?;
+		fs::create_dir_all(folder).map_err(|error| failed(&self.link, &FetchError::from(error)))?;
 		let path = free_path(folder, &self.info.file_name);
 		match remote.save(&path, &self.cancel, |done, _| self.done.store(done, Ordering::Relaxed)) {
 			Ok(_) => Ok(path),
@@ -117,8 +119,8 @@ impl LinkDownload {
 	// Owned `String` params (not `&str`) because that is the signature UniFFI generates for.
 	#[uniffi::constructor]
 	#[allow(clippy::needless_pass_by_value)]
-	pub fn new(link: String) -> Result<std::sync::Arc<Self>, LinkDownloadError> {
-		Self::connect(&link).map(std::sync::Arc::new)
+	pub fn new(link: String) -> Result<Arc<Self>, LinkDownloadError> {
+		Self::connect(&link).map(Arc::new)
 	}
 }
 

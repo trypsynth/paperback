@@ -4,6 +4,9 @@ use std::path::Path;
 use std::process::Command;
 use std::{env, fs, path::PathBuf, rc::Rc, sync::Mutex};
 
+#[cfg(not(any(target_os = "macos", target_os = "windows")))]
+use wxdragon::utils::{self, BrowserLaunchFlags};
+
 mod lang_readmes {
 	include!(concat!(env!("OUT_DIR"), "/lang_readmes.rs"));
 }
@@ -65,7 +68,7 @@ pub fn handle_reveal_file_in_folder(frame: &Frame, doc_manager: &Rc<Mutex<Docume
 	{
 		if let Some(dir) = file_path.parent() {
 			let url = format!("file://{}", dir.to_string_lossy());
-			if !wxdragon::utils::launch_default_browser(&url, wxdragon::utils::BrowserLaunchFlags::Default) {
+			if !utils::launch_default_browser(&url, BrowserLaunchFlags::Default) {
 				// TRANSLATORS: Error shown when the file manager could not be launched to reveal the active document's file
 				show_error(frame, t("Failed to reveal file in folder."), &t("Error"));
 			}

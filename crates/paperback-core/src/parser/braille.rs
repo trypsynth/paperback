@@ -1,6 +1,7 @@
 //! Braille that is ready to emboss, back-translated to print: Braille Ready Files (BRF), and the Portable Embosser Format (PEF) the DAISY Consortium defined.
 //!
 //! Both hold braille a translator already produced, wrapped to the embosser's line length and page height. The parser joins the wrapped lines back into paragraphs, back-translates each with the reader's braille table through louis-rs, and keeps a marker at the start of every embossed page.
+use std::{iter, mem, str::from_utf8};
 
 mod bopf;
 mod document;
@@ -108,7 +109,7 @@ fn brf_pages(text: &str, braille_ascii: &HashMap<char, char>) -> Vec<Page> {
 
 /// A table's own braille ASCII uses letters outside ASCII beyond the North American one, so a file is read as UTF-8 when it is valid UTF-8, and as Windows-1252 otherwise.
 fn decode_brf(bytes: &[u8]) -> Cow<'_, str> {
-	std::str::from_utf8(bytes).map_or_else(|_| WINDOWS_1252.decode_without_bom_handling(bytes).0, Cow::Borrowed)
+	from_utf8(bytes).map_or_else(|_| WINDOWS_1252.decode_without_bom_handling(bytes).0, Cow::Borrowed)
 }
 
 /// Countries don't all write braille ASCII one way: DAISY Pipeline, for one, writes Norwegian, Swedish, Danish, Spanish and Italian files with other tables than the one liblouis displays braille with. So a file is read with each braille ASCII its table's language is written in, and the likeliest wins, the table's own when none is likelier.
@@ -445,7 +446,7 @@ impl Layout {
 				let content = guided;
 				let after_dots = led_to_next;
 				// A contents entry ends at its page number, after its guide dots. The next starts at the margin, as a paragraph's run-on line does, so it's told apart by the dots.
-				let ends_entry = led || std::mem::take(&mut led_to_next);
+				let ends_entry = led || mem::take(&mut led_to_next);
 				// Embossed braille wraps a line only where the next word doesn't fit, so a line with room left for it ended there on purpose, as a line of verse or a list's item does, whatever the indents.
 				let first_word = content.chars().take_while(|&cell| cell != BLANK).count();
 				let wraps = after_dots
@@ -518,7 +519,7 @@ impl Layout {
 				}
 				let cell = paragraph.chars().count();
 				let opened = cell == 0;
-				for page in std::mem::take(&mut waiting_pages) {
+				for page in mem::take(&mut waiting_pages) {
 					layout.page_starts[page] = Some((paragraph_index, cell));
 				}
 				paragraph.push_str(&content);
@@ -559,7 +560,7 @@ fn without_guide_dots(line: &str) -> String {
 		// An entry that nearly fills its line leaves room for only two, a pair with a space on either side.
 		let alone = (out.is_empty() || out.ends_with(BLANK)) && cells.peek().is_none_or(|&next| next == BLANK);
 		if run < 2 || (run == 2 && !alone) {
-			out.extend(std::iter::repeat_n(GUIDE_DOT, run));
+			out.extend(iter::repeat_n(GUIDE_DOT, run));
 			continue;
 		}
 		while cells.next_if_eq(&BLANK).is_some() {}

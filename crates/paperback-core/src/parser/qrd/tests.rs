@@ -3,7 +3,7 @@ use serde_json::{Value, json};
 
 use super::QrdParser;
 use crate::{
-	document::{Document, MarkerType, ParserContext},
+	document::{Document, Marker, MarkerType, ParserContext},
 	parser::Parser,
 	util::test_support::TempDir,
 };
@@ -44,7 +44,7 @@ fn open(path: String) -> Document {
 	QrdParser.parse(&ParserContext::new(path)).expect("read the book")
 }
 
-fn markers(document: &Document, kind: MarkerType) -> Vec<&crate::document::Marker> {
+fn markers(document: &Document, kind: MarkerType) -> Vec<&Marker> {
 	document.buffer.markers.iter().filter(|marker| marker.mtype == kind).collect()
 }
 

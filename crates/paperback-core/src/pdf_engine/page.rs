@@ -1,9 +1,15 @@
 // What a page keeps is in `f32`, as pdfium's is, while hayro works in `f64`.
 #![allow(clippy::cast_possible_truncation, clippy::cast_precision_loss)]
+use std::{
+	collections::HashMap,
+	fmt::{self, Display, Formatter},
+	io::Cursor,
+	num::ParseIntError,
+	str::FromStr,
+	sync::Arc,
+};
 
-use std::sync::Arc;
-
-use hayro::{PixmapSettings, RenderCache, RenderSettings, vello_cpu::color::palette::css::WHITE};
+use hayro::{PixmapSettings, RenderCache, RenderSettings};
 use hayro_interpret::{
 	BlendMode, ClipPath, Context, Device, DrawMode, DrawProps, Image, ImageData, ImageDrawProps, InterpreterCache,
 	MarkedContentProperties, SoftMask,
@@ -11,7 +17,12 @@ use hayro_interpret::{
 	interpret_page,
 	kurbo::{Affine, BezPath, Point, Rect},
 };
-use hayro_syntax::object::{Array, Dict, Name};
+use hayro_syntax::{
+	object,
+	object::{Array, Dict, Name},
+	page::{self, Rotation},
+};
+use image::{ImageFormat, RgbaImage};
 
 use super::{
 	Document, Error, TagTree, TextPage, decode_text_string, fonts,
@@ -107,8 +118,8 @@ impl<'doc> Page<'doc> {
 	}
 
 	/// Which image each marked content id draws, for a structure tree that tags its figures.
-	pub fn images_by_mcid(&self) -> std::collections::HashMap<i32, ImageId> {
-		let mut images = std::collections::HashMap::new();
+	pub fn images_by_mcid(&self) -> HashMap<i32, ImageId> {
+		let mut images = HashMap::new();
 		for (index, data) in self.image_objects() {
 			for mcid in data.marked_content_ids() {
 				images.entry(mcid).or_insert(ImageId(index));
@@ -119,6 +130,9 @@ impl<'doc> Page<'doc> {
 
 	/// Draws the page on white at the given width in pixels, keeping its proportions. `None` when the page or the width is empty.
 	pub fn render(&self, width: u32) -> Option<PageBitmap> {
+		// Here rather than at the top, where rustfmt would fold it into hayro's group and clippy would
+		// count the re-exported crate's path as an absolute one.
+		use hayro::vello_cpu::color::palette::css::WHITE;
 		if self.width <= 0.0 || self.height <= 0.0 || width == 0 {
 			return None;
 		}
@@ -146,11 +160,11 @@ impl<'doc> Page<'doc> {
 		if annotation.get::<Name<'_>>(b"Subtype").as_deref() != Some(b"Link".as_slice()) {
 			return None;
 		}
-		let rect = annotation.get::<hayro_syntax::object::Rect>(b"Rect")?;
+		let rect = annotation.get::<object::Rect>(b"Rect")?;
 		let uri = annotation
 			.get::<Dict<'_>>(b"A")
 			.filter(|action| action.get::<Name<'_>>(b"S").as_deref() == Some(b"URI".as_slice()))
-			.and_then(|action| action.get::<hayro_syntax::object::String<'_>>(b"URI"))
+			.and_then(|action| action.get::<object::String<'_>>(b"URI"))
 			.map(|uri| String::from_utf8_lossy(uri.as_bytes()).into_owned())
 			.filter(|uri| !uri.is_empty());
 		let target = match uri {
@@ -172,14 +186,14 @@ impl<'doc> Page<'doc> {
 }
 
 /// pdfium's display matrix: page space to a device whose y grows downward, turned by the page's /Rotate.
-fn display_matrix(page: &hayro_syntax::page::Page<'_>) -> [f32; 6] {
+fn display_matrix(page: &page::Page<'_>) -> [f32; 6] {
 	let crop = page.intersected_crop_box();
 	let (x0, y0, x1, y1) = (crop.x0 as f32, crop.y0 as f32, crop.x1 as f32, crop.y1 as f32);
 	match page.rotation() {
-		hayro_syntax::page::Rotation::Horizontal => [0.0, 1.0, 1.0, 0.0, -y0, -x0],
-		hayro_syntax::page::Rotation::Flipped => [-1.0, 0.0, 0.0, 1.0, x1, -y0],
-		hayro_syntax::page::Rotation::FlippedHorizontal => [0.0, -1.0, -1.0, 0.0, y1, x1],
-		hayro_syntax::page::Rotation::None => [1.0, 0.0, 0.0, -1.0, -x0, y1],
+		Rotation::Horizontal => [0.0, 1.0, 1.0, 0.0, -y0, -x0],
+		Rotation::Flipped => [-1.0, 0.0, 0.0, 1.0, x1, -y0],
+		Rotation::FlippedHorizontal => [0.0, -1.0, -1.0, 0.0, y1, x1],
+		Rotation::None => [1.0, 0.0, 0.0, -1.0, -x0, y1],
 	}
 }
 
@@ -202,14 +216,14 @@ pub struct AnnotationLink {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct ImageId(usize);
 
-impl std::fmt::Display for ImageId {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for ImageId {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		self.0.fmt(f)
 	}
 }
 
-impl std::str::FromStr for ImageId {
-	type Err = std::num::ParseIntError;
+impl FromStr for ImageId {
+	type Err = ParseIntError;
 
 	fn from_str(text: &str) -> Result<Self, Self::Err> {
 		text.parse().map(Self)
@@ -510,8 +524,8 @@ impl<'a> Device<'a> for ImageExtractor {
 		};
 		let Some((width, height, pixels)) = rgba else { return };
 		let mut out = Vec::new();
-		if image::RgbaImage::from_raw(width, height, pixels)
-			.and_then(|image| image.write_to(&mut std::io::Cursor::new(&mut out), image::ImageFormat::Png).ok())
+		if RgbaImage::from_raw(width, height, pixels)
+			.and_then(|image| image.write_to(&mut Cursor::new(&mut out), ImageFormat::Png).ok())
 			.is_some()
 		{
 			self.png = Some(out);

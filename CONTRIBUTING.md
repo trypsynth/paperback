@@ -58,6 +58,7 @@ The [pre-commit hooks](README.md#pre-commit-hooks) do this for you. Beyond what 
 - Comments explain why the code does something, never what it does. Leave out comments that restate a name or narrate the steps.
 - Lines aren't wrapped by hand. Keep a call, a condition, or a shell command on one line, up to the formatter's 120 columns.
 - Functions have no blank lines inside them.
+- Rust code imports what it uses rather than naming it by a path from a crate root, such as `std::fs::write` or `crate::ui::menu`. Write `fs::write` after `use std::fs;`. Clippy's `absolute_paths` lint enforces this.
 
 Run Clippy before you open a pull request, and fix any warnings your change adds:
 

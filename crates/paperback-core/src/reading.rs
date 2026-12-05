@@ -1,8 +1,7 @@
 //! The reading screen's view of a document: every paragraph, heading, image, list item and table row as a unit, and the units grouped into the blocks a screen reader moves between, a list or table being one block.
 //!
 //! Only where each unit sits is kept; its text, kind and links are read from the buffer when asked for, so a book of millions of lines costs one number a line.
-
-use std::sync::Arc;
+use std::{ops::Range, sync::Arc};
 
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, MarkerType},
@@ -433,7 +432,7 @@ impl ReadingLayout {
 			.find(|&index| buf.markers[index].position == content_start && buf.markers[index].length >= text_len)
 	}
 
-	fn links_of_unit(&self, unit: usize) -> std::ops::Range<usize> {
+	fn links_of_unit(&self, unit: usize) -> Range<usize> {
 		let buf = self.buffer();
 		if self.table_of_unit(unit).is_some() {
 			return 0..0;

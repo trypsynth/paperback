@@ -1,6 +1,6 @@
 use std::fmt::Write as _;
 
-use roxmltree::Node;
+use roxmltree::{Document, Node};
 
 use crate::parser::{convert::image_text, odf_crypto::read_odf_content};
 
@@ -53,7 +53,7 @@ pub fn metadata(document: &roxmltree::Document) -> (Option<String>, Option<Strin
 pub fn packaged_metadata(path: &str, password: Option<&str>) -> (Option<String>, Option<String>) {
 	read_odf_content(path, "meta.xml", password)
 		.ok()
-		.and_then(|xml| roxmltree::Document::parse(&xml).ok().map(|document| metadata(&document)))
+		.and_then(|xml| Document::parse(&xml).ok().map(|document| metadata(&document)))
 		.unwrap_or_default()
 }
 

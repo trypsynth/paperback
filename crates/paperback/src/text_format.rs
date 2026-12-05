@@ -1,4 +1,4 @@
-use paperback_core::document::DocPos;
+use paperback_core::{document::DocPos, session::LineMarker};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct FormatSegment {
@@ -11,7 +11,7 @@ pub struct FormatSegment {
 
 /// wxMSW's `wxTextCtrl::SetStyle` rewrites the whole font for a range (unset fields become Arial 10pt), so overlapping markers applied one at a time reset the face and clobber each other.
 /// A sweep over +1/-1 events, because rescanning every marker at every boundary took seconds on books with tens of thousands of spans.
-pub fn merge_formatting_markers(markers: &[paperback_core::session::LineMarker]) -> Vec<FormatSegment> {
+pub fn merge_formatting_markers(markers: &[LineMarker]) -> Vec<FormatSegment> {
 	use paperback_core::document::MarkerType;
 	#[derive(Clone, Copy)]
 	struct Event {

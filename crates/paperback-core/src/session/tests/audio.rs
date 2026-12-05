@@ -1,9 +1,12 @@
 use std::{env, fs, fs::File, io::Write};
 
-use zip::{ZipWriter, write::FileOptions};
+use zip::{AesMode, ZipWriter, write::FileOptions};
 
 use super::*;
-use crate::audio::AudioLocation;
+use crate::{
+	audio::{AudioLocation, AudioTimelineBuilder},
+	document::TocItem,
+};
 
 fn session_with_audio(timeline: AudioTimeline) -> DocumentSession {
 	let buffer = DocumentBuffer::with_content("line1\nline2\nline3".to_string());
@@ -23,7 +26,7 @@ fn session_with_audio(timeline: AudioTimeline) -> DocumentSession {
 
 /// The case a character percentage gets wrong: 50% of the text at the boundary, a quarter of the recording.
 fn lopsided_timeline(second_duration_known: bool) -> AudioTimeline {
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let short = builder.add_source(AudioLocation::File("one.mp3".to_string()), Some(60_000));
 	let long = builder.add_source(
 		AudioLocation::File("two.mp3".to_string()),
@@ -82,7 +85,7 @@ line2",
 }
 
 fn two_source_timeline() -> AudioTimeline {
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let source0 = builder.add_source(AudioLocation::File("chapter1.mp3".to_string()), Some(9000));
 	let source1 = builder.add_source(AudioLocation::File("chapter2.mp3".to_string()), Some(4000));
 	builder.add_clip(source0, 0, 9000, 0.into(), 10.into());
@@ -174,7 +177,7 @@ fn audio_extract_source_ffi_copies_a_file_source() {
 	fs::create_dir_all(&dir).unwrap();
 	let source_path = dir.join("chapter1.mp3");
 	fs::write(&source_path, b"chapter-one-bytes").unwrap();
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let source = builder.add_source(AudioLocation::File(source_path.to_string_lossy().to_string()), None);
 	builder.add_clip(source, 0, 1000, 0.into(), 10.into());
 	let session = session_with_audio(builder.build());
@@ -195,7 +198,7 @@ fn audio_extract_source_ffi_extracts_a_zip_entry_source() {
 		writer.write_all(b"zipped-chapter-bytes").unwrap();
 		writer.finish().unwrap();
 	}
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let source = builder.add_source(
 		AudioLocation::ZipEntry {
 			archive: zip_path.to_string_lossy().to_string(),
@@ -220,12 +223,12 @@ fn audio_extract_source_ffi_extracts_a_password_protected_zip_entry_source() {
 	{
 		let file = File::create(&zip_path).unwrap();
 		let mut writer = ZipWriter::new(file);
-		let options = FileOptions::<()>::default().with_aes_encryption(zip::AesMode::Aes256, "hunter2");
+		let options = FileOptions::<()>::default().with_aes_encryption(AesMode::Aes256, "hunter2");
 		writer.start_file("chapter1.mp3", options).unwrap();
 		writer.write_all(b"zipped-chapter-bytes").unwrap();
 		writer.finish().unwrap();
 	}
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let source = builder.add_source(
 		AudioLocation::ZipEntry {
 			archive: zip_path.to_string_lossy().to_string(),
@@ -243,7 +246,7 @@ fn audio_extract_source_ffi_extracts_a_password_protected_zip_entry_source() {
 
 /// Adjacent tracks of a plain audio bundle sit one placeholder character apart however long they run.
 fn adjacent_tracks_timeline() -> AudioTimeline {
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let one = builder.add_source(AudioLocation::File("one.mp3".to_string()), Some(60_000));
 	let two = builder.add_source(AudioLocation::File("two.mp3".to_string()), Some(60_000));
 	builder.add_clip(one, 0, 60_000, 0.into(), 1.into());
@@ -271,7 +274,7 @@ fn record_jump_still_ignores_a_short_audio_seek() {
 
 /// Two chapters, of one and three minutes, each a heading in the text and an entry in the table of contents.
 fn session_with_chapters(toc: bool) -> DocumentSession {
-	let mut builder = crate::audio::AudioTimelineBuilder::new();
+	let mut builder = AudioTimelineBuilder::new();
 	let one = builder.add_source(AudioLocation::File("one.mp3".to_string()), Some(60_000));
 	let two = builder.add_source(AudioLocation::File("two.mp3".to_string()), Some(180_000));
 	builder.add_clip(one, 0, 60_000, 0.into(), 6.into());
@@ -280,8 +283,8 @@ fn session_with_chapters(toc: bool) -> DocumentSession {
 	if toc {
 		let mut document = session.handle.document().clone();
 		document.toc_items = vec![
-			crate::document::TocItem::new("Chapter 1".to_string(), String::new(), 0.into()),
-			crate::document::TocItem::new("Chapter 2".to_string(), String::new(), 6.into()),
+			TocItem::new("Chapter 1".to_string(), String::new(), 0.into()),
+			TocItem::new("Chapter 2".to_string(), String::new(), 6.into()),
 		];
 		session.handle = DocumentHandle::new(document);
 	}

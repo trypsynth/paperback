@@ -1,4 +1,6 @@
 //! A window loaded as RTF must keep its last paragraph mark, or an appended extension runs into its last paragraph.
+#[cfg(target_os = "windows")]
+use wxdragon::app;
 
 // The included modules' own unit tests compile here too, unused.
 #[cfg(target_os = "windows")]
@@ -81,7 +83,7 @@ fn main() {
 		checks::run(text_ctrl);
 		passed_for_app.set(true);
 		frame.close(true);
-		wxdragon::call_after(Box::new(|| wxdragon::app::get_app_instance().unwrap().exit_main_loop()));
+		wxdragon::call_after(Box::new(|| app::get_app_instance().unwrap().exit_main_loop()));
 	})
 	.unwrap();
 	assert!(passed.get(), "RTF window checks did not complete");

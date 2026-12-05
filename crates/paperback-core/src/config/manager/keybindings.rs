@@ -65,6 +65,10 @@ fn stored_hotkey(stored: &KeyChord) -> Option<KeyChord> {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::{
+		config::{AppSettings, settings::ConfigData},
+		util::test_support::TempDir,
+	};
 
 	fn config() -> ConfigManager {
 		let mut config = ConfigManager::new();
@@ -75,7 +79,7 @@ mod tests {
 	#[test]
 	fn a_hotkey_saved_before_the_shortcuts_dialog_held_it_reads_back() {
 		let read = |key: &str| {
-			let app: crate::config::AppSettings = toml::from_str(&format!(
+			let app: AppSettings = toml::from_str(&format!(
 				"[hotkey]\nctrl = true\nalt = true\nshift = false\nwin = false\nkey = \"{key}\"\n"
 			))
 			.unwrap();
@@ -96,7 +100,7 @@ mod tests {
 			config.get_hotkey().map(|chord| chord.to_shortcut_string()),
 			Some(KeyChord::new(true, false, true, "F5").with_win(true).to_shortcut_string())
 		);
-		let app: crate::config::AppSettings = toml::from_str("").unwrap();
+		let app: AppSettings = toml::from_str("").unwrap();
 		assert_eq!(stored_hotkey(&app.hotkey), Some(default_window_hotkey()));
 	}
 
@@ -118,9 +122,9 @@ mod tests {
 
 	#[test]
 	fn shortcuts_read_from_the_config_file_reach_the_keystroke_lookup() {
-		let mut data = crate::config::settings::ConfigData::default();
+		let mut data = ConfigData::default();
 		data.app.shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new(true, true, false, "K")));
-		let dir = crate::util::test_support::TempDir::new("shortcuts-from-config-file");
+		let dir = TempDir::new("shortcuts-from-config-file");
 		let path = dir.write("paperback.toml", toml::to_string_pretty(&data).unwrap());
 		let mut reader = ConfigManager::new();
 		reader.initialize(path);

@@ -1,6 +1,10 @@
 use std::sync::{Arc, Mutex};
 
-use pagescan::{ScanHandle, ScanOptions, SourceChoice, SourceKind};
+// pagescan's own types, beside this module's ones of the same name.
+use pagescan::{
+	ColorMode as PagescanColorMode, ErrorKind as PagescanErrorKind, ScanError as PagescanError,
+	ScanEvent as PagescanEvent, ScanHandle, ScanOptions, SourceChoice, SourceKind,
+};
 
 use super::{
 	ColorMode, ErrorKind, ScanError, ScanEvent, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source, TIMEOUT,
@@ -39,8 +43,8 @@ impl Scanner for SystemScanner {
 		// Streamed: each page is handed over by value and pagescan keeps none of them.
 		let started = pagescan::start_scan(&options(scanner, settings), move |_, event| {
 			let event = match event {
-				pagescan::ScanEvent::Page { image, .. } => ScanEvent::Page(image),
-				pagescan::ScanEvent::Done(outcome) => {
+				PagescanEvent::Page { image, .. } => ScanEvent::Page(image),
+				PagescanEvent::Done(outcome) => {
 					let cancelled = current.lock().unwrap().cancelled;
 					let error = outcome.error.map(|error| convert(&error, cancelled));
 					ScanEvent::Done(ScanSummary { pages: outcome.delivered, error })
@@ -88,8 +92,8 @@ fn options(scanner: &str, settings: ScanSettings) -> ScanOptions {
 	options.duplex = settings.source == Source::FeederDuplex;
 	options.dpi = settings.dpi;
 	options.color = match settings.color {
-		ColorMode::Gray => pagescan::ColorMode::Gray,
-		ColorMode::Color => pagescan::ColorMode::Color,
+		ColorMode::Gray => PagescanColorMode::Gray,
+		ColorMode::Color => PagescanColorMode::Color,
 	};
 	options.timeout = TIMEOUT;
 	options
@@ -110,10 +114,10 @@ fn info(device: pagescan::Device) -> ScannerInfo {
 }
 
 /// `cancelled` says Paperback asked the scan to stop, so whatever error it ended with is taken as that stop: a driver may report its own error for a scan cut short.
-fn convert(error: &pagescan::ScanError, cancelled: bool) -> ScanError {
+fn convert(error: &PagescanError, cancelled: bool) -> ScanError {
 	let kind = match error.kind {
-		pagescan::ErrorKind::SaneMissing => ErrorKind::SaneMissing,
-		pagescan::ErrorKind::Cancelled => ErrorKind::Cancelled,
+		PagescanErrorKind::SaneMissing => ErrorKind::SaneMissing,
+		PagescanErrorKind::Cancelled => ErrorKind::Cancelled,
 		_ if cancelled => ErrorKind::Cancelled,
 		// An empty or jammed feeder, among others, is told in pagescan's own message.
 		_ => ErrorKind::Other,
@@ -123,13 +127,15 @@ fn convert(error: &pagescan::ScanError, cancelled: bool) -> ScanError {
 
 #[cfg(test)]
 mod tests {
+	use pagescan::{Device, Source as PagescanSource};
+
 	use super::*;
 
-	fn device(sources: &[(SourceKind, bool)]) -> pagescan::Device {
-		pagescan::Device::new(
+	fn device(sources: &[(SourceKind, bool)]) -> Device {
+		Device::new(
 			"id",
 			"Scanner",
-			sources.iter().map(|(kind, duplex)| pagescan::Source::new("x", *kind, *duplex)).collect(),
+			sources.iter().map(|(kind, duplex)| PagescanSource::new("x", *kind, *duplex)).collect(),
 		)
 	}
 
@@ -152,7 +158,7 @@ mod tests {
 		assert_eq!(options.source, SourceChoice::Feeder);
 		assert!(options.duplex);
 		assert_eq!(options.dpi, 200);
-		assert_eq!(options.color, pagescan::ColorMode::Gray);
+		assert_eq!(options.color, PagescanColorMode::Gray);
 		let flatbed = options_for(Source::Flatbed);
 		assert_eq!(flatbed.source, SourceChoice::Flatbed);
 		assert!(!flatbed.duplex);
@@ -164,14 +170,14 @@ mod tests {
 
 	#[test]
 	fn missing_sane_keeps_its_kind_and_a_cancel_is_recognized() {
-		let missing = pagescan::ScanError::new("no sane").with_kind(pagescan::ErrorKind::SaneMissing);
+		let missing = PagescanError::new("no sane").with_kind(PagescanErrorKind::SaneMissing);
 		assert_eq!(convert(&missing, false).kind, ErrorKind::SaneMissing);
-		let stopped = pagescan::ScanError::new("The scan was cancelled.").with_kind(pagescan::ErrorKind::Cancelled);
+		let stopped = PagescanError::new("The scan was cancelled.").with_kind(PagescanErrorKind::Cancelled);
 		assert_eq!(convert(&stopped, false).kind, ErrorKind::Cancelled);
-		let after_stop = pagescan::ScanError::new("The device is busy.");
+		let after_stop = PagescanError::new("The device is busy.");
 		assert_eq!(convert(&after_stop, true).kind, ErrorKind::Cancelled);
 		assert_eq!(convert(&after_stop, false).kind, ErrorKind::Other);
-		let jammed = pagescan::ScanError::new("Paper jam.").with_kind(pagescan::ErrorKind::FeederJam);
+		let jammed = PagescanError::new("Paper jam.").with_kind(PagescanErrorKind::FeederJam);
 		assert_eq!(convert(&jammed, false).kind, ErrorKind::Other);
 	}
 }
@@ -179,11 +185,13 @@ mod tests {
 /// These run only with `PAPERBACK_SANE_TEST=1` on Linux, with SANE installed and `SANE_CONFIG_DIR` pointing at a `dll.conf` that lists `test`, as the Linux CI job sets up. SANE's test scanner has a flatbed and a 10-sheet feeder.
 #[cfg(all(test, target_os = "linux"))]
 mod sane_test_backend {
+	use std::env;
+
 	use super::*;
 	use crate::scanning::scanner::{DynamicImage, scan_blocking};
 
 	fn enabled() -> bool {
-		std::env::var_os("PAPERBACK_SANE_TEST").is_some()
+		env::var_os("PAPERBACK_SANE_TEST").is_some()
 	}
 
 	fn settings(source: Source) -> ScanSettings {

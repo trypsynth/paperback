@@ -6,6 +6,7 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, ensure_parser_ready_for_path, links::open_links_then, rebuild_menu_bar, update_title_from_manager,
 };
+use crate::ui::scan_session;
 
 #[derive(Default)]
 struct RestoreState {
@@ -60,7 +61,7 @@ pub(super) fn schedule_restore_documents(
 				tracing::info!(path = %path.display(), "previously open document is missing; forgetting it");
 				return false;
 			}
-			if !crate::ui::scan_session::prepare_to_reopen(path, live_region_label) {
+			if !scan_session::prepare_to_reopen(path, live_region_label) {
 				return false;
 			}
 			if !ensure_parser_ready_for_path(&frame, path, &config) {
@@ -85,7 +86,7 @@ pub(super) fn schedule_restore_documents(
 			dm.lock().unwrap().restore_focus();
 			// A large book keeps the window busy for seconds, and a screen reader told about focus meanwhile is left silent on it (#920); repeating it costs nothing otherwise.
 			focus_again_once_settled(&frame, &dm);
-			crate::ui::scan_session::offer_unsaved_scans(frame, &dm, &cfg);
+			scan_session::offer_unsaved_scans(frame, &dm, &cfg);
 		});
 	});
 }
@@ -96,7 +97,7 @@ fn offer_unsaved_scans_soon(frame: Frame, doc_manager: Rc<Mutex<DocumentManager>
 	let timer = Timer::new(&frame);
 	timer.on_tick(move |_event| {
 		*holder.borrow_mut() = None;
-		crate::ui::scan_session::offer_unsaved_scans(frame, &doc_manager, &config);
+		scan_session::offer_unsaved_scans(frame, &doc_manager, &config);
 	});
 	if timer.start(OFFER_DELAY_MS, true) {
 		*timer_holder.borrow_mut() = Some(timer);

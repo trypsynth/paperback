@@ -1,5 +1,6 @@
 //! A page is a `PageBreak` marker, the same definition the app uses; `ParserFlags::SUPPORTS_PAGES` is deliberately unset for presentations, so keying off it would make pb disagree with the app.
 //! A specification is parsed before the document is read and resolved against its page count after, which is what lets `80-end` work.
+use std::ops::RangeInclusive;
 
 use anyhow::{Result, bail};
 use paperback_core::document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, TocItem};
@@ -46,7 +47,7 @@ impl PageRange {
 	}
 
 	/// A range running past the last page is refused, not shortened: `5-10` on five pages is a mistyped end, and five pages back would hide that.
-	fn resolve(&self, page_count: usize) -> Option<std::ops::RangeInclusive<usize>> {
+	fn resolve(&self, page_count: usize) -> Option<RangeInclusive<usize>> {
 		if self.start() > page_count || self.last(page_count) > page_count {
 			return None;
 		}
@@ -297,6 +298,11 @@ fn rebase_toc(item: &TocItem, rebase: &impl Fn(DocPos) -> Option<DocPos>) -> Opt
 
 #[cfg(test)]
 mod tests {
+	use paperback_core::{
+		document::DocumentHandle,
+		export::{self, ExportFormat},
+	};
+
 	use super::*;
 
 	/// Enough that no range in these tests runs off the end by accident.
@@ -606,11 +612,7 @@ mod tests {
 		doc.set_buffer(buffer);
 		let out = extract_document("2", &doc);
 		assert_eq!(out.buffer.content, "kept text\n");
-		let html = paperback_core::export::render(
-			&paperback_core::document::DocumentHandle::new(out),
-			paperback_core::export::ExportFormat::Html,
-		)
-		.into_owned();
+		let html = export::render(&DocumentHandle::new(out), ExportFormat::Html).into_owned();
 		assert!(html.contains("kept text"), "the extract lost its text: {html}");
 	}
 

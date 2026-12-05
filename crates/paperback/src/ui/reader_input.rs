@@ -1,12 +1,14 @@
 //! A closure on a control cannot borrow the tab that owns it, so handlers reach the active (focused) tab through the document manager.
-
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
 use paperback_core::config::ActionId;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 use paperback_core::document::DocPos;
 use patois::t;
-use wxdragon::{event::KeyboardEvent, prelude::*};
+use wxdragon::{
+	event::{EventType, KeyboardEvent},
+	prelude::*,
+};
 
 use super::{
 	bookmark_sounds::MoveUnit,
@@ -128,7 +130,7 @@ pub(super) fn build_text_ctrl(
 		});
 	}
 	let dm_for_mouse = Rc::clone(self_rc);
-	text_ctrl.bind_internal(wxdragon::event::EventType::LEFT_UP, move |event| {
+	text_ctrl.bind_internal(EventType::LEFT_UP, move |event| {
 		event.skip(true);
 		if let Ok(mut dm) = dm_for_mouse.try_lock() {
 			dm.set_preferred_column(None);

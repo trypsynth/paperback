@@ -1,7 +1,13 @@
 use std::{fs::File, io::BufReader};
 
 use anyhow::{Context, Result, bail};
-use lofty::{config::ParseOptions, id3::v2::Frame, mpeg::MpegFile, prelude::*};
+use lofty::{
+	config::ParseOptions,
+	file::TaggedFile,
+	id3::v2::{ChapterFrame, Frame},
+	mpeg::MpegFile,
+	prelude::*,
+};
 
 use crate::{
 	audio::{AudioLocation, AudioTimelineBuilder},
@@ -32,7 +38,7 @@ impl Parser for Mp3Parser {
 	}
 }
 
-fn document_metadata(tagged_file: &lofty::file::TaggedFile, file_path: &str) -> (String, String) {
+fn document_metadata(tagged_file: &TaggedFile, file_path: &str) -> (String, String) {
 	let fallback_title = extract_title_from_path(file_path);
 	let tag = tagged_file.primary_tag().or_else(|| tagged_file.first_tag());
 	let title = tag
@@ -60,7 +66,7 @@ fn read_id3v2_chapters(file_path: &str) -> Vec<RawChapter> {
 		.collect()
 }
 
-fn chapter_title(chapter: &lofty::id3::v2::ChapterFrame<'_>) -> String {
+fn chapter_title(chapter: &ChapterFrame<'_>) -> String {
 	chapter
 		.children
 		.iter()

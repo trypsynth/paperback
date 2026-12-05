@@ -1,6 +1,8 @@
 //! What any Qt help file Qt made should read as: a title and contents, every picture there, and every link Paperback leaves unresolved one that Qt Assistant can't follow either.
-
-use std::collections::{HashMap, HashSet};
+use std::{
+	collections::{HashMap, HashSet},
+	iter,
+};
 
 use paperback_core::{
 	document::{DocPos, Document, Marker, MarkerType, ParseSettings, TocItem},
@@ -43,7 +45,7 @@ fn query_name(connection: &Connection, query: &str) -> String {
 }
 
 fn flatten(items: &[TocItem]) -> Vec<&TocItem> {
-	items.iter().flat_map(|item| std::iter::once(item).chain(flatten(&item.children))).collect()
+	items.iter().flat_map(|item| iter::once(item).chain(flatten(&item.children))).collect()
 }
 
 /// The page's HTML, from the file rather than the parser, so a check doesn't take the parser's word for what Qt wrote.

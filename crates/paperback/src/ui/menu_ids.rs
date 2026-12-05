@@ -1,10 +1,14 @@
+use paperback_core::{config::ActionId, document::PageLayout};
 use wx_utils::seq_ids;
-use wxdragon::id::{ID_ABOUT, ID_EXIT, ID_HIGHEST};
+use wxdragon::{
+	ffi::{WXD_ID_COPY, WXD_ID_PREFERENCES, WXD_ID_SELECTALL},
+	id::{ID_ABOUT, ID_EXIT, ID_HIGHEST},
+};
 
 pub const EXIT: i32 = ID_EXIT;
 pub const ABOUT: i32 = ID_ABOUT;
 #[allow(clippy::cast_possible_truncation)]
-pub const PREFERENCES: i32 = wxdragon::ffi::WXD_ID_PREFERENCES as i32;
+pub const PREFERENCES: i32 = WXD_ID_PREFERENCES as i32;
 
 // Real stock ids so wxWidgets binds each to its native macOS selector with a nil target, routing it through the responder chain to the focused control (and letting AppKit add Emoji & Symbols and Dictation).
 #[cfg(target_os = "macos")]
@@ -21,9 +25,9 @@ mod edit_ids {
 }
 
 #[allow(clippy::cast_possible_truncation)]
-pub const COPY: i32 = wxdragon::ffi::WXD_ID_COPY as i32;
+pub const COPY: i32 = WXD_ID_COPY as i32;
 #[allow(clippy::cast_possible_truncation)]
-pub const SELECT_ALL: i32 = wxdragon::ffi::WXD_ID_SELECTALL as i32;
+pub const SELECT_ALL: i32 = WXD_ID_SELECTALL as i32;
 
 // Above wxWidgets' stock ids, which run from 5000 to 5999. One of ours landing on a stock id takes on its meaning: on macOS wxID_CUT, wxID_COPY, wxID_PASTE and wxID_CLEAR are bound to the native cut:, copy:, paste: and delete: actions instead of to our handler.
 const BASE: i32 = ID_HIGHEST + 1;
@@ -108,7 +112,7 @@ pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 pub const MY_SCRIBE_DOCUMENTS: i32 = BASE + 521;
 
 /// The View menu's page layout items and what each gives the open document, `None` following the app's own.
-pub const PAGE_LAYOUTS: [(i32, Option<paperback_core::document::PageLayout>); 4] = {
+pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 4] = {
 	use paperback_core::document::PageLayout;
 	[
 		(PAGE_LAYOUT_SHARED, None),
@@ -118,7 +122,7 @@ pub const PAGE_LAYOUTS: [(i32, Option<paperback_core::document::PageLayout>); 4]
 	]
 };
 
-pub const fn action_to_menu_id(action: paperback_core::config::ActionId) -> i32 {
+pub const fn action_to_menu_id(action: ActionId) -> i32 {
 	use paperback_core::config::ActionId;
 	match action {
 		ActionId::Open => OPEN,

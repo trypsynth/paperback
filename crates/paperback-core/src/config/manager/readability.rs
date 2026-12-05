@@ -1,3 +1,5 @@
+use toml::Value;
+
 use super::ConfigManager;
 use crate::config::settings::ReadabilityFont;
 
@@ -19,7 +21,7 @@ impl ConfigManager {
 				.app
 				.extra
 				.get("font_encoding")
-				.and_then(toml::Value::as_integer)
+				.and_then(Value::as_integer)
 				.and_then(|i| i32::try_from(i).ok())
 				.unwrap_or(0),
 		}
@@ -38,7 +40,7 @@ impl ConfigManager {
 			data.app.font_underlined = font.underlined;
 			data.app.font_strikethrough = font.strikethrough;
 			data.app.font_color = i64::from(font.color);
-			data.app.extra.insert("font_encoding".to_string(), toml::Value::Integer(i64::from(font.encoding)));
+			data.app.extra.insert("font_encoding".to_string(), Value::Integer(i64::from(font.encoding)));
 		}
 		self.dirty.set(true);
 	}

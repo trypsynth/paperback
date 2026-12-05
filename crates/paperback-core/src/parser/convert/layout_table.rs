@@ -1,6 +1,8 @@
 //! Whether a `<table>` lays out a page rather than holding data. Old sites put the whole page in a table, the site menu in one cell and the text in another, and read as a data table that's one line with no headings, as #1310 found. A layout table is read as the blocks in its cells instead, as browsers and screen readers read one.
 //!
 //! The signs are the ones screen readers go by. NVDA, for one, takes a table for data when it has a caption, header cells, head or foot rows, column groups, a `summary`, or cells naming their headers. Paperback stays a step more careful, since a table that is read as text loses its table view: without those signs a table is data unless it shows it is layout, by a role saying so, a table or a heading, quotation or form in a cell, or a single row or column. A list in a cell is no sign: data tables hold them, such as a changelog's list of fixes for each version.
+use ego_tree::NodeRef;
+use roxmltree::Node;
 
 /// What the check needs of an element, from either document tree the converters read.
 pub(crate) trait TableElement: Copy {
@@ -62,7 +64,7 @@ impl TableElement for ego_tree::NodeRef<'_, scraper::Node> {
 	}
 
 	fn children(self) -> Vec<Self> {
-		ego_tree::NodeRef::children(&self).collect()
+		NodeRef::children(&self).collect()
 	}
 }
 
@@ -76,7 +78,7 @@ impl TableElement for roxmltree::Node<'_, '_> {
 	}
 
 	fn children(self) -> Vec<Self> {
-		roxmltree::Node::children(&self).collect()
+		Node::children(&self).collect()
 	}
 }
 

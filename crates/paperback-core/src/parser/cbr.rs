@@ -28,7 +28,13 @@ impl Parser for CbrParser {
 
 #[cfg(test)]
 mod tests {
-	use std::{fs, io::Write};
+	use std::{
+		fs,
+		io::{Cursor, Write},
+	};
+
+	use rars::{ArchiveVersion, Builder};
+	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
 	use crate::{document::MarkerType, util::test_support::TempDir};
@@ -53,9 +59,9 @@ mod tests {
 	#[test]
 	fn a_cbr_that_is_really_a_zip_reads_as_one() {
 		let dir = TempDir::new("cbr-zip");
-		let mut zip = zip::ZipWriter::new(std::io::Cursor::new(Vec::new()));
+		let mut zip = ZipWriter::new(Cursor::new(Vec::new()));
 		for name in ["001.png", "002.png"] {
-			zip.start_file(name, zip::write::SimpleFileOptions::default()).expect("start");
+			zip.start_file(name, SimpleFileOptions::default()).expect("start");
 			zip.write_all(&PIXEL).expect("write");
 		}
 		let bytes = zip.finish().expect("finish").into_inner();
@@ -67,7 +73,7 @@ mod tests {
 	#[test]
 	fn a_real_rar_reads_from_its_copy() {
 		let dir = TempDir::new("cbr-rar");
-		let mut builder = rars::Builder::new(rars::ArchiveVersion::Rar50);
+		let mut builder = Builder::new(ArchiveVersion::Rar50);
 		for name in ["001.png", "002.png"] {
 			builder.add_bytes(name.as_bytes().to_vec(), PIXEL.to_vec(), None, None).expect("add a page");
 		}

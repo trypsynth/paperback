@@ -1,6 +1,7 @@
 //! Workers are given page numbers, not offsets: applying one page's text moves every offset after it, so the UI thread re-resolves each placeholder as it applies it.
-
 use std::{
+	collections::BTreeMap,
+	mem,
 	path::{Path, PathBuf},
 	sync::{
 		Arc,
@@ -14,6 +15,7 @@ use paperback_core::{
 	config::ConfigManager,
 	document::DocPos,
 	ocr::{RecognizedLine, default_workers, load_pages, page_text, recognize_pages, save_pages, saved_pages_file},
+	scan::archive,
 	session::DocumentSession,
 };
 use patois::{nt, t};
@@ -22,6 +24,7 @@ use super::{DocumentManager, DocumentTab};
 use crate::{
 	ocr::{self, OcrError},
 	ui::{
+		app,
 		navigation::{announce, announce_for_command, announce_waiting_for_command},
 		text_render::reload_window_around,
 	},
@@ -46,8 +49,7 @@ pub(super) struct OcrJob {
 pub(super) fn joins_lines(file_path: &Path) -> bool {
 	let extension = file_path.extension();
 	extension.is_some_and(|extension| extension.eq_ignore_ascii_case("pdf"))
-		|| (extension.is_some_and(|extension| extension.eq_ignore_ascii_case("cbz"))
-			&& paperback_core::scan::archive::is_scan(file_path))
+		|| (extension.is_some_and(|extension| extension.eq_ignore_ascii_case("cbz")) && archive::is_scan(file_path))
 }
 
 /// The renderer hands anything but PDFs and comics to the PDF engine, so "Include text pages" on an EPUB would otherwise start a job it can't open.
@@ -75,9 +77,8 @@ pub(super) fn restore_saved_pages(session: &mut DocumentSession, saved: &Path, j
 /// A scan carries its own text, beside each page's image; anything recognized since (Recognize Current Page, Batch OCR) is in the saved-pages store and read over it.
 pub(super) fn restore_recognized(session: &mut DocumentSession, local_path: &Path, join: bool) {
 	let saved = saved_pages_of(local_path);
-	if is_cbz(local_path) && paperback_core::scan::archive::is_scan(local_path) {
-		let mut pages: std::collections::BTreeMap<i32, Vec<RecognizedLine>> =
-			paperback_core::scan::archive::recognized_pages(local_path).into_iter().collect();
+	if is_cbz(local_path) && archive::is_scan(local_path) {
+		let mut pages: BTreeMap<i32, Vec<RecognizedLine>> = archive::recognized_pages(local_path).into_iter().collect();
 		pages.extend(load_pages(&saved));
 		apply_saved(session, pages.into_iter().collect(), join, local_path);
 	} else {
@@ -407,7 +408,7 @@ fn run_ocr(
 			done += 1;
 			pending.push((page, result));
 			if done != total && last_update.elapsed() >= BATCH_OCR_UPDATE_EVERY {
-				post_apply(id, file_path, std::mem::take(&mut pending));
+				post_apply(id, file_path, mem::take(&mut pending));
 				if batch {
 					post_progress(id, done, total);
 				}
@@ -445,28 +446,36 @@ fn post_finish(id: u64, file_path: &Path, canceled: bool) {
 
 /// Calls land in order, which lets a flush rely on the previous flush having already moved the offsets it resolves.
 fn run_on_ui_thread(action: impl FnOnce(&mut DocumentManager) + Send + 'static) {
-	crate::ui::app::when_unlocked(move |window| action(&mut window.document_manager().lock().unwrap()));
+	app::when_unlocked(move |window| action(&mut window.document_manager().lock().unwrap()));
 }
 
 #[cfg(test)]
 mod tests {
-	use std::io::{Cursor, Write as _};
+	use std::{
+		env,
+		fs::{self, File},
+		io::{Cursor, Write as _},
+		path::Path,
+		process,
+	};
 
+	use image::{ImageFormat, RgbaImage};
 	use paperback_core::{
 		document::ParseSettings,
 		ocr::{RecognizedLine, RecognizedWord, save_pages},
 		session::DocumentSession,
 	};
+	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::{index_running_job, restore_saved_pages};
 
-	fn comic(dir: &std::path::Path, pages: usize) -> String {
+	fn comic(dir: &Path, pages: usize) -> String {
 		let mut png = Vec::new();
-		image::RgbaImage::new(4, 4).write_to(&mut Cursor::new(&mut png), image::ImageFormat::Png).unwrap();
+		RgbaImage::new(4, 4).write_to(&mut Cursor::new(&mut png), ImageFormat::Png).unwrap();
 		let path = dir.join("comic.cbz");
-		let mut zip = zip::ZipWriter::new(std::fs::File::create(&path).unwrap());
+		let mut zip = ZipWriter::new(File::create(&path).unwrap());
 		for page in 1..=pages {
-			zip.start_file(format!("{page:03}.png"), zip::write::SimpleFileOptions::default()).unwrap();
+			zip.start_file(format!("{page:03}.png"), SimpleFileOptions::default()).unwrap();
 			zip.write_all(&png).unwrap();
 		}
 		zip.finish().unwrap();
@@ -475,9 +484,9 @@ mod tests {
 
 	#[test]
 	fn a_kept_page_comes_back_in_place_of_its_placeholder() {
-		let dir = std::env::temp_dir().join(format!("paperback-restore-saved-{}", std::process::id()));
-		let _ = std::fs::remove_dir_all(&dir);
-		std::fs::create_dir_all(&dir).unwrap();
+		let dir = env::temp_dir().join(format!("paperback-restore-saved-{}", process::id()));
+		let _ = fs::remove_dir_all(&dir);
+		fs::create_dir_all(&dir).unwrap();
 		let path = comic(&dir, 2);
 		let mut session = DocumentSession::new(&path, "", "", ParseSettings::default()).unwrap();
 		assert_eq!(session.image_only_pages().len(), 2);

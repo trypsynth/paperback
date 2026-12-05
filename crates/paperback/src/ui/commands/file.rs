@@ -1,11 +1,10 @@
 //! Recent-document ids and the All Documents dialog stay in `main_window/menu_file.rs`: they are a generated id range, not a fixed `ActionId`.
-
 use std::path::Path;
 
 use paperback_core::parser::{build_file_filter_string, is_remote_url};
 use patois::t;
 use wx_utils::show_error;
-use wxdragon::{clipboard::Clipboard, prelude::*};
+use wxdragon::{app, clipboard::Clipboard, prelude::*};
 
 use super::Ctx;
 use crate::{
@@ -19,6 +18,7 @@ use crate::{
 		},
 		menu,
 		navigation::announce_for_command,
+		scan_session,
 	},
 };
 
@@ -80,11 +80,11 @@ pub fn open_from_url(ctx: &Ctx) {
 }
 
 pub fn scan_document(ctx: &Ctx) {
-	crate::ui::scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label);
+	scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label);
 }
 
 pub fn save_scan_as(ctx: &Ctx) {
-	crate::ui::scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region_label, ctx.from_keyboard);
+	scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region_label, ctx.from_keyboard);
 }
 
 pub fn close(ctx: &Ctx) {
@@ -193,11 +193,11 @@ pub fn clear_recent_documents(ctx: &Ctx) {
 // Forced, so macOS quits rather than hiding the window, and the close handler saves geometry, the active tab and positions.
 pub fn exit(ctx: &Ctx) {
 	// A forced close skips the close handler's question about a scan still running, so it's asked here, as the tray's Exit does.
-	if !crate::ui::scan_session::confirm_quit(ctx.frame) {
+	if !scan_session::confirm_quit(ctx.frame) {
 		return;
 	}
 	ctx.frame.close(true);
-	if let Some(app) = wxdragon::app::get_app_instance() {
+	if let Some(app) = app::get_app_instance() {
 		app.exit_main_loop();
 	}
 }

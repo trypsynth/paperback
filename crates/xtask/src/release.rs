@@ -1,7 +1,11 @@
-use std::error::Error;
+#[cfg(target_os = "macos")]
+use std::process::Command;
+use std::{error::Error, path::Path};
 
 #[cfg(not(target_os = "macos"))]
 use shipfitter::package::cargo_build_release;
+#[cfg(not(target_os = "macos"))]
+use shipfitter::package::{self, Zip};
 
 use crate::workspace::project_root;
 
@@ -23,7 +27,7 @@ pub fn release() -> Result<(), Box<dyn Error>> {
 		println!("Packaging binary...");
 		if cfg!(windows) {
 			build_zip_package(&target_dir, &exe_path, &pb_exe_path)?;
-			shipfitter::package::inno_setup(&target_dir.join("paperback.iss"))?;
+			package::inno_setup(&target_dir.join("paperback.iss"))?;
 		} else {
 			build_linux_packages(&target_dir, &exe_path, &pb_exe_path)?;
 		}
@@ -33,7 +37,7 @@ pub fn release() -> Result<(), Box<dyn Error>> {
 
 /// Universal, so Intel Macs get the single `paperback.dmg` the updater and website look for.
 #[cfg(target_os = "macos")]
-fn build_mac_dmg(root: &std::path::Path) -> Result<(), Box<dyn Error>> {
+fn build_mac_dmg(root: &Path) -> Result<(), Box<dyn Error>> {
 	use std::{env, fs, process::Command};
 
 	use shipfitter::macos::{dmg, sign};
@@ -73,18 +77,14 @@ fn build_mac_dmg(root: &std::path::Path) -> Result<(), Box<dyn Error>> {
 }
 
 #[cfg(target_os = "macos")]
-fn run(command: &mut std::process::Command) -> Result<(), Box<dyn Error>> {
+fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {
 	if command.status()?.success() { Ok(()) } else { Err(format!("{command:?} failed").into()) }
 }
 
 #[cfg(not(target_os = "macos"))]
-fn build_zip_package(
-	target_dir: &std::path::Path,
-	exe_path: &std::path::Path,
-	pb_exe_path: &std::path::Path,
-) -> Result<(), Box<dyn Error>> {
+fn build_zip_package(target_dir: &Path, exe_path: &Path, pb_exe_path: &Path) -> Result<(), Box<dyn Error>> {
 	let package_path = target_dir.join("paperback.zip");
-	let mut zip = shipfitter::package::Zip::create(&package_path)?;
+	let mut zip = Zip::create(&package_path)?;
 	zip.file(exe_path, "paperback.exe")?;
 	if pb_exe_path.exists() {
 		zip.file(pb_exe_path, "pb.exe")?;
@@ -97,11 +97,7 @@ fn build_zip_package(
 }
 
 #[cfg(not(target_os = "macos"))]
-fn build_linux_packages(
-	target_dir: &std::path::Path,
-	exe_path: &std::path::Path,
-	pb_exe_path: &std::path::Path,
-) -> Result<(), Box<dyn Error>> {
+fn build_linux_packages(target_dir: &Path, exe_path: &Path, pb_exe_path: &Path) -> Result<(), Box<dyn Error>> {
 	use shipfitter::package::{AppImage, TarGz};
 
 	let mut binaries = vec![exe_path];

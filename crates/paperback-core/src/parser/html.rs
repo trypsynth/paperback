@@ -87,13 +87,15 @@ fn content_images(html: &str, file_path: &str) -> HashSet<String> {
 mod tests {
 	use std::io::Cursor;
 
+	use image::{DynamicImage, ImageFormat};
+
 	use super::*;
 	use crate::{document::MarkerType, util::test_support::TempDir};
 
 	fn png(width: u32, height: u32) -> Vec<u8> {
 		let mut bytes = Vec::new();
-		image::DynamicImage::new_luma8(width, height)
-			.write_to(&mut Cursor::new(&mut bytes), image::ImageFormat::Png)
+		DynamicImage::new_luma8(width, height)
+			.write_to(&mut Cursor::new(&mut bytes), ImageFormat::Png)
 			.expect("encode a png");
 		bytes
 	}

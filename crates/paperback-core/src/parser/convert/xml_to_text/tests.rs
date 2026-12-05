@@ -1,7 +1,10 @@
 use rstest::rstest;
 
 use super::*;
-use crate::document::{DocLen, MarkerType};
+use crate::{
+	document::{DocLen, MarkerType},
+	types::FormatInfo,
+};
 
 #[test]
 fn test_link_collection() {
@@ -384,7 +387,7 @@ fn converted_body(body: &str) -> XmlToText {
 	converter
 }
 
-fn span_text(text: &str, span: &crate::types::FormatInfo) -> String {
+fn span_text(text: &str, span: &FormatInfo) -> String {
 	text.chars().skip(span.offset.get()).take(span.length.get()).collect()
 }
 
@@ -447,10 +450,7 @@ fn wrappers_cover_their_text_and_stay_inside_it() {
 	assert_eq!(
 		span_text(
 			converter.get_text(),
-			&crate::types::FormatInfo {
-				offset: converter.get_blocks()[0].offset,
-				length: converter.get_blocks()[0].length
-			}
+			&FormatInfo { offset: converter.get_blocks()[0].offset, length: converter.get_blocks()[0].length }
 		),
 		"one\ntwo"
 	);

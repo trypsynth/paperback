@@ -15,6 +15,7 @@ use std::{
 use anyhow::{Context, Result};
 use paperback_core::{
 	audio::{AudioLocation, AudioTimeline, TimelinePoint},
+	config::ConfigManager,
 	document::DocPos,
 	util::zip::extract_zip_entry_to_file_with_password,
 };
@@ -33,7 +34,7 @@ const SPEED_STEP: f32 = 0.1;
 /// One speed for every recording, under the key the mobile apps use too.
 pub const SPEED_KEY: &str = "audio_speed";
 
-pub fn saved_speed(config: &paperback_core::config::ConfigManager) -> f32 {
+pub fn saved_speed(config: &ConfigManager) -> f32 {
 	config.get_app_string(SPEED_KEY, "1").parse().unwrap_or(1.0)
 }
 
@@ -482,6 +483,7 @@ fn cache_file_name(archive: &str, entry: &str) -> String {
 mod tests {
 	use std::{
 		io::{Cursor, Write},
+		sync::OnceLock,
 		thread::sleep,
 		time::Instant,
 	};
@@ -493,7 +495,7 @@ mod tests {
 
 	/// Asked once, because on Windows with no sound hardware (every CI runner) opening a device again after a failure crashes the test process.
 	fn has_audio_device() -> bool {
-		static AVAILABLE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+		static AVAILABLE: OnceLock<bool> = OnceLock::new();
 		*AVAILABLE.get_or_init(|| shared_device().is_ok())
 	}
 

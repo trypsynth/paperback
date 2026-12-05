@@ -3,7 +3,6 @@
 //! `cargo test --release -p paperback-core --test qch -- --ignored`
 //!
 //! Downloads are kept in Cargo's test temporary directory under `qch-latest`, and are fetched again only when a newer release, or a changed archive, comes out.
-
 use std::{
 	collections::HashMap,
 	fmt::Write as _,
@@ -11,12 +10,17 @@ use std::{
 	io::{Cursor, Read},
 	path::{Path, PathBuf},
 	sync::Arc,
+	thread,
 	time::Duration,
 };
 
-use rayon::prelude::*;
+use lzma_rust2::XzReader;
+use rayon::{ThreadPoolBuilder, prelude::*};
+use roxmltree::Document;
+use rustls::crypto::aws_lc_rs;
 use sha1::{Digest, Sha1};
-use ureq::{Agent, tls::TlsConfig};
+use tar::Archive;
+use ureq::{Agent, Error, tls::TlsConfig};
 
 use super::check::{Book, read_book, split_qthelp};
 
@@ -35,9 +39,7 @@ fn agent() -> Agent {
 		.timeout_connect(Some(Duration::from_secs(30)))
 		.timeout_global(Some(Duration::from_mins(10)))
 		.tls_config(
-			TlsConfig::builder()
-				.unversioned_rustls_crypto_provider(Arc::new(rustls::crypto::aws_lc_rs::default_provider()))
-				.build(),
+			TlsConfig::builder().unversioned_rustls_crypto_provider(Arc::new(aws_lc_rs::default_provider())).build(),
 		)
 		.build()
 		.into()
@@ -53,11 +55,11 @@ fn get(agent: &Agent, url: &str) -> Vec<u8> {
 			.and_then(|mut response| response.body_mut().with_config().limit(1 << 30).read_to_vec());
 		match result {
 			Ok(bytes) => return bytes,
-			Err(err @ ureq::Error::StatusCode(_)) => panic!("{url}: {err}"),
+			Err(err @ Error::StatusCode(_)) => panic!("{url}: {err}"),
 			Err(err) if attempt == ATTEMPTS => panic!("{url}: {err}, after {ATTEMPTS} attempts"),
 			Err(err) => {
 				println!("{url}: {err}; trying again");
-				std::thread::sleep(Duration::from_secs(2 * attempt));
+				thread::sleep(Duration::from_secs(2 * attempt));
 				attempt += 1;
 			}
 		}
@@ -111,7 +113,7 @@ struct QtDocumentation {
 /// The documentation package of a release, `qt.qt6.6121.doc`, which is the set Qt Assistant installs; modules under the GPL come in packages of their own.
 fn find_documentation(agent: &Agent, folder: &str, major: u32, digits: &str) -> Option<QtDocumentation> {
 	let updates = get_text(agent, &format!("{QT_REPOSITORY}{folder}/Updates.xml"));
-	let xml = roxmltree::Document::parse(&updates).unwrap_or_else(|err| panic!("{folder}/Updates.xml: {err}"));
+	let xml = Document::parse(&updates).unwrap_or_else(|err| panic!("{folder}/Updates.xml: {err}"));
 	let package_name = format!("qt.qt{major}.{digits}.doc");
 	let package = xml.root_element().children().find(|node| {
 		node.has_tag_name("PackageUpdate")
@@ -182,7 +184,7 @@ fn download_qt_archive(agent: &Agent, docs: &QtDocumentation, archive: &str, dir
 	}
 	let bytes = get(agent, &url);
 	assert_eq!(sha1_hex(&bytes), expected, "{url} doesn't match its published SHA-1");
-	let mut tar = tar::Archive::new(lzma_rust2::XzReader::new(Cursor::new(bytes), true));
+	let mut tar = Archive::new(XzReader::new(Cursor::new(bytes), true));
 	for entry in tar.entries().unwrap_or_else(|err| panic!("{url}: {err}")) {
 		let mut entry = entry.unwrap_or_else(|err| panic!("{url}: {err}"));
 		let path = entry.path().unwrap().into_owned();
@@ -216,7 +218,7 @@ fn latest_qt_and_cmake_documentation() {
 	let qt_dir = cache_dir(&format!("qt-{}", docs.version));
 	println!("Qt {}: {} archives from {}", docs.version, docs.archives.len(), docs.package_url);
 	// A few at a time, to be polite to Qt's mirrors.
-	rayon::ThreadPoolBuilder::new()
+	ThreadPoolBuilder::new()
 		.num_threads(4)
 		.build()
 		.unwrap()

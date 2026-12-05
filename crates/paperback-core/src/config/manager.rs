@@ -166,11 +166,13 @@ fn sibling(path: &Path, suffix: &str) -> PathBuf {
 
 #[cfg(test)]
 mod tests {
+	use std::{env, process};
+
 	use super::*;
 
 	#[test]
 	fn an_unparseable_config_is_kept_aside_not_overwritten() {
-		let dir = std::env::temp_dir().join(format!("paperback-config-aside-{}", std::process::id()));
+		let dir = env::temp_dir().join(format!("paperback-config-aside-{}", process::id()));
 		let _ = fs::remove_dir_all(&dir);
 		fs::create_dir_all(&dir).unwrap();
 		let path = dir.join("paperback.toml");

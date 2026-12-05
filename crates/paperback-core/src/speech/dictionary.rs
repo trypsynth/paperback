@@ -210,6 +210,8 @@ fn nvda_template(replacement: &str) -> String {
 
 #[cfg(test)]
 mod tests {
+	use std::slice;
+
 	use super::*;
 
 	fn voice(id: &str, language: &str) -> Voice {
@@ -278,7 +280,7 @@ mod tests {
 		let petteri = voice("petteri", "fi-FI");
 		assert_eq!(apply_rules(&[finnish], "a", Some(&petteri)).0, "b");
 		let only_petteri = SpeechRule { voice_filter: VoiceFilter::Voices(vec!["petteri".into()]), ..word("a", "c") };
-		assert_eq!(apply_rules(std::slice::from_ref(&only_petteri), "a", Some(&petteri)).0, "c");
+		assert_eq!(apply_rules(slice::from_ref(&only_petteri), "a", Some(&petteri)).0, "c");
 		assert_eq!(apply_rules(&[only_petteri], "a", Some(&voice("anna", "fi-FI"))).0, "a");
 	}
 

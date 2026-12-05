@@ -9,6 +9,7 @@ use std::{
 use homeport::Homeport;
 use logkeeper::Level;
 use paperback_core::config::ConfigManager;
+use toml::Value;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum UpdateChannel {
@@ -65,7 +66,7 @@ pub fn set_log_level(config: &ConfigManager, level: Level) {
 pub fn log_level_from_disk() -> Level {
 	let text = fs::read_to_string(config_toml_path()).unwrap_or_default();
 	let table = text.parse::<toml::Table>().unwrap_or_default();
-	let level = table.get("app").and_then(|app| app.get("log_level")).and_then(toml::Value::as_str);
+	let level = table.get("app").and_then(|app| app.get("log_level")).and_then(Value::as_str);
 	level.map_or(DEFAULT_LOG_LEVEL, parse_log_level)
 }
 

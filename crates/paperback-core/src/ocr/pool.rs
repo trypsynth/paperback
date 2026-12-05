@@ -1,7 +1,7 @@
 //! Pages are handed back in page order however they finish, because the app refreshes the reader and counts progress assuming ascending order.
-
 use std::{
 	collections::HashMap,
+	num::NonZeroUsize,
 	sync::{
 		Mutex,
 		atomic::{AtomicBool, AtomicUsize, Ordering},
@@ -18,7 +18,7 @@ const MAX_WORKERS: usize = 4;
 /// One core is left free so the UI and the screen reader stay responsive while the pages are read.
 #[must_use]
 pub fn default_workers() -> usize {
-	thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get).saturating_sub(1).clamp(1, MAX_WORKERS)
+	thread::available_parallelism().map_or(1, NonZeroUsize::get).saturating_sub(1).clamp(1, MAX_WORKERS)
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -120,15 +120,16 @@ fn collect<T, E>(
 mod tests {
 	use std::{env, fs, io::Write as _, sync::atomic::AtomicUsize, time::Duration};
 
+	use image::{ExtendedColorType, ImageEncoder, codecs::png::PngEncoder};
 	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
 
 	fn png(width: u32, height: u32) -> Vec<u8> {
 		let mut buffer = Vec::new();
-		let encoder = image::codecs::png::PngEncoder::new(&mut buffer);
+		let encoder = PngEncoder::new(&mut buffer);
 		let pixels = vec![255u8; (width * height) as usize];
-		image::ImageEncoder::write_image(encoder, &pixels, width, height, image::ExtendedColorType::L8).unwrap();
+		ImageEncoder::write_image(encoder, &pixels, width, height, ExtendedColorType::L8).unwrap();
 		buffer
 	}
 

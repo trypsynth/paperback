@@ -1,3 +1,5 @@
+#[cfg(test)]
+use std::io::Cursor;
 use std::{
 	collections::{BTreeMap, HashMap},
 	io::{Read, Seek},
@@ -160,14 +162,14 @@ impl<R: Read + Seek> Package<R> {
 }
 
 #[cfg(test)]
-impl Package<std::io::Cursor<Vec<u8>>> {
+impl Package<Cursor<Vec<u8>>> {
 	pub fn from_parts(parts: &[(&str, &str)]) -> Self {
 		let parts: Vec<(&str, &[u8])> = parts.iter().map(|(name, text)| (*name, text.as_bytes())).collect();
 		Self::from_bytes(&parts)
 	}
 
 	pub fn from_bytes(parts: &[(&str, &[u8])]) -> Self {
-		Self::new(ZipArchive::new(std::io::Cursor::new(zip_bytes(parts))).expect("open zip"))
+		Self::new(ZipArchive::new(Cursor::new(zip_bytes(parts))).expect("open zip"))
 	}
 }
 
@@ -188,6 +190,8 @@ pub(super) fn zip_bytes(parts: &[(&str, &[u8])]) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
+	use std::io::Cursor;
+
 	use super::*;
 
 	const ROOT_RELS: &str = r#"<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
@@ -296,10 +300,10 @@ mod tests {
 	#[test]
 	fn a_package_opened_again_from_its_directory_shares_it() {
 		let bytes = zip_bytes(&[("Doc.fdoc/[0].piece", b"one "), ("Doc.fdoc/[1].last.piece", b"two")]);
-		let package = Package::new(ZipArchive::new(std::io::Cursor::new(bytes.clone())).expect("open zip"));
+		let package = Package::new(ZipArchive::new(Cursor::new(bytes.clone())).expect("open zip"));
 		let directory = package.directory();
 		// SAFETY: both readers read the same bytes.
-		let mut again = unsafe { Package::with_directory(std::io::Cursor::new(bytes), &directory) };
+		let mut again = unsafe { Package::with_directory(Cursor::new(bytes), &directory) };
 		assert_eq!(again.read_text("doc.fdoc").expect("read"), "one two");
 		assert!(Arc::ptr_eq(&again.directory().parts, &directory.parts));
 	}

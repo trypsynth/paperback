@@ -1,11 +1,12 @@
 //! Windows shells don't expand `*.pdf` as Unix shells do, so pb expands it itself and one command line works everywhere.
-
 use std::{
 	collections::HashSet,
 	path::{Component, Path, PathBuf},
+	str,
 };
 
 use anyhow::{Result, bail};
+use glob::MatchOptions;
 use paperback_core::parser::is_remote_url;
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -119,7 +120,7 @@ pub fn read_list(
 
 fn decode_line(line: &[u8], fallback: &impl Fn(&[u8]) -> Option<String>) -> Option<String> {
 	let line = line.strip_suffix(b"\r").unwrap_or(line);
-	std::str::from_utf8(line).map(str::to_string).ok().or_else(|| fallback(line))
+	str::from_utf8(line).map(str::to_string).ok().or_else(|| fallback(line))
 }
 
 fn utf16(bytes: &[u8]) -> Option<String> {
@@ -148,7 +149,7 @@ fn expand(pattern: &Path) -> (Vec<PathBuf>, bool) {
 		case_sensitive: !cfg!(windows),
 		// So `*.pdf` is the PDFs beside the reader, not every PDF below.
 		require_literal_separator: true,
-		..glob::MatchOptions::default()
+		..MatchOptions::default()
 	};
 	// The caller reports an unreadable pattern by name, as one that matched nothing.
 	let Ok(matches) = glob::glob_with(&escaped(pattern), options) else { return (Vec::new(), false) };
@@ -198,7 +199,10 @@ pub fn same_file(path: &Path) -> PathBuf {
 
 #[cfg(test)]
 mod tests {
-	use std::{env, fs, process, sync::atomic::AtomicU64};
+	use std::{
+		env, fs, process,
+		sync::{atomic, atomic::AtomicU64},
+	};
 
 	use super::*;
 
@@ -210,7 +214,7 @@ mod tests {
 	impl TempDir {
 		fn new(label: &str) -> Self {
 			static COUNTER: AtomicU64 = AtomicU64::new(0);
-			let unique = COUNTER.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+			let unique = COUNTER.fetch_add(1, atomic::Ordering::Relaxed);
 			let path = env::temp_dir().join(format!("pb_inputs_test_{label}_{}_{unique}", process::id()));
 			fs::create_dir_all(&path).expect("create the temp dir");
 			Self { path }

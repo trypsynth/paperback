@@ -2,6 +2,7 @@
 use paperback_core::config::KeyChord;
 use paperback_core::config::{ActionId, ConfigManager, ShortcutCategory};
 use patois::t;
+use wx_utils::shortcuts;
 use wxdragon::prelude::*;
 
 use crate::ui::commands::{self, Enable};
@@ -110,7 +111,7 @@ pub fn shortcut_for_key(
 		if u8::try_from(key).is_ok_and(|key| key.is_ascii_alphanumeric()) {
 			return None;
 		}
-		let us = wx_utils::shortcuts::us_punctuation_at(raw_key_flags?)?;
+		let us = shortcuts::us_punctuation_at(raw_key_flags?)?;
 		config.find_shortcut_action(i32::from(us as u8), ctrl, alt, shift)
 	})
 }

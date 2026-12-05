@@ -2,7 +2,7 @@ use std::{env, error::Error, fs, path::Path};
 
 use patois_translate::{App, Options, Project};
 
-use crate::workspace::project_root;
+use crate::{pot, workspace::project_root};
 
 /// Locales listed in `po/human-maintained-locales.txt` are skipped (#638).
 pub fn translate() -> Result<(), Box<dyn Error>> {
@@ -23,7 +23,7 @@ pub fn translate() -> Result<(), Box<dyn Error>> {
 	let pot_path = root.join("po/paperback.pot");
 	// gen_pot() always writes a fresh POT-Creation-Date, which alone would leave every run with a modified pot, and a dry run must touch nothing.
 	let original_pot = fs::read_to_string(&pot_path).ok();
-	crate::pot::gen_pot()?;
+	pot::gen_pot()?;
 	if let Some(original) = &original_pot {
 		let regenerated = fs::read_to_string(&pot_path)?;
 		if options.dry_run || without_creation_date(original) == without_creation_date(&regenerated) {

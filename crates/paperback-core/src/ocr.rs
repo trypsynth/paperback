@@ -1,4 +1,4 @@
-use std::{fs::File, io::BufReader, path::Path};
+use std::{fs::File, io, io::BufReader, path::Path};
 
 use anyhow::{Context, Result};
 use zip::ZipArchive;
@@ -97,7 +97,7 @@ impl PageRenderer {
 				let name = pages.get(index).ok_or_else(|| anyhow::anyhow!("page {page_index} is out of range"))?;
 				let mut entry = archive.by_name(name)?;
 				let mut bytes = Vec::new();
-				std::io::copy(&mut entry, &mut bytes)?;
+				io::copy(&mut entry, &mut bytes)?;
 				decode_page(&bytes, max_dimension)
 			}
 		}
@@ -137,15 +137,16 @@ fn pixel_width(width_pt: f64, height_pt: f64, max_dimension: u32) -> i32 {
 mod tests {
 	use std::{env, fs, io::Write as _};
 
+	use image::{ExtendedColorType, ImageEncoder, codecs::png::PngEncoder};
 	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
 
 	fn png(width: u32, height: u32) -> Vec<u8> {
 		let mut buffer = Vec::new();
-		let encoder = image::codecs::png::PngEncoder::new(&mut buffer);
+		let encoder = PngEncoder::new(&mut buffer);
 		let pixels = vec![255u8; (width * height) as usize];
-		image::ImageEncoder::write_image(encoder, &pixels, width, height, image::ExtendedColorType::L8).unwrap();
+		ImageEncoder::write_image(encoder, &pixels, width, height, ExtendedColorType::L8).unwrap();
 		buffer
 	}
 

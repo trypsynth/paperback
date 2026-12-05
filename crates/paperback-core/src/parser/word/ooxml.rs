@@ -2,6 +2,7 @@ use std::{
 	collections::HashMap,
 	fs::{self, File},
 	io::{BufReader, Cursor, Read, Seek},
+	mem,
 };
 
 use anyhow::{Context, Result};
@@ -141,7 +142,7 @@ fn parse_ooxml_from_archive<R: Read + Seek>(
 
 /// After the text rather than at the foot of a page, where they would interrupt it; dropped, as they used to be, the citation numbers led nowhere.
 fn write_notes<R: Read + Seek>(archive: &mut ZipArchive<R>, walk: &mut Walk) {
-	let cited = std::mem::take(&mut walk.annotations.cited);
+	let cited = mem::take(&mut walk.annotations.cited);
 	if cited.is_empty() {
 		return;
 	}
@@ -204,7 +205,7 @@ fn elements_by_id<'a, 'input>(document: &'a XmlDocument<'input>, element: &str) 
 }
 
 fn write_word_comments<R: Read + Seek>(archive: &mut ZipArchive<R>, walk: &mut Walk) {
-	let placed = std::mem::take(&mut walk.annotations.comments);
+	let placed = mem::take(&mut walk.annotations.comments);
 	if placed.is_empty() {
 		return;
 	}

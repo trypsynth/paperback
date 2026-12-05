@@ -1,7 +1,7 @@
 //! Shared by the HTML and XML converters so the two describe pictures alike.
-
 use std::{collections::HashSet, io::Cursor};
 
+use image::ImageReader;
 use scraper::{Html, Selector};
 
 use crate::{t, util::text::collapse_whitespace};
@@ -26,7 +26,7 @@ pub fn empty_alt_sources(markup: &str) -> Vec<String> {
 /// Whether the picture in `bytes` is at least [`CONTENT_IMAGE_SIDE`] on its shortest side, which its header says without decoding it.
 #[must_use]
 pub fn is_content_sized(bytes: &[u8]) -> bool {
-	image::ImageReader::new(Cursor::new(bytes))
+	ImageReader::new(Cursor::new(bytes))
 		.with_guessed_format()
 		.ok()
 		.and_then(|reader| reader.into_dimensions().ok())

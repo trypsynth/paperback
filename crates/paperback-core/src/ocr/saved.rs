@@ -129,7 +129,7 @@ fn read(line: Line) -> RecognizedLine {
 
 #[cfg(test)]
 mod tests {
-	use std::fs;
+	use std::{env, fs, path::PathBuf, process};
 
 	use super::{load_pages, save_pages};
 	use crate::ocr::{RecognizedLine, RecognizedWord};
@@ -141,8 +141,8 @@ mod tests {
 		}
 	}
 
-	fn file(test: &str) -> std::path::PathBuf {
-		let dir = std::env::temp_dir().join(format!("paperback-saved-ocr-{test}-{}", std::process::id()));
+	fn file(test: &str) -> PathBuf {
+		let dir = env::temp_dir().join(format!("paperback-saved-ocr-{test}-{}", process::id()));
 		let _ = fs::remove_dir_all(&dir);
 		dir.join("pages.ocr")
 	}

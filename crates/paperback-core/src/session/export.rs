@@ -5,7 +5,7 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use base64::Engine;
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use zip::ZipArchive;
 
 use super::{
@@ -119,7 +119,7 @@ impl DocumentSession {
 
 	fn document_temp_dir(&self, temp_dir: &str) -> Option<PathBuf> {
 		let digest = compute_document_hash(&self.file_path);
-		let hash = base64::engine::general_purpose::URL_SAFE_NO_PAD.encode(digest);
+		let hash = URL_SAFE_NO_PAD.encode(digest);
 		let doc_temp_dir = Path::new(temp_dir).join(format!("paperback_{hash}"));
 		fs::create_dir_all(&doc_temp_dir).ok()?;
 		Some(doc_temp_dir)

@@ -3,11 +3,10 @@
 //! Three threads per run: the scanner's, which hands over pages as they come; an OCR thread, which checks and reads each page in order and adds it to the archive; and the UI thread, which owns the tab and speaks. The OCR thread posts what it did with `when_unlocked`, so results land in order and the UI thread never waits on a scanner, the OCR engine or the disk. Pages travel from the scanner to the OCR thread through a queue a few pages deep: when OCR falls behind, the scanner waits (pagescan makes the driver wait too), so memory stays bounded however long the feeder run. The document opens after the first page; later re-reads are parsed off the UI thread and only installed on it.
 //!
 //! A run is over only when the OCR thread has finished with every page the scanner handed over. Until then the archive belongs to the run: Save Scan As and closing the tab are refused with a spoken reason, and quitting asks first.
-
 use std::{
 	cell::RefCell,
 	collections::BTreeMap,
-	fs,
+	fs, mem,
 	path::{Path, PathBuf},
 	rc::Rc,
 	sync::{
@@ -19,11 +18,13 @@ use std::{
 	time::{Duration, Instant},
 };
 
+use live_region::Priority;
 use paperback_core::{
 	config::ConfigManager,
 	document::DocPos,
 	ocr::{RecognizedLine, encode_pages, load_pages, save_pages, saved_pages_file},
 	scan::{
+		archive,
 		archive::{ScanArchive, encode_png},
 		check::{TextAmount, Turn},
 	},
@@ -44,11 +45,12 @@ use crate::{
 		remembered::Remembered,
 		scanner::{
 			DynamicImage, ErrorKind, ScanError, ScanEvent, ScanSettings, ScanSummary, Scanner, ScannerInfo, Source,
-			SystemScanner,
+			SystemScanner, TIMEOUT,
 		},
 		store::{self, Recovery},
 	},
 	ui::{
+		app,
 		dialogs::scan::{
 			Buttons, ScanningWindow, SettingsChoice, UnsavedChoice, ask_about_unsaved_scans, choose_save_path,
 			show_scan_settings_dialog,
@@ -116,11 +118,7 @@ impl Run {
 
 	/// Whether the run should be ended without its scanner: it hasn't said it was done long after a cancel, or the scanner has been silent, outside a page Paperback is holding, long past pagescan's own inactivity timeout.
 	fn overdue(&self) -> bool {
-		let silent = self
-			.last_heard
-			.lock()
-			.unwrap()
-			.is_some_and(|at| at.elapsed() > crate::scanning::scanner::TIMEOUT + GIVE_UP_AFTER_CANCEL);
+		let silent = self.last_heard.lock().unwrap().is_some_and(|at| at.elapsed() > TIMEOUT + GIVE_UP_AFTER_CANCEL);
 		!self.scanner_ended.load(Ordering::Acquire)
 			&& (self.cancelled_at.lock().unwrap().is_some_and(|at| at.elapsed() > GIVE_UP_AFTER_CANCEL)
 				|| (self.held.load(Ordering::Acquire) == 0 && silent))
@@ -372,7 +370,7 @@ fn bind_buttons(window: ScanningWindow) {
 			if session.run.is_some() {
 				return false;
 			}
-			if std::mem::take(&mut session.asking_blank) {
+			if mem::take(&mut session.asking_blank) {
 				// The blank page was a rescan's? Then it's still that page being replaced.
 				return true;
 			}
@@ -390,7 +388,7 @@ fn bind_buttons(window: ScanningWindow) {
 	});
 	window.skip.on_click(move |_| {
 		with_session(|session| {
-			if !std::mem::take(&mut session.asking_blank) {
+			if !mem::take(&mut session.asking_blank) {
 				return;
 			}
 			// Moving on: a page being replaced stays as it was.
@@ -826,7 +824,7 @@ fn carry_text_over(before: &Path, after: &Path, replaced: Option<usize>) {
 }
 
 fn post(event: Event) {
-	crate::ui::app::when_unlocked(move |_| handle(event));
+	app::when_unlocked(move |_| handle(event));
 }
 
 fn handle(event: Event) {
@@ -1082,7 +1080,7 @@ impl Session {
 		match self.window {
 			Some(window) if queue => {
 				window.status.set_label(message);
-				live_region::announce_with_priority(window.status, message, live_region::Priority::Low);
+				live_region::announce_with_priority(window.status, message, Priority::Low);
 			}
 			Some(window) => window.say(message),
 			None => announce(self.shared.label, message),
@@ -1161,7 +1159,7 @@ pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, label: Static
 	}) else {
 		return;
 	};
-	if !paperback_core::scan::archive::is_scan(&source) {
+	if !archive::is_scan(&source) {
 		// TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
 		announce_for_command(label, from_keyboard, t("Save Scan As is for scanned documents."));
 		return;
@@ -1341,11 +1339,11 @@ fn finish() {
 #[cfg(test)]
 mod tests {
 	use image::{GrayImage, Luma};
-	use paperback_core::ocr::RecognizedWord;
+	use paperback_core::{document::ParseSettings, ocr::RecognizedWord, scan::archive};
 
 	use super::*;
 	use crate::scanning::scanner::{
-		ScanSettings, ScannerInfo, Source,
+		ScanSettings, ScannerInfo, Source, TIMEOUT,
 		fake::{FakeScanner, Script},
 		scan_blocking,
 	};
@@ -1531,7 +1529,7 @@ mod tests {
 		let turns: Vec<Option<Turn>> = stored(&outcome.events).iter().map(|stored| stored.turn).collect();
 		assert_eq!(turns, vec![None, Some(Turn::Half), None, None]);
 		let path = outcome.archive.path().to_string_lossy().into_owned();
-		let session = DocumentSession::new(&path, "", "", paperback_core::document::ParseSettings::default()).unwrap();
+		let session = DocumentSession::new(&path, "", "", ParseSettings::default()).unwrap();
 		assert_eq!(session.page_count(), 4);
 	}
 
@@ -1557,7 +1555,7 @@ mod tests {
 		assert!(
 			matches!(&outcome.events[0], Event::Stored(stored) if stored.number == 1 && stored.turn == Some(Turn::Half))
 		);
-		let text = paperback_core::scan::archive::recognized_pages(outcome.archive.path());
+		let text = archive::recognized_pages(outcome.archive.path());
 		assert_eq!(text.len(), 1);
 		assert_eq!(text[0].0, 1, "the text is stored under its page number");
 		assert!(text[0].1[0].text.starts_with("The committee"), "{:?}", text[0].1);
@@ -1575,8 +1573,7 @@ mod tests {
 			None,
 		);
 		assert_eq!(added(&outcome.events), vec![3, 4]);
-		let numbers: Vec<i32> =
-			paperback_core::scan::archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
+		let numbers: Vec<i32> = archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
 		assert_eq!(numbers, vec![3, 4]);
 	}
 
@@ -1595,8 +1592,7 @@ mod tests {
 		let outcome = run_into(Mode::Flatbed, vec![printed()], three, Some(2));
 		assert!(matches!(&outcome.events[0], Event::Stored(stored) if stored.number == 2 && stored.replaced));
 		assert_eq!(outcome.archive.page_count(), 3);
-		let numbers: Vec<i32> =
-			paperback_core::scan::archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
+		let numbers: Vec<i32> = archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
 		assert_eq!(numbers, vec![2]);
 	}
 
@@ -1660,8 +1656,7 @@ mod tests {
 	#[test]
 	fn the_timeout_counts_silence_from_the_scanner_not_the_length_of_the_run() {
 		let run = Run::default();
-		let long_ago = Instant::now()
-			.checked_sub(crate::scanning::scanner::TIMEOUT + GIVE_UP_AFTER_CANCEL + Duration::from_secs(1));
+		let long_ago = Instant::now().checked_sub(TIMEOUT + GIVE_UP_AFTER_CANCEL + Duration::from_secs(1));
 		*run.last_heard.lock().unwrap() = long_ago;
 		run.held.store(1, Ordering::Release);
 		assert!(!run.overdue(), "time a page spends waiting on OCR isn't the scanner's");

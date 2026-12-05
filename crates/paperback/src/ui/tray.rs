@@ -6,6 +6,7 @@ use wx_utils::tray::{Tray, Visibility};
 use wxdragon::prelude::*;
 
 use super::{document_manager::DocumentManager, icon};
+use crate::ui::scan_session;
 
 /// The notification area icon, made the first time Paperback is minimized to the tray, and
 /// hidden again whenever the window comes back.
@@ -60,7 +61,7 @@ fn create_tray(
 	let icon = builder.build(&frame);
 	icon.on_exit(move || {
 		// A forced close skips the close handler's question, so it's asked here.
-		if crate::ui::scan_session::confirm_quit(&frame) {
+		if scan_session::confirm_quit(&frame) {
 			frame.close(true);
 		}
 	});

@@ -1,7 +1,11 @@
+#[cfg(target_os = "macos")]
+use objc2_app_kit::NSWorkspace;
 use paperback_core::config::DocumentSpeech;
 use patois::t;
 
 use super::DocumentManager;
+#[cfg(target_os = "windows")]
+use crate::windows_audio::PlaybackState;
 use crate::{
 	read_aloud::{Followed, RATE_STEP, Speaker},
 	ui::{
@@ -89,7 +93,7 @@ impl DocumentManager {
 
 	/// What Windows is told is playing. Idle until the active document has played something, so that merely having a recording open doesn't take the headset buttons from the music player.
 	#[cfg(target_os = "windows")]
-	pub(super) fn media_playback_state(&self) -> crate::windows_audio::PlaybackState {
+	pub(super) fn media_playback_state(&self) -> PlaybackState {
 		use crate::windows_audio::PlaybackState;
 		let Some(index) = self.active_tab_index() else { return PlaybackState::Idle };
 		if let Some(player) = self.tabs[index].audio_player.as_ref() {
@@ -323,7 +327,7 @@ impl DocumentManager {
 /// `VoiceOver` reads every caret move, so a caret following each spoken word talks over the reading voice.
 #[cfg(target_os = "macos")]
 fn voiceover_running() -> bool {
-	objc2_app_kit::NSWorkspace::sharedWorkspace().isVoiceOverEnabled()
+	NSWorkspace::sharedWorkspace().isVoiceOverEnabled()
 }
 
 #[cfg(not(target_os = "macos"))]

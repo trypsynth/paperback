@@ -1,6 +1,5 @@
 //! What a sighted person would notice glancing at a scan: nothing on the page, writing upside down or sideways, or text running off an edge. Each check is a guess, so the app words what it says as "might".
-
-use image::{DynamicImage, GrayImage, imageops::FilterType};
+use image::{DynamicImage, GrayImage, imageops, imageops::FilterType};
 
 use crate::ocr::RecognizedLine;
 
@@ -77,7 +76,7 @@ pub fn ink_share(page: &DynamicImage) -> f32 {
 	let gray = small_gray(page);
 	let (width, height) = gray.dimensions();
 	let (skip_x, skip_y) = (width * BORDER_PERCENT / 100, height * BORDER_PERCENT / 100);
-	let inside = image::imageops::crop_imm(&gray, skip_x, skip_y, width - 2 * skip_x, height - 2 * skip_y).to_image();
+	let inside = imageops::crop_imm(&gray, skip_x, skip_y, width - 2 * skip_x, height - 2 * skip_y).to_image();
 	let total = inside.as_raw().len();
 	if total == 0 {
 		return 0.0;
@@ -265,6 +264,8 @@ fn paper_level(gray: &GrayImage) -> u8 {
 
 #[cfg(test)]
 mod tests {
+	use std::slice;
+
 	use image::Luma;
 
 	use super::*;
@@ -398,14 +399,14 @@ mod tests {
 		let japanese =
 			line(&[("今", 0.0, 0.0), ("日", 0.0, 0.0), ("は", 0.0, 0.0), ("晴", 0.0, 0.0), ("れ", 0.0, 0.0)]);
 		// 晴 isn't among the common characters, which only lowers the vote; kana always count.
-		assert_eq!(plausible_text(std::slice::from_ref(&japanese)), 4);
-		let amount = text_amount(std::slice::from_ref(&japanese));
+		assert_eq!(plausible_text(slice::from_ref(&japanese)), 4);
+		let amount = text_amount(slice::from_ref(&japanese));
 		assert_eq!(amount, TextAmount { words: 0, characters: 5 });
 		assert!(amount.in_characters());
 		let run_together = RecognizedLine { text: "ภาษาไทย 中文".to_string(), words: vec![] };
-		assert_eq!(text_amount(std::slice::from_ref(&run_together)).characters, 9);
+		assert_eq!(text_amount(slice::from_ref(&run_together)).characters, 9);
 		let korean = RecognizedLine { text: "안녕하세요 세계".to_string(), words: vec![] };
-		assert_eq!(text_amount(std::slice::from_ref(&korean)), TextAmount { words: 2, characters: 0 });
+		assert_eq!(text_amount(slice::from_ref(&korean)), TextAmount { words: 2, characters: 0 });
 		assert!(!is_unspaced('。'), "punctuation is not text");
 	}
 

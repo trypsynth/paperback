@@ -1,15 +1,15 @@
 //! The account's defaults for new conversions, which the website and the Scribe apps share, saved on OK like the rest of Settings.
-
-use std::{cell::RefCell, rc::Rc};
+use std::{cell::RefCell, ops::RangeInclusive, rc::Rc};
 
 use paperback_core::scribe::{Catalog, Settings, SettingsUpdate, VoiceChoice};
 use patois::t;
+use serde_json::Value;
 use wxdragon::prelude::*;
 
 use super::super::{OPTION_PADDING, labeled_choice, labeled_row};
 
 /// Scribe's speaking rates, in tenths of normal speed, as the iOS app offers them.
-const RATES: std::ops::RangeInclusive<u32> = 5..=20;
+const RATES: RangeInclusive<u32> = 5..=20;
 const BRAILLE_SIZES: (i32, i32) = (1, 200);
 
 struct Loaded {
@@ -194,7 +194,7 @@ impl Defaults {
 
 	pub(super) fn fill(&self, settings: &Settings, catalog: Catalog) {
 		let choice = VoiceChoice::from_settings(settings);
-		*self.loaded.borrow_mut() = Some(Loaded { catalog, choice, unchanged: serde_json::Value::Null });
+		*self.loaded.borrow_mut() = Some(Loaded { catalog, choice, unchanged: Value::Null });
 		if let Some(loaded) = self.loaded.borrow().as_ref() {
 			fill_with_automatic(self.language, &loaded.languages(), loaded.choice.language.as_deref());
 			let mut tables: Vec<(String, String)> =

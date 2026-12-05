@@ -1,10 +1,11 @@
 //! A built-in Heading 1-9 style is recognised by its `sti`, which is the level in every language Word is localized into, not by its name.
+use std::{iter, ops::RangeInclusive};
 
 use super::properties::{ParagraphProperties, fc_lcb};
 
 /// Offset of the stylesheet's (fc, lcb) pair in `FibRgFcLcb97`.
 const FIB_FC_STSHF: usize = 0x00A2;
-const STI_HEADINGS: std::ops::RangeInclusive<u16> = 1..=9;
+const STI_HEADINGS: RangeInclusive<u16> = 1..=9;
 const ISTD_NIL: u16 = 0x0FFF;
 /// The only style kind that carries paragraph properties.
 const STK_PARAGRAPH: u16 = 1;
@@ -51,7 +52,7 @@ pub(super) fn paragraph_styles(word_document: &[u8], table: &[u8]) -> Vec<Paragr
 
 fn based_on_chain(styles: &[Option<Style>], istd: usize) -> impl Iterator<Item = Style> + '_ {
 	let mut next = Some(istd);
-	std::iter::from_fn(move || {
+	iter::from_fn(move || {
 		let style = styles.get(next?).copied().flatten()?;
 		next = (style.base != ISTD_NIL).then_some(usize::from(style.base));
 		Some(style)

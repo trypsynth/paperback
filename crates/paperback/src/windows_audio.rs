@@ -1,6 +1,5 @@
 //! What Windows tells Paperback about audio: when the default output changes, and the play, pause and skip buttons of headphones and keyboards.
-
-use std::{cell::RefCell, ffi::c_void};
+use std::{cell::RefCell, ffi::c_void, thread};
 
 use windows::{
 	Foundation::TypedEventHandler,
@@ -16,8 +15,10 @@ use windows::{
 			WinRT::ISystemMediaTransportControlsInterop,
 		},
 	},
-	core::{HSTRING, Result as WinResult},
+	core::{HSTRING, Result as WinResult, factory},
 };
+
+use crate::ui;
 
 /// A button on headphones or a keyboard, as far as Paperback is concerned.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -47,10 +48,12 @@ mod watcher {
 				DEVICE_STATE, EDataFlow, ERole, IMMNotificationClient, IMMNotificationClient_Impl, eConsole, eRender,
 			},
 		},
-		core::{PCWSTR, Result as WinResult},
+		core::{PCWSTR, Result as WinResult, implement},
 	};
 
-	#[windows::core::implement(IMMNotificationClient)]
+	use crate::audio_player;
+
+	#[implement(IMMNotificationClient)]
 	pub(super) struct DeviceWatcher;
 
 	impl IMMNotificationClient_Impl for DeviceWatcher_Impl {
@@ -70,7 +73,7 @@ mod watcher {
 			// Windows reports a switch once for each role, and playback follows the console one.
 			if flow == eRender && role == eConsole {
 				// This is a COM thread, which mustn't touch the player, so the audio tick is left to do it.
-				crate::audio_player::note_output_change();
+				audio_player::note_output_change();
 			}
 			Ok(())
 		}
@@ -85,7 +88,7 @@ mod watcher {
 ///
 /// The registration and the objects keeping it alive must outlive the thread that made them, so that thread parks instead of returning.
 pub fn watch_default_output() {
-	std::thread::spawn(|| {
+	thread::spawn(|| {
 		let registered = unsafe {
 			if CoInitializeEx(None, COINIT_MULTITHREADED).is_err() {
 				return;
@@ -104,7 +107,7 @@ pub fn watch_default_output() {
 		};
 		let _alive = registered;
 		loop {
-			std::thread::park();
+			thread::park();
 		}
 	});
 }
@@ -151,7 +154,7 @@ pub fn publish_playback_state(window: *mut c_void, state: PlaybackState) {
 }
 
 fn create_session(window: HWND) -> WinResult<MediaSession> {
-	let interop = windows::core::factory::<SystemMediaTransportControls, ISystemMediaTransportControlsInterop>()?;
+	let interop = factory::<SystemMediaTransportControls, ISystemMediaTransportControlsInterop>()?;
 	let controls: SystemMediaTransportControls = unsafe { interop.GetForWindow(window)? };
 	controls.SetIsEnabled(true)?;
 	controls.SetIsPlayEnabled(true)?;
@@ -171,7 +174,7 @@ fn create_session(window: HWND) -> WinResult<MediaSession> {
 		};
 		// Raised on a thread of Windows' own, which mustn't touch the player.
 		wx_utils::post_to_ui(move || {
-			if let Some(window) = crate::ui::main_window_from_ptr() {
+			if let Some(window) = ui::main_window_from_ptr() {
 				window.handle_media_button(button);
 			}
 		});

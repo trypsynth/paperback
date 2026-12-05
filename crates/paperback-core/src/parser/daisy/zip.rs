@@ -1,7 +1,9 @@
 use std::{
 	collections::HashMap,
 	fs::File,
+	io,
 	io::{BufReader, Read, Seek},
+	iter,
 	path::Path,
 };
 
@@ -43,7 +45,7 @@ pub(super) fn parse(context: &ParserContext, path: &Path) -> Result<Document> {
 /// The markup names a picture relative to its text file, which nothing that later saves the picture or reads it with OCR can know, so the entry is settled here while the archive's layout is at hand.
 fn resolve_picture_entries(document: &mut Document, path: &Path) {
 	let Ok(archive) =
-		File::open(path).map(BufReader::new).and_then(|file| ZipArchive::new(file).map_err(std::io::Error::other))
+		File::open(path).map(BufReader::new).and_then(|file| ZipArchive::new(file).map_err(io::Error::other))
 	else {
 		return;
 	};
@@ -79,7 +81,7 @@ fn resolve_picture_entries(document: &mut Document, path: &Path) {
 fn picture_entry(names: &[String], folders: &[String], source: &str) -> Option<String> {
 	let source = url_decode(source.split(['#', '?']).next().unwrap_or_default());
 	let find = |wanted: &str| names.iter().find(|name| name.eq_ignore_ascii_case(wanted)).cloned();
-	std::iter::once(source.trim_start_matches('/').to_string())
+	iter::once(source.trim_start_matches('/').to_string())
 		.chain(folders.iter().map(|folder| resolve_relative_path(folder, &source)))
 		.find_map(|candidate| find(&candidate))
 		.or_else(|| {

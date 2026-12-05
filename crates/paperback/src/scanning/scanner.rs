@@ -1,8 +1,13 @@
 //! Scanners for File > Scan document: list them with their sources, and scan pages as images.
 //!
 //! A thin layer over [pagescan](https://github.com/PneumaSolutions/pagescan), which talks to each platform's own scanning system: WIA on Windows (2.0, with a 1.0 fallback), ImageCaptureCore on macOS, and SANE on Linux, loaded at run time. Paperback only sees [`Scanner`], so the scan session's tests run against a fake scanner as well as the real thing.
-
-use std::time::Duration;
+#[cfg(test)]
+use std::sync::mpsc;
+use std::{
+	error,
+	fmt::{self, Display, Formatter},
+	time::Duration,
+};
 
 pub use image::DynamicImage;
 
@@ -92,13 +97,13 @@ pub struct ScanError {
 	pub message: String,
 }
 
-impl std::fmt::Display for ScanError {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+impl Display for ScanError {
+	fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
 		f.write_str(&self.message)
 	}
 }
 
-impl std::error::Error for ScanError {}
+impl error::Error for ScanError {}
 
 /// How a scan ended. Pages already handed to `on_page` are kept whatever happened, so a jam on page five still leaves four.
 #[derive(Debug, Default)]
@@ -141,7 +146,7 @@ pub fn scan_blocking(
 	settings: ScanSettings,
 	on_page: &mut dyn FnMut(DynamicImage),
 ) -> ScanSummary {
-	let (events, received) = std::sync::mpsc::channel();
+	let (events, received) = mpsc::channel();
 	scanner.start(
 		id,
 		settings,

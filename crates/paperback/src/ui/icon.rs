@@ -1,5 +1,5 @@
 //! Only the runtime bitmaps; on Windows, Explorer, the taskbar and file associations read the icon resource `build.rs` embeds, since they never run our code.
-
+use image::{ImageFormat, imageops::FilterType};
 use wxdragon::prelude::*;
 
 /// Shared with the Android and iOS apps (`android/store_assets`) and the `.ico` `build.rs` embeds, so every platform stays in step.
@@ -13,14 +13,14 @@ const NOTIFICATION_AREA_SIZES: [u32; 4] = [16, 20, 24, 32];
 const FRAME_ICON_SIZE: u32 = 32;
 
 fn rgba_at(sizes: &[u32]) -> Vec<(u32, Vec<u8>)> {
-	let Ok(source) = image::load_from_memory_with_format(ICON_PNG, image::ImageFormat::Png) else {
+	let Ok(source) = image::load_from_memory_with_format(ICON_PNG, ImageFormat::Png) else {
 		tracing::warn!("could not decode the embedded application icon");
 		return Vec::new();
 	};
 	sizes
 		.iter()
 		.map(|&size| {
-			let scaled = source.resize_exact(size, size, image::imageops::FilterType::Lanczos3);
+			let scaled = source.resize_exact(size, size, FilterType::Lanczos3);
 			(size, scaled.to_rgba8().into_raw())
 		})
 		.collect()

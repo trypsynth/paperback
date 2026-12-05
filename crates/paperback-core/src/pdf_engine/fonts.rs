@@ -1,7 +1,7 @@
 //! hayro's stand-ins for the 14 standard fonts draw only Latin, and a glyph with no outline gives OCR and the text layer nothing, so like pdfium this looks unembedded fonts up on the system first.
-
 use std::{
 	collections::HashMap,
+	fs,
 	sync::{Arc, Mutex, OnceLock},
 };
 
@@ -129,7 +129,7 @@ fn load(id: ID) -> Option<(FontData, u32)> {
 	let data: FontData = match source {
 		Source::Binary(data) => data,
 		// Read rather than kept mapped, so a font file changing underneath can't take the process down.
-		Source::File(path) | Source::SharedFile(path, _) => Arc::new(std::fs::read(path).ok()?),
+		Source::File(path) | Source::SharedFile(path, _) => Arc::new(fs::read(path).ok()?),
 	};
 	loaded.lock().ok()?.insert(id, (data.clone(), index));
 	Some((data, index))

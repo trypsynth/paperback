@@ -10,6 +10,8 @@ use paperback_core::document::DocPos;
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, DocumentTab};
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+use crate::audio_player;
 use crate::ui::{
 	bookmark_sounds::{BookmarkSoundMode, MoveUnit, SoundRule, Unit, remembered_unit, sound_for_move},
 	navigation::doc_caret,
@@ -19,6 +21,8 @@ use crate::{
 	text_window::CtrlPos,
 	ui::{bookmark_sounds::sound_for_external_move, reader_units::visual_line_at},
 };
+#[cfg(target_os = "windows")]
+use crate::{ui::reader_units, windows_audio};
 
 /// The word, visual line or paragraph at the caret.
 #[cfg(target_os = "windows")]
@@ -26,7 +30,7 @@ fn unit_at_caret(tab: &DocumentTab, unit: MoveUnit) -> Option<Unit> {
 	let caret = tab.text_ctrl.get_insertion_point();
 	let (start, end) = match unit {
 		MoveUnit::Character => return None,
-		MoveUnit::Word => (caret, crate::ui::reader_units::word_end(tab.text_ctrl, caret)),
+		MoveUnit::Word => (caret, reader_units::word_end(tab.text_ctrl, caret)),
 		MoveUnit::Line => visual_line_at(tab.text_ctrl, caret)?,
 		MoveUnit::Paragraph => {
 			let (start, end) = tab.session.line_bounds_at(tab.window.to_doc(caret))?;
@@ -60,7 +64,7 @@ impl DocumentManager {
 	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	/// Moves everything playing, recorded or spoken, onto the system's current default output after the system switched it, such as to or from Bluetooth headphones. Each stream stays on the output it was opened on, and goes silent if that goes away.
 	pub fn follow_default_audio_device(&mut self, config: &ConfigManager) {
-		let device = match crate::audio_player::reopen_shared_device() {
+		let device = match audio_player::reopen_shared_device() {
 			Ok(device) => device,
 			Err(error) => {
 				tracing::warn!(%error, "audio: couldn't open the new default output device");
@@ -86,12 +90,12 @@ impl DocumentManager {
 	/// Moves what is playing to the new output once the system has switched it. An Options dialog open holds the config for as long as it is, and locking it from here would freeze the window, so the move waits until the config is free.
 	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	fn follow_output_change(&mut self) {
-		if !crate::audio_player::take_output_change() {
+		if !audio_player::take_output_change() {
 			return;
 		}
 		let config = Rc::clone(&self.config);
 		let Ok(config) = config.try_lock() else {
-			crate::audio_player::note_output_change();
+			audio_player::note_output_change();
 			return;
 		};
 		self.follow_default_audio_device(&config);
@@ -203,7 +207,7 @@ impl DocumentManager {
 
 	pub fn pump_audio(&mut self) {
 		#[cfg(target_os = "windows")]
-		crate::windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
+		windows_audio::publish_playback_state(self.frame.get_handle(), self.media_playback_state());
 		#[cfg(any(target_os = "windows", target_os = "macos"))]
 		self.follow_output_change();
 		// `try_lock` because a dialog opened with the config locked pumps messages, and a blocking lock on this tick would then deadlock the UI thread.

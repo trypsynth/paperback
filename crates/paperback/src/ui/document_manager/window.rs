@@ -1,3 +1,5 @@
+use paperback_core::document::DocPos;
+
 use super::{DocumentManager, DocumentTab};
 use crate::{
 	text_window::{self, CtrlPos},
@@ -127,8 +129,7 @@ impl DocumentManager {
 			let Some(tab) = self.active_tab_mut() else {
 				return;
 			};
-			let offset =
-				if to_end { tab.session.document_len().as_pos() } else { paperback_core::document::DocPos::ZERO };
+			let offset = if to_end { tab.session.document_len().as_pos() } else { DocPos::ZERO };
 			let update = move_to_offset_and_record_history(tab, offset);
 			(tab.track, update)
 		};

@@ -2,18 +2,25 @@
 //! A `ComicInfo.xml` names the scan and marks it as Paperback's with `ScanInformation`, which is how a scan's OCR lines are told apart from a comic's balloons and joined into paragraphs.
 //! A page is appended in place ([`ZipWriter::new_append`]), so a long feeder run writes each page once rather than rewriting the archive every time. The first page, a page replaced by a rescan, and Save Scan As each write a whole new archive beside the old one and rename it over it.
 //! An append overwrites only the central directory at the end. An append that fails (a full disk) puts the old directory back, so the archive is as it was; a crash during one can leave the archive in progress unreadable until [`repair`] recovers its complete pages. It's only ever the scan in progress, never a saved one.
-
+#[cfg(unix)]
+use std::os::unix::fs::PermissionsExt;
 use std::{
+	borrow::Cow,
 	fs::{self, File, OpenOptions},
 	io::{self, BufReader, BufWriter, Cursor, Read, Seek, SeekFrom, Write},
 	path::{Path, PathBuf},
 };
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Error, Result};
+use flate2::read::DeflateDecoder;
 use image::{DynamicImage, ImageFormat};
+use tempfile::Builder;
 use zip::{CompressionMethod, ZipArchive, ZipWriter, write::SimpleFileOptions};
 
-use crate::parser::cbz::page_names;
+use crate::{
+	ocr::{self, RecognizedLine},
+	parser::cbz::page_names,
+};
 
 pub const EXTENSION: &str = "cbz";
 
@@ -59,11 +66,11 @@ impl ScanArchive {
 		let copy = Self { path: destination.to_path_buf(), title: title.to_string(), pages: self.pages };
 		let mut archive = self.read()?;
 		let dir = destination.parent().unwrap_or_else(|| Path::new("."));
-		let mut builder = tempfile::Builder::new();
+		let mut builder = Builder::new();
 		builder.prefix(".scan-").suffix(".tmp");
 		// A temporary file is private to its owner, which the saved copy would keep after the rename; it's the reader's own file now, made like any other (the umask still applies).
 		#[cfg(unix)]
-		builder.permissions(std::os::unix::fs::PermissionsExt::from_mode(0o666));
+		builder.permissions(PermissionsExt::from_mode(0o666));
 		let temp = builder.tempfile_in(dir)?;
 		let mut writer = ZipWriter::new(BufWriter::new(temp));
 		copy.write_info(&mut writer)?;
@@ -117,7 +124,7 @@ impl ScanArchive {
 			let mut old_directory = Vec::new();
 			(&file).seek(SeekFrom::Start(directory_start))?;
 			(&file).take(old_length.saturating_sub(directory_start)).read_to_end(&mut old_directory)?;
-			let written = wrap(file.try_clone()?).map_err(anyhow::Error::from).and_then(|target| {
+			let written = wrap(file.try_clone()?).map_err(Error::from).and_then(|target| {
 				let mut writer = ZipWriter::new_append(target)?;
 				for (name, data) in &entries {
 					writer.start_file(name.as_str(), page_options())?;
@@ -165,7 +172,7 @@ impl ScanArchive {
 	/// Entries named in `replaced` are left out of the copy; `added` is written where the first replaced entry was, or at the end.
 	fn rewrite(&self, replaced: &[String], added: &[(String, &[u8])]) -> Result<()> {
 		let dir = self.path.parent().unwrap_or_else(|| Path::new("."));
-		let temp = tempfile::Builder::new().prefix(".scan-").suffix(".tmp").tempfile_in(dir)?;
+		let temp = Builder::new().prefix(".scan-").suffix(".tmp").tempfile_in(dir)?;
 		let mut writer = ZipWriter::new(BufWriter::new(temp));
 		let mut pending = Some(added);
 		let mut write_added = |writer: &mut ZipWriter<BufWriter<tempfile::NamedTempFile>>| -> Result<()> {
@@ -242,9 +249,7 @@ fn escape_xml(text: &str) -> String {
 pub fn is_scan(path: &Path) -> bool {
 	let Ok(file) = File::open(path) else { return false };
 	let Ok(mut archive) = ZipArchive::new(BufReader::new(file)) else { return false };
-	let Some(name) =
-		archive.file_names().filter_map(Result::ok).find(|name| is_info(name)).map(std::borrow::Cow::into_owned)
-	else {
+	let Some(name) = archive.file_names().filter_map(Result::ok).find(|name| is_info(name)).map(Cow::into_owned) else {
 		return false;
 	};
 	let Ok(entry) = archive.by_name(&name) else { return false };
@@ -274,7 +279,7 @@ pub fn repair(path: &Path) -> Result<Repair> {
 	let length = file.metadata()?.len();
 	let mut entries = IntactEntries { reader: BufReader::new(file), at: 0, length };
 	let dir = path.parent().unwrap_or_else(|| Path::new("."));
-	let temp = tempfile::Builder::new().prefix(".scan-").suffix(".tmp").tempfile_in(dir)?;
+	let temp = Builder::new().prefix(".scan-").suffix(".tmp").tempfile_in(dir)?;
 	let mut writer = ZipWriter::new(BufWriter::new(temp));
 	let mut pages = 0;
 	let mut wrote_info = false;
@@ -357,10 +362,7 @@ impl<R: Read + Seek> IntactEntries<R> {
 			8 => {
 				let mut inflated = Vec::new();
 				let limit = u64::from(size) + 1;
-				if io::Read::take(flate2::read::DeflateDecoder::new(stored.as_slice()), limit)
-					.read_to_end(&mut inflated)
-					.is_err()
-				{
+				if io::Read::take(DeflateDecoder::new(stored.as_slice()), limit).read_to_end(&mut inflated).is_err() {
 					return Ok(None);
 				}
 				inflated
@@ -407,7 +409,7 @@ const MAXIMUM_PAGE_TEXT: u64 = 16 * 1024 * 1024;
 
 /// The lines recognized on each page, as the scan stored them beside its images. The page is the one the entry's name gives, and only pages the archive has count, so a crafted archive can't make Paperback read more than one entry per page or more than [`MAXIMUM_TEXT_TOTAL`] in all.
 #[must_use]
-pub fn recognized_pages(path: &Path) -> Vec<(i32, Vec<crate::ocr::RecognizedLine>)> {
+pub fn recognized_pages(path: &Path) -> Vec<(i32, Vec<RecognizedLine>)> {
 	let Ok(file) = File::open(path) else { return Vec::new() };
 	let Ok(mut archive) = ZipArchive::new(BufReader::new(file)) else { return Vec::new() };
 	let page_count = page_names(&mut archive).len();
@@ -432,7 +434,7 @@ pub fn recognized_pages(path: &Path) -> Vec<(i32, Vec<crate::ocr::RecognizedLine
 		}
 		budget = budget.saturating_sub(text.len() as u64);
 		let Ok(page) = i32::try_from(number) else { continue };
-		if let Some((_, lines)) = crate::ocr::decode_pages(text.as_slice()).into_iter().next() {
+		if let Some((_, lines)) = ocr::decode_pages(text.as_slice()).into_iter().next() {
 			pages.push((page, lines));
 		}
 	}
@@ -461,7 +463,11 @@ fn create_private_dir(dir: &Path) -> io::Result<()> {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::{document::ParseSettings, session::DocumentSession};
+	use crate::{
+		document::ParseSettings,
+		ocr::{self, RecognizedLine},
+		session::DocumentSession,
+	};
 
 	fn page(width: u32) -> DynamicImage {
 		DynamicImage::new_luma8(width, 3)
@@ -514,8 +520,8 @@ mod tests {
 	}
 
 	fn text(page: i32, words: &str) -> String {
-		let line = crate::ocr::RecognizedLine { text: words.to_string(), words: vec![] };
-		crate::ocr::encode_pages(&[(page, vec![line])]).unwrap()
+		let line = RecognizedLine { text: words.to_string(), words: vec![] };
+		ocr::encode_pages(&[(page, vec![line])]).unwrap()
 	}
 
 	fn texts(archive: &ScanArchive) -> Vec<(i32, String)> {

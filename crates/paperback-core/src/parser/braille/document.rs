@@ -1,4 +1,5 @@
 //! A whole parsed document back-translated from braille to print, such as an eBraille book read by the EPUB parser. Each line is translated on its own, and everything that points into the text, markers, the table of contents and anchors, is moved to where its braille's print now begins.
+use std::mem;
 
 use louis::Translator;
 use rayon::prelude::*;
@@ -16,7 +17,7 @@ pub(crate) fn keep_braille_document(document: &mut Document) {
 	}
 	let content = document.buffer.content.replace(BLANK, " ");
 	let mut buffer = DocumentBuffer::with_content(content);
-	buffer.markers = std::mem::take(&mut document.buffer.markers);
+	buffer.markers = mem::take(&mut document.buffer.markers);
 	for marker in &mut buffer.markers {
 		marker.text = marker.text.replace(BLANK, " ");
 	}
@@ -48,7 +49,7 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 	};
 	// The translator's positions are counts of characters, as positions in the buffer are.
 	let moved = |position: DocPos| DocPos::from_raw(map(position.get()));
-	let mut markers = std::mem::take(&mut document.buffer.markers);
+	let mut markers = mem::take(&mut document.buffer.markers);
 	for marker in &mut markers {
 		let start = marker.position;
 		let new_start = moved(start);

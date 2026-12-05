@@ -160,7 +160,7 @@ pub fn same_file(a: &Path, b: &Path) -> bool {
 
 #[cfg(test)]
 mod tests {
-	use std::fs::OpenOptions;
+	use std::{fs::OpenOptions, slice};
 
 	use image::DynamicImage;
 
@@ -187,7 +187,7 @@ mod tests {
 		let leftover = dir.path().join(".scan-123.tmp");
 		fs::write(&leftover, b"half written").unwrap();
 		let config = ConfigManager::new();
-		let found = unsaved_in(dir.path(), std::slice::from_ref(&open), &config);
+		let found = unsaved_in(dir.path(), slice::from_ref(&open), &config);
 		assert_eq!(
 			found,
 			vec![
