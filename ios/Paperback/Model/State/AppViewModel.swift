@@ -434,6 +434,16 @@ final class AppViewModel {
 		}
 	}
 
+	/// The active tab closes last, so the reader isn't switched to each of the others on the way.
+	func closeAllTabs() {
+		for tab in tabs where tab.id != activeTabId {
+			closeTab(tab)
+		}
+		if let active = activeTab {
+			closeTab(active)
+		}
+	}
+
 	func setActiveTab(_ tab: DocumentTab) {
 		activeTabId = tab.id
 	}
