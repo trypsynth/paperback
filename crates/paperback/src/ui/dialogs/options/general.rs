@@ -5,7 +5,7 @@ use paperback_core::config::{ConfigManager, KeyChord, ShortcutsConfig};
 use patois::{t, wx, wx::populate_language_choice};
 use wxdragon::prelude::*;
 
-use super::{OPTION_PADDING, labeled_row};
+use super::{super::link_spin_label, OPTION_PADDING, labeled_row};
 use crate::{
 	translation_manager::TranslationManager,
 	ui::dialogs::{Keymap, prompt_for_shortcuts},
@@ -82,6 +82,7 @@ impl GeneralTab {
 			// TRANSLATORS: Label for the number of recently opened documents to keep in history
 			StaticText::builder(&panel).with_label(&t("Number of &recent documents to show:")).build();
 		let recent_docs = SpinCtrl::builder(&panel).with_range(0, MAX_RECENT_DOCUMENTS).build();
+		link_spin_label(recent_docs, recent_docs_label);
 		// TRANSLATORS: Option to start the app maximized
 		let start_maximized = CheckBox::builder(&panel).with_label(&t("&Start maximized")).build();
 		// TRANSLATORS: Option to minimize the app window to the system tray instead of the taskbar
@@ -95,8 +96,6 @@ impl GeneralTab {
 		let language = Choice::builder(&panel).build();
 		let languages = TranslationManager::instance().lock().unwrap().available_languages();
 		let language_codes = populate_language_choice(&language, &languages);
-		#[cfg(target_os = "macos")]
-		language.set_accessibility_label(language_label_text.replace('&', "").trim_end_matches(':').trim());
 		// TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 		let shortcuts_button = Button::builder(&panel).with_label(&t("Customize &Keyboard Shortcuts...")).build();
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();

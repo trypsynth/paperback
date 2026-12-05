@@ -75,8 +75,6 @@ impl DocumentsTab {
 		for layout in PageLayout::ALL {
 			page_layout.append(&layout_label(layout));
 		}
-		#[cfg(target_os = "macos")]
-		page_layout.set_accessibility_label(page_layout_label_text.replace('&', "").trim_end_matches(':').trim());
 		let strip_running_text = CheckBox::builder(&panel)
 			// TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 			.with_label(&t("Remove repeated page &headers and footers"))
@@ -95,8 +93,6 @@ impl DocumentsTab {
 			braille_table.append(&table.label());
 		}
 		braille_table.thaw();
-		#[cfg(target_os = "macos")]
-		braille_table.set_accessibility_label(braille_table_label_text.replace('&', "").trim_end_matches(':').trim());
 		let keep_braille = CheckBox::builder(&panel)
 			// TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 			.with_label(&t("&Keep braille books in braille, for reading on a braille display"))

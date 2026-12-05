@@ -4,7 +4,7 @@ use paperback_core::config::ConfigManager;
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{OPTION_PADDING, labeled_row};
+use super::{super::link_spin_label, OPTION_PADDING, labeled_row};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadingSettings {
@@ -61,6 +61,7 @@ impl ReadingTab {
 			// TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 			StaticText::builder(&panel).with_label(&t("&Reading speed (words per minute):")).build();
 		let reading_speed = SpinCtrl::builder(&panel).with_range(1, 2000).build();
+		link_spin_label(reading_speed, reading_speed_label);
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&compact_go_menu, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&navigation_wrap, 0, SizerFlag::All, OPTION_PADDING);

@@ -217,8 +217,6 @@ fn build_all_documents_status_choice(dialog: Dialog) -> (StaticText, Choice) {
 	// TRANSLATORS: Status of a document whose file could not be found on disk
 	status_choice.append(&t("Missing"));
 	status_choice.set_selection(0);
-	#[cfg(target_os = "macos")]
-	status_choice.set_accessibility_label(status_label_text.replace('&', "").trim_end_matches(':').trim());
 	(status_label, status_choice)
 }
 

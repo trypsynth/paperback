@@ -42,8 +42,6 @@ impl AdvancedTab {
 		update_channel.append(&t("Stable"));
 		// TRANSLATORS: Developer/development update channel option
 		update_channel.append(&t("Dev"));
-		#[cfg(target_os = "macos")]
-		update_channel.set_accessibility_label(channel_label_text.replace('&', "").trim_end_matches(':').trim());
 		// TRANSLATORS: Label for the dropdown choosing how much Paperback writes to its log file
 		let log_level_label_text = t("Log Level:");
 		let log_level_label = StaticText::builder(&panel).with_label(&log_level_label_text).build();
@@ -51,8 +49,6 @@ impl AdvancedTab {
 		for level in Level::ALL {
 			log_level.append(&log_level_name(level));
 		}
-		#[cfg(target_os = "macos")]
-		log_level.set_accessibility_label(log_level_label_text.replace('&', "").trim_end_matches(':').trim());
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add_sizer(&labeled_row(channel_label, &update_channel, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(log_level_label, &log_level, padding), 0, SizerFlag::All, OPTION_PADDING);
