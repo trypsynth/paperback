@@ -7,12 +7,12 @@ import XCTest
 final class PageLayoutTests: XCTestCase {
 	private var dir: URL!
 
-	override func setUpWithError() throws {
+	override func setUp() async throws {
 		dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString)
 		try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
 	}
 
-	override func tearDownWithError() throws {
+	override func tearDown() async throws {
 		try? FileManager.default.removeItem(at: dir)
 	}
 

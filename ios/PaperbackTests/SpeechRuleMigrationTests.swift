@@ -10,8 +10,8 @@ final class SpeechRuleMigrationTests: XCTestCase {
 	private var defaults: UserDefaults!
 	private var config: ConfigManagerFfi!
 
-	override func setUp() {
-		super.setUp()
+	override func setUp() async throws {
+		try await super.setUp()
 		suiteName = "speech-rules-\(UUID().uuidString)"
 		defaults = UserDefaults(suiteName: suiteName)
 		configPath = FileManager.default.temporaryDirectory.appending(path: "\(UUID().uuidString).ini").path(
@@ -20,9 +20,9 @@ final class SpeechRuleMigrationTests: XCTestCase {
 		_ = config.initialize(configPath: configPath)
 	}
 
-	override func tearDown() {
+	override func tearDown() async throws {
 		defaults.removePersistentDomain(forName: suiteName)
-		super.tearDown()
+		try await super.tearDown()
 	}
 
 	private func rule(
