@@ -39,7 +39,8 @@ fun RecentDocumentItemRow(
 	}
 
 	// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
-	@Suppress("DEPRECATION") ListItem(
+	@Suppress("DEPRECATION")
+	ListItem(
 		modifier = Modifier
 			.clickable(
 				// TRANSLATORS: TalkBack action label for a document in the recent list, read as "double tap to open"

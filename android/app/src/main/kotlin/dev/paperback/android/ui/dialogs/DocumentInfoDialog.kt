@@ -21,7 +21,8 @@ import java.text.NumberFormat
 @Composable
 private fun InfoRow(label: String, value: String) {
 	// Deprecated in Compose 1.13. Moving to its replacement changes what TalkBack reads, so that waits until after 1.2, when there is time to try it.
-	@Suppress("DEPRECATION") ListItem(
+	@Suppress("DEPRECATION")
+	ListItem(
 		overlineContent = { Text(label) },
 		headlineContent = { Text(value) },
 		colors = ListItemDefaults.colors(containerColor = Color.Transparent)
