@@ -25,8 +25,8 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <h2 id="why">Why I made Paperback</h2>
 <p>I'm a bookworm, with gigabytes and gigabytes of books, and I'm picky about how I read them. My PDFs opened in a web browser, my EPUBs needed a different app, and I couldn't have both open in one place and search through them.</p>
 <p>So one summer, on a break from college, I got tired of the problem. I sat down to hack on it for a couple of days and see if it went anywhere. It did, and Paperback became the reader I wanted, with one set of commands for every format.</p>
-<p>I'm blind, so Paperback works fully with screen readers. It isn't only for blind readers, though. Make the text as big as you like, and on a computer, choose the font, colors, and spacing that suit you.</p>
-<p>If a book doesn't open right in Paperback, send it to me. I'd rather fix Paperback than tell you to use a different file.</p>
+<p>I'm blind, so Paperback works fully with screen readers. It isn't only for blind readers, though. Choose the font, size, colors, and spacing that suit you.</p>
+<p>If a book doesn't open right in Paperback, send it to me, and I'll fix it.</p>
 <p class="signature">Quin Gillespie</p>
 </section>
 
