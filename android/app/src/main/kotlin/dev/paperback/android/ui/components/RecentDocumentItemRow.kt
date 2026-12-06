@@ -1,6 +1,5 @@
 package dev.paperback.android.ui.components
 
-import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.net.toUri
 import dev.paperback.android.t
 import dev.paperback.android.ui.state.RecentDocumentItem
 
@@ -87,7 +87,7 @@ fun RecentDocumentItemRow(
 					if (!item.uri.startsWith("content://")) {
 						Text(
 							// The list keeps the file's URI, which spells a space as %20; the path decodes it.
-							text = Uri.parse(item.uri).path ?: item.uri,
+							text = item.uri.toUri().path ?: item.uri,
 							maxLines = 2,
 							overflow = TextOverflow.Ellipsis
 						)
