@@ -6,7 +6,7 @@ description: Download Paperback free for Windows, Mac, and Linux, or get it for 
 ---
 # Download Paperback
 
-Paperback is free on Windows, Mac, and Linux.
+Paperback is free on Windows, Mac, and Linux, and $19.99 on iPhone, iPad, and Android.
 
 <div id="latest-stable" class="release">Loading the latest version&hellip;</div>
 
