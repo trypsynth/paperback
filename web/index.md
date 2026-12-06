@@ -50,7 +50,12 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 </div>
 </div>
 
-## See it on a phone
+## See it for yourself
+
+<figure class="desktop-shot">
+<img src="/images/screens/windows-reading.jpg" width="864" height="670" alt="Paperback in a window on Windows 11, showing the first chapter of Pride and Prejudice in a large Georgia font with generous spacing." />
+<figcaption>On Windows, in the font and size you choose</figcaption>
+</figure>
 
 <div class="gallery">
 <figure>
