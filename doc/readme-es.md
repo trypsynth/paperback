@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - versión 1.1
 
@@ -104,7 +104,7 @@ Coloca una página boca abajo sobre el cristal y elige Escanear. Paperback la es
 
 ### Escaneando desde el alimentador automático de documentos
 
-Cargue las páginas y seleccione Escanear. Paperback las escanea todas, anuncia la primera página mientras se lee su texto y luego dice cuántas páginas tiene cada pocos segundos, para que la síntesis de voz no se quede atrás del alimentador. Todas las páginas se conservan; una sin nada en ella se anota como vacía, ya que podría estar boca abajo. Cuando el alimentador está vacío le dice cuántas páginas escaneó, seguido de cualquier cosa que haya notado sobre páginas particulares (giradas, vacías, no alineadas). Para escanear más páginas en el mismo documento, cárguelas y presione Intro; presione Escape para terminar. Si presiona Escape mientras el alimentador aún está escaneando, Paperback pregunta antes de detenerlo.
+Carga las páginas y elige Escanear. Paperback las escanea todas, anuncia la primera página mientras se lee su texto y luego dice cuántas páginas tiene hasta el momento cada pocos segundos, para que la síntesis de voz no se quede atrás del alimentador. Todas las páginas se conservan; una sin nada en ella se anota como vacía, ya que podría estar boca abajo. Cuando el alimentador está vacío, te dice cuántas páginas escaneó, seguido de cualquier cosa que haya notado sobre páginas concretas (giradas, vacías, no alineadas). Para escanear más páginas en el mismo documento, cárgalas y presiona Enter; presiona Escape para terminar. Si presionas Escape mientras el alimentador aún está escaneando, Paperback pregunta antes de detenerlo.
 
 Alimentador de documentos, ambos lados, escanea el frente y el reverso de cada hoja y conserva ambos.
 
@@ -119,7 +119,7 @@ Si una página no se puede guardar, por ejemplo porque el disco está lleno, Pap
 Paperback te indica, en palabras claras, cuando algo en una página se ve mal:
 
 * Una página boca abajo o de lado se gira automáticamente hacia arriba, y Paperback lo comunica brevemente, por ejemplo "Página 3 estaba boca abajo; corregida." No necesitas hacer nada.
-* Una página vacía es generalmente una colocada boca abajo. En el Plano, Paperback se detiene y pregunta: voltea la página y elige Escanear de nuevo, u elige Omitir para dejarla fuera. Del alimentador automático, una página vacía se conserva y se anuncia como si se viera vacía, a menos que Omitir páginas en blanco esté activado, en cuyo caso se deja fuera y se cuenta.
+* Una página vacía suele ser una colocada boca abajo. En el cristal, Paperback se detiene y pregunta: voltea la página y elige Volver a escanear, o elige Omitir para dejarla fuera. Desde el alimentador de documentos, una página vacía se conserva y se anuncia como vacía, a menos que Omitir páginas en blanco esté activado, en cuyo caso se deja fuera y se cuenta.
 * Muy poco texto, o texto que toca el borde del escaneo, puede significar que la página no está alineada. Paperback lo comunica pero no se detiene: en el Plano, aparece un botón Escanear de nuevo junto a Página Siguiente. Endereza la página y elige Escanear de nuevo para escanearla de nuevo en su lugar, o simplemente presiona Enter para ir a la siguiente página. Del alimentador automático te indica qué página fue.
 
 ### Guardando lo que escaneaste
@@ -489,6 +489,7 @@ Nota: Considero que ser patrocinador público en GitHub es motivo para inclusió
 * El número de capítulo de una entrada de contenidos se anuncia junto con su título.
 * En macOS y Linux, un documento demasiado largo para cargarse de una vez ya no se adelanta a su final y lo guarda como la posición de lectura.
 * En macOS, la reproducción se mueve al nuevo dispositivo de salida predeterminado, por ejemplo cuando se desconectan los auriculares, en lugar de quedarse en silencio hasta que Paperback se reinicie.
+* En macOS, VoiceOver lee los controles de cada grupo de Configuración dentro del grupo, nombra los campos numéricos, como Velocidad de lectura, después de sus etiquetas, y ya no lee dos veces el nombre de una lista desplegable.
 
 ##### Documentos
 * Las páginas que utilizan una tabla para su diseño se leen como texto, por lo que Buscar, `Enter` y los encabezados funcionan en ellas.

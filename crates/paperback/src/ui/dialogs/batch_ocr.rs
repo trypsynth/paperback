@@ -1,7 +1,7 @@
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{add_ok_cancel_footer, bind_enter_confirms, build_ok_cancel_buttons, dialog_padding};
+use super::{add_ok_cancel_footer, bind_enter_confirms, build_ok_cancel_buttons, dialog_padding, link_spin_label};
 
 pub struct BatchOcrRange {
 	pub start: i32,
@@ -25,6 +25,7 @@ pub fn show_batch_ocr_dialog(parent: &Frame, max_page: i32) -> Option<BatchOcrRa
 		.with_style(SpinCtrlStyle::Default | SpinCtrlStyle::ProcessEnter)
 		.build();
 	start_ctrl.set_value(1);
+	link_spin_label(start_ctrl, start_label);
 	bind_enter_confirms(&dialog, start_ctrl);
 	// TRANSLATORS: Label for the ending page field of the Batch OCR range
 	let end_label = StaticText::builder(&dialog).with_label(&t("&End page:")).build();
@@ -33,6 +34,7 @@ pub fn show_batch_ocr_dialog(parent: &Frame, max_page: i32) -> Option<BatchOcrRa
 		.with_style(SpinCtrlStyle::Default | SpinCtrlStyle::ProcessEnter)
 		.build();
 	end_ctrl.set_value(max_page);
+	link_spin_label(end_ctrl, end_label);
 	bind_enter_confirms(&dialog, end_ctrl);
 	let start_sizer = BoxSizer::builder(Orientation::Horizontal).build();
 	start_sizer.add(&start_label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, 5);

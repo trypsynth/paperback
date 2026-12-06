@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:56-0700\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
 "PO-Revision-Date: 2026-02-26 00:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -146,7 +146,10 @@ msgid ""
 "%s\n"
 "\n"
 "Would you like to save the report to a file, so you can send it another way?"
-msgstr "%s\n\nVoulez-vous enregistrer le rapport dans un fichier pour pouvoir l'envoyer autrement ?"
+msgstr ""
+"%s\n"
+"\n"
+"Voulez-vous enregistrer le rapport dans un fichier pour pouvoir l'envoyer autrement ?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 #, fuzzy
@@ -316,18 +319,18 @@ msgstr "Pour la numériser à nouveau, redressez-la et choisissez Renumériser. 
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
-msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "La page %d semble vierge. Si elle est face vers le bas, retournez-la et choisissez Renumériser. Sinon, choisissez Ignorer pour l'exclure."
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "La page %d semble vide. Si elle est à l'envers, retournez-la et choisissez Renumériser. Sinon, choisissez Ignorer pour l'exclure."
 
-#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be face down
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
 #, fuzzy
-msgid "It looks blank; it might be face down."
-msgstr "Elle semble vierge ; elle est peut-être face vers le bas."
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Elle semble vide ; elle est peut-être à l'envers."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
 #, fuzzy
-msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
-msgstr "Toutes les pages étaient vierges. Elles sont peut-être face vers le bas. Retournez la pile et numérisez à nouveau."
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "Toutes les pages étaient vides. Les pages sont peut-être à l'envers. Retournez la pile et numérisez à nouveau."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 #, fuzzy
@@ -342,10 +345,10 @@ msgstr[0] "%d page numérisée."
 msgstr[1] "%d pages numérisées."
 
 #, fuzzy
-msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
-msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
-msgstr[0] "%d page vierge omise. Elle était peut-être à l'envers ; retournez-la et choisissez Numériser plus pour la numériser à nouveau."
-msgstr[1] "%d pages vierges omises. Elles étaient peut-être à l'envers ; retournez-les et choisissez Numériser plus pour les numériser à nouveau."
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d page vierge ignorée. Elle était peut-être à l'envers ; retournez-la et choisissez Numériser plus pour la numériser à nouveau."
+msgstr[1] "%d pages vierges ignorées. Elles étaient peut-être à l'envers ; retournez-les et choisissez Numériser plus pour les numériser à nouveau."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 #, fuzzy
@@ -5402,7 +5405,9 @@ msgstr "Impossible de démonter l'image disque"
 msgid ""
 "Update downloaded to: %s\n"
 "Please install it manually."
-msgstr "Mise à jour téléchargée dans : %s\nVeuillez l'installer manuellement."
+msgstr ""
+"Mise à jour téléchargée dans : %s\n"
+"Veuillez l'installer manuellement."
 
 msgid "Update to %s"
 msgstr "Mettre à jour vers %s"
@@ -7301,6 +7306,24 @@ msgstr "modifier la règle"
 #, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Utilisez Ajouter une règle pour modifier la façon dont un mot ou un motif est lu à voix haute."
+
+#, fuzzy
+#~ msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+#~ msgstr "La page %d semble vierge. Si elle est face vers le bas, retournez-la et choisissez Renumériser. Sinon, choisissez Ignorer pour l'exclure."
+
+#, fuzzy
+#~ msgid "It looks blank; it might be face down."
+#~ msgstr "Elle semble vierge ; elle est peut-être face vers le bas."
+
+#, fuzzy
+#~ msgid "Every page was blank. The pages might be face down. Turn the stack over and scan again."
+#~ msgstr "Toutes les pages étaient vierges. Elles sont peut-être face vers le bas. Retournez la pile et numérisez à nouveau."
+
+#, fuzzy
+#~ msgid "%d blank page left out. It might have been face down; turn it over and choose Scan More to scan it again."
+#~ msgid_plural "%d blank pages left out. They might have been face down; turn them over and choose Scan More to scan them again."
+#~ msgstr[0] "%d page vierge omise. Elle était peut-être à l'envers ; retournez-la et choisissez Numériser plus pour la numériser à nouveau."
+#~ msgstr[1] "%d pages vierges omises. Elles étaient peut-être à l'envers ; retournez-les et choisissez Numériser plus pour les numériser à nouveau."
 
 #~ msgid "Play &sounds on bookmarks and notes"
 #~ msgstr "Jouer des &sons sur les signets et les notes"

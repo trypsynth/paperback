@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.core.net.toUri
 import dev.paperback.android.t
 import dev.paperback.android.ui.state.RecentDocumentItem
 
@@ -85,7 +86,8 @@ fun RecentDocumentItemRow(
 				Column {
 					if (!item.uri.startsWith("content://")) {
 						Text(
-							text = item.uri.removePrefix("file://"),
+							// The list keeps the file's URI, which spells a space as %20; the path decodes it.
+							text = item.uri.toUri().path ?: item.uri,
 							maxLines = 2,
 							overflow = TextOverflow.Ellipsis
 						)

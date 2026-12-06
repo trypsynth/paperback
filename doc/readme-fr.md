@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - version 1.1
 
@@ -104,7 +104,7 @@ Placez une page face vers le bas sur la vitre et choisissez Numériser. Paperbac
 
 ### Numérisation à partir du chargeur automatique
 
-Chargez les pages et choisissez Scanner. Paperback les numérise toutes, annonce la première page au fur et à mesure que son texte est lu, puis dit tous les quelques secondes combien de pages il a pour l'instant, afin que la synthèse vocale ne prenne pas de retard par rapport au chargeur. Chaque page est conservée ; celle qui n'a rien dessus est notée comme semblant vide, car elle pourrait être à l'envers. Quand le chargeur est vide, il vous dit combien de pages il a numérisées, suivi de tout ce qu'il a remarqué sur des pages particulières (tournées, vierges, mal alignées). Pour numériser d'autres pages dans le même document, chargez-les et appuyez sur Entrée ; appuyez sur Échap pour terminer. Si vous appuyez sur Échap alors que le chargeur est encore en cours de numérisation, Paperback vous demande avant de l'arrêter.
+Chargez les pages et choisissez Numériser. Paperback les numérise toutes, annonce la première page au fur et à mesure que son texte est lu, puis indique toutes les quelques secondes combien de pages il a pour l'instant, afin que la synthèse vocale ne prenne pas de retard par rapport au chargeur. Chaque page est conservée ; celle qui n'a rien dessus est notée comme semblant vide, car elle pourrait être à l'envers. Quand le chargeur est vide, il vous dit combien de pages il a numérisées, suivi de tout ce qu'il a remarqué sur des pages particulières (tournées, vides, mal alignées). Pour numériser d'autres pages dans le même document, chargez-les et appuyez sur Entrée ; appuyez sur Échap pour terminer. Si vous appuyez sur Échap alors que le chargeur est encore en cours de numérisation, Paperback vous demande avant de l'arrêter.
 
 Chargeur automatique recto verso, numérise l'avant et l'arrière de chaque feuille et conserve les deux.
 
@@ -119,7 +119,7 @@ Si une page ne peut pas être enregistrée, par exemple parce que le disque est 
 Paperback vous indique, en langage clair, quand quelque chose ne semble pas correct sur une page :
 
 * Une page à l'envers ou de travers est tournée automatiquement dans le bon sens, et Paperback vous le signale brièvement, par exemple « La page 3 était à l'envers ; corrigée. » Vous n'avez rien à faire.
-* Une page vide est généralement une page placée face cachée. Sur la plaque vitrée, Paperback s'arrête et vous demande : tournez la page et choisissez Rescanner, ou choisissez Ignorer pour l'exclure. Depuis l'alimentateur de documents, une page vide est conservée et annoncée comme semblant vide, à moins que Ignorer les pages vierges soit activée, auquel cas elle est exclue et comptabilisée.
+* Une page vide est généralement une page placée du mauvais côté. Sur la plaque vitrée, Paperback s'arrête et vous demande : retournez la page et choisissez Renumériser, ou choisissez Ignorer pour l'exclure. Depuis le chargeur de documents, une page vide est conservée et annoncée comme semblant vide, à moins que l'option Ignorer les pages vides ne soit activée, auquel cas elle est exclue et comptabilisée.
 * Très peu de texte, ou un texte qui touche le bord de la numérisation, peut signifier que la page n'est pas correctement alignée. Paperback vous le signale mais ne s'arrête pas : sur la plaque vitrée, un bouton Rescanner s'affiche à côté de Scanner la page suivante. Redressez la page et choisissez Rescanner pour la scanner à nouveau à sa place, ou appuyez simplement sur Entrée pour passer à la page suivante. Depuis l'alimentateur de documents, il vous indique quelle page c'était.
 
 ### Enregistrement de ce que vous avez numérisé
@@ -489,6 +489,7 @@ Note : Je considère un sponsor public GitHub comme une raison automatique d'inc
 * Le numéro de chapitre d'une entrée de contenu est annoncé avec son titre.
 * Sur macOS et Linux, un document trop long pour être chargé en une seule fois ne s'exécute plus jusqu'à sa fin et n'enregistre plus cela comme position de lecture.
 * Sur macOS, la lecture bascule vers le nouveau périphérique de sortie par défaut, par exemple quand un casque est débranché, au lieu de devenir silencieuse jusqu'au redémarrage de Paperback.
+* Sur macOS, VoiceOver lit les contrôles de chaque groupe des Paramètres à l'intérieur du groupe, nomme les champs numériques comme Vitesse de lecture d'après leurs libellés, et ne lit plus deux fois le nom d'une liste déroulante.
 
 ##### Documents
 * Les pages qui utilisent un tableau pour leur mise en page se lisent comme du texte, donc Rechercher, `Enter`, et Titres fonctionnent dans celles-ci.

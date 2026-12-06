@@ -25,6 +25,8 @@ Paperback działa w systemach Windows 10/11, we wszystkich nowoczesnych wersjach
 * Umożliwia zmianę każdego skrótu klawiszowego.
 * Otwiera dokumenty bezpośrednio z odnośników HTTP i HTTPS. Pobiera je ponownie przy ponownym otwarciu lub po naciśnięciu `F5`, zachowując pozycję czytania i zakładki. Przy przywracaniu wcześniej otwartych dokumentów ponownie pobiera z odnośników te dokumenty, które przy ostatnim pobraniu miały nie więcej niż 2 MB.
 * Zawiera `pb`, narzędzie wiersza poleceń, które przekształca dowolny obsługiwany dokument na HTML, Markdown lub zwykły tekst. Przyjmuje wiele dokumentów naraz i samodzielnie rozwija wzorce nazw plików, takie jak `*.pdf`, dzięki czemu to samo polecenie działa także w systemie Windows. Może zapisać w folderze osobny plik dla każdego dokumentu, przekształcając kilka dokumentów równolegle (opcja `--jobs` określa ich liczbę). Opcja `--files-from` pozwala też wczytać listę dokumentów z pliku lub ze standardowego wejścia. Można również przekształcać dokumenty bezpośrednio z odnośników HTTP i HTTPS.
+* Skanuje papierowe dokumenty z szyby skanera lub podajnika, odczytuje komunikaty o kolejnych etapach i rozpoznaje tekst za pomocą OCR.
+* W systemach Windows i macOS konwertuje dokumenty za pomocą usługi Scribe for Documents firmy Pneuma Solutions. Można zacząć czytać, zanim dotrą wszystkie strony.
 
 ## Zgodność z czytnikami ekranu
 
@@ -79,6 +81,59 @@ Paperback obsługuje następujące formaty i rozszerzenia:
 * Dokumenty XPS i OpenXPS (`.xps`, `.oxps`)
 * Pliki zwykłego tekstu i dzienników (`.txt`, `.log`)
 
+## Skanowanie dokumentów
+
+Polecenie **Plik > Skanuj dokument...** skanuje papierowy dokument i otwiera go do czytania, przeszukiwania i eksportu. Paperback korzysta z funkcji skanowania systemu: Windows Image Acquisition w Windows, Image Capture w macOS oraz SANE w Linuksie. Działa też ze skanerami sieciowymi, które obsługuje systemowa aplikacja do skanowania. Nie trzeba instalować dodatkowych sterowników. Zamiast otwierać okno oprogramowania skanera, Paperback odczytuje komunikaty o kolejnych etapach.
+
+### Wybór skanera
+
+Za pierwszym razem Paperback wyszukuje skanery i pokazuje ich listę. Może to potrwać kilka sekund. Później proponuje ostatnio używany skaner: wystarczy wybrać polecenie skanowania i nacisnąć `Enter`. Aby wybrać inne urządzenie, w oknie **Skanuj dokument** wybierz **Szukaj innych skanerów...**.
+
+W oknie **Skanuj dokument** dostępne są następujące ustawienia:
+
+* **Źródło:** **Szyba skanera**, **Podajnik dokumentów, jednostronnie** lub **Podajnik dokumentów, dwustronnie**. Lista zawiera źródła obsługiwane przez skaner.
+* **Kolor:** domyślna **Skala szarości** lub **Kolor**. OCR równie dobrze odczytuje tekst w skali szarości, a strony zajmują wtedy jedną trzecią miejsca.
+* **Rozdzielczość:** domyślnie 300 DPI, czyli rozdzielczość, przy której OCR działa najlepiej. Jeśli skaner nie obsługuje wybranej rozdzielczości, Paperback o tym informuje.
+* **Pomijaj puste strony:** opcja podajnika dokumentów, domyślnie wyłączona. Jej działanie opisano niżej.
+
+Paperback zapamiętuje te ustawienia osobno dla każdego skanera.
+
+### Skanowanie z szyby
+
+Połóż kartkę na szybie tekstem do dołu i wybierz **Skanuj**. Paperback zeskanuje stronę, rozpozna tekst za pomocą OCR, otworzy dokument i poda numer strony oraz liczbę rozpoznanych słów, na przykład „Strona 1: 245 słów.” W językach, w których zapis nie oddziela słów spacjami, takich jak chiński, japoński czy tajski, zamiast słów policzy znaki. Połóż następną kartkę na szybie i naciśnij `Enter`, aby ją zeskanować, lub `Escape`, aby zakończyć. Po zakończeniu znajdziesz się na pierwszej stronie dokumentu.
+
+### Skanowanie z podajnika dokumentów
+
+Włóż kartki do podajnika i wybierz **Skanuj**. Paperback zeskanuje cały stos, odczyta komunikat o pierwszej stronie po rozpoznaniu jej tekstu, a potem co kilka sekund poda liczbę zeskanowanych stron. Dzięki temu komunikaty nie opóźniają się względem pracy podajnika. Domyślnie strony są zachowywane, także gdy wyglądają na puste. Przy skanowaniu jednostronnym Paperback informuje, że strona wygląda na pustą, bo kartka mogła być ułożona niewłaściwą stroną. Gdy w podajniku skończą się kartki, Paperback poda liczbę zeskanowanych stron, a potem uwagi o poszczególnych stronach, na przykład obróconych, pustych lub ułożonych krzywo. Aby dodać strony do tego samego dokumentu, włóż kolejne kartki i naciśnij `Enter`. Aby zakończyć, naciśnij `Escape`. Jeśli naciśniesz `Escape`, gdy podajnik jeszcze pracuje, Paperback poprosi o potwierdzenie zatrzymania skanowania.
+
+Opcja **Podajnik dokumentów, dwustronnie** skanuje obie strony każdej kartki i domyślnie zachowuje je obie.
+
+Po włączeniu opcji **Pomijaj puste strony** Paperback nie dodaje pustych stron do dokumentu. Jeśli stos jest zadrukowany tylko z jednej strony, przy skanowaniu dwustronnym zostaną tylko zadrukowane strony, niezależnie od tego, którą stroną włożono kartki. Strona jest uznawana za pustą, jeśli nic na niej nie ma lub jeśli widać jedynie nadruk przebijający z drugiej strony cienkiego papieru. Strona ze zdjęciem, pismem odręcznym, tabelą z liczbami lub tekstem w języku, którego OCR nie rozpoznaje przy bieżących ustawieniach, zostanie zachowana. Paperback odnotuje, że nie znaleziono tekstu. Opcja jest domyślnie wyłączona, bo strona z samym słabo widocznym podpisem też może wyglądać na pustą. Na koniec skanowania dwustronnego z włączoną opcją Paperback podsumuje wynik, na przykład „5 kartek, 7 stron, pominięto 3 puste strony.” Jeśli na kilku stronach z rzędu coś jest, ale nie udało się rozpoznać tekstu, Paperback zwróci uwagę, że język OCR może nie odpowiadać językowi dokumentu.
+
+Dokument otwiera się po odczytaniu pierwszej strony. Kolejne strony pojawiają się w miarę rozpoznawania tekstu, więc można już czytać dokument, kiedy skaner nadal pracuje. Gdy okno **Skanowanie** jest otwarte, treść dokumentu jest aktualizowana mniej więcej co sekundę. Jeśli zamkniesz to okno, zanim OCR skończy pracę, pozostałe strony zostaną dodane razem, żeby tekst pod kursorem nie zmieniał się w trakcie czytania. Wtedy Paperback poda ostateczną liczbę stron. Do tego czasu nie można zapisać skanu ani zamknąć jego karty. Jeśli spróbujesz zamknąć Paperbacka, program poprosi o potwierdzenie: strony już dodane pozostaną, ale te czekające na rozpoznanie przepadną.
+
+Jeśli strony nie da się zapisać, na przykład z powodu braku miejsca na dysku, Paperback zatrzyma skanowanie i wyjaśni dlaczego. Wcześniej zapisane strony zostaną zachowane.
+
+### Gdy strona wymaga uwagi
+
+Paperback informuje, gdy ze stroną jest coś nie tak:
+
+* Stronę obróconą do góry nogami lub na bok Paperback ustawia automatycznie we właściwym położeniu i krótko o tym informuje, na przykład „Strona 3 była do góry nogami. Obrócono ją.” Nie trzeba nic robić.
+* Pusta strona zwykle oznacza, że kartkę ułożono niewłaściwą stroną. Przy skanowaniu z szyby Paperback czeka na decyzję: odwróć kartkę i wybierz **Skanuj ponownie** lub wybierz **Pomiń**, aby nie dodawać strony. Przy skanowaniu z podajnika puste strony są zachowywane, a w trybie jednostronnym Paperback informuje, że wyglądają na puste. Jeśli włączysz **Pomijaj puste strony**, program ich nie doda i uwzględni je w podsumowaniu.
+* Mało tekstu lub tekst dochodzący do krawędzi skanu może oznaczać, że kartka leży krzywo. Paperback powie o tym, ale nie zatrzyma skanowania. Przy skanowaniu z szyby obok przycisku **Skanuj następną stronę** pojawi się **Skanuj ponownie**. Popraw ułożenie kartki i wybierz **Skanuj ponownie**, aby zastąpić tę stronę, albo naciśnij `Enter`, aby przejść do następnej. Przy skanowaniu z podajnika Paperback wskaże, której strony dotyczy uwaga.
+
+### Zapisywanie skanu
+
+Paperback przechowuje skan w toku w podfolderze `scans` folderu ustawień. Aby go zachować, wybierz **Plik > Zapisz skan jako...** i wskaż miejsce zapisu. Paperback zapisuje obrazy stron w archiwum komiksów (`.cbz`), które można otworzyć w nim samym lub w innych czytnikach komiksów. W archiwum obok obrazów jest też rozpoznany tekst, dlatego przy ponownym otwarciu skanu w Paperbacku, również na innym komputerze, OCR nie musi go rozpoznawać od nowa. Inne czytniki komiksów po prostu pomijają ten tekst. Po zapisaniu w Paperbacku otwarta jest zapisana kopia.
+
+Gdy zamykasz niezapisany skan, Paperback pyta, czy zapisać go przed zamknięciem. Jeśli wybierzesz **Nie zapisuj**, skan zostanie usunięty.
+
+Paperback nie usuwa skanów bez Twojej decyzji. Jeśli przy zamknięciu programu skan był otwarty i włączono ponowne otwieranie dokumentów, Paperback spróbuje otworzyć go przy następnym uruchomieniu. Jeśli skan nie zostanie przywrócony, program poda liczbę znalezionych niezapisanych skanów z poprzedniej sesji. Możesz wybrać **Otwórz**, **Usuń...** (Paperback poprosi o potwierdzenie) lub **Zachowaj na później**, aby pytanie pojawiło się przy następnym uruchomieniu. Jeśli Paperback zamknął się niespodziewanie podczas dodawania strony, przy następnym uruchomieniu naprawi skan, zachowa wszystkie strony zapisane w całości i poinformuje o odzyskaniu.
+
+Aby zapisać tylko tekst, z podmenu **Plik > Eksport** wybierz **Eksportuj do zwykłego tekstu...** lub **Eksportuj do Markdown...**. Aby ponownie rozpoznać tekst na stronie, wybierz **Rozpoznaj bieżącą stronę** (`Ctrl+Shift+R`).
+
+W Linuksie do skanowania potrzebny jest SANE. Zainstaluj pakiet `sane-utils` za pomocą menedżera pakietów, a do skanerów sieciowych także `sane-airscan`. Paperback poinformuje, jeśli nie ma SANE.
+
 ## Skróty klawiszowe
 
 Paperback został zaprojektowany przede wszystkim do pracy z klawiaturą. Poniżej znajdują się aktualne skróty.
@@ -91,6 +146,7 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 
 * `Ctrl+O`: Otwórz dokument.
 * `Ctrl+L` (macOS: `Cmd+Option+O`): Otwórz dokument z odnośnika internetowego.
+* Polecenia **Skanuj dokument...** i **Zapisz skan jako...** nie mają domyślnych skrótów. Możesz je przypisać w oknie **Dostosuj skróty klawiszowe**.
 * `Ctrl+F4` (macOS: `Cmd+W`): Zamknij bieżący dokument.
 * `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Zamknij wszystkie otwarte dokumenty.
 * `Ctrl+Shift+T`: Otwórz ponownie ostatnio zamknięty dokument.
@@ -212,6 +268,17 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 * `Enter` na obrazie, który nie jest odnośnikiem: pokaż tekst rozpoznany na obrazie w osobnym widoku. Widok zamkniesz klawiszem `Escape`. Ani obraz, ani tekst dokumentu się nie zmieniają.
 * `Shift+F10` albo klawisz menu aplikacji w tekście dokumentu: otwórz menu kontekstowe. Na obrazie w dokumencie PDF, EPUB, HTML, Markdown, CHM, FB2 lub w komiksie menu pozwala także zapisać obraz do pliku, a w systemach Windows i macOS odczytać tekst z obrazu. W ten sposób odczytasz tekst z obrazu, który jest jednocześnie odnośnikiem.
 
+## Scribe for Documents
+
+Scribe for Documents to usługa internetowa firmy Pneuma Solutions, która zwiększa dostępność dokumentów: rozpoznaje tekst na zeskanowanych stronach i opisuje obrazy. W systemach Windows i macOS Paperback może wysłać dokument do Scribe i otworzyć wynik konwersji do czytania. Potrzebujesz konta w Scribe. Każda strona konwertowanego dokumentu wykorzystuje jedną stronę z limitu na koncie.
+
+* **Logowanie:** na karcie **Scribe** w **Ustawieniach** wybierz **Zaloguj się...**, aby otworzyć przeglądarkę. Zaloguj się w niej i wróć do Paperbacka. Na karcie zobaczysz informacje o koncie i liczbę pozostałych stron. Przycisk **Zarządzaj kontem...** otwiera konto w witrynie Scribe. Paperback przechowuje dane logowania w Menedżerze poświadczeń w Windows lub w Pęku kluczy w macOS. Przycisk **Wyloguj się** usuwa te dane.
+* **Domyślne ustawienia konwersji:** na karcie **Scribe** ustawisz też domyślne opcje nowych konwersji dla swojego konta: język i dialekt, głos, jego płeć i tempo mowy oraz tablicę brajlowską i liczbę znaków brajlowskich w wierszu. Z tych samych ustawień korzystają witryna i aplikacje Scribe. Wybierz **OK**, aby je zapisać.
+* **Usługi > Scribe > Przekonwertuj dokument...** konwertuje otwarty dokument lub inny wskazany plik. Przed rozpoczęciem Paperback podaje, ile stron wykorzysta konwersja i ile jeszcze pozostało na koncie. Jeśli limit nie wystarczy, Scribe przygotuje bezpłatny podgląd pierwszych stron. Strony pojawiają się w miarę przesyłania przez Scribe, więc możesz zacząć czytać przed zakończeniem konwersji. Wynik konwersji otwartego dokumentu pojawia się na jego karcie.
+* **Usługi > Scribe > Moje dokumenty...** wyświetla dokumenty zapisane na koncie Scribe. Możesz otworzyć je ponownie lub przenieść do kosza. Po 7 dniach Scribe trwale usuwa dokument z kosza.
+
+Paperback nie zachowuje kopii wyniku konwersji. Wynik pozostaje na koncie Scribe.
+
 ## iOS i Android
 
 Aplikacje na iOS i Androida korzystają z tego samego silnika odczytu co wersja komputerowa, więc otwierają te same formaty i tak samo zapamiętują pozycję czytania. Zaprojektowano je do pracy z VoiceOver w iOS i TalkBackiem w Androidzie.
@@ -265,6 +332,7 @@ Menu Więcej opcji zawiera pozostałe funkcje. Niektóre działają nieco inacze
 * **Znajdź:** wpisz szukany tekst albo wybierz wcześniejsze wyszukiwanie z Historii wyszukiwania. Określ, czy uwzględniać wielkość liter, czy szukać tylko całych słów i czy używać wyrażenia regularnego. Przyciski Znajdź poprzednie i Znajdź następne przenoszą do dopasowania i podają jego położenie. Ekran Znajdź pozostaje otwarty, aby można było kontynuować wyszukiwanie. W trybie mowy Znajdź pojawia się też jako jednostka nawigacji na pasku czytania, co pozwala przechodzić między dopasowaniami także z tego paska. Opcja **Zatrzymuj czytanie po akapicie z dopasowaniem**, dostępna w Ustawieniach w sekcji Synteza mowy, jest domyślnie włączona i zatrzymuje odczyt po akapicie zawierającym dopasowanie. Wyłącz ją, aby kontynuować czytanie od znalezionego miejsca. Przyciski Znajdź poprzednie i Znajdź następne na pasku czytania nadal pozwalają przechodzić między dopasowaniami.
 * **Przejdź do:** przenosi do wybranego wiersza, strony lub pozycji wyrażonej procentowo. Rodzaj pozycji wybiera się w polu Tryb.
 * **Ostatnie dokumenty:** lista wszystkich otwieranych dokumentów. Przy każdym podany jest stan: obecnie otwarty, zamknięty lub brak pliku. Każdy dokument ma dwie akcje czytnika ekranu: Usuń usuwa go z listy, a Zlokalizuj pozwala wskazać plik po jego przeniesieniu. Polecenie Wyczyść listę ostatnich dokumentów opróżnia listę, ale nie usuwa samych dokumentów.
+* **Zamknij wszystkie:** zamyka wszystkie otwarte dokumenty.
 * **Liczba słów:** liczba słów w dokumencie.
 * **Informacje o dokumencie:** tytuł, autor, nazwa pliku, postęp czytania oraz liczba słów, wierszy i znaków. W przypadku audiobooka podawana jest też liczba plików, a jeśli Paperback potrafi to ustalić, również całkowity i średni czas ich trwania.
 * **Eksport (Eksport dokumentu w iOS, Eksportuj jako w Androidzie):** zapisuje dokument jako zwykły tekst, HTML lub Markdown.
@@ -339,6 +407,10 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 
 #### Dodano
 
+##### Skanowanie
+* Polecenie **Plik > Skanuj dokument...** korzysta z systemowej obsługi skanerów, także sieciowych. Skanuje z szyby lub podajnika, jednostronnie lub dwustronnie. Paperback odczytuje komunikaty o kolejnych etapach, rozpoznaje tekst za pomocą OCR, koryguje obrót stron i otwiera skan do czytania, przeszukiwania i eksportu.
+* Przycisk **Skanuj ponownie** pozwala zastąpić źle zeskanowaną stronę. Przy skanowaniu dwustronnym można pominąć puste strony. Polecenie **Zapisz skan jako...** zapisuje skan wraz z rozpoznanym tekstem w wybranym miejscu. Jeśli awaria przerwie skanowanie, Paperback odzyska wszystkie strony zapisane w całości.
+
 ##### Czytanie na głos
 * Każdy dokument można czytać na głos przy użyciu głosów OneCore lub SAPI 5 w systemie Windows oraz głosów systemowych w macOS. `Ctrl+Spacja` uruchamia i zatrzymuje odczyt. Klawisze przewijania przenoszą między akapitami, a klawisze zmiany szybkości i głośności działają tak samo jak w audiobookach.
 * Na karcie Dźwięk w Ustawieniach można wybrać głos, tempo, wysokość głosu i przerwę między akapitami oraz wypróbować ustawienia przyciskiem Odtwórz próbkę. Można też wybrać osobny głos dla danej książki.
@@ -351,6 +423,11 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * Książki brajlowskie BARD z National Library Service, otwierane z archiwum ZIP albo pliku `.bopf`, są odczytywane jako jedna książka obejmująca wszystkie tomy, z użyciem kodu brajlowskiego wskazanego w pakiecie.
 * Jeśli czytasz na linijce brajlowskiej, włącz „Zachowuj zapis brajlowski książek do czytania na linijce brajlowskiej” na karcie Dokumenty w Ustawieniach. Paperback zachowa oryginalny zapis jako znaki brajlowskie Unicode, więc czytnik ekranu wyświetli go na linijce, zamiast ponownie tłumaczyć tekst na brajla. To samo robi polecenie `pb --keep-braille`.
 * Paperback rozpoznaje pliki zapisane w różnych krajowych odmianach brajlowskiego ASCII, między innymi norweskiej, duńskiej, francuskiej, hiszpańskiej, słowackiej, czeskiej i węgierskiej.
+
+##### Scribe for Documents
+* W Windows i macOS wybierz **Usługi > Scribe > Przekonwertuj dokument...**, aby przekonwertować dokument za pomocą Scribe for Documents firmy Pneuma Solutions. Czytanie można zacząć, zanim dotrą wszystkie strony. Wynik konwersji otwartego dokumentu pojawia się na jego karcie.
+* Na karcie **Scribe** w **Ustawieniach** możesz się zalogować, sprawdzić, ile stron pozostało na koncie, i ustawić domyślne opcje konwersji.
+* Polecenie **Usługi > Scribe > Moje dokumenty...** pozwala ponownie otworzyć wcześniejsze wyniki konwersji albo przenieść je do kosza.
 
 ##### Nowe formaty
 * Dokumenty XPS i OpenXPS.
@@ -379,6 +456,7 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * Jeśli strony dokumentu PDF lub XPS są czytane w niewłaściwej kolejności, użyj opcji Układ stron dokumentów PDF i XPS na karcie Dokumenty w Ustawieniach. Dla pojedynczego dokumentu wybierz Widok > Układ strony. Tryb Według kolumn wykrywa kolumny na podstawie położenia tekstu, zamiast stosować kolejność zapisaną w dokumencie. Wariant z zachowaniem podziału na wiersze nie scala ich w akapity. Opcja zastępuje dotychczasowy przełącznik scalania zawiniętych wierszy. W wierszu poleceń służy do tego `pb --layout`.
 
 ##### iOS i Android
+* Polecenie **Zamknij wszystkie** w menu **Więcej opcji** zamyka wszystkie otwarte dokumenty.
 * Polecenie Przejdź do ma w audiobookach tryb przejścia do czasu. Na klawiaturze iPada działa skrót `Cmd+J`. Ekran odtwarzania pokazuje bieżącą pozycję czasową i długość książki.
 * Każda książka zapamiętuje jednostkę nawigacji.
 * Zakładki i notatki są dostępne z przycisku Zakładka u góry ekranu. Przytrzymaj przycisk Zakładka lub użyj akcji tego przycisku dostępnych w czytniku ekranu, aby dodać albo edytować notatkę lub otworzyć listę Zakładki. Zakładki i notatki możesz przenosić między aplikacjami mobilnymi a wersją komputerową. Wyeksportuj dane dokumentu do pliku `.paperback` i zaimportuj go w drugiej aplikacji. Na klawiaturze działają też skróty zakładek z wersji komputerowej.
@@ -399,7 +477,6 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 #### Naprawiono
 
 ##### Ogólne
-* Głosy SAPI 5 korzystające ze strony kodowej Windows, takie jak Mikropuhe, poprawnie odczytują już znaki takie jak ä i ö.
 * Skróty ze znakami interpunkcyjnymi działają w każdym układzie klawiatury. Liczy się położenie klawisza w układzie amerykańskim.
 * Paperback nie zawiesza się już po otwarciu Ustawień skrótem z klawiszem `Shift` i znakiem interpunkcyjnym ani po próbie otwarcia z wiersza poleceń pliku, którego nie może odczytać. Nie zawiesza się też, gdy przy otwartym dialogu pojawią się wyniki OCR, inna instancja przekaże plik lub upłynie czas wyłącznika czasowego.
 * Bardzo głęboko zagnieżdżone dokumenty HTML i XML nie powodują już awarii.
@@ -410,6 +487,8 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * Tytuł dokumentu jest odczytywany po otwarciu także wtedy, gdy otwarcia nie poprzedza zamknięcie dialogu.
 * W spisie treści numer rozdziału jest odczytywany razem z tytułem.
 * W systemach macOS i Linux dokumentu zbyt długiego, by wczytać go w całości naraz, Paperback nie przewija już samoczynnie do końca i nie zapisuje końca jako pozycji czytania.
+* W macOS odtwarzanie przełącza się na nowe domyślne urządzenie wyjściowe, na przykład po odłączeniu słuchawek. Nie trzeba ponownie uruchamiać Paperbacka, aby odzyskać dźwięk.
+* W macOS VoiceOver odczytuje elementy sterujące w obrębie właściwej grupy w Ustawieniach, podaje etykiety pól liczbowych, takich jak **Szybkość czytania (słowa na minutę)**, i nie powtarza już nazw list rozwijanych.
 
 ##### Dokumenty
 * Strony wykorzystujące tabele do rozmieszczenia treści są odczytywane jako tekst, więc działają w nich funkcja Znajdź, klawisz `Enter` i nawigacja po nagłówkach.

@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Bìa mềm - version 1.1
 
@@ -104,7 +104,7 @@ Paperback ghi nhớ những cài đặt này cho mỗi máy quét riêng biệt.
 
 ### Quét từ khay nạp tài liệu
 
-Nạp các trang và chọn Quét. Paperback quét tất cả chúng, công bố trang đầu tiên khi văn bản của nó được đọc, sau đó nói có bao nhiêu trang cho đến nay cứ sau vài giây, để lời nói không bị tụt lại so với khay nạp. Mỗi trang đều được giữ; trang không có gì trên đó sẽ được ghi chú là trống, vì nó có thể bị lộn ngược. Khi khay nạp trống, nó cho bạn biết đã quét bao nhiêu trang, theo sau là bất kỳ điều gì nó nhận thấy về các trang cụ thể (xoay, trống, không được xếp hàng). Để quét thêm trang vào cùng một tài liệu, nạp chúng và nhấn Enter; nhấn Escape để kết thúc. Nếu bạn nhấn Escape trong khi khay nạp vẫn đang quét, Paperback sẽ hỏi trước khi dừng lại.
+Nạp các trang và chọn Quét. Paperback quét tất cả các trang, thông báo trang đầu tiên khi văn bản của nó được đọc, rồi cứ vài giây lại cho biết đến lúc đó đã có bao nhiêu trang, để lời nói không bị tụt lại so với khay nạp. Mọi trang đều được giữ lại; trang không có gì trên đó sẽ được ghi chú là có vẻ trống, vì có thể nó bị đặt sai mặt. Khi khay nạp hết giấy, Paperback cho bạn biết đã quét bao nhiêu trang, theo sau là bất kỳ điều gì nó nhận thấy về từng trang cụ thể (bị xoay, trống, không thẳng hàng). Để quét thêm trang vào cùng một tài liệu, hãy nạp chúng và nhấn Enter; nhấn Escape để kết thúc. Nếu bạn nhấn Escape trong khi khay nạp vẫn đang quét, Paperback sẽ hỏi trước khi dừng lại.
 
 Khay nạp tài liệu, cả hai mặt, quét mặt trước và mặt sau của mỗi trang tính và giữ cả hai.
 
@@ -119,7 +119,7 @@ Nếu không thể lưu một trang, ví dụ vì đĩa đầy, Paperback sẽ d
 Paperback cho bạn biết, bằng lời nói đơn giản, khi có điều gì đó về một trang có vẻ sai:
 
 * Một trang bị lật ngược hoặc lệch hướng sẽ được tự động xoay về đúng hướng, và Paperback sẽ thông báo ngắn gọn, ví dụ "Trang 3 bị lật ngược; đã sửa chữa." Bạn không cần làm gì cả.
-* Một trang trống thường là trang được đặt úp xuống. Trên Mặt phẳng, Paperback sẽ dừng lại và hỏi: hãy lật trang và chọn Quét lại, hoặc chọn Bỏ qua để bỏ qua nó. Từ bộ ăn tài liệu, một trang trống sẽ được giữ lại và thông báo là có vẻ trống, trừ khi Bỏ qua trang trống được bật, trong trường hợp đó nó sẽ bị bỏ qua và được tính.
+* Một trang trống thường là trang được đặt sai mặt. Trên máy quét phẳng, Paperback dừng lại và hỏi: hãy lật trang lại rồi chọn Quét lại, hoặc chọn Bỏ qua để loại trang đó ra. Với khay nạp tài liệu, trang trống được giữ lại và thông báo là có vẻ trống, trừ khi Bỏ qua trang trống đang bật, khi đó trang sẽ bị loại ra và được tính vào số trang bỏ qua.
 * Rất ít văn bản, hoặc văn bản chạm vào cạnh của bản quét, có thể có nghĩa là trang không được xếp hàng đúng. Paperback sẽ thông báo nhưng không dừng lại: trên Mặt phẳng, một nút Quét lại sẽ xuất hiện bên cạnh Trang Tiếp Theo. Căn chỉnh trang và chọn Quét lại để quét lại nó tại vị trí của nó, hoặc chỉ cần nhấn Enter để chuyển sang trang tiếp theo. Từ bộ ăn tài liệu nó sẽ cho bạn biết đó là trang nào.
 
 ### Lưu những gì bạn đã quét
@@ -489,6 +489,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * Số chương của mục mục lục được thông báo cùng với tiêu đề của nó.
 * Trên macOS và Linux, một tài liệu quá dài để tải cùng một lúc không còn chạy trước đến cuối của nó và lưu đó dưới dạng vị trí đọc.
 * Trên macOS, phát lại chuyển sang thiết bị đầu ra mặc định mới, chẳng hạn như khi rút tai nghe, thay vì im lặng cho đến khi Paperback khởi động lại.
+* Trên macOS, VoiceOver đọc các điều khiển của mỗi nhóm Cài đặt bên trong nhóm đó, đặt tên cho các trường số như Reading speed theo nhãn của chúng, và không còn đọc tên của danh sách thả xuống hai lần.
 
 ##### Tài liệu
 * Các trang sử dụng bảng cho bố cục của chúng được đọc dưới dạng văn bản, vì vậy Tìm, `Enter` và Tiêu đề mục hoạt động trong chúng.

@@ -138,7 +138,7 @@ struct Session {
 	/// The run going on, until the OCR thread has finished with its last page.
 	run: Option<Arc<Run>>,
 	run_started: Instant,
-	/// The flatbed page came out blank, probably face down, and the window waits for Rescan or Skip.
+	/// The flatbed page came out blank, probably the wrong side up, and the window waits for Rescan or Skip.
 	asking_blank: bool,
 	/// A flatbed page that may not be lined up, offered for Rescan; scanning the next page goes on without it.
 	rescan: Option<usize>,

@@ -102,7 +102,7 @@ Put a page face down on the glass and choose Scan. Paperback scans it, reads it 
 
 ### Scanning from the document feeder
 
-Load the pages and choose Scan. Paperback scans them all, announces the first page as its text is read, and then says how many pages it has so far every few seconds, so speech doesn't fall behind the feeder. Every page is kept; one with nothing on it is noted as looking blank, since it might be face down. When the feeder is empty it tells you how many pages it scanned, followed by anything it noticed about particular pages (turned, blank, not lined up). To scan more pages into the same document, load them and press Enter; press Escape to finish. If you press Escape while the feeder is still scanning, Paperback asks before stopping it.
+Load the pages and choose Scan. Paperback scans them all, announces the first page as its text is read, and then says how many pages it has so far every few seconds, so speech doesn't fall behind the feeder. Every page is kept; one with nothing on it is noted as looking blank, since it might be the wrong side up. When the feeder is empty it tells you how many pages it scanned, followed by anything it noticed about particular pages (turned, blank, not lined up). To scan more pages into the same document, load them and press Enter; press Escape to finish. If you press Escape while the feeder is still scanning, Paperback asks before stopping it.
 
 Document feeder, both sides, scans the front and back of every sheet and keeps both.
 
@@ -117,7 +117,7 @@ If a page can't be saved, for example because the disk is full, Paperback stops 
 Paperback tells you, in plain words, when something about a page looks wrong:
 
 * A page upside down or sideways is turned the right way up automatically, and Paperback says so briefly, for example "Page 3 was upside down; corrected." You don't need to do anything.
-* A blank page is usually one placed face down. On the flatbed, Paperback stops and asks: turn the page over and choose Rescan, or choose Skip to leave it out. From the document feeder, a blank page is kept and announced as looking blank, unless Skip blank pages is on, in which case it's left out and counted.
+* A blank page is usually one placed the wrong side up. On the flatbed, Paperback stops and asks: turn the page over and choose Rescan, or choose Skip to leave it out. From the document feeder, a blank page is kept and announced as looking blank, unless Skip blank pages is on, in which case it's left out and counted.
 * Very little text, or text that touches the edge of the scan, can mean the page isn't lined up. Paperback says so but doesn't stop: on the flatbed, a Rescan button appears beside Scan Next Page. Straighten the page and choose Rescan to scan it again in its place, or just press Enter to go on to the next page. From the document feeder it tells you which page it was.
 
 ### Saving what you scanned
@@ -486,6 +486,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * A contents entry's chapter number is announced with its title.
 * On macOS and Linux, a document too long to load at once no longer runs ahead to its end and saves that as the reading position.
 * On macOS, playback moves to the new default output device, such as when headphones are unplugged, instead of going silent until Paperback restarts.
+* On macOS, VoiceOver reads each Settings group's controls inside the group, names number fields such as Reading speed after their labels, and no longer reads a dropdown's name twice.
 
 ##### Documents
 * Pages that use a table for their layout read as text, so Find, `Enter`, and headings work in them.

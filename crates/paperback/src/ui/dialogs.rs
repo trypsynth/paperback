@@ -1,12 +1,14 @@
 pub(super) use wx_utils::{
 	add_ok_cancel_footer, add_single_button_footer, bind_enter_confirms, build_ok_cancel_buttons, dialog_padding,
 };
-use wxdragon::prelude::{Dialog, WxWidget};
+use wxdragon::prelude::{Dialog, SpinCtrl, StaticText, WxWidget};
 
 #[cfg(target_os = "macos")]
 mod activation;
 #[cfg(target_os = "macos")]
 use activation::bind_enter_button;
+#[cfg(target_os = "macos")]
+mod spin_label;
 
 /// wxDragon's `Dialog` is `Copy` with no `Drop`, so one never destroyed stayed alive, hidden, with all its controls and handlers until exit.
 struct DestroyOnDrop(Dialog);
@@ -86,3 +88,10 @@ mod word_count;
 pub use word_count::{AudioOnlySummary, show_word_count_dialog};
 mod zip_entries;
 pub use zip_entries::{ZipChoice, show_zip_entries_dialog};
+
+/// Names a spin control after the label before it, for screen readers that don't make the link themselves.
+#[cfg_attr(not(target_os = "macos"), expect(unused_variables, reason = "only macOS needs the link"))]
+fn link_spin_label(spin: SpinCtrl, label: StaticText) {
+	#[cfg(target_os = "macos")]
+	spin_label::link_label(spin, &label.get_label());
+}

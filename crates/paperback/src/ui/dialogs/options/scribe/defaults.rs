@@ -6,7 +6,7 @@ use patois::t;
 use serde_json::Value;
 use wxdragon::prelude::*;
 
-use super::super::{OPTION_PADDING, labeled_choice, labeled_row};
+use super::super::{super::link_spin_label, OPTION_PADDING, labeled_choice, labeled_row};
 
 /// Scribe's speaking rates, in tenths of normal speed, as the iOS app offers them.
 const RATES: RangeInclusive<u32> = 5..=20;
@@ -98,11 +98,13 @@ impl Defaults {
 		// TRANSLATORS: Label on the Scribe tab of Settings
 		let cells_label = StaticText::builder(&form).with_label(&t("Braille cells per li&ne:")).build();
 		let cells = SpinCtrl::builder(&form).with_range(BRAILLE_SIZES.0, BRAILLE_SIZES.1).build();
+		link_spin_label(cells, cells_label);
 		// TRANSLATORS: Option on the Scribe tab of Settings
 		let split = CheckBox::builder(&form).with_label(&t("Spli&t braille into pages")).build();
 		// TRANSLATORS: Label on the Scribe tab of Settings
 		let lines_label = StaticText::builder(&form).with_label(&t("Braille lines &per page:")).build();
 		let lines = SpinCtrl::builder(&form).with_range(BRAILLE_SIZES.0, BRAILLE_SIZES.1).build();
+		link_spin_label(lines, lines_label);
 		// TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
 		let large_print = CheckBox::builder(&form).with_label(&t("Large pr&int")).build();
 		// TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents

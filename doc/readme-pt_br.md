@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: fb95996b073f5366; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,ad55498d,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,2565028a); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - versão 1.1
 
@@ -104,7 +104,7 @@ Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Pape
 
 ### Digitalização pela alimentação de documentos
 
-Carregue as páginas e escolha Digitalizar. O Paperback digitaliza todas elas, anuncia a primeira página conforme seu texto é lido e depois diz quantas páginas tem até o momento a cada poucos segundos, para que a fala não fique atrás da alimentação. Cada página é mantida; uma que não tem nada nela é anotada como parecendo vazia, já que pode estar de face para baixo. Quando a alimentação está vazia, ele informa quantas páginas digitalizou, seguido de qualquer coisa que tenha notado sobre páginas específicas (giradas, vazias, não alinhadas). Para digitalizar mais páginas no mesmo documento, carregue-as e pressione Enter; pressione Escape para finalizar. Se você pressionar Escape enquanto a alimentação ainda está digitalizando, o Paperback pergunta antes de parar.
+Carregue as páginas e escolha Digitalizar. O Paperback digitaliza todas elas, anuncia a primeira página conforme seu texto é lido e depois diz quantas páginas tem até o momento a cada poucos segundos, para que a fala não fique atrás do alimentador. Cada página é mantida; uma que não tem nada nela é anotada como parecendo vazia, já que pode estar com o lado errado para cima. Quando o alimentador está vazio, ele informa quantas páginas digitalizou, seguido de qualquer coisa que tenha notado sobre páginas específicas (giradas, vazias, não alinhadas). Para digitalizar mais páginas no mesmo documento, carregue-as e pressione Enter; pressione Escape para finalizar. Se você pressionar Escape enquanto o alimentador ainda está digitalizando, o Paperback pergunta antes de interrompê-lo.
 
 Alimentação de documentos, ambos os lados, digitaliza a frente e o verso de cada folha e mantém ambos.
 
@@ -119,7 +119,7 @@ Se uma página não pode ser salva, por exemplo porque o disco está cheio, o Pa
 Paperback informa a você, em palavras simples, quando algo sobre uma página parece errado:
 
 * Uma página de cabeça para baixo ou de lado é virada para a posição correta automaticamente, e Paperback avisa brevemente, por exemplo "Página 3 estava de cabeça para baixo; corrigida." Você não precisa fazer nada.
-* Uma página vazia é geralmente aquela colocada com o verso para baixo. Na Plataforma, Paperback para e pergunta: vire a página e escolha Redigitalizar, ou escolha Pular para deixá-la de fora. Do alimentador de documentos, uma página vazia é mantida e anunciada como parecendo vazia, a menos que Pular páginas em branco esteja ativada, nesse caso ela é deixada de fora e contada.
+* Uma página vazia geralmente é aquela colocada com o lado errado para cima. Na mesa plana, o Paperback para e pergunta: vire a página e escolha Digitalizar novamente, ou escolha Ignorar para deixá-la de fora. Do alimentador de documentos, uma página vazia é mantida e anunciada como parecendo vazia, a menos que Ignorar páginas em branco esteja ativada; nesse caso, ela é deixada de fora e contada.
 * Muito pouco texto, ou texto que toca na borda da digitalização, pode significar que a página não está alinhada. Paperback avisa mas não para: na Plataforma, um botão Redigitalizar aparece ao lado de Digitalizar Próxima Página. Alinhe a página e escolha Redigitalizar para digitalizá-la novamente em seu lugar, ou apenas pressione Enter para ir para a próxima página. Do alimentador de documentos ele informa qual página era.
 
 ### Salvando o que você digitalizou
@@ -489,6 +489,7 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * O número do capítulo de uma entrada de conteúdo é anunciado com seu título.
 * No macOS e Linux, um documento muito longo para carregar de uma vez não avança mais até o final e salva isso como a posição de leitura.
 * No macOS, a reprodução muda para o novo dispositivo de saída padrão, como quando os fones de ouvido são desconectados, em vez de ficar em silêncio até o Paperback reiniciar.
+* No macOS, o VoiceOver lê os controles de cada grupo de Configurações dentro do grupo, nomeia campos numéricos como Velocidade de leitura de acordo com seus rótulos e não lê mais duas vezes o nome de uma lista suspensa.
 
 ##### Documentos
 * Páginas que usam uma tabela para seu layout são lidas como texto, portanto Localizar, `Enter` e títulos funcionam nelas.
