@@ -422,6 +422,33 @@ img {
 	max-width: var(--measure);
 }
 
+/* Phone screenshots side by side, each with a line under it. On a narrow screen they wrap rather than shrink past reading. */
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11rem, 15rem));
+	gap: 1.5rem;
+	max-width: none;
+	margin: 1.5rem 0 1rem;
+}
+
+.gallery figure {
+	margin: 0;
+	text-align: center;
+}
+
+.gallery img {
+	display: block;
+	border-radius: 18px;
+	border: 5px solid #0f0d17;
+	box-shadow: 0 12px 30px rgb(10 6 30 / 25%);
+}
+
+.gallery figcaption {
+	margin-top: 0.7rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
 /* A grid of cards, each one a heading and a paragraph. It is still a run of headings to a screen
  * reader; the grid is only where the boxes sit. */
 .cards {

@@ -50,6 +50,23 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 </div>
 </div>
 
+## See it on a phone
+
+<div class="gallery">
+<figure>
+<img src="/images/screens/android-listen.jpg" width="540" height="960" alt="Paperback on Android reading Alice's Adventures in Wonderland aloud, one paragraph at a time, with previous, pause and next buttons below." />
+<figcaption>Listen, a paragraph at a time</figcaption>
+</figure>
+<figure>
+<img src="/images/screens/android-read.jpg" width="540" height="960" alt="The first page of Chapter One of Alice's Adventures in Wonderland, in plain, readable text." />
+<figcaption>Or read it yourself</figcaption>
+</figure>
+<figure>
+<img src="/images/screens/android-contents.jpg" width="540" height="960" alt="The table of contents for Alice's Adventures in Wonderland, with the chapter being read highlighted." />
+<figcaption>Jump to any chapter</figcaption>
+</figure>
+</div>
+
 ## On your computer and your phone
 
 <div class="platforms">
