@@ -54,7 +54,7 @@
 
   // Each development build replaces the last, so its counts start again from nothing every time and say nothing about it.
   // `showHeading` is off where a heading in the summary that opens the section already names it.
-  const render = (release, label, subtitle = "", showMac = false, showCounts = true, showHeading = true, system = null) => {
+  const render = (release, label, subtitle = "", showMac = false, showCounts = true, showHeading = true, system = null, allTotal = null) => {
     const assets = (release.assets ?? []).filter(a => !legacyAssetNames.has(a.name.toLowerCase()));
     const exes = assets.filter(a => a.name.toLowerCase().endsWith(".exe"));
     const winZips = assets.filter(a => a.name.toLowerCase().endsWith(".zip"));
@@ -106,7 +106,7 @@
       ${showHeading ? `<h3>${heading}</h3>` : ""}
       ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ""}
       ${primaryHtml}
-      ${showCounts && !store ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}</p>` : ""}
+      ${showCounts && !store ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}${allTotal === null ? "" : ` of this version, ${allTotal.toLocaleString("en")} of every version`}</p>` : ""}
       ${primaryHtml ? `<h4>${store ? "For Windows, Mac, and Linux, free" : "All downloads"}</h4>` : ""}
       <ul>
         ${rows.join("\n        ")}
@@ -122,7 +122,10 @@
     const stable = releases.find(isStable);
     const dev = releases.find(r => r.tag_name === "latest");
     const previousStable = releases.filter(isStable).slice(1);
-    stableEl.innerHTML = stable ? render(stable, "Paperback", "The current version, for everyone", true, true, true, system) : "No stable release found.";
+    // Every stable release's downloads, counted the same way as each release's own. The request above fetches 50
+    // releases, which covers every one so far.
+    const allTotal = releases.filter(isStable).reduce((sum, r) => sum + releaseTotal(r), 0);
+    stableEl.innerHTML = stable ? render(stable, "Paperback", "The current version, for everyone", true, true, true, system, allTotal) : "No stable release found.";
     devEl.innerHTML = dev ? render(dev, "Development Build", "", true, false, false) : "No development builds found.";
     if (previousStable.length > 0) {
       // One line per release, linking to its page on GitHub, which lists every file it had.
