@@ -11,7 +11,7 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <p class="lede">Every book and document in one app. EPUBs, PDFs, Word files, Kindle books, and more open side by side in tabs, and you read and search them all the same way. Paperback can read any of them out loud, too.</p>
 <ul class="cta">
 <li><a id="hero-download" href="/downloads">Download Paperback</a></li>
-<li><a href="/downloads#mobile-apps">Get the phone app</a></li>
+<li id="hero-phones"><a href="/downloads#mobile-apps">iPhone, iPad, and Android</a></li>
 </ul>
 <p class="hero-note">Free for Windows, Mac, and Linux. $19.99 for iPhone, iPad, and Android. No ads, no tracking.</p>
 </div>
@@ -127,12 +127,16 @@ The computer versions are free, and Paperback's source code is public on [GitHub
 	const agent = navigator.userAgent;
 	const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
 	const touchMac = /Mac/.test(platform) && navigator.maxTouchPoints > 1;
+	// On a phone the first button is already its store, so the link to both phone apps beside it goes.
+	const phones = document.getElementById("hero-phones");
 	if (/iPhone|iPad|iPod/.test(agent) || touchMac) {
 		button.textContent = "Get it on the App Store";
 		button.href = "https://apps.apple.com/app/id6775220909";
+		phones.remove();
 	} else if (/Android/.test(agent)) {
 		button.textContent = "Get it on Google Play";
 		button.href = "https://play.google.com/store/apps/details?id=dev.paperback.android";
+		phones.remove();
 	} else if (/Win/.test(platform)) {
 		button.textContent = "Download for Windows";
 	} else if (/Mac/.test(platform)) {

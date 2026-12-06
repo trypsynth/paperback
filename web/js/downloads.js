@@ -13,12 +13,13 @@
 
   const getReleases = () => fetchJSON(`https://api.github.com/repos/${owner}/${repo}/releases?per_page=50`);
 
-  // Which computer the visitor is on, to offer its download first. Chrome and Edge say whether a PC is ARM;
-  // other browsers don't, so they get the x64 build, which ARM PCs also run.
+  // Which system the visitor is on, to offer its download first, or on a phone or tablet its store. Chrome and Edge say
+  // whether a PC is ARM; other browsers don't, so they get the x64 build, which ARM PCs also run.
   const detectSystem = async () => {
     const agent = navigator.userAgent;
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
-    if (/iPhone|iPad|iPod|Android/.test(agent) || (/Mac/.test(platform) && navigator.maxTouchPoints > 1)) return null;
+    if (/iPhone|iPad|iPod/.test(agent) || (/Mac/.test(platform) && navigator.maxTouchPoints > 1)) return { os: "ios" };
+    if (/Android/.test(agent)) return { os: "android" };
     let arm = /aarch64|arm64/i.test(agent);
     try {
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
@@ -86,17 +87,27 @@
           : system.os === "linux" && linuxAppImages.length
             ? { asset: pick(linuxAppImages), label: "Download for Linux", note: "AppImage, which runs on most Linux systems" }
             : null;
+    // None of the files below runs on a phone, so there the store comes first.
+    const store = !system
+      ? null
+      : system.os === "android"
+        ? { url: "https://play.google.com/store/apps/details?id=dev.paperback.android", label: "Get it on Google Play", note: "$19.99, for Android 7 and later" }
+        : system.os === "ios"
+          ? { url: "https://apps.apple.com/app/id6775220909", label: "Get it on the App Store", note: "$19.99, for iPhone and iPad on iOS 17 and later" }
+          : null;
     const primaryHtml = primary
       ? `<p class="primary-download"><a class="button" href="${primary.asset.browser_download_url}">${primary.label}</a><span class="size">${primary.note}, ${fmtSize(primary.asset.size)}</span></p>`
-      : "";
+      : store
+        ? `<p class="primary-download"><a class="button" href="${store.url}">${store.label}</a><span class="size">${store.note}</span></p>`
+        : "";
     // The development build's tag is "latest", which says nothing a reader needs after its name.
     const heading = release.tag_name === "latest" ? label : `${label} ${version}`;
     return `
       ${showHeading ? `<h3>${heading}</h3>` : ""}
       ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ""}
       ${primaryHtml}
-      ${showCounts ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}</p>` : ""}
-      ${primaryHtml ? "<h4>All downloads</h4>" : ""}
+      ${showCounts && !store ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}</p>` : ""}
+      ${primaryHtml ? `<h4>${store ? "For Windows, Mac, and Linux, free" : "All downloads"}</h4>` : ""}
       <ul>
         ${rows.join("\n        ")}
         <li><a href="${release.html_url}">Release notes on GitHub</a></li>
