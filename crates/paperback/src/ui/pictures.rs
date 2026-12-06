@@ -29,6 +29,10 @@ const GAP: f64 = 10.0;
 const MIN_SIDE: u32 = 8;
 
 /// One picture, placed in the space its paragraph holds above it.
+#[cfg_attr(
+	not(any(target_os = "windows", target_os = "macos")),
+	expect(dead_code, reason = "Linux doesn't draw pictures yet")
+)]
 pub struct Placed {
 	/// The first character of the paragraph the picture is drawn above.
 	pub paragraph: CtrlPos,
@@ -114,6 +118,10 @@ pub fn forget(text_ctrl: ReaderCtrl) {
 	let _ = text_ctrl;
 }
 
+#[cfg_attr(
+	target_os = "windows",
+	expect(clippy::cast_possible_truncation, reason = "spacing in tenths of a millimetre fits an i32")
+)]
 /// Holds `height` above the paragraph, hides its placeholders, and makes a description on a line of its own a caption.
 fn format_paragraph(text_ctrl: ReaderCtrl, pictures: &[Held], height: f64, place: &impl Fn(DocPos) -> CtrlPos) {
 	let first = &pictures[0].place;

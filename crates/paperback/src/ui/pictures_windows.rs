@@ -34,8 +34,13 @@ struct Picture {
 	placed: Placed,
 	/// All the space its paragraph holds, which the paragraph's first line sits just below.
 	held: f64,
-	/// `None` until first drawn; then `Some(None)` if it couldn't be decoded.
-	bitmap: Option<Option<Bitmap>>,
+	bitmap: Decoded,
+}
+
+enum Decoded {
+	NotYet,
+	Ready(Bitmap),
+	Failed,
 }
 
 struct Shown {
@@ -77,7 +82,7 @@ pub fn register(text_ctrl: ReaderCtrl, placed: Vec<Placed>, appended: bool) {
 		entry.pictures.extend(placed.into_iter().map(|placed| Picture {
 			held: held[&placed.paragraph],
 			placed,
-			bitmap: None,
+			bitmap: Decoded::NotYet,
 		}));
 		new
 	});
@@ -147,8 +152,11 @@ fn paint(hwnd: HWND) {
 			if top > client.bottom || top + height < 0 {
 				continue;
 			}
-			let bitmap = picture.bitmap.get_or_insert_with(|| decode(&picture.placed.bytes, width, height, background));
-			let Some(bitmap) = bitmap else { continue };
+			if matches!(picture.bitmap, Decoded::NotYet) {
+				picture.bitmap =
+					decode(&picture.placed.bytes, width, height, background).map_or(Decoded::Failed, Decoded::Ready);
+			}
+			let Decoded::Ready(bitmap) = &picture.bitmap else { continue };
 			let info = BITMAPINFO {
 				bmiHeader: BITMAPINFOHEADER {
 					biSize: u32::try_from(size_of::<BITMAPINFOHEADER>()).unwrap_or_default(),
@@ -193,7 +201,7 @@ fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<
 	let stride = (w * 3).next_multiple_of(4);
 	let mut bgr = vec![0; stride * h];
 	for (y, row) in page.rgba.chunks_exact(w * 4).enumerate() {
-		for (x, pixel) in row.chunks_exact(4).enumerate() {
+		for (x, pixel) in row.as_chunks::<4>().0.iter().enumerate() {
 			let alpha = u32::from(pixel[3]);
 			let over = |channel: u8, under: u8| {
 				u8::try_from((u32::from(channel) * alpha + u32::from(under) * (255 - alpha)) / 255).unwrap_or(u8::MAX)

@@ -226,10 +226,10 @@ pub const fn paragraph_spacing_tenths_mm(setting: i32) -> i32 {
 }
 
 /// Space between the text and the edges of the window, in device-independent pixels.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 const MARGIN_DIP: i32 = 16;
 
 /// Keeps the text off the window's edges. A new font can reset the margins on Windows, so this goes on after every change of font.
-#[cfg_attr(target_os = "windows", expect(clippy::cast_sign_loss, reason = "the margin is positive and small"))]
 pub fn apply_margins(text_ctrl: TextCtrl) {
 	#[cfg(target_os = "windows")]
 	{
