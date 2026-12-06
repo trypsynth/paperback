@@ -144,11 +144,11 @@ fn format_paragraph(text_ctrl: ReaderCtrl, pictures: &[Held], height: f64, place
 		.iter()
 		.flat_map(|picture| {
 			let (start, end) = (place(picture.place.start), place(picture.place.end));
-			match caption {
-				Some((with_caption, (caption_start, caption_end))) if with_caption.start == picture.place.start => {
-					vec![(start, place(caption_start)), (place(caption_end), end)]
-				}
-				_ => vec![(start, end)],
+			// A description stays: on a line of its own as the caption, and inside a paragraph as part of its text, where it is often
+			// the letter a drop cap draws, as in "[Image: M]R. BENNET".
+			match picture.place.caption {
+				Some((caption_start, caption_end)) => vec![(start, place(caption_start)), (place(caption_end), end)],
+				None => vec![(start, end)],
 			}
 		})
 		.collect();
