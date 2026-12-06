@@ -52,23 +52,14 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 
 ## See it for yourself
 
-<figure class="desktop-shot">
+<div class="pair">
+<figure>
 <img src="/images/screens/windows-reading.jpg" width="864" height="670" alt="Paperback in a window on Windows 11, showing the first chapter of Pride and Prejudice in a large Georgia font with generous spacing." />
-<figcaption>On Windows, in the font and size you choose</figcaption>
+<figcaption>Windows, in the font and size you choose</figcaption>
 </figure>
-
-<div class="gallery">
-<figure>
+<figure class="phone">
 <img src="/images/screens/android-listen.jpg" width="540" height="960" alt="Paperback on Android reading Alice's Adventures in Wonderland aloud, one paragraph at a time, with previous, pause and next buttons below." />
-<figcaption>Listen, a paragraph at a time</figcaption>
-</figure>
-<figure>
-<img src="/images/screens/android-read.jpg" width="540" height="960" alt="The first page of Chapter One of Alice's Adventures in Wonderland, in plain, readable text." />
-<figcaption>Or read it yourself</figcaption>
-</figure>
-<figure>
-<img src="/images/screens/android-contents.jpg" width="540" height="960" alt="The table of contents for Alice's Adventures in Wonderland, with the chapter being read highlighted." />
-<figcaption>Jump to any chapter</figcaption>
+<figcaption>Android, reading aloud</figcaption>
 </figure>
 </div>
 
