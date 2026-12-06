@@ -51,6 +51,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#当前支持的文件类型">当前支持的文件类型</a></li>
+<li><a href="#扫描文档">扫描文档</a><ul>
+<li><a href="#选择扫描仪">选择扫描仪</a></li>
+<li><a href="#从平板扫描">从平板扫描</a></li>
+<li><a href="#从输稿器扫描">从输稿器扫描</a></li>
+<li><a href="#页面需要留意时">页面需要留意时</a></li>
+<li><a href="#保存扫描结果">保存扫描结果</a></li>
+</ul>
+</li>
 <li><a href="#键盘快捷键">键盘快捷键</a><ul>
 <li><a href="#文件菜单">文件菜单</a></li>
 <li><a href="#编辑菜单">编辑菜单</a></li>
@@ -63,10 +71,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#文档视图附加按键">文档视图附加按键</a></li>
 </ul>
 </li>
+<li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-和-android">iOS 和 Android</a><ul>
 <li><a href="#打开文档">打开文档</a></li>
 <li><a href="#阅读和收听">阅读和收听</a></li>
 <li><a href="#阅读栏">阅读栏</a></li>
+<li><a href="#书签和笔记">书签和笔记</a></li>
 <li><a href="#更多选项">更多选项</a></li>
 <li><a href="#键盘和耳机">键盘和耳机</a></li>
 </ul>
@@ -132,10 +142,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>支持大量常见文件格式。</li>
 <li>可播放有声书，支持可调速度，以及能记住精确时间的书签。</li>
 <li>使用 Windows 和 macOS 内置的 OCR 读取扫描版 PDF 页面，在 Linux 上则通过 Tesseract 实现。</li>
+<li>可从平板或输稿器扫描仪扫描纸质文档，逐步语音提示，并用 OCR 读取。</li>
 <li>书签和笔记，让您可以标记位置并随时返回。</li>
 <li>每个键盘快捷键都可以更改。</li>
 <li>直接从 http 和 https 链接打开文档，并在您重新打开它们或按 <code>F5</code> 时再次下载，同时保留您的阅读位置和书签。恢复上次打开的文档时，来自链接且大小为 2 MB 或更小的文档会被重新下载。</li>
 <li>附带 <code>pb</code>，一个命令行工具，可将任何支持的文档转换为 HTML、Markdown 或纯文本。它可以接受任意数量的文档，并自行展开 <code>*.pdf</code> 之类的通配符，因此同一条命令在 Windows 上同样适用，还可以为每个文档各写一个文件到指定文件夹，并同时转换多个文档（<code>--jobs</code> 可设置数量）。它也能通过 <code>--files-from</code> 从文件或标准输入读取文档列表，并可直接转换来自 http 和 https 链接的文档。</li>
+<li>在 Windows 和 macOS 上可通过 Pneuma Solutions 的无障碍服务 Scribe for Documents 转换文档，并在结果送达时边到边读。</li>
 </ul>
 <h2 id="屏幕阅读器兼容性">屏幕阅读器兼容性</h2>
 <p>Paperback 可与所有主流屏幕阅读器良好配合。不过，对于 JAWS 用户存在两个已知问题。</p>
@@ -168,6 +180,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>OpenDocument 文本文件（<code>.odt</code>、<code>.fodt</code>）</li>
 <li>OS/2 帮助文件和图书，含其中的图片（<code>.inf</code>、<code>.hlp</code>）</li>
 <li>PDF 文档（<code>.pdf</code>）</li>
+<li>Qt 帮助文件，即 Qt Assistant 和 Qt Creator 读取的文档，如 Qt 和 CMake 自身的文档（<code>.qch</code>）</li>
+<li>QRead 图书，即 QRead 为每本打开过的书保存的副本（<code>.qrd</code>）</li>
 <li>PowerPoint 演示文稿（<code>.pptx</code>、<code>.pptm</code>、<code>.ppt</code>）</li>
 <li>图书的 RAR 压缩包，打开方式与 zip 相同；包含多个文档时会列出清单供选择（<code>.rar</code>）</li>
 <li>reStructuredText 文档（<code>.rst</code>、<code>.rest</code>）</li>
@@ -177,6 +191,39 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>XPS 和 OpenXPS 文档（<code>.xps</code>、<code>.oxps</code>）</li>
 <li>纯文本和日志文件（<code>.txt</code>、<code>.log</code>）</li>
 </ul>
+<h2 id="扫描文档">扫描文档</h2>
+<p>“文件 &gt; 扫描文档”会用您的扫描仪扫描纸质文档，并将其打开为可阅读、搜索和导出的文档。Paperback 使用系统自带的扫描支持：Windows 上的 Windows Image Acquisition、macOS 上的 Image Capture，以及 Linux 上的 SANE。能被系统自带扫描应用识别的网络扫描仪在这里同样可用，无需额外驱动。整个过程不会出现扫描仪窗口：Paperback 会逐步语音提示。</p>
+<h3 id="选择扫描仪">选择扫描仪</h3>
+<p>首次使用时，Paperback 会查找扫描仪，这可能需要几秒，然后列出找到的设备。之后它会使用您上次用过的扫描仪，因此扫描只需选一个菜单项再按一次回车。若要换用其他扫描仪，请在“扫描文档”对话框中选择“查找其他扫描仪”。</p>
+<p>在“扫描文档”对话框中可选择：</p>
+<ul>
+<li>来源：平板（玻璃板）、输稿器（单面）或输稿器（双面）。只会列出您的扫描仪支持的来源。</li>
+<li>颜色：灰度（默认）或彩色。OCR 对灰度的识别效果与彩色相同，而灰度页面的体积只有三分之一。</li>
+<li>分辨率：默认 300 DPI，这是 OCR 效果最佳的值。并非每台扫描仪都支持所有分辨率；若不支持，Paperback 会提示。</li>
+<li>跳过空白页（仅用于输稿器）。默认关闭，需手动开启。详见下文。</li>
+</ul>
+<p>Paperback 会为每台扫描仪分别记住这些设置。</p>
+<h3 id="从平板扫描">从平板扫描</h3>
+<p>将一页正面朝下放在玻璃板上并选择“扫描”。Paperback 会扫描该页、用 OCR 读取、打开文档，并告诉您页码和识别出的字数，例如“第 1 页：245 个单词”。对于词间不加空格的语言（如中文、日语或泰语），则改为统计字符数。然后将下一页放到玻璃板上并按回车扫描，或按 Escape 结束。结束后会带您到文档的第一页。</p>
+<h3 id="从输稿器扫描">从输稿器扫描</h3>
+<p>放入要扫描的页面并选择“扫描”。Paperback 会全部扫描，在读取第一页文本时朗读它，之后每隔几秒播报一次已扫描页数，以免语音跟不上输稿器。每一页都会保留；没有任何内容的页会被提示看起来是空白的，因为可能放反了。输稿器空了以后，它会告诉您扫描了多少页，以及对个别页面的提示（方向已校正、空白、未放正）。若要把更多页面扫描进同一文档，放入页面后按回车；按 Escape 结束。如果在输稿器仍在扫描时按 Escape，Paperback 会在停止前先询问。</p>
+<p>“输稿器，双面”会扫描每张纸的正反两面并都保留。</p>
+<p>如果勾选“跳过空白页”，Paperback 会略过空白页或空白面，这样单面打印的一叠纸就只留下有字页面，双面扫描时无论您怎么放也都能得到正确结果。页面上没有墨迹，或只有薄纸背面透过来的墨迹，都算空白。有墨迹但 OCR 读不出来的页（例如照片、手写、图表，或 OCR 未配置的语言）会保留，并提示未找到文本。该选项默认关闭，因为只有淡淡签名的页面也可能被误判为空白。开启后，结束时 Paperback 会汇总，例如“5 张，7 页，已跳过 3 个空白面”。如果连续多页有墨迹却读不出文本，Paperback 会提示 OCR 语言可能与文档不匹配。</p>
+<p>第一页读取完毕后文档即打开，后续页面会在读取时陆续出现，因此其余页面还在扫描时您就可以查看已有内容。“正在扫描”窗口打开期间，文档大约每秒同步一次；关闭该窗口后，仍在读取的页面会在全部处理完时一次性加入，这样您阅读时光标下的文本不会变化，Paperback 会在那时告诉您最终页数。在此之前无法保存或关闭扫描，退出时也会先询问，因为最后几页会丢失。</p>
+<p>如果某页无法保存（例如磁盘已满），Paperback 会停止扫描并说明原因；之前的页面是安全的。</p>
+<h3 id="页面需要留意时">页面需要留意时</h3>
+<p>当某页看起来有问题时，Paperback 会用平实的语言告诉您：</p>
+<ul>
+<li>上下颠倒或方向偏斜的页面会自动转正，Paperback 会简短提示，例如“第 3 页上下颠倒，已校正”。您无需做任何操作。</li>
+<li>空白页通常是放反了。使用平板时，Paperback 会停下来询问：把页面翻过来选择“重新扫描”，或选择“跳过”将其略过。使用输稿器时，空白页会保留并提示看起来是空白的；若开启了“跳过空白页”，则会被略过并计入统计。</li>
+<li>文本很少，或文本贴近扫描边缘，可能意味着页面没有放正。Paperback 会提示但不会停下来：使用平板时，“扫描下一页”旁边会出现“重新扫描”按钮。把页面放正后选择“重新扫描”可在原位置重扫，或直接按回车继续下一页。使用输稿器时，它会告诉您是第几页。</li>
+</ul>
+<h3 id="保存扫描结果">保存扫描结果</h3>
+<p>新扫描是进行中的工作，在您保存之前一直存放在 Paperback 设置文件夹的 <code>scans</code> 文件夹中。要保留它，请选择“文件 &gt; 扫描另存为”并指定位置。它会被保存为页面图片组成的漫画压缩包（<code>.cbz</code>），Paperback 和其他漫画阅读器都能打开。Paperback 读出的文本会随每页一起存放在压缩包内，因此重新打开时（哪怕在另一台电脑上）不会再次运行 OCR；其他漫画阅读器会直接忽略它。保存后，Paperback 中打开的就是已保存的副本。</p>
+<p>关闭未保存的扫描时，Paperback 会询问是否先保存。若选择“不保存”，该扫描将被删除。</p>
+<p>Paperback 绝不会删除您未选择删除的扫描。若 Paperback 设置为重新打开文档，退出时仍打开的扫描会在下次回来；否则，或未被重新打开时，Paperback 会在启动时告诉您找到多少上次遗留的未保存扫描，并提供三个选项：打开、删除（会先确认）或稍后处理（下次再问）。如果 Paperback 在添加页面时意外关闭，下次启动会修复该扫描：所有已完整的页面都会保留，Paperback 会告诉您这一点。</p>
+<p>若只想保存文本，请使用“文件 &gt; 导出为纯文本”或“导出为 Markdown”。若要重新读取某一页，请使用“识别当前页”（<code>Ctrl+Shift+R</code>）。</p>
+<p>在 Linux 上，扫描需要 SANE：请通过包管理器安装 <code>sane-utils</code>；网络扫描仪还需安装 <code>sane-airscan</code>。若未安装 SANE，Paperback 会提示。</p>
 <h2 id="键盘快捷键">键盘快捷键</h2>
 <p>Paperback 专为键盘优先使用而设计。以下是当前的快捷键。</p>
 <p>以下快捷键适用于 Windows。若 macOS 有所不同，将在括号中注明等效按键——主要是因为在该平台上 Ctrl+G、Ctrl+W 以及 Alt+左/右箭头已被其他系统或应用约定占用。</p>
@@ -185,6 +232,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><code>Ctrl+O</code>：打开文档。</li>
 <li><code>Ctrl+L</code>（macOS：<code>Cmd+Option+O</code>）：从 Web 链接打开文档。</li>
+<li>“扫描文档”和“扫描另存为”没有默认快捷键；您可以在“自定义快捷键”中为它们设置。</li>
 <li><code>Ctrl+F4</code>（macOS：<code>Cmd+W</code>）：关闭当前文档。</li>
 <li><code>Ctrl+Shift+F4</code>（macOS：<code>Cmd+Shift+W</code>）：关闭所有打开的文档。</li>
 <li><code>Ctrl+Shift+T</code>：重新打开上次关闭的文档。</li>
@@ -306,6 +354,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>在非链接的图片上按 <code>Enter</code>：显示图片中识别出的文本，该视图可用 <code>Escape</code> 关闭。图片本身保持不变，文档的文本也不会被修改。</li>
 <li>文档文本中的 <code>Shift+F10</code> 或菜单/应用程序键：打开上下文菜单。在 PDF、EPUB、HTML、Markdown、CHM、FB2 或漫画中的图片上，它还会提供将图片保存到文件的选项；在 Windows 和 macOS 上还能读取图片中的文本，这也是阅读同时作为链接的图片的方法。</li>
 </ul>
+<h2 id="scribe-for-documents">Scribe for Documents</h2>
+<p>Scribe for Documents 是 Pneuma Solutions 提供的在线无障碍文档服务：它读取扫描页面并描述图片。在 Windows 和 macOS 上，Paperback 可以向它发送文档并读取返回的结果。您需要一个 Scribe 账户，转换时文档每一页会消耗您一个 Scribe 页数。</p>
+<ul>
+<li><strong>登录：</strong> 在设置的“Scribe”选项卡中，“登录”会打开浏览器。在浏览器中登录后返回 Paperback，该选项卡就会显示您的账户和剩余页数，“管理账户”会在 Scribe 网站上打开您的账户。Paperback 在 Windows 上把登录信息保存在凭据管理器中，在 macOS 上保存在钥匙串中，“退出登录”会将其清除。</li>
+<li><strong>转换默认值：</strong> “Scribe”选项卡还设置您账户新建转换的默认选项：语言与方言、语音及其性别和朗读速率、盲文表与每行单元格数。Scribe 网站和应用共用这些默认值，选择“确定”时保存。</li>
+<li><strong>服务 &gt; Scribe &gt; 转换文档</strong> 会转换当前打开的文档，或您另选的一个。开始前，Paperback 会说明将消耗多少页、您还剩多少页。若页数不足，Scribe 只转换前几页作为免费预览。转换结果会随 Scribe 逐页送达而逐步填充，因此未完成前就能开始阅读。对当前文档进行的转换会显示在该文档的标签页中。</li>
+<li><strong>服务 &gt; Scribe &gt; 我的文档</strong> 列出您 Scribe 账户中的文档，可重新打开或移到回收站。回收站中的文档会在 7 天后被 Scribe 彻底删除。</li>
+</ul>
+<p>Paperback 不保留转换结果的副本：它留在您的 Scribe 账户中。</p>
 <h2 id="ios-和-android">iOS 和 Android</h2>
 <p>iOS 和 Android 应用使用与桌面版相同的阅读引擎，因此它们打开相同的格式，并以相同的方式记住您的位置。它们专为在 iOS 上配合 VoiceOver、在 Android 上配合 TalkBack 使用而构建。</p>
 <h3 id="打开文档">打开文档</h3>
@@ -317,6 +374,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="阅读和收听">阅读和收听</h3>
 <p>每个应用都有两种阅读文档的方式。在文本模式下，您使用屏幕阅读器阅读文本。在朗读模式下，Paperback 使用您在“设置”中选择的语音为您朗读文本，并在后台和锁屏界面继续播放。通过“更多选项”菜单在两者之间切换。</p>
 <p>有声书，如 DAISY、M4B 和 MP3 图书，则播放它们自己的录音。</p>
+<p>在朗读模式下，屏幕会显示您在全书中的进度。轻点它可改为查看本章：章节名、本章已读进度和剩余字数，例如“第 3 章，42%，剩余 1,850 字”。有声书则给出时间，例如“第 3 章，4:10，共 12:00，剩余 7:50”。再轻点一次可回到全书进度。</p>
 <h3 id="阅读栏">阅读栏</h3>
 <p>屏幕底部的栏从左到右依次为：</p>
 <ul>
@@ -325,15 +383,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>语音速率。在其上向上或向下滑动可更改 Paperback 的朗读速度。</li>
 </ul>
 <p>您也可以在播放按钮上向上或向下滑动，以按导航单位移动，而无需去按上一个和下一个按钮。如果您只用这种方式，设置中的“隐藏上一个和下一个按钮”会将它们从屏幕阅读器的路径中移除。“向上滑动向前移动”设置决定滑动方向。</p>
+<h3 id="书签和笔记">书签和笔记</h3>
+<p>屏幕顶部的书签按钮用于标记位置。轻点可为当前段落添加书签，再轻点一次可移除。若该段落已有书签，屏幕阅读器会朗读“已选中”。移除带笔记的书签时会先询问。</p>
+<ul>
+<li>在朗读模式下，书签落在正在朗读的段落开头，因此回到书签时会从该段开头重新朗读。在文本模式下，书签落在您所在的段落上。</li>
+<li>在没有文本的有声书（如 MP3 图书）中，书签改为记录精确时间，与桌面版一致。</li>
+<li>长按书签按钮，或使用其屏幕阅读器操作，可添加／编辑笔记或打开书签列表。撰写笔记时朗读会暂停，关闭笔记后继续。</li>
+<li>在朗读模式下，段落的笔记显示在其下方。轻点笔记即可编辑。</li>
+<li>在文本模式下，每个段落都有用于添加／移除书签和添加／编辑笔记的屏幕阅读器操作。在 iOS 上，含书签的段落会在文本后朗读“书签”或笔记内容，书签转子可在它们之间移动。</li>
+<li>“更多选项”菜单中的<strong>书签</strong>列出所有书签和笔记，可用“全部”“书签”“笔记”筛选。它会默认定位到离您当前位置最近的一条。选中某条即可跳转。在 iOS 上轻扫书签、在 Android 上长按，或使用屏幕阅读器操作，可编辑其笔记或删除它。</li>
+<li>文档一旦有书签，“书签”就会加入阅读栏的导航单位，于是上一个／下一个会在书签之间移动。</li>
+</ul>
+<p>书签和笔记与桌面版使用的是同一批，因此会通过文档的 <code>.paperback</code> 文件在两端之间同步。</p>
 <h3 id="更多选项">更多选项</h3>
 <p>“更多选项”菜单包含其他所有功能。某些项目在每个应用上的工作方式略有不同。</p>
 <ul>
 <li><strong>切换到 TTS 模式或切换到文本模式：</strong> 在朗读模式和文本模式之间切换，如上所述。在文本模式下，“朗读”项目可在不离开文本模式的情况下开始和暂停朗读。</li>
 <li><strong>目录：</strong> 图书的章节，打开时位于您正在阅读的章节。选择一个可直接跳转到该章节。带有子章节的条目可以使用屏幕阅读器的操作展开和折叠。</li>
+<li><strong>书签：</strong> 本文档中您的书签和笔记，如上所述。</li>
 <li><strong>元素：</strong> 文档标题或链接的列表。在 iOS 上使用“类型”选择器，在 Android 上使用选项卡，在两者之间切换，然后选择一个跳转到它。</li>
 <li><strong>查找：</strong> 输入要查找的内容，或从搜索历史中选择较早的搜索，并选择是否区分大小写、仅匹配全字或使用正则表达式。查找上一个和查找下一个会跳转到匹配项并朗读其位置，查找对话框保持打开，以便您可以继续。在朗读模式下，查找还会作为阅读栏上的一个导航单位显示，因此您也可以从那里逐条浏览匹配项。设置中“文字转语音”下的<strong>找到搜索匹配项后停止朗读</strong>默认开启，会在朗读完包含匹配项的段落后停止。关闭后可从匹配项继续朗读，同时阅读栏的上一个和下一个控件仍按查找导航。</li>
 <li><strong>转到：</strong> 跳转到文档中的某一行、某一页或某个百分比。使用“模式”选择器选择。</li>
 <li><strong>最近文档：</strong> 您打开过的每个文档，每个都标记为当前已打开、已关闭或文件缺失。每个都有两个屏幕阅读器操作：“移除”将其从列表中删除，“定位”让您找到文件已移动的文档。“清除最近文档”会清空列表而不删除任何文档。</li>
+<li><strong>全部关闭：</strong> 关闭所有已打开的文档。</li>
 <li><strong>字数统计：</strong> 文档中的单词数。</li>
 <li><strong>文档信息：</strong> 标题、作者、文件名、您在文档中的阅读进度，以及字数、行数和字符数。对于有声书，还会显示其包含的文件数量，并在 Paperback 能够判断时显示它们的总时长和平均时长。</li>
 <li><strong>导出：</strong> 将文档保存为纯文本、HTML 或 Markdown。</li>
@@ -348,7 +420,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </li>
 </ul>
 <h3 id="键盘和耳机">键盘和耳机</h3>
-<p>使用键盘时，桌面版的打开图书、最近文档、查找、转到、目录、字数统计、文档信息、导出和睡眠定时器的快捷键都可用，在 iOS 上使用 <code>Cmd</code> 代替 <code>Ctrl</code>。用于按标题、页面、链接等移动的单字母键也一样，<code>Space</code> 可播放和暂停。在 iOS 上，只有当 VoiceOver 的单字母快速导航关闭时，单字母键才会到达 Paperback。</p>
+<p>使用键盘时，桌面版的打开图书、最近文档、查找、转到、目录、字数统计、文档信息、导出和睡眠定时器快捷键都可用，在 iOS 上用 <code>Cmd</code> 代替 <code>Ctrl</code>。用于按标题、页面、链接等移动的单字母键也一样，<code>Space</code> 可播放和暂停。书签按键也与桌面版一致：<code>B</code> 和 <code>Shift+B</code> 移到下一个／上一个书签，<code>N</code> 和 <code>Shift+N</code> 移到下一个／上一个笔记，<code>Ctrl+Shift+B</code> 添加或移除书签，<code>Ctrl+Shift+N</code> 添加或编辑笔记，<code>Ctrl+B</code> 打开书签列表。在 iOS 上，只有当 VoiceOver 的单字母快速导航关闭时，单字母键才会到达 Paperback。</p>
 <p>在 Android 上，耳机按钮按一次播放/暂停，按两次向前移动，按三次向后移动。</p>
 <h2 id="支持的语言">支持的语言</h2>
 <p>Paperback 已被翻译成多种语言，并且数量在不断增加。完整列表如下。</p>
@@ -402,7 +474,6 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h2 id="更新日志">更新日志</h2>
 <h3 id="版本-11">版本 1.1</h3>
-<p>1.1 带来了全新的 PDF 引擎、重建的 iOS 文本模式、Linux 上的 OCR、从链接打开文档、对数十年历史的旧版 Word、Write 和 PowerPoint 文件的支持，以及更多改进。</p>
 <h4 id="新增">新增</h4>
 <h5 id="常规">常规</h5>
 <ul>
