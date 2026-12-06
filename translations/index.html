@@ -36,17 +36,17 @@
 					
 						
 						
-							<li><a href="/downloads">Downloads</a></li>
+							<li><a href="/downloads">Download</a></li>
 						
 					
 						
 						
-							<li><a href="/readme.html">Documentation</a></li>
+							<li><a href="/readme.html">Manual</a></li>
 						
 					
 						
 						
-							<li><a href="/translations" aria-current="page">Translations</a></li>
+							<li><a href="/support">Support</a></li>
 						
 					
 				</ul>
@@ -140,7 +140,7 @@
 <li>Regenerates <code>po/paperback.pot</code> from the source.</li>
 <li>Runs <code>msgmerge</code> over every <code>.po</code> file, with <code>--no-fuzzy-matching</code>, so a new string arrives as a blank entry rather than a guess copied from a similar old one.</li>
 <li>Sends the blank entries to the Claude API, one batch per language, passing each string's <code>#. TRANSLATORS:</code> note along with it.</li>
-<li>Also re-translates any entry whose existing translation provably dropped a <code>%s</code>, a <code>{}</code>, an <code>&amp;</code> accelerator or a <code>\t</code> shortcut suffix.</li>
+<li>Also re-translates any entry whose existing translation provably dropped a <code>%s</code>, a <code>{}</code>, an <code>&amp;</code> accelerator, or a <code>\t</code> shortcut suffix.</li>
 <li>Machine-translates <code>doc/readme.md</code> into <code>doc/readme-&lt;lang&gt;.md</code> for the same languages.</li>
 <li>Opens or updates a pull request called <strong>chore: machine-translate missing strings</strong>.</li>
 </ol>
@@ -181,11 +181,11 @@
 <p>That check also runs against hand-written manuals when we go looking, which is how we find a section that was added to the English manual and never made it into a translation. If yours is a few sections behind, that is fine and nobody is counting; it just means the English text shows through in places.</p>
 <h2>Notes</h2>
 <ol>
-<li><strong>Keyboard shortcuts.</strong> Six strings carry their shortcut inside the translation, after a <code>\t</code>: Undo, Redo, Cut, Copy, Paste and Select All. In those the text after the tab is what the toolkit turns into the actual key, so keep <code>Ctrl+Z</code> and the rest exactly as the English has them. Translating them stops the shortcut working.</li>
+<li><strong>Keyboard shortcuts.</strong> Six strings carry their shortcut inside the translation, after a <code>\t</code>: Undo, Redo, Cut, Copy, Paste, and Select All. In those the text after the tab is what the toolkit turns into the actual key, so keep <code>Ctrl+Z</code> and the rest exactly as the English has them. Translating them stops the shortcut working.</li>
 <li><strong>Key names elsewhere.</strong> Every other menu shortcut is generated from the user's configuration rather than from the catalogue, in English (<code>Ctrl</code>, <code>Shift</code>, <code>Alt</code>). Nothing you write in the <code>.po</code> changes that, so the manual should use the same English key names as the program shows. Localized key names are planned; if you want them for your language, say so in <a href="https://github.com/trypsynth/paperback/discussions/1216">the translation discussion</a>.</li>
-<li><strong>Format strings.</strong> Keep <code>%s</code>, <code>%d</code> and <code>{}</code> exactly as they appear, and in an order that makes sense in your language.</li>
+<li><strong>Format strings.</strong> Keep <code>%s</code>, <code>%d</code>, and <code>{}</code> exactly as they appear, and in an order that makes sense in your language.</li>
 <li><strong>Ampersands.</strong> <code>&amp;</code> marks the accelerator letter in a menu item or a button. Keep one, and choose a different letter if the English letter would collide with another item in the same menu.</li>
-<li><strong>Punctuation and spacing.</strong> Match the source for ellipses, colons and trailing spaces, so the interface lines up.</li>
+<li><strong>Punctuation and spacing.</strong> Match the source for ellipses, colons, and trailing spaces, so the interface lines up.</li>
 <li><strong>Encoding.</strong> UTF-8 without a BOM.</li>
 <li><strong><code>.mo</code> files.</strong> Do not commit them. They are compiled at build time.</li>
 </ol>
@@ -222,6 +222,11 @@
 					
 						
 						
+							<li><a href="/translations" aria-current="page">Translations</a></li>
+						
+					
+						
+						
 							<li><a href="https://github.com/trypsynth/paperback">Source code</a></li>
 						
 					
@@ -233,11 +238,6 @@
 						
 						
 							<li><a href="https://paypal.me/tygillespie05">Donate with PayPal</a></li>
-						
-					
-						
-						
-							<li><a href="/support">Support</a></li>
 						
 					
 						

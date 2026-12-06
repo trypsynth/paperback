@@ -6,34 +6,54 @@
  * Nothing on the page depends on colour or position to make sense: the markup is plain headings,
  * lists and links, and every interactive part carries its own state. Contrast is at least 4.5:1
  * for body text and 3:1 for large text and borders, in both schemes.
+ *
+ * The colours are the app icon's: its purple, the lavender of the open book, and the orange of
+ * the ribbon, kept for the one button that matters most on a page.
  */
 
 :root {
-	--bg: #fbf9f6;
+	--bg: #faf9fe;
 	--surface: #ffffff;
-	--surface-alt: #f3efe9;
-	--border: #ded7cd;
-	--text: #1f2328;
-	--muted: #55606d;
-	--accent: #0b5ed7;
+	--surface-alt: #f1eefb;
+	--border: #e0dbf2;
+	--text: #1d1a2e;
+	--muted: #5c5873;
+	--accent: #5b45c4;
+	--accent-hover: #4f3ab0;
 	--accent-text: #ffffff;
-	--focus: #0b5ed7;
-	--radius: 10px;
+	--focus: #5b45c4;
+	/* The hero band, drawn like the icon's background. Its text is white on both ends: 8.7:1 and 6.7:1. */
+	--band-from: #4b4380;
+	--band-to: #5b4fa8;
+	--band-text: #ffffff;
+	--band-muted: #e9e6ff;
+	/* The ribbon. Dark text on it is 8:1. */
+	--ribbon: #ffad5c;
+	--ribbon-hover: #ffbd7a;
+	--ribbon-text: #2a1f4f;
+	--radius: 12px;
 	--measure: 42rem;
+	--wide: 68rem;
 	--gutter: 1.25rem;
+	--shadow: 0 1px 2px rgb(29 26 46 / 6%), 0 8px 24px rgb(29 26 46 / 8%);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #12161c;
-		--surface: #1a2028;
-		--surface-alt: #222a34;
-		--border: #333d4a;
-		--text: #e6e9ee;
-		--muted: #a7b1bf;
-		--accent: #7fb2ff;
-		--accent-text: #0b1220;
-		--focus: #7fb2ff;
+		--bg: #14121f;
+		--surface: #1c1a2b;
+		--surface-alt: #252238;
+		--border: #353150;
+		--text: #ebe9f5;
+		--muted: #a39bc0;
+		--accent: #b9b0ff;
+		--accent-hover: #cdc6ff;
+		--accent-text: #14121f;
+		--focus: #b9b0ff;
+		--band-from: #2b2650;
+		--band-to: #3f3870;
+		--band-muted: #d8d3f5;
+		--shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
 	}
 }
 
@@ -56,6 +76,8 @@ body {
 	max-width: none;
 	padding: 0;
 	hyphens: none;
+	/* The hero band reaches the window's edges, and 100vw counts the scroll bar too. */
+	overflow-x: clip;
 }
 
 /* Out of the way until it has focus. Never display:none, which would take it out of the tab
@@ -82,6 +104,7 @@ a {
 }
 
 a:hover {
+	color: var(--accent-hover);
 	text-decoration-thickness: 2px;
 }
 
@@ -100,17 +123,18 @@ a:hover {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	justify-content: space-between;
 	gap: 0.5rem 1.5rem;
-	padding: 0.9rem var(--gutter);
-	max-width: 68rem;
+	padding: 0.8rem var(--gutter);
+	max-width: var(--wide);
 	margin: 0 auto;
 }
 
 .brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
-	font-size: 1.2rem;
+	gap: 0.55rem;
+	font-size: 1.25rem;
 	font-weight: 700;
 	color: var(--text);
 	text-decoration: none;
@@ -122,14 +146,16 @@ a:hover {
 }
 
 .brand img {
-	border-radius: 6px;
+	width: 32px;
+	height: 32px;
+	border-radius: 8px;
 }
 
 .site-nav ul {
 	list-style: none;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.25rem 1rem;
+	gap: 0.25rem 1.25rem;
 	margin: 0;
 	padding: 0;
 }
@@ -155,7 +181,7 @@ a:hover {
 
 main {
 	display: block;
-	max-width: 68rem;
+	max-width: var(--wide);
 	margin: 0 auto;
 	padding: 2rem var(--gutter) 3rem;
 }
@@ -171,15 +197,13 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-	font-size: clamp(2rem, 5vw, 2.7rem);
+	font-size: clamp(2rem, 5vw, 2.8rem);
 	margin-top: 0.5rem;
 }
 
 h2 {
-	font-size: 1.6rem;
-	margin-top: 2.6rem;
-	padding-bottom: 0.35rem;
-	border-bottom: 1px solid var(--border);
+	font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+	margin-top: 3.5rem;
 }
 
 h3 {
@@ -278,13 +302,118 @@ img {
 	height: auto;
 }
 
+/* Buttons. A link styled as one is still a link to a screen reader, which is what it is. */
+.button,
+.cta a {
+	display: inline-block;
+	padding: 0.7rem 1.35rem;
+	border-radius: 999px;
+	border: 2px solid var(--accent);
+	background: var(--accent);
+	color: var(--accent-text);
+	font-weight: 650;
+	text-decoration: none;
+	line-height: 1.3;
+}
+
+.button:hover,
+.cta a:hover {
+	background: var(--accent-hover);
+	border-color: var(--accent-hover);
+	color: var(--accent-text);
+}
+
+/* The home page's opening: a band in the icon's purple, as wide as the window, with the text on one side and the app on the other. */
 .hero {
 	max-width: none;
-	padding: 2.5rem 0 1rem;
+	margin: -2rem calc(50% - 50vw) 0;
+	padding: 3.5rem max(var(--gutter), calc(50vw - var(--wide) / 2 + var(--gutter))) 4rem;
+	background: linear-gradient(135deg, var(--band-from), var(--band-to));
+	color: var(--band-text);
+	display: grid;
+	gap: 2.5rem;
+	align-items: center;
+}
+
+@media (min-width: 56rem) {
+	.hero {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+		gap: 3rem;
+	}
 }
 
 .hero h1 {
-	margin-bottom: 0.5rem;
+	margin: 0 0 1rem;
+	color: var(--band-text);
+	font-size: clamp(2.2rem, 5.5vw, 3.3rem);
+	letter-spacing: -0.025em;
+}
+
+.hero .lede {
+	font-size: 1.25rem;
+	color: var(--band-muted);
+	margin-bottom: 0;
+}
+
+.hero .cta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 1.75rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.hero .cta li:first-child a {
+	background: var(--ribbon);
+	border-color: var(--ribbon);
+	color: var(--ribbon-text);
+}
+
+.hero .cta li:first-child a:hover {
+	background: var(--ribbon-hover);
+	border-color: var(--ribbon-hover);
+}
+
+.hero .cta li + li a {
+	background: transparent;
+	border-color: var(--band-muted);
+	color: var(--band-text);
+}
+
+.hero .cta li + li a:hover {
+	background: rgb(255 255 255 / 12%);
+}
+
+.hero .hero-note {
+	margin: 1.25rem 0 0;
+	font-size: 0.95rem;
+	color: var(--band-muted);
+}
+
+.hero :focus-visible {
+	outline-color: var(--band-text);
+}
+
+/* The Mac window, with the phone standing in front of its lower right corner. */
+.hero-shots {
+	position: relative;
+	padding: 0 3.5rem 2.5rem 0;
+}
+
+.hero-shots img {
+	display: block;
+	border-radius: 12px;
+	box-shadow: 0 20px 50px rgb(10 6 30 / 45%);
+}
+
+.hero-shots .shot-phone {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 24%;
+	border-radius: 20px;
+	border: 6px solid #0f0d17;
 }
 
 .lede {
@@ -293,87 +422,171 @@ img {
 	max-width: var(--measure);
 }
 
-.cta {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin: 1.5rem 0 0;
-	padding: 0;
-	list-style: none;
-	max-width: none;
+/* A desktop window and a phone side by side at the same height: the window is 864 by 670 and the phone 540 by 960, so the columns
+ * are in the ratio of their widths at equal height. On a narrow screen they stack. */
+.pair {
+	display: grid;
+	grid-template-columns: 2.29fr 1fr;
+	gap: 2rem;
+	align-items: end;
+	max-width: 56rem;
+	margin: 1.5rem 0 1rem;
 }
 
-.cta a {
-	display: inline-block;
-	padding: 0.6rem 1.2rem;
+.pair figure {
+	margin: 0;
+}
+
+.pair img {
+	display: block;
 	border-radius: var(--radius);
-	border: 1px solid var(--accent);
-	text-decoration: none;
-	font-weight: 600;
+	box-shadow: 0 12px 30px rgb(10 6 30 / 25%);
 }
 
-.cta li:first-child a {
-	background: var(--accent);
-	color: var(--accent-text);
+/* The phone's frame, the same as the one in the hero. */
+.pair .phone img {
+	border-radius: 18px;
+	border: 5px solid #0f0d17;
 }
 
-.cta li:first-child a:hover {
-	filter: brightness(1.1);
+.pair figcaption {
+	margin-top: 0.7rem;
+	color: var(--muted);
+	font-size: 0.95rem;
 }
 
-.cta li + li a {
-	color: var(--accent);
-	background: var(--surface);
-}
+@media (max-width: 40rem) {
+	.pair {
+		grid-template-columns: 1fr;
+	}
 
-.cta li + li a:hover {
-	background: var(--surface-alt);
+	.pair .phone {
+		max-width: 16rem;
+	}
 }
 
 /* A grid of cards, each one a heading and a paragraph. It is still a run of headings to a screen
  * reader; the grid is only where the boxes sit. */
 .cards {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	gap: 1rem;
+	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+	gap: 1.1rem;
 	max-width: none;
-	margin: 1.25rem 0 1rem;
+	margin: 1.5rem 0 1rem;
 }
 
 .card {
 	background: var(--surface);
 	border: 1px solid var(--border);
+	border-top: 4px solid var(--accent);
 	border-radius: var(--radius);
-	padding: 1.1rem 1.2rem 1.2rem;
+	padding: 1.2rem 1.3rem 1.3rem;
+	box-shadow: var(--shadow);
 }
 
 .card h3 {
 	margin-top: 0;
-	font-size: 1.1rem;
+	font-size: 1.15rem;
 }
 
 .card p:last-child, .card ul:last-child {
 	margin-bottom: 0;
 }
 
-/* Long flat lists of short items, such as formats and languages. */
+.badge {
+	display: inline-block;
+	margin-left: 0.35rem;
+	padding: 0.1rem 0.55rem;
+	border-radius: 999px;
+	background: var(--ribbon);
+	color: var(--ribbon-text);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.01em;
+	vertical-align: 0.15em;
+}
+
+/* One card for each way to get Paperback, with its price. */
+.platforms {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1.1rem;
+	max-width: none;
+	margin: 1.5rem 0 1.25rem;
+}
+
+.platform {
+	display: flex;
+	flex-direction: column;
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	padding: 1.3rem 1.3rem 1.4rem;
+	box-shadow: var(--shadow);
+}
+
+.platform h3 {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+.platform .price {
+	margin: 0.15rem 0 0.6rem;
+	font-size: 1.6rem;
+	font-weight: 700;
+	color: var(--accent);
+}
+
+/* The button or badge sits at the bottom, level across the three cards. */
+.platform p:last-child {
+	margin: auto 0 0;
+	padding-top: 0.5rem;
+}
+
+/* A tinted block that sets a section apart from the plain ones around it. */
+.panel {
+	max-width: none;
+	margin: 3.5rem 0 0;
+	padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
+	background: var(--surface-alt);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+}
+
+.panel > * {
+	max-width: var(--measure);
+}
+
+.panel h2 {
+	margin-top: 0;
+}
+
+.panel p:last-child {
+	margin-bottom: 0;
+}
+
+/* Long flat lists of short items, such as formats. Spacing goes under each item, not above it,
+ * so the first item at the top of each column lines up with the others. */
 .columns {
 	max-width: none;
 	columns: 13rem;
 	column-gap: 2rem;
+	margin-top: 1rem;
 }
 
 .columns li {
 	break-inside: avoid;
+	margin: 0 0 0.3rem;
 }
 
 .release {
 	background: var(--surface);
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
-	padding: 1.1rem 1.25rem 1.25rem;
+	padding: 1.3rem 1.4rem 1.4rem;
 	margin: 0 0 1.25rem;
 	max-width: var(--measure);
+	box-shadow: var(--shadow);
 }
 
 .release h3 {
@@ -406,6 +619,28 @@ img {
 	font-size: 0.9rem;
 }
 
+/* The download the visitor most likely wants, picked from their system. */
+.release .primary-download {
+	margin: 1rem 0 0.25rem;
+}
+
+.release .primary-download .button {
+	font-size: 1.1rem;
+	padding: 0.85rem 1.6rem;
+}
+
+.release .primary-download .size {
+	display: block;
+	margin-top: 0.45rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+.release h4 {
+	margin: 1.25rem 0 0;
+	font-size: 1rem;
+}
+
 .license {
 	max-width: none;
 	margin-bottom: 0.4rem;
@@ -431,12 +666,14 @@ details > summary {
 	cursor: pointer;
 	font-weight: 600;
 	padding: 0.3rem 0;
+	color: var(--accent);
 }
 
 /* A heading in a summary is there to be navigated to, and stays on the line of the arrow that opens it. */
 details > summary h3 {
 	display: inline;
 	margin: 0;
+	color: var(--text);
 }
 
 .site-footer {
@@ -447,9 +684,13 @@ details > summary h3 {
 }
 
 .site-footer .wrap {
-	max-width: 68rem;
+	max-width: var(--wide);
 	margin: 0 auto;
 	padding: 1.5rem var(--gutter) 2.5rem;
+}
+
+.site-footer .site-nav {
+	margin-bottom: 0.75rem;
 }
 
 .site-footer p {
@@ -501,6 +742,20 @@ details > summary h3 {
 /* Google's badge carries its own transparent margin and Apple's is drawn at the same 40px height, so both sit in a line of text without any of their own. */
 .store-badge img {
 	vertical-align: middle;
+}
+
+/* Where the badges stand on their own, Google's margin is taken back off, so the two line up and come out the same height. */
+.store-badges .store-badge img[src*="google"],
+.platform .store-badge img[src*="google"] {
+	margin: -10px -9px;
+}
+
+.store-badges {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	max-width: none;
 }
 
 .fine-print {
