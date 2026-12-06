@@ -24,6 +24,8 @@ Whichever way you get in touch, these help me sort out a problem quickly:
 - If a particular document won't open or reads wrongly, what format it is, and the file itself if you're able to share it.
 - Which screen reader you use, if any, such as VoiceOver, TalkBack, NVDA, or JAWS.
 
+If a book or document doesn't open right, please send me the file. I'd rather fix Paperback than tell you to use a different file.
+
 ## Help yourself
 
 The [manual](/readme.html) covers every feature and keyboard shortcut, and is the quickest place to look for how something works.
