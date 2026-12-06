@@ -1,5 +1,6 @@
-//! Windows paints each picture after the reading control has painted its text, into the space its paragraph holds above it. Every
-//! scroll repaints what it uncovers, so the pictures move with the text. Each is decoded the first time it comes on screen.
+//! Windows paints each picture after the reading control has painted its text, into the space its paragraph holds above it. RichEdit
+//! also draws outside its paint message, as it scrolls and as the selection changes, so the pictures are painted again after each
+//! message that can do that. Each is decoded the first time it comes on screen.
 
 use std::{cell::RefCell, collections::HashMap, ffi::c_void};
 
@@ -11,9 +12,13 @@ use windows::Win32::{
 		SetStretchBltMode, StretchDIBits,
 	},
 	UI::{
-		Controls::EM_POSFROMCHAR,
+		Controls::{EM_LINESCROLL, EM_POSFROMCHAR, EM_SCROLL, EM_SCROLLCARET, EM_SETSEL, RichEdit::EM_EXSETSEL},
 		Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
-		WindowsAndMessaging::{GetClientRect, SendMessageW, WM_NCDESTROY, WM_PAINT},
+		WindowsAndMessaging::{
+			GetClientRect, SendMessageW, WM_CHAR, WM_HSCROLL, WM_KEYDOWN, WM_KEYUP, WM_KILLFOCUS, WM_LBUTTONDBLCLK,
+			WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY, WM_PAINT, WM_SETFOCUS, WM_SIZE,
+			WM_TIMER, WM_VSCROLL,
+		},
 	},
 };
 use wxdragon::prelude::*;
@@ -21,6 +26,8 @@ use wxdragon::prelude::*;
 use super::{pictures::Placed, reader_ctrl::ReaderCtrl};
 
 const SUBCLASS_ID: usize = 0x5049_4354;
+/// The left mouse button, in a mouse message's key flags.
+const MK_LBUTTON: usize = 1;
 /// Matches the margin the text keeps from the window's edges.
 const MARGIN_DIP: f64 = 16.0;
 
@@ -104,7 +111,7 @@ unsafe extern "system" fn paint_proc(
 	id: usize,
 	_data: usize,
 ) -> LRESULT {
-	if message == WM_PAINT {
+	if draws(message, wparam) {
 		let result = unsafe { DefSubclassProc(hwnd, message, wparam, lparam) };
 		paint(hwnd);
 		return result;
@@ -116,6 +123,18 @@ unsafe extern "system" fn paint_proc(
 		}
 	}
 	unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
+}
+
+/// Messages after which RichEdit may have drawn over a picture.
+fn draws(message: u32, wparam: WPARAM) -> bool {
+	match message {
+		WM_PAINT | WM_VSCROLL | WM_HSCROLL | WM_MOUSEWHEEL | WM_KEYDOWN | WM_KEYUP | WM_CHAR | WM_LBUTTONDOWN
+		| WM_LBUTTONUP | WM_LBUTTONDBLCLK | WM_SIZE | WM_TIMER | WM_SETFOCUS | WM_KILLFOCUS | EM_SETSEL
+		| EM_EXSETSEL | EM_SCROLL | EM_SCROLLCARET | EM_LINESCROLL => true,
+		// Only while dragging out a selection.
+		WM_MOUSEMOVE => wparam.0 & MK_LBUTTON != 0,
+		_ => false,
+	}
 }
 
 #[expect(clippy::cast_possible_truncation, reason = "sizes on screen fit an i32")]
