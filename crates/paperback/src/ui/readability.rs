@@ -4,6 +4,9 @@ use std::ptr::addr_of_mut;
 use paperback_core::config::{ConfigManager, ReadabilityFont};
 use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
+#[cfg(target_os = "macos")]
+use super::readability_macos as macos;
+
 pub struct ReadabilityStyle {
 	pub rf: ReadabilityFont,
 	pub line_spacing: i32,
@@ -32,6 +35,8 @@ pub fn apply_line_spacing_to_ctrl(text_ctrl: TextCtrl, line_spacing: i32) {
 		_ => 10,
 	});
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
+	#[cfg(target_os = "macos")]
+	macos::apply_spacing(text_ctrl, &macos::Spacing { line: Some(line_spacing), ..Default::default() });
 }
 
 pub fn build_font_from_readability(rf: &ReadabilityFont) -> Option<Font> {
@@ -126,7 +131,12 @@ pub fn apply_letter_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	}
 }
 
-#[cfg(not(target_os = "windows"))]
+#[cfg(target_os = "macos")]
+pub fn apply_letter_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
+	macos::apply_spacing(text_ctrl, &macos::Spacing { letter: Some(spacing), ..Default::default() });
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
 pub fn apply_letter_spacing_to_ctrl(_text_ctrl: TextCtrl, _spacing: i32) {}
 
 pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
@@ -137,6 +147,8 @@ pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 		_ => 0,
 	});
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
+	#[cfg(target_os = "macos")]
+	macos::apply_spacing(text_ctrl, &macos::Spacing { paragraph: Some(spacing), ..Default::default() });
 }
 
 #[cfg_attr(
@@ -157,7 +169,12 @@ pub fn apply_readability_format_to_ctrl(
 	if line_spacing == 0 && para_spacing == 0 && letter_spacing == 0 && alignment == 0 {
 		return;
 	}
-	#[cfg(not(target_os = "windows"))]
+	#[cfg(target_os = "macos")]
+	macos::apply_spacing(
+		text_ctrl,
+		&macos::Spacing { line: Some(line_spacing), paragraph: Some(para_spacing), letter: Some(letter_spacing) },
+	);
+	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
 	let _ = letter_spacing;
 	#[cfg(target_os = "windows")]
 	let windows_data = {
