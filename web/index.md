@@ -13,7 +13,7 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <li><a id="hero-download" href="/downloads">Download Paperback</a></li>
 <li><a href="/downloads#mobile-apps">Get the phone app</a></li>
 </ul>
-<p class="hero-note">Free for Windows, Mac, and Linux. $19.99 for iPhone, iPad, and Android. No account, no ads, no tracking.</p>
+<p class="hero-note">Free for Windows, Mac, and Linux. $19.99 for iPhone, iPad, and Android. No ads, no tracking.</p>
 </div>
 <div class="hero-shots">
 <img class="shot-mac" src="/images/screens/mac-reading.jpg" width="1200" height="900" alt="Paperback on a Mac, showing the first chapter of Pride and Prejudice in large, clear text." />
@@ -46,7 +46,7 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 </div>
 <div class="card">
 <h3>Private</h3>
-<p>No account, no ads, no tracking. Your books, and your place in them, stay on your device.</p>
+<p>No ads, no tracking. Your books, and your place in them, stay on your device.</p>
 </div>
 </div>
 
@@ -75,13 +75,13 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <div class="platform">
 <h3>iPhone and iPad</h3>
 <p class="price">$19.99</p>
-<p>iOS 17 and later. Read aloud keeps playing with the screen locked.</p>
+<p>iOS 17 and later.</p>
 <p><a class="store-badge" href="https://apps.apple.com/app/id6775220909"><img src="/images/app-store-badge.svg" alt="Download on the App Store" width="120" height="40" /></a></p>
 </div>
 <div class="platform">
 <h3>Android</h3>
 <p class="price">$19.99</p>
-<p>Android 7 and later. Read aloud keeps playing in the background.</p>
+<p>Android 7 and later.</p>
 <p><a class="store-badge" href="https://play.google.com/store/apps/details?id=dev.paperback.android"><img src="/images/google-play-badge.png" alt="Get it on Google Play" width="155" height="60" /></a></p>
 </div>
 </div>

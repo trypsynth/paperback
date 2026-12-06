@@ -6,7 +6,7 @@ description: Download Paperback free for Windows, Mac, and Linux, or get it for 
 ---
 # Download Paperback
 
-Paperback is free on Windows, Mac, and Linux, with no account to make and nothing to sign up for.
+Paperback is free on Windows, Mac, and Linux.
 
 <div id="latest-stable" class="release">Loading the latest version&hellip;</div>
 
