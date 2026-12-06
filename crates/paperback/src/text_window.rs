@@ -189,7 +189,14 @@ mod tests {
 	fn slice(start: usize, text: &str) -> WindowSlice {
 		let start = p(start);
 		let end = start + DocLen::of(text);
-		WindowSlice { start, end, text: text.to_string(), markers: Vec::new(), paragraphs: Vec::new() }
+		WindowSlice {
+			start,
+			end,
+			text: text.to_string(),
+			markers: Vec::new(),
+			paragraphs: Vec::new(),
+			pictures: Vec::new(),
+		}
 	}
 
 	/// Only the Windows and macOS controls count an emoji as two units.

@@ -10,6 +10,7 @@ use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 use super::reader_ctrl::ctrl_len;
 use super::{
 	document_manager::DocumentTab,
+	pictures,
 	readability::{
 		ParagraphLook, ReadabilityStyle, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
 		apply_paragraph_look_to_range, apply_readability_format_to_ctrl, build_font_from_readability,
@@ -38,7 +39,7 @@ pub(super) fn load_window_into_ctrl(
 	session: &DocumentSession,
 	target_pos: DocPos,
 	doc_len: DocLen,
-) -> TextWindow {
+) -> (TextWindow, WindowSlice) {
 	let slice = if text_window::should_use_whole_document(doc_len) {
 		session.get_window(DocPos::ZERO, doc_len.as_pos())
 	} else {
@@ -47,16 +48,18 @@ pub(super) fn load_window_into_ctrl(
 	};
 	let window = TextWindow::of(&slice);
 	fill_text_ctrl_with_formatting(text_ctrl, &slice, &window);
-	window
+	(window, slice)
 }
 
 pub fn reload_window_around(tab: &mut DocumentTab, doc_offset: DocPos, reason: &'static str) {
 	let doc_len = tab.session.document_len();
 	let (from_start, from_end) = (tab.window.start(), tab.window.end());
 	let started = Instant::now();
-	tab.window = load_window_into_ctrl(tab.text_ctrl, &tab.session, doc_offset, doc_len);
+	let (window, slice) = load_window_into_ctrl(tab.text_ctrl, &tab.session, doc_offset, doc_len);
+	tab.window = window;
 	let last = tab.text_ctrl.get_last_position().get();
 	apply_paragraph_look_to_range(tab.text_ctrl.widget(), tab.look.get(), 0, last);
+	pictures::show(tab.text_ctrl, &tab.session, &slice, &tab.window, false);
 	let elapsed_ms = started.elapsed().as_millis();
 	// Moving the loaded start is what can lose a screen reader's place mid Say-All, so every move is logged with the path that caused it.
 	if from_start != tab.window.start() {
@@ -77,6 +80,7 @@ pub fn reload_window_around(tab: &mut DocumentTab, doc_offset: DocPos, reason: &
 /// Returns false if the append did not complete, so the caller rebuilds rather than trusting a control left part-way through a chunk.
 pub(super) fn append_slice_to_ctrl(
 	text_ctrl: ReaderCtrl,
+	session: &DocumentSession,
 	slice: &WindowSlice,
 	window: &TextWindow,
 	look: ParagraphLook,
@@ -85,6 +89,7 @@ pub(super) fn append_slice_to_ctrl(
 	let appended = append_formatted_slice(text_ctrl, slice, window);
 	if appended {
 		apply_paragraph_look_to_range(text_ctrl.widget(), look, base, text_ctrl.get_last_position().get());
+		pictures::show(text_ctrl, session, slice, window, true);
 	}
 	#[cfg(target_os = "windows")]
 	if appended {
@@ -142,6 +147,7 @@ const RTF_STREAM_MIN_SEGMENTS: usize = 128;
 /// The font goes on before the fill, which reads it back for the RTF font table.
 pub(super) fn style_and_fill(
 	text_ctrl: ReaderCtrl,
+	session: &DocumentSession,
 	slice: &WindowSlice,
 	window: &TextWindow,
 	style: &ReadabilityStyle,
@@ -160,6 +166,7 @@ pub(super) fn style_and_fill(
 		style.letter_spacing,
 		style.text_alignment,
 	);
+	pictures::show(text_ctrl, session, slice, window, false);
 }
 
 pub(super) fn fill_text_ctrl_with_formatting(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {

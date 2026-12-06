@@ -276,3 +276,60 @@ fn a_mobi_picture_offers_its_bytes_from_its_record() {
 	assert_eq!(session.image_file_name_at(at).as_deref(), Some("image 2.gif"));
 	assert_eq!(session.image_bytes_at(at).unwrap(), gif);
 }
+
+fn whole_window(session: &DocumentSession) -> WindowSlice {
+	session.get_window(DocPos::ZERO, session.document_len().as_pos())
+}
+
+fn local_text(slice: &WindowSlice, start: DocPos, end: DocPos) -> String {
+	slice.text.chars().skip(start.get()).take(end.get() - start.get()).collect()
+}
+
+#[test]
+fn a_described_picture_on_its_own_line_has_its_description_as_a_caption() {
+	let dir = TempDir::new("images");
+	fs::write(
+		dir.join("page.html"),
+		r#"<html><body><p>Before</p><p><img src="cat.png" alt="A cat"></p><p>After</p></body></html>"#,
+	)
+	.unwrap();
+	let session = open(&dir.join("page.html"));
+	let slice = whole_window(&session);
+	let [picture] = slice.pictures.as_slice() else { panic!("{:?}", slice.pictures) };
+	assert_eq!(local_text(&slice, picture.start, picture.end), "[Image: A cat]");
+	assert!(picture.is_own_paragraph());
+	let (caption_start, caption_end) = picture.caption.expect("a caption");
+	assert_eq!(local_text(&slice, caption_start, caption_end), "A cat");
+	assert_eq!(picture.source, "cat.png");
+}
+
+#[test]
+fn a_picture_inside_a_paragraph_is_not_its_own_paragraph() {
+	let dir = TempDir::new("images");
+	fs::write(
+		dir.join("page.html"),
+		r#"<html><body><p><img src="cat.png"> He came down to see the place</p></body></html>"#,
+	)
+	.unwrap();
+	let session = open(&dir.join("page.html"));
+	let slice = whole_window(&session);
+	let [picture] = slice.pictures.as_slice() else { panic!("{:?}", slice.pictures) };
+	assert_eq!(local_text(&slice, picture.start, picture.end), "[Image]");
+	assert!(!picture.is_own_paragraph());
+	assert_eq!(picture.caption, None);
+	assert_eq!(
+		local_text(&slice, picture.paragraph_start, picture.paragraph_end),
+		"[Image] He came down to see the place"
+	);
+}
+
+#[test]
+fn a_remote_picture_is_not_drawn() {
+	let dir = TempDir::new("images");
+	fs::write(
+		dir.join("page.html"),
+		r#"<html><body><p><img src="https://example.com/a.png" alt="A map"></p></body></html>"#,
+	)
+	.unwrap();
+	assert!(whole_window(&open(&dir.join("page.html"))).pictures.is_empty());
+}

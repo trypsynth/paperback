@@ -314,7 +314,7 @@ pub(super) fn install_session(
 		tab.session.get_window(start, end)
 	};
 	tab.window = TextWindow::of(&slice);
-	style_and_fill(tab.text_ctrl, &slice, &tab.window, style);
+	style_and_fill(tab.text_ctrl, &tab.session, &slice, &tab.window, style);
 	tab.look.set(ParagraphLook::of(style));
 	tab.panel.layout();
 	let restored = tab.window.to_local(restored_pos);

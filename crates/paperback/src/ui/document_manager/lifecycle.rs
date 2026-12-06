@@ -16,6 +16,7 @@ use crate::{
 	shell,
 	ui::{
 		dialogs::scan::{CloseChoice, ask_to_save_scan, choose_save_path},
+		pictures,
 		readability::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
 			apply_readability_format_to_ctrl, build_font_from_readability,
@@ -206,7 +207,7 @@ impl DocumentManager {
 		}
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
-		let window = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
+		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
 		let look = ParagraphLook {
 			line_spacing: config.get_line_spacing(),
 			paragraph_spacing: config.get_paragraph_spacing(),
@@ -220,6 +221,7 @@ impl DocumentManager {
 			look.letter_spacing,
 			look.alignment,
 		);
+		pictures::show(text_ctrl, &session, &slice, &window, false);
 		// `insert_page(select: true)` can synchronously fire page-changed, whose handler locks `self.config` again; `Mutex` isn't reentrant, so holding it here deadlocked the app.
 		drop(config);
 		let tab_index = at.filter(|&at| at < self.tabs.len()).unwrap_or(self.tabs.len());
@@ -375,6 +377,9 @@ impl DocumentManager {
 		}
 		// Before the tab goes, or the worker keeps its own clone of the cancel flag and reads on for a closed document; quiet, since the count would describe a document no longer open.
 		self.stop_ocr_at(index, true);
+		if let Some(tab) = self.tabs.get(index) {
+			pictures::forget(tab.text_ctrl);
+		}
 		let _page = self.notebook.get_page(index);
 		self.notebook.remove_page(index);
 		self.tabs.remove(index);

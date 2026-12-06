@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use super::{DocumentSession, LineMarker};
 use crate::{
 	document::{ContentBytePos, DocLen, DocPos, DocumentBuffer, MarkerType, is_heading_marker},
-	parser::util::toc::marker_type_to_heading_level,
+	parser::{is_external_url, util::toc::marker_type_to_heading_level},
 };
 
 pub const WINDOW_LEN: DocLen = DocLen::from_raw(500_000);
@@ -21,6 +21,32 @@ pub struct WindowSlice {
 	pub markers: Vec<LineMarker>,
 	/// Sorted and non-overlapping; positions are in `text`.
 	pub paragraphs: Vec<ParagraphFormat>,
+	/// Sorted by position; positions are in `text`.
+	pub pictures: Vec<PicturePlace>,
+}
+
+/// A picture the reader can draw, above the paragraph its placeholder text is in. The text stays as it is, so a screen reader reads
+/// the placeholder and no position in the book moves.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct PicturePlace {
+	/// The placeholder, such as "[Image: a cat]".
+	pub start: DocPos,
+	pub end: DocPos,
+	/// The description inside the placeholder, when it has one.
+	pub caption: Option<(DocPos, DocPos)>,
+	/// The paragraph the placeholder is in, up to but not including its line break.
+	pub paragraph_start: DocPos,
+	pub paragraph_end: DocPos,
+	/// For [`DocumentSession::picture_bytes`].
+	pub source: String,
+}
+
+impl PicturePlace {
+	/// A placeholder with no other text on its line, whose description can be shown as a caption under the picture.
+	#[must_use]
+	pub fn is_own_paragraph(&self) -> bool {
+		self.start == self.paragraph_start && self.end == self.paragraph_end
+	}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -86,7 +112,49 @@ impl DocumentSession {
 				})
 			})
 			.collect();
-		WindowSlice { start, end, text, markers, paragraphs: paragraph_formats(buf, start, end) }
+		WindowSlice {
+			start,
+			end,
+			text,
+			markers,
+			paragraphs: paragraph_formats(buf, start, end),
+			pictures: self.pictures_in(start, end),
+		}
+	}
+
+	fn pictures_in(&self, start: DocPos, end: DocPos) -> Vec<PicturePlace> {
+		let buf = &self.handle.document().buffer;
+		let mut pictures: Vec<PicturePlace> = buf
+			.markers
+			.iter()
+			.filter(|m| matches!(m.mtype, MarkerType::Image | MarkerType::Figure))
+			.filter(|m| !m.length.is_zero() && m.position >= start && m.position + m.length <= end)
+			.filter(|m| !m.reference.is_empty() && !is_external_url(&m.reference))
+			.filter_map(|m| {
+				let marker_end = m.position + m.length;
+				let (paragraph_start, paragraph_end) = self.line_bounds_at(m.position)?;
+				// The description ends the placeholder, just before its closing bracket.
+				let caption = (!m.text.is_empty()
+					&& buf.text(m.position..marker_end).ends_with(&format!("{}]", m.text)))
+				.then(|| {
+					let caption_end = marker_end - DocLen::ONE;
+					let caption_start = caption_end - DocLen::of(&m.text);
+					((caption_start - start).as_pos(), (caption_end - start).as_pos())
+				});
+				Some(PicturePlace {
+					start: (m.position - start).as_pos(),
+					end: (marker_end - start).as_pos(),
+					caption,
+					paragraph_start: (paragraph_start.max(start) - start).as_pos(),
+					paragraph_end: (paragraph_end.min(end) - start).as_pos(),
+					source: m.reference.clone(),
+				})
+			})
+			.collect();
+		pictures.sort_by_key(|p| p.start);
+		// A figure and the picture inside it can both name the same placeholder; one drawing is enough.
+		pictures.dedup_by(|later, earlier| later.start < earlier.end);
+		pictures
 	}
 }
 

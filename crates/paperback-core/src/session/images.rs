@@ -68,6 +68,11 @@ impl DocumentSession {
 			.map(|marker| marker.reference.clone())
 	}
 
+	/// A picture's bytes by the source a [`super::PicturePlace`] names.
+	pub fn picture_bytes(&self, source: &str) -> Result<Vec<u8>> {
+		self.image_bytes(source)
+	}
+
 	fn image_bytes(&self, source: &str) -> Result<Vec<u8>> {
 		if is_data_uri(source) {
 			return decode_data_uri(source);

@@ -1,0 +1,208 @@
+//! Windows paints each picture after the reading control has painted its text, into the space its paragraph holds above it. Every
+//! scroll repaints what it uncovers, so the pictures move with the text. Each is decoded the first time it comes on screen.
+
+use std::{cell::RefCell, collections::HashMap, ffi::c_void};
+
+use paperback_core::ocr::decode_image;
+use windows::Win32::{
+	Foundation::{HWND, LPARAM, LRESULT, POINTL, RECT, WPARAM},
+	Graphics::Gdi::{
+		BI_RGB, BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, GetDC, HALFTONE, InvalidateRect, ReleaseDC, SRCCOPY,
+		SetStretchBltMode, StretchDIBits,
+	},
+	UI::{
+		Controls::EM_POSFROMCHAR,
+		Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
+		WindowsAndMessaging::{GetClientRect, SendMessageW, WM_NCDESTROY, WM_PAINT},
+	},
+};
+use wxdragon::prelude::*;
+
+use super::{pictures::Placed, reader_ctrl::ReaderCtrl};
+
+const SUBCLASS_ID: usize = 0x5049_4354;
+/// Matches the margin the text keeps from the window's edges.
+const MARGIN_DIP: f64 = 16.0;
+
+struct Bitmap {
+	width: i32,
+	height: i32,
+	bgr: Vec<u8>,
+}
+
+struct Picture {
+	placed: Placed,
+	/// All the space its paragraph holds, which the paragraph's first line sits just below.
+	held: f64,
+	/// `None` until first drawn; then `Some(None)` if it couldn't be decoded.
+	bitmap: Option<Option<Bitmap>>,
+}
+
+struct Shown {
+	pictures: Vec<Picture>,
+	/// Pixels to a device-independent pixel.
+	scale: f64,
+	/// What a transparent part of a picture is drawn over.
+	background: [u8; 3],
+}
+
+thread_local! {
+	/// Keyed by the control's window handle.
+	static SHOWN: RefCell<HashMap<usize, Shown>> = RefCell::new(HashMap::new());
+}
+
+pub fn register(text_ctrl: ReaderCtrl, placed: Vec<Placed>, appended: bool) {
+	let handle = text_ctrl.widget().get_handle();
+	if handle.is_null() {
+		return;
+	}
+	let hwnd = HWND(handle);
+	let key = handle.addr();
+	let scale = f64::from(text_ctrl.from_dip(Size::new(1000, 1000)).width) / 1000.0;
+	let background = text_ctrl.get_background_color();
+	let background = [background.r, background.g, background.b];
+	let new = SHOWN.with_borrow_mut(|shown| {
+		let new = !shown.contains_key(&key);
+		let entry = shown.entry(key).or_insert_with(|| Shown { pictures: Vec::new(), scale, background });
+		entry.scale = scale;
+		entry.background = background;
+		if !appended {
+			entry.pictures.clear();
+		}
+		let mut held = HashMap::new();
+		for picture in &placed {
+			let total = held.entry(picture.paragraph).or_insert(0.0_f64);
+			*total = total.max(picture.top + picture.height);
+		}
+		entry.pictures.extend(placed.into_iter().map(|placed| Picture {
+			held: held[&placed.paragraph],
+			placed,
+			bitmap: None,
+		}));
+		new
+	});
+	if new {
+		unsafe {
+			let _ = SetWindowSubclass(hwnd, Some(paint_proc), SUBCLASS_ID, 0);
+		}
+	}
+	unsafe {
+		let _ = InvalidateRect(Some(hwnd), None, false);
+	}
+}
+
+unsafe extern "system" fn paint_proc(
+	hwnd: HWND,
+	message: u32,
+	wparam: WPARAM,
+	lparam: LPARAM,
+	id: usize,
+	_data: usize,
+) -> LRESULT {
+	if message == WM_PAINT {
+		let result = unsafe { DefSubclassProc(hwnd, message, wparam, lparam) };
+		paint(hwnd);
+		return result;
+	}
+	if message == WM_NCDESTROY {
+		SHOWN.with_borrow_mut(|shown| shown.remove(&hwnd.0.addr()));
+		unsafe {
+			let _ = RemoveWindowSubclass(hwnd, Some(paint_proc), id);
+		}
+	}
+	unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
+}
+
+#[expect(clippy::cast_possible_truncation, reason = "sizes on screen fit an i32")]
+fn pixels(dip: f64, scale: f64) -> i32 {
+	(dip * scale).round() as i32
+}
+
+fn paint(hwnd: HWND) {
+	let mut client = RECT::default();
+	if unsafe { GetClientRect(hwnd, &raw mut client) }.is_err() {
+		return;
+	}
+	SHOWN.with_borrow_mut(|shown| {
+		let Some(entry) = shown.get_mut(&hwnd.0.addr()) else { return };
+		if entry.pictures.is_empty() {
+			return;
+		}
+		let (scale, background) = (entry.scale, entry.background);
+		let hdc = unsafe { GetDC(Some(hwnd)) };
+		unsafe { SetStretchBltMode(hdc, HALFTONE) };
+		let available = (client.right - pixels(2.0 * MARGIN_DIP, scale)).max(1);
+		for picture in &mut entry.pictures {
+			let Ok(index) = isize::try_from(picture.placed.paragraph.get()) else { continue };
+			let mut point = POINTL::default();
+			unsafe {
+				SendMessageW(hwnd, EM_POSFROMCHAR, Some(WPARAM((&raw mut point).addr())), Some(LPARAM(index)));
+			}
+			let (mut width, mut height) = (pixels(picture.placed.width, scale), pixels(picture.placed.height, scale));
+			if width > available {
+				height = height * available / width.max(1);
+				width = available;
+			}
+			let top = point.y - pixels(picture.held, scale) + pixels(picture.placed.top, scale);
+			if top > client.bottom || top + height < 0 {
+				continue;
+			}
+			let bitmap = picture.bitmap.get_or_insert_with(|| decode(&picture.placed.bytes, width, height, background));
+			let Some(bitmap) = bitmap else { continue };
+			let info = BITMAPINFO {
+				bmiHeader: BITMAPINFOHEADER {
+					biSize: u32::try_from(size_of::<BITMAPINFOHEADER>()).unwrap_or_default(),
+					biWidth: bitmap.width,
+					// Negative, for rows from the top down.
+					biHeight: -bitmap.height,
+					biPlanes: 1,
+					biBitCount: 24,
+					biCompression: BI_RGB.0,
+					..Default::default()
+				},
+				..Default::default()
+			};
+			unsafe {
+				StretchDIBits(
+					hdc,
+					(client.right - width) / 2,
+					top,
+					width,
+					height,
+					0,
+					0,
+					bitmap.width,
+					bitmap.height,
+					Some(bitmap.bgr.as_ptr().cast::<c_void>()),
+					&raw const info,
+					DIB_RGB_COLORS,
+					SRCCOPY,
+				);
+			}
+		}
+		unsafe { ReleaseDC(Some(hwnd), hdc) };
+	});
+}
+
+/// Decoded at about the size it is drawn, with transparency laid over the background, in the rows of 24-bit pixels, padded to four
+/// bytes, that a device-independent bitmap takes.
+fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<Bitmap> {
+	let longest = u32::try_from(width.max(height)).ok()?;
+	let page = decode_image(bytes, longest).ok()?;
+	let (w, h) = (usize::try_from(page.width).ok()?, usize::try_from(page.height).ok()?);
+	let stride = (w * 3).next_multiple_of(4);
+	let mut bgr = vec![0; stride * h];
+	for (y, row) in page.rgba.chunks_exact(w * 4).enumerate() {
+		for (x, pixel) in row.chunks_exact(4).enumerate() {
+			let alpha = u32::from(pixel[3]);
+			let over = |channel: u8, under: u8| {
+				u8::try_from((u32::from(channel) * alpha + u32::from(under) * (255 - alpha)) / 255).unwrap_or(u8::MAX)
+			};
+			let at = y * stride + x * 3;
+			bgr[at] = over(pixel[2], background[2]);
+			bgr[at + 1] = over(pixel[1], background[1]);
+			bgr[at + 2] = over(pixel[0], background[0]);
+		}
+	}
+	Some(Bitmap { width: i32::try_from(w).ok()?, height: i32::try_from(h).ok()?, bgr })
+}
