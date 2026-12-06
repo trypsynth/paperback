@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-13 12:52+0000\n"
-"PO-Revision-Date: 2026-11-15 20:41+0800\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"PO-Revision-Date: 2026-12-06 17:22+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -82,6 +82,8 @@ msgstr "报告预览"
 
 #. TRANSLATORS: Title of an error message
 #. TRANSLATORS: Generic error dialog title
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
 msgid "Error"
 msgstr "错误"
 
@@ -147,6 +149,26 @@ msgstr "报告已保存。"
 msgid "The report couldn't be saved: %s"
 msgstr "报告保存失败： %s"
 
+#. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
+msgid "Create a &Start Menu shortcut"
+msgstr "创建“开始”菜单快捷方式(&S)"
+
+#. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+msgid "Make Paperback the default app for EPUB books (*.epub)"
+msgstr "将 Paperback 设为 EPUB 图书（*.epub）的默认应用"
+
+#. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+msgid "Make Paperback the default app for PDF files (*.pdf)"
+msgstr "将 Paperback 设为 PDF 文件（*.pdf）的默认应用"
+
+#. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
+msgid "Add Paperback's folder to PATH, for the pb command"
+msgstr "将 Paperback 的文件夹添加到 PATH，以便使用 pb 命令"
+
+#. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
+msgid "Paperback Document"
+msgstr "Paperback 文档"
+
 #. TRANSLATORS: Download window message while Paperback asks a web server about a link; %s is the link
 msgid "Checking %s"
 msgstr "正在检查 %s"
@@ -171,7 +193,7 @@ msgstr "将 pb 命令行工具添加到 PATH"
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format, same as the Windows installer's "assoc_zip" task.
+#. than tied to one format.
 msgid "ZIP Archives (.zip)"
 msgstr "ZIP 压缩包 (.zip)"
 
@@ -196,6 +218,207 @@ msgid ""
 "No OCR language is installed. Install a Tesseract language package from your "
 "package manager."
 msgstr "未安装 OCR 语言。请通过您的包管理器安装 Tesseract 语言包。"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "平板"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+msgid "Document feeder, one side"
+msgstr "输稿器，单面"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "输稿器，双面"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+msgid "Page %d: no text found."
+msgstr "第 %d 页：未找到文本。"
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "第 %d 页： %d 个字符。"
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "第 %d 页： %d 个单词。"
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "第 %d 页上下颠倒，已校正。"
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "第 %d 页方向偏斜，已校正。"
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "部分文本贴近边缘，页面可能没有放正。"
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "只找到少量文本，页面可能没有放正。"
+
+msgid ""
+"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
+"go on to the next page."
+msgstr "如需重新扫描，请将页面放正并选择“重新扫描”。否则按回车继续扫描下一页。"
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid ""
+"Page %d looks blank. If it is the wrong side up, turn it over and choose "
+"Rescan. Otherwise choose Skip to leave it out."
+msgstr ""
+"第 %d 页看起来是空白的。如果放反了，请翻面并选择“重新扫描”。否则选择“跳过”将"
+"其略过。"
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "看起来是空白的；可能放反了。"
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid ""
+"Every page was blank. The pages might be the wrong side up. Turn the stack "
+"over and scan again."
+msgstr "所有页面都是空白的。可能整叠放反了，请翻面后重新扫描。"
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid ""
+"Put the next page on the glass and press Enter to scan it, or press Escape "
+"to finish."
+msgstr "请将下一页放在玻璃板上并按回车扫描，或按 Escape 结束。"
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "已扫描 %d 页。"
+
+msgid ""
+"%d blank page left out. It might have been the wrong side up; turn it over "
+"and choose Scan More to scan it again."
+msgid_plural ""
+"%d blank pages left out. They might have been the wrong side up; turn them "
+"over and choose Scan More to scan them again."
+msgstr[0] "已略过 %d 个空白页。可能放反了；请翻面后选择“扫描更多”重新扫描。"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d 张"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d 页"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "已跳过 %d 个空白面"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+msgid "{}, {}, {}."
+msgstr "{}，{}，{}。"
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr "如需继续扫描，请放入页面并按回车。按 Escape 结束。"
+
+#. TRANSLATORS: Said when a scan starts
+msgid "Scanning."
+msgstr "正在扫描。"
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "正在查找扫描仪..."
+
+msgid ""
+"No scanners were found. Check that the scanner is turned on and connected, "
+"and that the system's own scanning app can see it, then try again."
+msgstr ""
+"未找到扫描仪。请检查扫描仪是否已开启并连接，且系统自带的扫描应用能够识别它，"
+"然后重试。"
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "扫描已停止。"
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "已有扫描正在进行。"
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "扫描已停止： %s"
+
+msgid ""
+"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
+"network scanners, from your package manager."
+msgstr ""
+"扫描需要 SANE。请通过包管理器安装 sane-utils 包；网络扫描仪还需安装 sane-"
+"airscan。"
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "已扫描文档，共 %d 页。"
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr "正在完成扫描。文档处理完毕时 Paperback 会提示。"
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid ""
+"This scan is still being read. Save or close it once Paperback says the "
+"document is complete."
+msgstr "此扫描仍在读取中。请在 Paperback 提示文档已完成后再保存或关闭。"
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid ""
+"A scan is still being read. Quit anyway? Pages already added are kept; pages "
+"not yet read are lost."
+msgstr ""
+"仍有扫描内容正在读取。仍要退出吗？已添加的页面会保留，尚未读取的页面将丢失。"
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "停止扫描吗？目前已扫描的页面会保留。"
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+msgid "Page %d could not be saved: %s."
+msgstr "第 %d 页无法保存： %s。"
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "扫描已停止。之前的 %d 页已安全保存。"
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "有一张扫描页无法读取，已略过。"
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "目前已扫描 %d 页。"
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "另有 %d 页有提示。"
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid ""
+"Several pages in a row had no text that could be read. The OCR language "
+"might not match the document."
+msgstr "连续多页都没有可读取的文本。OCR 语言可能与文档不匹配。"
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid ""
+"that folder is where Paperback keeps scans in progress. Choose another "
+"folder."
+msgstr "该文件夹是 Paperback 存放进行中扫描的位置。请选择其他文件夹。"
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
@@ -391,6 +614,22 @@ msgstr "从 URL 打开(&U)..."
 msgid "Open documents from web links"
 msgstr "从 Web 链接打开文档"
 
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+msgid "&Scan Document..."
+msgstr "扫描文档(&S)..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "从扫描仪扫描页面并读取"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+msgid "Sa&ve Scan As..."
+msgstr "扫描另存为(&V)..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "保存扫描文档以便保留"
+
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
 msgstr "关闭(&C)"
@@ -432,7 +671,6 @@ msgid "Remove all documents from the Recent Documents list"
 msgstr "从最近文档列表中移除所有文档"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
-#. TRANSLATORS: System tray menu item to quit the application
 msgid "E&xit"
 msgstr "退出(&X)"
 
@@ -744,11 +982,11 @@ msgstr "转到时间(&T)..."
 msgid "Go to a time in the recording"
 msgstr "跳转到录音中的时间点"
 
-#. TRANSLATORS: Menu item in the Audio menu that says how far into the current chapter of an audiobook the reader is, and how much of it is left.
-msgid "Announce &Chapter Time"
-msgstr "朗读章节时间(&C)"
+#. TRANSLATORS: Menu item in the Audio menu that says how far into the current chapter the reader is and how much of it is left: by time in an audiobook, by words in a text book.
+msgid "Announce &Chapter Progress"
+msgstr "朗读章节进度(&C)"
 
-#. TRANSLATORS: Status-bar help text for the Announce Chapter Time menu item.
+#. TRANSLATORS: Status-bar help text for the Announce Chapter Progress menu item.
 msgid "Say how far into this chapter you are and how much is left"
 msgstr "朗读您在本章中的进度和剩余时长"
 
@@ -869,6 +1107,7 @@ msgid "Missing"
 msgstr "缺失"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "打开(&O)"
 
@@ -1082,6 +1321,7 @@ msgid "Links"
 msgstr "链接"
 
 #. TRANSLATORS: Choice option in the view dropdown to show the list of pages
+#. TRANSLATORS: Column of the My Scribe Documents list: how many pages the document has
 msgid "Pages"
 msgstr "页面"
 
@@ -1096,6 +1336,7 @@ msgstr "列表"
 #. TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 #. TRANSLATORS: Placeholder text shown in the table of contents tree when an entry has no title
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
+#. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
 msgstr "无标题"
 
@@ -1380,9 +1621,20 @@ msgstr "两端对齐"
 msgid "Choose a colour"
 msgstr "选择颜色"
 
-#. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "遇到书签或笔记时播放声音(&S)"
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "从不"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "光标位于书签上时"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "移动到的单词、行或段落含有书签时"
+
+msgid "Bookmark and note &sounds:"
+msgstr "书签和笔记声音(&S)："
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 msgid "&Sync caret to audio playback"
@@ -1405,6 +1657,7 @@ msgid "&Engine:"
 msgstr "引擎(&E)："
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
+#. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
 msgid "&Voice:"
 msgstr "语音(&V)："
 
@@ -1426,9 +1679,26 @@ msgstr "仅对本书使用此语音、速率和音高(&B)"
 msgid "Play Sa&mple"
 msgstr "播放示例(&M)"
 
+#. TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
+msgid "Speech &Dictionary..."
+msgstr "语音词典(&D)..."
+
 #. TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
 msgid "System default"
 msgstr "系统默认"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+#. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
+msgid "Automatic"
+msgstr "自动"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
+msgid "By columns, ignoring the document's own order"
+msgstr "按列读取，忽略文档自身顺序"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
+msgid "By columns, keeping every line apart"
+msgstr "按列读取，每行独立"
 
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
@@ -1438,9 +1708,9 @@ msgstr "更改这些设置后，按确定会重新读取您已打开的文档。
 msgid "Render tables &inline"
 msgstr "内联渲染表格(&I)"
 
-#. TRANSLATORS: Option to join the wrapped lines of a page back into paragraphs, in documents laid out as pages, such as PDFs, taking away the hyphen at a line break that split a word. Turning it off keeps every line and every hyphen as they are, which suits poetry and anything whose line breaks are the content.
-msgid "&Join wrapped lines into paragraphs"
-msgstr "将换行合并为段落(&J)"
+#. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
+msgid "Page &layout of PDF and XPS documents:"
+msgstr "PDF 和 XPS 文档的页面布局(&L)："
 
 #. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 msgid "Remove repeated page &headers and footers"
@@ -1453,6 +1723,10 @@ msgstr "将 Markdown 中美元符号之间的内容读作数学公式(&M)"
 #. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 msgid "&Braille code of BRF and PEF books:"
 msgstr "BRF 和 PEF 图书的盲文编码(&B)："
+
+#. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
+msgid "&Keep braille books in braille, for reading on a braille display"
+msgstr "保留盲文图书的盲文形式，以便在盲文显示器上阅读(&K)"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1546,6 +1820,243 @@ msgstr "高亮查找到的文本(&H)"
 msgid "&Reading speed (words per minute):"
 msgstr "阅读速度（每分钟字数）(&R)："
 
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "转换语言(&L)："
+
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "方言(&D)："
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "女声"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "男声"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "中性"
+
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "语音性别(&G)："
+
+msgid "%s times"
+msgstr "%s 倍"
+
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "朗读速率(&R)："
+
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "盲文表(&B)："
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "每行盲文单元格数(&N)："
+
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "将盲文分页(&T)"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "每页盲文行数(&P)："
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "大字版(&I)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "添加图片描述(&A)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "处理数学符号（测试版）(&H)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr "转换完成时给我发电子邮件(&E)"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "管理账户(&M)..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "正在检查您的 Scribe 账户..."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "退出登录(&O)"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "登录(&S)..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr "Paperback 无法启动登录。请重试。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr "Paperback 无法打开浏览器进行登录。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr "请在浏览器中登录 Scribe，然后返回 Paperback。"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+msgid "&Cancel Sign-In"
+msgstr "取消登录(&C)"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "您可以关闭此页面并返回 Paperback。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+msgid "Sign-in cancelled."
+msgstr "登录已取消。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "登录耗时过长。请重试。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "正在登录..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr "Paperback 无法加载您的转换设置： %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr "Paperback 无法保存您的 Scribe 转换设置： %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+msgid "You've signed out of Scribe."
+msgstr "您已退出 Scribe 登录。"
+
+msgid "Paperback couldn't open your browser."
+msgstr "Paperback 无法打开您的浏览器。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "您尚未登录 Scribe。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "已登录为 %s。剩余 %d 页。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "登录未完成。请重试。"
+
+#. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
+msgid "Speech Dictionary"
+msgstr "语音词典"
+
+#. TRANSLATORS: Label of the list of speech dictionary rules, which are applied in order and can each be turned on or off
+msgid "&Rules:"
+msgstr "规则(&R)："
+
+#. TRANSLATORS: Button in the speech dictionary dialog that adds a rule
+msgid "&Add..."
+msgstr "添加(&A)..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that edits the current rule
+msgid "&Edit..."
+msgstr "编辑(&E)..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
+msgid "Re&move"
+msgstr "移除(&M)"
+
+#. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
+msgid "removed"
+msgstr "移除"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
+msgid "whole words"
+msgstr "全字"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
+msgid "words"
+msgstr "单词"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
+msgid "paragraphs, regular expression"
+msgstr "段落，正则表达式"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches text across a paragraph
+msgid "paragraphs"
+msgstr "段落"
+
+#. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
+msgid "all voices"
+msgstr "所有语音"
+
+#. TRANSLATORS: Title of the dialog that adds a speech dictionary rule
+msgid "Add Rule"
+msgstr "添加规则"
+
+#. TRANSLATORS: Title of the dialog that edits a speech dictionary rule
+msgid "Edit Rule"
+msgstr "编辑规则"
+
+#. TRANSLATORS: Label of the text a speech dictionary rule matches, or its regular expression
+msgid "&Pattern:"
+msgstr "模式(&P)："
+
+msgid "&Replacement:"
+msgstr "替换(&R)："
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+msgid "&Applies to:"
+msgstr "适用范围(&A)："
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches words
+msgid "Words"
+msgstr "字数"
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches across a whole paragraph, and can be a regular expression
+msgid "Whole paragraphs"
+msgstr "整个段落"
+
+#. TRANSLATORS: Label of the choice of voices a speech dictionary rule applies to
+msgid "&Voices:"
+msgstr "语音(&V)："
+
+#. TRANSLATORS: First choice of voices for a speech dictionary rule
+msgid "All voices"
+msgstr "所有语音"
+
+#. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
+msgid "Voices in %s"
+msgstr "%s 的语音"
+
+#. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
+msgid "Match &whole words only"
+msgstr "仅匹配全字(&W)"
+
+#. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
+msgid "Regular e&xpression"
+msgstr "正则表达式(&X)"
+
+#. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
+msgid "Type a pattern for the rule."
+msgstr "请为规则输入模式。"
+
+msgid "The regular expression isn't valid: %s"
+msgstr "正则表达式无效： %s"
+
 #. TRANSLATORS: Title of the Settings dialog
 msgid "Settings"
 msgstr "设置"
@@ -1571,9 +2082,186 @@ msgstr "外观"
 msgid "Documents"
 msgstr "文档"
 
+msgid "Scribe"
+msgstr "Scribe"
+
 #. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 msgid "Advanced"
 msgstr "高级"
+
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+msgid "Scan Document"
+msgstr "扫描文档"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "扫描仪(&A)："
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s（无响应）"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+msgid "So&urce:"
+msgstr "来源(&U)："
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "颜色(&O)："
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "灰度"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "彩色"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+msgid "&Resolution:"
+msgstr "分辨率(&R)："
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%d DPI"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "跳过空白页(&K)"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "查找其他扫描仪(&F)..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "扫描(&S)"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+msgid "Scanning"
+msgstr "正在扫描"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "扫描更多(&M)"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+msgid "Scan &Next Page"
+msgstr "扫描下一页(&N)"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "重新扫描(&R)"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "跳过(&K)"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "停止(&T)"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+msgid "&Done"
+msgstr "完成(&D)"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+msgid "Save Scan"
+msgstr "保存扫描"
+
+msgid ""
+"%s hasn't been saved. Save it before closing? If you don't, the scan is "
+"deleted."
+msgstr "%s 尚未保存。关闭前是否保存？若不保存，此扫描将被删除。"
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+msgid "&Save..."
+msgstr "保存(&S)..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+msgid "&Don't Save"
+msgstr "不保存(&D)"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+msgid "Save Scan As"
+msgstr "扫描另存为"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "漫画压缩包 (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "%s 已存在。是否替换？"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "未保存的扫描"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "Paperback 找到了上次的 %d 个未保存扫描。"
+
+msgid ""
+"%d of them was cut short when Paperback closed unexpectedly, and its "
+"complete pages have been recovered."
+msgid_plural ""
+"%d of them were cut short when Paperback closed unexpectedly, and their "
+"complete pages have been recovered."
+msgstr[0] "其中 %d 个因 Paperback 意外关闭而中断，已恢复其完整页面。"
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural ""
+"%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "其中 %d 个现在无法打开，已原样保留。"
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "现在打开吗？选择“稍后处理”可在下次再次询问。"
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+msgid "&Delete..."
+msgstr "删除(&D)..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "稍后处理(&K)"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "删除 %d 个未保存的扫描？此操作无法撤销。"
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+msgid "My Scribe Documents"
+msgstr "我的 Scribe 文档"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "您的 Scribe 账户中还没有文档。"
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+msgid "&Documents:"
+msgstr "文档(&D)："
+
+#. TRANSLATORS: Column of the My Scribe Documents list
+msgid "Title"
+msgstr "标题"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "添加时间"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "移到回收站(&T)"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "移到回收站"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr "已移到回收站。Scribe 将在 7 天后彻底删除。"
 
 msgid "System-Wide"
 msgstr "系统级"
@@ -1668,6 +2356,10 @@ msgstr "导入文档数据"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "需要密码。"
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "扫描无法保存： %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -2315,6 +3007,18 @@ msgstr "捐赠(&D)"
 msgid "Support Paperback development"
 msgstr "支持 Paperback 开发"
 
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+msgid "&Convert Document..."
+msgstr "转换文档(&C)..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+msgid "&My Documents..."
+msgstr "我的文档(&M)..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "Scribe(&S)"
+
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 msgid "&Word Count..."
 msgstr "字数统计(&W)..."
@@ -2378,6 +3082,50 @@ msgstr "查看源(&S)"
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 msgid "Open the document source in a new tab"
 msgstr "在新标签页中打开文档源"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+msgid "&Same as Other Documents"
+msgstr "与其他文档相同(&S)"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
+msgid "Read this document with the page layout set in Settings"
+msgstr "按设置中的页面布局读取此文档"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+msgid "&Automatic"
+msgstr "自动(&A)"
+
+#. TRANSLATORS: Status-bar help text for the Automatic page layout item
+msgid "Read this document in its own order, joining wrapped lines"
+msgstr "按文档自身顺序读取，并合并换行"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+msgid "By &Columns"
+msgstr "按列(&C)"
+
+#. TRANSLATORS: Status-bar help text for the By Columns page layout item
+msgid ""
+"Find the columns of each page instead of following the document's own order"
+msgstr "按文本位置查找每页的分栏，而不遵循文档自身顺序"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+msgid "By Columns, &Every Line Apart"
+msgstr "按列，每行独立(&E)"
+
+#. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
+msgid "Find the columns of each page and keep every line separate"
+msgstr "查找每页的分栏，并使每行保持独立"
+
+#. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+msgid "Page &Layout"
+msgstr "页面布局(&L)"
+
+msgid "How this document's pages are read"
+msgstr "此文档页面的读取方式"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "服务(&S)"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -2658,6 +3406,131 @@ msgstr "转到百分比(&P)"
 msgid "Go to percent"
 msgstr "转到百分比"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "扫描"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr "“扫描另存为”仅适用于扫描文档。"
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "已保存为 %s。"
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr "正在恢复中断的扫描..."
+
+msgid ""
+"%s was cut short when Paperback closed; its complete pages have been "
+"recovered."
+msgstr "%s 在 Paperback 关闭时中断；其完整页面已恢复。"
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "%s 现在无法打开，已保留。"
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "使用 Scribe 转换"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr "请先在设置的“Scribe”选项卡中登录 Scribe。"
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "使用 Scribe 转换 %s 吗？"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+msgid "&Convert"
+msgstr "转换(&C)"
+
+msgid "C&hoose Another File..."
+msgstr "选择其他文件(&H)..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "您还剩 %d 页。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "全部转换需要 %d 页。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr "Scribe 将只转换前几页作为免费预览。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "转换将使用 %d 页。"
+
+msgid ""
+"Scribe counts its pages as it lays the document out, and uses one of yours "
+"for each."
+msgstr "Scribe 会在排版文档时统计页数，每页消耗您一个可用页数。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr "文档每转换一页，将消耗您一个 Scribe 页数。"
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "选择要用 Scribe 转换的文档"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s（Scribe）"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+msgid "Uploading to Scribe..."
+msgstr "正在上传到 Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+msgid "Opening from Scribe..."
+msgstr "正在从 Scribe 打开..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid ""
+"Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr "Paperback 无法创建用于读取转换结果的临时副本： %s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr "已可阅读。更多页面正在传送。"
+
+msgid "This document needs a password to convert."
+msgstr "此文档需要密码才能转换。"
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "%s 已就绪。"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "正在 Scribe 排队..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Scribe 正在开始转换..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "正在转换： %s%"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "正在描述图片： %s%"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr "请在设置的“Scribe”选项卡中重新登录 Scribe。"
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+msgid "Scribe couldn't convert the document."
+msgstr "Scribe 无法转换此文档。"
+
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
 msgid_plural "%d characters copied."
@@ -2711,10 +3584,6 @@ msgstr "恢复(&R)"
 msgid "Restore Paperback"
 msgstr "恢复 Paperback"
 
-#. TRANSLATORS: Status bar help text for the tray menu's "Exit" item
-msgid "Exit Paperback"
-msgstr "退出 Paperback"
-
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open..."
 msgstr "打开..."
@@ -2722,6 +3591,14 @@ msgstr "打开..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "从 URL 打开..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Scan Document..."
+msgstr "扫描文档..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Save Scan As..."
+msgstr "扫描另存为..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
@@ -2988,8 +3865,8 @@ msgid "Go to Time..."
 msgstr "转到时间..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
-msgid "Announce Chapter Time"
-msgstr "朗读章节时间"
+msgid "Announce Chapter Progress"
+msgstr "朗读章节进度"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Seek Audio Forward"
@@ -3532,6 +4409,11 @@ msgstr "剩余 {}"
 msgid "{} of {}"
 msgstr "{}，共 {}"
 
+#. TRANSLATORS: Announced with how far through a book's chapter the reader is: the number of words left in it. %d is the number.
+msgid "%d word left"
+msgid_plural "%d words left"
+msgstr[0] "剩余 %d 个单词"
+
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 msgid "image"
 msgstr "图片"
@@ -3658,14 +4540,13 @@ msgstr "日志："
 msgid "Update cancelled."
 msgstr "更新已取消。"
 
+msgid ""
+"%s will quit and open the update's disk image. Drag the new version into "
+"Applications to finish installing."
+msgstr "%s 将退出并打开更新的磁盘映像。请将新版本拖入“应用程序”以完成安装。"
+
 msgid "Failed to open disk image"
 msgstr "无法打开磁盘映像"
-
-msgid ""
-"The update has been downloaded and its disk image opened. Quit %s and drag "
-"the new version into Applications to finish installing."
-msgstr ""
-"更新已下载，其磁盘映像已打开。退出 %s 并将新版本拖入“应用程序”以完成安装。"
 
 msgid "Invalid application metadata"
 msgstr "应用程序元数据无效"
@@ -3746,8 +4627,10 @@ msgstr "安全错误"
 msgid "The update server returned HTTP error %s."
 msgstr "更新服务器返回 HTTP 错误 %s。"
 
-msgid "Could not reach the update server: %s"
-msgstr "无法连接到更新服务器： %s"
+msgid ""
+"Could not reach the update server. Check your internet connection and try "
+"again."
+msgstr "无法连接到更新服务器。请检查您的网络连接后重试。"
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -3875,6 +4758,15 @@ msgstr "重置快捷键"
 msgid "{} (not on this keyboard layout)"
 msgstr "{}（不在当前键盘布局上）"
 
+msgid "&Show/Hide"
+msgstr "显示/隐藏(&S)"
+
+msgid "Show or hide the window"
+msgstr "显示或隐藏窗口"
+
+msgid "Close the app"
+msgstr "关闭应用"
+
 #: kt swift
 msgid "Export Document Data"
 msgstr "导出文档数据"
@@ -3981,6 +4873,7 @@ msgstr "打开图书"
 msgid "Locate"
 msgstr "定位"
 
+#. TRANSLATORS: Button confirming removal of a bookmark and its note
 #: kt swift
 msgid "Remove"
 msgstr "移除"
@@ -4029,11 +4922,6 @@ msgstr "语音速率"
 msgid "Pitch"
 msgstr "音高"
 
-#. TRANSLATORS: Row label navigating to the custom speech pronunciation dictionary
-#: swift
-msgid "Speech Dictionary"
-msgstr "语音词典"
-
 #: kt swift
 msgid "Play Sample"
 msgstr "播放示例"
@@ -4073,20 +4961,10 @@ msgstr "恢复上次打开的文档"
 msgid "Swipe up moves forward"
 msgstr "向上滑动向前移动"
 
-#. TRANSLATORS: Row label for the document's title in the Document Info sheet
-#: kt swift
-msgid "Title"
-msgstr "标题"
-
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
 msgid "Author"
 msgstr "作者"
-
-#. TRANSLATORS: Row label for the document's total word count
-#: kt swift
-msgid "Words"
-msgstr "字数"
 
 #. TRANSLATORS: Row label for the document's total line count
 #: kt swift
@@ -4178,27 +5056,27 @@ msgid "Pattern & Replacement"
 msgstr "模式和替换(&R)"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
-#: swift
+#: kt swift
 msgid "Pattern"
 msgstr "模式"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
-#: swift
+#: kt swift
 msgid "Replacement"
 msgstr "替换"
 
 #. TRANSLATORS: Toggle limiting a word-scope rule to whole-word matches only (no partial-word matches)
-#: swift
+#: kt swift
 msgid "Whole word only"
 msgstr "仅全字匹配"
 
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
-#: swift
+#: kt swift
 msgid "Regular expression (\\1 = first capture group)"
 msgstr "正则表达式（\\1 = 第一个捕获组）"
 
 #. TRANSLATORS: Toggle for whether this text-substitution rule is currently active
-#: swift
+#: kt swift
 msgid "Enabled"
 msgstr "已启用"
 
@@ -4208,7 +5086,7 @@ msgid "Apply to"
 msgstr "应用于"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
-#: swift
+#: kt swift
 msgid "Voices"
 msgstr "语音"
 
@@ -4217,20 +5095,10 @@ msgstr "语音"
 msgid "New Rule"
 msgstr "新建规则"
 
-#. TRANSLATORS: Navigation title shown when creating a new text-substitution rule vs. editing an existing one
-#: swift
-msgid "Edit Rule"
-msgstr "编辑规则"
-
-#. TRANSLATORS: Button to save the rule and dismiss the editor
-#: swift
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+#: kt swift
 msgid "Save"
 msgstr "保存"
-
-#. TRANSLATORS: Row label for selecting all TTS voices as the target of a rule, rather than a specific language or voice
-#: swift
-msgid "All voices"
-msgstr "所有语音"
 
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
@@ -4280,13 +5148,8 @@ msgstr "停止定时器"
 msgid "Start Timer"
 msgstr "启动定时器"
 
-#. TRANSLATORS: Accessibility label for the "+" button that adds a new speech dictionary rule
-#: swift
-msgid "Add Rule"
-msgstr "添加规则"
-
 #. TRANSLATORS: Message shown when no speech dictionary rules have been created yet
-#: swift
+#: kt swift
 msgid "No Rules"
 msgstr "没有规则"
 
@@ -4517,14 +5380,6 @@ msgstr "展开"
 #: swift kt
 msgid "This document contains {} words."
 msgstr "本文档包含 {} 个单词。"
-
-#. TRANSLATORS: Unit label shown under the large word-count number. Which of the
-#. three forms is used depends on the target language's own plural rule, read
-#. from its catalogue (see nt() in Translations.kt). The "many" form's trailing
-#. character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: kt
-msgid "words"
-msgstr "单词"
 
 #. TRANSLATORS: Accessibility action on a text line to dismiss the in-document search
 #: kt
@@ -5133,3 +5988,200 @@ msgstr "可读性"
 #: kt swift
 msgid "Time"
 msgstr "时间"
+
+#. TRANSLATORS: Shown and announced with how far through a book's chapter the reader is: the number of words left in it; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
+#: kt swift
+msgid "{} word left"
+msgstr "剩余 {} 个单词"
+
+#: kt swift
+msgid "{} words left"
+msgstr "剩余 {} 个单词"
+
+#: kt swift
+msgid "{} words left⁣"
+msgstr "剩余 {} 个单词⁣"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show book progress"
+msgstr "显示图书进度"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show chapter progress"
+msgstr "显示章节进度"
+
+#. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
+#: kt swift
+msgid "Bookmark"
+msgstr "书签"
+
+#. TRANSLATORS: Announced after clearing a bookmark's note, which keeps the bookmark
+#: kt swift
+msgid "Note deleted."
+msgstr "笔记已删除。"
+
+#. TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
+#: kt swift
+msgid "Note: {}"
+msgstr "笔记： {}"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Add Bookmark"
+msgstr "添加书签"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Remove Bookmark"
+msgstr "移除书签"
+
+#. TRANSLATORS: VoiceOver value of the bookmark button when the bookmark at the current paragraph has a note
+#: kt swift
+msgid "Has note"
+msgstr "含笔记"
+
+#. TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
+#: kt swift
+msgid "Remove this bookmark and its note?"
+msgstr "移除此书签及其笔记吗？"
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Edit Note..."
+msgstr "编辑笔记..."
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Add Note..."
+msgstr "添加笔记..."
+
+#. TRANSLATORS: Label for the picker choosing whether the Bookmarks screen shows everything, only bookmarks, or only notes
+#: swift
+msgid "Show"
+msgstr "显示"
+
+#. TRANSLATORS: Swipe / accessibility action deleting a bookmark from the Bookmarks screen
+#: kt swift
+msgid "Delete"
+msgstr "删除"
+
+#. TRANSLATORS: Title shown when the current document has no bookmarks or notes
+#: kt swift
+msgid "No Bookmarks"
+msgstr "没有书签"
+
+#. TRANSLATORS: Description shown under the "No Bookmarks" title
+#: kt swift
+msgid "Tap the bookmark button while reading to mark your place."
+msgstr "阅读时轻点书签按钮即可标记位置。"
+
+#. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
+#: swift
+msgid "Double-tap to edit."
+msgstr "轻点两下可编辑。"
+
+#. TRANSLATORS: Heading over the passage (or audiobook time) a bookmark note is attached to
+#: swift
+msgid "Bookmarked"
+msgstr "已添加书签"
+
+#. TRANSLATORS: Heading over the text field where a bookmark's note is typed
+#: swift
+msgid "Note"
+msgstr "笔记"
+
+#. TRANSLATORS: Button that clears a bookmark's note but keeps the bookmark
+#: kt swift
+msgid "Delete Note"
+msgstr "删除笔记"
+
+#. TRANSLATORS: TalkBack action label for a long press on the bookmark button, which opens its note and list options
+#: kt
+msgid "show note and bookmark options"
+msgstr "显示笔记和书签选项"
+
+#. TRANSLATORS: TalkBack action label for a bookmark in the Bookmarks screen, read as "double tap to go to bookmark"
+#: kt
+msgid "go to bookmark"
+msgstr "转到书签"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+#: kt swift
+msgid "Same as Other Documents"
+msgstr "与其他文档相同"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+#: kt swift
+msgid "By Columns"
+msgstr "按列"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+#: kt swift
+msgid "By Columns, Every Line Apart"
+msgstr "按列，每行独立"
+
+#. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+#: kt swift
+msgid "Page Layout"
+msgstr "页面布局"
+
+#. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
+#: kt swift
+msgid "Page layout of PDF and XPS documents"
+msgstr "PDF 和 XPS 文档的页面布局"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+#: kt
+msgid "Applies to"
+msgstr "适用范围"
+
+#. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
+#: kt
+msgid "Change how words are read aloud, without changing the document."
+msgstr "改变单词的朗读方式，而不修改文档。"
+
+#: kt
+msgid "Moved to {} of {}"
+msgstr "已移至第 {} 位，共 {} 条"
+
+#. TRANSLATORS: Announced after a speech dictionary rule is deleted
+#: kt
+msgid "Rule deleted"
+msgstr "规则已删除"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
+#: kt
+msgid "Move Up"
+msgstr "上移"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
+#: kt
+msgid "Move Down"
+msgstr "下移"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
+#: kt
+msgid "Turn Off"
+msgstr "关闭"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
+#: kt
+msgid "Turn On"
+msgstr "开启"
+
+#. TRANSLATORS: TalkBack state of a speech dictionary rule that is on
+#: kt
+msgid "On"
+msgstr "开启"
+
+#. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
+#: kt
+msgid "edit rule"
+msgstr "编辑规则"
+
+#. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
+#: kt
+msgid "Use Add Rule to change how a word or pattern is read aloud."
+msgstr "使用“添加规则”改变单词或模式的朗读方式。"
