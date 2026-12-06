@@ -85,6 +85,7 @@ pub fn show(
 		})
 		.collect();
 	let mut placed = Vec::with_capacity(held.len());
+	let mut formats = Vec::new();
 	for paragraph in held.chunk_by(|a, b| a.place.paragraph_start == b.place.paragraph_start) {
 		let first = &paragraph[0].place;
 		let mut top = 0.0;
@@ -99,8 +100,9 @@ pub fn show(
 			});
 			top += picture.height;
 		}
-		format_paragraph(text_ctrl, paragraph, top, &place);
+		formats.push(formatting(paragraph, top, &place));
 	}
+	apply_formatting(text_ctrl, &formats);
 	tracing::debug!(pictures = placed.len(), ms = started.elapsed().as_millis(), "laid out the pictures");
 	#[cfg(target_os = "windows")]
 	super::pictures_windows::register(text_ctrl, placed, appended);
@@ -118,37 +120,25 @@ pub fn forget(text_ctrl: ReaderCtrl) {
 	let _ = text_ctrl;
 }
 
-#[cfg_attr(
-	target_os = "windows",
-	expect(clippy::cast_possible_truncation, reason = "spacing in tenths of a millimetre fits an i32")
-)]
-/// Holds `height` above the paragraph, hides its placeholders, and makes a description on a line of its own a caption.
-fn format_paragraph(text_ctrl: ReaderCtrl, pictures: &[Held], height: f64, place: &impl Fn(DocPos) -> CtrlPos) {
+/// What a paragraph with pictures above it needs from the text: positions in the control.
+pub struct Formatting {
+	pub paragraph_start: CtrlPos,
+	pub paragraph_end: CtrlPos,
+	/// The space it holds above itself, in device-independent pixels.
+	pub height: f64,
+	/// A description on a line of its own, drawn as a small centred caption.
+	pub caption: Option<(CtrlPos, CtrlPos)>,
+	/// The placeholder text that is kept but not drawn.
+	pub hidden: Vec<(CtrlPos, CtrlPos)>,
+}
+
+fn formatting(pictures: &[Held], height: f64, place: &impl Fn(DocPos) -> CtrlPos) -> Formatting {
 	let first = &pictures[0].place;
-	let (paragraph_start, paragraph_end) = (place(first.paragraph_start), place(first.paragraph_end));
-	let caption = pictures.iter().find_map(|picture| {
-		picture.place.caption.filter(|_| picture.place.is_own_paragraph()).map(|c| (&picture.place, c))
-	});
-	let base = text_ctrl.get_font();
-	if let (Some((_, (caption_start, caption_end))), Some(base)) = (caption, &base)
-		&& let Some(font) = Font::new_with_details(
-			// A tenth smaller, at least a point smaller.
-			(base.get_point_size() - (base.get_point_size() / 10).max(1)).max(1),
-			base.get_family().as_i32(),
-			FontStyle::Italic.as_i32(),
-			base.get_weight().as_i32(),
-			false,
-			&base.get_face_name(),
-		) {
-		let mut attr = TextAttr::new();
-		attr.set_font(&font);
-		// Centred, as wxWidgets numbers its alignments. The Mac's text control would centre the whole view, so there the caption's
-		// paragraph style centres it instead.
-		#[cfg(not(target_os = "macos"))]
-		attr.set_alignment(2);
-		text_ctrl.set_style(place(caption_start), place(caption_end), &attr);
-	}
-	let hidden: Vec<(CtrlPos, CtrlPos)> = pictures
+	let caption = pictures
+		.iter()
+		.find_map(|picture| picture.place.caption.filter(|_| picture.place.is_own_paragraph()))
+		.map(|(start, end)| (place(start), place(end)));
+	let hidden = pictures
 		.iter()
 		.flat_map(|picture| {
 			let (start, end) = (place(picture.place.start), place(picture.place.end));
@@ -160,52 +150,64 @@ fn format_paragraph(text_ctrl: ReaderCtrl, pictures: &[Held], height: f64, place
 			}
 		})
 		.collect();
-	#[cfg(target_os = "windows")]
-	{
-		let mut attr = TextAttr::new();
-		// About 2.65 tenths of a millimetre to a device-independent pixel, which is 1/96 of an inch.
-		attr.set_paragraph_spacing_before((height * 2.6458).round() as i32);
-		text_ctrl.set_style(paragraph_start, paragraph_end.max(paragraph_start + 1), &attr);
-		if let Some(base) = &base
-			&& let Some(tiny) = Font::new_with_details(
-				1,
+	Formatting {
+		paragraph_start: place(first.paragraph_start),
+		paragraph_end: place(first.paragraph_end),
+		height,
+		caption,
+		hidden,
+	}
+}
+
+/// A caption's size: a tenth smaller than the text, and at least a point smaller.
+pub fn caption_point_size(base: i32) -> i32 {
+	(base - (base / 10).max(1)).max(1)
+}
+
+#[cfg(target_os = "macos")]
+fn apply_formatting(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
+	let base = text_ctrl.get_font();
+	for paragraph in paragraphs {
+		if let (Some((caption_start, caption_end)), Some(base)) = (paragraph.caption, &base)
+			&& let Some(font) = Font::new_with_details(
+				caption_point_size(base.get_point_size()),
 				base.get_family().as_i32(),
-				base.get_style().as_i32(),
+				FontStyle::Italic.as_i32(),
 				base.get_weight().as_i32(),
 				false,
 				&base.get_face_name(),
 			) {
 			let mut attr = TextAttr::new();
-			attr.set_font(&tiny);
-			attr.set_text_colour(text_ctrl.get_background_color());
-			for (start, end) in hidden {
-				text_ctrl.set_style(start, end, &attr);
-			}
+			attr.set_font(&font);
+			text_ctrl.set_style(caption_start, caption_end, &attr);
 		}
-	}
-	#[cfg(target_os = "macos")]
-	{
 		// The Mac gives a book's first paragraph no space above it, so there its line is made tall enough to hold the pictures above
 		// whatever text it shows, a caption's or none.
-		let caption_height = match (caption, &base) {
+		let caption_height = match (paragraph.caption, &base) {
 			(Some(_), Some(base)) => f64::from(base.get_point_size()) * 1.25,
 			_ => 0.0,
 		};
 		super::readability_macos::hold_space_above(
 			text_ctrl.widget(),
-			paragraph_start.get(),
-			paragraph_end.get(),
-			height,
-			(paragraph_start.get() == 0).then_some(caption_height),
-			caption.is_some(),
+			paragraph.paragraph_start.get(),
+			paragraph.paragraph_end.get(),
+			paragraph.height,
+			(paragraph.paragraph_start.get() == 0).then_some(caption_height),
+			paragraph.caption.is_some(),
 		);
-		for (start, end) in hidden {
+		for &(start, end) in &paragraph.hidden {
 			super::readability_macos::hide_text(text_ctrl.widget(), start.get(), end.get());
 		}
 	}
-	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	let _ = (paragraph_start, paragraph_end, height, hidden);
 }
+
+#[cfg(target_os = "windows")]
+fn apply_formatting(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
+	super::pictures_windows::format(text_ctrl, paragraphs);
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "macos")))]
+fn apply_formatting(_text_ctrl: ReaderCtrl, _paragraphs: &[Formatting]) {}
 
 #[cfg(test)]
 mod tests {

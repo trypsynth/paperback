@@ -5,25 +5,36 @@
 use std::{cell::RefCell, collections::HashMap, ffi::c_void};
 
 use paperback_core::ocr::decode_image;
-use windows::Win32::{
-	Foundation::{HWND, LPARAM, LRESULT, POINTL, RECT, WPARAM},
-	Graphics::Gdi::{
-		BI_RGB, BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, GetDC, HALFTONE, InvalidateRect, ReleaseDC, SRCCOPY,
-		SetStretchBltMode, StretchDIBits,
-	},
-	UI::{
-		Controls::{EM_LINESCROLL, EM_POSFROMCHAR, EM_SCROLL, EM_SCROLLCARET, EM_SETSEL, RichEdit::EM_EXSETSEL},
-		Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
-		WindowsAndMessaging::{
-			GetClientRect, SendMessageW, WM_CHAR, WM_HSCROLL, WM_KEYDOWN, WM_KEYUP, WM_KILLFOCUS, WM_LBUTTONDBLCLK,
-			WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY, WM_PAINT, WM_SETFOCUS, WM_SIZE,
-			WM_TIMER, WM_VSCROLL,
+use windows::{
+	Win32::{
+		Foundation::{HWND, LPARAM, LRESULT, POINTL, RECT, WPARAM},
+		Graphics::Gdi::{
+			BI_RGB, BITMAPINFO, BITMAPINFOHEADER, DIB_RGB_COLORS, GetDC, HALFTONE, InvalidateRect, ReleaseDC, SRCCOPY,
+			SetStretchBltMode, StretchDIBits,
+		},
+		UI::{
+			Controls::{
+				EM_LINESCROLL, EM_POSFROMCHAR, EM_SCROLL, EM_SCROLLCARET, EM_SETSEL,
+				RichEdit::{EM_EXSETSEL, ITextDocument, tomAlignCenter, tomTrue},
+			},
+			Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
+			WindowsAndMessaging::{
+				GetClientRect, SendMessageW, WM_CHAR, WM_HSCROLL, WM_KEYDOWN, WM_KEYUP, WM_KILLFOCUS, WM_LBUTTONDBLCLK,
+				WM_LBUTTONDOWN, WM_LBUTTONUP, WM_MOUSEMOVE, WM_MOUSEWHEEL, WM_NCDESTROY, WM_PAINT, WM_SETFOCUS,
+				WM_SIZE, WM_TIMER, WM_VSCROLL,
+			},
 		},
 	},
+	core::Result,
 };
 use wxdragon::prelude::*;
 
-use super::{pictures::Placed, reader_ctrl::ReaderCtrl};
+use super::{
+	paragraph_format::change_text_document,
+	pictures::{Formatting, Placed, caption_point_size},
+	reader_ctrl::ReaderCtrl,
+};
+use crate::text_window::CtrlPos;
 
 const SUBCLASS_ID: usize = 0x5049_4354;
 /// The left mouse button, in a mouse message's key flags.
@@ -232,4 +243,48 @@ fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<
 		}
 	}
 	Some(Bitmap { width: i32::try_from(w).ok()?, height: i32::try_from(h).ok()?, bgr })
+}
+
+/// Sets every paragraph's formatting through the Text Object Model with the document frozen, so RichEdit lays the book out once
+/// rather than once a change, which took most of a minute for a book with a hundred and sixty pictures.
+pub fn format(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
+	if paragraphs.is_empty() {
+		return;
+	}
+	let base_size = text_ctrl.get_font().map_or(12, |font| font.get_point_size());
+	let background = text_ctrl.get_background_color();
+	// A COLORREF is 0x00BBGGRR.
+	let hidden_colour = i32::from(background.r) | (i32::from(background.g) << 8) | (i32::from(background.b) << 16);
+	change_text_document(text_ctrl, |document| {
+		for paragraph in paragraphs {
+			if let Err(error) = format_one(document, paragraph, base_size, hidden_colour) {
+				tracing::warn!(%error, "could not format a paragraph with a picture");
+			}
+		}
+	});
+}
+
+#[expect(clippy::cast_possible_truncation, reason = "spacing and point sizes fit an f32")]
+fn format_one(document: &ITextDocument, paragraph: &Formatting, base_size: i32, hidden_colour: i32) -> Result<()> {
+	let range = |start: CtrlPos, end: CtrlPos| unsafe {
+		document.Range(i32::try_from(start.get()).unwrap_or(i32::MAX), i32::try_from(end.get()).unwrap_or(i32::MAX))
+	};
+	unsafe {
+		let para =
+			range(paragraph.paragraph_start, paragraph.paragraph_end.max(paragraph.paragraph_start + 1))?.GetPara()?;
+		// Points, at three quarters of a device-independent pixel.
+		para.SetSpaceBefore((paragraph.height * 0.75) as f32)?;
+		if let Some((start, end)) = paragraph.caption {
+			para.SetAlignment(tomAlignCenter.0)?;
+			let font = range(start, end)?.GetFont()?;
+			font.SetItalic(tomTrue.0)?;
+			font.SetSize(f64::from(caption_point_size(base_size)) as f32)?;
+		}
+		for &(start, end) in &paragraph.hidden {
+			let font = range(start, end)?.GetFont()?;
+			font.SetSize(1.0)?;
+			font.SetForeColor(hidden_colour)?;
+		}
+	}
+	Ok(())
 }
