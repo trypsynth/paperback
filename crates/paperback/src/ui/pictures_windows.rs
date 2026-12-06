@@ -1,4 +1,4 @@
-//! Windows paints each picture after the reading control has painted its text, into the space its paragraph holds above it. RichEdit
+//! Windows paints each picture after the reading control has painted its text, into the space its paragraph holds above it. `RichEdit`
 //! also draws outside its paint message, as it scrolls and as the selection changes, so the pictures are painted again after each
 //! message that can do that. Each is decoded the first time it comes on screen.
 
@@ -136,7 +136,7 @@ unsafe extern "system" fn paint_proc(
 	unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
 }
 
-/// Messages after which RichEdit may have drawn over a picture.
+/// Messages after which `RichEdit` may have drawn over a picture.
 fn draws(message: u32, wparam: WPARAM) -> bool {
 	match message {
 		WM_PAINT | WM_VSCROLL | WM_HSCROLL | WM_MOUSEWHEEL | WM_KEYDOWN | WM_KEYUP | WM_CHAR | WM_LBUTTONDOWN
@@ -245,7 +245,7 @@ fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<
 	Some(Bitmap { width: i32::try_from(w).ok()?, height: i32::try_from(h).ok()?, bgr })
 }
 
-/// Sets every paragraph's formatting through the Text Object Model with the document frozen, so RichEdit lays the book out once
+/// Sets every paragraph's formatting through the Text Object Model with the document frozen, so `RichEdit` lays the book out once
 /// rather than once a change, which took most of a minute for a book with a hundred and sixty pictures.
 pub fn format(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
 	if paragraphs.is_empty() {

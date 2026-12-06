@@ -13,6 +13,7 @@ use paperback_core::{
 	ocr::picture_size,
 	session::{DocumentSession, PicturePlace, WindowSlice},
 };
+#[cfg(target_os = "macos")]
 use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
 use crate::{
@@ -71,11 +72,13 @@ pub fn show(
 	}
 	let started = Instant::now();
 	let place = |offset: DocPos| window.to_local(slice.start + offset.from_start());
+	let sources: Vec<&str> = slice.pictures.iter().map(|picture| picture.source.as_str()).collect();
 	let held: Vec<Held> = slice
 		.pictures
 		.iter()
-		.filter_map(|picture| {
-			let bytes = session.picture_bytes(&picture.source).ok()?;
+		.zip(session.pictures_bytes(&sources))
+		.filter_map(|(picture, bytes)| {
+			let bytes = bytes.ok()?;
 			let (width, height) = picture_size(&bytes)?;
 			if width < MIN_SIDE || height < MIN_SIDE {
 				return None;
@@ -121,6 +124,10 @@ pub fn forget(text_ctrl: ReaderCtrl) {
 }
 
 /// What a paragraph with pictures above it needs from the text: positions in the control.
+#[cfg_attr(
+	not(any(target_os = "windows", target_os = "macos")),
+	expect(dead_code, reason = "Linux doesn't draw pictures yet")
+)]
 pub struct Formatting {
 	pub paragraph_start: CtrlPos,
 	pub paragraph_end: CtrlPos,
@@ -160,6 +167,7 @@ fn formatting(pictures: &[Held], height: f64, place: &impl Fn(DocPos) -> CtrlPos
 }
 
 /// A caption's size: a tenth smaller than the text, and at least a point smaller.
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 pub fn caption_point_size(base: i32) -> i32 {
 	(base - (base / 10).max(1)).max(1)
 }

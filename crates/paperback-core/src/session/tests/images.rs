@@ -333,3 +333,18 @@ fn a_remote_picture_is_not_drawn() {
 	.unwrap();
 	assert!(whole_window(&open(&dir.join("page.html"))).pictures.is_empty());
 }
+
+#[test]
+fn an_epub_s_pictures_read_together_match_each_read_alone() {
+	let dir = TempDir::new("images");
+	let epub = dir.join("book.epub");
+	write_epub(&epub);
+	let session = open(&epub);
+	let slice = whole_window(&session);
+	let sources: Vec<&str> = slice.pictures.iter().map(|picture| picture.source.as_str()).collect();
+	assert!(!sources.is_empty());
+	let together = session.pictures_bytes(&sources);
+	for (source, bytes) in sources.iter().zip(together) {
+		assert_eq!(bytes.unwrap(), session.picture_bytes(source).unwrap());
+	}
+}
