@@ -14,9 +14,7 @@ use super::{
 	background, commands, dialogs,
 	document_manager::{DocumentManager, DocumentTab, display_title, tab_index_for_key},
 	find::{self, FindDialogState},
-	help, icon, menu, menu_ids, navigation,
-	readability::build_font_from_readability,
-	sleep_timer, window_geometry,
+	help, icon, menu, menu_ids, navigation, sleep_timer, window_geometry,
 };
 #[cfg(target_os = "macos")]
 use crate::macos_audio;

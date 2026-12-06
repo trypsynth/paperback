@@ -22,6 +22,8 @@ mod navigation;
 #[cfg(target_os = "windows")]
 mod paragraph_format;
 mod readability;
+#[cfg(target_os = "macos")]
+mod readability_macos;
 mod reader_ctrl;
 mod reader_input;
 #[cfg(target_os = "windows")]

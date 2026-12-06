@@ -6,7 +6,7 @@ use paperback_core::{config::ConfigManager, document::DocumentStats};
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{DocumentManager, build_font_from_readability, dialogs, menu, update_title_from_manager};
+use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 #[cfg(target_os = "windows")]
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
@@ -128,10 +128,9 @@ pub(super) fn handle_options(
 	let (was, look) = (&old.appearance, &options.appearance);
 	let font_changed = was.readability_font != look.readability_font;
 	let bg_color_changed = was.bg_color != look.bg_color;
-	let needs_rebuild = was.word_wrap != look.word_wrap
-		|| (font_changed && build_font_from_readability(&look.readability_font).is_none())
-		|| (bg_color_changed && look.bg_color < 0)
-		|| (font_changed && look.readability_font.color < 0);
+	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
+	// headings, bold, and links lose their formatting.
+	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || (bg_color_changed && look.bg_color < 0);
 	if needs_rebuild {
 		let dm_for_wrap = Rc::clone(dm);
 		let mut dm_ref = dm.lock().unwrap();
@@ -139,12 +138,6 @@ pub(super) fn handle_options(
 		dm_ref.restore_focus();
 	} else {
 		let dm_ref = dm.lock().unwrap();
-		if font_changed {
-			if let Some(font) = build_font_from_readability(&look.readability_font) {
-				dm_ref.apply_font(&font);
-			}
-			dm_ref.apply_color(look.readability_font.color);
-		}
 		if bg_color_changed {
 			dm_ref.apply_bg_color(look.bg_color);
 		}
