@@ -50,8 +50,6 @@ struct Bitmap {
 
 struct Picture {
 	placed: Placed,
-	/// All the space its paragraph holds, which the paragraph's first line sits just below.
-	held: f64,
 	bitmap: Decoded,
 }
 
@@ -92,16 +90,7 @@ pub fn register(text_ctrl: ReaderCtrl, placed: Vec<Placed>, appended: bool) {
 		if !appended {
 			entry.pictures.clear();
 		}
-		let mut held = HashMap::new();
-		for picture in &placed {
-			let total = held.entry(picture.paragraph).or_insert(0.0_f64);
-			*total = total.max(picture.top + picture.height);
-		}
-		entry.pictures.extend(placed.into_iter().map(|placed| Picture {
-			held: held[&placed.paragraph],
-			placed,
-			bitmap: Decoded::NotYet,
-		}));
+		entry.pictures.extend(placed.into_iter().map(|placed| Picture { placed, bitmap: Decoded::NotYet }));
 		new
 	});
 	if new {
@@ -178,7 +167,8 @@ fn paint(hwnd: HWND) {
 				height = height * available / width.max(1);
 				width = available;
 			}
-			let top = point.y - pixels(picture.held, scale) + pixels(picture.placed.top, scale);
+			// `RichEdit` gives a paragraph's position as the top of the space it holds above itself.
+			let top = point.y + pixels(picture.placed.top, scale);
 			if top > client.bottom || top + height < 0 {
 				continue;
 			}
