@@ -7,53 +7,43 @@
  * lists and links, and every interactive part carries its own state. Contrast is at least 4.5:1
  * for body text and 3:1 for large text and borders, in both schemes.
  *
- * The colours are the app icon's: its purple, the lavender of the open book, and the orange of
- * the ribbon, kept for the one button that matters most on a page.
+ * The page is a warm paper colour with serif headings, since this is a site about reading. The
+ * icon's purple is kept for links, buttons, and the odd rule, not for whole blocks of the page.
  */
 
 :root {
-	--bg: #faf9fe;
+	--bg: #fbf8f3;
 	--surface: #ffffff;
-	--surface-alt: #f1eefb;
-	--border: #e0dbf2;
-	--text: #1d1a2e;
-	--muted: #5c5873;
+	--surface-alt: #f3eee5;
+	--border: #e3dccf;
+	--text: #23201b;
+	--muted: #5e5850;
 	--accent: #5b45c4;
 	--accent-hover: #4f3ab0;
 	--accent-text: #ffffff;
 	--focus: #5b45c4;
-	/* The hero band, drawn like the icon's background. Its text is white on both ends: 8.7:1 and 6.7:1. */
-	--band-from: #4b4380;
-	--band-to: #5b4fa8;
-	--band-text: #ffffff;
-	--band-muted: #e9e6ff;
-	/* The ribbon. Dark text on it is 8:1. */
-	--ribbon: #ffad5c;
-	--ribbon-hover: #ffbd7a;
-	--ribbon-text: #2a1f4f;
-	--radius: 12px;
+	--serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+	--radius: 6px;
 	--measure: 42rem;
 	--wide: 68rem;
 	--gutter: 1.25rem;
-	--shadow: 0 1px 2px rgb(29 26 46 / 6%), 0 8px 24px rgb(29 26 46 / 8%);
+	/* Only screenshots cast a shadow. */
+	--shadow: 0 2px 6px rgb(35 32 27 / 10%), 0 12px 32px rgb(35 32 27 / 14%);
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #14121f;
-		--surface: #1c1a2b;
-		--surface-alt: #252238;
-		--border: #353150;
-		--text: #ebe9f5;
-		--muted: #a39bc0;
+		--bg: #171513;
+		--surface: #1f1c19;
+		--surface-alt: #28241f;
+		--border: #3b362f;
+		--text: #eeeae3;
+		--muted: #b3ab9d;
 		--accent: #b9b0ff;
 		--accent-hover: #cdc6ff;
-		--accent-text: #14121f;
+		--accent-text: #171513;
 		--focus: #b9b0ff;
-		--band-from: #2b2650;
-		--band-to: #3f3870;
-		--band-muted: #d8d3f5;
-		--shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 35%);
+		--shadow: 0 2px 6px rgb(0 0 0 / 30%), 0 12px 32px rgb(0 0 0 / 40%);
 	}
 }
 
@@ -76,8 +66,6 @@ body {
 	max-width: none;
 	padding: 0;
 	hyphens: none;
-	/* The hero band reaches the window's edges, and 100vw counts the scroll bar too. */
-	overflow-x: clip;
 }
 
 /* Out of the way until it has focus. Never display:none, which would take it out of the tab
@@ -115,7 +103,7 @@ a:hover {
 }
 
 .site-header {
-	background: var(--surface);
+	background: var(--bg);
 	border-bottom: 1px solid var(--border);
 }
 
@@ -135,10 +123,10 @@ a:hover {
 	align-items: center;
 	gap: 0.55rem;
 	font-size: 1.25rem;
+	font-family: var(--serif);
 	font-weight: 700;
 	color: var(--text);
 	text-decoration: none;
-	letter-spacing: -0.01em;
 }
 
 .brand:hover {
@@ -191,8 +179,9 @@ main > * {
 }
 
 h1, h2, h3, h4, h5, h6 {
+	font-family: var(--serif);
+	font-weight: 700;
 	line-height: 1.25;
-	letter-spacing: -0.015em;
 	margin: 2rem 0 0.6rem;
 }
 
@@ -307,7 +296,7 @@ img {
 .cta a {
 	display: inline-block;
 	padding: 0.7rem 1.35rem;
-	border-radius: 999px;
+	border-radius: var(--radius);
 	border: 2px solid var(--accent);
 	background: var(--accent);
 	color: var(--accent-text);
@@ -323,16 +312,13 @@ img {
 	color: var(--accent-text);
 }
 
-/* The home page's opening: a band in the icon's purple, as wide as the window, with the text on one side and the app on the other. */
+/* The home page's opening: the words on one side and the app on the other. */
 .hero {
 	max-width: none;
-	margin: -2rem calc(50% - 50vw) 0;
-	padding: 3.5rem max(var(--gutter), calc(50vw - var(--wide) / 2 + var(--gutter))) 4rem;
-	background: linear-gradient(135deg, var(--band-from), var(--band-to));
-	color: var(--band-text);
 	display: grid;
 	gap: 2.5rem;
 	align-items: center;
+	padding: 1.5rem 0 1rem;
 }
 
 @media (min-width: 56rem) {
@@ -344,14 +330,12 @@ img {
 
 .hero h1 {
 	margin: 0 0 1rem;
-	color: var(--band-text);
-	font-size: clamp(2.2rem, 5.5vw, 3.3rem);
-	letter-spacing: -0.025em;
+	font-size: clamp(2.4rem, 5.5vw, 3.5rem);
+	line-height: 1.1;
 }
 
 .hero .lede {
-	font-size: 1.25rem;
-	color: var(--band-muted);
+	font-size: 1.2rem;
 	margin-bottom: 0;
 }
 
@@ -364,35 +348,20 @@ img {
 	list-style: none;
 }
 
-.hero .cta li:first-child a {
-	background: var(--ribbon);
-	border-color: var(--ribbon);
-	color: var(--ribbon-text);
-}
-
-.hero .cta li:first-child a:hover {
-	background: var(--ribbon-hover);
-	border-color: var(--ribbon-hover);
-}
-
 .hero .cta li + li a {
 	background: transparent;
-	border-color: var(--band-muted);
-	color: var(--band-text);
+	color: var(--accent);
 }
 
 .hero .cta li + li a:hover {
-	background: rgb(255 255 255 / 12%);
+	background: var(--surface-alt);
+	color: var(--accent-hover);
 }
 
 .hero .hero-note {
 	margin: 1.25rem 0 0;
 	font-size: 0.95rem;
-	color: var(--band-muted);
-}
-
-.hero :focus-visible {
-	outline-color: var(--band-text);
+	color: var(--muted);
 }
 
 /* The Mac window, with the phone standing in front of its lower right corner. */
@@ -403,8 +372,8 @@ img {
 
 .hero-shots img {
 	display: block;
-	border-radius: 12px;
-	box-shadow: 0 20px 50px rgb(10 6 30 / 45%);
+	border-radius: 10px;
+	box-shadow: var(--shadow);
 }
 
 .hero-shots .shot-phone {
@@ -440,7 +409,7 @@ img {
 .pair img {
 	display: block;
 	border-radius: var(--radius);
-	box-shadow: 0 12px 30px rgb(10 6 30 / 25%);
+	box-shadow: var(--shadow);
 }
 
 /* The phone's frame, the same as the one in the hero. */
@@ -465,104 +434,70 @@ img {
 	}
 }
 
-/* A grid of cards, each one a heading and a paragraph. It is still a run of headings to a screen
- * reader; the grid is only where the boxes sit. */
-.cards {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-	gap: 1.1rem;
-	max-width: none;
-	margin: 1.5rem 0 1rem;
-}
-
-.card {
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-top: 4px solid var(--accent);
-	border-radius: var(--radius);
-	padding: 1.2rem 1.3rem 1.3rem;
-	box-shadow: var(--shadow);
-}
-
-.card h3 {
-	margin-top: 0;
-	font-size: 1.15rem;
-}
-
-.card p:last-child, .card ul:last-child {
-	margin-bottom: 0;
-}
-
-.badge {
-	display: inline-block;
-	margin-left: 0.35rem;
-	padding: 0.1rem 0.55rem;
-	border-radius: 999px;
-	background: var(--ribbon);
-	color: var(--ribbon-text);
-	font-size: 0.75rem;
-	font-weight: 700;
-	letter-spacing: 0.01em;
-	vertical-align: 0.15em;
-}
-
-/* One card for each way to get Paperback, with its price. */
-.platforms {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-	gap: 1.1rem;
-	max-width: none;
-	margin: 1.5rem 0 1.25rem;
-}
-
-.platform {
-	display: flex;
-	flex-direction: column;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
-	padding: 1.3rem 1.3rem 1.4rem;
-	box-shadow: var(--shadow);
-}
-
-.platform h3 {
-	margin: 0;
-	font-size: 1.15rem;
-}
-
-.platform .price {
-	margin: 0.15rem 0 0.6rem;
-	font-size: 1.6rem;
-	font-weight: 700;
-	color: var(--accent);
-}
-
-/* The button or badge sits at the bottom, level across the three cards. */
-.platform p:last-child {
-	margin: auto 0 0;
-	padding-top: 0.5rem;
-}
-
-/* A tinted block that sets a section apart from the plain ones around it. */
-.panel {
-	max-width: none;
+/* Why Paperback exists, in its developer's words, set like a page of a book. */
+.why {
 	margin: 3.5rem 0 0;
-	padding: 1.75rem clamp(1.25rem, 4vw, 2.5rem) 1.5rem;
-	background: var(--surface-alt);
-	border: 1px solid var(--border);
-	border-radius: var(--radius);
+	padding-top: 0.5rem;
+	border-top: 3px solid var(--accent);
 }
 
-.panel > * {
-	max-width: var(--measure);
+.why h2 {
+	margin-top: 1rem;
 }
 
-.panel h2 {
-	margin-top: 0;
+.why p {
+	font-family: var(--serif);
+	font-size: 1.15rem;
+	line-height: 1.7;
 }
 
-.panel p:last-child {
-	margin-bottom: 0;
+.why .signature {
+	font-style: italic;
+	color: var(--muted);
+}
+
+/* A quotation, with who said it underneath. */
+.quote {
+	margin: 2.5rem 0 0;
+}
+
+.quote blockquote {
+	margin: 0;
+	padding: 0 0 0 1.25rem;
+	border-left: 3px solid var(--border);
+	color: var(--text);
+	font-family: var(--serif);
+	font-size: 1.25rem;
+	font-style: italic;
+	line-height: 1.6;
+}
+
+.quote blockquote p {
+	margin: 0;
+}
+
+.quote figcaption {
+	margin: 0.6rem 0 0 1.25rem;
+	color: var(--muted);
+	font-size: 0.95rem;
+}
+
+/* What Paperback does, a sentence or two to each item. */
+.features {
+	list-style: none;
+	padding: 0;
+}
+
+.features li + li {
+	margin-top: 0.9rem;
+}
+
+/* The download button and both store badges, in one row. */
+.get {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem 1rem;
 }
 
 /* Long flat lists of short items, such as formats. Spacing goes under each item, not above it,
@@ -586,7 +521,6 @@ img {
 	padding: 1.3rem 1.4rem 1.4rem;
 	margin: 0 0 1.25rem;
 	max-width: var(--measure);
-	box-shadow: var(--shadow);
 }
 
 .release h3 {
@@ -678,7 +612,7 @@ details > summary h3 {
 
 .site-footer {
 	border-top: 1px solid var(--border);
-	background: var(--surface);
+	background: var(--bg);
 	color: var(--muted);
 	font-size: 0.95rem;
 }
@@ -746,7 +680,7 @@ details > summary h3 {
 
 /* Where the badges stand on their own, Google's margin is taken back off, so the two line up and come out the same height. */
 .store-badges .store-badge img[src*="google"],
-.platform .store-badge img[src*="google"] {
+.get .store-badge img[src*="google"] {
 	margin: -10px -9px;
 }
 
