@@ -7,7 +7,7 @@ use crate::{
 	text_window::TextWindow,
 	ui::{
 		readability::{
-			apply_bg_color_to_ctrl, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl,
+			ParagraphLook, apply_bg_color_to_ctrl, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl,
 			apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl, readability_style,
 		},
 		reader_input,
@@ -26,6 +26,7 @@ impl DocumentManager {
 	pub fn apply_text_alignment(&self, alignment: i32) {
 		for tab in &self.tabs {
 			apply_text_alignment_to_ctrl(tab.text_ctrl.widget(), alignment);
+			tab.look.set(ParagraphLook { alignment, ..tab.look.get() });
 			tab.text_ctrl.refresh(true, None);
 		}
 	}
@@ -33,6 +34,7 @@ impl DocumentManager {
 	pub fn apply_letter_spacing(&self, spacing: i32) {
 		for tab in &self.tabs {
 			apply_letter_spacing_to_ctrl(tab.text_ctrl.widget(), spacing);
+			tab.look.set(ParagraphLook { letter_spacing: spacing, ..tab.look.get() });
 			tab.text_ctrl.refresh(true, None);
 		}
 	}
@@ -40,6 +42,7 @@ impl DocumentManager {
 	pub fn apply_paragraph_spacing(&self, spacing: i32) {
 		for tab in &self.tabs {
 			apply_paragraph_spacing_to_ctrl(tab.text_ctrl.widget(), spacing);
+			tab.look.set(ParagraphLook { paragraph_spacing: spacing, ..tab.look.get() });
 			tab.text_ctrl.refresh(true, None);
 		}
 	}
@@ -47,6 +50,7 @@ impl DocumentManager {
 	pub fn apply_line_spacing(&self, line_spacing: i32) {
 		for tab in &self.tabs {
 			apply_line_spacing_to_ctrl(tab.text_ctrl.widget(), line_spacing);
+			tab.look.set(ParagraphLook { line_spacing, ..tab.look.get() });
 			tab.text_ctrl.refresh(true, None);
 		}
 	}
@@ -65,6 +69,7 @@ impl DocumentManager {
 			tab.panel.set_sizer(sizer, true);
 			tab.window = TextWindow::of(&slice);
 			style_and_fill(text_ctrl, &slice, &tab.window, &style);
+			tab.look.set(ParagraphLook::of(&style));
 			let max_pos = text_ctrl.get_last_position();
 			let pos = tab.window.to_local(current_doc_pos).min(max_pos);
 			tab.panel.layout();

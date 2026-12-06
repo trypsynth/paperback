@@ -102,7 +102,7 @@ impl DocumentManager {
 		}
 		let mut extended = tab.window.clone();
 		extended.extend_with(&slice);
-		if !append_slice_to_ctrl(tab.text_ctrl, &slice, &extended) {
+		if !append_slice_to_ctrl(tab.text_ctrl, &slice, &extended, tab.look.get()) {
 			return false;
 		}
 		let previous_end = tab.window.end();

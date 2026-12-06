@@ -103,7 +103,8 @@ const fn default_bg_color() -> i64 {
 pub struct AppSettings {
 	#[serde(default = "default_true")]
 	pub restore_previous_documents: bool,
-	#[serde(default)]
+	/// On for a new install, since unwrapped lines run off the side of the window; a screen reader user who moves by paragraph turns it off.
+	#[serde(default = "default_true")]
 	pub word_wrap: bool,
 	#[serde(default = "default_true")]
 	pub render_tables_inline: bool,
@@ -169,7 +170,7 @@ impl Default for AppSettings {
 	fn default() -> Self {
 		Self {
 			restore_previous_documents: true,
-			word_wrap: false,
+			word_wrap: true,
 			render_tables_inline: true,
 			page_layout: None,
 			strip_running_text: true,

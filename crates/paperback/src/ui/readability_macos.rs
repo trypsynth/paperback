@@ -7,7 +7,7 @@ use objc2_app_kit::{
 	NSKernAttributeName, NSMutableParagraphStyle, NSParagraphStyle, NSParagraphStyleAttributeName, NSScrollView,
 	NSTextView,
 };
-use objc2_foundation::{NSMutableCopying, NSNumber, NSRange};
+use objc2_foundation::{NSMutableCopying, NSNumber, NSRange, NSSize};
 use wxdragon::prelude::*;
 
 /// The spacing settings to change; `None` leaves that one as it is.
@@ -38,12 +38,14 @@ fn line_height_multiple(setting: i32) -> f64 {
 }
 
 fn paragraph_spacing_points(setting: i32) -> f64 {
-	let tenths_of_mm = match setting {
-		1 => 120.0,
-		2 => 240.0,
-		_ => 0.0,
-	};
-	tenths_of_mm / 10.0 / 25.4 * 72.0
+	f64::from(super::readability::paragraph_spacing_tenths_mm(setting)) / 10.0 / 25.4 * 72.0
+}
+
+/// Cocoa's points are the same size as the device-independent pixels the other systems take.
+pub fn apply_margins(text_ctrl: TextCtrl, points: f64) {
+	if let Some(view) = text_view(text_ctrl) {
+		view.setTextContainerInset(NSSize::new(points, points * 0.75));
+	}
 }
 
 fn letter_spacing_points(setting: i32) -> f64 {
