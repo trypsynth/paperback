@@ -2,11 +2,11 @@
 layout: default.liquid
 title: Download
 permalink: /downloads
-description: Download Paperback free for Windows, Mac and Linux, or get it for iPhone, iPad and Android.
+description: Download Paperback free for Windows, Mac, and Linux, or get it for iPhone, iPad, and Android.
 ---
 # Download Paperback
 
-Free for Windows, Mac and Linux. The button below picks the right download for your computer.
+Paperback is free on Windows, Mac, and Linux, with no account to make and nothing to sign up for.
 
 <div id="latest-stable" class="release">Loading the latest version&hellip;</div>
 
@@ -17,7 +17,7 @@ Free for Windows, Mac and Linux. The button below picks the right download for y
 </details>
 <div id="stable-history"></div>
 
-<h2 id="mobile-apps">iPhone, iPad and Android</h2>
+<h2 id="mobile-apps">iPhone, iPad, and Android</h2>
 
 The phone apps are $19.99, and buying one is what pays for Paperback's development.
 
@@ -28,6 +28,6 @@ The phone apps are $19.99, and buying one is what pays for Paperback's developme
 
 The iPhone and iPad app needs iOS 17 or later, and the Android app needs Android 7 or later. The source code for both is public, so you can build them yourself if you'd rather.
 
-<p class="fine-print">Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
+<p class="fine-print">Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo, iPhone, and iPad are trademarks of Apple Inc., registered in the U.S. and other countries and regions. App Store is a service mark of Apple Inc.</p>
 
 <script src="{{ "/js/downloads.js" }}"></script>

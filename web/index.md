@@ -2,18 +2,18 @@
 layout: default.liquid
 title: Home
 permalink: /
-description: Paperback opens your ebooks, documents and audiobooks, and reads them aloud. Free for Windows, Mac and Linux, and on iPhone, iPad and Android. Works fully with screen readers.
+description: Paperback opens ebooks, documents, and audiobooks, and can read any book out loud. Free for Windows, Mac, and Linux, and on iPhone, iPad, and Android. Works fully with screen readers.
 ---
 
 <div class="hero">
 <div class="hero-text">
 <h1>Read anything, on anything</h1>
-<p class="lede">Paperback opens your ebooks, documents and audiobooks, and reads them out loud if you like. It's fast, simple, and works fully with screen readers.</p>
+<p class="lede">Paperback opens ebooks, documents, and audiobooks, and can read any book out loud if you like. It's fast, simple, and works fully with screen readers.</p>
 <ul class="cta">
 <li><a id="hero-download" href="/downloads">Download Paperback</a></li>
 <li><a href="/downloads#mobile-apps">Get the phone app</a></li>
 </ul>
-<p class="hero-note">Free for Windows, Mac and Linux. $19.99 for iPhone, iPad and Android. No account, no ads, no tracking.</p>
+<p class="hero-note">Free for Windows, Mac, and Linux. $19.99 for iPhone, iPad, and Android. No account, no ads, no tracking.</p>
 </div>
 <div class="hero-shots">
 <img class="shot-mac" src="/images/screens/mac-reading.jpg" width="1200" height="900" alt="Paperback on a Mac, showing the first chapter of Pride and Prejudice in large, clear text." />
@@ -26,7 +26,7 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 <div class="cards">
 <div class="card">
 <h3>Opens almost anything</h3>
-<p>Kindle books, EPUB, PDF, Word, PowerPoint, web pages, DAISY talking books and audiobooks, all in one app. More than twenty formats in all.</p>
+<p>Kindle books, EPUB, PDF, Word, PowerPoint, web pages, DAISY talking books, and audiobooks, all in one app. More than twenty formats in all.</p>
 </div>
 <div class="card">
 <h3>Reads to you</h3>
@@ -34,15 +34,15 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 </div>
 <div class="card">
 <h3>Reads paper, too <span class="badge">New in 1.2</span></h3>
-<p>Put a letter on your scanner, and Paperback scans it and reads it to you, one page at a time. On Windows, Mac and Linux.</p>
+<p>Put a letter on your scanner, and Paperback scans it and reads it to you, one page at a time. On Windows, Mac, and Linux.</p>
 </div>
 <div class="card">
 <h3>Made for screen readers</h3>
-<p>Written by a blind developer, and tested with NVDA, JAWS, VoiceOver and TalkBack. Everything works from the keyboard.</p>
+<p>Written by a blind developer, and tested with NVDA, JAWS, VoiceOver, and TalkBack. Everything works from the keyboard.</p>
 </div>
 <div class="card">
 <h3>Easy on the eyes</h3>
-<p>Make the text as big as you need. On a computer, choose the font, background color and spacing that suit you.</p>
+<p>Make the text as big as you need. On a computer, choose the font, background color, and spacing that suit you.</p>
 </div>
 <div class="card">
 <h3>Private</h3>
@@ -58,7 +58,7 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 <figcaption>Windows, in the font and size you choose</figcaption>
 </figure>
 <figure class="phone">
-<img src="/images/screens/android-listen.jpg" width="540" height="960" alt="Paperback on Android reading Alice's Adventures in Wonderland aloud, one paragraph at a time, with previous, pause and next buttons below." />
+<img src="/images/screens/android-listen.jpg" width="540" height="960" alt="Paperback on Android reading Alice's Adventures in Wonderland aloud, one paragraph at a time, with previous, pause, and next buttons below." />
 <figcaption>Android, reading aloud</figcaption>
 </figure>
 </div>
@@ -67,7 +67,7 @@ description: Paperback opens your ebooks, documents and audiobooks, and reads th
 
 <div class="platforms">
 <div class="platform">
-<h3>Windows, Mac and Linux</h3>
+<h3>Windows, Mac, and Linux</h3>
 <p class="price">Free</p>
 <p>Windows 10 and later, macOS 15 and later, and most Linux systems.</p>
 <p><a class="button" href="/downloads">Download</a></p>
@@ -92,7 +92,7 @@ Buying the phone app is what pays for Paperback's development.
 <h2 id="screen-readers">For screen reader users</h2>
 <p>Paperback is built around the way you already read.</p>
 <ul>
-<li>Move by heading, link, page, table, list or formula with single keys, the same way you move through a web page.</li>
+<li>Move by heading, link, page, table, list, or formula with single keys, the same way you move through a web page.</li>
 <li>Fast on old computers. Books open in a moment, even the large ones, and nothing runs in a browser engine unless you ask for it.</li>
 <li>Bookmarks and notes, a table of contents, and Find, all one keystroke away.</li>
 </ul>
@@ -101,7 +101,7 @@ Buying the phone app is what pays for Paperback's development.
 
 ## Formats
 
-Paperback opens EPUB, Kindle books (MOBI, AZW and AZW3), PDF, including scanned PDFs, Word, PowerPoint, plain text, web pages, Markdown, DAISY books, and MP3 and M4B audiobooks.
+Paperback opens more than twenty formats, including EPUB, Kindle books, PDF (even scanned ones), Word, PowerPoint, web pages, DAISY books, and MP3 and M4B audiobooks.
 
 <details>
 <summary>See all the formats Paperback opens</summary>
@@ -116,7 +116,7 @@ Paperback opens EPUB, Kindle books (MOBI, AZW and AZW3), PDF, including scanned 
 <li>Markdown</li>
 <li>Microsoft Word (.docx, .doc, and Word 6 and 95)</li>
 <li>M4B audio books</li>
-<li>MOBI, AZW and AZW3 (Kindle)</li>
+<li>MOBI, AZW, and AZW3 (Kindle)</li>
 <li>MP3 audio books</li>
 <li>OpenDocument text and presentations</li>
 <li>PDF, including scanned PDFs through OCR</li>
@@ -134,7 +134,7 @@ Paperback opens EPUB, Kindle books (MOBI, AZW and AZW3), PDF, including scanned 
 
 ## Languages
 
-Paperback speaks 17 languages: Bosnian, Chinese (Simplified), Czech, Dutch, English, Finnish, French, German, Hungarian, Japanese, Polish, Portuguese (Brazil), Russian, Serbian, Spanish, Ukrainian and Vietnamese.
+Paperback speaks 17 languages: Bosnian, Chinese (Simplified), Czech, Dutch, English, Finnish, French, German, Hungarian, Japanese, Polish, Portuguese (Brazil), Russian, Serbian, Spanish, Ukrainian, and Vietnamese.
 
 Want to add yours? Read the [translation guide](/translations).
 

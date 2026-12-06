@@ -3,7 +3,7 @@ ignore:
   - "*.sh"
 site:
   title: Paperback
-  description: Paperback is a fast, fully accessible ebook and document reader for Windows, macOS, Linux, iOS and Android.
+  description: Paperback is a fast, fully accessible ebook and document reader for Windows, macOS, Linux, iOS, and Android.
   base_url: https://paperback.dev
   data:
     # The header carries the four pages a visitor came for: what it is, getting it, how to use it, and help.
