@@ -7,9 +7,8 @@ use crate::{
 	text_window::TextWindow,
 	ui::{
 		readability::{
-			apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_letter_spacing_to_ctrl,
-			apply_line_spacing_to_ctrl, apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl,
-			readability_style,
+			apply_bg_color_to_ctrl, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl,
+			apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl, readability_style,
 		},
 		reader_input,
 		text_render::style_and_fill,
@@ -17,20 +16,6 @@ use crate::{
 };
 
 impl DocumentManager {
-	pub fn apply_font(&self, font: &Font) {
-		for tab in &self.tabs {
-			tab.text_ctrl.set_font(font);
-			tab.text_ctrl.refresh(true, None);
-		}
-	}
-
-	pub fn apply_color(&self, color: i32) {
-		for tab in &self.tabs {
-			apply_foreground_color_to_ctrl(tab.text_ctrl.widget(), color);
-			tab.text_ctrl.refresh(true, None);
-		}
-	}
-
 	pub fn apply_bg_color(&self, color: i32) {
 		for tab in &self.tabs {
 			apply_bg_color_to_ctrl(tab.text_ctrl.widget(), color);
