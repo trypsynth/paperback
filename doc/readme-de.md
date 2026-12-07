@@ -1,4 +1,4 @@
-<!— machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed —>
+<!-- machine-translated from doc/readme.md (source-hash: 74d44d032d9f4d40; sections: 64167837,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback – Version 1.2
 
@@ -27,7 +27,7 @@ Paperback läuft auf Windows 10/11, allen modernen Versionen von ARM macOS, Linu
 * Lesezeichen und Notizen, damit du deine Stelle markieren und später zu ihr zurückkehren kannst.
 * Jede Tastenkombination kann geändert werden.
 * Öffnet Dokumente direkt aus http- und https-Links und lädt sie erneut herunter, wenn du sie erneut öffnest oder `F5` drückst, wobei die Leseposition und Lesezeichen erhalten bleiben. Beim Wiederherstellen der geöffneten Dokumente werden die Dokumente aus Links, die 2 MB oder kleiner waren, erneut heruntergeladen.
-* Wird mit `pb` ausgeliefert, einem Befehlszeilentool, das alle unterstützten Dokumente in HTML, Markdown oder Klartext konvertiert. Es verarbeitet beliebig viele Dokumente, erweitert `*.pdf` und ähnliches selbst, sodass derselbe Befehl unter Windows funktioniert, und kann pro Dokument eine Datei in einem Ordner schreiben, um mehrere gleichzeitig zu konvertieren (mit `—jobs` wird festgelegt, wie viele). Es kann auch eine Liste von Dokumenten aus einer Datei oder von stdin mit `—files-from` lesen und Dokumente direkt aus http- und https-Links konvertieren.
+* Wird mit `pb` ausgeliefert, einem Befehlszeilentool, das alle unterstützten Dokumente in HTML, Markdown oder Klartext konvertiert. Es verarbeitet beliebig viele Dokumente, erweitert `*.pdf` und ähnliches selbst, sodass derselbe Befehl unter Windows funktioniert, und kann pro Dokument eine Datei in einem Ordner schreiben, um mehrere gleichzeitig zu konvertieren (mit `--jobs` wird festgelegt, wie viele). Es kann auch eine Liste von Dokumenten aus einer Datei oder von stdin mit `--files-from` lesen und Dokumente direkt aus http- und https-Links konvertieren.
 * Konvertiert Dokumente mit Scribe für Dokumente, Pneuma Solutions’ Barrierefreiheitsdienst, unter Windows und macOS, und liest das Ergebnis, während es ankommt.
 
 ## Bildschirmleser-Kompatibilität
@@ -422,7 +422,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Braille-Ready-Dateien (`.brf`) und PEF-Bücher öffnen zurückübersetzt auf Druckschrift, im Braille-Code nach Wahl in den Einstellungen.
 * eBraille-Bücher (`.ebrl`) öffnen in Druckschrift, wenn sie diese enthalten, werden sonst mit dem Braille-Code zurückübersetzt, den sie angeben.
 * NLS BARD Braille-Bücher aus der ZIP-Datei oder ihrer `.bopf` öffnen als ein Buch aller ihrer Bände, im Braille-Code, den das Paket benennt.
-* Um Braille-Bücher auf einer Braille-Zeile zu lesen, hält eine Einstellung im Reiter „Dokumente“ der Einstellungen sie in Braille, als Unicode-Braille, sodass der Bildschirmleser die Braille des Transkribers anzeigt, anstatt Druckschrift zurück in Braille zu übersetzen. `pb —keep-braille` tut dasselbe.
+* Um Braille-Bücher auf einer Braille-Zeile zu lesen, hält eine Einstellung im Reiter „Dokumente“ der Einstellungen sie in Braille, als Unicode-Braille, sodass der Bildschirmleser die Braille des Transkribers anzeigt, anstatt Druckschrift zurück in Braille zu übersetzen. `pb --keep-braille` tut dasselbe.
 * Braille-Dateien in einem anderen Länder-Braille-ASCII wie Norwegisch, Dänisch, Französisch, Spanisch, Slowakisch, Tschechisch oder Ungarisch werden erkannt.
 
 ##### Scribe for Documents
@@ -454,7 +454,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Formeln in Links und Tabellenzellen können angesteuert werden.
 * Der HTML-Export behält Blockzitate, Abbildungen, Definitionslisten, Randnotizen, Zeilenumbrüche, Hochzeichen und Tiefzeichen.
 * Auf Windows sagen Bildschirmleser „Link“ bei Links in einem Dokument, während du liest, und das Klicken auf einen Link folgt ihm, wie `Enter` es tut.
-* Eine Seitenlayout-Einstellung für PDFs, die außer der Reihe gelesen werden, im Reiter „Dokumente“ der Einstellungen und für ein Dokument in „Ansicht“ > „Seitenlayout“: nach Spalten findet die Spalten dort, wo der Text sitzt, statt dem Dokument zu folgen, und kann jede Zeile auseinander halten. Sie ersetzt die Einstellung, die Zeilen auseinander hielt. `pb —layout` tut dasselbe.
+* Eine Seitenlayout-Einstellung für PDFs, die außer der Reihe gelesen werden, im Reiter „Dokumente“ der Einstellungen und für ein Dokument in „Ansicht“ > „Seitenlayout“: nach Spalten findet die Spalten dort, wo der Text sitzt, statt dem Dokument zu folgen, und kann jede Zeile auseinander halten. Sie ersetzt die Einstellung, die Zeilen auseinander hielt. `pb --layout` tut dasselbe.
 
 ##### iOS und Android
 * Menü „Gehe zu“ hat einen Zeitmodus für Hörbücher, mit `Cmd+J` auf einer iPad-Tastatur, und der Wiedergabebildschirm zeigt an, wie weit du fortgeschritten bist und wie lange das Buch dauert.
@@ -466,8 +466,8 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Android hat ein Sprach-Wörterbuch in den Einstellungen, und beide Apps lesen ihre Regeln jetzt genauso wie der Desktop. Regeln, die unter iOS gespeichert wurden, werden beim ersten Öffnen übertragen.
 
 ##### pb
-* pb ist bei den meisten Textformaten zwei- bis viermal schneller und konvertiert so viele Dokumente gleichzeitig, wie es Prozessoren gibt, oder so viele, wie `—jobs` angibt.
-* `—braille-table` wählt den Code eines Braille-Buchs, `—list-braille-tables` listet die Codes auf, und `—version` gibt an, welches pb es ist.
+* pb ist bei den meisten Textformaten zwei- bis viermal schneller und konvertiert so viele Dokumente gleichzeitig, wie es Prozessoren gibt, oder so viele, wie `--jobs` angibt.
+* `--braille-table` wählt den Code eines Braille-Buchs, `--list-braille-tables` listet die Codes auf, und `--version` gibt an, welches pb es ist.
 
 #### Geändert
 * Einstellungen ist in sechs Registerkarten aufgeteilt, eine für jede Art von Einstellung.
