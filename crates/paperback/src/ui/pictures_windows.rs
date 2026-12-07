@@ -245,9 +245,11 @@ pub fn format(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
 	let background = text_ctrl.get_background_color();
 	// A COLORREF is 0x00BBGGRR.
 	let hidden_colour = i32::from(background.r) | (i32::from(background.g) << 8) | (i32::from(background.b) << 16);
+	// A point is 4/3 of a device-independent pixel.
+	let pixel_points = 0.75 / (f64::from(text_ctrl.from_dip(Size::new(1000, 1000)).width) / 1000.0).max(0.1);
 	change_text_document(text_ctrl, |document| {
 		for paragraph in paragraphs {
-			if let Err(error) = format_one(document, paragraph, base_size, hidden_colour) {
+			if let Err(error) = format_one(document, paragraph, base_size, hidden_colour, pixel_points) {
 				tracing::warn!(%error, "could not format a paragraph with a picture");
 			}
 		}
@@ -255,7 +257,13 @@ pub fn format(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
 }
 
 #[expect(clippy::cast_possible_truncation, reason = "spacing and point sizes fit an f32")]
-fn format_one(document: &ITextDocument, paragraph: &Formatting, base_size: i32, hidden_colour: i32) -> Result<()> {
+fn format_one(
+	document: &ITextDocument,
+	paragraph: &Formatting,
+	base_size: i32,
+	hidden_colour: i32,
+	pixel_points: f64,
+) -> Result<()> {
 	let range = |start: CtrlPos, end: CtrlPos| unsafe {
 		document.Range(i32::try_from(start.get()).unwrap_or(i32::MAX), i32::try_from(end.get()).unwrap_or(i32::MAX))
 	};
@@ -272,10 +280,10 @@ fn format_one(document: &ITextDocument, paragraph: &Formatting, base_size: i32, 
 		}
 		for &(start, end) in &paragraph.hidden {
 			let font = range(start, end)?.GetFont()?;
-			// One twip, the smallest size `RichEdit` keeps, so the hidden text takes no width a reader could see.
-			if font.SetSize(0.05).is_err() {
-				font.SetSize(1.0)?;
-			}
+			font.SetSize(1.0)?;
+			// However small its font, Windows draws each character at least a pixel wide, so each is drawn a pixel closer to the
+			// next to take no width at all.
+			font.SetSpacing(-pixel_points as f32)?;
 			font.SetForeColor(hidden_colour)?;
 		}
 	}
