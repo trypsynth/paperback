@@ -165,7 +165,8 @@ pub fn hide_text(text_ctrl: TextCtrl, start: i64, end: i64) {
 	let Some(storage) = (unsafe { view.textStorage() }) else { return };
 	let Some(range) = storage_range(&storage, start, end) else { return };
 	let clear = NSColor::clearColor();
-	let tiny = NSFont::systemFontOfSize(1.0);
+	// So small that the hidden text takes no width a reader could see, which at a whole point left a gap before a paragraph's first word.
+	let tiny = NSFont::systemFontOfSize(0.01);
 	let (clear, tiny): (&AnyObject, &AnyObject) = (&clear, &tiny);
 	storage.beginEditing();
 	unsafe {

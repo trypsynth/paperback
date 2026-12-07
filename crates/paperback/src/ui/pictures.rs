@@ -148,7 +148,7 @@ fn formatting(pictures: &[Held], height: f64, place: &impl Fn(DocPos) -> CtrlPos
 	let hidden = pictures
 		.iter()
 		.flat_map(|picture| {
-			let (start, end) = (place(picture.place.start), place(picture.place.end));
+			let (start, end) = (place(picture.place.start), place(picture.place.hidden_end));
 			// A description stays: on a line of its own as the caption, and inside a paragraph as part of its text, where it is often
 			// the letter a drop cap draws, as in "[Image: M]R. BENNET".
 			match picture.place.caption {

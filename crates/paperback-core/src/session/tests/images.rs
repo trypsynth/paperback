@@ -321,6 +321,18 @@ fn a_picture_inside_a_paragraph_is_not_its_own_paragraph() {
 		local_text(&slice, picture.paragraph_start, picture.paragraph_end),
 		"[Image] He came down to see the place"
 	);
+	// Drawn, the space would indent the paragraph's first word.
+	assert_eq!(local_text(&slice, picture.start, picture.hidden_end), "[Image] ");
+}
+
+#[test]
+fn a_picture_mid_paragraph_keeps_the_spaces_around_it() {
+	let dir = TempDir::new("images");
+	fs::write(dir.join("page.html"), r#"<html><body><p>Before <img src="cat.png"> after</p></body></html>"#).unwrap();
+	let session = open(&dir.join("page.html"));
+	let slice = whole_window(&session);
+	let [picture] = slice.pictures.as_slice() else { panic!("{:?}", slice.pictures) };
+	assert_eq!(picture.hidden_end, picture.end);
 }
 
 #[test]

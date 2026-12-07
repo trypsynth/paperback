@@ -272,7 +272,10 @@ fn format_one(document: &ITextDocument, paragraph: &Formatting, base_size: i32, 
 		}
 		for &(start, end) in &paragraph.hidden {
 			let font = range(start, end)?.GetFont()?;
-			font.SetSize(1.0)?;
+			// One twip, the smallest size `RichEdit` keeps, so the hidden text takes no width a reader could see.
+			if font.SetSize(0.05).is_err() {
+				font.SetSize(1.0)?;
+			}
 			font.SetForeColor(hidden_colour)?;
 		}
 	}

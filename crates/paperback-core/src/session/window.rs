@@ -32,6 +32,9 @@ pub struct PicturePlace {
 	/// The placeholder, such as "[Image: a cat]".
 	pub start: DocPos,
 	pub end: DocPos,
+	/// Where the text that is not drawn ends: the placeholder, and when it starts a paragraph with more text after it, the spaces
+	/// that only parted the two, which drawn would indent the paragraph's first line.
+	pub hidden_end: DocPos,
 	/// The description inside the placeholder, when it has one.
 	pub caption: Option<(DocPos, DocPos)>,
 	/// The paragraph the placeholder is in, up to but not including its line break.
@@ -134,6 +137,13 @@ impl DocumentSession {
 				let marker_end = m.position + m.length;
 				let (paragraph_start, paragraph_end) = self.line_bounds_at(m.position)?;
 				// The description ends the placeholder, just before its closing bracket.
+				let hidden_end = if m.position == paragraph_start && marker_end < paragraph_end {
+					let after = buf.text(marker_end..paragraph_end);
+					let spaces = &after[..after.len() - after.trim_start_matches([' ', '\u{a0}']).len()];
+					marker_end + DocLen::of(spaces)
+				} else {
+					marker_end
+				};
 				let caption = (!m.text.is_empty()
 					&& buf.text(m.position..marker_end).ends_with(&format!("{}]", m.text)))
 				.then(|| {
@@ -144,6 +154,7 @@ impl DocumentSession {
 				Some(PicturePlace {
 					start: (m.position - start).as_pos(),
 					end: (marker_end - start).as_pos(),
+					hidden_end: (hidden_end.min(end) - start).as_pos(),
 					caption,
 					paragraph_start: (paragraph_start.max(start) - start).as_pos(),
 					paragraph_end: (paragraph_end.min(end) - start).as_pos(),
