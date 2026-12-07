@@ -99,6 +99,9 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 				Some(title) => (title, true),
 				None => (line.content.clone(), line.logical_end),
 			};
+			// A line inside a box ends there, as the box's side does, whatever the file says.
+			let (content, boxed) = unboxed(&content);
+			let ends = ends || boxed;
 			let content = without_leaders(content.trim_start_matches(BLANK));
 			if content.trim_end_matches(BLANK).is_empty() || is_frame(&content) {
 				layout.finish(&mut current);
@@ -168,6 +171,25 @@ fn is_frame(content: &str) -> bool {
 	}
 	let inner = &cells[1..cells.len() - 1];
 	inner.iter().all(|&cell| cell == inner[0] && cell != BLANK)
+}
+
+/// The cells a box's sides are drawn with, left and right: ⠿ for a box of full cells, ⠇ and ⠸ for one of lines, as a title page draws inside another, and those doubled for a heavier line.
+const BOX_SIDES: [(&str, &str); 3] =
+	[("\u{283f}", "\u{283f}"), ("\u{2807}", "\u{2838}"), ("\u{2807}\u{2807}", "\u{2838}\u{2838}")];
+
+/// A line inside a box, without the box's sides, or boxes' sides when one is drawn inside another, and whether it had any.
+fn unboxed(content: &str) -> (String, bool) {
+	let mut inner = content.trim_matches(BLANK);
+	let mut boxed = false;
+	// a side stands apart from what the box holds, so a word that starts and ends with these cells isn't taken for one
+	while let Some(within) = BOX_SIDES.iter().find_map(|(left, right)| {
+		let within = inner.strip_prefix(left)?.strip_suffix(right)?;
+		(within.starts_with(BLANK) && within.ends_with(BLANK)).then_some(within)
+	}) {
+		inner = within.trim_matches(BLANK);
+		boxed = true;
+	}
+	(if boxed { inner.to_string() } else { content.to_string() }, boxed)
 }
 
 /// A contents entry's leaders, three or more small tsu in a row, which no word has, read as one space.
@@ -291,6 +313,25 @@ mod tests {
 		assert!(!is_frame("⠿⠛⠿"));
 		assert_eq!(without_leaders("⠥⠂⠨⠮⠒⠀⠂⠂⠂⠂⠂⠀⠼⠉"), "⠥⠂⠨⠮⠒⠀⠼⠉");
 		assert_eq!(without_leaders("⠥⠂⠕"), "⠥⠂⠕");
+	}
+
+	#[test]
+	fn a_title_page_drawn_in_a_box_is_read_a_line_at_a_time() {
+		// as a novel from the Mobile braille circle draws one, a box of lines inside a box of full cells, every line wrapping onto the next
+		let pages = image(&[&[
+			("⠿⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠿⠀", false),
+			("⠿⠀⠀⠀⠈⠹⠅⠒⠐⠯⠙⠀⠀⠀⠀⠿⠀", false),
+			("⠿⠀⠀⠖⠒⠒⠒⠒⠒⠒⠒⠒⠲⠀⠀⠿⠀", false),
+			("⠿⠀⠀⠇⠀⠀⠁⠴⠏⠀⠀⠀⠸⠀⠀⠿⠀", false),
+			("⠿⠀⠀⠓⠒⠒⠒⠒⠒⠒⠒⠒⠚⠀⠀⠿⠀", false),
+			("⠿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠿⠀", false),
+			("⠿⠀⠀⠀⠐⠕⠃⠼⠁⠡⠴⠀⠀⠀⠀⠿⠀", false),
+			("⠿⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠶⠿", true),
+		]]);
+		assert_eq!(parse(&pages, |context| context).buffer.content, "シュナーベル\nアンネ\nダイ1カン\n");
+		assert_eq!(unboxed("⠇⠇⠀⠀⠇⠀⠁⠴⠏⠀⠸⠀⠀⠸⠸"), ("⠁⠴⠏".to_string(), true));
+		assert_eq!(unboxed("⠿⠿⠀⠁⠿").1, false);
+		assert_eq!(unboxed("⠿⠀⠀⠿").1, true);
 	}
 
 	#[test]
