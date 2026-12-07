@@ -60,11 +60,12 @@ pub fn apply_paragraph_look_to_range(text_ctrl: TextCtrl, look: ParagraphLook, s
 			_ => 1,
 		});
 	}
+	// Windows takes its left margin as an indent too, so that a paragraph opening with hidden text can draw its first line back
+	// over the width that text still takes.
+	#[cfg(not(target_os = "macos"))]
+	attr.set_left_indent(MARGIN_TENTHS_MM, 0);
 	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	{
-		attr.set_left_indent(MARGIN_TENTHS_MM, 0);
-		attr.set_right_indent(MARGIN_TENTHS_MM);
-	}
+	attr.set_right_indent(MARGIN_TENTHS_MM);
 	text_ctrl.set_style(start, end, &attr);
 	#[cfg(target_os = "macos")]
 	macos::apply_spacing(
@@ -245,12 +246,13 @@ pub fn apply_margins(text_ctrl: TextCtrl) {
 			return;
 		}
 		let pixels = text_ctrl.from_dip(Size::new(MARGIN_DIP, MARGIN_DIP)).width.clamp(0, 0x7FFF) as isize;
+		// The left margin is a paragraph indent, set with the text, since `RichEdit` will draw no line into a control margin.
 		unsafe {
 			SendMessageW(
 				HWND(hwnd_ptr),
 				EM_SETMARGINS,
 				Some(WPARAM(EC_LEFTMARGIN | EC_RIGHTMARGIN)),
-				Some(LPARAM(pixels | (pixels << 16))),
+				Some(LPARAM(pixels << 16)),
 			);
 		}
 	}
@@ -261,9 +263,12 @@ pub fn apply_margins(text_ctrl: TextCtrl) {
 	let _ = text_ctrl;
 }
 
-/// About 4 millimetres, close to the margin the other systems get.
+/// About 4 millimetres, close to the margin the Mac gets.
 #[cfg(not(any(target_os = "windows", target_os = "macos")))]
 const MARGIN_TENTHS_MM: i32 = 40;
+/// [`MARGIN_DIP`], at about 2.65 tenths of a millimetre to a device-independent pixel.
+#[cfg(target_os = "windows")]
+const MARGIN_TENTHS_MM: i32 = 42;
 
 pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	let mut attr = TextAttr::new();
@@ -327,11 +332,12 @@ pub fn apply_readability_format_to_ctrl(
 		});
 	}
 	attr.set_paragraph_spacing_after(paragraph_spacing_tenths_mm(para_spacing));
+	// Windows takes its left margin as an indent too, so that a paragraph opening with hidden text can draw its first line back
+	// over the width that text still takes.
+	#[cfg(not(target_os = "macos"))]
+	attr.set_left_indent(MARGIN_TENTHS_MM, 0);
 	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	{
-		attr.set_left_indent(MARGIN_TENTHS_MM, 0);
-		attr.set_right_indent(MARGIN_TENTHS_MM);
-	}
+	attr.set_right_indent(MARGIN_TENTHS_MM);
 	if alignment > 0 {
 		attr.set_alignment(match alignment {
 			1 => 2,

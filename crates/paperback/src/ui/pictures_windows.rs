@@ -294,8 +294,8 @@ fn pull_first_line_back(document: &ITextDocument, paragraph: &Formatting, points
 	let end = i32::try_from(paragraph.paragraph_end.get()).unwrap_or(i32::MAX).max(start + 1);
 	unsafe {
 		let para = document.Range(start, end)?.GetPara()?;
-		let (first, left, right) = (para.GetFirstLineIndent()?, para.GetLeftIndent()?, para.GetRightIndent()?);
-		para.SetIndents(first - points as f32, left, right)
+		// Set, not subtracted, so laying the pictures out again can't pull a line back twice.
+		para.SetIndents(-points as f32, para.GetLeftIndent()?, para.GetRightIndent()?)
 	}
 }
 
