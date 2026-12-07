@@ -249,21 +249,58 @@ pub fn format(text_ctrl: ReaderCtrl, paragraphs: &[Formatting]) {
 	let pixel_points = 0.75 / (f64::from(text_ctrl.from_dip(Size::new(1000, 1000)).width) / 1000.0).max(0.1);
 	change_text_document(text_ctrl, |document| {
 		for paragraph in paragraphs {
-			if let Err(error) = format_one(document, paragraph, base_size, hidden_colour, pixel_points) {
+			if let Err(error) = format_one(document, paragraph, base_size, hidden_colour) {
 				tracing::warn!(%error, "could not format a paragraph with a picture");
+			}
+		}
+	});
+	// Windows draws each character at least a pixel wide however small its font, and draws no letter spacing, so hidden text that
+	// opens a paragraph still indents its first line. That line is drawn as much further left as the hidden text came out wide.
+	let hwnd = HWND(text_ctrl.widget().get_handle());
+	let indents: Vec<(&Formatting, f64)> = paragraphs
+		.iter()
+		.filter(|paragraph| paragraph.caption.is_none())
+		.filter_map(|paragraph| {
+			let &(start, end) = paragraph.hidden.iter().find(|(start, _)| *start == paragraph.paragraph_start)?;
+			let width = x_of(hwnd, end)? - x_of(hwnd, start)?;
+			(width > 0).then_some((paragraph, f64::from(width) * pixel_points))
+		})
+		.collect();
+	if indents.is_empty() {
+		return;
+	}
+	change_text_document(text_ctrl, |document| {
+		for (paragraph, points) in &indents {
+			if let Err(error) = pull_first_line_back(document, paragraph, *points) {
+				tracing::warn!(%error, "could not pull back a paragraph's first line");
 			}
 		}
 	});
 }
 
+/// Where a character is drawn across the control, in pixels.
+fn x_of(hwnd: HWND, position: CtrlPos) -> Option<i32> {
+	let index = isize::try_from(position.get()).ok()?;
+	let mut point = POINTL::default();
+	unsafe {
+		SendMessageW(hwnd, EM_POSFROMCHAR, Some(WPARAM((&raw mut point).addr())), Some(LPARAM(index)));
+	}
+	Some(point.x)
+}
+
+#[expect(clippy::cast_possible_truncation, reason = "an indent in points fits an f32")]
+fn pull_first_line_back(document: &ITextDocument, paragraph: &Formatting, points: f64) -> Result<()> {
+	let start = i32::try_from(paragraph.paragraph_start.get()).unwrap_or(i32::MAX);
+	let end = i32::try_from(paragraph.paragraph_end.get()).unwrap_or(i32::MAX).max(start + 1);
+	unsafe {
+		let para = document.Range(start, end)?.GetPara()?;
+		let (first, left, right) = (para.GetFirstLineIndent()?, para.GetLeftIndent()?, para.GetRightIndent()?);
+		para.SetIndents(first - points as f32, left, right)
+	}
+}
+
 #[expect(clippy::cast_possible_truncation, reason = "spacing and point sizes fit an f32")]
-fn format_one(
-	document: &ITextDocument,
-	paragraph: &Formatting,
-	base_size: i32,
-	hidden_colour: i32,
-	pixel_points: f64,
-) -> Result<()> {
+fn format_one(document: &ITextDocument, paragraph: &Formatting, base_size: i32, hidden_colour: i32) -> Result<()> {
 	let range = |start: CtrlPos, end: CtrlPos| unsafe {
 		document.Range(i32::try_from(start.get()).unwrap_or(i32::MAX), i32::try_from(end.get()).unwrap_or(i32::MAX))
 	};
@@ -281,9 +318,6 @@ fn format_one(
 		for &(start, end) in &paragraph.hidden {
 			let font = range(start, end)?.GetFont()?;
 			font.SetSize(1.0)?;
-			// However small its font, Windows draws each character at least a pixel wide, so each is drawn a pixel closer to the
-			// next to take no width at all.
-			font.SetSpacing(-pixel_points as f32)?;
 			font.SetForeColor(hidden_colour)?;
 		}
 	}
