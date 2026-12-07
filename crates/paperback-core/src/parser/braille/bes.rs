@@ -330,8 +330,8 @@ mod tests {
 		]]);
 		assert_eq!(parse(&pages, |context| context).buffer.content, "シュナーベル\nアンネ\nダイ1カン\n");
 		assert_eq!(unboxed("⠇⠇⠀⠀⠇⠀⠁⠴⠏⠀⠸⠀⠀⠸⠸"), ("⠁⠴⠏".to_string(), true));
-		assert_eq!(unboxed("⠿⠿⠀⠁⠿").1, false);
-		assert_eq!(unboxed("⠿⠀⠀⠿").1, true);
+		assert!(!unboxed("⠿⠿⠀⠁⠿").1);
+		assert!(unboxed("⠿⠀⠀⠿").1);
 	}
 
 	#[test]
