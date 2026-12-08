@@ -22,7 +22,7 @@ logkeeper = "0.1.0"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }
 # pagescan is Pneuma Solutions' scanner library: WIA on Windows, ImageCaptureCore on macOS, SANE (loaded at run time) on Linux.
-pagescan = "0.1.0"
+pagescan = "0.1.1"
 paperback-core = { workspace = true, features = ["fetch", "scribe"] }
 paperback-formats = { workspace = true }
 patois = { workspace = true, features = ["wx"] }

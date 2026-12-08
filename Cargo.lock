@@ -3357,19 +3357,19 @@ dependencies = [
 
 [[package]]
 name = "pagescan"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67a8b21bc89b76cb4c7f1a4fd1a18a00a487e4c2734efa27bf2af699a96f9dfa"
+checksum = "61626a20f2eed05e52145d1ce5c00d4b43f6f22d6344517e8b659934692b3e13"
 dependencies = [
  "image",
- "libloading 0.8.9",
+ "libloading 0.9.1",
  "objc2",
  "objc2-foundation",
  "objc2-image-capture-core",
  "serde",
  "tempfile",
- "windows 0.62.2",
- "windows-core 0.62.2",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
 ]
 
 [[package]]
