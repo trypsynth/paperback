@@ -7,12 +7,14 @@ use zip::ZipArchive;
 use crate::{
 	document::{Document, Marker, MarkerType, ParserContext},
 	parser::{
-		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines, util::path::extract_title_from_path,
+		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines, drm_protected,
+		util::path::extract_title_from_path,
 	},
 	t,
 	util::{package as unpacked, zip::read_zip_entry_by_name},
 };
 
+mod drm;
 mod href;
 mod package;
 mod pages;
@@ -53,6 +55,10 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 		File::open(&context.file_path).with_context(|| format!("Failed to open EPUB file '{}'", context.file_path))?;
 	let mut archive = ZipArchive::new(BufReader::new(file))
 		.with_context(|| format!("Failed to read EPUB as zip '{}'", context.file_path))?;
+	if drm::chapters_are_encrypted(&mut archive) {
+		tracing::warn!(path = %context.file_path, "epub is encrypted with DRM");
+		return Err(drm_protected());
+	}
 	let container_path = match rootfile {
 		Some(rootfile) => rootfile.to_owned(),
 		None => find_container_path(&mut archive)?,

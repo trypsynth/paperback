@@ -62,6 +62,12 @@ pub const PASSWORD_REQUIRED_ERROR_PREFIX: &str = "[password_required]";
 #[error("[password_required]{0}")]
 pub struct PasswordRequired(pub String);
 
+/// A book locked with DRM, as stores and libraries sell and lend them. Paperback can't remove DRM, so it says so, rather than failing as if the file were broken.
+pub(crate) fn drm_protected() -> anyhow::Error {
+	// TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+	anyhow::anyhow!(t("This book is protected by DRM, so Paperback can't open it."))
+}
+
 /// A parser's answer for a file of an extension it shares but in a format that isn't its own, such as a DAISY book's `.opf` to the EPUB parser. It is never the error shown, since the file's own parser has a better one.
 #[derive(Debug, thiserror::Error)]
 #[error("{0} isn't this parser's format")]

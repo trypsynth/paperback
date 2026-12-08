@@ -16,6 +16,7 @@ use crate::{
 	parser::{
 		Parser, add_converter_markers, add_toc_heading_markers, align_toc_to_title_lines,
 		convert::html_to_text::{HtmlSourceMode, HtmlToText},
+		drm_protected,
 		text::text_document,
 		util::{path::extract_title_from_path, toc::build_toc_from_headings},
 	},
@@ -44,6 +45,9 @@ use html::rewrite_font_size_headings;
 use links::{build_fragment_offsets, resolve_ncx_offsets, rewrite_internal_links};
 use toc::parse_ncx;
 
+/// The start of a KFX book locked with DRM.
+const DRMION: &[u8] = b"\xeaDRMION\xee";
+
 pub struct MobiParser;
 
 impl Parser for MobiParser {
@@ -52,6 +56,11 @@ impl Parser for MobiParser {
 		let mut file = File::open(&context.file_path)?;
 		let mut data = Vec::new();
 		file.read_to_end(&mut data)?;
+		// A Kindle book downloaded from Amazon in its newer KFX format, locked with DRM, can be named .azw too.
+		if data.starts_with(DRMION) {
+			tracing::warn!(path = %context.file_path, "kfx book is encrypted with DRM");
+			return Err(drm_protected());
+		}
 		if data.len() < 78 {
 			tracing::warn!(len = data.len(), "mobi file too short to contain a valid header");
 			// TRANSLATORS: Error shown when a MOBI file is too small to contain a valid header
@@ -308,5 +317,39 @@ mod tests {
 			"kept as text, not read as HTML"
 		);
 		assert_eq!(document.title, "My Palm Book");
+	}
+
+	fn opening_error(name: &str, bytes: Vec<u8>) -> String {
+		let dir = TempDir::new("mobi-drm");
+		let path = dir.write_str(name, bytes);
+		MobiParser.parse(&ParserContext::new(path)).expect_err("a locked book doesn't open").to_string()
+	}
+
+	#[test]
+	fn a_kindle_book_locked_with_drm_says_so() {
+		// a Mobipocket book whose record 0 marks its text as encrypted, as Amazon's DRM does
+		let mut book = vec![0u8; 78];
+		book[60..68].copy_from_slice(b"BOOKMOBI");
+		book[76..78].copy_from_slice(&2u16.to_be_bytes());
+		let mut record0 = vec![0u8; 16];
+		record0[12..14].copy_from_slice(&2u16.to_be_bytes());
+		record0.extend_from_slice(b"MOBI");
+		record0.extend_from_slice(&232u32.to_be_bytes());
+		record0.resize(256, 0);
+		let first = 78 + 2 * 8;
+		for offset in [first, first + record0.len()] {
+			book.extend_from_slice(&u32::try_from(offset).unwrap().to_be_bytes());
+			book.extend_from_slice(&[0; 4]);
+		}
+		book.extend_from_slice(&record0);
+		book.extend_from_slice(b"encrypted text");
+		assert!(opening_error("locked.azw", book).contains("DRM"));
+	}
+
+	#[test]
+	fn a_kfx_book_locked_with_drm_says_so() {
+		let mut book = DRMION.to_vec();
+		book.resize(200, 0);
+		assert!(opening_error("locked.azw", book).contains("DRM"));
 	}
 }

@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use anyhow::Result;
 
-use crate::t;
+use crate::{parser::drm_protected, t};
 
 /// `rec0` is an owned copy, at most a few KB, so this does not borrow the file's raw bytes.
 pub(super) struct MobiHeader {
@@ -75,6 +75,12 @@ pub(super) fn parse_header(data: &[u8], title_bytes: &[u8]) -> Result<MobiHeader
 		tracing::warn!("mobi header signature does not match the expected identifier");
 		// TRANSLATORS: Error shown when a MOBI file's header signature doesn't match the expected "MOBI" identifier
 		anyhow::bail!(t("Invalid MOBI identifier"));
+	}
+	// Record 0's bytes 12 and 13 say how the text is encrypted: 1 and 2 are Mobipocket's DRM, which Kindle books bought from Amazon use. PalmDOC keeps a reading position there instead, so this is only read once the MOBI header is found.
+	let encryption = u16::from_be_bytes([rec0[12], rec0[13]]);
+	if encryption != 0 {
+		tracing::warn!(encryption, "mobi book is encrypted with DRM");
+		return Err(drm_protected());
 	}
 	let header_length = u32::from_be_bytes([
 		rec0[mobi_header_offset + 4],
