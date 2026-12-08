@@ -2831,9 +2831,9 @@ dependencies = [
 
 [[package]]
 name = "momors-braille"
-version = "0.14.0"
+version = "0.14.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "43a61374db99f71fa63e266aeca1be26711b2b9a5af735002393913a89eccc9f"
+checksum = "ed84c54b20ce56dacd5587503e1493ddecd30840d4e9d5b93f26a2efe29282c3"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
