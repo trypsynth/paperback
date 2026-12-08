@@ -88,7 +88,16 @@ fn back_translate(translator: &BrailleBackTranslator, paragraph: &str) -> (Strin
 fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 	let mut layout = Layout::default();
 	let mut current: Option<String> = None;
+	// how far in the current paragraph's first line starts, for an entry whose lines are set under it
+	let mut first_indent = 0;
 	let mut waiting_pages = Vec::new();
+	let width = image
+		.pages
+		.iter()
+		.flatten()
+		.map(|line| line.content.trim_end_matches(BLANK).chars().count())
+		.max()
+		.unwrap_or(0);
 	for page in &image.pages {
 		layout.page_starts.push(None);
 		waiting_pages.push(layout.page_starts.len() - 1);
@@ -101,7 +110,12 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 			};
 			// A line inside a box ends there, as the box's side does, whatever the file says.
 			let (content, boxed) = unboxed(&content);
-			let ends = ends || boxed;
+			let indent = indent_of(&content);
+			if current.is_none() {
+				first_indent = indent;
+			}
+			let next = page.get(index + 1).map(|line| line.content.as_str());
+			let ends = boxed || (ends && !next.is_some_and(|next| hangs(&content, indent, first_indent, next, width)));
 			let content = without_leaders(content.trim_start_matches(BLANK));
 			if content.trim_end_matches(BLANK).is_empty() || is_frame(&content) {
 				layout.finish(&mut current);
@@ -115,6 +129,9 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 				layout.page_starts[page] = Some((paragraph_index, cell));
 			}
 			paragraph.push_str(&content);
+			if !ends && !paragraph.ends_with(BLANK) && line.logical_end {
+				paragraph.push(BLANK);
+			}
 			if ends {
 				let trimmed = paragraph.trim_end_matches(BLANK).len();
 				paragraph.truncate(trimmed);
@@ -128,6 +145,31 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 	}
 	layout.finish(&mut current);
 	layout
+}
+
+fn indent_of(content: &str) -> usize {
+	content.chars().take_while(|&cell| cell == BLANK).count()
+}
+
+/// Whether a line the file ends goes on in the next one all the same, as a contents entry or a list item too long for its line does when each line was ended by hand: the next line is set further in than the entry's first, and its first word wouldn't have fitted on this one.
+fn hangs(content: &str, indent: usize, first_indent: usize, next: &str, width: usize) -> bool {
+	// the closing marks a sentence can end with, after its full stop, question or exclamation mark
+	const CLOSINGS: [char; 2] = ['\u{2824}', '\u{2834}'];
+	const ENDINGS: [char; 3] = ['\u{2832}', '\u{2816}', '\u{2822}'];
+	let content = content.trim_end_matches(BLANK);
+	let next_indent = indent_of(next);
+	let Some(word) =
+		next[next.len().min(next_indent * BLANK.len_utf8())..].split(BLANK).next().filter(|word| !word.is_empty())
+	else {
+		return false;
+	};
+	first_indent >= 1
+		&& indent >= first_indent
+		&& next_indent > first_indent
+		&& !content.trim_end_matches(CLOSINGS).ends_with(ENDINGS)
+		&& !is_frame(next)
+		&& !next.contains("\u{2802}\u{2802}\u{2802}")
+		&& content.chars().count() + 1 + word.chars().count() > width
 }
 
 /// A page's header line is the page's number set at the right margin, perhaps after a title: returns the title, which is empty when there is none. A line that isn't one is `None`.
@@ -332,6 +374,26 @@ mod tests {
 		assert_eq!(unboxed("⠇⠇⠀⠀⠇⠀⠁⠴⠏⠀⠸⠀⠀⠸⠸"), ("⠁⠴⠏".to_string(), true));
 		assert!(!unboxed("⠿⠿⠀⠁⠿").1);
 		assert!(unboxed("⠿⠀⠀⠿").1);
+	}
+
+	#[test]
+	fn a_contents_entry_ended_by_hand_at_each_line_is_one_paragraph() {
+		// as the Braille Authority of Japan's magazine lists its back issues: every line ended by hand, an entry's second line set two cells under its first, and the closing bracket on that second line
+		let pages = image(&[&[
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠼⠁", false),
+			("⠀⠀⠀⠀⠀⠀⠤⠐⠕⠃⠼⠉⠐⠪⠒⠤⠶⠼⠁⠊⠛⠛⠏⠴⠀⠼⠁⠐⠡⠝", true),
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠥⠝⠡⠶", true),
+			("⠀⠀⠀⠀⠇⠮⠴⠀⠟⠴⠐⠳", true),
+			("⠀⠀⠀⠀⠀⠀⠟⠴⠐⠳", true),
+		]]);
+		assert_eq!(
+			parse(&pages, |context| context).buffer.content,
+			"「ダイ3ゴー」（1977ネン 1ガツ ハツカ）\nニホン テンジ\nテンジ\n"
+		);
+		// a sentence's end isn't carried on, nor is a line with room left for the next one's first word
+		assert!(!hangs("⠀⠀⠓⠜⠒⠲", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 6));
+		assert!(!hangs("⠀⠀⠓⠜⠒", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 32));
+		assert!(hangs("⠀⠀⠓⠜⠒", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 6));
 	}
 
 	#[test]
