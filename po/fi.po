@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:17+0000\n"
-"PO-Revision-Date: 2026-12-02 23:22+0200\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"PO-Revision-Date: 2026-12-09 21:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -234,6 +234,259 @@ msgstr ""
 "Tekstintunnistuksen kieltä ei ole asennettuna. Asenna Tesseractin "
 "kielipaketti pakettienhallinnasta."
 
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "Skannerin lasi"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+#| msgid "Document exported"
+msgid "Document feeder, one side"
+msgstr "Yksipuolinen arkinsyöttölaite"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "Kaksipuolinen arkinsyöttölaite"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+#| msgid "No text found."
+msgid "Page %d: no text found."
+msgstr "Sivu %d: tekstiä ei löydy."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+#| msgid "%d character copied."
+#| msgid_plural "%d characters copied."
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Sivu %d: %d merkki."
+msgstr[1] "Sivu %d: %d merkkiä."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+#| msgid "Page %d: %s"
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Sivu %d: %d sana."
+msgstr[1] "Sivu %d: %d sanaa."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "Sivu %d oli ylösalaisin. Se käännettiin oikein päin."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "Sivu %d oli vinossa. Se suoristettiin."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr ""
+"Teksti on paikoin skannausalueen reunassa, mikä saattaa johtua sivun "
+"väärästä asennosta."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr ""
+"Tekstiä tunnistettiin vain vähän, mikä saattoi johtua sivun väärästä "
+"asennosta."
+
+msgid ""
+"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
+"go on to the next page."
+msgstr ""
+"Jos haluat skannata sivun uudelleen, suorista se ja valitse Skannaa "
+"uudelleen. Jatka muussa tapauksessa seuraavalle sivulle painamalla Enter."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid ""
+"Page %d looks blank. If it is the wrong side up, turn it over and choose "
+"Rescan. Otherwise choose Skip to leave it out."
+msgstr ""
+"Sivu %d näyttää tyhjältä. Mikäli se on skannerissa väärin päin, käännä se "
+"oikein päin ja valitse Skannaa uudelleen. Jätä muussa tapauksessa sivu pois "
+"valitsemalla Ohita."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Sivu näyttää tyhjältä. Se saattaa olla syöttölaitteessa väärin päin."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid ""
+"Every page was blank. The pages might be the wrong side up. Turn the stack "
+"over and scan again."
+msgstr ""
+"Kaikki skannatut sivut olivat tyhjiä. Ne saattavat olla syöttölaitteessa "
+"väärin päin. Käännä sivupino oikein  päin ja skannaa se uudelleen."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid ""
+"Put the next page on the glass and press Enter to scan it, or press Escape "
+"to finish."
+msgstr ""
+"Aseta seuraava sivu skannerin lasille ja skannaa se painamalla Enter. Lopeta "
+"painamalla Esc."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+#| msgid "%d page"
+#| msgid_plural "%d pages"
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "%d sivu skannattu."
+msgstr[1] "%d sivua skannattu."
+
+msgid ""
+"%d blank page left out. It might have been the wrong side up; turn it over "
+"and choose Scan More to scan it again."
+msgid_plural ""
+"%d blank pages left out. They might have been the wrong side up; turn them "
+"over and choose Scan More to scan them again."
+msgstr[0] ""
+"%d tyhjä sivu jätettiin pois. Se saattoi olla väärin päin. jos haluat "
+"skannata sivun uudelleen, Käännä se oikein päin ja valitse Skannaa lisää."
+msgstr[1] ""
+"%d tyhjää sivua jätettiin pois. Ne saattoivat olla väärin päin. Jos haluat "
+"skannata ne uudelleen, käännä sivut oikein päin ja valitse Skannaa lisää."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d arkki"
+msgstr[1] "%d arkkia"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d sivu"
+msgstr[1] "%d sivua"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "%d tyhjä puoli ohitettu"
+msgstr[1] "%d tyhjää puolta ohitettu"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+#| msgid "{}, {}, modified {}{}"
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr ""
+"Skannaa lisää arkkeja asettamalla ne syöttölaitteeseen ja painamalla Enter. "
+"Lopeta painamalla Esc."
+
+#. TRANSLATORS: Said when a scan starts
+#| msgid "Warning"
+msgid "Scanning."
+msgstr "Skannataan."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "Etsitään skannereita..."
+
+msgid ""
+"No scanners were found. Check that the scanner is turned on and connected, "
+"and that the system's own scanning app can see it, then try again."
+msgstr ""
+"Skannereita ei löydy. Tarkista, että skanneriin on kytketty virta, että se "
+"on yhdistetty tietokoneeseen ja että käyttöjärjestelmän oma skannaussovellus "
+"tunnistaa sen. Yritä sitten uudelleen."
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "Skannaus lopetettu."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "Skannaus on jo käynnissä."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "Skannaus keskeytyi: %s"
+
+msgid ""
+"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
+"network scanners, from your package manager."
+msgstr ""
+"Skannaamiseen tarvitaan SANE-ohjelmisto. Asenna pakettienhallinnasta sane-"
+"utils-paketti ja verkkoskannereita varten sane-airscan-paketti."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+#| msgid "No document open."
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Asiakirja skannattu, %d sivu."
+msgstr[1] "Asiakirja skannattu, %d sivua."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr ""
+"Skannausta viimeistellään. Paperback ilmoittaa, kun asiakirja on valmis."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid ""
+"This scan is still being read. Save or close it once Paperback says the "
+"document is complete."
+msgstr ""
+"Skannattujen sivujen käsittely on vielä kesken. Odota Paperbackin ilmoitusta "
+"asiakirjan valmistumisesta ennen sen tallentamista tai sulkemista."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid ""
+"A scan is still being read. Quit anyway? Pages already added are kept; pages "
+"not yet read are lost."
+msgstr ""
+"Skannattujen sivujen käsittely on vielä kesken. Haluatko silti sulkea "
+"Paperbackin? Asiakirjaan jo lisätyt sivut säilyvät, mutta vielä "
+"käsittelemättömät sivut menetetään."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Lopetetaanko skannaus? Tähän mennessä skannatut sivut säilyvät."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+#| msgid "The report couldn't be saved: %s"
+msgid "Page %d could not be saved: %s."
+msgstr "Sivua %d ei voitu tallentaa: %s."
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "Skannaus lopetettu. Tähän mennessä skannattu %d sivu säilyy."
+msgstr[1] "Skannaus lopetettu. Tähän mennessä skannatut %d sivua säilyvät."
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "Skannattua sivua ei voitu lukea. Se jätettiin pois."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+#| msgid "%d page"
+#| msgid_plural "%d pages"
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "%d sivu skannattu."
+msgstr[1] "%d sivua skannattu."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+#| msgid "This page has no text."
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "Lisäksi %d sivusta oli huomautettavaa."
+msgstr[1] "Lisäksi %d sivusta oli huomautettavaa."
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid ""
+"Several pages in a row had no text that could be read. The OCR language "
+"might not match the document."
+msgstr ""
+"Usean peräkkäisen sivun tekstintunnistus epäonnistui. Käytössä saattaa olla "
+"väärä tunnistuskieli."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid ""
+"that folder is where Paperback keeps scans in progress. Choose another "
+"folder."
+msgstr ""
+"Paperback käyttää tätä kansiota keskeneräisten skannausten tallentamiseen. "
+"Valitse toinen kansio."
+
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
 msgstr "Seuraavaa kappaletta ei ole."
@@ -429,6 +682,24 @@ msgstr "Avaa &URL-osoitteesta..."
 #. TRANSLATORS: Status-bar help text for the File > Open from URL menu item.
 msgid "Open documents from web links"
 msgstr "Avaa asiakirjoja URL-osoitteista"
+
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+#| msgid "&My Documents..."
+msgid "&Scan Document..."
+msgstr "Skannaa asiaki&rja..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "Skannaa sivuja skannerilla ja avaa ne luettaviksi"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+#| msgid "Save &image as..."
+msgid "Sa&ve Scan As..."
+msgstr "Tallenna skannaus &nimellä..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "Säilytä skannattu asiakirja tallentamalla se"
 
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
@@ -909,6 +1180,7 @@ msgid "Missing"
 msgstr "Ei löydy"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Avaa"
 
@@ -1468,7 +1740,7 @@ msgstr "Tekstistä puheeksi"
 
 #. TRANSLATORS: Label of the list of speech engines, such as OneCore or SAPI 5, on the Audio tab of Settings
 msgid "&Engine:"
-msgstr "&Moottori:"
+msgstr "Puhe&moottori:"
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
 #. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
@@ -1730,7 +2002,6 @@ msgid "Sign in to Scribe in your browser, then come back to Paperback."
 msgstr "Kirjaudu Scribeen selaimessa ja palaa sitten Paperbackiin."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
-#| msgid "&Cancel"
 msgid "&Cancel Sign-In"
 msgstr "&Keskeytä kirjautuminen"
 
@@ -1740,7 +2011,6 @@ msgstr "Voit nyt sulkea tämän sivun ja palata Paperbackiin."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
-#| msgid "Sleep timer cancelled."
 msgid "Sign-in cancelled."
 msgstr "Kirjautuminen keskeytetty."
 
@@ -1760,7 +2030,6 @@ msgid "Paperback couldn't save your Scribe conversion settings: %s"
 msgstr "Paperback ei voinut tallentaa Scribe-palvelun muunnosasetuksia: %s"
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
-#| msgid "Line out of range."
 msgid "You've signed out of Scribe."
 msgstr "Olet kirjautunut ulos Scribe-palvelusta."
 
@@ -1911,8 +2180,175 @@ msgstr "Scribe"
 msgid "Advanced"
 msgstr "Lisäasetukset"
 
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+#| msgid "Open Document"
+msgid "Scan Document"
+msgstr "Asiakirjan skannaus"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "Sk&anneri:"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s (ei vastaa)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+#| msgid "Source:"
+msgid "So&urce:"
+msgstr "&Lähde:"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "Skannaust&ila:"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "Harmaasävy"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "Väri"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+#| msgid "&Restore"
+msgid "&Resolution:"
+msgstr "T&arkkuus:"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%d pistettä tuumalla"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "O&hita tyhjät arkit"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "&Etsi muita skannereita..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "&Skannaa"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#| msgid "Warning"
+msgid "Scanning"
+msgstr "Skannataan"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "Skannaa &lisää"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+#| msgid "Next Page"
+msgid "Scan &Next Page"
+msgstr "Skannaa &seuraava sivu"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "Skannaa &uudelleen"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "&Ohita"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "Lo&peta"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+#| msgid "Done"
+msgid "&Done"
+msgstr "V&almis"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#| msgid "Save image"
+msgid "Save Scan"
+msgstr "Skannauksen tallennus"
+
+msgid ""
+"%s hasn't been saved. Save it before closing? If you don't, the scan is "
+"deleted."
+msgstr ""
+"Asiakirjaa %s ei ole tallennettu. Haluatko tallentaa sen ennen sulkemista? "
+"Jos et tallenna sitä, skannaus poistetaan."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+#| msgid "&Locate..."
+msgid "&Save..."
+msgstr "Ta&llenna..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+#| msgid "&Donate"
+msgid "&Don't Save"
+msgstr "&Älä tallenna"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+#| msgid "Save image as"
+msgid "Save Scan As"
+msgstr "Skannauksen tallennus nimellä"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Sarjakuvapaketit (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "Tiedosto %s on jo olemassa. Korvataanko se?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "Tallentamattomat skannaukset"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] ""
+"Paperback löysi edelliseltä käyttökerralta %d tallentamattoman skannauksen."
+msgstr[1] ""
+"Paperback löysi edelliseltä käyttökerralta %d tallentamatonta skannausta."
+
+msgid ""
+"%d of them was cut short when Paperback closed unexpectedly, and its "
+"complete pages have been recovered."
+msgid_plural ""
+"%d of them were cut short when Paperback closed unexpectedly, and their "
+"complete pages have been recovered."
+msgstr[0] ""
+"Niistä %d jäi kesken Paperbackin odottamattoman sulkeutumisen vuoksi, mutta "
+"sen kokonaan skannatut sivut on palautettu."
+msgstr[1] ""
+"Niistä %d jäi kesken Paperbackin odottamattoman sulkeutumisen vuoksi, mutta "
+"niiden kokonaan skannatut sivut on palautettu."
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural ""
+"%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "Niistä %d ei avautunut. Se säilytetään ennallaan."
+msgstr[1] "Niistä %d ei avautunut. Ne säilytetään ennallaan."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr ""
+"Haluatko avata ne nyt? Jos valitset Säilytä toistaiseksi, sama kysymys "
+"esitetään uudelleen seuraavalla käynnistyskerralla."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+#| msgid "&Delete"
+msgid "&Delete..."
+msgstr "&Poista..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "&Säilytä toistaiseksi"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "Poistetaanko %d tallentamaton skannaus? Poistoa ei voi perua."
+msgstr[1] "Poistetaanko %d tallentamatonta skannausta? Poistoa ei voi perua."
+
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
-#| msgid "Recent Documents"
 msgid "My Scribe Documents"
 msgstr "Omat Scribe-asiakirjat"
 
@@ -1921,7 +2357,6 @@ msgid "You have no documents in Scribe yet."
 msgstr "Scribe-tililläsi ei ole vielä asiakirjoja."
 
 #. TRANSLATORS: Label of the list of documents in the reader's Scribe account
-#| msgid "Documents"
 msgid "&Documents:"
 msgstr "&Asiakirjat:"
 
@@ -1932,13 +2367,6 @@ msgstr "Nimi"
 #. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
 msgid "Added"
 msgstr "Lisätty"
-
-#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
-#| msgid "&End page:"
-msgid "%d page"
-msgid_plural "%d pages"
-msgstr[0] "%d sivu"
-msgstr[1] "%d sivua"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 msgid "Move to &Trash"
@@ -2049,6 +2477,11 @@ msgstr "Asiakirjatietojen tuonti"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Salasana tarvitaan."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#| msgid "The report couldn't be saved: %s"
+msgid "The scan could not be saved: %s"
+msgstr "Skannausta ei voitu tallentaa: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -2705,12 +3138,10 @@ msgid "Support Paperback development"
 msgstr "Tue Paperbackin kehitystä"
 
 #. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
-#| msgid "&Import Document Data..."
 msgid "&Convert Document..."
 msgstr "&Muunna asiakirja..."
 
 #. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
-#| msgid "Documents"
 msgid "&My Documents..."
 msgstr "&Omat asiakirjat..."
 
@@ -3109,6 +3540,36 @@ msgstr "Siirry &prosenttiin"
 msgid "Go to percent"
 msgstr "Siirry prosenttiin"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "Skannaus"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr ""
+"Tallenna skannaus nimellä -toiminto on tarkoitettu skannatuille "
+"asiakirjoille."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#| msgid "Save image as"
+msgid "Saved as %s."
+msgstr "Tallennettu nimellä %s."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr "Palautetaan keskeytyneitä skannauksia..."
+
+msgid ""
+"%s was cut short when Paperback closed; its complete pages have been "
+"recovered."
+msgstr ""
+"Skannaus %s jäi kesken Paperbackin sulkeutumisen vuoksi. Sen kokonaiset "
+"sivut on palautettu."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "Skannausta %s ei voitu avata. Se säilytetään ennallaan."
+
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 msgid "Convert with Scribe"
 msgstr "Muunna Scribe-palvelulla"
@@ -3122,11 +3583,9 @@ msgid "Convert %s with Scribe?"
 msgstr "Muunnetaanko %s Scribe-palvelulla?"
 
 #. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
-#| msgid "&Containers"
 msgid "&Convert"
 msgstr "&Muunna"
 
-#| msgid "Choose &Font..."
 msgid "C&hoose Another File..."
 msgstr "Va&litse toinen tiedosto..."
 
@@ -3172,12 +3631,10 @@ msgid "%s (Scribe)"
 msgstr "%s (Scribe)"
 
 #. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
-#| msgid "Downloading update..."
 msgid "Uploading to Scribe..."
 msgstr "Lähetetään Scribe-palveluun..."
 
 #. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
-#| msgid "Open from URL..."
 msgid "Opening from Scribe..."
 msgstr "Avataan Scribe-palvelusta..."
 
@@ -3193,7 +3650,6 @@ msgstr ""
 "Asiakirjan alku on jo luettavissa. Lisää sivuja tulee luettavaksi sitä mukaa "
 "kuin niiden muunnos valmistuu."
 
-#| msgid "This document has no table of contents."
 msgid "This document needs a password to convert."
 msgstr "Tämän asiakirjan muuntamiseen tarvitaan salasana."
 
@@ -3223,7 +3679,6 @@ msgstr ""
 "Kirjaudu uudelleen Scribe-palveluun Asetukset-ikkunan Scribe-välilehdellä."
 
 #. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
-#| msgid "Could not load the document source."
 msgid "Scribe couldn't convert the document."
 msgstr "Scribe-palvelu ei voinut muuntaa asiakirjaa."
 
@@ -3289,6 +3744,16 @@ msgstr "Avaa..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "Avaa URL-osoitteesta..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "&My Documents..."
+msgid "Scan Document..."
+msgstr "Skannaa asiakirja..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "Save &image as..."
+msgid "Save Scan As..."
+msgstr "Tallenna skannaus nimellä..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"

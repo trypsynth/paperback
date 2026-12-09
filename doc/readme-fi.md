@@ -13,7 +13,7 @@ Paperback toimii Windows 10:ssä ja 11:ssä, kaikissa uusissa ARM-pohjaisissa ma
 * Toimii täysin itsenäisesti ilman kolmannen osapuolen ohjelmistojen asentamista.
 * Toimii erittäin nopeasti myös vanhalla laitteistolla.
 * Yksinkertainen välilehtikäyttöliittymä, jonka avulla voit avata rajattoman määrän asiakirjoja.
-* Tallentaa tarkan lukukohdan jokaisessa avaamassasi asiakirjassa.
+* Tallentaa avaamiesi asiakirjojen tarkan lukukohdan.
 * Muistaa valinnaisesti, mitkä asiakirjat olivat avoinna ohjelmaa suljettaessa, ja avaa ne seuraavalla käynnistyskerralla.
 * Ruudunlukijoista tuttu verkkoselaustilaa muistuttava navigointitoiminto, jonka avulla voit liikkua asiakirjoissa nopeasti ja vaivattomasti.
 * Tehokas tekstin etsimisen valintaikkuna, joka tukee hakuhistoriaa ja säännöllisiä lausekkeita.
@@ -21,10 +21,12 @@ Paperback toimii Windows 10:ssä ja 11:ssä, kaikissa uusissa ARM-pohjaisissa ma
 * Tukee erittäin kattavasti yleisiä tiedostomuotoja.
 * Toistaa äänikirjoja ja tukee niiden toistonopeuden muuttamista  sekä tarkan kohdan muistavia kirjanmerkkejä.
 * Mahdollistaa skannattujen PDF-asiakirjojen lukemisen Windowsin ja macOSin tekstintunnistuksen tai Linuxissa Tesseractin avulla.
+* Skannaa paperisia asiakirjoja skannerin lasilta tai arkinsyöttölaitteesta, ilmoittaa jokaisesta vaiheesta ja mahdollistaa asiakirjojen sisällön lukemisen tekstintunnistuksen avulla.
 * Kirjanmerkit ja muistiinpanot lukukohdan merkitsemistä ja siihen palaamista varten.
 * Kaikkia pikanäppäimiä on mahdollista muokata.
 * Avaa asiakirjoja suoraan HTTP- ja HTTPS-osoitteista. Ne ladataan uudelleen jokaisella avauskerralla tai `F5`-näppäimen painalluksella, mutta lukukohta ja kirjanmerkit säilyvät. Kun aiemmin avoinna olleet asiakirjat palautetaan, URL-osoitteista avatut asiakirjat ladataan uudelleen, jos niiden koko on enintään 2 Mt.
 * Mukana tulee `pb`-komentorivityökalu, joka muuntaa minkä tahansa tuetun asiakirjan HTML-, Markdown- tai tekstimuotoon. Se käsittelee kerralla useita asiakirjoja, tulkitsee `*.pdf`-tyyppiset jokerimerkit myös Windowsissa ja tallentaa muunnetut asiakirjat määritettyyn kansioon omiksi tiedostoikseen. Useiden asiakirjojen samanaikainen muuntaminen on myös mahdollista (muunnosten määrä valitaan `--jobs`-valitsimella). Lisäksi se pystyy lukemaan käsiteltävien asiakirjojen luettelon `--files-from`-valitsimella määritetystä tiedostosta tai vakiosyötteestä. Asiakirjoja voi muuntaa myös suoraan HTTP- ja HTTPS-osoitteista.
+* Muuntaa asiakirjoja Windowsissa ja macOSissa Pneuma Solutionsin Scribe for Documents -saavutettavuuspalvelun avulla ja lukee sisältöä sitä mukaa kuin sitä muunnetaan.
 
 ## Ruudunlukijoiden yhteensopivuus
 
@@ -77,6 +79,59 @@ Paperback tukee seuraavia tiedostomuotoja:
 * XPS- ja OpenXPS-asiakirjat (`.xps`, `.oxps`)
 * Teksti- ja lokitiedostot (`.txt`, `.log`)
 
+## Asiakirjojen skannaaminen
+
+Tiedosto > Skannaa asiakirja -toiminnolla voit skannata paperiasiakirjoja ja avata ne Paperbackissa lukemista, tekstin etsimistä ja eri tiedostomuotoihin vientiä varten. Skannaamiseen käytetään Windowsissa Windows Image Acquisitionia, macOSissa Image Capturea ja Linuxissa SANEa. Myös verkkoskannerit toimivat Paperbackissa ilman lisäajureita, jos käyttöjärjestelmän oma skannaussovellus tunnistaa ne. Jokaisesta vaiheesta ilmoitetaan avaamatta skannerin omaa skannausikkunaa.
+
+### Skannerin valitseminen
+
+Paperback etsii ensimmäisellä kerralla käytettävissä olevat skannerit ja näyttää niiden luettelon. Haku voi kestää muutaman sekunnin. Seuraavilla kerroilla Paperback käyttää viimeksi käytettyä skanneria, joten skannauksen aloittamiseen riittää Skannaa asiakirja -valikkokomennon valitseminen ja Enter-näppäimen painaminen. Jos haluat käyttää toista skanneria, valitse Asiakirjan skannaus -valintaikkunasta Etsi muita skannereita.
+
+Asiakirjan skannaus -valintaikkunassa voit määrittää seuraavat asetukset:
+
+* Lähde: Tasoskanneri, Yksipuolinen arkinsyöttölaite tai Kaksipuolinen arkinsyöttölaite. Luettelossa näkyvät vain skannerisi tukemat vaihtoehdot.
+* Skannaustila: Harmaasävy (oletus) tai Väri. Tekstintunnistus toimii yhtä hyvin molemmilla vaihtoehdoilla, mutta harmaasävyskannausten tiedostokoko on vain kolmasosa värillisten vastaavasta.
+* Tarkkuus: Oletusarvoisesti 300 pistettä tuumalla, joka on paras tarkkuus tekstintunnistukseen. Skannerien tukemat tarkkuudet vaihtelevat, ja Paperback ilmoittaa, jos valitsemasi tarkkuus ei ole käytettävissä.
+* Ohita tyhjät arkit: Asetus koskee arkinsyöttölaitetta ja on oletusarvoisesti poissa käytöstä. Voit ottaa sen käyttöön tarvittaessa. Lisätietoja on jäljempänä.
+
+Paperback tallentaa nämä asetukset skannerikohtaisesti.
+
+### Skannerin lasilta skannaaminen
+
+Aseta sivu skannerin lasille tekstipuoli alaspäin ja valitse Skannaa. Paperback skannaa sivun, tunnistaa sen tekstin ja avaa asiakirjan. Sovellus ilmoittaa sivun numeron ja tunnistettujen sanojen määrän, esimerkiksi ”Sivu 1: 245 sanaa”. Kiinan, japanin ja thain kaltaisissa kielissä, joissa sanoja ei eroteta välilyönneillä, ilmoitetaan merkkien määrä. Voit jatkaa skannaamista asettamalla seuraavan sivun lasille ja painamalla Enter-näppäintä tai lopettaa painamalla Esc-näppäintä. Lopuksi avautuu asiakirjan ensimmäinen sivu.
+
+### Arkinsyöttölaitteella skannaaminen
+
+Aseta skannattavat sivut arkinsyöttölaitteeseen ja valitse Skannaa. Paperback skannaa ne kaikki ja ilmoittaa ensimmäisestä sivusta, kun sen tekstiä käsitellään. Tämän jälkeen sovellus ilmoittaa muutaman sekunnin välein skannattujen sivujen määrän, jotta puhutut ilmoitukset pysyvät syöttölaitteen tahdissa. Kaikki sivujen skannaukset säilytetään. Jos sivulta ei tunnisteta tekstiä, sovellus ilmoittaa sen vaikuttavan tyhjältä, sillä sivu saattaa olla väärin päin. Kun syöttölaite on tyhjä, Paperback ilmoittaa skannattujen sivujen määrän ja kertoo sen jälkeen yksittäisiä sivuja koskevista havainnoista, kuten niiden kääntämisestä, tyhjiltä vaikuttavista sivuista tai niiden virheellisestä asettelusta. Jos haluat skannata lisää sivuja samaan asiakirjaan, aseta ne syöttölaitteeseen ja paina Enter-näppäintä. Lopeta painamalla Esc-näppäintä. Jos painat Esc-näppäintä syöttölaitteen vielä skannatessa, Paperback pyytää vahvistamaan skannauksen lopettamisen.
+
+Kaksipuolinen arkinsyöttölaite -vaihtoehtoa käytettäessä arkkien molemmat puolet skannataan ja säilytetään asiakirjassa.
+
+Jos otat Ohita tyhjät sivut -asetuksen käyttöön, Paperback jättää tyhjät sivut eli niiden tyhjät puolet pois asiakirjasta. Kun skannaat vain yksipuolisesti tulostettuja sivuja kaksipuolisesti, asiakirjaan jäävät vain tulostetut sivut riippumatta siitä, kummin päin ne ovat syöttölaitteessa. Sivu tulkitaan tyhjäksi, jos sillä ei ole lainkaan mustetta tai jos paperin toiselta puolelta näkyy vain läpi kuultavaa tekstiä. Jos sivulla on sisältöä, jota tekstintunnistus ei pysty tulkitsemaan, sivu säilytetään ja Paperback ilmoittaa tällöin, ettei tekstiä löydy. Tällaista sisältöä voivat olla esimerkiksi valokuva, käsinkirjoitettu teksti, numeroita sisältävä taulukko tai teksti, jonka kieltä ei ole valittu tekstintunnistuksen käyttöön. Asetus on oletusarvoisesti poissa käytöstä, koska esimerkiksi pelkän haalean allekirjoituksen sisältävä sivu saatetaan tulkita tyhjäksi. Kun asetus on käytössä, Paperback ilmoittaa skannauksen lopuksi yhteenvedon, esimerkiksi ”5 arkkia, 7 sivua, 3 tyhjää puolta jätettiin pois”. Jos usealla peräkkäisellä sivulla on mustetta mutta ei luettavaa tekstiä, Paperback ilmoittaa, ettei tekstintunnistukseen valittu kieli ehkä ole sama kuin asiakirjan kieli.
+
+Asiakirja avautuu, kun ensimmäinen sivu on käsitelty. Muut sivut ilmestyvät asiakirjaan sitä mukaa kuin niiden käsittely valmistuu, joten voit lukea jo valmistuneita sivuja muiden sivujen skannauksen jatkuessa. Asiakirjan sisältö päivittyy noin sekunnin välein skannausikkunan ollessa avoinna. Kun suljet sen, vielä käsittelyssä olevat sivut lisätään asiakirjaan vasta niiden valmistuttua. Näin kohdistimen kohdalla oleva teksti pysyy muuttumattomana. Paperback ilmoittaa samalla asiakirjan lopullisen sivumäärän. Skannattua asiakirjaa ei voi tallentaa eikä sulkea ennen käsittelyn valmistumista. Jos yrität sulkea Paperbackin, ohjelma pyytää vahvistusta, koska muutoin viimeiset sivut menetettäisiin.
+
+Jos sivun tallentaminen ei onnistu esimerkiksi levytilan loppumisen vuoksi, Paperback keskeyttää skannauksen ja ilmoittaa siitä. Siihen mennessä skannatut sivut säilyvät.
+
+### Kun sivu edellyttää tarkistamista
+
+Paperback ilmoittaa selkeästi, jos skannatussa sivussa näyttää olevan jotain vialla:
+
+* Jos sivu on ylösalaisin tai vinossa, Paperback kääntää sen automaattisesti oikein päin ja ilmoittaa siitä lyhyesti esimerkiksi näin: ”Sivu 3 oli ylösalaisin. Se käännettiin oikein päin.” Sinun ei tarvitse tehdä mitään.
+* Tyhjä sivu tarkoittaa yleensä sitä, että se on asetettu skanneriin väärin päin. Lasilta skannattaessa Paperback keskeyttää skannauksen ja pyytää joko kääntämään sivun oikein päin ja valitsemaan Skannaa uudelleen tai jättämään sivun pois valitsemalla Ohita. Arkinsyöttölaitteella skannattaessa tyhjältä näyttävä sivu säilytetään, ja Paperback ilmoittaa siitä. Jos Ohita tyhjät sivut -asetus on käytössä, sivu jätetään kuitenkin pois ja lasketaan mukaan ohitettujen tyhjien puolten määrään.
+* Jos sivulla on hyvin vähän tekstiä tai teksti ulottuu skannatun alueen reunaan, sivu ei ehkä ollut oikein paikallaan skannattaessa. Paperback ilmoittaa tästä mutta ei keskeytä skannausta. Lasilta skannattaessa Skannaa uudelleen -painike tulee näkyviin Skannaa seuraava sivu -painikkeen viereen. Suorista sivu lasilla ja valitse Skannaa uudelleen, jolloin uusi skannaus korvaa aiemman. Voit myös jatkaa skannausta seuraavalta sivulta painamalla Enter-näppäintä. Arkinsyöttölaitteella skannattaessa Paperback ilmoittaa, mitä sivua havainto koskee.
+
+### Skannatun asiakirjan tallentaminen
+
+Uusi skannaus säilytetään aluksi tallentamattomana Paperbackin asetuskansion `scans`-alikansiossa. Jos haluat tallentaa asiakirjan, valitse Tiedosto > Tallenna skannaus nimellä ja määritä tallennuspaikka. Asiakirja tallennetaan skannattujen sivujen kuvista koostuvaksi sarjakuvapaketiksi (`.cbz`), jonka voi avata Paperbackilla ja muilla sarjakuvien lukuohjelmilla. Paperback tallentaa tunnistetun tekstin pakettiin kunkin kuvan yhteyteen, joten tekstintunnistusta ei tarvitse tehdä uudelleen, vaikka tiedosto avattaisiin toisella tietokoneella. Muut sarjakuvien lukuohjelmat jättävät tunnistetun tekstin huomiotta. Tallennuksen jälkeen Paperbackissa on avoinna asiakirjan tallennettu kopio.
+
+Kun suljet tallentamattoman skannauksen, Paperback kysyy, haluatko tallentaa sen ensin. Jos valitset Älä tallenna, skannaus poistetaan.
+
+Paperback ei koskaan poista skannausta, ellet itse valitse sen poistamista. Kun suljet Paperbackin ja skannaus on edelleen avoinna, se avataan seuraavalla käynnistyskerralla uudelleen, jos asiakirjojen automaattinen uudelleenavaaminen on käytössä. Jos toiminto ei ole käytössä tai skannausta ei avattu uudelleen, Paperback ilmoittaa käynnistyessään edelliseltä käyttökerralta löytyneiden tallentamattomien skannausten määrän ja tarjoaa mahdollisuuden niiden avaamiseen. Valittavissa ovat Avaa, Poista ja Säilytä toistaiseksi. Poista-valinta edellyttää vahvistusta. Säilytä toistaiseksi -vaihtoehdolla Paperback kysyy skannauksesta uudelleen seuraavalla käynnistyskerralla. Jos Paperback sulkeutui odottamattomasti sivua lisättäessä, skannaus korjataan seuraavan käynnistyksen yhteydessä. Valmiit sivut säilytetään, mistä sovellus myös ilmoittaa.
+
+Jos haluat tallentaa pelkän tekstin, valitse Tiedosto > Vie > Tekstimuotoon tai Markdown-muotoon. Jos haluat tehdä sivulle tekstintunnistuksen uudelleen, valitse Tunnista nykyisen sivun teksti (`Ctrl+Vaihto+R`).
+
+Linuxissa skannaaminen edellyttää SANEa. Asenna paketinhallinnan avulla `sane-utils`-paketti ja verkkoskannereita varten myös `sane-airscan`-paketti. Jos SANEa ei ole asennettu, Paperback ilmoittaa siitä.
+
 ## Pikanäppäimet
 
 Paperback on suunniteltu ensisijaisesti näppäimistöllä käytettäväksi. Alla on luettelo kaikista pikanäppäimistä.
@@ -89,6 +144,7 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 
 * `Ctrl+O`: Avaa asiakirja.
 * `Ctrl+L` (macOSissa `Cmd+Option+O`): Avaa asiakirjan URL-osoitteesta.
+* Skannaa asiakirja- ja Tallenna skannaus nimellä -toiminnoilla ei ole omia pikanäppäimiä. Voit määrittää ne itse kohdasta Työkalut > Muokkaa pikanäppäimiä.
 * `Ctrl+F4` (macOSissa `Cmd+W`): Sulje nykyinen asiakirja.
 * `Ctrl+Vaihto+F4` (macOSissa `Cmd+Vaihto+W`): Sulje kaikki avoimet asiakirjat.
 * `Ctrl+Vaihto+T`: Avaa viimeksi suljetun asiakirjan uudelleen.
@@ -122,7 +178,7 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Ctrl+T`: Näytä sisällysluettelo.
 * `F7`: Näytä elementtilista.
 * `Ctrl+G` (macOSissa `Cmd+L`): Siirry riville.
-§* `Ctrl+Vaihto+G` (macOSissa `Cmd+Vaihto+L`): Siirry prosenttiin.
+* `Ctrl+Vaihto+G` (macOSissa `Cmd+Vaihto+L`): Siirry prosenttiin.
 * `Ctrl+P`: Siirry sivulle (jos asiakirja tukee sitä).
 * `=`: Ilmoita asiakirjan sivunumero ja lukukohta prosentteina (esim. ”15 %, sivu 30”). Sivunumeroita ei ilmoiteta, jos asiakirjassa ei niitä ole. Äänikirjoissa ilmoitetaan lisäksi nykyinen toistokohta ja kirjan kokonaiskesto, esimerkiksi ”15 %, 1:02:03 / 10:30:00”.
 * `Alt+Vasen nuoli` (macOSissa `Cmd+[`): Siirry taaksepäin navigointihistoriassa.
@@ -210,6 +266,17 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Enter` muun kuin linkkinä toimivan kuvan kohdalla: Näyttää kuvasta tunnistetun tekstin Esc-näppäimellä suljettavassa näkymässä. Kuvaan tai asiakirjan tekstiin ei tehdä muutoksia.
 * `Vaihto+F10` tai sovellusnäppäin asiakirjan tekstissä: Avaa pikavalikko. PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2- ja sarjakuvakirjoissa on lisäksi mahdollista tallentaa kohdistimen kohdalla oleva kuva tiedostoksi sekä Windowsissa ja macOSissa lukea sen teksti, mikä mahdollistaa myös linkkinä toimivan kuvan sisällön lukemisen.
 
+## Asiakirjojen muuntaminen Scribe for Documents -palvelulla
+
+Scribe for Documents on Pneuma Solutionsin verkkopalvelu, joka tekee asiakirjoista saavutettavia tunnistamalla skannattujen sivujen tekstin ja kuvailemalla kuvia. Paperback voi lähettää Windowsissa ja macOSissa asiakirjan Scribe-palveluun ja lukea sen palauttaman sisällön. Palvelun käyttö edellyttää Scribe-tiliä. Asiakirjan jokainen sivu vähentää Scribe-muunnoskiintiötäsi yhden sivun verran.
+
+* **Kirjautuminen:** Asetusikkunan Scribe-välilehdellä oleva Kirjaudu sisään -painike avaa selaimen. Kirjaudu Scribe-palveluun selaimessa ja palaa sitten Paperbackiin. Tämän jälkeen välilehdellä näkyvät tilisi tiedot ja jäljellä olevien Scribe-sivujen määrä. Tilin hallinta -painike avaa tilisi Scribe-palvelun verkkosivustolla. Paperback tallentaa kirjautumistiedot Windowsissa Tunnistetietojen hallintaan ja macOSissa avainnippuun. Kirjaudu ulos -toiminto poistaa tallennetut kirjautumistiedot.
+* **Muunnosten oletusasetukset:** Scribe-välilehdellä voit määrittää myös Scribe-tilisi uusien muunnosten oletusasetukset, joita ovat esimerkiksi kieli ja murre, puheääni, sen sukupuoli ja puhenopeus sekä pistetaulukko ja rivillä olevien pistesolujen määrä. Nämä asetukset ovat yhteisiä Scribe-palvelun verkkosivustolle ja sovelluksille. Muutokset tallennetaan valitsemalla OK.
+* **Palvelut > Scribe > Muunna asiakirja** muuntaa avoinna olevan asiakirjan tai jonkin muun valitsemasi asiakirjan. Paperback ilmoittaa ennen muunnoksen aloittamista, montako Scribe-sivua muunnokseen kuluu ja montako niitä on jäljellä. Jos muunnoskiintiösi ei riitä, Scribe-palvelu muuntaa asiakirjasta maksutta vain muutaman ensimmäisen sivun. Muunnetut sivut tulevat näkyviin sitä mukaa kuin Scribe-palvelu lähettää niitä, joten voit aloittaa lukemisen jo ennen muunnoksen valmistumista. Avoinna olevan asiakirjan muunnos näytetään kyseisen asiakirjan välilehdellä.
+* **Palvelut > Scribe > Omat asiakirjat** näyttää Scribe-tilisi asiakirjat. Voit avata asiakirjan uudelleen tai siirtää sen roskakoriin. Scribe-palvelu poistaa roskakoriin siirretyn asiakirjan pysyvästi seitsemän päivän kuluttua.
+
+Muunnettu asiakirja tallennetaan Scribe-tilillesi, eikä Paperback säilytä siitä omaa kopiota.
+
 ## iOS ja Android
 
 iOS- ja Android-sovellukset käyttävät samaa lukumoottoria kuin työpöytäversio, joten ne avaavat samoja tiedostomuotoja ja muistavat lukukohdan samalla tavalla. Ne on suunniteltu käytettäviksi iOSin VoiceOver- ja Androidin TalkBack-ruudunlukijan kanssa.
@@ -263,6 +330,7 @@ Muut toiminnot löytyvät Lisää vaihtoehtoja -valikosta. Osa niistä toimii so
 * **Etsi:** kirjoita etsittävä teksti tai valitse hakuhistoriasta aiempi haku ja valitse, otetaanko kirjainkoko huomioon, etsitäänkö vain kokonaisia sanoja vai käytetäänkö säännöllistä lauseketta. Etsi edellinen- ja Etsi seuraava -painikkeet siirtävät hakutuloksen kohdalle samalla kun sen sijainti ilmoitetaan. Etsi-ikkuna pysyy avoinna haun jatkamista varten. Tekstistä puheeksi -lukutilassa Etsi-toiminto näkyy myös lukupalkissa navigoinnin tarkkuuden yksikkönä, joten hakutuloksia voi selata myös sitä kautta. **Keskeytä lukeminen hakutuloksen sisältävän kappaleen jälkeen** -asetus on oletusarvoisesti käytössä Tekstistä puheeksi -asetuksissa. Kun asetus on käytössä, lukeminen keskeytetään hakutuloksen sisältävän kappaleen jälkeen. Poista asetus käytöstä, jos haluat lukemisen jatkuvan hakutuloksen kohdalta samalla, kun lukupalkin Edellinen- ja Seuraava-painikkeilla voi edelleen siirtyä hakutulosten välillä.
 * **Siirry:** siirry asiakirjassa haluamallesi riville, sivulle tai tiettyyn prosenttikohtaan. Valitse haluamasi siirtymätapa Tila-valitsimella.
 * **Viimeksi avatut:** näyttää kaikki avaamasi asiakirjat ja ilmoittaa kunkin kohdalla, onko se parhaillaan avoinna, suljettu tai jos sen tiedostoa ei löydy. Asiakirjoille on kaksi ruudunlukijan toimintoa: ”Poista” poistaa asiakirjan luettelosta ja ”Etsi”-toiminnolla voit etsiä asiakirjan tiedoston, jos se on siirretty toiseen hakemistoon. ”Tyhjennä viimeksi avattujen luettelo” tyhjentää luettelon poistamatta varsinaisia asiakirjoja.
+* **Sulje kaikki:** sulkee kaikki avoimet asiakirjat.
 * **Sanamäärä:** näyttää asiakirjan sanojen määrän.
 * **Asiakirjan tiedot:** näyttää asiakirjan otsikon, tekijän, tiedostonimen, luetun osuuden sekä sanojen, rivien ja merkkien määrän. Äänikirjoissa näytetään myös tiedostojen määrä sekä mahdollisuuksien mukaan niiden kokonais- ja keskimääräinen kesto.
 * **Vie:** tallentaa asiakirjan teksti-, HTML- tai Markdown-muodossa.
@@ -337,6 +405,10 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 
 #### Lisätty
 
++##### Scanning
++* File > Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system's own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search and export.
++* Rescan replaces a page that came out badly, blank sides can be left out of two-sided scans, and Save Scan As keeps the scan, with its text, where you choose. A scan cut short by a crash is recovered up to its last complete page.
++
 ##### Tekstistä puheeksi
 * Minkä tahansa asiakirjan voi luettaa tekstistä puheeksi -toiminnolla Windowsissa OneCore- tai SAPI 5 -puheäänillä ja macOSissa järjestelmän omilla puheäänillä. `Ctrl+Välilyönti` aloittaa ja keskeyttää lukemisen, kelausnäppäimillä voi siirtyä kappaleiden välillä, ja nopeuden sekä äänenvoimakkuuden säätönäppäimet toimivat samoin kuin äänikirjoissa.
 * Valitse puheääni, puhenopeus, äänenkorkeus ja kappaleiden välinen tauko Asetusten Ääni-välilehdellä. Voit kokeilla asetuksia Toista näyte -painikkeella ja määrittää yksittäiselle kirjalle oman puheäänen.
@@ -349,6 +421,11 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * National Library Service -palvelun BARD-pistekirjat avataan kaikkine niteineen yhtenä kirjana joko ZIP-paketista tai sen purkamisen jälkeen `.bopf`-tiedostosta. Pistekirjoitus muunnetaan tavalliseksi tekstiksi paketissa määritetyn pistetaulukon avulla.
 * Asetusten Asiakirjat-välilehdellä voi määrittää, että pistekirjat säilytetään Unicode-pistekirjoituksena pistenäytöllä lukemista varten. Tällöin ruudunlukija näyttää alkuperäisen pistekirjoituksen sen sijaan, että tavallinen teksti muunnettaisiin uudelleen pistekirjoitukseksi. Komentokehotteessa annettava `pb --keep-braille` -komento toimii samoin.
 * Myös eri maiden pistekirjoituksen ASCII-koodauksilla tallennetut tiedostot tunnistetaan. Tällaisia koodauksia käytetään esimerkiksi Norjassa, Tanskassa, Ranskassa, Espanjassa, Slovakiassa, Tšekissä ja Unkarissa.
+
+##### Asiakirjojen muuntaminen Scribe for Documents -palvelulla
+* Voit muuntaa asiakirjoja Windowsissa ja macOSissa Pneuma Solutionsin Scribe for Documents -palvelulla valitsemalla Palvelut > Scribe > Muunna asiakirja. Sivut tulevat luettaviksi sitä mukaa kuin niiden muunnos valmistuu. Avoinna olevan asiakirjan muunnos näytetään kyseisen asiakirjan välilehdellä.
+* Kirjaudu Scribe-palveluun asetusikkunan Scribe-välilehdellä. Samalla välilehdellä voit myös tarkistaa jäljellä olevien Scribe-sivujen määrän ja määrittää tilisi uusien muunnosten oletusasetukset.
+* Palvelut > Scribe > Omat asiakirjat -toiminnolla voit avata uudelleen aiemmin muuntamiasi asiakirjoja tai siirtää niitä roskakoriin.
 
 ##### Uudet tiedostomuodot
 * XPS- ja OpenXPS-asiakirjat.
@@ -379,9 +456,10 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 ##### iOS ja Android
 * Siirry-toiminnossa on äänikirjoille tarkoitettu Aika-tila, jonka voi avata iPadin näppäimistöllä painamalla `Cmd+J`. Toistonäkymässä näytetään nykyinen toistokohta ja kirjan kokonaiskesto.
 * Navigointitarkkuuden valinta tallennetaan kirjakohtaisesti.
+* Lisää vaihtoehtoja -valikon Sulje kaikki -toiminto sulkee kaikki avoimet asiakirjat.
 * Lukunäkymän yläpalkissa on painike kirjanmerkkien ja muistiinpanojen käsittelyä varten. Muistiinpano lisätään tai kirjanmerkkiluettelo avataan painamalla kyseistä painiketta pitkään tai käyttämällä sen ruudunlukijatoimintoja. Kirjanmerkit ja muistiinpanot tallennetaan mobiili- ja työpöytäversioissa samalla tavalla, joten ne ovat helposti siirrettävissä versioiden välillä kopioimalla kirjojen `.paperback`-tiedostot. Myös työpöytäversion kirjanmerkkipikanäppäimet toimivat näppäimistöä käytettäessä.
 * Tekstistä puheeksi -lukupalkin alapuolella näkyvän edistymistiedon voi vaihtaa näyttämään luvun edistymistä napauttamalla sitä. Näytettäviä tietoja ovat luvun nimi, luettu osuus prosentteina ja jäljellä olevien sanojen määrä tai äänikirjan tapauksessa luvun aikatiedot.
-* PDF-asiakirjojen virheellisen lukemisjärjestyksen korjaamiseen tarkoitettu lukemisjärjestyksen asetus löytyy Asetukset-ikkunasta ja PDF- tai XPS-asiakirjoille tiedostokohtaisesti Lisää vaihtoehtoja -valikosta.
+* PDF-asiakirjojen virheellisen lukemisjärjestyksen korjaamiseen tarkoitettu lukemisjärjestyksen asetus löytyy Asetukset-ikkunasta ja PDF- sekä XPS-asiakirjoille tiedostokohtaisesti Lisää vaihtoehtoja -valikosta.
 * Android-version Asetukset-ikkunaan on lisätty käyttäjän sanasto, ja molemmat mobiiliversiot käsittelevät nyt sen sääntöjä täsmälleen samalla tavalla kuin työpöytäversio. iOSissa aiemmin tallennetut säännöt siirretään automaattisesti sovelluksen ensimmäisen käynnistyksen yhteydessä.
 
 ##### pb
@@ -392,12 +470,11 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Asetukset on ryhmitelty aihealueittain kuudelle eri välilehdelle.
 * PDF-asiakirjat, laajat CHM-muodossa olevat hakuteokset ja MOBI-kirjat avautuvat aiempaa nopeammin.
 * Windows-version asennusohjelmassa on aiempaa vähemmän valintoja. Paperback näkyy Avaa sovelluksessa -valikossa kaikkien tuettujen tiedostomuotojen kohdalla, ja oletussovellukseksi määrittämistä tarjotaan vain EPUB-kirjoille ja PDF-asiakirjoille. Käynnistä-valikon pikakuvake luodaan nyt oletusarvoisesti.
-* Windows-version asennusohjelma avautuu Windowsin näyttökielellä, jos Paperback tukee kyseistä kieltä. Muussa tapauksessa asennusohjelma pyytää valitsemaan käytettävän kielen.
+* Windows-version asennusohjelma avautuu Windowsin näyttökielellä, jos Paperback tukee sitä. Muussa tapauksessa asennusohjelma pyytää valitsemaan käytettävän kielen.
 
 #### Korjattu
 
 ##### Yleiset
-* Windowsin koodisivua käyttävien SAPI 5 -puhesyntetisaattoreiden merkistöongelma on korjattu. Esimerkiksi Mikropuhe lukee nyt ä- ja ö-kirjaimet oikein.
 * Välimerkkejä sisältävät pikanäppäimet toimivat kaikilla näppäimistöasetteluilla. Niiden toiminta perustuu näppäinten fyysisiin sijainteihin yhdysvaltalaisella näppäimistöllä.
 * Paperback ei enää lakkaa vastaamasta, kun Asetukset avataan `Vaihto`-näppäintä ja välimerkkiä käyttävällä pikanäppäimellä tai komentoriviltä avataan tiedosto, jota ei voida lukea. Jumiutumista ei enää tapahdu myöskään silloin, kun tekstintunnistuksen tulokset avautuvat, toisesta Paperbackin kopiosta lähetetty tiedosto avataan tai uniajastimen ilmoitus puhutaan valintaikkunan ollessa avoinna.
 * Erittäin monitasoiset HTML- ja XML-asiakirjarakenteet eivät enää aiheuta sovelluksen kaatumista.
@@ -408,6 +485,8 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Asiakirjan nimi ilmoitetaan heti sen avautuessa riippumatta siitä, sulkeutuuko valintaikkuna ensin.
 * Sisällysluettelossa ilmoitetaan luvun nimen lisäksi sen numero.
 * Lukukohta ei enää siirry macOSissa ja Linuxissa asiakirjan loppuun, jos se on liian suuri kerralla avattavaksi, eikä virheellistä sijaintia enää tallenneta lukukohdaksi.
+* Äänentoisto jatkuu macOSissa uudella oletusarvoisella äänilaitteella esimerkiksi kuulokkeita irrotettaessa, eikä Paperbackia tarvitse enää käynnistää uudelleen.
+* VoiceOver lukee macOSissa kunkin asetusryhmän ohjausobjektit ryhmän osana, ilmoittaa numerokenttien, kuten Lukunopeus-kentän, nimet niiden selitteiden mukaisesti eikä enää lue pudotusvalikon nimeä kahdesti.
 
 ##### Asiakirjat
 * Taulukoiden avulla asetellut sivut luetaan tavallisena tekstinä, jolloin Etsi-toiminto, `Enter`-näppäin ja otsikoiden käsittely toimivat niissä oikein.
