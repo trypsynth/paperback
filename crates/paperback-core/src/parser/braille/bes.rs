@@ -234,29 +234,42 @@ fn unboxed(content: &str) -> (String, bool) {
 	(if boxed { inner.to_string() } else { content.to_string() }, boxed)
 }
 
-/// A contents entry's leaders, three or more small tsu in a row, which no word has, read as one space.
+/// A contents entry's leaders, three or more small tsu in a row before its page number, read as one space. A run with words after it is an ellipsis, ⠂⠂⠂, and stays; a line of nothing else, a rule or a leader that wrapped, goes.
 fn without_leaders(content: &str) -> String {
+	let cells: Vec<char> = content.chars().collect();
 	let mut out = String::with_capacity(content.len());
-	let mut cells = content.chars().peekable();
-	while let Some(cell) = cells.next() {
-		if cell != LEADER {
-			out.push(cell);
-			continue;
-		}
-		let mut run = 1;
-		while cells.next_if_eq(&LEADER).is_some() {
-			run += 1;
-		}
+	let mut index = 0;
+	while index < cells.len() {
+		let cell = cells[index];
+		let run = cells[index..].iter().take_while(|&&cell| cell == LEADER).count();
 		if run < 3 {
-			out.extend(iter::repeat_n(LEADER, run));
+			out.extend(&cells[index..index + run.max(1)]);
+			index += run.max(1);
 			continue;
 		}
-		while cells.next_if_eq(&BLANK).is_some() {}
+		let after = &cells[index + run..];
+		let rest = &after[after.iter().take_while(|&&cell| cell == BLANK).count()..];
+		let alone = out.chars().all(|cell| cell == BLANK) && rest.is_empty();
+		if !alone && !is_page_number(rest) {
+			out.extend(iter::repeat_n(cell, run));
+			index += run;
+			continue;
+		}
 		if !out.ends_with(BLANK) {
 			out.push(BLANK);
 		}
+		index += run + (after.len() - rest.len());
 	}
 	out
+}
+
+/// A number sign and digits, and nothing after but blanks.
+fn is_page_number(cells: &[char]) -> bool {
+	let end = cells.iter().rposition(|&cell| cell != BLANK).map_or(0, |last| last + 1);
+	match &cells[..end] {
+		[NUMBER_SIGN, digits @ ..] => !digits.is_empty() && digits.iter().all(|&cell| is_digit_cell(cell)),
+		_ => false,
+	}
 }
 
 #[cfg(test)]
@@ -355,6 +368,10 @@ mod tests {
 		assert!(!is_frame("⠿⠛⠿"));
 		assert_eq!(without_leaders("⠥⠂⠨⠮⠒⠀⠂⠂⠂⠂⠂⠀⠼⠉"), "⠥⠂⠨⠮⠒⠀⠼⠉");
 		assert_eq!(without_leaders("⠥⠂⠕"), "⠥⠂⠕");
+		assert_eq!(without_leaders("⠀⠀⠀⠂⠂⠂⠂⠂⠂⠂⠂"), "⠀⠀⠀");
+		// an ellipsis inside speech, 「……ダッタノカ」, is text: dropping it would leave the opening 「 before a blank, which reads as closing
+		assert_eq!(without_leaders("⠤⠂⠂⠂⠀⠐⠕⠂⠕⠎⠡⠤"), "⠤⠂⠂⠂⠀⠐⠕⠂⠕⠎⠡⠤");
+		assert_eq!(without_leaders("⠊⠺⠚⠳⠃⠀⠂⠂⠂"), "⠊⠺⠚⠳⠃⠀⠂⠂⠂");
 	}
 
 	#[test]
