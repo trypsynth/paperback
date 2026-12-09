@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 10:21-0700\n"
-"PO-Revision-Date: 2026-12-09 21:54+0200\n"
+"PO-Revision-Date: 2026-12-10 00:07+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -172,7 +172,7 @@ msgstr "Määritä Paperback PDF-tiedostojen oletussovellukseksi"
 
 #. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
 msgid "Add Paperback's folder to PATH, for the pb command"
-msgstr "Lisää Paperbackin kansio PATH-ympäristömuuttujaan pb-komentoa varten"
+msgstr "Lisää Paperbackin kansio PATH-ympäristömuuttujaan"
 
 #. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
 msgid "Paperback Document"
@@ -239,7 +239,6 @@ msgid "Flatbed"
 msgstr "Skannerin lasi"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
-#| msgid "Document exported"
 msgid "Document feeder, one side"
 msgstr "Yksipuolinen arkinsyöttölaite"
 
@@ -248,20 +247,16 @@ msgid "Document feeder, both sides"
 msgstr "Kaksipuolinen arkinsyöttölaite"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
-#| msgid "No text found."
 msgid "Page %d: no text found."
 msgstr "Sivu %d: tekstiä ei löydy."
 
 #. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
-#| msgid "%d character copied."
-#| msgid_plural "%d characters copied."
 msgid "Page %d: %d character."
 msgid_plural "Page %d: %d characters."
 msgstr[0] "Sivu %d: %d merkki."
 msgstr[1] "Sivu %d: %d merkkiä."
 
 #. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
-#| msgid "Page %d: %s"
 msgid "Page %d: %d word."
 msgid_plural "Page %d: %d words."
 msgstr[0] "Sivu %d: %d sana."
@@ -324,8 +319,6 @@ msgstr ""
 "painamalla Esc."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
-#| msgid "%d page"
-#| msgid_plural "%d pages"
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
 msgstr[0] "%d sivu skannattu."
@@ -363,7 +356,6 @@ msgstr[0] "%d tyhjä puoli ohitettu"
 msgstr[1] "%d tyhjää puolta ohitettu"
 
 #. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
-#| msgid "{}, {}, modified {}{}"
 msgid "{}, {}, {}."
 msgstr "{}, {}, {}."
 
@@ -374,7 +366,6 @@ msgstr ""
 "Lopeta painamalla Esc."
 
 #. TRANSLATORS: Said when a scan starts
-#| msgid "Warning"
 msgid "Scanning."
 msgstr "Skannataan."
 
@@ -410,7 +401,6 @@ msgstr ""
 "utils-paketti ja verkkoskannereita varten sane-airscan-paketti."
 
 #. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
-#| msgid "No document open."
 msgid "Scanned document, %d page."
 msgid_plural "Scanned document, %d pages."
 msgstr[0] "Asiakirja skannattu, %d sivu."
@@ -443,7 +433,6 @@ msgid "Stop scanning? The pages scanned so far are kept."
 msgstr "Lopetetaanko skannaus? Tähän mennessä skannatut sivut säilyvät."
 
 #. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
-#| msgid "The report couldn't be saved: %s"
 msgid "Page %d could not be saved: %s."
 msgstr "Sivua %d ei voitu tallentaa: %s."
 
@@ -457,15 +446,12 @@ msgid "A scanned page could not be read and was left out."
 msgstr "Skannattua sivua ei voitu lukea. Se jätettiin pois."
 
 #. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
-#| msgid "%d page"
-#| msgid_plural "%d pages"
 msgid "%d page so far."
 msgid_plural "%d pages so far."
 msgstr[0] "%d sivu skannattu."
 msgstr[1] "%d sivua skannattu."
 
 #. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
-#| msgid "This page has no text."
 msgid "%d more page had a note."
 msgid_plural "%d more pages had a note."
 msgstr[0] "Lisäksi %d sivusta oli huomautettavaa."
@@ -684,7 +670,6 @@ msgid "Open documents from web links"
 msgstr "Avaa asiakirjoja URL-osoitteista"
 
 #. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
-#| msgid "&My Documents..."
 msgid "&Scan Document..."
 msgstr "Skannaa asiaki&rja..."
 
@@ -693,7 +678,6 @@ msgid "Scan pages from a scanner and read them"
 msgstr "Skannaa sivuja skannerilla ja avaa ne luettaviksi"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
-#| msgid "Save &image as..."
 msgid "Sa&ve Scan As..."
 msgstr "Tallenna skannaus &nimellä..."
 
@@ -2182,7 +2166,6 @@ msgstr "Lisäasetukset"
 
 #. TRANSLATORS: Title of the dialog that sets up a scan
 #. TRANSLATORS: Title of error and information messages from scanning
-#| msgid "Open Document"
 msgid "Scan Document"
 msgstr "Asiakirjan skannaus"
 
@@ -2195,7 +2178,6 @@ msgid "%s (not responding)"
 msgstr "%s (ei vastaa)"
 
 #. TRANSLATORS: Label for the choice of where the scanner takes the paper from
-#| msgid "Source:"
 msgid "So&urce:"
 msgstr "&Lähde:"
 
@@ -2212,7 +2194,6 @@ msgid "Color"
 msgstr "Väri"
 
 #. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
-#| msgid "&Restore"
 msgid "&Resolution:"
 msgstr "T&arkkuus:"
 
@@ -2233,7 +2214,6 @@ msgid "&Scan"
 msgstr "&Skannaa"
 
 #. TRANSLATORS: Title of the window that stays open while pages are scanned
-#| msgid "Warning"
 msgid "Scanning"
 msgstr "Skannataan"
 
@@ -2242,7 +2222,6 @@ msgid "Scan &More"
 msgstr "Skannaa &lisää"
 
 #. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
-#| msgid "Next Page"
 msgid "Scan &Next Page"
 msgstr "Skannaa &seuraava sivu"
 
@@ -2259,12 +2238,10 @@ msgid "S&top"
 msgstr "Lo&peta"
 
 #. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
-#| msgid "Done"
 msgid "&Done"
 msgstr "V&almis"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
-#| msgid "Save image"
 msgid "Save Scan"
 msgstr "Skannauksen tallennus"
 
@@ -2276,17 +2253,14 @@ msgstr ""
 "Jos et tallenna sitä, skannaus poistetaan."
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
-#| msgid "&Locate..."
 msgid "&Save..."
 msgstr "Ta&llenna..."
 
 #. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
-#| msgid "&Donate"
 msgid "&Don't Save"
 msgstr "&Älä tallenna"
 
 #. TRANSLATORS: Title of the file picker for saving a scanned document
-#| msgid "Save image as"
 msgid "Save Scan As"
 msgstr "Skannauksen tallennus nimellä"
 
@@ -2335,7 +2309,6 @@ msgstr ""
 "esitetään uudelleen seuraavalla käynnistyskerralla."
 
 #. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
-#| msgid "&Delete"
 msgid "&Delete..."
 msgstr "&Poista..."
 
@@ -2479,7 +2452,6 @@ msgid "Password is required."
 msgstr "Salasana tarvitaan."
 
 #. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-#| msgid "The report couldn't be saved: %s"
 msgid "The scan could not be saved: %s"
 msgstr "Skannausta ei voitu tallentaa: %s"
 
@@ -3551,7 +3523,6 @@ msgstr ""
 "asiakirjoille."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-#| msgid "Save image as"
 msgid "Saved as %s."
 msgstr "Tallennettu nimellä %s."
 
@@ -3746,12 +3717,10 @@ msgid "Open from URL..."
 msgstr "Avaa URL-osoitteesta..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
-#| msgid "&My Documents..."
 msgid "Scan Document..."
 msgstr "Skannaa asiakirja..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
-#| msgid "Save &image as..."
 msgid "Save Scan As..."
 msgstr "Tallenna skannaus nimellä..."
 
@@ -4648,7 +4617,7 @@ msgid "Failed to determine exe path"
 msgstr "Sovelluksen exe-tiedoston sijaintia ei voitu määrittää"
 
 msgid "Failed to get exe directory"
-msgstr "Sovelluksen exe-tiedoston hakemistoa ei voitu selvittää"
+msgstr "Sovelluksen exe-tiedoston kansiota ei voitu selvittää"
 
 msgid ""
 "Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
@@ -5915,7 +5884,7 @@ msgstr ""
 #. TRANSLATORS: TalkBack description of the folder the file browser is showing; {} is its path
 #: kt
 msgid "Current path: {}"
-msgstr "Nykyinen kansiopolku: {}"
+msgstr "Nykyinen hakemistopolku: {}"
 
 #: kt
 msgid "{}, {}, modified {}{}"
