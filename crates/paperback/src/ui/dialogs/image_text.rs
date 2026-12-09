@@ -10,5 +10,5 @@ pub fn show_image_text_dialog(parent: &Frame, text: &str) {
 	// OCR output is line by line, and HTML prose would run the lines together.
 	let html = format!("<pre>{}</pre>", escape(text));
 	// TRANSLATORS: Title of the view showing the text recognized in a picture
-	show_web_view_dialog(parent, &t("Image Text"), &html, false, None);
+	show_web_view_dialog(parent, &t("Image Text"), &html, false);
 }

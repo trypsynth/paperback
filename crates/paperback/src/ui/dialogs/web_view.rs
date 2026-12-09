@@ -1,20 +1,19 @@
-use patois::t;
-use wxdragon::{event::WebViewEvents, prelude::*, widgets::WebView};
-
-type NavigationHandler = Box<dyn Fn(&str) -> bool>;
 use std::{cell::Cell, rc::Rc};
+
+use paperback_core::parser::is_external_url;
+use patois::t;
+use wxdragon::{
+	event::WebViewEvents,
+	prelude::*,
+	utils::{BrowserLaunchFlags, launch_default_browser},
+	widgets::WebView,
+};
 
 thread_local! {
 	pub static ACTIVE_WEB_VIEW: Cell<Option<Dialog>> = const { Cell::new(None) };
 }
 
-pub fn show_web_view_dialog(
-	parent: &Frame,
-	title: &str,
-	url_or_content: &str,
-	is_url: bool,
-	navigation_handler: Option<NavigationHandler>,
-) {
+pub fn show_web_view_dialog(parent: &Frame, title: &str, url_or_content: &str, is_url: bool) {
 	let dialog = Dialog::builder(parent, title)
 		.with_style(DialogStyle::DefaultDialogStyle | DialogStyle::ResizeBorder)
 		.with_size(parent.from_dip_int(800), parent.from_dip_int(600))
@@ -32,16 +31,19 @@ pub fn show_web_view_dialog(
 			dialog_for_close.end_modal(ID_CANCEL);
 		}
 	});
-	if let Some(handler) = navigation_handler {
-		web_view.on_navigating(move |event| {
-			if let Some(url) = event.get_string() {
-				let url_str: String = url;
-				if !handler(&url_str) {
-					event.event.event.veto();
-				}
-			}
-		});
-	}
+	// Web links open in the default browser, never in this window. The URL is on `get_url`: wx leaves the event's string empty for navigation.
+	web_view.on_navigating(|event| {
+		if let Some(url) = event.get_url().filter(|url| is_external_url(url)) {
+			event.event.event.veto();
+			launch_default_browser(&url, BrowserLaunchFlags::Default);
+		}
+	});
+	// A link that asks for a new window (`target="_blank"`) skips navigating.
+	web_view.on_new_window(|event| {
+		if let Some(url) = event.get_url().filter(|url| is_external_url(url)) {
+			launch_default_browser(&url, BrowserLaunchFlags::Default);
+		}
+	});
 	if is_url {
 		web_view.load_url(url_or_content);
 	} else {

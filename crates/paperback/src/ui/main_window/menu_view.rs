@@ -1,6 +1,6 @@
 use std::{env, path::Path, rc::Rc, sync::Mutex};
 
-use paperback_core::{config::ConfigManager, parser::is_external_url, session::SourceView};
+use paperback_core::{config::ConfigManager, session::SourceView};
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -59,14 +59,6 @@ pub(super) fn handle_open_in_web_view(frame: &Frame, dm: &Rc<Mutex<DocumentManag
 			&t("Web View"),
 			&url,
 			true,
-			Some(Box::new(|url| {
-				if is_external_url(url) {
-					launch_default_browser(url, BrowserLaunchFlags::Default);
-					false
-				} else {
-					true
-				}
-			})),
 		);
 	} else {
 		tracing::warn!(path = %tab.file_path.display(), "could not determine web view content");
