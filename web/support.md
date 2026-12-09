@@ -2,7 +2,7 @@
 layout: default.liquid
 title: Support
 permalink: /support
-description: How to get help with Paperback on Windows, macOS, Linux, iOS and Android, report a problem, or ask a question.
+description: How to get help with Paperback on Windows, macOS, Linux, iOS, and Android, report a problem, or ask a question.
 ---
 # Support
 
@@ -22,7 +22,9 @@ Whichever way you get in touch, these help me sort out a problem quickly:
 - Which version of Paperback you have. On the desktop it's under Help, About Paperback. On an iPhone or iPad it's in the Settings app under General, iPhone Storage (or iPad Storage), Paperback, and on Android in Settings under Apps, Paperback.
 - What you did, what you expected, and what happened instead.
 - If a particular document won't open or reads wrongly, what format it is, and the file itself if you're able to share it.
-- Which screen reader you use, if any, such as VoiceOver, TalkBack, NVDA or JAWS.
+- Which screen reader you use, if any, such as VoiceOver, TalkBack, NVDA, or JAWS.
+
+If a book or document doesn't open right, please send me the file, and I'll fix it.
 
 ## Help yourself
 

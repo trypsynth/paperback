@@ -6,7 +6,7 @@ use paperback_core::{config::ConfigManager, document::DocumentStats};
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{DocumentManager, build_font_from_readability, dialogs, menu, update_title_from_manager};
+use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 #[cfg(target_os = "windows")]
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
@@ -89,7 +89,6 @@ pub(super) fn handle_options(
 	config: &Rc<Mutex<ConfigManager>>,
 	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
-	let current_language = TranslationManager::instance().lock().unwrap().current_language();
 	let book = dm.lock().unwrap().active_tab().map(|tab| tab.file_path.to_string_lossy().into_owned());
 	let configured_engine = config.lock().unwrap().get_app_string("tts_engine", "");
 	// Reading pauses the first time the sample plays, so the sample isn't spoken over the book, and carries on once Settings closes.
@@ -114,9 +113,34 @@ pub(super) fn handle_options(
 		}
 		return;
 	};
-	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book.as_deref());
+	// A different engine stops reading, so there's nothing left to carry on.
+	let engine_changed = apply_settings(
+		frame,
+		dm,
+		config,
+		book.as_deref(),
+		&options,
+		#[cfg(target_os = "windows")]
+		hotkey_handle,
+	);
+	if paused_reading.get() && !engine_changed {
+		dm.lock().unwrap().resume_read_aloud();
+	}
+}
+
+/// Saves `options` and applies whatever differs from the config to the open documents, the speech engine and the menus. Returns whether the speech engine changed, which stops reading.
+fn apply_settings(
+	frame: &Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	book: Option<&str>,
+	options: &dialogs::OptionsDialogResult,
+	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+) -> bool {
+	let current_language = TranslationManager::instance().lock().unwrap().current_language();
+	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book);
 	let cfg = config.lock().unwrap();
-	options.save(&cfg, book.as_deref());
+	options.save(&cfg, book);
 	logkeeper::set_level(options.advanced.log_level);
 	cfg.flush();
 	tracing::info!("settings saved");
@@ -128,10 +152,9 @@ pub(super) fn handle_options(
 	let (was, look) = (&old.appearance, &options.appearance);
 	let font_changed = was.readability_font != look.readability_font;
 	let bg_color_changed = was.bg_color != look.bg_color;
-	let needs_rebuild = was.word_wrap != look.word_wrap
-		|| (font_changed && build_font_from_readability(&look.readability_font).is_none())
-		|| (bg_color_changed && look.bg_color < 0)
-		|| (font_changed && look.readability_font.color < 0);
+	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
+	// headings, bold, and links lose their formatting.
+	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || (bg_color_changed && look.bg_color < 0);
 	if needs_rebuild {
 		let dm_for_wrap = Rc::clone(dm);
 		let mut dm_ref = dm.lock().unwrap();
@@ -139,12 +162,6 @@ pub(super) fn handle_options(
 		dm_ref.restore_focus();
 	} else {
 		let dm_ref = dm.lock().unwrap();
-		if font_changed {
-			if let Some(font) = build_font_from_readability(&look.readability_font) {
-				dm_ref.apply_font(&font);
-			}
-			dm_ref.apply_color(look.readability_font.color);
-		}
 		if bg_color_changed {
 			dm_ref.apply_bg_color(look.bg_color);
 		}
@@ -172,21 +189,17 @@ pub(super) fn handle_options(
 		let dm_ref = dm.lock().unwrap();
 		update_title_from_manager(frame, &dm_ref);
 	}
-	match (&old.audio.speech, &options.audio.speech) {
-		(Some(was), Some(now)) if was != now => {
-			let mut dm_ref = dm.lock().unwrap();
-			// A different engine stops reading, so there's nothing left to carry on.
-			if was.engine == now.engine {
-				dm_ref.restart_read_aloud();
-				if paused_reading.get() {
-					dm_ref.resume_read_aloud();
-				}
-			} else {
-				dm_ref.set_speech_engine(&now.engine);
-			}
+	let mut engine_changed = false;
+	if let (Some(was), Some(now)) = (&old.audio.speech, &options.audio.speech)
+		&& was != now
+	{
+		let mut dm_ref = dm.lock().unwrap();
+		if was.engine == now.engine {
+			dm_ref.restart_read_aloud();
+		} else {
+			dm_ref.set_speech_engine(&now.engine);
+			engine_changed = true;
 		}
-		_ if paused_reading.get() => dm.lock().unwrap().resume_read_aloud(),
-		_ => {}
 	}
 	let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
 	frame.set_menu_bar(menu_bar);
@@ -196,6 +209,7 @@ pub(super) fn handle_options(
 	drop(dm_ref);
 	menu::update_menu_item_states(frame, has_docs);
 	menu::update_reopen_state(frame, has_reopen);
+	engine_changed
 }
 
 pub(super) fn handle_customize_shortcuts(

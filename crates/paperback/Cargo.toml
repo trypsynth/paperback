@@ -22,7 +22,7 @@ logkeeper = "0.1.0"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }
 # pagescan is Pneuma Solutions' scanner library: WIA on Windows, ImageCaptureCore on macOS, SANE (loaded at run time) on Linux.
-pagescan = "0.1.0"
+pagescan = "0.1.1"
 paperback-core = { workspace = true, features = ["fetch", "scribe"] }
 paperback-formats = { workspace = true }
 patois = { workspace = true, features = ["wx"] }
@@ -45,11 +45,11 @@ doorbell = "0.1.2"
 [target.'cfg(target_os = "macos")'.dependencies]
 block2 = "0.6.2"
 objc2 = "0.6.5"
-objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSAccessibility", "NSAccessibilityProtocols", "NSApplication", "NSButton", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSLayoutManager", "NSResponder", "NSRunningApplication", "NSScrollView", "NSText", "NSTextField", "NSTextView", "NSView", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSAccessibility", "NSAccessibilityProtocols", "NSAttributedString", "NSApplication", "NSButton", "NSControl", "NSEvent", "NSGraphics", "NSGraphicsContext", "NSLayoutManager", "NSParagraphStyle", "NSResponder", "NSRunningApplication", "NSScrollView", "NSText", "NSTextField", "NSTextStorage", "NSTextView", "NSView", "NSWindow", "NSWorkspace", "objc2-core-foundation"] }
 # Says when macOS switches the default output, such as when headphones are unplugged.
 objc2-core-audio = { version = "0.3.2", default-features = false, features = ["std", "AudioHardware"] }
 objc2-avf-audio = { version = "0.3.2", default-features = false, features = ["std", "block2", "AVAudioBuffer", "AVAudioFormat", "AVAudioTypes", "AVSpeechSynthesis"] }
-objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "NSArray", "NSAttributedString", "NSDictionary", "NSEnumerator", "NSGeometry", "NSObject", "NSRange", "NSString", "NSValue"] }
 # Keeps the Scribe sign-in in the Keychain.
 security-framework = "3.7.0"
 

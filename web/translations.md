@@ -88,7 +88,7 @@ Any language **not** listed in `po/human-maintained-locales.txt` is filled in au
 1. Regenerates `po/paperback.pot` from the source.
 2. Runs `msgmerge` over every `.po` file, with `--no-fuzzy-matching`, so a new string arrives as a blank entry rather than a guess copied from a similar old one.
 3. Sends the blank entries to the Claude API, one batch per language, passing each string's `#. TRANSLATORS:` note along with it.
-4. Also re-translates any entry whose existing translation provably dropped a `%s`, a `{}`, an `&` accelerator or a `\t` shortcut suffix.
+4. Also re-translates any entry whose existing translation provably dropped a `%s`, a `{}`, an `&` accelerator, or a `\t` shortcut suffix.
 5. Machine-translates `doc/readme.md` into `doc/readme-<lang>.md` for the same languages.
 6. Opens or updates a pull request called **chore: machine-translate missing strings**.
 
@@ -148,11 +148,11 @@ That check also runs against hand-written manuals when we go looking, which is h
 
 ## Notes
 
-1. **Keyboard shortcuts.** Six strings carry their shortcut inside the translation, after a `\t`: Undo, Redo, Cut, Copy, Paste and Select All. In those the text after the tab is what the toolkit turns into the actual key, so keep `Ctrl+Z` and the rest exactly as the English has them. Translating them stops the shortcut working.
+1. **Keyboard shortcuts.** Six strings carry their shortcut inside the translation, after a `\t`: Undo, Redo, Cut, Copy, Paste, and Select All. In those the text after the tab is what the toolkit turns into the actual key, so keep `Ctrl+Z` and the rest exactly as the English has them. Translating them stops the shortcut working.
 2. **Key names elsewhere.** Every other menu shortcut is generated from the user's configuration rather than from the catalogue, in English (`Ctrl`, `Shift`, `Alt`). Nothing you write in the `.po` changes that, so the manual should use the same English key names as the program shows. Localized key names are planned; if you want them for your language, say so in [the translation discussion](https://github.com/trypsynth/paperback/discussions/1216).
-3. **Format strings.** Keep `%s`, `%d` and `{}` exactly as they appear, and in an order that makes sense in your language.
+3. **Format strings.** Keep `%s`, `%d`, and `{}` exactly as they appear, and in an order that makes sense in your language.
 4. **Ampersands.** `&` marks the accelerator letter in a menu item or a button. Keep one, and choose a different letter if the English letter would collide with another item in the same menu.
-5. **Punctuation and spacing.** Match the source for ellipses, colons and trailing spaces, so the interface lines up.
+5. **Punctuation and spacing.** Match the source for ellipses, colons, and trailing spaces, so the interface lines up.
 6. **Encoding.** UTF-8 without a BOM.
 7. **`.mo` files.** Do not commit them. They are compiled at build time.
 
