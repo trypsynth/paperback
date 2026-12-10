@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import dev.paperback.android.theme.MyApplicationTheme
 import dev.paperback.android.ui.state.MainScreenViewModel
+import uniffi.paperback.setCoreLanguage
 
 class MainActivity : ComponentActivity() {
 	private val vm: MainScreenViewModel by viewModels()
@@ -27,6 +28,8 @@ class MainActivity : ComponentActivity() {
 		super.onCreate(savedInstanceState)
 		System.setProperty("uniffi.component.paperback.libraryOverride", "paperback_core")
 		Translations.load(this)
+		// The core's own strings, such as a page's "[Image only…]" line, in the app's language too.
+		setCoreLanguage(Translations.language)
 		enableEdgeToEdge()
 		setContent {
 			val view = LocalView.current

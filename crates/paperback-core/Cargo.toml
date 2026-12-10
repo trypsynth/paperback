@@ -100,6 +100,7 @@ zip = { workspace = true }
 
 [build-dependencies]
 flate2 = "1.1.11"
+patois-build = { workspace = true }
 shipfitter = { workspace = true }
 uniffi = { version = "0.33.0", features = ["build"], optional = true }
 
@@ -122,3 +123,7 @@ windows = { workspace = true, features = ["Win32_Foundation", "Win32_Security", 
 
 [lints]
 workspace = true
+
+[[test]]
+name = "core_language"
+required-features = ["uniffi"]

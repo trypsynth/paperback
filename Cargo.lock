@@ -3453,6 +3453,7 @@ dependencies = [
  "office-crypto",
  "paperback-formats",
  "patois",
+ "patois-build",
  "percent-encoding",
  "pulldown-cmark",
  "rars",
