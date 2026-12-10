@@ -1271,7 +1271,7 @@ msgstr "Elemek"
 
 #. TRANSLATORS: Label for the view selection dropdown in the Elements dialog
 msgid "&View:"
-msgstr "&Nézet:"
+msgstr "&Megjelenítés:"
 
 #. TRANSLATORS: Choice option in the view dropdown to show headings list
 msgid "Headings"
