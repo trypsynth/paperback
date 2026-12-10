@@ -90,6 +90,8 @@ English → Hungarian. Use these consistently.
 - bookmark → könyvjelző; note → jegyzet; bookmark note → könyvjelzőjegyzet; bookmark with note → könyvjelző jegyzettel; temporary bookmark → ideiglenes könyvjelző; notes and bookmarks → jegyzetek és könyvjelzők, bookmarks and notes → könyvjelzők és jegyzetek (keep the English order)
 - braille display → braille-kijelző
 - clipboard → vágólap
+- columns of a page (page layout) → hasábok, never `oszlopok`, which are a table's; By Columns → `Hasábok szerint`
+- convert (a document, with Scribe) → konvertálás, never `átalakítás`
 - comic book page types (spoken for the page) → front cover `Első borító`, inside cover `Belső borító`, back cover `Hátsó borító`, recap `Az eddig történtek`, editorial `Szerkesztői oldal`, letters `Olvasói levelek`, preview `Előzetes` (never `Előnézet`, the interface preview), advertisement `Hirdetés`
 - comment (left by a reviewer) → megjegyzés; comments → megjegyzések; comment from {} → `{} megjegyzése`; speaker notes → előadói jegyzetek; slide → dia
 - container → tároló; list → lista; list item → listaelem; table → táblázat; figure → ábra; image → kép; formula → képlet; link → hivatkozás, never `link`; web link → webhivatkozás
@@ -109,26 +111,34 @@ English → Hungarian. Use these consistently.
 - open from URL → megnyitás webcímről; URL (on its own) → webcím
 - package manager → csomagkezelő; install it from your package manager → telepítse a csomagkezelővel
 - page → oldal; line → sor; paragraph → bekezdés; word → szó; character → karakter
+- page layout (of PDF and XPS documents) → oldalelrendezés; Same as Other Documents (follow the layout in Settings) → `A Beállítások szerint`
 - passage (the text a note is attached to) → szövegrész
 - percent → százalék
 - progress (how far through the document) → haladás; "{}% through" → `{}%-nál tart`
 - reading position → olvasási pozíció, never `olvasási hely`
 - read aloud → felolvasás; speech rate → beszédsebesség; pitch → hangmagasság; voice (a text-to-speech voice) → beszédhang, never `hang`; text to speech → szövegfelolvasás
 - recent documents → legutóbbi dokumentumok
+- Report a Problem → `Probléma jelentése`; problem report (a saved file) → problémajelentés
+- Scribe (Scribe for Documents): its suffixes take a hyphen, because the final e is silent: `Scribe-ba`, `Scribe-bal`, `Scribe-ból`, `Scribe-ban`
 - recognize (with OCR) → szövegfelismerés; Recognize Current Page → `Aktuális oldal szövegfelismerése`
 - release asset (a file attached to a release) → fájl, never `eszköz`
 - save image as → kép mentése másként
 - screen reader → képernyőolvasó
 - section → szakasz
+- scan, scanner (paper, with a scanner) → szkennelés, szkennel, szkenner, as Windows and macOS both say; never `beolvasás`/`beolvas`, which already means loading a file, and never `lapolvasó`. A scanned document is `szkennelt dokumentum`; a scan (the document being made) is `szkennelés`; Rescan → `Újraszkennelés`; Save Scan As → `Szkennelés mentése másként`
+- scanner sources: Flatbed → `Síkágyas`; document feeder → lapadagoló; one side / both sides → `egyoldalas` / `kétoldalas`; sheet (of paper) → lap, but a page or side of it → oldal; the glass → az üveg; Scan More → `További oldalak szkennelése`; Don't Save → `Ne mentse`; Keep for Later → `Később`; sideways (a page turned by 90 degrees) → `90 fokkal el volt fordulva`, never `oldalt fordulva`
+- a page that is "read" while scanning is recognized with OCR: `szövegfelismerés`, `feldolgozás`; a "note" about a scanned page (blank, turned) → `észrevétel`, never `jegyzet`, which is the bookmark feature
 - selection → kijelölés; selection start → kijelölés eleje
 - semver → verziószám
 - settings → beállítások; option → beállítás
 - share → megosztás
+- speech dictionary → kiejtési szótár; rule → szabály; replacement → helyettesítő szöveg; Applies to → `Mire vonatkozik`; the rule scopes are singular everywhere: Words → `Szó`, Whole paragraphs → `Teljes bekezdés`, and in the rule list `szó`, `teljes szó`, `bekezdés`
 - sleep timer → elalvási időzítő
 - Speech for This Book → `A könyv felolvasási beállításai`
 - swipe (touch gesture, on iOS and Android alike) → legyintés; swipe up → felfelé legyintés; never `csúsztatás`, which is a different gesture
 - system tray → rendszertálca
 - System-Wide (the tab of Keyboard Shortcuts) → Rendszerszintű; window hotkey → az ablak billentyűparancsa
+- trash (where deleted documents wait) → kuka, lowercase; Move to Trash → `Áthelyezés a kukába`
 - table of contents → tartalomjegyzék
 - text in a picture → a képen lévő szöveg (`képen`, never `képben`); read text in picture → kép szövegének felismerése; image text (the title of its view) → képből felismert szöveg
 - word wrap → sortörés

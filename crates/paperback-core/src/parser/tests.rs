@@ -351,7 +351,7 @@ fn registration_order_matches_the_format_table() {
 }
 
 #[test]
-fn zip_is_offered_to_daisy_then_bard_braille_then_word_then_fb2() {
+fn zip_is_offered_to_daisy_then_bard_braille_then_word_then_fb2_then_html() {
 	let names: Vec<_> = ParserRegistry::global().get_parsers_for_extension("zip").iter().map(|p| p.name()).collect();
 	assert_eq!(
 		names,
@@ -359,7 +359,8 @@ fn zip_is_offered_to_daisy_then_bard_braille_then_word_then_fb2() {
 			paperback_formats::DAISY.name,
 			paperback_formats::BARD_BRAILLE.name,
 			paperback_formats::WORD.name,
-			paperback_formats::FB2.name
+			paperback_formats::FB2.name,
+			paperback_formats::HTML.name
 		]
 	);
 }
