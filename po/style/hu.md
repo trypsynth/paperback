@@ -98,7 +98,7 @@ English → Hungarian. Use these consistently.
 - count of a list's items (spoken on entering a list) → `{} elem`, not `listaelem`: the screen reader already says it is a list
 - directory, folder → mappa, never `könyvtár`
 - document data (.paperback file) → dokumentumadatok; document info → dokumentuminformáció
-- elements list → elemlista
+- elements list → elemlista; the label of its dropdown (View:, which picks the kind of element listed) → `Megjelenítés:`, never `Nézet:`, which is the View menu
 - e-book → e-könyv
 - export to X, export as X → exportálás X-ként, the same form for every format: `Exportálás egyszerű szövegként`, `Exportálás HTML-ként`, `Exportálás Markdownként`; never `HTML-be` or `Markdownba`
 - find → keresés; find next/previous → következő/előző keresése; match case → kis- és nagybetűk megkülönböztetése; whole word → csak teljes szavak
