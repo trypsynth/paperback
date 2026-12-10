@@ -405,10 +405,10 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 
 #### Lisätty
 
-+##### Scanning
-+* File > Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system's own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search and export.
-+* Rescan replaces a page that came out badly, blank sides can be left out of two-sided scans, and Save Scan As keeps the scan, with its text, where you choose. A scan cut short by a crash is recovered up to its last complete page.
-+
+##### Asiakirjan skannaaminen
+* Tiedosto > Skannaa asiakirja -toiminnolla voit skannata paperiasiakirjoja skannerin lasilta tai arkinsyöttölaitteella joko yksi- tai kaksipuolisesti. Paperback käyttää käyttöjärjestelmän omaa skannaustukea, joka mahdollistaa myös verkkoskannereiden käytön. Sovellus ilmoittaa skannauksen jokaisesta vaiheesta, käsittelee sivut tekstintunnistuksella sitä mukaa kuin niitä skannataan ja kääntää ylösalaisin tai vinossa skannatut sivut automaattisesti oikein päin. Skannaus avautuu Paperbackissa luettavana asiakirjana, josta voi etsiä tekstiä ja jonka voi viedä  muihin tiedostomuotoihin.
+* Skannaa uudelleen -toiminnolla voit korvata epäonnistuneen skannauksen. Kaksipuolisista skannauksista voidaan jättää pois tyhjät puolet. Tallenna skannaus nimellä -toiminnolla voit tallentaa skannauksen tunnistettuine teksteineen haluamaasi sijaintiin. Jos Paperback kaatuu, kaikki kesken jääneen skannauksen siihen mennessä valmistuneet sivut palautetaan.
+
 ##### Tekstistä puheeksi
 * Minkä tahansa asiakirjan voi luettaa tekstistä puheeksi -toiminnolla Windowsissa OneCore- tai SAPI 5 -puheäänillä ja macOSissa järjestelmän omilla puheäänillä. `Ctrl+Välilyönti` aloittaa ja keskeyttää lukemisen, kelausnäppäimillä voi siirtyä kappaleiden välillä, ja nopeuden sekä äänenvoimakkuuden säätönäppäimet toimivat samoin kuin äänikirjoissa.
 * Valitse puheääni, puhenopeus, äänenkorkeus ja kappaleiden välinen tauko Asetusten Ääni-välilehdellä. Voit kokeilla asetuksia Toista näyte -painikkeella ja määrittää yksittäiselle kirjalle oman puheäänen.
