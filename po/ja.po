@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-31 21:30+0000\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
 "PO-Revision-Date: 2026-11-02 21:16+0900\n"
 "Last-Translator: Kazto Kitabatake <contact@kitabatake1013.jp>\n"
 "Language-Team: \n"
@@ -18,6 +18,148 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.9\n"
+
+#. TRANSLATORS: Title of the question asked after the app closed unexpectedly
+#. TRANSLATORS: Title of the dialog for sending a problem report to the developer
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Report a Problem"
+msgstr "問題の報告"
+
+#. TRANSLATORS: Asked at startup after the app crashed or was closed unexpectedly. %s is the app's name.
+msgid "%s closed unexpectedly the last time it ran. Would you like to report the problem?"
+msgstr "%sは前回の実行中に予期せず終了しました。問題を報告しますか？"
+
+#. TRANSLATORS: Check box in the question asked after a crash, which stops the question being asked again
+msgid "&Don't ask again"
+msgstr "次回から確認しない(&D)"
+
+#. TRANSLATORS: Shown at the top of the Report a Problem dialog after a crash. %s is the app's name.
+msgid "%s closed unexpectedly the last time it ran. Describe what you were doing when it happened."
+msgstr "%sは前回の実行中に予期せず終了しました。そのとき何をしていたかを入力してください。"
+
+#. TRANSLATORS: Shown at the top of the Report a Problem dialog
+msgid "Describe the problem, and what you were doing when it happened."
+msgstr "問題の内容と、そのとき何をしていたかを入力してください。"
+
+#. TRANSLATORS: Label of the field for describing the problem in the Report a Problem dialog
+msgid "&What happened:"
+msgstr "発生した問題(&W):"
+
+msgid "&Your email address, if you'd like a reply:"
+msgstr "返信が必要な場合はメールアドレス(&Y):"
+
+#. TRANSLATORS: Check box in the Report a Problem dialog that attaches the app's log to the report
+msgid "&Include the log"
+msgstr "ログを含める(&I)"
+
+#. TRANSLATORS: Explains what a problem report contains, in the Report a Problem dialog. %s is the app's name.
+msgid "The report also includes %s's version and your operating system. Select Preview to see everything that will be sent."
+msgstr "報告には%sのバージョンとオペレーティングシステムの情報も含まれます。送信される内容をすべて確認するには「プレビュー」を選択してください。"
+
+#. TRANSLATORS: Button in the Report a Problem dialog that shows the report before it is sent
+msgid "&Preview"
+msgstr "プレビュー(&P)"
+
+#. TRANSLATORS: Button in the Report a Problem dialog that sends the report
+msgid "&Send"
+msgstr "送信(&S)"
+
+#. TRANSLATORS: Label for the cancellation button
+#. TRANSLATORS: Cancel button that closes the Find dialog
+#. TRANSLATORS: Label for the cancellation button
+msgid "Cancel"
+msgstr "キャンセル"
+
+#. TRANSLATORS: Title of the window that shows a problem report before it is sent
+msgid "Report Preview"
+msgstr "報告のプレビュー"
+
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
+msgid "Error"
+msgstr "エラー"
+
+#. TRANSLATORS: Shown when Send is pressed in the Report a Problem dialog with the description empty
+msgid "Describe the problem before sending the report."
+msgstr "送信する前に問題の内容を入力してください。"
+
+#. TRANSLATORS: Shown when a problem report breaks a limit, such as being too long. %s is the reason, in English.
+msgid "The report can't be sent: %s"
+msgstr "報告を送信できません: %s"
+
+#. TRANSLATORS: Message in the progress window shown while a problem report is sent
+msgid "Sending the report..."
+msgstr "報告を送信中..."
+
+#. TRANSLATORS: Shown after a problem report was sent
+#. TRANSLATORS: Title of a message saying something worked
+msgid "Thank you. Your report was sent."
+msgstr "ありがとうございます。報告を送信しました。"
+
+msgid "Success"
+msgstr "完了"
+
+msgid "Email can't be delivered to that address. Check it for typing mistakes, or leave it blank."
+msgstr "このアドレスにはメールを配信できません。入力に誤りがないか確認するか、空欄にしてください。"
+
+#. TRANSLATORS: Shown when the report server has taken as many reports as it will for the day
+msgid "Too many reports have been sent today."
+msgstr "本日送信できる報告の数が上限に達しました。"
+
+#. TRANSLATORS: Shown when sending a problem report failed. %s is the reason, in English.
+msgid "The report couldn't be sent: %s"
+msgstr "報告を送信できませんでした: %s"
+
+#. TRANSLATORS: Asked after a problem report couldn't be sent. %s explains what went wrong.
+msgid ""
+"%s\n"
+"\n"
+"Would you like to save the report to a file, so you can send it another way?"
+msgstr ""
+"%s\n"
+"\n"
+"報告をファイルに保存して、別の方法で送信しますか？"
+
+#. TRANSLATORS: Title of the dialog for saving a problem report to a file
+msgid "Save Report"
+msgstr "報告の保存"
+
+#. TRANSLATORS: Default file name for a saved problem report
+msgid "Problem report"
+msgstr "問題の報告"
+
+#. TRANSLATORS: File type filter in the dialog for saving a problem report
+msgid "Text files (*.txt)|*.txt"
+msgstr "テキストファイル(*.txt)|*.txt"
+
+#. TRANSLATORS: Shown after a problem report was saved to a file
+msgid "The report was saved."
+msgstr "報告を保存しました。"
+
+msgid "The report couldn't be saved: %s"
+msgstr "報告を保存できませんでした: %s"
+
+#. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
+msgid "Create a &Start Menu shortcut"
+msgstr "スタートメニューにショートカットを作成(&S)"
+
+#. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+msgid "Make Paperback the default app for EPUB books (*.epub)"
+msgstr "EPUBファイル(*.epub)の既定のアプリにPaperbackを設定"
+
+#. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+msgid "Make Paperback the default app for PDF files (*.pdf)"
+msgstr "PDFファイル(*.pdf)の既定のアプリにPaperbackを設定"
+
+#. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
+msgid "Add Paperback's folder to PATH, for the pb command"
+msgstr "pbコマンド用にPaperbackのフォルダーをPATHに追加"
+
+#. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
+msgid "Paperback Document"
+msgstr "Paperback文書"
 
 #. TRANSLATORS: Download window message while Paperback asks a web server about a link; %s is the link
 msgid "Checking %s"
@@ -43,7 +185,7 @@ msgstr "pbコマンドをPATHに追加する"
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format, same as the Windows installer's "assoc_zip" task.
+#. than tied to one format.
 msgid "ZIP Archives (.zip)"
 msgstr "ZIPアーカイブ(.zip)"
 
@@ -67,17 +209,185 @@ msgstr "OCR用の言語がインストールされていません。システム
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
 msgstr "OCR用の言語がインストールされていません。パッケージマネージャーからTesseractの言語パッケージをインストールしてください。"
 
-#. TRANSLATORS: Error message shown when another app instance's IPC pipe already exists and a new one can't be created
-msgid "Failed to create IPC server"
-msgstr "IPCサーバーを作成できません"
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "フラットベッド"
 
-#. TRANSLATORS: Title of a warning dialog
-msgid "Warning"
-msgstr "警告"
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+msgid "Document feeder, one side"
+msgstr "フィーダー（片面）"
 
-#. TRANSLATORS: Announced when trying to play/pause audio on a document that has none
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "フィーダー（両面）"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+msgid "Page %d: no text found."
+msgstr "ページ%d: テキストが見つかりません。"
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "ページ%d: %d文字。"
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "ページ%d: %d語。"
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "ページ%dの上下を直しました。"
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "ページ%dの向きを直しました。"
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "文字が端にかかっています。ページがずれているかもしれません。"
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "文字が少ししか見つかりません。ページがずれているかもしれません。"
+
+msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+msgstr "読み直すには、まっすぐ置き直して「再スキャン」を選んでください。そのまま次のページへ進むにはEnterを押してください。"
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
+msgstr "ページ%dは白紙のようです。裏返しなら、ひっくり返して「再スキャン」を選んでください。そうでなければ「スキップ」を選んで除外してください。"
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "白紙のようです。裏返しかもしれません。"
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "すべてのページが白紙でした。裏返しに入っているかもしれません。束を裏返して、もう一度スキャンしてください。"
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+msgstr "次のページを原稿台に置いてEnterを押すとスキャンします。Escapeで終了します。"
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "%dページをスキャンしました。"
+
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "白紙の%dページを除外しました。裏返しだったかもしれません。読み直すには、裏返して「続けてスキャン」を選んでください。"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "用紙%d枚"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%dページ"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "白紙の%d面をスキップ"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+msgid "{}, {}, {}."
+msgstr "{}、{}、{}。"
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr "続けるには、紙をセットしてEnterを押してください。Escapeで終了します。"
+
+#. TRANSLATORS: Said when a scan starts
+msgid "Scanning."
+msgstr "スキャンしています。"
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "スキャナーを検索中..."
+
+msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
+msgstr "スキャナーが見つかりません。スキャナーの電源が入って接続されていることと、システムのスキャン用アプリから認識できることを確認して、もう一度実行してください。"
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "スキャンを中止しました。"
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "スキャンは既に実行中です。"
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "スキャンが止まりました: %s"
+
+msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
+msgstr "スキャンにはSANEが必要です。パッケージマネージャーからsane-utilsパッケージを、ネットワークスキャナーを使う場合はsane-airscanもインストールしてください。"
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "スキャンした文書、%dページ。"
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr "スキャンの仕上げ中です。文書ができあがったらお知らせします。"
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+msgstr "このスキャンはまだ読み取り中です。文書ができあがったとお知らせしてから、保存するか閉じてください。"
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
+msgstr "スキャンを読み取り中です。終了しますか？追加済みのページは残りますが、まだ読み取っていないページは失われます。"
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "スキャンを中止しますか？ここまでにスキャンしたページは残ります。"
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+msgid "Page %d could not be saved: %s."
+msgstr "ページ%dを保存できませんでした: %s。"
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "スキャンを中止しました。それまでの%dページは保存されています。"
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "読み取れないページがあったため、除外しました。"
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "現在%dページ。"
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "ほかに%dページに注意点があります。"
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
+msgstr "読み取れる文字のないページが続いています。OCR用の言語が文書と合っていないかもしれません。"
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
+msgstr "そのフォルダーは、Paperbackがスキャン中の文書を保管する場所です。別のフォルダーを選んでください。"
+
+#. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
+msgid "No next paragraph."
+msgstr "次の段落がありません。"
+
+#. TRANSLATORS: Announced when skipping back while read aloud is on the first paragraph
+msgid "No previous paragraph."
+msgstr "前の段落がありません。"
+
 #. TRANSLATORS: Announced when trying to seek audio on a document that has none
-#. TRANSLATORS: Announced when trying to change audio playback speed on a document that has none
 #. TRANSLATORS: Announced when trying to change audio volume on a document that has none
 msgid "This document has no audio."
 msgstr "この文書には音声ナレーションがありません。"
@@ -86,14 +396,27 @@ msgstr "この文書には音声ナレーションがありません。"
 msgid "Audio hasn't started playing yet."
 msgstr "音声はまだ再生されていません。"
 
+msgid "This book doesn't say how long its audio runs, so Paperback can't go to a time in it."
+msgstr "この本には音声の長さの情報がないため、時間を指定して移動できません。"
+
+#. TRANSLATORS: Announced when asking for the time in an audiobook's chapter while the length of its files isn't known, such as in many DAISY books
+msgid "This book doesn't say how long its audio runs."
+msgstr "この本には音声の長さの情報がありません。"
+
+#. TRANSLATORS: Announced when the read aloud rate changes; {} is the rate from 0 to 100, where 50 is the voice's normal speed
+msgid "Rate {}"
+msgstr "速度{}"
+
 #. TRANSLATORS: Announced when the audio speed is already at its fastest; {} is the current speed, e.g. "2x"
 #. TRANSLATORS: Announced when the audio volume is already at its loudest; {} is the current volume, e.g. "200%"
+#. TRANSLATORS: Announced when a setting is already at its highest; {} is its value
 #. TRANSLATORS: Announced when the audio seek amount is already at its largest preset; {} is the current amount, e.g. "1 hour"
 msgid "{} (maximum)"
 msgstr "{}（最大）"
 
 #. TRANSLATORS: Announced when the audio speed is already at its slowest; {} is the current speed, e.g. "0.5x"
 #. TRANSLATORS: Announced when the audio volume is already at its quietest; {} is the current volume, e.g. "10%"
+#. TRANSLATORS: Announced when a setting is already at its lowest; {} is its value
 #. TRANSLATORS: Announced when the audio seek amount is already at its smallest preset; {} is the current amount, e.g. "5 seconds"
 msgid "{} (minimum)"
 msgstr "{}（最小）"
@@ -248,6 +571,22 @@ msgstr "URLから開く(&U)..."
 msgid "Open documents from web links"
 msgstr "Webのリンクから文書を開きます"
 
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+msgid "&Scan Document..."
+msgstr "文書をスキャン(&S)..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "スキャナーでページをスキャンして読みます"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+msgid "Sa&ve Scan As..."
+msgstr "スキャンした文書に名前を付けて保存(&V)..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "スキャンした文書を保存して残します"
+
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
 msgstr "閉じる(&C)"
@@ -289,7 +628,6 @@ msgid "Remove all documents from the Recent Documents list"
 msgstr "最近開いた文書の一覧からすべての文書を削除します"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
-#. TRANSLATORS: System tray menu item to quit the application
 msgid "E&xit"
 msgstr "終了(&X)"
 
@@ -593,6 +931,22 @@ msgstr "音声の再生/一時停止(&P)"
 msgid "Play or pause this document's audio narration"
 msgstr "この文書の音声ナレーションを再生または一時停止します"
 
+#. TRANSLATORS: Menu item in the Audio menu to jump to a time typed in, such as 1:23:45.
+msgid "Go to &Time..."
+msgstr "指定時間へ移動(&T)..."
+
+#. TRANSLATORS: Status-bar help text for the Go to Time menu item.
+msgid "Go to a time in the recording"
+msgstr "音声の指定した時間へ移動します"
+
+#. TRANSLATORS: Menu item in the Audio menu that says how far into the current chapter the reader is and how much of it is left: by time in an audiobook, by words in a text book.
+msgid "Announce &Chapter Progress"
+msgstr "章の進み具合を読み上げ(&C)"
+
+#. TRANSLATORS: Status-bar help text for the Announce Chapter Progress menu item.
+msgid "Say how far into this chapter you are and how much is left"
+msgstr "この章をどこまで読んだかと、残りの量を読み上げます"
+
 #. TRANSLATORS: Menu item in the Audio menu to skip the audio narration forward.
 msgid "Seek Audio &Forward"
 msgstr "音声を進める(&F)"
@@ -708,6 +1062,7 @@ msgid "Missing"
 msgstr "見つかりません"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "開く(&O)"
 
@@ -728,6 +1083,7 @@ msgstr "すべて削除(&C)"
 #. TRANSLATORS: Label for a button that closes the View Note dialog
 #. TRANSLATORS: Label for a button that closes the Web View dialog
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#. TRANSLATORS: Button that closes a window showing text
 msgid "Close"
 msgstr "閉じる"
 
@@ -839,10 +1195,6 @@ msgstr "空白"
 msgid "Please select a bookmark to jump to."
 msgstr "移動先のしおりを選択してください。"
 
-#. TRANSLATORS: Generic error dialog title
-msgid "Error"
-msgstr "エラー"
-
 #. TRANSLATORS: Label/prompt in the Note editor dialog
 msgid "Edit bookmark note:"
 msgstr "しおりのメモを編集:"
@@ -918,6 +1270,7 @@ msgid "Links"
 msgstr "リンク"
 
 #. TRANSLATORS: Choice option in the view dropdown to show the list of pages
+#. TRANSLATORS: Column of the My Scribe Documents list: how many pages the document has
 msgid "Pages"
 msgstr "ページ"
 
@@ -932,6 +1285,7 @@ msgstr "リスト"
 #. TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 #. TRANSLATORS: Placeholder text shown in the table of contents tree when an entry has no title
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
+#. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
 msgstr "無題"
 
@@ -985,12 +1339,6 @@ msgstr "エクスポート"
 msgid "Go"
 msgstr "移動"
 
-#. TRANSLATORS: Label for the cancellation button
-#. TRANSLATORS: Cancel button that closes the Find dialog
-#. TRANSLATORS: Label for the cancellation button
-msgid "Cancel"
-msgstr "キャンセル"
-
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
 msgstr "指定行へ移動"
@@ -1030,6 +1378,21 @@ msgstr "パーセント(&P)"
 #. TRANSLATORS: Announced when the entered percentage is outside the 0 to 100 range
 msgid "Percent out of range."
 msgstr "パーセントが範囲外です。"
+
+#. TRANSLATORS: Title of the Go to Time dialog, which jumps to a time typed in, in an audiobook
+msgid "Go to Time"
+msgstr "指定時間へ移動"
+
+msgid "Go to time ({}/{}):"
+msgstr "時間（{}/{}）:"
+
+#. TRANSLATORS: Announced when what was typed in the Go to Time dialog is not a time
+msgid "Type a time like 1:23:45, 23:45 or 45."
+msgstr "1:23:45、23:45、45のように時間を入力してください。"
+
+#. TRANSLATORS: Announced when the time typed in the Go to Time dialog is past the end of the recording, or before its start
+msgid "Time out of range."
+msgstr "時間が範囲外です。"
 
 #. TRANSLATORS: Title of the view showing the text recognized in a picture
 msgid "Image Text"
@@ -1083,6 +1446,237 @@ msgstr "リンク:"
 msgid "Security Warning"
 msgstr "セキュリティの警告"
 
+#. TRANSLATORS: Label for the update channel selection dropdown
+msgid "Update Channel:"
+msgstr "更新チャンネル:"
+
+#. TRANSLATORS: Stable update channel option
+msgid "Stable"
+msgstr "安定版"
+
+#. TRANSLATORS: Developer/development update channel option
+msgid "Dev"
+msgstr "開発版"
+
+#. TRANSLATORS: Label for the dropdown choosing how much Paperback writes to its log file
+msgid "Log Level:"
+msgstr "ログレベル:"
+
+#. TRANSLATORS: Log level choice that turns logging off, so Paperback writes no log file at all
+msgid "Off"
+msgstr "オフ"
+
+#. TRANSLATORS: Log level choice that records only errors
+msgid "Errors"
+msgstr "エラー"
+
+#. TRANSLATORS: Log level choice that records warnings and errors
+msgid "Warnings"
+msgstr "警告"
+
+#. TRANSLATORS: Log level choice that records general activity, warnings and errors
+msgid "Information"
+msgstr "情報"
+
+#. TRANSLATORS: Log level choice with the detail useful for reporting a bug; the default
+msgid "Debug"
+msgstr "デバッグ"
+
+#. TRANSLATORS: Log level choice that records everything Paperback can, which makes a very large log
+msgid "Trace"
+msgstr "トレース"
+
+#. TRANSLATORS: Option to toggle word wrapping of text
+msgid "&Word wrap"
+msgstr "ワードラップ(&W)"
+
+#. TRANSLATORS: Label/header for the Font options section
+msgid "Font"
+msgstr "フォント"
+
+#. TRANSLATORS: Button label to pick a font
+msgid "Choose &Font..."
+msgstr "フォントの選択(&F)..."
+
+#. TRANSLATORS: Button label to restore font settings to default values
+msgid "&Reset to Default Font"
+msgstr "既定のフォントに戻す(&R)"
+
+#. TRANSLATORS: Label/header for the Background Color options section
+msgid "Background Color"
+msgstr "背景色"
+
+#. TRANSLATORS: Button label to pick a background color
+msgid "Choose &Background Color..."
+msgstr "背景色の変更(&B)..."
+
+#. TRANSLATORS: Button label to restore background color to default values
+msgid "Reset to &Default Background"
+msgstr "既定の背景色に戻す(&D)"
+
+msgid "&Line spacing:"
+msgstr "行の間隔(&L):"
+
+#. TRANSLATORS: Default spacing option (as opposed to relaxed/wide), shown in the line, paragraph, and letter spacing dropdowns
+msgid "Normal"
+msgstr "標準"
+
+#. TRANSLATORS: 1.5x line spacing option
+msgid "1.5×"
+msgstr "1.5倍"
+
+#. TRANSLATORS: Double line spacing option
+msgid "Double"
+msgstr "2倍"
+
+msgid "&Paragraph spacing:"
+msgstr "段落の間隔(&P):"
+
+#. TRANSLATORS: Relaxed paragraph spacing option
+msgid "Relaxed"
+msgstr "やや広い"
+
+#. TRANSLATORS: Wide spacing option, shown in the paragraph and letter spacing dropdowns
+msgid "Wide"
+msgstr "広い"
+
+msgid "L&etter spacing:"
+msgstr "文字の間隔(&E):"
+
+#. TRANSLATORS: Very Wide letter spacing option
+msgid "Very Wide"
+msgstr "非常に広い"
+
+msgid "Text &alignment:"
+msgstr "テキストの配置(&A):"
+
+#. TRANSLATORS: Left text alignment option
+msgid "Left"
+msgstr "左揃え"
+
+#. TRANSLATORS: Center text alignment option
+msgid "Center"
+msgstr "中央揃え"
+
+#. TRANSLATORS: Right text alignment option
+msgid "Right"
+msgstr "右揃え"
+
+#. TRANSLATORS: Justified text alignment option
+msgid "Justify"
+msgstr "両端揃え"
+
+#. TRANSLATORS: Title of the system dialog for picking a background colour
+msgid "Choose a colour"
+msgstr "色の選択"
+
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "鳴らさない"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "キャレットがしおりの位置にあるとき"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "移動先の単語、行、段落にしおりがあるとき"
+
+msgid "Bookmark and note &sounds:"
+msgstr "しおりとメモの効果音(&S):"
+
+#. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
+msgid "&Sync caret to audio playback"
+msgstr "キャレットを音声再生に同期(&S)"
+
+#. TRANSLATORS: Label for the audio seek amount dropdown, used when skipping audio narration backward/forward
+msgid "&Audio seek amount:"
+msgstr "音声の移動量(&A):"
+
+#. TRANSLATORS: Option controlling whether seeking audio narration past the end of a chapter's file continues into the next chapter, or stops at the end of the current one
+msgid "Seeking &past the end of a chapter continues into the next"
+msgstr "章をまたいで音声を移動する(&P)"
+
+#. TRANSLATORS: Label of the group of read aloud settings on the Audio tab of Settings: engine, voice, rate, pitch and pauses
+msgid "Read Aloud"
+msgstr "読み上げ"
+
+#. TRANSLATORS: Label of the list of speech engines, such as OneCore or SAPI 5, on the Audio tab of Settings
+msgid "&Engine:"
+msgstr "読み上げエンジン(&E):"
+
+#. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
+#. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
+msgid "&Voice:"
+msgstr "音声(&V):"
+
+#. TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
+msgid "&Rate:"
+msgstr "速度(&R):"
+
+#. TRANSLATORS: Label of the speech pitch slider on the Audio tab of Settings
+msgid "Pi&tch:"
+msgstr "ピッチ(&T):"
+
+msgid "Pause after each para&graph (milliseconds):"
+msgstr "段落間のポーズ時間（ミリ秒）(&G):"
+
+msgid "Use this voice, rate and pitch for this &book only"
+msgstr "この音声、速度、ピッチをこの本だけで使う(&B)"
+
+#. TRANSLATORS: Button on the Audio tab of Settings that speaks a sample with the chosen voice, rate and pitch
+msgid "Play Sa&mple"
+msgstr "サンプルを再生(&M)"
+
+#. TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
+msgid "Speech &Dictionary..."
+msgstr "読み上げ辞書(&D)..."
+
+#. TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
+msgid "System default"
+msgstr "システムの既定"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+#. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
+msgid "Automatic"
+msgstr "自動"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
+msgid "By columns, ignoring the document's own order"
+msgstr "段組みごと（文書の順序を無視）"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
+msgid "By columns, keeping every line apart"
+msgstr "段組みごと（行を分けたまま）"
+
+#. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
+msgid "Changing these reads your open documents again when you press OK."
+msgstr "このタブの設定を変更すると、OKを押したときに開いている文書を読み込み直します。"
+
+#. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
+msgid "Render tables &inline"
+msgstr "テーブルをインライン表示(&I)"
+
+#. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
+msgid "Page &layout of PDF and XPS documents:"
+msgstr "PDFとXPS文書のページレイアウト(&L):"
+
+#. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
+msgid "Remove repeated page &headers and footers"
+msgstr "毎ページ繰り返されるヘッダーとフッターを除去する(&H)"
+
+#. TRANSLATORS: Option to read text between dollar signs in Markdown documents, such as $x^2$, as a math formula. Turning it off keeps the dollar signs as plain text, which suits documents that use them for other things, such as shell variables or prices.
+msgid "Read text between dollar signs as &math in Markdown"
+msgstr "Markdownでドル記号に囲まれた部分を数式として扱う(&M)"
+
+#. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
+msgid "&Braille code of BRF and PEF books:"
+msgstr "BRFとPEFの点字コード(&B):"
+
+#. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
+msgid "&Keep braille books in braille, for reading on a braille display"
+msgstr "点字の本を点字のまま表示する（点字ディスプレイでの読書用）(&K)"
+
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
 msgstr "背景色: 既定"
@@ -1123,10 +1717,6 @@ msgstr "取り消し線"
 msgid "Choose a font"
 msgstr "フォントの選択"
 
-#. TRANSLATORS: Title of the Settings dialog
-msgid "Settings"
-msgstr "設定"
-
 #. TRANSLATORS: Option to restore documents that were open when the app was last closed
 msgid "&Restore previously opened documents on startup"
 msgstr "起動時に前回の文書を開く(&R)"
@@ -1134,6 +1724,10 @@ msgstr "起動時に前回の文書を開く(&R)"
 #. TRANSLATORS: Option to automatically reload an open document when its file changes on disk
 msgid "&Automatically reload changed documents"
 msgstr "変更された文書を自動的に再読み込み(&A)"
+
+#. TRANSLATORS: Label for the number of recently opened documents to keep in history
+msgid "Number of &recent documents to show:"
+msgstr "最近開いた文書の表示件数(&R):"
 
 #. TRANSLATORS: Option to start the app maximized
 msgid "&Start maximized"
@@ -1143,25 +1737,17 @@ msgstr "最大化して起動(&S)"
 msgid "&Minimize to system tray"
 msgstr "システムトレーに最小化(&M)"
 
-#. TRANSLATORS: Option to toggle word wrapping of text
-msgid "&Word wrap"
-msgstr "ワードラップ(&W)"
+#. TRANSLATORS: Option to check for app updates automatically on startup
+msgid "Check for &updates on startup"
+msgstr "起動時に更新を確認(&U)"
 
-#. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
-msgid "Render tables &inline"
-msgstr "テーブルをインライン表示(&I)"
+#. TRANSLATORS: Label for the language selection dropdown
+msgid "&Language:"
+msgstr "言語(&L):"
 
-#. TRANSLATORS: Option to join the wrapped lines of a PDF page back into paragraphs, taking away the hyphen at a line break that split a word. Turning it off keeps every line and every hyphen as they are, which suits poetry and anything whose line breaks are the content.
-msgid "&Join wrapped lines into paragraphs in PDFs"
-msgstr "PDFの折り返された行を段落にまとめる(&J)"
-
-#. TRANSLATORS: Option to take the headers and footers a PDF repeats on every page out of the text. Turning it off keeps them, which suits a document whose page-edge lines are content.
-msgid "Remove repeated page &headers and footers in PDFs"
-msgstr "PDFで毎ページ繰り返されるヘッダーとフッターを除去する(&H)"
-
-#. TRANSLATORS: Option to read text between dollar signs in Markdown documents, such as $x^2$, as a math formula. Turning it off keeps the dollar signs as plain text, which suits documents that use them for other things, such as shell variables or prices.
-msgid "Read text between dollar signs as &math in Markdown"
-msgstr "Markdownでドル記号に囲まれた部分を数式として扱う(&M)"
+#. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
+msgid "Customize &Keyboard Shortcuts..."
+msgstr "キーボードショートカットのカスタマイズ(&K)..."
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -1179,177 +1765,445 @@ msgstr "上下移動時に行頭へ移動(&S)"
 msgid "&Highlight found text"
 msgstr "見つかったテキストを選択する(&H)"
 
-#. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "しおりとメモでサウンドを再生(&S)"
-
-#. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
-msgid "&Sync caret to audio playback"
-msgstr "キャレットを音声再生に同期(&S)"
-
-#. TRANSLATORS: Label for the audio seek amount dropdown, used when skipping audio narration backward/forward
-msgid "&Audio seek amount:"
-msgstr "音声の移動量(&A):"
-
-#. TRANSLATORS: Option controlling whether seeking audio narration past the end of a chapter's file continues into the next chapter, or stops at the end of the current one
-msgid "Seeking &past the end of a chapter continues into the next"
-msgstr "章をまたいで音声を移動する(&P)"
-
-#. TRANSLATORS: Option to check for app updates automatically on startup
-msgid "Check for &updates on startup"
-msgstr "起動時に更新を確認(&U)"
-
-#. TRANSLATORS: Label for the update channel selection dropdown
-msgid "Update Channel:"
-msgstr "更新チャンネル:"
-
-#. TRANSLATORS: Stable update channel option
-msgid "Stable"
-msgstr "安定版"
-
-#. TRANSLATORS: Developer/development update channel option
-msgid "Dev"
-msgstr "開発版"
-
-#. TRANSLATORS: Label for the dropdown choosing how much Paperback writes to its log file
-msgid "Log Level:"
-msgstr "ログレベル:"
-
-#. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
-msgid "Customize &Keyboard Shortcuts..."
-msgstr "キーボードショートカットのカスタマイズ(&K)..."
-
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
 msgstr "閲覧速度（単語/分）(&R):"
 
-#. TRANSLATORS: Label for the number of recently opened documents to keep in history
-msgid "Number of &recent documents to show:"
-msgstr "最近開いた文書の表示件数(&R):"
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "変換の言語(&L):"
 
-#. TRANSLATORS: Label for the language selection dropdown
-msgid "&Language:"
-msgstr "言語(&L):"
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "方言(&D):"
 
-#. TRANSLATORS: Label/header for the Font options section
-msgid "Font"
-msgstr "フォント"
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "女性"
 
-#. TRANSLATORS: Button label to pick a font
-msgid "Choose &Font..."
-msgstr "フォントの選択(&F)..."
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "男性"
 
-#. TRANSLATORS: Button label to restore font settings to default values
-msgid "&Reset to Default Font"
-msgstr "既定のフォントに戻す(&R)"
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "中性"
 
-#. TRANSLATORS: Label/header for the Background Color options section
-msgid "Background Color"
-msgstr "背景色"
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "音声の性別(&G):"
 
-#. TRANSLATORS: Button label to pick a background color
-msgid "Choose &Background Color..."
-msgstr "背景色の変更(&B)..."
+msgid "%s times"
+msgstr "%s倍"
 
-#. TRANSLATORS: Button label to restore background color to default values
-msgid "Reset to &Default Background"
-msgstr "既定の背景色に戻す(&D)"
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "読み上げ速度(&R):"
 
-#. TRANSLATORS: Label for the line spacing dropdown
-msgid "&Line spacing:"
-msgstr "行の間隔(&L):"
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "点字テーブル(&B):"
 
-#. TRANSLATORS: Default spacing option (as opposed to relaxed/wide), shown in the line, paragraph, and letter spacing dropdowns
-msgid "Normal"
-msgstr "標準"
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "1行の点字マス数(&N):"
 
-#. TRANSLATORS: 1.5x line spacing option
-msgid "1.5×"
-msgstr "1.5倍"
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "点字をページに分割する(&T)"
 
-#. TRANSLATORS: Double line spacing option
-msgid "Double"
-msgstr "2倍"
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "1ページの点字の行数(&P):"
 
-#. TRANSLATORS: Label for the paragraph spacing dropdown
-msgid "&Paragraph spacing:"
-msgstr "段落の間隔(&P):"
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "拡大文字(&I)"
 
-#. TRANSLATORS: Relaxed paragraph spacing option
-msgid "Relaxed"
-msgstr "やや広い"
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "画像の説明を追加する(&A)"
 
-#. TRANSLATORS: Wide spacing option, shown in the paragraph and letter spacing dropdowns
-msgid "Wide"
-msgstr "広い"
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "数式を処理する（ベータ版）(&H)"
 
-#. TRANSLATORS: Label for the letter spacing dropdown
-msgid "L&etter spacing:"
-msgstr "文字の間隔(&E):"
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr "変換が完了したらメールで知らせる(&E)"
 
-#. TRANSLATORS: Very Wide letter spacing option
-msgid "Very Wide"
-msgstr "非常に広い"
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "アカウントの管理(&M)..."
 
-#. TRANSLATORS: Label for the text alignment dropdown
-msgid "Text &alignment:"
-msgstr "テキストの配置(&A):"
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "Scribeのアカウントを確認中..."
 
-#. TRANSLATORS: Left text alignment option
-msgid "Left"
-msgstr "左揃え"
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "サインアウト(&O)"
 
-#. TRANSLATORS: Center text alignment option
-msgid "Center"
-msgstr "中央揃え"
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "サインイン(&S)..."
 
-#. TRANSLATORS: Right text alignment option
-msgid "Right"
-msgstr "右揃え"
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr "サインインを開始できませんでした。もう一度実行してください。"
 
-#. TRANSLATORS: Justified text alignment option
-msgid "Justify"
-msgstr "両端揃え"
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr "サインイン用のブラウザーを開けませんでした。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr "ブラウザーでScribeにサインインしてから、Paperbackに戻ってください。"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+msgid "&Cancel Sign-In"
+msgstr "サインインをキャンセル(&C)"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "このページを閉じて、Paperbackに戻ってください。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+msgid "Sign-in cancelled."
+msgstr "サインインをキャンセルしました。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "サインインがタイムアウトしました。もう一度実行してください。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "サインイン中..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr "変換の設定を読み込めませんでした: %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr "Scribeの変換の設定を保存できませんでした: %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+msgid "You've signed out of Scribe."
+msgstr "Scribeからサインアウトしました。"
+
+msgid "Paperback couldn't open your browser."
+msgstr "ブラウザーを開けませんでした。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "Scribeにサインインしていません。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "%sでサインイン中。残り%dページ。"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "サインインが完了しませんでした。もう一度実行してください。"
+
+#. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
+msgid "Speech Dictionary"
+msgstr "読み上げ辞書"
+
+#. TRANSLATORS: Label of the list of speech dictionary rules, which are applied in order and can each be turned on or off
+msgid "&Rules:"
+msgstr "ルール(&R):"
+
+#. TRANSLATORS: Button in the speech dictionary dialog that adds a rule
+msgid "&Add..."
+msgstr "追加(&A)..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that edits the current rule
+msgid "&Edit..."
+msgstr "編集(&E)..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
+msgid "Re&move"
+msgstr "削除(&M)"
+
+#. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
+msgid "removed"
+msgstr "削除"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
+msgid "whole words"
+msgstr "単語単位"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
+msgid "words"
+msgstr "単語"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
+msgid "paragraphs, regular expression"
+msgstr "段落（正規表現）"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches text across a paragraph
+msgid "paragraphs"
+msgstr "段落"
+
+#. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
+msgid "all voices"
+msgstr "すべての音声"
+
+#. TRANSLATORS: Title of the dialog that adds a speech dictionary rule
+msgid "Add Rule"
+msgstr "ルールを追加"
+
+#. TRANSLATORS: Title of the dialog that edits a speech dictionary rule
+msgid "Edit Rule"
+msgstr "ルールを編集"
+
+#. TRANSLATORS: Label of the text a speech dictionary rule matches, or its regular expression
+msgid "&Pattern:"
+msgstr "検索する文字列(&P):"
+
+msgid "&Replacement:"
+msgstr "置換後の文字列(&R):"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+msgid "&Applies to:"
+msgstr "適用先(&A):"
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches words
+msgid "Words"
+msgstr "単語"
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches across a whole paragraph, and can be a regular expression
+msgid "Whole paragraphs"
+msgstr "段落全体"
+
+#. TRANSLATORS: Label of the choice of voices a speech dictionary rule applies to
+msgid "&Voices:"
+msgstr "音声(&V):"
+
+#. TRANSLATORS: First choice of voices for a speech dictionary rule
+msgid "All voices"
+msgstr "すべての音声"
+
+#. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
+msgid "Voices in %s"
+msgstr "%sの音声"
+
+#. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
+msgid "Match &whole words only"
+msgstr "単語単位で一致(&W)"
+
+#. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
+msgid "Regular e&xpression"
+msgstr "正規表現(&X)"
+
+#. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
+msgid "Type a pattern for the rule."
+msgstr "検索する文字列を入力してください。"
+
+msgid "The regular expression isn't valid: %s"
+msgstr "正規表現が正しくありません: %s"
+
+#. TRANSLATORS: Title of the Settings dialog
+msgid "Settings"
+msgstr "設定"
 
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
 msgstr "一般"
 
-#. TRANSLATORS: Tab label for the Reading options panel
+#. TRANSLATORS: Tab label for the Reading options panel, about moving through and searching a document
 msgid "Reading"
 msgstr "閲覧"
 
-#. TRANSLATORS: Tab label for the Readability options panel
-msgid "Readability"
-msgstr "表示"
+#. TRANSLATORS: Tab label for the Settings panel about playing audio books and narration
+#. TRANSLATORS: Name of the "Audio" category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Audio"
+msgstr "音声"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
-msgstr "色の選択"
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+msgid "Appearance"
+msgstr "外観"
 
-#. TRANSLATORS: Log level choice that turns logging off, so Paperback writes no log file at all
-msgid "Off"
-msgstr "オフ"
+#. TRANSLATORS: Tab label for the Settings panel about how a file is read, such as whether tables are shown inline
+msgid "Documents"
+msgstr "文書"
 
-#. TRANSLATORS: Log level choice that records only errors
-msgid "Errors"
-msgstr "エラー"
+msgid "Scribe"
+msgstr "Scribe"
 
-#. TRANSLATORS: Log level choice that records warnings and errors
-msgid "Warnings"
-msgstr "警告"
+#. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
+msgid "Advanced"
+msgstr "詳細設定"
 
-#. TRANSLATORS: Log level choice that records general activity, warnings and errors
-msgid "Information"
-msgstr "情報"
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+msgid "Scan Document"
+msgstr "文書のスキャン"
 
-#. TRANSLATORS: Log level choice with the detail useful for reporting a bug; the default
-msgid "Debug"
-msgstr "デバッグ"
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "スキャナー(&A):"
 
-#. TRANSLATORS: Log level choice that records everything Paperback can, which makes a very large log
-msgid "Trace"
-msgstr "トレース"
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s（応答なし）"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+msgid "So&urce:"
+msgstr "ソース(&U):"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "カラーモード(&O):"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "グレースケール"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "カラー"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+msgid "&Resolution:"
+msgstr "解像度(&R):"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%dDPI"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "白紙のページをスキップする(&K)"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "ほかのスキャナーを探す(&F)..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "スキャン(&S)"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+msgid "Scanning"
+msgstr "スキャン中"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "続けてスキャン(&M)"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+msgid "Scan &Next Page"
+msgstr "次のページをスキャン(&N)"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "再スキャン(&R)"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "スキップ(&K)"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "中止(&T)"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+msgid "&Done"
+msgstr "完了(&D)"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+msgid "Save Scan"
+msgstr "スキャンの保存"
+
+msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
+msgstr "%sは保存されていません。閉じる前に保存しますか？保存しない場合、スキャンした文書は削除されます。"
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+msgid "&Save..."
+msgstr "保存(&S)..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+msgid "&Don't Save"
+msgstr "保存しない(&D)"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+msgid "Save Scan As"
+msgstr "スキャンした文書に名前を付けて保存"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "コミックアーカイブ(*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "%sは既に存在します。置き換えますか？"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "未保存のスキャン"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "前回保存されなかったスキャンが%d件あります。"
+
+msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
+msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
+msgstr[0] "そのうち%d件はPaperbackが予期せず終了したため途中で途切れていますが、読み取り済みのページは復元しました。"
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "そのうち%d件は今は開けないため、そのまま残しています。"
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "今すぐ開きますか？「残しておく」を選ぶと、次回また確認します。"
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+msgid "&Delete..."
+msgstr "削除(&D)..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "残しておく(&K)"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "未保存のスキャン%d件を削除しますか？この操作は元に戻せません。"
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+msgid "My Scribe Documents"
+msgstr "Scribeの文書"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "Scribeにはまだ文書がありません。"
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+msgid "&Documents:"
+msgstr "文書(&D):"
+
+#. TRANSLATORS: Column of the My Scribe Documents list
+msgid "Title"
+msgstr "タイトル"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "追加日"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "ごみ箱に移動(&T)"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "ごみ箱に移動"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr "ごみ箱に移動しました。7日後にScribeから完全に削除されます。"
 
 msgid "System-Wide"
 msgstr "システム全体"
@@ -1444,6 +2298,10 @@ msgstr "文書データのインポート"
 msgid "Password is required."
 msgstr "パスワードが必要です。"
 
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "スキャンした文書を保存できませんでした: %s"
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
 msgstr "パスワード(&P):"
@@ -1524,6 +2382,18 @@ msgstr "一時しおり。"
 #. TRANSLATORS: Announced by the shortcut that reports the reading position. %s is how far through the document the reader is, e.g. "15%"; %d is the page number.
 msgid "%s, page %d"
 msgstr "%s、ページ%d"
+
+#. TRANSLATORS: Announced when read aloud is started with nothing left to read after the caret
+msgid "End of document"
+msgstr "文書の末尾です"
+
+#. TRANSLATORS: Spoken by the Play Sample button on the Audio tab of Settings
+msgid "This is a sample of the current voice and speed settings."
+msgstr "これは現在の音声と速度の設定によるサンプルです。"
+
+#. TRANSLATORS: Announced when read aloud is asked for on a system Paperback has no speech engine for yet
+msgid "Read aloud isn't available on this system yet."
+msgstr "このシステムでは、読み上げはまだ利用できません。"
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -1608,6 +2478,10 @@ msgstr "ブラウザーで寄付ページを開けません。"
 #. TRANSLATORS: Message shown when the user tries to perform an action while a help/documentation Web View window is open
 msgid "Paperback cannot perform any actions while Web View is open."
 msgstr "Webビューが開いている間はアクションを実行できません。"
+
+#. TRANSLATORS: Title of a warning dialog
+msgid "Warning"
+msgstr "警告"
 
 #. TRANSLATORS: First message in the window that downloads documents from links, before the first server answers
 msgid "Connecting..."
@@ -2057,6 +2931,14 @@ msgstr "更新を確認(&U)"
 msgid "Check for updates"
 msgstr "更新を確認します"
 
+#. TRANSLATORS: Menu item in the Help menu that opens a dialog for sending a problem report to the developer.
+msgid "&Report a Problem..."
+msgstr "問題の報告(&R)..."
+
+#. TRANSLATORS: Status-bar help text for the Help > Report a Problem menu item.
+msgid "Send a problem report to the developer"
+msgstr "開発者に問題を報告します"
+
 #. TRANSLATORS: Menu item in the Help menu to open the donation page for the application.
 msgid "&Donate"
 msgstr "寄付(&D)"
@@ -2064,6 +2946,18 @@ msgstr "寄付(&D)"
 #. TRANSLATORS: Status-bar help text for the Help > Donate menu item.
 msgid "Support Paperback development"
 msgstr "Paperbackの開発を支援します"
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+msgid "&Convert Document..."
+msgstr "文書を変換(&C)..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+msgid "&My Documents..."
+msgstr "文書の一覧(&M)..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "&Scribe"
 
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 msgid "&Word Count..."
@@ -2128,6 +3022,49 @@ msgstr "ソースを表示(&S)"
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 msgid "Open the document source in a new tab"
 msgstr "新しいタブで文書のソースを開きます"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+msgid "&Same as Other Documents"
+msgstr "ほかの文書と同じ(&S)"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
+msgid "Read this document with the page layout set in Settings"
+msgstr "設定で選んだページレイアウトでこの文書を読みます"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+msgid "&Automatic"
+msgstr "自動(&A)"
+
+#. TRANSLATORS: Status-bar help text for the Automatic page layout item
+msgid "Read this document in its own order, joining wrapped lines"
+msgstr "文書自体の順序で、折り返された行をつなげて読みます"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+msgid "By &Columns"
+msgstr "段組みごと(&C)"
+
+#. TRANSLATORS: Status-bar help text for the By Columns page layout item
+msgid "Find the columns of each page instead of following the document's own order"
+msgstr "文書自体の順序ではなく、各ページの段組みを見つけて読みます"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+msgid "By Columns, &Every Line Apart"
+msgstr "段組みごと、行を分けたまま(&E)"
+
+#. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
+msgid "Find the columns of each page and keep every line separate"
+msgstr "各ページの段組みを見つけ、行をつなげずに読みます"
+
+#. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+msgid "Page &Layout"
+msgstr "ページレイアウト(&L)"
+
+msgid "How this document's pages are read"
+msgstr "この文書のページを読む方法を選びます"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "サービス(&S)"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -2408,6 +3345,126 @@ msgstr "パーセント移動(&P)"
 msgid "Go to percent"
 msgstr "パーセントを指定して移動します"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "スキャン"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr "「スキャンした文書に名前を付けて保存」は、スキャンした文書でだけ使えます。"
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "%sとして保存しました。"
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr "途中で途切れたスキャンを復元中..."
+
+msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
+msgstr "%sはPaperbackの終了で途中で途切れましたが、読み取り済みのページは復元しました。"
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "%sは今は開けないため、そのまま残しています。"
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "Scribeで変換"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr "先に、設定の「Scribe」タブでScribeにサインインしてください。"
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "%sをScribeで変換しますか？"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+msgid "&Convert"
+msgstr "変換(&C)"
+
+msgid "C&hoose Another File..."
+msgstr "別のファイルを選択(&H)..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "残りは%dページです。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "すべて変換するには%dページが必要です。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr "最初の数ページだけを無料のプレビューとして変換します。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "変換には%dページを使います。"
+
+msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
+msgstr "ページ数はScribeが文書をレイアウトするときに数え、1ページごとに残りを1ページ使います。"
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr "変換では、文書1ページごとにScribeのページを1ページ使います。"
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "Scribeで変換する文書の選択"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s（Scribe）"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+msgid "Uploading to Scribe..."
+msgstr "Scribeにアップロード中..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+msgid "Opening from Scribe..."
+msgstr "Scribeから開いています..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid "Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr "変換結果を読み込むための一時コピーを作成できませんでした: %s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr "読み始められます。残りのページは順次届きます。"
+
+msgid "This document needs a password to convert."
+msgstr "この文書を変換するにはパスワードが必要です。"
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "%sの準備ができました。"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "Scribeで順番待ち中..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Scribeが変換を開始しています..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "変換中: %s%"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "画像の説明を作成中: %s%"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr "設定の「Scribe」タブで、もう一度Scribeにサインインしてください。"
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+msgid "Scribe couldn't convert the document."
+msgstr "Scribeで文書を変換できませんでした。"
+
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
 msgid_plural "%d characters copied."
@@ -2461,10 +3518,6 @@ msgstr "再表示(&R)"
 msgid "Restore Paperback"
 msgstr "Paperbackを再度表示します"
 
-#. TRANSLATORS: Status bar help text for the tray menu's "Exit" item
-msgid "Exit Paperback"
-msgstr "Paperbackの終了"
-
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open..."
 msgstr "開く..."
@@ -2472,6 +3525,14 @@ msgstr "開く..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "URLから開く..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Scan Document..."
+msgstr "文書をスキャン..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Save Scan As..."
+msgstr "スキャンした文書に名前を付けて保存..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
@@ -2734,6 +3795,14 @@ msgid "Play/Pause Audio"
 msgstr "音声の再生/一時停止"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Go to Time..."
+msgstr "指定時間へ移動..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Announce Chapter Progress"
+msgstr "章の進み具合を読み上げ"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Seek Audio Forward"
 msgstr "音声を進める"
 
@@ -2845,10 +3914,6 @@ msgstr "編集"
 msgid "View"
 msgstr "表示"
 
-#. TRANSLATORS: Name of the "Audio" category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Audio"
-msgstr "音声"
-
 #. TRANSLATORS: Name of the "Tools" category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
 msgid "Tools"
 msgstr "ツール"
@@ -2920,9 +3985,9 @@ msgstr "[画像のみ。EnterキーでOCRを実行します。]"
 msgid "[Image only. This page has no text to read.]"
 msgstr "[画像のみ。このページには読めるテキストがありません。]"
 
-#. TRANSLATORS: Error shown when opening a comic book archive packed with RAR (.cbr), which Paperback cannot read
-msgid "Paperback cannot read RAR comic archives. Repack it as a .cbz to read it here."
-msgstr "PaperbackはRAR形式のコミックアーカイブには対応していません。.cbz形式に変換してから開いてください。"
+#. TRANSLATORS: A table of contents entry for one volume of a braille book; {} is the volume's number
+msgid "Volume {}"
+msgstr "第{}巻"
 
 #. TRANSLATORS: Error shown when a comic book archive (.cbz) cannot be opened; {} is the underlying error
 msgid "Failed to parse comic archive: {}"
@@ -2970,6 +4035,7 @@ msgid "Figure"
 msgstr "図"
 
 #. TRANSLATORS: Label standing in for a picture in a WinHelp topic, shown as "[Image]"
+#. TRANSLATORS: Label standing in for a picture in an OS/2 help panel, shown as "[Image]"
 msgid "Image"
 msgstr "画像"
 
@@ -3028,6 +4094,10 @@ msgstr "トピック{}"
 #. TRANSLATORS: Error shown when an HTML file has no content; {} is the file path
 msgid "HTML file is empty: {}"
 msgstr "HTMLファイルが空です: {}"
+
+#. TRANSLATORS: Error shown when an OS/2 help file (.inf or .hlp) cannot be read; {} is the underlying error
+msgid "Failed to parse OS/2 help file: {}"
+msgstr "OS/2ヘルプファイルを解析できません: {}"
 
 #. TRANSLATORS: Error shown when a MOBI file's header is missing Huffman compression parameters
 msgid "Missing HUFF parameters in header"
@@ -3242,6 +4312,14 @@ msgstr "ファイルの内容がプレーンテキストではないようです
 msgid "Legacy DOC parse failed: {}. OOXML fallback failed: {}"
 msgstr "旧形式DOCとしての解析に失敗しました: {}。OOXMLとしての再試行も失敗しました: {}"
 
+#. TRANSLATORS: Error shown when an XPS document has no pages
+msgid "XPS file contains no pages"
+msgstr "XPSファイルにページがありません"
+
+#. TRANSLATORS: Shown in place of an XPS page that has no text, such as a scanned one
+msgid "This page has no text."
+msgstr "このページにはテキストがありません。"
+
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 msgid "No file extension found for: {}"
 msgstr "拡張子がありません: {}"
@@ -3254,12 +4332,31 @@ msgstr "この拡張子に対応するパーサーがありません: .{}"
 msgid "All parsers failed for extension: .{}"
 msgstr "この拡張子のパーサーがすべて失敗しました: .{}"
 
+#. TRANSLATORS: Announced with how far into an audiobook's chapter the reader is: the time left in it; {} is written like 12:05
+msgid "{} left"
+msgstr "残り{}"
+
+#. TRANSLATORS: Announced for how far into an audiobook the reader is: the first {} is the time played so far and the second how long it runs, both written like 1:02:03
+msgid "{} of {}"
+msgstr "{}/{}"
+
+#. TRANSLATORS: Announced with how far through a book's chapter the reader is: the number of words left in it. %d is the number.
+msgid "%d word left"
+msgid_plural "%d words left"
+msgstr[0] "残り%d語"
+
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 msgid "image"
 msgstr "image"
 
+msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
+msgstr "分割されたRARアーカイブは開けません。1つのアーカイブに結合してから開いてください。"
+
 msgid "Current version is not a valid semver."
 msgstr "現在のバージョンが有効なsemverではありません。"
+
+msgid "No release has a valid semver tag."
+msgstr "有効なsemverタグを持つリリースがありません。"
 
 msgid "Latest release tag is not a valid semver."
 msgstr "最新リリースのタグが有効なsemverではありません。"
@@ -3366,11 +4463,11 @@ msgstr "ログ:"
 msgid "Update cancelled."
 msgstr "更新を中止しました。"
 
+msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
+msgstr "%sを終了して、更新のディスクイメージを開きます。新しいバージョンをアプリケーションフォルダーにドラッグして、インストールを完了してください。"
+
 msgid "Failed to open disk image"
 msgstr "ディスクイメージを開けません"
-
-msgid "The update has been downloaded and its disk image opened. Quit %s and drag the new version into Applications to finish installing."
-msgstr "更新をダウンロードし、ディスクイメージを開きました。%sを終了し、新しいバージョンをアプリケーションフォルダーにドラッグしてインストールを完了してください。"
 
 msgid "Invalid application metadata"
 msgstr "アプリケーションのメタデータが正しくありません"
@@ -3450,8 +4547,8 @@ msgstr "セキュリティエラー"
 msgid "The update server returned HTTP error %s."
 msgstr "更新サーバーがHTTPエラー%sを返しました。"
 
-msgid "Could not reach the update server: %s"
-msgstr "更新サーバーに接続できません: %s"
+msgid "Could not reach the update server. Check your internet connection and try again."
+msgstr "更新サーバーに接続できません。インターネット接続を確認して、もう一度実行してください。"
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -3576,6 +4673,15 @@ msgstr "ショートカットの初期化"
 msgid "{} (not on this keyboard layout)"
 msgstr "{}（現在のキー配列にないキー）"
 
+msgid "&Show/Hide"
+msgstr "表示/非表示(&S)"
+
+msgid "Show or hide the window"
+msgstr "ウィンドウを表示または非表示にします"
+
+msgid "Close the app"
+msgstr "アプリケーションを終了します"
+
 #: kt swift
 msgid "Export Document Data"
 msgstr "文書データのエクスポート"
@@ -3682,6 +4788,7 @@ msgstr "本を開く"
 msgid "Locate"
 msgstr "場所を指定"
 
+#. TRANSLATORS: Button confirming removal of a bookmark and its note
 #: kt swift
 msgid "Remove"
 msgstr "削除"
@@ -3730,11 +4837,6 @@ msgstr "読み上げ速度"
 msgid "Pitch"
 msgstr "ピッチ"
 
-#. TRANSLATORS: Row label navigating to the custom speech pronunciation dictionary
-#: swift
-msgid "Speech Dictionary"
-msgstr "読み上げ辞書"
-
 #: kt swift
 msgid "Play Sample"
 msgstr "サンプルを再生"
@@ -3774,20 +4876,10 @@ msgstr "前回開いていた文書を復元する"
 msgid "Swipe up moves forward"
 msgstr "上スワイプで進む"
 
-#. TRANSLATORS: Row label for the document's title in the Document Info sheet
-#: kt swift
-msgid "Title"
-msgstr "タイトル"
-
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
 msgid "Author"
 msgstr "著者"
-
-#. TRANSLATORS: Row label for the document's total word count
-#: kt swift
-msgid "Words"
-msgstr "単語数"
 
 #. TRANSLATORS: Row label for the document's total line count
 #: kt swift
@@ -3879,27 +4971,27 @@ msgid "Pattern & Replacement"
 msgstr "検索と置換"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
-#: swift
+#: kt swift
 msgid "Pattern"
 msgstr "検索する文字列"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
-#: swift
+#: kt swift
 msgid "Replacement"
 msgstr "置換後の文字列"
 
 #. TRANSLATORS: Toggle limiting a word-scope rule to whole-word matches only (no partial-word matches)
-#: swift
+#: kt swift
 msgid "Whole word only"
 msgstr "単語単位で一致"
 
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
-#: swift
+#: kt swift
 msgid "Regular expression (\\1 = first capture group)"
 msgstr "正規表現（\\1 = 1番目のキャプチャグループ）"
 
 #. TRANSLATORS: Toggle for whether this text-substitution rule is currently active
-#: swift
+#: kt swift
 msgid "Enabled"
 msgstr "有効"
 
@@ -3909,7 +5001,7 @@ msgid "Apply to"
 msgstr "適用先"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
-#: swift
+#: kt swift
 msgid "Voices"
 msgstr "音声"
 
@@ -3918,20 +5010,10 @@ msgstr "音声"
 msgid "New Rule"
 msgstr "新しいルール"
 
-#. TRANSLATORS: Navigation title shown when creating a new text-substitution rule vs. editing an existing one
-#: swift
-msgid "Edit Rule"
-msgstr "ルールを編集"
-
-#. TRANSLATORS: Button to save the rule and dismiss the editor
-#: swift
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+#: kt swift
 msgid "Save"
 msgstr "保存"
-
-#. TRANSLATORS: Row label for selecting all TTS voices as the target of a rule, rather than a specific language or voice
-#: swift
-msgid "All voices"
-msgstr "すべての音声"
 
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
@@ -3981,13 +5063,8 @@ msgstr "タイマーを停止"
 msgid "Start Timer"
 msgstr "タイマーを開始"
 
-#. TRANSLATORS: Accessibility label for the "+" button that adds a new speech dictionary rule
-#: swift
-msgid "Add Rule"
-msgstr "ルールを追加"
-
 #. TRANSLATORS: Message shown when no speech dictionary rules have been created yet
-#: swift
+#: kt swift
 msgid "No Rules"
 msgstr "ルールがありません"
 
@@ -4030,11 +5107,6 @@ msgstr "一時停止"
 #: kt swift
 msgid "Play"
 msgstr "再生"
-
-#. TRANSLATORS: Accessibility announcement spoken when trying to navigate past the start or end of the document
-#: swift
-msgid "End of document"
-msgstr "文書の末尾です"
 
 #. TRANSLATORS: Accessibility announcement spoken when trying to navigate past the start or end of the document
 #: swift
@@ -4218,14 +5290,6 @@ msgstr "展開する"
 msgid "This document contains {} words."
 msgstr "この文書の単語数は{}です。"
 
-#. TRANSLATORS: Unit label shown under the large word-count number. Which of the
-#. three forms is used depends on the target language's own plural rule, read
-#. from its catalogue (see nt() in Translations.kt). The "many" form's trailing
-#. character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: kt
-msgid "words"
-msgstr "単語"
-
 #. TRANSLATORS: Accessibility action on a text line to dismiss the in-document search
 #: kt
 msgid "Close Search"
@@ -4274,11 +5338,6 @@ msgstr "その他のオプション"
 #: swift kt
 msgid "Pause Read Aloud"
 msgstr "読み上げを一時停止"
-
-#. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
-msgid "Read Aloud"
-msgstr "読み上げを開始"
 
 #. TRANSLATORS: Menu item / accessibility action to open the export document dialog
 #: kt
@@ -4603,11 +5662,6 @@ msgstr "数式"
 msgid "No matches."
 msgstr "見つかりません。"
 
-#. TRANSLATORS: Label for the picker choosing whether the app follows the system light/dark setting or is pinned to one of them
-#: swift
-msgid "Appearance"
-msgstr "外観"
-
 #. TRANSLATORS: Appearance option following the phone's own light/dark setting
 #: swift
 msgid "System"
@@ -4812,6 +5866,228 @@ msgstr "平均再生時間"
 msgid "Select audio speed"
 msgstr "音声の速度を選択"
 
+#. TRANSLATORS: Section header in Settings grouping controls for how document text is displayed
+#: kt swift
+msgid "Readability"
+msgstr "表示"
+
+#. TRANSLATORS: Go To mode option: navigate to a time in an audiobook, such as 1:23:45
+#: kt swift
+msgid "Time"
+msgstr "時間"
+
+#. TRANSLATORS: Shown and announced with how far through a book's chapter the reader is: the number of words left in it; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
+#: kt swift
+msgid "{} word left"
+msgstr "残り{}語"
+
+#: kt swift
+msgid "{} words left"
+msgstr "残り{}語"
+
+#: kt swift
+msgid "{} words left⁣"
+msgstr "残り{}語"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show book progress"
+msgstr "本全体の進み具合を表示"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show chapter progress"
+msgstr "章の進み具合を表示"
+
+#. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
+#: kt swift
+msgid "Bookmark"
+msgstr "しおり"
+
+#. TRANSLATORS: Announced after clearing a bookmark's note, which keeps the bookmark
+#: kt swift
+msgid "Note deleted."
+msgstr "メモを削除しました。"
+
+#. TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
+#: kt swift
+msgid "Note: {}"
+msgstr "メモ: {}"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Add Bookmark"
+msgstr "しおりを追加"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Remove Bookmark"
+msgstr "しおりを削除"
+
+#. TRANSLATORS: VoiceOver value of the bookmark button when the bookmark at the current paragraph has a note
+#: kt swift
+msgid "Has note"
+msgstr "メモあり"
+
+#. TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
+#: kt swift
+msgid "Remove this bookmark and its note?"
+msgstr "このしおりとメモを削除しますか？"
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Edit Note..."
+msgstr "メモを編集..."
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Add Note..."
+msgstr "メモを追加..."
+
+#. TRANSLATORS: Label for the picker choosing whether the Bookmarks screen shows everything, only bookmarks, or only notes
+#: swift
+msgid "Show"
+msgstr "表示"
+
+#. TRANSLATORS: Swipe / accessibility action deleting a bookmark from the Bookmarks screen
+#: kt swift
+msgid "Delete"
+msgstr "削除"
+
+#. TRANSLATORS: Title shown when the current document has no bookmarks or notes
+#: kt swift
+msgid "No Bookmarks"
+msgstr "しおりがありません"
+
+#. TRANSLATORS: Description shown under the "No Bookmarks" title
+#: kt swift
+msgid "Tap the bookmark button while reading to mark your place."
+msgstr "読書中にしおりボタンをタップすると、現在の位置にしおりを挟めます。"
+
+#. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
+#: swift
+msgid "Double-tap to edit."
+msgstr "ダブルタップで編集します。"
+
+#. TRANSLATORS: Heading over the passage (or audiobook time) a bookmark note is attached to
+#: swift
+msgid "Bookmarked"
+msgstr "しおりの位置"
+
+#. TRANSLATORS: Heading over the text field where a bookmark's note is typed
+#: swift
+msgid "Note"
+msgstr "メモ"
+
+#. TRANSLATORS: Button that clears a bookmark's note but keeps the bookmark
+#: kt swift
+msgid "Delete Note"
+msgstr "メモを削除"
+
+#. TRANSLATORS: TalkBack action label for a long press on the bookmark button, which opens its note and list options
+#: kt
+msgid "show note and bookmark options"
+msgstr "メモとしおりのオプションを表示"
+
+#. TRANSLATORS: TalkBack action label for a bookmark in the Bookmarks screen, read as "double tap to go to bookmark"
+#: kt
+msgid "go to bookmark"
+msgstr "しおりへ移動"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+#: kt swift
+msgid "Same as Other Documents"
+msgstr "ほかの文書と同じ"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+#: kt swift
+msgid "By Columns"
+msgstr "段組みごと"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+#: kt swift
+msgid "By Columns, Every Line Apart"
+msgstr "段組みごと、行を分けたまま"
+
+#. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+#: kt swift
+msgid "Page Layout"
+msgstr "ページレイアウト"
+
+#. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
+#: kt swift
+msgid "Page layout of PDF and XPS documents"
+msgstr "PDFとXPS文書のページレイアウト"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+#: kt
+msgid "Applies to"
+msgstr "適用先"
+
+#. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
+#: kt
+msgid "Change how words are read aloud, without changing the document."
+msgstr "文書を変更せずに、単語の読み方を変えます。"
+
+#: kt
+msgid "Moved to {} of {}"
+msgstr "{}番目に移動しました（全{}件）"
+
+#. TRANSLATORS: Announced after a speech dictionary rule is deleted
+#: kt
+msgid "Rule deleted"
+msgstr "ルールを削除しました。"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
+#: kt
+msgid "Move Up"
+msgstr "上へ移動"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
+#: kt
+msgid "Move Down"
+msgstr "下へ移動"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
+#: kt
+msgid "Turn Off"
+msgstr "オフにする"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
+#: kt
+msgid "Turn On"
+msgstr "オンにする"
+
+#. TRANSLATORS: TalkBack state of a speech dictionary rule that is on
+#: kt
+msgid "On"
+msgstr "オン"
+
+#. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
+#: kt
+msgid "edit rule"
+msgstr "ルールを編集"
+
+#. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
+#: kt
+msgid "Use Add Rule to change how a word or pattern is read aloud."
+msgstr "「ルールを追加」で、単語やパターンの読み方を変えられます。"
+
+#~ msgid "Failed to create IPC server"
+#~ msgstr "IPCサーバーを作成できません"
+
+#~ msgid "&Join wrapped lines into paragraphs in PDFs"
+#~ msgstr "PDFの折り返された行を段落にまとめる(&J)"
+
+#~ msgid "Play &sounds on bookmarks and notes"
+#~ msgstr "しおりとメモでサウンドを再生(&S)"
+
+#~ msgid "Exit Paperback"
+#~ msgstr "Paperbackの終了"
+
+#~ msgid "Could not reach the update server: %s"
+#~ msgstr "更新サーバーに接続できません: %s"
+
 #~ msgid "Window Hotkey"
 #~ msgstr "ウィンドウを開くホットキー"
 
@@ -4823,10 +6099,6 @@ msgstr "音声の速度を選択"
 
 #~ msgid "1.5\\u{00d7}"
 #~ msgstr "1.5倍"
-
-#~ msgid "Selected %d character."
-#~ msgid_plural "Selected %d characters."
-#~ msgstr[0] "%d文字を選択しました。"
 
 #~ msgid "unsupported content"
 #~ msgstr "サポートされていないコンテンツ"
@@ -5212,9 +6484,6 @@ msgstr "音声の速度を選択"
 
 #~ msgid "Root"
 #~ msgstr "ルート"
-
-#~ msgid "Open folder containing the document"
-#~ msgstr "文書が保存されているフォルダーを開きます"
 
 #~ msgid "Paperback Update"
 #~ msgstr "Paperbackの更新"
