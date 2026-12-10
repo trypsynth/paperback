@@ -65,6 +65,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
+      # The mobile core carries its translations, compiled by gettext's msgfmt.
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
@@ -131,6 +134,9 @@ jobs:
         with:
           java-version: '25'
           distribution: 'temurin'
+      # The mobile core carries its translations, compiled by gettext's msgfmt.
+      - name: Install gettext
+        run: sudo apt-get update && sudo apt-get install -y gettext
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
@@ -224,6 +230,12 @@ jobs:
             ios/Paperback/Readmes
             ios/Paperback/*.lproj
           key: xcframework-${{ hashFiles('Cargo.lock', 'crates/**/*.rs', 'crates/xtask/src/ios.rs', 'po/*.po', 'doc/readme*.md') }}
+      # The mobile core carries its translations, compiled by gettext's msgfmt.
+      - name: Install gettext
+        if: steps.xcframework.outputs.cache-hit != 'true'
+        run: |
+          brew install gettext
+          echo "/opt/homebrew/opt/gettext/bin" >> "$GITHUB_PATH"
       - name: Build the XCFramework and Swift bindings
         if: steps.xcframework.outputs.cache-hit != 'true'
         run: cargo xtask ios --release

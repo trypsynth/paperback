@@ -10,6 +10,15 @@ func t(_ key: String) -> String {
 	return String(key.dropLast(pluralManyMarker.count))
 }
 
+/// The catalogue the core's own strings come from, for the localization iOS chose for the app's: the same catalogue, as `cargo xtask ios` names its folder by BCP-47 (`zh-Hans`, `pt-BR`) rather than by the po file.
+func coreLanguage(_ localization: String?) -> String {
+	switch localization {
+	case "zh-Hans": "zh_CN"
+	case let localization?: localization
+	case nil: "en"
+	}
+}
+
 /// Read from the catalogue header rather than hardcoded, like Android's: Bosnian gives 21 the form of 1, Polish gives it to 1 alone, though both want three forms.
 struct PluralRule {
 	private let forms: Int
