@@ -9,15 +9,14 @@ msgstr ""
 "Project-Id-Version: paperback 0.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 10:21-0700\n"
-"PO-Revision-Date: 2026-12-10 02:06+0100\n"
+"PO-Revision-Date: 2026-12-10 05:09+0100\n"
 "Last-Translator: Nikola Jović <wwenikola123@gmail.com>\n"
 "Language-Team: \n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : 2);\n"
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../src\n"
 "X-Poedit-KeywordsList: _;wxTRANSLATE;wxPLURAL:1,2\n"
@@ -34,28 +33,20 @@ msgid "Report a Problem"
 msgstr "Prijavi problem"
 
 #. TRANSLATORS: Asked at startup after the app crashed or was closed unexpectedly. %s is the app's name.
-msgid ""
-"%s closed unexpectedly the last time it ran. Would you like to report the "
-"problem?"
-msgstr ""
-"%s se neočekivano zatvorio prilikom poslednjeg pokretanja. Da li želite da "
-"prijavite problem?"
+msgid "%s closed unexpectedly the last time it ran. Would you like to report the problem?"
+msgstr "%s se neočekivano zatvorio prilikom poslednjeg pokretanja. Da li želite da prijavite problem?"
 
 #. TRANSLATORS: Check box in the question asked after a crash, which stops the question being asked again
 msgid "&Don't ask again"
 msgstr "&Ne pitaj ponovo"
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog after a crash. %s is the app's name.
-msgid ""
-"%s closed unexpectedly the last time it ran. Describe what you were doing "
-"when it happened."
-msgstr ""
-"%s se neočekivano zatvorio prilikom poslednjeg pokretanja. Opišite šta ste "
-"uradili kada se to dogodilo."
+msgid "%s closed unexpectedly the last time it ran. Describe what you were doing when it happened."
+msgstr "%s se neočekivano zatvorio prilikom poslednjeg pokretanja. Opišite šta ste radili kada se to dogodilo."
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog
 msgid "Describe the problem, and what you were doing when it happened."
-msgstr "Opišite problem, i šta ste radili kada se dogodio."
+msgstr "Opišite problem i šta ste radili kada se dogodio."
 
 #. TRANSLATORS: Label of the field for describing the problem in the Report a Problem dialog
 msgid "&What happened:"
@@ -70,12 +61,8 @@ msgid "&Include the log"
 msgstr "&Uključi dnevnik"
 
 #. TRANSLATORS: Explains what a problem report contains, in the Report a Problem dialog. %s is the app's name.
-msgid ""
-"The report also includes %s's version and your operating system. Select "
-"Preview to see everything that will be sent."
-msgstr ""
-"Prijava takođe uključuje %s verziju i vaš operativni sistem. Izaberite "
-"pregled kako biste pregledali sve što će biti poslato."
+msgid "The report also includes %s's version and your operating system. Select Preview to see everything that will be sent."
+msgstr "Prijava takođe uključuje verziju aplikacije %s i vaš operativni sistem. Izaberite „Pregled“ da biste videli sve što će biti poslato."
 
 #. TRANSLATORS: Button in the Report a Problem dialog that shows the report before it is sent
 #| msgid "Preview"
@@ -124,12 +111,8 @@ msgstr "Hvala vam. Vaša prijava je poslata."
 msgid "Success"
 msgstr "Uspeh"
 
-msgid ""
-"Email can't be delivered to that address. Check it for typing mistakes, or "
-"leave it blank."
-msgstr ""
-"Email ne može biti dostavljen na ovu adresu. Proverite greške u pisanju, ili "
-"ostavite polje prazno."
+msgid "Email can't be delivered to that address. Check it for typing mistakes, or leave it blank."
+msgstr "Email ne može biti dostavljen na ovu adresu. Proverite da li ste je ispravno upisali, ili ostavite polje prazno."
 
 #. TRANSLATORS: Shown when the report server has taken as many reports as it will for the day
 msgid "Too many reports have been sent today."
@@ -148,8 +131,7 @@ msgid ""
 msgstr ""
 "%s\n"
 "\n"
-"Da li želite da sačuvate prijavu kao datoteku, kako biste mogli da je "
-"pošaljete na drugi način?"
+"Da li želite da sačuvate prijavu kao datoteku, kako biste mogli da je pošaljete na drugi način?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 msgid "Save Report"
@@ -170,7 +152,7 @@ msgstr "Prijava je sačuvana."
 
 #| msgid "the download could not be saved: {}"
 msgid "The report couldn't be saved: %s"
-msgstr "Prijava nije mogla biti poslata: %s"
+msgstr "Prijava nije mogla biti sačuvana: %s"
 
 #. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
 msgid "Create a &Start Menu shortcut"
@@ -186,7 +168,7 @@ msgstr "Podesi Paperback kao podrazumevanu aplikaciju za PDF datoteke (*.pdf)"
 
 #. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
 msgid "Add Paperback's folder to PATH, for the pb command"
-msgstr "Dodaj Paperback folder u putanju, za pb komandu"
+msgstr "Dodaj Paperback folder u PATH promenljivu, za komandu pb"
 
 #. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
 #| msgid "Open Document"
@@ -213,7 +195,7 @@ msgstr "Preuzimanje %d od %d: %s"
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 msgid "Add the pb command-line tool to PATH"
-msgstr "Dodaj pb alatku komandne linije u putanju"
+msgstr "Dodaj alatku komandne linije pb u PATH promenljivu"
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
@@ -223,9 +205,7 @@ msgstr "ZIP arhive (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 msgid "OCR needs Tesseract. Install it from your package manager."
-msgstr ""
-"Za optičko prepoznavanje znakova je neophodan Tesseract. Instalirajte ga iz "
-"vašeg upravljača paketima."
+msgstr "Za optičko prepoznavanje znakova je neophodan Tesseract. Instalirajte ga iz vašeg upravljača paketima."
 
 #. TRANSLATORS: Announced when the OCR engine fails on a page
 msgid "OCR failed."
@@ -237,17 +217,11 @@ msgstr "Optičko prepoznavanje znakova nije dostupno na ovom sistemu."
 
 #. TRANSLATORS: Announced when OCR can't run because the system has no OCR language installed
 msgid "No OCR language is installed. Add one in your system language settings."
-msgstr ""
-"Nijedan jezik za optičko prepoznavanje nije instaliran. Možete dodati neki u "
-"podešavanjima jezika vašeg sistema."
+msgstr "Nijedan jezik za optičko prepoznavanje nije instaliran. Možete dodati neki u podešavanjima jezika vašeg sistema."
 
 #. TRANSLATORS: Announced on Linux when Tesseract is installed but has no language data for OCR
-msgid ""
-"No OCR language is installed. Install a Tesseract language package from your "
-"package manager."
-msgstr ""
-"Nijedan jezik za optičko prepoznavanje znakova nije instaliran. Instalirajte "
-"Tesseract paket jezika iz vašeg upravljača paketima."
+msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
+msgstr "Nijedan jezik za optičko prepoznavanje znakova nije instaliran. Instalirajte Tesseract paket jezika iz vašeg upravljača paketima."
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 msgid "Flatbed"
@@ -256,11 +230,11 @@ msgstr "Ravna platforma"
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
 #| msgid "Document exported"
 msgid "Document feeder, one side"
-msgstr "Prilagač dokumenata, jedna stranica"
+msgstr "Ulagač dokumenata, jedna strana"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 msgid "Document feeder, both sides"
-msgstr "Prilagač dokumenata, obe strane"
+msgstr "Ulagač dokumenata, obe strane"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 #| msgid "No text found."
@@ -286,55 +260,40 @@ msgstr[2] "Stranica %d: %d reči."
 
 #. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
 msgid "Page %d was upside down; corrected."
-msgstr "Stranica %d je okrenuta naopako; ispravljeno."
+msgstr "Stranica %d je bila okrenuta naopako; ispravljeno."
 
 #. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
 msgid "Page %d was sideways; corrected."
-msgstr "Stranica %d je sa strane; ispravljeno."
+msgstr "Stranica %d je bila okrenuta bočno; ispravljeno."
 
 #. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
 msgid "Some text touches the edge, so the page might not be lined up."
-msgstr "Neki tekst dodiruje ivicu, pa stranica možda neće biti poravnata."
+msgstr "Neki tekst dodiruje ivicu, pa stranica možda nije poravnata."
 
 #. TRANSLATORS: Said after a scanned page on which only a few words were found
 msgid "Only a little text was found, so the page might not be lined up."
-msgstr "Malo teksta je pronađeno, stranica možda nije poravnata."
+msgstr "Pronađeno je malo teksta, pa stranica možda nije poravnata."
 
-msgid ""
-"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
-"go on to the next page."
-msgstr ""
-"Kako biste je ponovo skenirali, ispravite je i izaberite skeniraj ponovo. U "
-"suprotnom pritisnite Enter da nastavite na narednu stranicu."
+msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+msgstr "Kako biste je ponovo skenirali, ispravite je i izaberite „Skeniraj ponovo“. U suprotnom pritisnite Enter da nastavite na narednu stranicu."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
-msgid ""
-"Page %d looks blank. If it is the wrong side up, turn it over and choose "
-"Rescan. Otherwise choose Skip to leave it out."
+msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
 msgstr ""
-"Izgleda da je stranica %d prazna. Ako je okrenuta naopako, okrenite je i "
-"izaberite skeniraj ponovo. U suprotnom izaberite preskoči kako biste je "
+"Izgleda da je stranica %d prazna. Ako je okrenuta pogrešnom stranom, okrenite je i izaberite „Skeniraj ponovo“. U suprotnom izaberite „Preskoči“ kako biste je "
 "izostavili."
 
 #. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
 msgid "It looks blank; it might be the wrong side up."
-msgstr "Izgleda prazno; možda je okrenuta naopako."
+msgstr "Izgleda prazna; možda je okrenuta pogrešnom stranom."
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
-msgid ""
-"Every page was blank. The pages might be the wrong side up. Turn the stack "
-"over and scan again."
-msgstr ""
-"Sve stranice su bile prazne. Stranice su možda okrenute naopako. Okrenite "
-"gomilu a zatim ponovo skenirajte."
+msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
+msgstr "Sve stranice su bile prazne. Stranice su možda okrenute pogrešnom stranom. Okrenite gomilu, a zatim ponovo skenirajte."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
-msgid ""
-"Put the next page on the glass and press Enter to scan it, or press Escape "
-"to finish."
-msgstr ""
-"Stavite narednu stranicu na staklo a zatim pritisnite Enter da je skenirate, "
-"ili pritisnite Escape da završite."
+msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+msgstr "Stavite narednu stranicu na staklo, a zatim pritisnite Enter da je skenirate, ili pritisnite Escape da završite."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 msgid "Scanned %d page."
@@ -343,21 +302,11 @@ msgstr[0] "Skenirana %d stranica."
 msgstr[1] "Skenirane %d stranice."
 msgstr[2] "Skenirano %d stranica."
 
-msgid ""
-"%d blank page left out. It might have been the wrong side up; turn it over "
-"and choose Scan More to scan it again."
-msgid_plural ""
-"%d blank pages left out. They might have been the wrong side up; turn them "
-"over and choose Scan More to scan them again."
-msgstr[0] ""
-"%d prazna stranica izostavljena. Možda je okrenuta naopako; okrenite je a "
-"zatim izaberite skeniraj još kako biste je ponovo skenirali."
-msgstr[1] ""
-"%d prazne stranice izostavljene. Možda su okrenute naopako; okrenite ih a "
-"zatim izaberite skeniraj još kako biste ih ponovo skenirali."
-msgstr[2] ""
-"%d praznih stranica izostavljeno. Možda su okrenute naopako; okrenite ih a "
-"zatim izaberite skeniraj još kako biste ih ponovo skenirali."
+msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
+msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
+msgstr[0] "%d prazna stranica izostavljena. Možda je okrenuta pogrešnom stranom; okrenite je, a zatim izaberite „Skeniraj još“ kako biste je ponovo skenirali."
+msgstr[1] "%d prazne stranice izostavljene. Možda su okrenute pogrešnom stranom; okrenite ih, a zatim izaberite „Skeniraj još“ kako biste ih ponovo skenirali."
+msgstr[2] "%d praznih stranica izostavljeno. Možda su okrenute pogrešnom stranom; okrenite ih, a zatim izaberite „Skeniraj još“ kako biste ih ponovo skenirali."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 msgid "%d sheet"
@@ -388,9 +337,7 @@ msgstr "{}, {}, {}."
 
 #. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
 msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr ""
-"Kako biste skenirali još, stavite ih i pritisnite Enter. Pritisnite Escape "
-"da završite."
+msgstr "Kako biste skenirali još, stavite ih i pritisnite Enter. Pritisnite Escape da završite."
 
 #. TRANSLATORS: Said when a scan starts
 #| msgid "Warning"
@@ -401,13 +348,8 @@ msgstr "Skeniranje."
 msgid "Looking for scanners..."
 msgstr "Pretraga skenera..."
 
-msgid ""
-"No scanners were found. Check that the scanner is turned on and connected, "
-"and that the system's own scanning app can see it, then try again."
-msgstr ""
-"Nijedan skener nije pronađen. Proverite da li je skener povezan i uključen, "
-"i da li sistemska aplikacija skenera može da ga vidi, a zatim pokušajte "
-"ponovo."
+msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
+msgstr "Nijedan skener nije pronađen. Proverite da li je skener povezan i uključen, i da li sistemska aplikacija skenera može da ga vidi, a zatim pokušajte ponovo."
 
 #. TRANSLATORS: Said when the reader stops a scan
 msgid "Scan stopped."
@@ -421,12 +363,8 @@ msgstr "Skeniranje je već u toku."
 msgid "The scan stopped: %s"
 msgstr "Skeniranje je zaustavljeno: %s"
 
-msgid ""
-"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
-"network scanners, from your package manager."
-msgstr ""
-"Skeniranje zahteva SANE. Instalirajte sane-utils paket, i sane-airscan za "
-"mrežne skenere, iz vašeg upravljača paketima."
+msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
+msgstr "Skeniranje zahteva SANE. Instalirajte sane-utils paket, i sane-airscan za mrežne skenere, iz vašeg upravljača paketima."
 
 #. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
 #| msgid "No document open."
@@ -441,20 +379,12 @@ msgid "Finishing the scan. Paperback will say when the document is complete."
 msgstr "Dovršavanje skeniranja. Paperback će reći kada je dokument potpun."
 
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-msgid ""
-"This scan is still being read. Save or close it once Paperback says the "
-"document is complete."
-msgstr ""
-"Ovo skeniranje se još uvek čita. Sačuvajte ga ili ga zatvorite nakon što "
-"Paperback kaže da je dokument potpun."
+msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+msgstr "Ovaj sken se još uvek čita. Sačuvajte ga ili ga zatvorite nakon što Paperback kaže da je dokument potpun."
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
-msgid ""
-"A scan is still being read. Quit anyway? Pages already added are kept; pages "
-"not yet read are lost."
-msgstr ""
-"Skeniranje se još uvek čita. Da li svejedno želite da izađete? Stranice koje "
-"su već dodate se zadržavaju; stranice koje još nisu pročitane se gube."
+msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
+msgstr "Skeniranje se još uvek čita. Da li svejedno želite da izađete? Stranice koje su već dodate se zadržavaju; stranice koje još nisu pročitane se gube."
 
 #. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
 msgid "Stop scanning? The pages scanned so far are kept."
@@ -473,7 +403,7 @@ msgstr[2] "Skeniranje zaustavljeno. %d stranica pre toga je bezbedno."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 msgid "A scanned page could not be read and was left out."
-msgstr "Skenirana stranica se ne može pročitati i izostavljena je."
+msgstr "Skenirana stranica nije mogla da se pročita, pa je izostavljena."
 
 #. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
 msgid "%d page so far."
@@ -490,20 +420,12 @@ msgstr[1] "Još %d stranice su imale napomenu."
 msgstr[2] "Još %d stranica je imalo napomenu."
 
 #. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
-msgid ""
-"Several pages in a row had no text that could be read. The OCR language "
-"might not match the document."
-msgstr ""
-"Nekoliko stranica zaredom nisu imale tekst koji je mogao da se pročita. "
-"Jezik optičkog prepoznavanja jezika možda ne odgovara jeziku dokumenta."
+msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
+msgstr "Nekoliko stranica zaredom nije imalo tekst koji je mogao da se pročita. Jezik optičkog prepoznavanja znakova možda ne odgovara jeziku dokumenta."
 
 #. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
-msgid ""
-"that folder is where Paperback keeps scans in progress. Choose another "
-"folder."
-msgstr ""
-"ovo je folder u kom Paperback čuva skeniranja koja su u toku. Izaberite "
-"drugi folder."
+msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
+msgstr "ovo je folder u kom Paperback čuva skenove koji su u toku. Izaberite drugi folder."
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 #| msgid "Next Paragraph"
@@ -524,16 +446,12 @@ msgstr "Ovaj dokument nema zvuk."
 msgid "Audio hasn't started playing yet."
 msgstr "Reprodukcija zvuka još uvek nije započeta."
 
-msgid ""
-"This book doesn't say how long its audio runs, so Paperback can't go to a "
-"time in it."
-msgstr ""
-"Ova knjiga nije označila koliko dugo traje njen zvučni sadržaj, tako da "
-"Paperback ne može da pređe na određeno vreme u njoj."
+msgid "This book doesn't say how long its audio runs, so Paperback can't go to a time in it."
+msgstr "Ova knjiga ne navodi koliko traje njen zvučni sadržaj, tako da Paperback ne može da pređe na određeno vreme u njoj."
 
 #. TRANSLATORS: Announced when asking for the time in an audiobook's chapter while the length of its files isn't known, such as in many DAISY books
 msgid "This book doesn't say how long its audio runs."
-msgstr "Ova knjiga nije označila koliko dugo traje njen zvučni sadržaj."
+msgstr "Ova knjiga ne navodi koliko traje njen zvučni sadržaj."
 
 #. TRANSLATORS: Announced when the read aloud rate changes; {} is the rate from 0 to 100, where 50 is the voice's normal speed
 #| msgid "Rate"
@@ -698,7 +616,7 @@ msgstr "Otvori dokument"
 
 #. TRANSLATORS: Menu item in the File menu to open documents from web links.
 msgid "Open from &URL..."
-msgstr "Otvori sa &Web adrese..."
+msgstr "Otvori sa &web adrese..."
 
 #. TRANSLATORS: Status-bar help text for the File > Open from URL menu item.
 msgid "Open documents from web links"
@@ -716,12 +634,12 @@ msgstr "Skeniraj stranice sa skenera i pročitaj ih"
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 #| msgid "Save &image as..."
 msgid "Sa&ve Scan As..."
-msgstr "Sa&čuvaj skeniranje kao..."
+msgstr "Sa&čuvaj sken kao..."
 
 #. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
 #| msgid "Select a document to read"
 msgid "Save the scanned document to keep it"
-msgstr "Čuva skeniran dokument kako biste ga zadržali"
+msgstr "Sačuvaj skeniran dokument da biste ga zadržali"
 
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
@@ -733,7 +651,7 @@ msgstr "Zatvori trenutni dokument"
 
 #. TRANSLATORS: Menu item in the File menu to close all open documents.
 msgid "Close &All"
-msgstr "Zatvori &sve"
+msgstr "Zatvori sv&e"
 
 #. TRANSLATORS: Status-bar help text for the File > Close All menu item.
 msgid "Close all documents"
@@ -765,7 +683,7 @@ msgstr "Ukloni sve dokumente sa liste nedavnih dokumenata"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
 msgid "E&xit"
-msgstr "I&zlaz"
+msgstr "&Izlaz"
 
 #. TRANSLATORS: Status-bar help text for the File > Exit menu item.
 msgid "Exit the application"
@@ -869,7 +787,7 @@ msgstr "&Naredna stranica"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous link in the document.
 msgid "Previous Lin&k"
-msgstr "Prethodni Lin&k"
+msgstr "Prethodni lin&k"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next link in the document.
 msgid "Next Lin&k"
@@ -901,19 +819,19 @@ msgstr "Naredna &tabela"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous formula.
 msgid "Previous For&mula"
-msgstr "Prethodna For&mula"
+msgstr "Prethodna for&mula"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next formula.
 msgid "Next For&mula"
-msgstr "Naredna For&mula"
+msgstr "Naredna for&mula"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous separator (e.g. a horizontal rule) in the document.
 msgid "Previous Se&parator"
-msgstr "Prethodni Ra&zdvajač"
+msgstr "Prethodni ra&zdvajač"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the next separator (e.g. a horizontal rule) in the document.
 msgid "Next Se&parator"
-msgstr "Naredni Ra&zdvajač"
+msgstr "Naredni ra&zdvajač"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the previous list in the document.
 msgid "Previous L&ist"
@@ -933,11 +851,11 @@ msgstr "Naredna stavka li&ste"
 
 #. TRANSLATORS: Menu item in the Go menu to move back to the previous position in navigation history.
 msgid "Go &Back"
-msgstr "Vrati se &nazad"
+msgstr "Na&zad"
 
 #. TRANSLATORS: Menu item in the Go menu to move forward to the next position in navigation history.
 msgid "Go &Forward"
-msgstr "Idi n&apred"
+msgstr "N&apred"
 
 #. TRANSLATORS: Menu item in the Go menu to move to the start of the current list or table.
 msgid "Container &Start"
@@ -953,7 +871,7 @@ msgstr "Nakon &kraja sadrživača"
 
 #. TRANSLATORS: Status-bar help text for the Go > Past Container End menu item.
 msgid "Go past the end of the current list or table"
-msgstr "Idi nakon kraja trenutne liste ili tabele"
+msgstr "Pređi iza trenutne liste ili tabele"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to move to the previous bookmark in the document.
 msgid "&Previous Bookmark"
@@ -981,7 +899,7 @@ msgstr "Pređi na prethodnu napomenu"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to move to the next note in the document.
 msgid "Next N&ote"
-msgstr "Naredna Nap&omena"
+msgstr "Naredna nap&omena"
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > Next Note menu item.
 msgid "Go to next note"
@@ -1005,7 +923,7 @@ msgstr "Prikaži samo knjižne oznake"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to open a dialog listing only notes.
 msgid "Jump to Notes Onl&y..."
-msgstr "Skoči sam&o na napomene..."
+msgstr "Skoči sa&mo na napomene..."
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > Jump to Notes Only menu item.
 msgid "Show notes only"
@@ -1013,7 +931,7 @@ msgstr "Prikaži samo napomene"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to view the text of the note at the current reading position.
 msgid "&View Note Text..."
-msgstr "&Prikaži tekst napomene..."
+msgstr "Prikaži &tekst napomene..."
 
 #. TRANSLATORS: Status-bar help text for the Bookmarks > View Note Text menu item.
 msgid "View the note at current position"
@@ -1029,15 +947,15 @@ msgstr "Dodaj knjižnu oznaku &sa napomenom..."
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to remember the current reading position as the temporary bookmark.
 msgid "&Set Temporary Bookmark"
-msgstr "&Postavi privremenu knjižnu oznaku"
+msgstr "Postavi pri&vremenu knjižnu oznaku"
 
 #. TRANSLATORS: Menu item in the Bookmarks menu to go back to the position remembered as the temporary bookmark.
 msgid "&Jump to Temporary Bookmark"
-msgstr "&Skoči na privremenu knjižnu oznaku"
+msgstr "Skoč&i na privremenu knjižnu oznaku"
 
 #. TRANSLATORS: Menu item in the Edit menu to mark the current position as the beginning of a selection to copy from later.
 msgid "Set &Selection Start"
-msgstr "Podesi &početak izbora"
+msgstr "Postavi početak i&zbora"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Set Selection Start menu item.
 msgid "Mark the beginning of a selection to copy from"
@@ -1053,11 +971,11 @@ msgstr "Kopiraj od početka izbora do ovde"
 
 #. TRANSLATORS: Menu item in the Edit menu to go back to the marked beginning of the selection.
 msgid "&Jump to Selection Start"
-msgstr "&Premesti se na početak izbora"
+msgstr "Skoč&i na početak izbora"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Jump to Selection Start menu item.
 msgid "Go back to the beginning of the selection"
-msgstr "Vrati se nazad na početak izbora"
+msgstr "Vrati se na početak izbora"
 
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
@@ -1074,15 +992,15 @@ msgstr "Pređi na &vreme..."
 
 #. TRANSLATORS: Status-bar help text for the Go to Time menu item.
 msgid "Go to a time in the recording"
-msgstr "Skoči na vreme u zapisu"
+msgstr "Pređi na vreme u snimku"
 
 #. TRANSLATORS: Menu item in the Audio menu that says how far into the current chapter the reader is and how much of it is left: by time in an audiobook, by words in a text book.
 msgid "Announce &Chapter Progress"
-msgstr "Izgovori napredak &poglavlja"
+msgstr "&Izgovori napredak poglavlja"
 
 #. TRANSLATORS: Status-bar help text for the Announce Chapter Progress menu item.
 msgid "Say how far into this chapter you are and how much is left"
-msgstr "Izgovara koliko ste daleko u ovom poglavlju i koliko je preostalo"
+msgstr "Izgovori koliko ste odmakli u ovom poglavlju i koliko je preostalo"
 
 #. TRANSLATORS: Menu item in the Audio menu to skip the audio narration forward.
 msgid "Seek Audio &Forward"
@@ -1102,19 +1020,19 @@ msgstr "Premotaj zvučnu naraciju nazad"
 
 #. TRANSLATORS: Menu item in the Audio menu to increase the amount of time each audio seek skips.
 msgid "Increase Audio Seek &Amount"
-msgstr "Povećaj &količinu premotavanja zvuka"
+msgstr "Povećaj &korak premotavanja zvuka"
 
 #. TRANSLATORS: Status-bar help text for the Increase Audio Seek Amount menu item.
 msgid "Increase how far seeking the audio narration moves"
-msgstr "Povećaj koliko daleko će se premotavanje naracije zvuka pomerati"
+msgstr "Povećaj korak premotavanja zvučne naracije"
 
 #. TRANSLATORS: Menu item in the Audio menu to decrease the amount of time each audio seek skips.
 msgid "Decrease Audio Seek Am&ount"
-msgstr "Smanji ko&ličinu premotavanja zvuka"
+msgstr "Smanji k&orak premotavanja zvuka"
 
 #. TRANSLATORS: Status-bar help text for the Decrease Audio Seek Amount menu item.
 msgid "Decrease how far seeking the audio narration moves"
-msgstr "Smanji koliko daleko će se premotavanje naracije zvuka pomerati"
+msgstr "Smanji korak premotavanja zvučne naracije"
 
 #. TRANSLATORS: Menu item in the Audio menu to increase the audio narration's playback speed.
 msgid "&Increase Audio Speed"
@@ -1152,12 +1070,8 @@ msgstr "Utišaj zvučnu naraciju"
 msgid "An accessible, lightweight, fast ebook and document reader"
 msgstr "Pristupačan, lagan, brz čitač digitalnih knjiga i dokumenata"
 
-msgid ""
-"Paperback is built on other people's work. The libraries it uses, and their "
-"licenses, are credited at {}."
-msgstr ""
-"Paperback se naslanja na rad drugih ljudi. Biblioteke koje koristi, kao i "
-"njihove licence su dobile zahvalnost na {}."
+msgid "Paperback is built on other people's work. The libraries it uses, and their licenses, are credited at {}."
+msgstr "Paperback se oslanja na rad drugih ljudi. Biblioteke koje koristi, kao i njihove licence, navedene su na {}."
 
 #. TRANSLATORS: Title of the All Documents dialog
 msgid "All Documents"
@@ -1209,7 +1123,7 @@ msgstr "&Otvori"
 
 #. TRANSLATORS: Button label to locate a missing file on disk
 msgid "&Locate..."
-msgstr "&Pronađi..."
+msgstr "&Lociraj..."
 
 #. TRANSLATORS: Button label to remove selected documents from the list
 msgid "&Remove"
@@ -1217,7 +1131,7 @@ msgstr "&Ukloni"
 
 #. TRANSLATORS: Button label to clear all documents from the list
 msgid "&Clear All"
-msgstr "&Očisti sve"
+msgstr "Očisti s&ve"
 
 #. TRANSLATORS: Label for a button that closes a dialog
 #. TRANSLATORS: Label for a button that closes the Document Info dialog
@@ -1228,31 +1142,19 @@ msgstr "&Očisti sve"
 msgid "Close"
 msgstr "Zatvori"
 
-msgid ""
-"Are you sure you want to remove the selected document? This will also remove "
-"its reading position and bookmarks."
-msgstr ""
-"Da li ste sigurni da želite da uklonite izabrani dokument? Ovo će takođe "
-"ukloniti njegovu poziciju čitanja i knjižne oznake."
+msgid "Are you sure you want to remove the selected document? This will also remove its reading position and bookmarks."
+msgstr "Da li ste sigurni da želite da uklonite izabrani dokument? Ovo će takođe ukloniti njegovu poziciju čitanja i knjižne oznake."
 
-msgid ""
-"Are you sure you want to remove the {} selected documents? This will also "
-"remove their reading positions and bookmarks."
-msgstr ""
-"Da li ste sigurni da želite da uklonite {} izabranih dokumenata? Ovo će "
-"takođe ukloniti njihove pozicije čitanja i knjižne oznake."
+msgid "Are you sure you want to remove the {} selected documents? This will also remove their reading positions and bookmarks."
+msgstr "Da li ste sigurni da želite da uklonite izabrane dokumente (ukupno: {})? Ovo će takođe ukloniti njihove pozicije čitanja i knjižne oznake."
 
 #. TRANSLATORS: Title of the confirmation dialog
 msgid "Confirm"
 msgstr "Potvrdi"
 
 #. TRANSLATORS: Confirmation prompt when clearing all documents from the list.
-msgid ""
-"Are you sure you want to remove all documents from the list? This will also "
-"remove all reading positions and bookmarks."
-msgstr ""
-"Da li ste sigurni da želite da uklonite sve dokumente iz liste? Ovo će "
-"takođe ukloniti sve pozicije čitanja i knjižne oznake."
+msgid "Are you sure you want to remove all documents from the list? This will also remove all reading positions and bookmarks."
+msgstr "Da li ste sigurni da želite da uklonite sve dokumente iz liste? Ovo će takođe ukloniti sve pozicije čitanja i knjižne oznake."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog when the list is empty
 msgid "No documents."
@@ -1272,20 +1174,20 @@ msgstr "1 dokument izabran."
 #. TRANSLATORS: Status bar text in the All Documents dialog when every document in the list is selected. The %d placeholder is replaced with the total count. Plural form is chosen by that count.
 msgid "All %d document selected."
 msgid_plural "All %d documents selected."
-msgstr[0] "%d dokument izabran."
-msgstr[1] "%d dokumenta izabrana."
-msgstr[2] "%d dokumenata izabrano."
+msgstr[0] "Izabrani su svi dokumenti (%d)."
+msgstr[1] "Izabrani su svi dokumenti (%d)."
+msgstr[2] "Izabrani su svi dokumenti (%d)."
 
 #. TRANSLATORS: Status bar text in the All Documents dialog showing how many of the total documents are selected. The first %d is the selected count, the second %d is the total count. Plural form is chosen by the total count.
 msgid "%d of %d document selected."
 msgid_plural "%d of %d documents selected."
-msgstr[0] "%d od %d dokument izabran."
-msgstr[1] "%d od %d dokumenta izabrana."
-msgstr[2] "%d od %d dokumenata izabrano."
+msgstr[0] "Izabrano: %d od %d."
+msgstr[1] "Izabrano: %d od %d."
+msgstr[2] "Izabrano: %d od %d."
 
 #. TRANSLATORS: Message/prompt shown in the file picker dialog to locate a missing book
 msgid "Locate Book"
-msgstr "Pronađi knjigu"
+msgstr "Lociraj knjigu"
 
 #. TRANSLATORS: Title of the Batch OCR dialog
 msgid "Batch OCR"
@@ -1327,7 +1229,7 @@ msgstr "Napomene"
 
 #. TRANSLATORS: Label for the bookmark/note list (used only as an accessibility label on macOS)
 msgid "&Bookmarks:"
-msgstr "&knjižne oznake:"
+msgstr "&Knjižne oznake:"
 
 #. TRANSLATORS: Label for the button to edit a note
 msgid "&Edit Note"
@@ -1336,7 +1238,7 @@ msgstr "&Uredi napomenu"
 #. TRANSLATORS: Label for the button to delete the selected bookmark/note
 #. TRANSLATORS: Menu item in the Edit menu to delete the current selection.
 msgid "&Delete"
-msgstr "&Obriši"
+msgstr "O&briši"
 
 #. TRANSLATORS: Label for the button to jump to the selected bookmark
 msgid "&Jump"
@@ -1446,7 +1348,7 @@ msgstr "Liste"
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
 #. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
-msgstr "Nenaslovljeno"
+msgstr "Bez naslova"
 
 #. TRANSLATORS: Label for the confirmation button
 #. TRANSLATORS: OK button that confirms the entered bookmark/note text
@@ -1483,7 +1385,7 @@ msgstr "Samo napomene"
 
 #. TRANSLATORS: Checkbox to include the bookmarked text next to each note
 msgid "Include the &passage each note is attached to"
-msgstr "Uključi &deo kojem je svaka napomena priložena"
+msgstr "Uključi &odlomak uz koji je napomena vezana"
 
 #. TRANSLATORS: Checkbox to number the exported entries
 msgid "&Number the entries"
@@ -1532,7 +1434,7 @@ msgstr "Pređi na procenat (%d/%d):"
 
 #. TRANSLATORS: Label for the percentage selection slider
 msgid "&Percent"
-msgstr "&procenat"
+msgstr "&Procenat"
 
 #. TRANSLATORS: Announced when the entered percentage is outside the 0 to 100 range
 msgid "Percent out of range."
@@ -1570,7 +1472,7 @@ msgstr "Izaberite koje vrste datoteka će se otvarati u Paperbacku:"
 
 #. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
 msgid "Set Up"
-msgstr "Podešavanje"
+msgstr "Podesi"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1581,7 +1483,7 @@ msgid ""
 "No suitable parser was found for {}.\n"
 "How would you like to open this file?"
 msgstr ""
-"Nije pronađen nijedan odgovarajući čitač za {}.\n"
+"Nije pronađen nijedan odgovarajući obrađivač za {}.\n"
 "Kako želite da otvorite ovu datoteku?"
 
 #. TRANSLATORS: Label for the format selection dropdown
@@ -1642,7 +1544,7 @@ msgstr "Informacije"
 
 #. TRANSLATORS: Log level choice with the detail useful for reporting a bug; the default
 msgid "Debug"
-msgstr "Otklanjanje greške"
+msgstr "Otklanjanje grešaka"
 
 #. TRANSLATORS: Log level choice that records everything Paperback can, which makes a very large log
 msgid "Trace"
@@ -1658,7 +1560,7 @@ msgstr "Font"
 
 #. TRANSLATORS: Button label to pick a font
 msgid "Choose &Font..."
-msgstr "Izaberi &Font..."
+msgstr "Izaberi &font..."
 
 #. TRANSLATORS: Button label to restore font settings to default values
 msgid "&Reset to Default Font"
@@ -1674,10 +1576,10 @@ msgstr "Izaberi &boju pozadine..."
 
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
-msgstr "Vrati &pozadinu na podrazumevanu"
+msgstr "Vrati pozadinu na po&drazumevanu"
 
 msgid "&Line spacing:"
-msgstr "Odvajanje &redova:"
+msgstr "Pr&ored:"
 
 #. TRANSLATORS: Default spacing option (as opposed to relaxed/wide), shown in the line, paragraph, and letter spacing dropdowns
 msgid "Normal"
@@ -1685,14 +1587,14 @@ msgstr "Normalno"
 
 #. TRANSLATORS: 1.5x line spacing option
 msgid "1.5×"
-msgstr "1.5×"
+msgstr "1,5×"
 
 #. TRANSLATORS: Double line spacing option
 msgid "Double"
 msgstr "Duplo"
 
 msgid "&Paragraph spacing:"
-msgstr "&ODvajanje pasusa:"
+msgstr "Razmak između pa&susa:"
 
 #. TRANSLATORS: Relaxed paragraph spacing option
 msgid "Relaxed"
@@ -1703,7 +1605,7 @@ msgid "Wide"
 msgstr "Široko"
 
 msgid "L&etter spacing:"
-msgstr "Odvajanja s&lova:"
+msgstr "Razmak između s&lova:"
 
 #. TRANSLATORS: Very Wide letter spacing option
 msgid "Very Wide"
@@ -1754,19 +1656,19 @@ msgstr "&Sinhronizuj kursor prema poziciji reprodukcije zvuka"
 
 #. TRANSLATORS: Label for the audio seek amount dropdown, used when skipping audio narration backward/forward
 msgid "&Audio seek amount:"
-msgstr "&Količina premotavanja zvuka:"
+msgstr "&Korak premotavanja zvuka:"
 
 #. TRANSLATORS: Option controlling whether seeking audio narration past the end of a chapter's file continues into the next chapter, or stops at the end of the current one
 msgid "Seeking &past the end of a chapter continues into the next"
-msgstr "Premotavanje &nakon kraja poglavlja nastavlja na sledeće"
+msgstr "Premotavanje &nakon kraja poglavlja nastavlja na naredno"
 
 #. TRANSLATORS: Label of the group of read aloud settings on the Audio tab of Settings: engine, voice, rate, pitch and pauses
 msgid "Read Aloud"
-msgstr "Čitanje na glas"
+msgstr "Čitanje naglas"
 
 #. TRANSLATORS: Label of the list of speech engines, such as OneCore or SAPI 5, on the Audio tab of Settings
 msgid "&Engine:"
-msgstr "&Sintetizator:"
+msgstr "Sin&tetizator:"
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
 #. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
@@ -1781,13 +1683,13 @@ msgstr "&Brzina:"
 
 #. TRANSLATORS: Label of the speech pitch slider on the Audio tab of Settings
 msgid "Pi&tch:"
-msgstr "Vi&sina:"
+msgstr "&Visina:"
 
 msgid "Pause after each para&graph (milliseconds):"
-msgstr "Pauza nakon svakog pasu&sa (u milisekundama):"
+msgstr "Pauza nakon svakog &pasusa (u milisekundama):"
 
 msgid "Use this voice, rate and pitch for this &book only"
-msgstr "Koristi ovaj glas, brzinu i visinu samo za ovu &knjigu"
+msgstr "Koristi ovaj glas, brzinu i visinu samo za &ovu knjigu"
 
 #. TRANSLATORS: Button on the Audio tab of Settings that speaks a sample with the chosen voice, rate and pitch
 #| msgid "Play Sample"
@@ -1811,7 +1713,7 @@ msgstr "Automatski"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
 msgid "By columns, ignoring the document's own order"
-msgstr "Po kolonama, zanemarivanjem sopstvenog redosleda dokumenta"
+msgstr "Po kolonama, uz zanemarivanje redosleda iz dokumenta"
 
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 msgid "By columns, keeping every line apart"
@@ -1819,13 +1721,11 @@ msgstr "Po kolonama, razdvajajući svaki red"
 
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
-msgstr ""
-"Promena ovih podešavanja ponovo čita vaše otvorene dokumente nakon što "
-"pritisnete u redu."
+msgstr "Kada pritisnete „U redu“, promena ovih podešavanja ponovo učitava otvorene dokumente."
 
 #. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
 msgid "Render tables &inline"
-msgstr "Obradi tabele &u redu"
+msgstr "Prikaži tabele &u tekstu"
 
 #. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
 msgid "Page &layout of PDF and XPS documents:"
@@ -1838,16 +1738,15 @@ msgstr "Ukloni &zaglavlja i podnožja stranica koja se ponavljaju"
 
 #. TRANSLATORS: Option to read text between dollar signs in Markdown documents, such as $x^2$, as a math formula. Turning it off keeps the dollar signs as plain text, which suits documents that use them for other things, such as shell variables or prices.
 msgid "Read text between dollar signs as &math in Markdown"
-msgstr ""
-"Čitaj tekst između znakova za dolar kao &matematiku kada se koristi Markdown"
+msgstr "Čitaj tekst između znakova za dolar kao &matematiku u Markdown dokumentima"
 
 #. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 msgid "&Braille code of BRF and PEF books:"
-msgstr "&brajev kod BRF i PEF knjiga:"
+msgstr "&Brajev kod BRF i PEF knjiga:"
 
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 msgid "&Keep braille books in braille, for reading on a braille display"
-msgstr "&Zadrži Brajeve knjige na brajevom pismu, za čitanje na Brajevom redu"
+msgstr "Za&drži Brajeve knjige na Brajevom pismu, za čitanje na Brajevom redu"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1911,7 +1810,7 @@ msgstr "&Umanji u sistemsku traku"
 
 #. TRANSLATORS: Option to check for app updates automatically on startup
 msgid "Check for &updates on startup"
-msgstr "Proveri &ažuriranja pri pokretanju"
+msgstr "Proveri ažu&riranja pri pokretanju"
 
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
@@ -1919,7 +1818,7 @@ msgstr "&Jezik:"
 
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
-msgstr "Prilagodi &tasterske prečice..."
+msgstr "Prilagodi ta&sterske prečice..."
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -1927,7 +1826,7 @@ msgstr "Prikaži kompaktan meni &kretanja"
 
 #. TRANSLATORS: Option to wrap navigation around to the beginning/end when navigating elements
 msgid "&Wrap navigation"
-msgstr "&Kružna navigacija"
+msgstr "Kružna &navigacija"
 
 #. TRANSLATORS: Option to move the caret to the start of the line when navigating up or down
 msgid "Move to &start of line"
@@ -1943,7 +1842,7 @@ msgstr "&Brzina čitanja (broj reči po minutu):"
 
 #. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
 msgid "Conversion &language:"
-msgstr "Pretvaranje i &jezik:"
+msgstr "&Jezik pretvaranja:"
 
 #. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
 msgid "&Dialect:"
@@ -1963,14 +1862,14 @@ msgstr "Neutralni"
 
 #. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
 msgid "Voice &gender:"
-msgstr "&Pol glasa:"
+msgstr "Pol gl&asa:"
 
 msgid "%s times"
 msgstr "%s puta"
 
 #. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
 msgid "Speaking &rate:"
-msgstr "&Brzina govora:"
+msgstr "B&rzina govora:"
 
 #. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
 msgid "&Braille table:"
@@ -1978,7 +1877,7 @@ msgstr "&Brajeva tabela:"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
 msgid "Braille cells per li&ne:"
-msgstr "Brajeve ćelije po re&du:"
+msgstr "Broj Braje&vih ćelija po redu:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings
 msgid "Spli&t braille into pages"
@@ -1986,23 +1885,23 @@ msgstr "Razdvoj&i Brajevo pismo po stranicama"
 
 #. TRANSLATORS: Label on the Scribe tab of Settings
 msgid "Braille lines &per page:"
-msgstr "Brajevi redovi &po stranici:"
+msgstr "Broj Brajevih redova po &stranici:"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
 msgid "Large pr&int"
-msgstr "Veći fo&nt"
+msgstr "Krupna s&lova"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
 msgid "&Add image descriptions"
-msgstr "&Dodaj opise slika"
+msgstr "Dodaj opise sli&ka"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
 msgid "Process mat&hematical notation (beta)"
-msgstr "Obradi mat&hematical notaciju (beta)"
+msgstr "Obradi &matematičku notaciju (beta)"
 
 #. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
 msgid "&Email me when a conversion is complete"
-msgstr "Pošalji mi &Email kada se pretvaranje završi"
+msgstr "Pošalji mi &email kada se pretvaranje završi"
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
 msgid "&Manage Account..."
@@ -2026,13 +1925,11 @@ msgstr "Paperback nije mogao da započne prijavu. Molimo pokušajte ponovo."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
 msgid "Paperback couldn't open your browser to sign in."
-msgstr ""
-"Paperback nije mogao da otvori vaš pretraživač kako biste se prijavili."
+msgstr "Paperback nije mogao da otvori vaš pretraživač kako biste se prijavili."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
 msgid "Sign in to Scribe in your browser, then come back to Paperback."
-msgstr ""
-"Prijavite se u Scribe u vašem pretraživaču, a zatim se vratite u Paperback."
+msgstr "Prijavite se u Scribe u vašem pretraživaču, a zatim se vratite u Paperback."
 
 #. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
 #| msgid "&Cancel"
@@ -2079,9 +1976,9 @@ msgstr "Niste prijavljeni u Scribe."
 #. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
 msgid "Signed in as %s. %d page left."
 msgid_plural "Signed in as %s. %d pages left."
-msgstr[0] "Prijavljeno kao %s. %d stranica preostala."
-msgstr[1] "Prijavljeno kao %s. %d stranice preostale."
-msgstr[2] "Prijavljeno kao %s. %d stranica preostalo."
+msgstr[0] "Prijavljeni ste kao %s. Preostala vam je još %d stranica."
+msgstr[1] "Prijavljeni ste kao %s. Preostale su vam još %d stranice."
+msgstr[2] "Prijavljeni ste kao %s. Preostalo vam je još %d stranica."
 
 #. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
 msgid "The sign-in didn't finish. Please try again."
@@ -2174,7 +2071,7 @@ msgstr "Cele pasuse"
 #. TRANSLATORS: Label of the choice of voices a speech dictionary rule applies to
 #| msgid "Voices"
 msgid "&Voices:"
-msgstr "&Glasove:"
+msgstr "&Glasovi:"
 
 #. TRANSLATORS: First choice of voices for a speech dictionary rule
 msgid "All voices"
@@ -2183,7 +2080,7 @@ msgstr "Svi glasovi"
 #. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
 #| msgid "Voices"
 msgid "Voices in %s"
-msgstr "Glasove za %s"
+msgstr "Glasovi za %s"
 
 #. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
 #| msgid "Match &whole word"
@@ -2193,7 +2090,7 @@ msgstr "Obuhvati samo &cele reči"
 #. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
 #| msgid "Regular Expression"
 msgid "Regular e&xpression"
-msgstr "Regularni i&zraz"
+msgstr "&Regularni izraz"
 
 #. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
 msgid "Type a pattern for the rule."
@@ -2278,7 +2175,7 @@ msgstr "%d DPI"
 
 #. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
 msgid "S&kip blank pages"
-msgstr "P&reskoči prazne stranice"
+msgstr "Pres&koči prazne stranice"
 
 #. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
 msgid "&Find Other Scanners..."
@@ -2322,14 +2219,10 @@ msgstr "&Gotovo"
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
 #| msgid "Save image"
 msgid "Save Scan"
-msgstr "Sačuvaj skeniranje"
+msgstr "Sačuvaj sken"
 
-msgid ""
-"%s hasn't been saved. Save it before closing? If you don't, the scan is "
-"deleted."
-msgstr ""
-"%s nije sačuvan. Sačuvati ga pre zatvaranja? Ako ga ne sačuvate, sken će "
-"biti obrisan."
+msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
+msgstr "%s nije sačuvan. Sačuvati ga pre zatvaranja? Ako ga ne sačuvate, sken će biti obrisan."
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
 #| msgid "&Locate..."
@@ -2339,12 +2232,12 @@ msgstr "&Sačuvaj..."
 #. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
 #| msgid "&Donate"
 msgid "&Don't Save"
-msgstr "&Nemoj da sačuvaš"
+msgstr "&Ne čuvaj"
 
 #. TRANSLATORS: Title of the file picker for saving a scanned document
 #| msgid "Save image as"
 msgid "Save Scan As"
-msgstr "Sačuvaj skeniranje kao"
+msgstr "Sačuvaj sken kao"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
 msgid "Comic book archives (*.cbz)|*.cbz"
@@ -2360,37 +2253,25 @@ msgstr "Skenovi koji nisu sačuvani"
 
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
-msgstr[0] "Paperback je pronašao %d sken koji nije sačuvan poslednji put."
-msgstr[1] "Paperback je pronašao %d skena koja nisu sačuvana poslednji put."
-msgstr[2] "Paperback je pronašao %d skenova koji nisu sačuvani poslednji put."
+msgstr[0] "Paperback je pronašao %d sken koji nije sačuvan iz prethodne sesije."
+msgstr[1] "Paperback je pronašao %d skena koja nisu sačuvana iz prethodne sesije."
+msgstr[2] "Paperback je pronašao %d skenova koji nisu sačuvani iz prethodne sesije."
 
-msgid ""
-"%d of them was cut short when Paperback closed unexpectedly, and its "
-"complete pages have been recovered."
-msgid_plural ""
-"%d of them were cut short when Paperback closed unexpectedly, and their "
-"complete pages have been recovered."
-msgstr[0] ""
-"%d je iznenadno prekinut kada se Paperback neočekivano zatvorio, i stranice "
-"su u potpunosti oporavljene."
-msgstr[1] ""
-"%d su iznenadno prekinuta kada se Paperback neočekivano zatvorio, i stranice "
-"su u potpunosti oporavljene."
-msgstr[2] ""
-"%d je iznenadno prekinuto kada se Paperback neočekivano zatvorio, i stranice "
-"su u potpunosti oporavljene."
+msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
+msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
+msgstr[0] "%d od njih je prekinut kada se Paperback neočekivano zatvorio, a njegove dovršene stranice su oporavljene."
+msgstr[1] "%d od njih su prekinuta kada se Paperback neočekivano zatvorio, a njihove dovršene stranice su oporavljene."
+msgstr[2] "%d od njih je prekinuto kada se Paperback neočekivano zatvorio, a njihove dovršene stranice su oporavljene."
 
 msgid "%d of them could not be opened just now; it is kept as it is."
-msgid_plural ""
-"%d of them could not be opened just now; they are kept as they are."
-msgstr[0] "%d se ne može otvoriti; zadržava se."
-msgstr[1] "%d se ne mogu otvoriti; zadržavaju se."
-msgstr[2] "%d se ne mogu otvoriti; zadržavaju se."
+msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "Trenutno nije moguće otvoriti %d od njih; zadržava se."
+msgstr[1] "Trenutno nije moguće otvoriti %d od njih; zadržavaju se."
+msgstr[2] "Trenutno nije moguće otvoriti %d od njih; zadržavaju se."
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
 msgid "Open them now? Keep for Later asks again next time."
-msgstr ""
-"Otvoriti ih sada? Opcija zadržavanja za kasnije će upitati narednog puta."
+msgstr "Otvoriti ih sada? Ako izaberete „Zadrži za kasnije“, pitanje će se ponoviti sledeći put."
 
 #. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
 #| msgid "&Delete"
@@ -2403,12 +2284,9 @@ msgstr "&Zadrži za kasnije"
 
 msgid "Delete %d unsaved scan? This can't be undone."
 msgid_plural "Delete %d unsaved scans? This can't be undone."
-msgstr[0] ""
-"Obrisati %d skeniranje koje nije sačuvano? Ovo se ne može poništiti."
-msgstr[1] ""
-"Obrisati %d skeniranja koja nisu sačuvana? Ovo se ne može poništiti."
-msgstr[2] ""
-"Obrisati %d skeniranja koja nisu sačuvana? Ovo se ne može poništiti."
+msgstr[0] "Obrisati %d sken koji nije sačuvan? Ovo se ne može poništiti."
+msgstr[1] "Obrisati %d skena koja nisu sačuvana? Ovo se ne može poništiti."
+msgstr[2] "Obrisati %d skenova koji nisu sačuvani? Ovo se ne može poništiti."
 
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 #| msgid "Recent Documents"
@@ -2417,7 +2295,7 @@ msgstr "Moji Scribe dokumenti"
 
 #. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
 msgid "You have no documents in Scribe yet."
-msgstr "Još uvek nemate dokumenata za Scribe."
+msgstr "Još uvek nemate dokumenata u Scribeu."
 
 #. TRANSLATORS: Label of the list of documents in the reader's Scribe account
 #| msgid "No Documents"
@@ -2471,7 +2349,7 @@ msgstr "Bez izbora"
 
 #. TRANSLATORS: Prompt showing estimated reading time. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 msgid "Estimated reading time: {}"
-msgstr "Očekivano vreme čitanja: {}"
+msgstr "Procenjeno vreme čitanja: {}"
 
 #. TRANSLATORS: Title of the Word Count dialog
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
@@ -2508,7 +2386,7 @@ msgstr "Otvori iz arhive"
 
 #. TRANSLATORS: Label for the list of documents inside a zip archive
 msgid "&Documents in this archive:"
-msgstr "&dokumenti u ovoj arhivi:"
+msgstr "&Dokumenti u ovoj arhivi:"
 
 #. TRANSLATORS: A group of entries in the table of contents or the headings tree, when a book has too many to list under one heading. The first {} is the first entry in the group, the second the last.
 msgid "{} to {}"
@@ -2524,18 +2402,15 @@ msgid "The picture could not be read."
 msgstr "Slika nije mogla da se pročita."
 
 msgid "No text was found in the picture."
-msgstr "Tekst nije pronađen u slici."
+msgstr "Tekst nije pronađen na slici."
 
 #. TRANSLATORS: Error message shown when the requested document file does not exist; {} is the file path
 msgid "File not found: {}"
 msgstr "Datoteka nije pronađena: {}"
 
 #. TRANSLATORS: Prompt asking whether to import a document's previously saved settings and bookmarks found alongside it
-msgid ""
-"A .paperback file was found for this document. Would you like to import it?"
-msgstr ""
-".paperback datoteka je pronađena za ovaj dokument. Da li želite da je "
-"uvezete?"
+msgid "A .paperback file was found for this document. Would you like to import it?"
+msgstr "Pronađena je .paperback datoteka za ovaj dokument. Da li želite da je uvezete?"
 
 #. TRANSLATORS: Title of the dialog prompting to import a document's saved settings and bookmarks
 msgid "Import document data"
@@ -2548,7 +2423,7 @@ msgstr "Lozinka je obavezna."
 #. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
 #| msgid "the download could not be saved: {}"
 msgid "The scan could not be saved: %s"
-msgstr "Skeniranje nije moglo biti sačuvano: %s"
+msgstr "Sken nije mogao biti sačuvan: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -2604,22 +2479,16 @@ msgstr "Tekst nije pronađen."
 #. TRANSLATORS: Announced when batch OCR is stopped early; %d is the number of pages recognized before it stopped
 msgid "Batch OCR stopped. %d page recognized."
 msgid_plural "Batch OCR stopped. %d pages recognized."
-msgstr[0] ""
-"Grupno optičko prepoznavanje znakova zaustavljeno. %d stranica prepoznata."
-msgstr[1] ""
-"Grupno optičko prepoznavanje znakova zaustavljeno. %d stranice prepoznate."
-msgstr[2] ""
-"Grupno optičko prepoznavanje znakova zaustavljeno. %d stranica prepoznato."
+msgstr[0] "Grupno optičko prepoznavanje znakova zaustavljeno. %d stranica prepoznata."
+msgstr[1] "Grupno optičko prepoznavanje znakova zaustavljeno. %d stranice prepoznate."
+msgstr[2] "Grupno optičko prepoznavanje znakova zaustavljeno. %d stranica prepoznato."
 
 #. TRANSLATORS: Announced after batch OCR finishes; %d is the number of pages recognized
 msgid "Batch OCR complete. %d page recognized."
 msgid_plural "Batch OCR complete. %d pages recognized."
-msgstr[0] ""
-"Grupno optičko prepoznavanje znakova završeno. %d stranica prepoznata."
-msgstr[1] ""
-"Grupno optičko prepoznavanje znakova završeno. %d stranice prepoznate."
-msgstr[2] ""
-"Grupno optičko prepoznavanje znakova završeno. %d stranica prepoznato."
+msgstr[0] "Grupno optičko prepoznavanje znakova završeno. %d stranica prepoznata."
+msgstr[1] "Grupno optičko prepoznavanje znakova završeno. %d stranice prepoznate."
+msgstr[2] "Grupno optičko prepoznavanje znakova završeno. %d stranica prepoznato."
 
 #. TRANSLATORS: Default status bar text when no document is open
 msgid "Ready"
@@ -2657,7 +2526,7 @@ msgstr "Čitanje naglas još uvek nije dostupno na ovom sistemu."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
-msgstr "Prebačen do unutrašnjeg linka."
+msgstr "Premešteno na unutrašnji link."
 
 #. TRANSLATORS: Label for the text field where the user types what to search for
 msgid "Find &what:"
@@ -2665,11 +2534,11 @@ msgstr "&Šta pronaći:"
 
 #. TRANSLATORS: Group box heading for the search options in the Find dialog
 msgid "Options"
-msgstr "Podešavanja"
+msgstr "Opcije"
 
 #. TRANSLATORS: Checkbox to make the search case-sensitive
 msgid "&Match case"
-msgstr "&Osetljiva na veličinu slova"
+msgstr "&Razlikuj velika i mala slova"
 
 #. TRANSLATORS: Checkbox to only match whole words, not substrings
 msgid "Match &whole word"
@@ -2677,17 +2546,17 @@ msgstr "Samo &cele reči"
 
 #. TRANSLATORS: Checkbox to treat the search text as a regular expression
 msgid "Use &regular expressions"
-msgstr "Koristi &regularne izraze"
+msgstr "Koristi regularne i&zraze"
 
 #. TRANSLATORS: Button to search backward for the previous match
 #. TRANSLATORS: Menu item in the Edit menu to find the previous occurrence of the current search term.
 msgid "Find &Previous"
-msgstr "Pronađi &prethodno"
+msgstr "Pronađi pre&thodno"
 
 #. TRANSLATORS: Button to search forward for the next match
 #. TRANSLATORS: Menu item in the Edit menu to find the next occurrence of the current search term.
 msgid "Find &Next"
-msgstr "Pronađi &naredno"
+msgstr "Pronađi n&aredno"
 
 #. TRANSLATORS: Button that finds and lists every occurrence of the search text
 msgid "Find &All"
@@ -2717,20 +2586,15 @@ msgstr "Nema više rezultata. Vraćanje pretrage na početak."
 #. TRANSLATORS: Error shown when the active document has no known file path to reveal
 #. TRANSLATORS: Error shown when the file manager could not be launched to reveal the active document's file
 msgid "Failed to reveal file in folder."
-msgstr "Neuspešno otkrivanje datoteke u folderu."
+msgstr "Prikazivanje datoteke u folderu nije uspelo."
 
 #. TRANSLATORS: Shown by Reveal File in Folder for a document opened from a web link, which is read from a temporary copy
 msgid "This document was opened from a link, so it has no folder to show."
-msgstr ""
-"Ovaj dokument je otvoren iz linka, tako da nema folder koji se može "
-"prikazati."
+msgstr "Ovaj dokument je otvoren sa linka, tako da nema folder koji se može prikazati."
 
 #. TRANSLATORS: Error shown when the bundled help/readme file could not be located on disk
-msgid ""
-"readme.html not found. Please ensure the application was built properly."
-msgstr ""
-"readme.html nije pronađen. Molimo uverite se da je aplikacija ispravno "
-"spakovana."
+msgid "readme.html not found. Please ensure the application was built properly."
+msgstr "readme.html nije pronađen. Molimo uverite se da je aplikacija ispravno spakovana."
 
 #. TRANSLATORS: Error shown when the OS default web browser could not be launched to display help
 msgid "Failed to launch default browser."
@@ -2738,8 +2602,7 @@ msgstr "Otvaranje podrazumevanog pretraživača nije uspelo."
 
 #. TRANSLATORS: Error shown when the OS default web browser could not be launched to open the donation page
 msgid "Failed to open donation page in browser."
-msgstr ""
-"Otvaranje stranice za doniranje u podrazumevanom pretraživaču nije uspelo."
+msgstr "Otvaranje stranice za doniranje u podrazumevanom pretraživaču nije uspelo."
 
 #. TRANSLATORS: Message shown when the user tries to perform an action while a help/documentation Web View window is open
 msgid "Paperback cannot perform any actions while Web View is open."
@@ -2765,7 +2628,7 @@ msgstr "Nema ničega za kopiranje."
 
 #. TRANSLATORS: Announced when the copy ran but the text could not be put on the clipboard, so nothing was copied.
 msgid "Could not copy to the clipboard."
-msgstr "Nemoguće kopirati u privremenu memoriju."
+msgstr "Kopiranje u privremenu memoriju nije uspelo."
 
 #. TRANSLATORS: Announced after Select All, from the Edit menu or with Ctrl+A. The %d placeholder is replaced with the number of characters in the document. Plural form is chosen by that count.
 msgid "%d character selected."
@@ -2878,9 +2741,7 @@ msgstr "Nema sadržaja."
 
 #. TRANSLATORS: Confirmation asked when Batch OCR is chosen while a batch is already running
 msgid "Batch OCR is running. Stop it?"
-msgstr ""
-"Grupno optičko prepoznavanje znakova je u toku. Da li želite da ga "
-"zaustavite?"
+msgstr "Grupno optičko prepoznavanje znakova je u toku. Da li želite da ga zaustavite?"
 
 #. TRANSLATORS: Title of the window that renders a document's content as HTML (e.g. for embedded web pages)
 msgid "Web View"
@@ -2927,11 +2788,11 @@ msgstr "&Poništi"
 
 #. TRANSLATORS: Menu item in the Edit menu to redo the last undone action.
 msgid "&Redo"
-msgstr "&Ponovi"
+msgstr "Pono&vi"
 
 #. TRANSLATORS: Menu item in the Edit menu to cut the current selection.
 msgid "Cu&t"
-msgstr "I&seci"
+msgstr "Ise&ci"
 
 #. TRANSLATORS: Menu item in the Edit menu to copy the current selection.
 msgid "&Copy"
@@ -2947,7 +2808,7 @@ msgstr "Izaberi &sve"
 
 #. TRANSLATORS: Menu item in the Edit menu to open the find dialog.
 msgid "&Find..."
-msgstr "&Pronađi..."
+msgstr "P&ronađi..."
 
 #. TRANSLATORS: Status-bar help text for the Edit > Find menu item.
 msgid "Find text in the document"
@@ -2955,7 +2816,7 @@ msgstr "Pronađi tekst u dokumentu"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Find Next menu item.
 msgid "Find next occurrence"
-msgstr "Pronađi sledeću pojavu"
+msgstr "Pronađi narednu pojavu"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Find Previous menu item.
 msgid "Find previous occurrence"
@@ -3007,7 +2868,7 @@ msgstr "Uvezi knjižne oznake i poziciju"
 
 #. TRANSLATORS: Menu item in the File menu to export bookmarks and reading position to a file.
 msgid "&Export Document Data..."
-msgstr "&Izvezi podatke o dokumentu..."
+msgstr "Izvezi &podatke o dokumentu..."
 
 #. TRANSLATORS: Status-bar help text for the Export Document Data menu item.
 msgid "Export bookmarks and position"
@@ -3015,7 +2876,7 @@ msgstr "Izvezi knjižne oznake i poziciju"
 
 #. TRANSLATORS: Menu item in the File menu to export bookmarks and notes as a readable text or HTML file.
 msgid "Export &Notes and Bookmarks as Text or HTML..."
-msgstr "Izvezi &napomene i knjižne oznake kao tekst ili HTML..."
+msgstr "Izvezi napomene i &knjižne oznake kao tekst ili HTML..."
 
 #. TRANSLATORS: Status-bar help text for the Export Notes and Bookmarks menu item.
 msgid "Export bookmarks and notes in a readable format"
@@ -3023,11 +2884,11 @@ msgstr "Izvezi napomene i knjižne oznake u čitljivom formatu"
 
 #. TRANSLATORS: Menu item in the File menu to reveal the document's file in the system file manager.
 msgid "Reveal &File in Folder"
-msgstr "Otkrij &datoteku u folderu"
+msgstr "Prikaži &datoteku u folderu"
 
 #. TRANSLATORS: Status-bar help text for the Reveal File in Folder menu item.
 msgid "Reveal document in the file manager"
-msgstr "Otkri dokument u upravljaču datoteka"
+msgstr "Prikaži dokument u upravljaču datoteka"
 
 #. TRANSLATORS: Placeholder menu item shown in the Recent Documents submenu when there are no recent documents.
 msgid "(No recent documents)"
@@ -3039,7 +2900,7 @@ msgstr "Prikaži sve..."
 
 #. TRANSLATORS: Label for the Sections submenu in the compact Go menu.
 msgid "&Sections"
-msgstr "&odeljci"
+msgstr "&Odeljci"
 
 #. TRANSLATORS: Status-bar help text for the Go > Sections submenu.
 msgid "Navigate by sections"
@@ -3047,7 +2908,7 @@ msgstr "Kreći se po odeljcima"
 
 #. TRANSLATORS: Label for the Headings submenu in the compact Go menu.
 msgid "&Headings"
-msgstr "&naslovi"
+msgstr "&Naslovi"
 
 #. TRANSLATORS: Status-bar help text for the Go > Headings submenu.
 msgid "Navigate by headings"
@@ -3055,7 +2916,7 @@ msgstr "Kreći se po naslovima"
 
 #. TRANSLATORS: Label for the Pages submenu in the compact Go menu.
 msgid "&Pages"
-msgstr "&stranice"
+msgstr "St&ranice"
 
 #. TRANSLATORS: Status-bar help text for the Go > Pages submenu.
 msgid "Navigate by pages"
@@ -3103,7 +2964,7 @@ msgstr "Kreći se po formulama"
 
 #. TRANSLATORS: Label for the Separators submenu in the compact Go menu.
 msgid "Sep&arators"
-msgstr "Raz&dvajači"
+msgstr "Razdva&jači"
 
 #. TRANSLATORS: Status-bar help text for the Go > Separators submenu.
 msgid "Navigate by separators"
@@ -3119,7 +2980,7 @@ msgstr "Kreći se po listama"
 
 #. TRANSLATORS: Label for the Containers submenu in the compact Go menu.
 msgid "&Containers"
-msgstr "&Sadrživači"
+msgstr "Sadrži&vači"
 
 #. TRANSLATORS: Status-bar help text for the Go > Containers submenu.
 msgid "Navigate by containers"
@@ -3135,7 +2996,7 @@ msgstr "Pređi u određeni red"
 
 #. TRANSLATORS: Menu item in the Go menu to jump to a percentage position within the document.
 msgid "Go to pe&rcent..."
-msgstr "Pređi na pr&ocenat..."
+msgstr "Pređi na pro&cenat..."
 
 #. TRANSLATORS: Status-bar help text for the Go > Go to Percent menu item.
 msgid "Go to a percentage of the document"
@@ -3143,11 +3004,11 @@ msgstr "Pređi na procenat dokumenta"
 
 #. TRANSLATORS: Status-bar help text for the Go > Go Back menu item.
 msgid "Go back in history"
-msgstr "Vrati se nazad u istoriji"
+msgstr "Nazad u istoriji"
 
 #. TRANSLATORS: Status-bar help text for the Go > Go Forward menu item.
 msgid "Go forward in history"
-msgstr "Kreni napred u istoriji"
+msgstr "Napred u istoriji"
 
 #. TRANSLATORS: Menu item in the Go menu to show the document's table of contents.
 msgid "Table &of Contents..."
@@ -3159,7 +3020,7 @@ msgstr "Prikaži sadržaj"
 
 #. TRANSLATORS: Menu item in the Go menu to show a list of the document's structural elements.
 msgid "&Elements List..."
-msgstr "&Lista elemenata..."
+msgstr "Lista &elemenata..."
 
 #. TRANSLATORS: Status-bar help text for the Elements List menu item.
 msgid "Show elements list"
@@ -3171,7 +3032,7 @@ msgstr "&Pređi na stranicu..."
 
 #. TRANSLATORS: Menu item in the Help menu to show information about the application.
 msgid "&About Paperback"
-msgstr "O P&aperbacku"
+msgstr "&O Paperbacku"
 
 #. TRANSLATORS: Status-bar help text for the Help > About Paperback menu item.
 msgid "About this application"
@@ -3179,7 +3040,7 @@ msgstr "O ovoj aplikaciji"
 
 #. TRANSLATORS: Menu item in the Help menu to open the help documentation in the user's web browser.
 msgid "View Help in &Browser"
-msgstr "Prikaži pomoć u &pretraživaču"
+msgstr "Prikaži pomoć u pre&traživaču"
 
 #. TRANSLATORS: Status-bar help text for the Help > View Help in Browser menu item.
 msgid "View help in default browser"
@@ -3203,7 +3064,7 @@ msgstr "Proveri da li postoje ažuriranja"
 
 #. TRANSLATORS: Menu item in the Help menu that opens a dialog for sending a problem report to the developer.
 msgid "&Report a Problem..."
-msgstr "&Prijavi problem..."
+msgstr "P&rijavi problem..."
 
 #. TRANSLATORS: Status-bar help text for the Help > Report a Problem menu item.
 msgid "Send a problem report to the developer"
@@ -3253,7 +3114,7 @@ msgstr "&Tajmer pre spavanja..."
 
 #. TRANSLATORS: Menu item in the Tools menu to open the application's settings dialog.
 msgid "&Settings"
-msgstr "&Podešavanja"
+msgstr "Po&dešavanja"
 
 #. TRANSLATORS: Tools menu item that opens the Batch OCR dialog for image-only PDF pages
 msgid "&Batch OCR..."
@@ -3289,7 +3150,7 @@ msgstr "Otvori dokument u Web prikazu"
 
 #. TRANSLATORS: Menu item in the View menu to open the document's underlying source markup in a new tab.
 msgid "View &Source"
-msgstr "Prikaži &izvor"
+msgstr "Prikaži iz&vor"
 
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 msgid "Open the document source in a new tab"
@@ -3302,8 +3163,7 @@ msgstr "&Isto kao drugi dokumenti"
 
 #. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
 msgid "Read this document with the page layout set in Settings"
-msgstr ""
-"Čita ovaj dokument sa izgledom stranica koji je podešen u podešavanjima"
+msgstr "Pročitaj ovaj dokument sa izgledom stranica koji je podešen u podešavanjima"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 msgid "&Automatic"
@@ -3311,19 +3171,15 @@ msgstr "&Automatski"
 
 #. TRANSLATORS: Status-bar help text for the Automatic page layout item
 msgid "Read this document in its own order, joining wrapped lines"
-msgstr ""
-"Čita ovaj dokument prema sopstvenom redosledu, spajanjem prelomljenih redova"
+msgstr "Pročitaj ovaj dokument prema sopstvenom redosledu, spajajući prelomljene redove"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
 msgid "By &Columns"
 msgstr "Po &kolonama"
 
 #. TRANSLATORS: Status-bar help text for the By Columns page layout item
-msgid ""
-"Find the columns of each page instead of following the document's own order"
-msgstr ""
-"Pronalazi kolone svake stranice umesto praćenja sopstvenog redosleda "
-"dokumenta"
+msgid "Find the columns of each page instead of following the document's own order"
+msgstr "Pronađi kolone svake stranice umesto praćenja sopstvenog redosleda dokumenta"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 msgid "By Columns, &Every Line Apart"
@@ -3331,7 +3187,7 @@ msgstr "Po kolonama, &svaki red odvojen"
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 msgid "Find the columns of each page and keep every line separate"
-msgstr "Pronalazi kolone svake stranice i odvaja svaki red"
+msgstr "Pronađi kolone svake stranice i odvoji svaki red"
 
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
@@ -3343,7 +3199,7 @@ msgstr "Kako se stranice ovog dokumenta čitaju"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 msgid "&Services"
-msgstr "&Usluge"
+msgstr "U&sluge"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -3359,7 +3215,7 @@ msgstr "&Prikaz"
 
 #. TRANSLATORS: Top-level "Bookmarks" menu label in the menu bar
 msgid "&Bookmarks"
-msgstr "&knjižne oznake"
+msgstr "Knjižne &oznake"
 
 #. TRANSLATORS: Top-level "Audio" menu label in the menu bar
 msgid "&Audio"
@@ -3371,7 +3227,7 @@ msgstr "&Alati"
 
 #. TRANSLATORS: Top-level "Help" menu label in the menu bar
 msgid "&Help"
-msgstr "&Pomoć"
+msgstr "Po&moć"
 
 #. TRANSLATORS: Announced when the document has no sections to navigate
 msgid "No sections."
@@ -3515,7 +3371,7 @@ msgstr "Nema prethodne figure."
 
 #. TRANSLATORS: Announcement when landing on a heading; %s is the heading text, %d is the heading level number
 msgid "%s Heading level %d"
-msgstr "%s naslov nivo %d"
+msgstr "%s naslov nivoa %d"
 
 #. TRANSLATORS: Suffix appended after a link's text when announcing navigation to a link; the leading space is significant
 msgid " link"
@@ -3523,10 +3379,10 @@ msgstr " link"
 
 #. TRANSLATORS: Announced when moving forward/backward through the caret position history
 msgid "Navigated to next position."
-msgstr "Prebačeno na narednu poziciju."
+msgstr "Premešteno na narednu poziciju."
 
 msgid "Navigated to previous position."
-msgstr "Prebačeno na prethodnu poziciju."
+msgstr "Premešteno na prethodnu poziciju."
 
 #. TRANSLATORS: Announced when there is no next/previous position in the caret position history
 msgid "No next position."
@@ -3573,10 +3429,10 @@ msgstr "Pročitaj tekst na slici"
 
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
-msgstr "Napravi &knjižnu oznaku"
+msgstr "Dodaj &knjižnu oznaku"
 
 msgid "Create bookmark"
-msgstr "Napravi knjižnu oznaku"
+msgstr "Dodaj knjižnu oznaku"
 
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position with an attached note
 msgid "Bookmark with &note"
@@ -3626,11 +3482,11 @@ msgstr "Pređi na procenat"
 
 #. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 msgid "Scan"
-msgstr "Skeniranje"
+msgstr "Sken"
 
 #. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
 msgid "Save Scan As is for scanned documents."
-msgstr "Čuva skeniranje onakvo kakvo je za skenirane dokumente."
+msgstr "„Sačuvaj sken kao“ je dostupno samo za skenirane dokumente."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
 #| msgid "Save image as"
@@ -3639,22 +3495,18 @@ msgstr "Sačuvano kao %s."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 msgid "Recovering scans that were cut short..."
-msgstr "Oporavljanje skeniranja koja su iznenadno prekinuta..."
+msgstr "Oporavljanje skenova koji su iznenadno prekinuti..."
 
-msgid ""
-"%s was cut short when Paperback closed; its complete pages have been "
-"recovered."
-msgstr ""
-"%s je iznenadno prekinut kada se Paperback zatvorio; njegove stranice su u "
-"potpunosti oporavljene."
+msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
+msgstr "%s je prekinut kada se Paperback zatvorio; njegove dovršene stranice su oporavljene."
 
 #. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
 msgid "%s could not be opened just now. It has been kept."
-msgstr "%s se nije mogao otvoriti. Zadržava se."
+msgstr "Trenutno nije moguće otvoriti %s. Zadržan je."
 
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 msgid "Convert with Scribe"
-msgstr "Pretvori uz Scribe"
+msgstr "Pretvori pomoću Scribea"
 
 #. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
 msgid "Sign in to Scribe first, on the Scribe tab of Settings."
@@ -3662,7 +3514,7 @@ msgstr "Prvo se prijavite u Scribe, na Scribe kartici u podešavanjima."
 
 #. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
 msgid "Convert %s with Scribe?"
-msgstr "Pretvoriti %s uz Scribe?"
+msgstr "Pretvoriti %s pomoću Scribea?"
 
 #. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
 #| msgid "&Containers"
@@ -3682,9 +3534,9 @@ msgstr[2] "Imate još %d stranica."
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
 msgid "Converting it all takes %d page."
 msgid_plural "Converting it all takes %d pages."
-msgstr[0] "Pretvaranje svega zahteva %d stranicu."
-msgstr[1] "Pretvaranje svega zahteva %d stranice."
-msgstr[2] "Pretvaranje svega zahteva %d stranica."
+msgstr[0] "Za pretvaranje celog dokumenta potrebna je %d stranica."
+msgstr[1] "Za pretvaranje celog dokumenta potrebne su %d stranice."
+msgstr[2] "Za pretvaranje celog dokumenta potrebno je %d stranica."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
 msgid "Scribe will convert only a free preview of its first pages."
@@ -3697,21 +3549,15 @@ msgstr[0] "Pretvaranje koristi %d stranicu."
 msgstr[1] "Pretvaranje koristi %d stranice."
 msgstr[2] "Pretvaranje koristi %d stranica."
 
-msgid ""
-"Scribe counts its pages as it lays the document out, and uses one of yours "
-"for each."
-msgstr ""
-"Scribe računa svoje stranice dok raspoređuje dokument, i koristi jednu od "
-"vaših za svaku."
+msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
+msgstr "Scribe računa svoje stranice dok raspoređuje dokument i koristi jednu od vaših za svaku."
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
 msgid "Converting uses one of your Scribe pages for each page of the document."
-msgstr ""
-"Pretvaranje koristi jednu od vaših Scribe stranica za svaku stranicu "
-"dokumenta."
+msgstr "Pretvaranje koristi jednu od vaših Scribe stranica za svaku stranicu dokumenta."
 
 msgid "Choose a Document to Convert with Scribe"
-msgstr "Izaberite dokument za pretvaranje uz Scribe"
+msgstr "Izaberite dokument za pretvaranje pomoću Scribea"
 
 #. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
 msgid "%s (Scribe)"
@@ -3728,11 +3574,8 @@ msgid "Opening from Scribe..."
 msgstr "Otvaranje iz Scribea..."
 
 #. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
-msgid ""
-"Paperback couldn't make a temporary copy to read the conversion from: %s"
-msgstr ""
-"Paperback nije mogao da napravi privremenu kopiju iz koje bi čitao "
-"pretvaranje: %s"
+msgid "Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr "Paperback nije mogao da napravi privremenu kopiju iz koje bi čitao pretvaranje: %s"
 
 msgid "Ready for reading. More pages are on the way."
 msgstr "Spremno za čitanje. Još stranica stiže."
@@ -3779,15 +3622,15 @@ msgstr[2] "%d znakova kopirano."
 
 #. TRANSLATORS: Announced when the reader marks the beginning of a selection to copy from later.
 msgid "Beginning of selection set."
-msgstr "Početak izbora podešen."
+msgstr "Početak izbora postavljen."
 
 #. TRANSLATORS: Announced when the copy-from-selection shortcut is pressed before any beginning of a selection has been marked.
 msgid "Cannot copy; set beginning of selection first."
-msgstr "Nemoguće kopirati; prvo označite početak izbora."
+msgstr "Nemoguće kopirati; prvo postavite početak izbora."
 
 #. TRANSLATORS: Announced when the shortcut that jumps back to the beginning of a marked selection is pressed with no beginning marked.
 msgid "Cannot jump; set beginning of selection first."
-msgstr "Nemoguće premestiti se; prvo označite početak izbora."
+msgstr "Nemoguće skočiti; prvo postavite početak izbora."
 
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
@@ -3843,7 +3686,7 @@ msgstr "Skeniraj dokument..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #| msgid "Save &image as..."
 msgid "Save Scan As..."
-msgstr "Sačuvaj skeniranje kao..."
+msgstr "Sačuvaj sken kao..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
@@ -3891,11 +3734,11 @@ msgstr "Pređi na stranicu..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Go Back"
-msgstr "Vrati se nazad"
+msgstr "Nazad"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Go Forward"
-msgstr "Idi napred"
+msgstr "Napred"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Announce Percentage"
@@ -3963,7 +3806,7 @@ msgstr "Prethodna napomena"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Next Note"
-msgstr "Naredna Napomena"
+msgstr "Naredna napomena"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Jump to All Bookmarks..."
@@ -3983,7 +3826,7 @@ msgstr "Prikaži tekst napomene"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Previous Link"
-msgstr "Prethodni Link"
+msgstr "Prethodni link"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Next Link"
@@ -4067,7 +3910,7 @@ msgstr "Lista elemenata..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Reveal File in Folder"
-msgstr "Otkrij datoteku u folderu"
+msgstr "Prikaži datoteku u folderu"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open in Web View"
@@ -4087,7 +3930,7 @@ msgstr "Knjižna oznaka sa napomenom"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Set Selection Start"
-msgstr "Podesi početak izbora"
+msgstr "Postavi početak izbora"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Copy from Selection Start"
@@ -4095,7 +3938,7 @@ msgstr "Kopiraj od početka izbora"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Jump to Selection Start"
-msgstr "Premesti se na početak izbora"
+msgstr "Skoči na početak izbora"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
@@ -4124,11 +3967,11 @@ msgstr "Premotaj zvuk nazad"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Increase Audio Seek Amount"
-msgstr "Povećaj količinu premotavanja zvuka"
+msgstr "Povećaj korak premotavanja zvuka"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Decrease Audio Seek Amount"
-msgstr "Smanji količinu premotavanja zvuka"
+msgstr "Smanji korak premotavanja zvuka"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Increase Audio Speed"
@@ -4240,7 +4083,7 @@ msgstr "Ništa"
 
 #. TRANSLATORS: Note at the top of a web view showing only the part of a very long document around the reading position
 msgid "This view shows the part of the document you are reading."
-msgstr "Ovaj prikaz prikazuje deo dokumenta koji čitate."
+msgstr "Ovde je prikazan deo dokumenta koji čitate."
 
 #. TRANSLATORS: Error when downloading a document from a link fails; {} is the HTTP status code, such as 404
 msgid "the server answered with status {}"
@@ -4260,34 +4103,30 @@ msgstr "preuzimanje je otkazano"
 
 #. TRANSLATORS: Error when a link names a file type that is never downloaded; {} is the extension without the leading dot
 msgid ".{} files cannot be read, so the link was not downloaded"
-msgstr ".{} datoteka se ne može pročitati, link zbog toga nije preuzet"
+msgstr ".{} datoteke se ne mogu čitati, pa link nije preuzet"
 
 #. TRANSLATORS: Error when a secure https link is redirected to an insecure http address
-msgid ""
-"the secure link was redirected to an insecure address, so it was not "
-"downloaded"
-msgstr ""
-"bezbedan link je preusmeren na nebezbednu adresu, zbog toga nije preuzet"
+msgid "the secure link was redirected to an insecure address, so it was not downloaded"
+msgstr "bezbedan link je preusmeren na nebezbednu adresu, pa nije preuzet"
 
 #. TRANSLATORS: Error when a document behind a link is too large to download; {} is the limit in megabytes
 msgid "the document is larger than {} MB, so it was not downloaded"
-msgstr "dokument je veći od {} MB, zbog toga nije preuzet"
+msgstr "dokument je veći od {} MB, pa nije preuzet"
 
 #. TRANSLATORS: Follows text typed into Open from URL that is not an http or https link
 msgid "this is not a web link"
 msgstr "ovo nije web link"
 
 #. TRANSLATORS: Security warning before downloading a document from a link; %s is the type the server gave, such as text/html
-msgid ""
-"The server sends a web page (%s) instead of the document the link names."
-msgstr "Server šalje web stranicu (%s) umesto dokumenta iz naziva linka."
+msgid "The server sends a web page (%s) instead of the document the link names."
+msgstr "Server šalje web stranicu (%s) umesto dokumenta na koji link upućuje."
 
 msgid "The server sends %s, which is not a format Paperback reads."
 msgstr "Server šalje %s, što nije format koji Paperback čita."
 
 #. TRANSLATORS: Security warning before downloading a document from a link whose server gave no type
 msgid "The server does not say what it sends."
-msgstr "Server ne govori šta je poslao."
+msgstr "Server ne navodi šta šalje."
 
 #. TRANSLATORS: Question at the end of the security warning before downloading a document from a link
 msgid "Download it anyway?"
@@ -4303,7 +4142,7 @@ msgstr "[Samo slika. Ova stranica nema tekst za čitanje.]"
 
 #. TRANSLATORS: A table of contents entry for one volume of a braille book; {} is the volume's number
 msgid "Volume {}"
-msgstr "Jačina {}"
+msgstr "Tom {}"
 
 #. TRANSLATORS: Error shown when a comic book archive (.cbz) cannot be opened; {} is the underlying error
 msgid "Failed to parse comic archive: {}"
@@ -4357,14 +4196,11 @@ msgstr "Slika"
 
 #. TRANSLATORS: Error shown when a DAISY .opf file is invalid or its DTBook XML can't be located
 msgid "Invalid DAISY .opf file or could not find DTBook XML in manifest"
-msgstr ""
-"Neispravna DAISY .opf datoteka ili nije moguće pronaći DTBook XML u manifestu"
+msgstr "Neispravna DAISY .opf datoteka ili nije moguće pronaći DTBook XML u manifestu"
 
 #. TRANSLATORS: Error shown when a DAISY 2.02 ncc.html file names no readable content pages
 msgid "Invalid DAISY 2.02 ncc.html file or could not find its content pages"
-msgstr ""
-"Neispravna DAISY 2.02 ncc.html datoteka ili je nemoguće pronaći njene "
-"stranice sadržaja"
+msgstr "Neispravna DAISY 2.02 ncc.html datoteka ili je nemoguće pronaći njene stranice sadržaja"
 
 #. TRANSLATORS: Error shown when a DAISY book's DTBook XML fails to convert to plain text
 msgid "Failed to convert DTBook XML to text"
@@ -4384,11 +4220,11 @@ msgstr "OPF element paketa nedostaje"
 
 #. TRANSLATORS: Reason given when an EPUB has no spine items that could be read
 msgid "no readable spine items"
-msgstr "nema čitljivih elemenata korice"
+msgstr "nema čitljivih stavki redosleda čitanja"
 
 #. TRANSLATORS: Reason given when EPUB spine items failed to convert; {} is a comma-separated list of underlying errors
 msgid "failed to convert spine items: {}"
-msgstr "neuspešno pretvaranje stavki korice: {}"
+msgstr "pretvaranje stavki redosleda čitanja nije uspelo: {}"
 
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
@@ -4473,11 +4309,11 @@ msgstr "Neispravna HUFF pozicija keša"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman code length is invalid
 msgid "Code len out of bounds"
-msgstr "Code len van granica"
+msgstr "Dužina koda van granica"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman table has an invalid terminal-code entry
 msgid "Bad term"
-msgstr "Loš termin"
+msgstr "Neispravan završni kod"
 
 #. TRANSLATORS: Error shown when a MOBI file's Huffman base table offset is out of bounds
 msgid "Invalid HUFF base offset"
@@ -4522,8 +4358,7 @@ msgid "Password incorrect"
 msgstr "Lozinka je netačna"
 
 msgid "This document is encrypted in a way Paperback cannot open: {}"
-msgstr ""
-"Ovaj dokument je šifrovan na način koji Paperback ne može da otvori: {}"
+msgstr "Ovaj dokument je šifrovan na način koji Paperback ne može da otvori: {}"
 
 #. TRANSLATORS: Error shown when an ODP presentation file has no pages/slides
 msgid "ODP file does not contain any pages"
@@ -4593,7 +4428,7 @@ msgstr "Komentar"
 
 #. TRANSLATORS: One comment, after the document's text: the first {} is its author, the second the words it was made on, and the third the comment
 msgid "{} on “{}”: {}"
-msgstr "{} za “{}”: {}"
+msgstr "{} o „{}“: {}"
 
 #. TRANSLATORS: One comment made on a point rather than on words, after the document's text: the first {} is its author, the second the comment
 msgid "{}: {}"
@@ -4631,9 +4466,7 @@ msgstr "Sadržaj datoteke ne izgleda kao običan tekst"
 
 #. TRANSLATORS: Error shown when both DOC parsing strategies fail; the two {} are the underlying error details
 msgid "Legacy DOC parse failed: {}. OOXML fallback failed: {}"
-msgstr ""
-"Zastarelo obrađivanje DOC-a nije uspelo: {}. OOXML alternativa nije uspela: "
-"{}"
+msgstr "Obrada starog DOC formata nije uspela: {}. Rezervna OOXML obrada nije uspela: {}"
 
 #. TRANSLATORS: Error shown when an XPS document has no pages
 #| msgid "PPT file contains no slides"
@@ -4655,7 +4488,7 @@ msgstr "Nijedan obrađivač nije pronađen za ekstenziju: .{}"
 
 #. TRANSLATORS: Error shown when every parser for a file's extension failed; {} is the extension (without the leading dot)
 msgid "All parsers failed for extension: .{}"
-msgstr "Svi obrađivači su neuspešni za ekstenziju: .{}"
+msgstr "Nijedan obrađivač nije uspeo za ekstenziju: .{}"
 
 #. TRANSLATORS: Announced with how far into an audiobook's chapter the reader is: the time left in it; {} is written like 12:05
 msgid "{} left"
@@ -4676,15 +4509,9 @@ msgstr[2] "%d reči preostalo"
 msgid "image"
 msgstr "slika"
 
-#| msgid ""
-#| "Paperback cannot read RAR comic archives. Repack it as a .cbz to read it "
-#| "here."
-msgid ""
-"Paperback can't open a RAR archive split into parts. Join the parts into one "
-"archive to read it here."
-msgstr ""
-"Paperback ne može da otvori RAR arhivu odvojenu na delove. Spojite delove u "
-"jednu arhivu kako biste je pročitali ovde."
+#| msgid "Paperback cannot read RAR comic archives. Repack it as a .cbz to read it here."
+msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
+msgstr "Paperback ne može da otvori RAR arhivu podeljenu na delove. Spojite delove u jednu arhivu kako biste je pročitali ovde."
 
 msgid "Current version is not a valid semver."
 msgstr "Trenutna verzija nije ispravan semver."
@@ -4727,16 +4554,13 @@ msgid "Failed to parse release JSON"
 msgstr "Neuspešno obrađivanje JSON-a izdanja"
 
 msgid "Latest release does not include downloadable assets."
-msgstr "Najnovija verzija ne sadrži datoteke za preuzimanje."
+msgstr "Najnovije izdanje ne sadrži datoteke za preuzimanje."
 
-msgid ""
-"Update is available but no matching download asset or signature was found."
-msgstr ""
-"Ažuriranje je dostupno ali odgovarajuća datoteka za preuzimanje ili potpis "
-"nisu pronađeni."
+msgid "Update is available but no matching download asset or signature was found."
+msgstr "Ažuriranje je dostupno, ali odgovarajuća datoteka za preuzimanje ili potpis nisu pronađeni."
 
 msgid "Not running from an AppImage; cannot self-update."
-msgstr "Nije pokrenut uz AppImage; sopstveno ažuriranje nije moguće."
+msgstr "Aplikacija nije pokrenuta iz AppImage datoteke; samostalno ažuriranje nije moguće."
 
 msgid "Failed to determine exe path"
 msgstr "Neuspešno određivanje putanje exe datoteke"
@@ -4744,10 +4568,8 @@ msgstr "Neuspešno određivanje putanje exe datoteke"
 msgid "Failed to get exe directory"
 msgstr "Neuspešno pribavljanje direktorijuma exe datoteke"
 
-msgid ""
-"Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
-msgstr ""
-"Nemoguće odrediti direktorijum keša: ni XDG_CACHE_HOME ni HOME nisu podešeni"
+msgid "Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
+msgstr "Nemoguće odrediti direktorijum keša: ni XDG_CACHE_HOME ni HOME nisu podešeni"
 
 msgid "Failed to create cache directory"
 msgstr "Neuspešno pravljenje direktorijuma keša"
@@ -4776,19 +4598,14 @@ msgstr "Neuspešno pokretanje pomoćnika ažuriranja"
 msgid "The update helper did not start. See the log:"
 msgstr "Pomoćnik ažuriranja se nije pokrenuo. Pogledajte dnevnik:"
 
-msgid ""
-"The application did not quit within 60 seconds. The current app was kept."
-msgstr ""
-"Aplikacija se nije zatvorila tokom 60 sekundi. Trenutna aplikacija je "
-"zadržana."
+msgid "The application did not quit within 60 seconds. The current app was kept."
+msgstr "Aplikacija se nije zatvorila u roku od 60 sekundi. Trenutna aplikacija je zadržana."
 
 msgid "The installation changed while waiting. The current app was kept."
-msgstr ""
-"Instalacija se promenila tokom čekanja. Trenutna aplikacija je zadržana."
+msgstr "Instalacija se promenila tokom čekanja. Trenutna aplikacija je zadržana."
 
 msgid "Could not move the current application. The current app was kept."
-msgstr ""
-"Nemoguće premestiti trenutnu aplikaciju. Trenutna aplikacija je zadržana."
+msgstr "Nemoguće premestiti trenutnu aplikaciju. Trenutna aplikacija je zadržana."
 
 msgid "Could not install the update. The previous version was restored."
 msgstr "Nemoguće instalirati ažuriranje. Prethodna verzija je vraćena."
@@ -4796,10 +4613,8 @@ msgstr "Nemoguće instalirati ažuriranje. Prethodna verzija je vraćena."
 msgid "Could not restore the previous version. Recover it from:"
 msgstr "Nemoguće vratiti prethodnu verziju. Oporavite je iz:"
 
-msgid ""
-"macOS could not launch the update. The previous version is preserved at:"
-msgstr ""
-"macOS nije mogao da pokrene ažuriranje. Prethodna verzija je sačuvana u:"
+msgid "macOS could not launch the update. The previous version is preserved at:"
+msgstr "macOS nije mogao da pokrene ažuriranje. Prethodna verzija je sačuvana u:"
 
 msgid "Application update failed"
 msgstr "Ažuriranje aplikacije nije uspelo"
@@ -4810,21 +4625,15 @@ msgstr "Dnevnik:"
 msgid "Update cancelled."
 msgstr "Ažuriranje otkazano."
 
-#| msgid ""
-#| "The update has been downloaded and its disk image opened. Quit %s and "
-#| "drag the new version into Applications to finish installing."
-msgid ""
-"%s will quit and open the update's disk image. Drag the new version into "
-"Applications to finish installing."
-msgstr ""
-"%s će se zatvoriti i otvoriti sliku diska ažuriranja. Prevucite novu verziju "
-"u aplikacije kako biste završili instalaciju."
+#| msgid "The update has been downloaded and its disk image opened. Quit %s and drag the new version into Applications to finish installing."
+msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
+msgstr "%s će se zatvoriti i otvoriti sliku diska ažuriranja. Prevucite novu verziju u folder Aplikacije kako biste završili instalaciju."
 
 msgid "Failed to open disk image"
 msgstr "Otvaranje slike diska nije uspelo"
 
 msgid "Invalid application metadata"
-msgstr "Neispravni meta podaci aplikacije"
+msgstr "Neispravni metapodaci aplikacije"
 
 msgid "The disk image must contain exactly one matching application."
 msgstr "Slika diska mora da sadrži tačno jednu odgovarajuću aplikaciju."
@@ -4872,7 +4681,7 @@ msgid "No release notes provided."
 msgstr "Nema informacija o novostima."
 
 msgid "%s Update"
-msgstr "%s ažuriranje"
+msgstr "Ažuriranje programa %s"
 
 msgid "Downloading update..."
 msgstr "Preuzimanje ažuriranja..."
@@ -4892,11 +4701,8 @@ msgstr "Nema dostupnih ažuriranja. Najnovija verzija: %s"
 msgid "Info"
 msgstr "Informacija"
 
-msgid ""
-"Security verification failed. The update might have been tampered with: %s"
-msgstr ""
-"Bezbednosna provera nije uspela. Ažuriranje je možda neočekivano izmenjeno: "
-"%s"
+msgid "Security verification failed. The update might have been tampered with: %s"
+msgstr "Bezbednosna provera nije uspela. Ažuriranje je možda neovlašćeno izmenjeno: %s"
 
 msgid "Security Error"
 msgstr "Bezbednosna greška"
@@ -4904,12 +4710,8 @@ msgstr "Bezbednosna greška"
 msgid "The update server returned HTTP error %s."
 msgstr "Server ažuriranja je poslao HTTP grešku %s."
 
-msgid ""
-"Could not reach the update server. Check your internet connection and try "
-"again."
-msgstr ""
-"Nemoguće povezati se na server za ažuriranja. Proverite vašu internet vezu i "
-"pokušajte ponovo."
+msgid "Could not reach the update server. Check your internet connection and try again."
+msgstr "Nemoguće povezati se na server za ažuriranja. Proverite vašu internet vezu i pokušajte ponovo."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -4938,7 +4740,7 @@ msgstr "Podesi prečicu za {}"
 
 #. TRANSLATORS: Instruction text in the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 msgid "Configure shortcut for {}:"
-msgstr "Podesi prečicu za{}:"
+msgstr "Podesi prečicu za {}:"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Command modifier in the shortcut, on macOS.
 msgid "&Cmd"
@@ -4946,7 +4748,7 @@ msgstr "&Cmd"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Option modifier in the shortcut, on macOS.
 msgid "&Option"
-msgstr "&Opcija"
+msgstr "&Option"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Ctrl modifier in the shortcut.
 msgid "&Ctrl"
@@ -4958,7 +4760,7 @@ msgstr "&Alt"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Shift modifier in the shortcut.
 msgid "&Shift"
-msgstr "&Šift"
+msgstr "&Shift"
 
 #. TRANSLATORS: Checkbox in the Set Shortcut dialog that includes the Windows logo key in a system-wide shortcut.
 msgid "&Win"
@@ -4969,8 +4771,7 @@ msgid "&Key:"
 msgstr "&Taster:"
 
 msgid "Tip: click in the key field and press the key combination you want."
-msgstr ""
-"Savet: kliknite na polje tastera i pritisnite željenu kombinaciju tastera."
+msgstr "Savet: kliknite na polje tastera i pritisnite željenu kombinaciju tastera."
 
 #. TRANSLATORS: Placeholder shown in the Set Shortcut dialog before any key combination has been captured
 msgid "Detected: (none)"
@@ -5010,12 +4811,8 @@ msgstr "&Vrati na podrazumevano"
 msgid "Reset &All to Defaults"
 msgstr "Vrati &sve na podrazumevano"
 
-msgid ""
-"A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key "
-"from every other program."
-msgstr ""
-"Sistemska prečica zahteva Ctrl, Alt, ili Win, u suprotnom će taj taster "
-"preuzeti od svakog drugog programa."
+msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
+msgstr "Sistemska prečica zahteva Ctrl, Alt ili Win, jer bi u suprotnom taj taster bio oduzet svim ostalim programima."
 
 #. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
 msgid "Shortcut Not Allowed"
@@ -5023,9 +4820,7 @@ msgstr "Prečica nije dozvoljena"
 
 #. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
 msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
-msgstr ""
-"\"{}\" je već podešeno na \"{}\". Da li želite da umesto toga podesite na "
-"\"{}\"?"
+msgstr "„{}“ je već dodeljeno radnji „{}“. Da li želite da ga dodelite radnji „{}“?"
 
 #. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
 msgid "Shortcut Conflict"
@@ -5037,9 +4832,7 @@ msgstr "Da li želite da vratite sve prečice na podrazumevane?"
 
 #. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
 msgid "Reset all shortcuts in this tab to their default values?"
-msgstr ""
-"Da li želite da vratite sve prečice na ovoj kartici na podrazumevane "
-"vrednosti?"
+msgstr "Da li želite da vratite sve prečice na ovoj kartici na podrazumevane vrednosti?"
 
 #. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
 msgid "Reset Shortcuts"
@@ -5114,7 +4907,7 @@ msgstr "Tajmer pre spavanja (aktivan)"
 #. TRANSLATORS: Label for the wheel picker choosing between the Headings and Links tabs
 #: swift
 msgid "Type"
-msgstr "Tip"
+msgstr "Vrsta"
 
 #. TRANSLATORS: Title shown when a document has no headings or links to list in the Elements sheet
 #: swift
@@ -5124,7 +4917,7 @@ msgstr "Nema elemenata"
 #. TRANSLATORS: Description shown under the "No Elements" title explaining what would appear here
 #: swift
 msgid "Headings, images, and other elements will appear here."
-msgstr "Naslovi, slike i drugi elementi se pojavljuju ovde."
+msgstr "Naslovi, slike i drugi elementi će se pojaviti ovde."
 
 #. TRANSLATORS: Shown in the main reading area when no document is currently open
 #: swift
@@ -5139,7 +4932,7 @@ msgstr "Prikaži sve"
 #. TRANSLATORS: Toggle label; when on, search matching is case-sensitive
 #: kt swift
 msgid "Match Case"
-msgstr "Osetljivo na veličinu slova"
+msgstr "Razlikuj velika i mala slova"
 
 #. TRANSLATORS: Toggle label; when on, search only matches whole words
 #: kt swift
@@ -5163,7 +4956,7 @@ msgstr "Otvori knjigu"
 
 #: kt swift
 msgid "Locate"
-msgstr "Pronađi"
+msgstr "Lociraj"
 
 #. TRANSLATORS: Button confirming removal of a bookmark and its note
 #: kt swift
@@ -5226,12 +5019,12 @@ msgstr "Veličina teksta"
 #. TRANSLATORS: Label for the picker choosing how much space sits between lines of text
 #: kt swift
 msgid "Line Spacing"
-msgstr "Odvajanje redova"
+msgstr "Prored"
 
 #. TRANSLATORS: Label for the picker choosing how much space sits between paragraphs
 #: kt swift
 msgid "Paragraph Spacing"
-msgstr "ODvajanje pasusa"
+msgstr "Razmak između pasusa"
 
 #. TRANSLATORS: Label for the picker choosing how document text is aligned
 #: kt swift
@@ -5251,7 +5044,7 @@ msgstr "Vrati poslednje otvorene dokumente"
 #. TRANSLATORS: Toggle controlling whether an upward swipe advances (vs. reverses) navigation
 #: kt swift
 msgid "Swipe up moves forward"
-msgstr "Prevlačenje gore se kreće napred"
+msgstr "Prevlačenje nagore pomera napred"
 
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
@@ -5305,7 +5098,7 @@ msgstr "Procenat"
 
 #: kt swift
 msgid "Go To"
-msgstr "Idi na"
+msgstr "Pređi na"
 
 #. TRANSLATORS: Placeholder text for the password entry field
 #: swift
@@ -5330,7 +5123,7 @@ msgstr "Pravilo"
 #. TRANSLATORS: Label for the picker choosing whether a rule applies to a whole word or a whole paragraph
 #: swift
 msgid "Scope"
-msgstr "Obim"
+msgstr "Opseg"
 
 #. TRANSLATORS: Badge on a rule row indicating whether the rule applies per-word or per-paragraph
 #: swift
@@ -5345,12 +5138,12 @@ msgstr "Pasus"
 #. TRANSLATORS: Section header grouping the find/replace pattern fields for a text-substitution rule
 #: swift
 msgid "Pattern & Replacement"
-msgstr "Oblik i zamena"
+msgstr "Šablon i zamena"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
 #: kt swift
 msgid "Pattern"
-msgstr "Oblik"
+msgstr "Šablon"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
 #: kt swift
@@ -5473,7 +5266,7 @@ msgstr "Jedinica navigacije"
 #. TRANSLATORS: Accessibility label for the "previous" button when navigating audio by time; {} is an amount like "30 seconds"
 #: swift
 msgid "Previous {}"
-msgstr "Prethodni {}"
+msgstr "Nazad {}"
 
 #. TRANSLATORS: Accessibility label for the play/pause button, which toggles between these two states
 #: kt swift
@@ -5493,7 +5286,7 @@ msgstr "Početak dokumenta"
 #. TRANSLATORS: Accessibility label for the "next" button when navigating audio by time; {} is an amount like "30 seconds"
 #: swift
 msgid "Next {}"
-msgstr "Naredni {}"
+msgstr "Napred {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
 #: swift
@@ -5503,7 +5296,7 @@ msgstr "Pritisnite dugme za reprodukciju da biste započeli slušanje."
 #. TRANSLATORS: Fallback label for a link in the Elements screen when it has no visible text
 #: kt
 msgid "Untitled Link"
-msgstr "Nenaslovljen link"
+msgstr "Link bez naslova"
 
 #: swift kt
 msgid "Export Document"
@@ -5532,7 +5325,7 @@ msgstr "Markdown (.md)"
 #. TRANSLATORS: Shown in the in-app file browser when a folder has no openable documents or subfolders
 #: kt
 msgid "No supported books or folders found here."
-msgstr "Nijedna podržana knjiga ili folder nije pronađen ovde."
+msgstr "Ovde nema podržanih knjiga ni foldera."
 
 #. TRANSLATORS: TalkBack description of a file browser entry's type, read as e.g. "myfile.epub, File, modified ..."
 #: kt
@@ -5547,7 +5340,7 @@ msgstr "Interna memorija"
 #. TRANSLATORS: Label for the text field where the user types what to search for
 #: kt
 msgid "Search Term"
-msgstr "Termin za pretragu"
+msgstr "Pojam za pretragu"
 
 #. TRANSLATORS: Button that opens a dropdown of previously used search terms
 #: swift kt
@@ -5565,12 +5358,8 @@ msgstr "Pristup svim datotekama je neophodan"
 
 #. TRANSLATORS: Intro sentence explaining what the "All Files Access" permission is used for
 #: kt
-msgid ""
-"Paperback requires the 'All Files Access' permission to enable the custom in-"
-"app file browser."
-msgstr ""
-"Paperbacku je neophodna dozvola za pristup svim datotekama kako bi "
-"prilagođeni istraživač datoteka bio omogućen."
+msgid "Paperback requires the 'All Files Access' permission to enable the custom in-app file browser."
+msgstr "Paperbacku je neophodna dozvola za pristup svim datotekama kako bi prilagođeni istraživač datoteka bio omogućen."
 
 #. TRANSLATORS: Heading introducing the list of reasons the permission is needed
 #: kt
@@ -5579,21 +5368,13 @@ msgstr "Zašto nam ovo treba:"
 
 #. TRANSLATORS: First reason for requesting the "All Files Access" permission
 #: kt
-msgid ""
-"To provide a fast, fully screen-reader accessible file manager inside the "
-"app."
-msgstr ""
-"Kako bi pružio upravljač datotekama koji je brz, i u potpunosti pristupačan "
-"sa čitačima ekrana u aplikaciji."
+msgid "To provide a fast, fully screen-reader accessible file manager inside the app."
+msgstr "Kako bismo u aplikaciji pružili brz upravljač datotekama, u potpunosti pristupačan čitačima ekrana."
 
 #. TRANSLATORS: Second reason for requesting the "All Files Access" permission
 #: kt
-msgid ""
-"To load large files instantly without needing to copy them into the app's "
-"cache."
-msgstr ""
-"Za momentalno učitavanje velikih datoteka bez potrebe da se kopiraju u keš "
-"aplikacije."
+msgid "To load large files instantly without needing to copy them into the app's cache."
+msgstr "Za momentalno učitavanje velikih datoteka bez potrebe da se kopiraju u keš aplikacije."
 
 #. TRANSLATORS: Third reason for requesting the "All Files Access" permission
 #: kt
@@ -5628,7 +5409,7 @@ msgstr "Počni"
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
 msgid "Active: {} remaining"
-msgstr "Aktivno: {} preostalo"
+msgstr "Aktivan, preostalo još {}"
 
 #. TRANSLATORS: Unit label shown under the sleep timer's remaining time
 #: kt
@@ -5726,7 +5507,7 @@ msgstr "Još opcija"
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
 #: swift kt
 msgid "Pause Read Aloud"
-msgstr "Pauziraj čitanje na glas"
+msgstr "Pauziraj čitanje naglas"
 
 #. TRANSLATORS: Menu item / accessibility action to open the export document dialog
 #: kt
@@ -5791,7 +5572,7 @@ msgstr "{} sekundi"
 #. TRANSLATORS: Shown next to a permission on the onboarding screen once it has been granted
 #: kt
 msgid "✓ Granted"
-msgstr "✓ odobreno"
+msgstr "✓ Odobreno"
 
 #. TRANSLATORS: Heading shown on the first-run permissions onboarding screen
 #: kt
@@ -5800,9 +5581,7 @@ msgstr "Pre nego što počnete"
 
 #. TRANSLATORS: Intro paragraph explaining that the following sections describe requested permissions
 #: kt
-msgid ""
-"Paperback works best with a couple of permissions. Here's what we ask for "
-"and why:"
+msgid "Paperback works best with a couple of permissions. Here's what we ask for and why:"
 msgstr "Paperback radi najbolje uz nekoliko dozvola. Evo šta tražimo i zašto:"
 
 #. TRANSLATORS: Heading for the notifications permission section on the onboarding screen
@@ -5838,9 +5617,7 @@ msgstr "Vrati poslednju otvorenu knjigu"
 #. TRANSLATORS: Settings switch: use the app's built-in file browser instead of the system document picker
 #: kt
 msgid "Use in-app file browser (requires All Files permission)"
-msgstr ""
-"Koristi istraživač datoteka u aplikaciji (zahteva dozvolu za pristup svim "
-"datotekama)"
+msgstr "Koristi istraživač datoteka u aplikaciji (zahteva dozvolu za pristup svim datotekama)"
 
 #. TRANSLATORS: Section heading for text-to-speech (read-aloud) settings
 #: kt
@@ -5874,7 +5651,7 @@ msgstr "Greška pri učitavanju dokumenta: {}"
 #. TRANSLATORS: Label for the dropdown choosing which text-to-speech engine to speak with
 #: kt
 msgid "Speech Engine"
-msgstr "Govorni izlaz"
+msgstr "Sintetizator govora"
 
 #: kt
 msgid "1 book"
@@ -5954,37 +5731,26 @@ msgstr "reči"
 
 #. TRANSLATORS: Closing note explaining the fallback if the user denies the permission
 #: kt
-msgid ""
-"If you deny this permission, you can still use the Android System File "
-"Picker to open your books by turning off the custom file browser setting."
+msgid "If you deny this permission, you can still use the Android System File Picker to open your books by turning off the custom file browser setting."
 msgstr ""
-"Ako odbijete ovu dozvolu, još uvek možete da koristite Android sistemski "
-"birač datoteka kako biste otvorili vaše knjige tako što ćete onemogućiti "
-"podešavanje prilagođenog istraživača datoteka."
+"Ako odbijete ovu dozvolu, još uvek možete da koristite Android sistemski birač datoteka kako biste otvorili vaše knjige tako što ćete onemogućiti podešavanje "
+"prilagođenog istraživača datoteka."
 
 #. TRANSLATORS: Explanation of why the app requests the notifications permission
 #: kt
-msgid ""
-"Lets Paperback show playback controls in the notification shade while text-"
-"to-speech is reading, so you can pause, resume, and skip without reopening "
-"the app."
+msgid "Lets Paperback show playback controls in the notification shade while text-to-speech is reading, so you can pause, resume, and skip without reopening the app."
 msgstr ""
-"Dozvoljava da Paperback prikaže kontrole za reprodukciju u panelu "
-"obaveštenja dok govorni sintetizator čita, kako biste mogli da pauzirate, "
-"nastavite i premotavate bez ponovnog otvaranja aplikacije."
+"Dozvoljava da Paperback prikaže kontrole za reprodukciju u panelu obaveštenja dok govorni sintetizator čita, kako biste mogli da pauzirate, nastavite i premotavate "
+"bez ponovnog otvaranja aplikacije."
 
 #. TRANSLATORS: Explanation of why the app requests the all files access permission
 #: kt
 msgid ""
-"Powers the optional in-app file browser, so you can open documents from "
-"anywhere on your device — including network drives — instantly, with full "
-"screen-reader support. You can skip this and use the system file picker "
-"instead."
+"Powers the optional in-app file browser, so you can open documents from anywhere on your device — including network drives — instantly, with full screen-reader "
+"support. You can skip this and use the system file picker instead."
 msgstr ""
-"Pokreće opcioni istraživač datoteka u aplikaciji, kako biste odmah mogli da "
-"otvorite dokumente bilo gde sa vašeg uređaja — uključujući mrežne diskove , "
-"uz punu podršku za čitače ekrana. Možete ovo da preskočite i da umesto toga "
-"koristite sistemski birač datoteka."
+"Pokreće opcioni istraživač datoteka u aplikaciji, kako biste odmah otvarali dokumente sa bilo kog mesta na uređaju — uključujući mrežne diskove — uz punu podršku za "
+"čitače ekrana. Možete ovo da preskočite i da umesto toga koristite sistemski birač datoteka."
 
 #. TRANSLATORS: Announced by the screen reader when the in-app file browser opens
 #: kt
@@ -5994,25 +5760,17 @@ msgstr "Upravljač datoteka"
 #. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
 #: swift kt
 msgid "{}% through"
-msgstr "{}% kroz"
+msgstr "Pročitano {}%"
 
 #. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
 #: swift
-msgid ""
-"With VoiceOver, swipe up on the play button to move forward, or down to move "
-"back."
-msgstr ""
-"Uz VoiceOver, prevucite gore na tasteru za reprodukciju da se krećete "
-"napred, ili dole da se krećete nazad."
+msgid "With VoiceOver, swipe up on the play button to move forward, or down to move back."
+msgstr "Uz VoiceOver, prevucite nagore na dugmetu za reprodukciju da se krećete napred, ili nadole da se krećete nazad."
 
 #. TRANSLATORS: Explanation shown under the "Swipe up moves forward" switch
 #: kt
-msgid ""
-"With TalkBack, swipe up on the play button to move forward, or down to move "
-"back."
-msgstr ""
-"Uz TalkBack, prevucite gore na tasteru za reprodukciju da se krećete napred, "
-"ili dole da se krećete nazad."
+msgid "With TalkBack, swipe up on the play button to move forward, or down to move back."
+msgstr "Uz TalkBack, prevucite nagore na dugmetu za reprodukciju da se krećete napred, ili nadole da se krećete nazad."
 
 #. TRANSLATORS: TalkBack description of the folder the file browser is showing; {} is its path
 #: kt
@@ -6026,7 +5784,7 @@ msgstr "{}, {}, izmenjeno {}{}"
 #. TRANSLATORS: TalkBack state of a slider; {} is the number it is set to
 #: swift kt
 msgid "{} percent"
-msgstr "{} procenata"
+msgstr "{} posto"
 
 #. TRANSLATORS: TalkBack state of a heading line in the document; {} is its level number
 #: kt
@@ -6036,7 +5794,7 @@ msgstr "Naslov {}"
 #. TRANSLATORS: TalkBack action label for a heading in the elements list, read as "double tap to go to heading"
 #: kt
 msgid "go to heading"
-msgstr "premesti se na naslov"
+msgstr "pređi na naslov"
 
 #: swift kt
 msgid "{}, Level {}"
@@ -6045,7 +5803,7 @@ msgstr "{}, nivo {}"
 #. TRANSLATORS: TalkBack action label for a link in the elements list, read as "double tap to go to link"
 #: kt
 msgid "go to link"
-msgstr "premesti se na link"
+msgstr "pređi na link"
 
 #. TRANSLATORS: TalkBack action label for a long press that opens the import and export menu
 #: kt
@@ -6085,7 +5843,7 @@ msgstr "Nema podudaranja."
 #. TRANSLATORS: Appearance option following the phone's own light/dark setting
 #: swift
 msgid "System"
-msgstr "Sistem"
+msgstr "Sistemska"
 
 #. TRANSLATORS: Appearance option pinning the app to its light colours
 #: swift
@@ -6105,7 +5863,7 @@ msgstr "Tekst visokog kontrasta"
 #. TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
 #: kt swift
 msgid "Hide previous and next buttons"
-msgstr "Sakrij dugmad za sledeće i prethodno"
+msgstr "Sakrij dugmad za prethodno i naredno"
 
 #. TRANSLATORS: Body of the dialog confirming that the recent documents list should be emptied
 #: kt swift
@@ -6120,7 +5878,7 @@ msgstr "{} ms"
 #. TRANSLATORS: Row label for the setting that adds silence between paragraphs when reading aloud
 #: kt swift
 msgid "Paragraph Pause"
-msgstr "Pauza pasusa"
+msgstr "Pauza između pasusa"
 
 #. TRANSLATORS: TalkBack value announced on the voice picker when the chosen engine offers nothing to choose between
 #: kt
@@ -6145,9 +5903,7 @@ msgstr "Jezik"
 #. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
 #: kt swift
 msgid "Opens Paperback in the Settings app, where its language can be changed."
-msgstr ""
-"Otvara Paperback u aplikaciji podešavanja, gde se njegov jezik može "
-"promeniti."
+msgstr "Otvara Paperback u aplikaciji „Podešavanja“, gde se njegov jezik može promeniti."
 
 #. TRANSLATORS: Accessibility label for the read-aloud bar's previous button when navigating by paragraph
 #: kt swift
@@ -6197,7 +5953,7 @@ msgstr "Memorijski uređaji"
 #. TRANSLATORS: TalkBack label for the file manager's row that goes up a folder; {} is the parent folder's name
 #: kt
 msgid "Go up to parent directory: {}"
-msgstr "Vrati se u početni direktorijum: {}"
+msgstr "Idi u nadređeni direktorijum: {}"
 
 #. TRANSLATORS: Toggle controlling whether TTS stops after the paragraph containing a Find match while Find is the navigation unit
 #: swift kt
@@ -6207,9 +5963,7 @@ msgstr "Zaustavi čitanje nakon rezultata pretrage"
 #. TRANSLATORS: Explanation of the Find playback setting; turning it off lets reading continue without changing the navigation unit
 #: swift kt
 msgid "Turn off to continue reading while navigating by search matches."
-msgstr ""
-"Isključite kako biste nastavili čitanje dok se krećete po rezultatima "
-"pretrage."
+msgstr "Isključite kako biste nastavili čitanje dok se krećete po rezultatima pretrage."
 
 #. TRANSLATORS: VoiceOver label for the read-aloud bar's control that speeds up or slows down a book's recorded audio
 #: kt swift
@@ -6307,7 +6061,7 @@ msgstr "{} reč preostala"
 
 #: kt swift
 msgid "{} words left"
-msgstr "{} reči preostalo"
+msgstr "{} reči preostale"
 
 #: kt swift
 #| msgid "words⁣"
@@ -6397,9 +6151,7 @@ msgstr "Nema knjižnih oznaka"
 #. TRANSLATORS: Description shown under the "No Bookmarks" title
 #: kt swift
 msgid "Tap the bookmark button while reading to mark your place."
-msgstr ""
-"Dodirnite dugme za knjižnu oznaku tokom čitanja kako biste označili vaše "
-"mesto."
+msgstr "Dodirnite dugme za knjižnu oznaku tokom čitanja kako biste označili vaše mesto."
 
 #. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
 #: swift
@@ -6410,7 +6162,7 @@ msgstr "Dodirnite dvaput za uređivanje."
 #: swift
 #| msgid "Bookmark."
 msgid "Bookmarked"
-msgstr "Knjižna oznaka odata"
+msgstr "Ima knjižnu oznaku"
 
 #. TRANSLATORS: Heading over the text field where a bookmark's note is typed
 #: swift
@@ -6476,7 +6228,7 @@ msgstr "Promenite kako se reči čitaju naglas, bez promene dokumenta."
 #: kt
 #| msgid "Move to &start of line"
 msgid "Moved to {} of {}"
-msgstr "Prebačeno na {} od {}"
+msgstr "Premešteno na poziciju {} od {}"
 
 #. TRANSLATORS: Announced after a speech dictionary rule is deleted
 #: kt
@@ -6486,12 +6238,12 @@ msgstr "Pravilo obrisano"
 #. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
 #: kt
 msgid "Move Up"
-msgstr "Pomeri gore"
+msgstr "Pomeri nagore"
 
 #. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
 #: kt
 msgid "Move Down"
-msgstr "Pomeri dole"
+msgstr "Pomeri nadole"
 
 #. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
 #: kt
@@ -6518,8 +6270,7 @@ msgstr "uredi pravilo"
 #. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
-msgstr ""
-"Koristite dodaj pravilo da biste promenili kako se reč ili šablon čita."
+msgstr "Koristite „Dodaj pravilo“ da biste promenili kako se reč ili šablon čita."
 
 #~ msgid "Failed to create IPC server"
 #~ msgstr "Nemoguće napraviti IPC server"
@@ -6642,20 +6393,13 @@ msgstr ""
 #~ msgid "P&ercent:"
 #~ msgstr "P&rocenat:"
 
-#~ msgid ""
-#~ "This PDF contains images only, with no extractable text. You may need to "
-#~ "run it through OCR software to read its contents."
+#~ msgid "This PDF contains images only, with no extractable text. You may need to run it through OCR software to read its contents."
 #~ msgstr ""
-#~ "Ovaj PDF sadrži samo slike, nema teksta koji se može izvući. Možda ćete "
-#~ "prvo morati da ga obradite kroz softver za optičko prepoznavanje teksta "
-#~ "kako biste pročitali njegov sadržaj."
+#~ "Ovaj PDF sadrži samo slike, nema teksta koji se može izvući. Možda ćete prvo morati da ga obradite kroz softver za optičko prepoznavanje teksta kako biste "
+#~ "pročitali njegov sadržaj."
 
-#~ msgid ""
-#~ "Password-protected PPT files are not currently supported. Try saving the "
-#~ "file as PPTX and opening that instead."
-#~ msgstr ""
-#~ "PPT datoteke koje su zaštićene lozinkom trenutno nisu podržane. Pokušajte "
-#~ "da sačuvate datoteku kao PPTX i otvorite je umesto ove."
+#~ msgid "Password-protected PPT files are not currently supported. Try saving the file as PPTX and opening that instead."
+#~ msgstr "PPT datoteke koje su zaštićene lozinkom trenutno nisu podržane. Pokušajte da sačuvate datoteku kao PPTX i otvorite je umesto ove."
 
 #~| msgid "Go To…"
 #~ msgid "Go Toâ¦"
@@ -6664,12 +6408,8 @@ msgstr ""
 #~ msgid "Searchâ¦"
 #~ msgstr "Pretraga"
 
-#~ msgid ""
-#~ "Powers the optional in-app file browser, so you can open documents from "
-#~ "anywhere on your "
-#~ msgstr ""
-#~ "Pokreće opcioni istraživač datoteka u aplikaciji, kako biste mogli da "
-#~ "otvorite dokumente bilo gde na vašem "
+#~ msgid "Powers the optional in-app file browser, so you can open documents from anywhere on your "
+#~ msgstr "Pokreće opcioni istraživač datoteka u aplikaciji, kako biste mogli da otvorite dokumente bilo gde na vašem "
 
 #~ msgid "1.5Ã"
 #~ msgstr "1.5Ã"
@@ -6996,8 +6736,7 @@ msgstr ""
 #~ msgstr "Nedavno"
 
 #~ msgid "Screen dimmed by sleep timer. Tap to wake."
-#~ msgstr ""
-#~ "Ekran zatamnjen zbog tajmera pre spavanje. Dodirnite za ponovno buđenje."
+#~ msgstr "Ekran zatamnjen zbog tajmera pre spavanje. Dodirnite za ponovno buđenje."
 
 #~ msgid "Open document"
 #~ msgstr "Otvori dokument"
@@ -7014,19 +6753,11 @@ msgstr ""
 #~ msgid "Show Text"
 #~ msgstr "Prikaži tekst"
 
-#~ msgid ""
-#~ "Are you sure you want to remove this document from the list? This will "
-#~ "also remove its reading position."
-#~ msgstr ""
-#~ "Da li ste sigurni da želite da uklonite ovaj dokument sa liste? Ovo će "
-#~ "takođe ukloniti njegovu poziciju čitanja."
+#~ msgid "Are you sure you want to remove this document from the list? This will also remove its reading position."
+#~ msgstr "Da li ste sigurni da želite da uklonite ovaj dokument sa liste? Ovo će takođe ukloniti njegovu poziciju čitanja."
 
-#~ msgid ""
-#~ "Are you sure you want to remove these {} documents from the list? This "
-#~ "will also remove their reading positions."
-#~ msgstr ""
-#~ "Da li ste sigurni da želite da uklonite ovih {} dokumenata iz liste? Ovo "
-#~ "će takođe ukloniti njihove pozicije čitanja."
+#~ msgid "Are you sure you want to remove these {} documents from the list? This will also remove their reading positions."
+#~ msgstr "Da li ste sigurni da želite da uklonite ovih {} dokumenata iz liste? Ovo će takođe ukloniti njihove pozicije čitanja."
 
 #~ msgid "Root"
 #~ msgstr "Koren"
@@ -7196,9 +6927,5 @@ msgstr ""
 #~ msgid "Parsing of links in the document failed."
 #~ msgstr "Obrada linkova u dokumentu nije uspela."
 
-#~ msgid ""
-#~ "This book contains malformed content. Some files claim to be XML but "
-#~ "contain HTML syntax."
-#~ msgstr ""
-#~ "Ova knjiga sadrži delove neispravnog oblika. Neke datoteke su označene "
-#~ "kao XML ali sadrže HTML sintaksu."
+#~ msgid "This book contains malformed content. Some files claim to be XML but contain HTML syntax."
+#~ msgstr "Ova knjiga sadrži delove neispravnog oblika. Neke datoteke su označene kao XML ali sadrže HTML sintaksu."
