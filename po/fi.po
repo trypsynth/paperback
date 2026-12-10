@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 10:21-0700\n"
-"PO-Revision-Date: 2026-12-10 01:58+0200\n"
+"PO-Revision-Date: 2026-12-10 13:55+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -3216,7 +3216,7 @@ msgstr ""
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 msgid "By Columns, &Every Line Apart"
-msgstr "Palstoittain (rivinvaihdot säilytetään)"
+msgstr "P&alstoittain (rivinvaihdot säilytetään)"
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 msgid "Find the columns of each page and keep every line separate"
