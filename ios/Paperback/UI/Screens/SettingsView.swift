@@ -1,7 +1,7 @@
 import AVFoundation
 import SwiftUI
 
-let speechSampleText = "This is a sample of the current voice and speed settings."
+let speechSampleText = t("This is a sample of the current voice and speed settings.")
 
 /// The voice row's name for a voice, nil being the system's default.
 func voiceName(_ identifier: String?, in voices: [AVSpeechSynthesisVoice]) -> String {
