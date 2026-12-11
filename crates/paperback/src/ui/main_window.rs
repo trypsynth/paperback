@@ -133,6 +133,7 @@ impl MainWindow {
 		menu_events::bind_key_source(&frame, &config, Rc::clone(&from_keyboard));
 		#[cfg(target_os = "macos")]
 		{
+			super::mac_shortcuts::keep_editing_keys_for_controls(frame);
 			let dm = Rc::clone(&doc_manager);
 			let dm_for_key = Rc::clone(&doc_manager);
 			super::mac_shortcuts::install(
