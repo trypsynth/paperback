@@ -53,6 +53,10 @@ objc2-foundation = { version = "0.3.2", default-features = false, features = ["s
 # Keeps the Scribe sign-in in the Keychain.
 security-framework = "3.7.0"
 
+# The window hotkey, grabbed from the X server.
+[target.'cfg(target_os = "linux")'.dependencies]
+x11rb = "0.14.0"
+
 [target.'cfg(windows)'.dependencies]
 # The Scribe tab compares conversion settings by their JSON.
 serde_json = { workspace = true }

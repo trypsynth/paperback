@@ -13,8 +13,8 @@ pub const APP_NAME: &str = "paperback";
 #[derive(Debug, Clone)]
 pub enum IpcCommand {
 	Activate,
-	/// From the global hotkey, which only Windows has.
-	#[cfg(target_os = "windows")]
+	/// From the global hotkey, which macOS doesn't have.
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	ToggleVisibility,
 	Open(Target),
 }

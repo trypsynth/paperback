@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
 use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex};
 
@@ -43,9 +43,9 @@ mod window_events;
 pub use links::{download_again, open_links};
 pub(crate) use parser_ready::{ensure_parser_ready_for_path, resolve_zip_path};
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 mod hotkey;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use hotkey::{HotkeyHandle, re_register_hotkey, start_hotkey_listener};
 
 use crate::ui::navigation::announce;
@@ -61,7 +61,7 @@ pub struct MainWindow {
 	tray: tray::TrayIcon,
 	live_region_label: StaticText,
 	_find_dialog: Rc<Mutex<Option<FindDialogState>>>,
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	_hotkey_handle: Rc<RefCell<Option<HotkeyHandle>>>,
 	/// `Timer`'s `Drop` destroys the `wxTimer`, so recurring timers must live as long as the window.
 	_timers: Vec<Rc<Timer<Frame>>>,
@@ -118,7 +118,7 @@ impl MainWindow {
 		windows_audio::watch_default_output();
 		#[cfg(target_os = "macos")]
 		macos_audio::watch_default_output();
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey().as_ref())));
 		let timers = Self::bind_menu_events(
 			&frame,
@@ -127,7 +127,7 @@ impl MainWindow {
 			&find_dialog,
 			live_region_label,
 			&from_keyboard,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
 		menu_events::bind_key_source(&frame, &config, Rc::clone(&from_keyboard));
@@ -161,7 +161,7 @@ impl MainWindow {
 			&doc_manager,
 			&config,
 			&timers,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
 		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config), live_region_label);
@@ -174,7 +174,7 @@ impl MainWindow {
 			tray,
 			live_region_label,
 			_find_dialog: find_dialog,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			_hotkey_handle: hotkey_handle,
 			_timers: timers,
 		}

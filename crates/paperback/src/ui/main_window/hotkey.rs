@@ -1,9 +1,18 @@
 use std::{cell::RefCell, rc::Rc};
 
 use paperback_core::config::KeyChord;
+#[cfg(target_os = "windows")]
 use wx_utils::global_hotkeys::GlobalHotkeys;
+use wx_utils::tray::Visibility;
 
+#[cfg(target_os = "linux")]
+use self::x11::GlobalHotkeys;
+#[cfg(target_os = "linux")]
+pub(super) use self::x11::bring_app_forward;
 use crate::ipc::IpcCommand;
+
+#[cfg(target_os = "linux")]
+mod x11;
 
 pub(super) type HotkeyHandle = GlobalHotkeys;
 
@@ -27,4 +36,15 @@ pub(super) fn re_register_hotkey(hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>
 	// Released before registering again, or the new registration would find the chord still taken.
 	drop(hotkey_handle.borrow_mut().take());
 	*hotkey_handle.borrow_mut() = start_hotkey_listener(hotkey);
+}
+
+/// Whether Paperback, or a dialog of its own, is the window in front, so the hotkey hides it rather than bringing it forward.
+#[cfg(target_os = "windows")]
+pub(super) fn app_in_front(visibility: &Visibility) -> bool {
+	visibility.is_active()
+}
+
+#[cfg(target_os = "linux")]
+pub(super) fn app_in_front(_visibility: &Visibility) -> bool {
+	x11::app_in_front()
 }
