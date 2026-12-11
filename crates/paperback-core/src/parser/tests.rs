@@ -510,6 +510,39 @@ fn add_toc_heading_markers_heads_the_whole_line_an_anchor_falls_inside() {
 }
 
 #[test]
+fn add_toc_heading_markers_heads_the_whole_short_line_that_holds_the_label() {
+	let mut buffer = DocumentBuffer::new();
+	buffer.append("Intro.\nWord 18: CONCUR (kun-KUR)\nTo agree.\n");
+	let toc = vec![TocItem::new("CONCUR".to_string(), String::new(), 16.into())];
+	add_toc_heading_markers(&mut buffer, &toc);
+	let headings: Vec<(DocPos, &str)> =
+		buffer.markers.iter().filter(|m| is_heading_marker(m.mtype)).map(|m| (m.position, m.text.as_str())).collect();
+	assert_eq!(headings, vec![(7.into(), "Word 18: CONCUR (kun-KUR)")]);
+}
+
+#[test]
+fn add_toc_heading_markers_keeps_the_anchor_of_an_entry_inside_a_paragraph() {
+	let mut buffer = DocumentBuffer::new();
+	let paragraph = format!("{} Concur means to agree, and it {}\n", "word ".repeat(20), "goes on ".repeat(10));
+	buffer.append(&paragraph);
+	let anchor = paragraph.find("Concur").unwrap();
+	let toc = vec![TocItem::new("Concur".to_string(), String::new(), anchor.into())];
+	add_toc_heading_markers(&mut buffer, &toc);
+	let headings: Vec<(DocPos, &str)> =
+		buffer.markers.iter().filter(|m| is_heading_marker(m.mtype)).map(|m| (m.position, m.text.as_str())).collect();
+	assert_eq!(headings, vec![(anchor.into(), "Concur")], "a paragraph is not a title");
+}
+
+#[test]
+fn align_toc_to_title_lines_lands_on_a_title_line_but_keeps_a_shorter_label() {
+	let mut buffer = DocumentBuffer::new();
+	buffer.append("Intro.\nWord 18: CONCUR (kun-KUR)\n");
+	let mut toc = vec![TocItem::new("CONCUR".to_string(), String::new(), 16.into())];
+	align_toc_to_title_lines(&buffer, &mut toc);
+	assert_eq!((toc[0].offset, toc[0].name.as_str()), (7.into(), "CONCUR"));
+}
+
+#[test]
 fn align_toc_to_title_lines_moves_an_entry_to_its_line() {
 	let mut buffer = DocumentBuffer::new();
 	buffer.append("The end.\nCHAPTER 1\nIt was cold.\nCHAPTER 2\n");
