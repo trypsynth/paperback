@@ -541,7 +541,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Het hoofdstuknummer van een inhoudsopgave-item wordt samen met de titel gemeld.
 * Op macOS en Linux loopt een document dat te lang is om in één keer te laden niet langer door tot het einde, en wordt dat niet langer als leespositie opgeslagen.
 * Op macOS gaat het afspelen over naar het nieuwe standaarduitvoerapparaat, bijvoorbeeld als je een koptelefoon loskoppelt, in plaats van stil te blijven tot Paperback opnieuw start.
-* Op macOS leest VoiceOver de besturingselementen van elke groep in Instellingen binnen die groep voor, benoemt het getalvelden zoals Leessnelheid naar hun labels, en leest het de naam van een keuzelijst niet langer twee keer voor.
+* Op macOS leest VoiceOver de besturingselementen van elke groep in Instellingen binnen die groep voor, geeft het getalvelden zoals Leessnelheid de naam van hun label, en leest het de naam van een keuzelijst niet langer twee keer voor.
 
 ##### Documenten
 * Pagina's die een tabel voor hun indeling gebruiken, worden als tekst gelezen, zodat Zoeken, `Enter` en koppen erin werken.
