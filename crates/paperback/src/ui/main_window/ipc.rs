@@ -1,7 +1,10 @@
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{MainWindow, dialogs, hotkey};
+use super::{
+	MainWindow, dialogs,
+	hotkey::{self, InFront},
+};
 use crate::ipc::IpcCommand;
 
 impl MainWindow {
@@ -38,16 +41,22 @@ impl MainWindow {
 	}
 
 	fn toggle_visibility(&self) {
-		if self.frame.is_shown() && hotkey::app_in_front(&self.visibility) {
-			// With a dialog open the two are hidden together; otherwise the window is minimized,
-			// which "Minimize to system tray" can take on to the tray.
-			if self.visibility.has_dialog() {
-				self.visibility.hide();
-			} else {
-				self.frame.iconize(true);
+		match hotkey::in_front(&self.visibility) {
+			// Left up, so choosing a file or changing settings isn't cut off halfway.
+			#[cfg(target_os = "linux")]
+			InFront::FileChooser => {}
+			#[cfg(target_os = "linux")]
+			InFront::Paperback if dialogs::is_settings_open() => {}
+			InFront::Paperback if self.frame.is_shown() => {
+				// With a dialog open the two are hidden together; otherwise the window is minimized,
+				// which "Minimize to system tray" can take on to the tray.
+				if self.visibility.has_dialog() {
+					self.visibility.hide();
+				} else {
+					self.frame.iconize(true);
+				}
 			}
-		} else {
-			self.activate_from_ipc();
+			_ => self.activate_from_ipc(),
 		}
 	}
 

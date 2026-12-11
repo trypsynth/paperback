@@ -24,6 +24,8 @@ use x11rb::{
 	wrapper::ConnectionExt as _,
 };
 
+use super::InFront;
+
 const KEYSYM_NUM_LOCK: u32 = 0xff7f;
 const KEYSYMS_ALT: [u32; 2] = [0xffe9, 0xffea];
 const KEYSYMS_SUPER: [u32; 2] = [0xffeb, 0xffec];
@@ -108,11 +110,18 @@ impl Drop for GlobalHotkeys {
 	}
 }
 
-/// Whether the window in front, a dialog included, is one of Paperback's. Asked of the window manager, since GTK can only say which window has focus once a key has reached it.
-pub fn app_in_front() -> bool {
-	let Ok((connection, screen)) = RustConnection::connect(None) else { return false };
+/// What the window in front is, asked of the window manager, since GTK can only say which window has focus once a key has reached it.
+pub fn in_front() -> InFront {
+	let Ok((connection, screen)) = RustConnection::connect(None) else { return InFront::Elsewhere };
 	let root = connection.setup().roots[screen].root;
-	active_window_pid(&connection, root) == Some(process::id())
+	let Some(window) = active_window(&connection, root) else { return InFront::Elsewhere };
+	if window_pid(&connection, window) != Some(process::id()) {
+		InFront::Elsewhere
+	} else if window_role(&connection, window).as_deref() == Some(b"GtkFileChooserDialog") {
+		InFront::FileChooser
+	} else {
+		InFront::Paperback
+	}
 }
 
 /// Asks the window manager to activate Paperback's topmost window, a dialog over the main window included. GTK's own raise carries no time, which Marco replaces with the time of the last event it handled, often older than the user's last key, and then ignores the request as out of date.
@@ -166,11 +175,15 @@ fn window_pid(connection: &RustConnection, window: Window) -> Option<u32> {
 	connection.get_property(false, window, pid, AtomEnum::CARDINAL, 0, 1).ok()?.reply().ok()?.value32()?.next()
 }
 
-fn active_window_pid(connection: &RustConnection, root: Window) -> Option<u32> {
+fn active_window(connection: &RustConnection, root: Window) -> Option<Window> {
 	let active_window = atom(connection, b"_NET_ACTIVE_WINDOW")?;
 	let reply = connection.get_property(false, root, active_window, AtomEnum::WINDOW, 0, 1).ok()?.reply().ok()?;
-	let window = reply.value32()?.next()?;
-	window_pid(connection, window)
+	reply.value32()?.next()
+}
+
+fn window_role(connection: &RustConnection, window: Window) -> Option<Vec<u8>> {
+	let role = atom(connection, b"WM_WINDOW_ROLE")?;
+	Some(connection.get_property(false, window, role, AtomEnum::STRING, 0, 64).ok()?.reply().ok()?.value)
 }
 
 fn is_wayland() -> bool {

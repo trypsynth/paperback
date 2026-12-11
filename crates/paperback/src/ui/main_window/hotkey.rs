@@ -38,13 +38,22 @@ pub(super) fn re_register_hotkey(hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>
 	*hotkey_handle.borrow_mut() = start_hotkey_listener(hotkey);
 }
 
-/// Whether Paperback, or a dialog of its own, is the window in front, so the hotkey hides it rather than bringing it forward.
+/// What the window in front is, which decides what the hotkey does.
+pub(super) enum InFront {
+	Elsewhere,
+	/// The main window, or a dialog of Paperback's own over it.
+	Paperback,
+	/// GTK's dialog for choosing a file to open or save to.
+	#[cfg(target_os = "linux")]
+	FileChooser,
+}
+
 #[cfg(target_os = "windows")]
-pub(super) fn app_in_front(visibility: &Visibility) -> bool {
-	visibility.is_active()
+pub(super) fn in_front(visibility: &Visibility) -> InFront {
+	if visibility.is_active() { InFront::Paperback } else { InFront::Elsewhere }
 }
 
 #[cfg(target_os = "linux")]
-pub(super) fn app_in_front(_visibility: &Visibility) -> bool {
-	x11::app_in_front()
+pub(super) fn in_front(_visibility: &Visibility) -> InFront {
+	x11::in_front()
 }
