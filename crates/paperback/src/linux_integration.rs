@@ -1,22 +1,26 @@
 //! First-launch stand-in for the installer's Tasks page, since AppImages have no install step; a `.deb` or `.rpm` ships its own desktop file and associations instead.
 use std::{
-	env, fs,
-	io::{self, Write},
-	os::unix::fs::symlink,
-	path::{Path, PathBuf},
+	env,
+	ffi::OsStr,
+	fs, io,
+	os::unix::{
+		ffi::OsStrExt,
+		fs::{PermissionsExt, symlink},
+	},
+	path::PathBuf,
 	process,
 	process::Command,
 	sync::Mutex,
 };
 
 use paperback_core::config::ConfigManager;
-use paperback_formats::FormatMeta;
+use paperback_formats::{EPUB, PDF};
 use patois::t;
 use wxdragon::prelude::Frame;
 
 use crate::{
 	problem_report,
-	ui::{AssociationChoice, ChoiceAction, show_linux_setup_dialog},
+	ui::{ChoiceAction, SetupChoice, show_linux_setup_dialog},
 };
 
 /// Left unset on Cancel, so declining offers setup again next launch rather than skipping it for good.
@@ -61,79 +65,109 @@ pub fn maybe_run_first_run_setup(parent: &Frame, config: &Mutex<ConfigManager>) 
 	if config.lock().unwrap().get_app_bool(SETUP_DONE_KEY, false) {
 		return;
 	}
-	let choices = association_choices();
+	let choices = setup_choices();
 	// Cancel quits rather than dropping the user into a main window they never asked to open.
 	let Some(selections) = show_linux_setup_dialog(parent, &choices) else {
 		problem_report::end_session();
 		process::exit(0);
 	};
 	if let Err(err) = apply_selections(&appimage_path, &choices, &selections) {
-		tracing::warn!(error = %err, "failed to set up Linux file associations");
+		tracing::warn!(error = %err, "failed to set up Linux desktop integration");
 	}
 	config.lock().unwrap().set_app_bool(SETUP_DONE_KEY, true);
 }
 
-/// Unlike the Windows installer, every checked box becomes the default handler: this is a deliberate one-time step whose copy says "should open in Paperback".
-fn association_choices() -> Vec<AssociationChoice> {
-	let mut choices = vec![AssociationChoice {
-		// TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
-		// command-line tool (Paperback's headless document-to-text/HTML converter) runnable
-		// from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
-		label: t("Add the pb command-line tool to PATH"),
-		action: ChoiceAction::AddPbToPath,
-		default_checked: false,
-	}];
-	choices.extend(paperback_formats::ALL.iter().map(|format| AssociationChoice {
-		label: format_label(format),
-		action: ChoiceAction::Associate(format.mime_types),
-		default_checked: format.installer.default_checked,
-	}));
-	choices.push(AssociationChoice {
-		// TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-		// multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-		// than tied to one format.
-		label: t("ZIP Archives (.zip)"),
-		action: ChoiceAction::Associate(&["application/zip"]),
-		default_checked: false,
-	});
-	choices
+/// The Windows installer's boxes, with the same ones ticked. It has one more, for a Start Menu shortcut, but here the applications menu entry is also what lists Paperback in "Open with", so it is always installed.
+fn setup_choices() -> Vec<SetupChoice> {
+	vec![
+		SetupChoice {
+			// TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+			label: t("Create a desktop shortcut"),
+			action: ChoiceAction::DesktopShortcut,
+			default_checked: true,
+		},
+		SetupChoice {
+			// TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
+			label: t("Make Paperback the default app for EPUB books (*.epub)"),
+			action: ChoiceAction::MakeDefault(EPUB.mime_types),
+			default_checked: EPUB.installer.default_checked,
+		},
+		SetupChoice {
+			// TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
+			label: t("Make Paperback the default app for PDF files (*.pdf)"),
+			action: ChoiceAction::MakeDefault(PDF.mime_types),
+			default_checked: PDF.installer.default_checked,
+		},
+		SetupChoice {
+			// TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
+			// command-line tool (Paperback's headless document-to-text/HTML converter) runnable
+			// from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
+			label: t("Add the pb command-line tool to PATH"),
+			action: ChoiceAction::AddPbToPath,
+			default_checked: false,
+		},
+	]
 }
 
-fn format_label(format: &FormatMeta) -> String {
-	let extensions = paperback_formats::associated_extensions(format)
-		.into_iter()
-		.filter(|ext| *ext != "zip")
-		.map(|ext| format!(".{ext}"))
-		.collect::<Vec<_>>()
-		.join(", ");
-	format!("{} ({extensions})", format.name)
+/// Everything Paperback opens, which the desktop entry lists for "Open with" whatever is ticked; listing a type takes nothing over. `.zip`, which several formats open, has no format of its own to name it.
+fn open_with_mime_types() -> Vec<&'static str> {
+	let mut mime_types: Vec<&str> =
+		paperback_formats::ALL.iter().flat_map(|format| format.mime_types.iter().copied()).collect();
+	mime_types.push("application/zip");
+	mime_types
 }
 
-fn apply_selections(appimage_path: &str, choices: &[AssociationChoice], selections: &[bool]) -> io::Result<()> {
+fn apply_selections(appimage_path: &str, choices: &[SetupChoice], selections: &[bool]) -> io::Result<()> {
 	let apps_dir = local_share_dir("applications")?;
 	fs::create_dir_all(&apps_dir)?;
 	let icon_name = install_icon().unwrap_or_else(|_| "paperback".to_string());
-	let mut mime_types: Vec<&str> = Vec::new();
-	let mut add_pb_to_path = false;
-	for (choice, &checked) in choices.iter().zip(selections) {
-		if !checked {
-			continue;
-		}
-		match choice.action {
-			ChoiceAction::Associate(mimes) => mime_types.extend(mimes.iter().copied()),
-			ChoiceAction::AddPbToPath => add_pb_to_path = true,
-		}
-	}
-	write_desktop_file(&apps_dir, appimage_path, &icon_name, &mime_types)?;
+	let entry = desktop_entry(appimage_path, &icon_name, &open_with_mime_types());
+	fs::write(apps_dir.join(DESKTOP_FILE_ID), &entry)?;
 	install_mime_info();
 	run_best_effort("update-desktop-database", &[&apps_dir.to_string_lossy()]);
-	for mime in &mime_types {
-		run_best_effort("xdg-mime", &["default", DESKTOP_FILE_ID, mime]);
-	}
-	if add_pb_to_path {
-		add_pb_to_local_bin(appimage_path);
+	for (choice, _) in choices.iter().zip(selections).filter(|(_, checked)| **checked) {
+		match choice.action {
+			ChoiceAction::DesktopShortcut => {
+				if let Err(err) = add_desktop_shortcut(&entry) {
+					tracing::debug!(error = %err, "failed to create the desktop shortcut");
+				}
+			}
+			ChoiceAction::MakeDefault(mime_types) => {
+				for mime in mime_types {
+					run_best_effort("xdg-mime", &["default", DESKTOP_FILE_ID, mime]);
+				}
+			}
+			ChoiceAction::AddPbToPath => add_pb_to_local_bin(appimage_path),
+		}
 	}
 	Ok(())
+}
+
+/// File managers only launch a desktop entry on the desktop that is executable, and GNOME's also wants it marked as trusted.
+fn add_desktop_shortcut(entry: &str) -> io::Result<()> {
+	let path = desktop_dir()?.join(DESKTOP_FILE_ID);
+	fs::write(&path, entry)?;
+	fs::set_permissions(&path, fs::Permissions::from_mode(0o755))?;
+	run_best_effort("gio", &["set", &path.to_string_lossy(), "metadata::trusted", "true"]);
+	Ok(())
+}
+
+/// The desktop folder is named in the user's language, which `xdg-user-dir` knows.
+fn desktop_dir() -> io::Result<PathBuf> {
+	let home = PathBuf::from(env::var_os("HOME").ok_or_else(|| io::Error::other("HOME is not set"))?);
+	let named = Command::new("xdg-user-dir")
+		.arg("DESKTOP")
+		.output()
+		.ok()
+		.filter(|output| output.status.success())
+		.map(|output| PathBuf::from(OsStr::from_bytes(output.stdout.trim_ascii_end())))
+		.filter(|dir| !dir.as_os_str().is_empty());
+	let dir = named.unwrap_or_else(|| home.join("Desktop"));
+	// `xdg-user-dir` answers the home folder when there is no desktop folder.
+	if dir == home || !dir.is_dir() {
+		return Err(io::Error::other("there is no desktop folder"));
+	}
+	Ok(dir)
 }
 
 /// Links to the AppImage, not the `usr/bin/pb` inside its mount that vanishes on exit; `AppRun` dispatches on `$ARGV0`, so running the link as `pb` runs the CLI.
@@ -154,9 +188,9 @@ fn local_bin_dir() -> io::Result<PathBuf> {
 	Ok(PathBuf::from(home).join(".local/bin"))
 }
 
-fn write_desktop_file(apps_dir: &Path, appimage_path: &str, icon_name: &str, mime_types: &[&str]) -> io::Result<()> {
-	let mime_line = if mime_types.is_empty() { String::new() } else { format!("MimeType={};\n", mime_types.join(";")) };
-	let contents = format!(
+fn desktop_entry(appimage_path: &str, icon_name: &str, mime_types: &[&str]) -> String {
+	let mime_types = mime_types.join(";");
+	format!(
 		"[Desktop Entry]\n\
 		 Type=Application\n\
 		 Name=Paperback\n\
@@ -167,9 +201,8 @@ fn write_desktop_file(apps_dir: &Path, appimage_path: &str, icon_name: &str, mim
 		 Terminal=false\n\
 		 Categories=Office;Viewer;GTK;\n\
 		 StartupNotify=true\n\
-		 {mime_line}"
-	);
-	fs::File::create(apps_dir.join(DESKTOP_FILE_ID))?.write_all(contents.as_bytes())
+		 MimeType={mime_types};\n"
+	)
 }
 
 /// So the desktop entry still has an icon once the AppImage is no longer mounted.

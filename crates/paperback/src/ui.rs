@@ -48,5 +48,5 @@ pub use app::keep_door;
 pub(crate) use app::main_window_from_ptr;
 pub use app::{PaperbackApp, quit_for_update};
 #[cfg(target_os = "linux")]
-pub use dialogs::{AssociationChoice, ChoiceAction, show_linux_setup_dialog};
+pub use dialogs::{ChoiceAction, SetupChoice, show_linux_setup_dialog};
 pub use main_window::MainWindow;
