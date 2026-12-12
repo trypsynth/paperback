@@ -1,5 +1,8 @@
 //! The Settings dialog. Each tab lives in its own module, with the settings it edits and how they load and save.
 
+#[cfg(target_os = "linux")]
+use std::cell::Cell;
+
 use paperback_core::config::ConfigManager;
 use patois::t;
 #[cfg(target_os = "windows")]
@@ -18,6 +21,17 @@ mod reading;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe;
 mod speech_dictionary;
+
+#[cfg(target_os = "linux")]
+thread_local! {
+	static OPEN: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Whether Settings is open, a dialog it opened included, so the window hotkey can leave it up.
+#[cfg(target_os = "linux")]
+pub fn is_settings_open() -> bool {
+	OPEN.get()
+}
 
 pub use advanced::AdvancedSettings;
 pub use appearance::AppearanceSettings;
@@ -124,7 +138,12 @@ pub fn show_options_dialog(
 	add_ok_cancel_footer(content_sizer, ok_button, cancel_button);
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();
-	let result = (dialog.show_modal() == ID_OK).then(|| OptionsDialogResult {
+	#[cfg(target_os = "linux")]
+	OPEN.set(true);
+	let accepted = dialog.show_modal() == ID_OK;
+	#[cfg(target_os = "linux")]
+	OPEN.set(false);
+	let result = accepted.then(|| OptionsDialogResult {
 		general: general.values(),
 		reading: reading.values(),
 		audio: audio.values(),

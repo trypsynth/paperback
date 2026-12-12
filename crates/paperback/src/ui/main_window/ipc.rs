@@ -1,7 +1,10 @@
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{MainWindow, dialogs};
+use super::{
+	MainWindow, dialogs,
+	hotkey::{self, InFront},
+};
 use crate::ipc::IpcCommand;
 
 impl MainWindow {
@@ -25,7 +28,6 @@ impl MainWindow {
 			IpcCommand::Activate => {
 				self.activate_from_ipc();
 			}
-			#[cfg(target_os = "windows")]
 			IpcCommand::ToggleVisibility => {
 				self.toggle_visibility();
 			}
@@ -38,23 +40,30 @@ impl MainWindow {
 		}
 	}
 
-	#[cfg(target_os = "windows")]
 	fn toggle_visibility(&self) {
-		if self.frame.is_shown() && self.visibility.is_active() {
-			// With a dialog open the two are hidden together; otherwise the window is minimized,
-			// which "Minimize to system tray" can take on to the tray.
-			if self.visibility.has_dialog() {
-				self.visibility.hide();
-			} else {
-				self.frame.iconize(true);
+		match hotkey::in_front(&self.visibility) {
+			// Left up, so choosing a file or changing settings isn't cut off halfway.
+			#[cfg(target_os = "linux")]
+			InFront::FileChooser => {}
+			#[cfg(target_os = "linux")]
+			InFront::Paperback if dialogs::is_settings_open() => {}
+			InFront::Paperback if self.frame.is_shown() => {
+				// With a dialog open the two are hidden together; otherwise the window is minimized,
+				// which "Minimize to system tray" can take on to the tray.
+				if self.visibility.has_dialog() {
+					self.visibility.hide();
+				} else {
+					self.frame.iconize(true);
+				}
 			}
-		} else {
-			self.activate_from_ipc();
+			_ => self.activate_from_ipc(),
 		}
 	}
 
 	fn activate_from_ipc(&self) {
 		self.visibility.come_forward();
+		#[cfg(target_os = "linux")]
+		hotkey::bring_app_forward();
 		self.frame.request_user_attention(UserAttentionFlag::Info);
 		if !self.visibility.has_dialog() {
 			self.doc_manager.lock().unwrap().restore_focus();
