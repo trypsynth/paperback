@@ -51,22 +51,32 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#trenutno-podržane-vrste-datoteka">Trenutno podržane vrste datoteka</a></li>
+<li><a href="#skeniranje-dokumenata">Skeniranje dokumenata</a><ul>
+<li><a href="#odabir-skenera">Odabir skenera</a></li>
+<li><a href="#skeniranje-sa-stakla-skenera">Skeniranje sa stakla skenera</a></li>
+<li><a href="#skeniranje-iz-ulagača-dokumenata">Skeniranje iz ulagača dokumenata</a></li>
+<li><a href="#kada-neka-stranica-zahtijeva-pažnju">Kada neka stranica zahtijeva pažnju</a></li>
+<li><a href="#spremanje-skeniranog">Spremanje skeniranog</a></li>
+</ul>
+</li>
 <li><a href="#prečice-na-tastaturi">Prečice na tastaturi</a><ul>
-<li><a href="#izbornik-datoteka">Izbornik Datoteka</a></li>
-<li><a href="#izbornik-uredi">Izbornik Uredi</a></li>
-<li><a href="#izbornik-prikaz">Izbornik Prikaz</a></li>
-<li><a href="#izbornik-idi">Izbornik Idi</a></li>
-<li><a href="#izbornik-oznake">Izbornik Oznake</a></li>
-<li><a href="#izbornik-zvuk">Izbornik Zvuk</a></li>
-<li><a href="#izbornik-alati">Izbornik Alati</a></li>
-<li><a href="#izbornik-pomoć">Izbornik Pomoć</a></li>
+<li><a href="#izbornik-datoteka">Izbornik “Datoteka”</a></li>
+<li><a href="#izbornik-uredi">Izbornik “Uredi”</a></li>
+<li><a href="#izbornik-prikaz">Izbornik “Prikaz”</a></li>
+<li><a href="#izbornik-idi">Izbornik “Idi”</a></li>
+<li><a href="#izbornik-oznake">Izbornik “Oznake”</a></li>
+<li><a href="#izbornik-zvuk">Izbornik “Zvuk”</a></li>
+<li><a href="#izbornik-alati">Izbornik “Alati”</a></li>
+<li><a href="#izbornik-pomoć">Izbornik “Pomoć”</a></li>
 <li><a href="#dodatne-prečice">Dodatne prečice</a></li>
 </ul>
 </li>
+<li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-i-android">iOS i Android</a><ul>
 <li><a href="#otvaranje-dokumenata">Otvaranje dokumenata</a></li>
 <li><a href="#čitanje-i-slušanje">Čitanje i slušanje</a></li>
 <li><a href="#traka-za-čitanje">Traka za čitanje</a></li>
+<li><a href="#oznake-i-bilješke">Oznake i bilješke</a></li>
 <li><a href="#više-opcija">Više opcija</a></li>
 <li><a href="#tastature-i-slušalice">Tastature i slušalice</a></li>
 </ul>
@@ -132,10 +142,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Podržava veliki broj uobičajenih formata datoteka.</li>
 <li>Reprodukuje zvučne knjige, uz podesivu brzinu i oznake koje pamte tačno vrijeme.</li>
 <li>Čita skenirane PDF stranice pomoću OCR-a ugrađenog u Windows i macOS ili pomoću Tesseracta na Linuxu.</li>
+<li>Skenira papirne dokumente na staklu skenera ili preko ulagača dokumenata, izgovara svaki korak i čita ih pomoću OCR-a.</li>
 <li>Podržava oznake i bilješke, pa možete obilježiti mjesto do kojeg ste stigli i kasnije mu se vratiti.</li>
 <li>Svaka prečica na tastaturi može se promijeniti.</li>
 <li>Otvara dokumente direktno s http i https poveznica i ponovo ih preuzima kada ih ponovo otvorite ili pritisnete <code>F5</code>, uz zadržavanje položaja čitanja i oznaka. Pri vraćanju dokumenata koje ste imali otvorene ponovo preuzima one s poveznica koji nisu veći od 2 MB.</li>
-<li>Uključuje <code>pb</code>, alat za komandnu liniju koji bilo koji podržani dokument pretvara u HTML, Markdown ili običan tekst. Prihvata onoliko dokumenata koliko mu navedete, sam proširuje obrasce poput <code>*.pdf</code>, tako da ista komandna linija radi i na Windowsu, i može upisati po jednu datoteku za svaki dokument u mapu. Može pročitati i popis dokumenata iz datoteke ili sa standardnog ulaza pomoću <code>--files-from</code>, te pretvarati dokumente direktno s http i https poveznica.</li>
+<li>Uključuje <code>pb</code>, alat za komandnu liniju koji bilo koji podržani dokument pretvara u HTML, Markdown ili običan tekst. Prihvata onoliko dokumenata koliko mu navedete, sam proširuje obrasce poput <code>*.pdf</code>, tako da ista komandna linija radi i na Windowsu, i može upisati po jednu datoteku za svaki dokument u mapu, pretvarajući više njih istovremeno (<code>--jobs</code> određuje koliko). Može pročitati i popis dokumenata iz datoteke ili sa standardnog ulaza pomoću <code>--files-from</code>, te pretvarati dokumente direktno s http i https poveznica.</li>
+<li>Na Windowsu i macOS-u pretvara dokumente pomoću usluge pristupačnosti Scribe for Documents kompanije Pneuma Solutions i čita rezultat čim počne stizati.</li>
 </ul>
 <h2 id="kompatibilnost-s-čitačima-zaslona">Kompatibilnost s čitačima zaslona</h2>
 <p>Paperback radi vrlo dobro s većinom poznatih čitača zaslona. Međutim, postoje dva poznata problema za korisnike JAWS-a.</p>
@@ -148,12 +160,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="trenutno-podržane-vrste-datoteka">Trenutno podržane vrste datoteka</h2>
 <p>Paperback podržava sljedeće formate i ekstenzije:</p>
 <ul>
-<li>Arhive stripova (<code>.cbz</code>)</li>
+<li>BARD brajeve knjige National Library Service, koje se čitaju kao jedna knjiga od svih svojih svezaka i prevode natrag u običan tekst pomoću brajevog koda navedenog u njihovom paketu (<code>.zip</code> koji BARD preuzima ili njegov <code>.bopf</code> nakon raspakivanja)</li>
+<li>Braille Ready Files i Portable Embosser Format knjige, prevedene natrag u običan tekst pomoću brajeve tabele koju odaberete (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Arhive stripova (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM datoteke pomoći (<code>.chm</code>)</li>
 <li>DAISY knjige (<code>.opf</code>, <code>.zip</code>)</li>
-<li>EPUB e-knjige (<code>.epub</code>)</li>
+<li>eBraille knjige, koje se čitaju kao običan tekst kada ga sadrže, a u suprotnom se prevode natrag pomoću brajevog koda koji navode (<code>.ebrl</code> ili <code>.opf</code> knjige koja nije zapakovana u ZIP)</li>
+<li>EPUB e-knjige (<code>.epub</code> ili <code>.opf</code> knjige koja nije zapakovana u ZIP)</li>
 <li>FB2 e-knjige (<code>.fb2</code>)</li>
-<li>HTML dokumente (<code>.htm</code>, <code>.html</code>, <code>.xhtml</code>)</li>
+<li>GNU Info priručnike (<code>.info</code>, komprimovane gzipom ili ne, i podijeljene priručnike otvorene iz bilo kojeg njihovog dijela)</li>
+<li>HTML dokumente (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
 <li>Stranice priručnika, u formatu <code>man</code> i BSD <code>mdoc</code> (od <code>.1</code> do <code>.9</code>, <code>.man</code>, <code>.roff</code>, kao i njihove gzip komprimovane verzije)</li>
 <li>Markdown dokumente (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Microsoft Word dokumente (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -162,21 +178,61 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MP3 zvučne knjige (<code>.mp3</code>)</li>
 <li>OpenDocument prezentacije (<code>.odp</code>, <code>.fodp</code>)</li>
 <li>OpenDocument tekstualne datoteke (<code>.odt</code>, <code>.fodt</code>)</li>
+<li>OS/2 datoteke pomoći i knjige, s njihovim slikama (<code>.inf</code>, <code>.hlp</code>)</li>
 <li>PDF dokumente (<code>.pdf</code>)</li>
+<li>Qt datoteke pomoći, dokumentaciju koju čitaju Qt Assistant i Qt Creator, kao što je dokumentacija za Qt i CMake (<code>.qch</code>)</li>
+<li>QRead knjige, kopije koje je QRead spremio od svake knjige koju je otvorio (<code>.qrd</code>)</li>
 <li>PowerPoint prezentacije (<code>.pptx</code>, <code>.pptm</code>, <code>.ppt</code>)</li>
+<li>RAR arhive knjiga, koje se otvaraju kao i ZIP, s popisom za odabir kada ih sadrže više (<code>.rar</code>)</li>
 <li>reStructuredText dokumente (<code>.rst</code>, <code>.rest</code>)</li>
 <li>RTF dokumente (<code>.rtf</code>)</li>
 <li>Windows Write dokumente (<code>.wri</code>)</li>
 <li>WinHelp datoteke (<code>.hlp</code>)</li>
+<li>XPS i OpenXPS dokumente (<code>.xps</code>, <code>.oxps</code>)</li>
 <li>Običan tekst i datoteke dnevnika (<code>.txt</code>, <code>.log</code>)</li>
 </ul>
+<h2 id="skeniranje-dokumenata">Skeniranje dokumenata</h2>
+<p>“Datoteka” &gt; “Skeniraj dokument” skenira papir vašim skenerom i otvara ga kao dokument koji možete čitati, pretraživati i izvesti. Paperback koristi podršku za skeniranje koju ima vaš sistem: Windows Image Acquisition na Windowsu, Image Capture na macOS-u i SANE na Linuxu. Mrežni skeneri koji rade sa sistemskom aplikacijom za skeniranje rade i ovdje, bez dodatnih upravljačkih programa. Nikada se ne pojavljuje prozor skenera: umjesto toga Paperback izgovara svaki korak.</p>
+<h3 id="odabir-skenera">Odabir skenera</h3>
+<p>Prvi put Paperback traži skenere, što može potrajati nekoliko sekundi, a zatim ih prikazuje na popisu. Nakon toga koristi skener koji ste posljednji koristili, pa je za skeniranje dovoljna jedna stavka izbornika i jedan pritisak na <code>Enter</code>. Da biste koristili drugi skener, u dijalogu “Skeniranje dokumenta” odaberite “Pronađi druge skenere”.</p>
+<p>U dijalogu “Skeniranje dokumenta” birate:</p>
+<ul>
+<li>“Izvor”: “Staklo skenera”, “Ulagač dokumenata, jedna strana” ili “Ulagač dokumenata, obje strane”. Prikazuju se samo izvori koje vaš skener ima.</li>
+<li>“Boja”: “Nijanse sive”, što je zadano, ili “U boji”. OCR čita nijanse sive jednako dobro kao boju, a stranice u nijansama sive su tri puta manje.</li>
+<li>“Rezolucija”: zadano je 300 DPI, pri čemu OCR radi najbolje. Ne nudi svaki skener svaku rezoluciju; ako je vaš ne nudi, Paperback to kaže.</li>
+<li>“Preskoči prazne stranice”, za ulagač dokumenata. Isključeno je dok ga ne uključite. Pogledajte u nastavku.</li>
+</ul>
+<p>Paperback pamti ove postavke za svaki skener posebno.</p>
+<h3 id="skeniranje-sa-stakla-skenera">Skeniranje sa stakla skenera</h3>
+<p>Stavite stranicu na staklo licem prema dolje i odaberite “Skeniraj”. Paperback je skenira, čita pomoću OCR-a, otvara dokument i kaže vam broj stranice i koliko je riječi pronašao, na primjer “Stranica 1: 245 riječi.” Kod jezika koji se pišu bez razmaka među riječima, kao što su kineski, japanski ili tajlandski, umjesto toga broji znakove. Zatim stavite sljedeću stranicu na staklo i pritisnite <code>Enter</code> da je skenirate ili <code>Escape</code> da završite. Kada završite, prelazite na dokument, na prvu stranicu.</p>
+<h3 id="skeniranje-iz-ulagača-dokumenata">Skeniranje iz ulagača dokumenata</h3>
+<p>Ubacite stranice i odaberite “Skeniraj”. Paperback ih sve skenira, najavi prvu stranicu čim se njen tekst pročita, a zatim svakih nekoliko sekundi kaže koliko stranica zasad ima, kako govor ne bi zaostajao za ulagačem. Svaka stranica se zadržava; za onu na kojoj nema ničega napominje da izgleda prazno, jer je možda okrenuta na pogrešnu stranu. Kada se ulagač isprazni, kaže vam koliko je stranica skenirao, a zatim sve što je primijetio na pojedinim stranicama (okrenute, prazne, neporavnate). Da biste skenirali još stranica u isti dokument, ubacite ih i pritisnite <code>Enter</code>; za kraj pritisnite <code>Escape</code>. Ako pritisnete <code>Escape</code> dok ulagač još skenira, Paperback pita prije nego što ga zaustavi.</p>
+<p>“Ulagač dokumenata, obje strane” skenira prednju i zadnju stranu svakog lista i zadržava obje.</p>
+<p>Ako uključite “Preskoči prazne stranice”, Paperback izostavlja prazne stranice, odnosno strane, pa od hrpe odštampane s jedne strane ostaju samo odštampane stranice, a pri skeniranju obje strane i to bez obzira na to kako ste je ubacili. Stranica se smatra praznom ako na njoj nema tinte ili ako je jedina tinta ona koja se kroz tanak papir nazire s druge strane. Stranica s tintom koju OCR ne može pročitati, kao što su fotografija, rukopis, tabela s brojevima ili jezik za koji OCR nije podešen, zadržava se uz napomenu da tekst nije pronađen. Opcija je podrazumijevano isključena, jer stranica samo s blijedim potpisom i dalje može izgledati prazno. Kada je uključena, Paperback na kraju daje sažetak, na primjer “5 listova, 7 stranica, 3 prazne strane su preskočene.” Ako na nekoliko uzastopnih stranica ima tinte, ali nema čitljivog teksta, Paperback napominje da jezik OCR-a možda ne odgovara dokumentu.</p>
+<p>Dokument se otvara nakon što se pročita prva stranica, a ostale se u njemu pojavljuju kako se čitaju, pa možete pregledati ono što već imate dok se ostalo skenira. Dok je prozor “Skeniranje” otvoren, dokument se osvježava otprilike svake sekunde; nakon što ga zatvorite, stranice koje se još čitaju dodaju se tek kada sve budu gotove, tako da se tekst pod kursorom ne mijenja dok čitate, a Paperback vam tada kaže konačan broj stranica. Do tada ne možete spremiti ni zatvoriti sken, a pri izlasku iz programa pojavljuje se pitanje, jer bi se posljednje stranice izgubile.</p>
+<p>Ako se neka stranica ne može spremiti, na primjer zato što je disk pun, Paperback zaustavlja skeniranje i to kaže; stranice prije nje su sačuvane.</p>
+<h3 id="kada-neka-stranica-zahtijeva-pažnju">Kada neka stranica zahtijeva pažnju</h3>
+<p>Paperback vam jednostavnim riječima kaže kada s nekom stranicom nešto nije u redu:</p>
+<ul>
+<li>Stranica okrenuta naopako ili bočno automatski se okreće kako treba, a Paperback to kratko kaže, na primjer “Stranica 3 bila je naopako; ispravljeno.” Ne morate ništa raditi.</li>
+<li>Prazna stranica obično je stranica stavljena na pogrešnu stranu. Kod stakla skenera Paperback staje i pita: okrenite stranicu i odaberite “Ponovo skeniraj” ili odaberite “Preskoči” da je izostavite. Iz ulagača dokumenata prazna stranica se zadržava i najavljuje da izgleda prazno, osim ako je uključena opcija “Preskoči prazne stranice”, kada se izostavlja i broji.</li>
+<li>Vrlo malo teksta ili tekst koji dodiruje rub skena može značiti da stranica nije poravnata. Paperback to kaže, ali ne staje: kod stakla skenera uz dugme “Skeniraj sljedeću stranicu” pojavljuje se dugme “Ponovo skeniraj”. Poravnajte stranicu i odaberite “Ponovo skeniraj” da je ponovo skenirate na istom mjestu ili samo pritisnite <code>Enter</code> za sljedeću stranicu. Kod ulagača dokumenata kaže vam koja je to stranica.</li>
+</ul>
+<h3 id="spremanje-skeniranog">Spremanje skeniranog</h3>
+<p>Novi sken je rad u toku, koji se čuva u mapi <code>scans</code> unutar mape postavki Paperbacka dok ga ne spremite. Da biste ga zadržali, odaberite “Datoteka” &gt; “Spremi sken kao” i izaberite gdje će se spremiti. Sprema se kao arhiva stripova (<code>.cbz</code>) sa slikama stranica, koju otvaraju Paperback i drugi čitači stripova. Tekst koji je Paperback pročitao čuva se u arhivi, uz svaku stranicu, pa se pri ponovnom otvaranju, čak i na drugom računaru, OCR ne pokreće ponovo; drugi čitači stripova ga jednostavno zanemaruju. Nakon spremanja u Paperbacku je otvorena spremljena kopija.</p>
+<p>Kada zatvorite sken koji niste spremili, Paperback pita želite li ga prvo spremiti. Ako odaberete “Nemoj spremiti”, sken se briše.</p>
+<p>Paperback nikada ne briše sken za koji sami niste odabrali brisanje. Sken koji je bio otvoren kada ste izašli iz programa vraća se sljedeći put ako je Paperback podešen da ponovo otvara vaše dokumente. U suprotnom, ili ako nije ponovo otvoren, Paperback vam pri pokretanju kaže koliko je nespremljenih skenova od prošlog puta pronašao i nudi da ih otvori: odaberite “Otvori”, “Izbriši” (uz potvrdu) ili “Sačuvaj za kasnije” da vas ponovo pita sljedeći put. Ako se Paperback neočekivano zatvorio dok je dodavao stranicu, sken se popravlja pri sljedećem pokretanju: svaka potpuna stranica se zadržava, a Paperback vam to kaže.</p>
+<p>Da biste spremili samo tekst, koristite “Datoteka” &gt; “Izvezi kao običan tekst” ili “Izvezi kao Markdown”. Da biste ponovo pročitali neku stranicu, koristite “Prepoznaj trenutnu stranicu” (<code>Ctrl+Shift+R</code>).</p>
+<p>Na Linuxu je za skeniranje potreban SANE: putem upravitelja paketa instalirajte <code>sane-utils</code>, a za mrežne skenere i <code>sane-airscan</code>. Ako SANE nije instaliran, Paperback to kaže.</p>
 <h2 id="prečice-na-tastaturi">Prečice na tastaturi</h2>
 <p>Paperback je osmišljen prvenstveno za korištenje putem tastature. Evo trenutno dostupnih prečica.</p>
 <p>Prečice navedene u nastavku odnose se na Windows. Tamo gdje se na macOS-u razlikuju, odgovarajuća prečica navedena je u zagradi. Razlog je uglavnom to što su <code>Ctrl+G</code>, <code>Ctrl+W</code> i <code>Alt+Strelica lijevo/desno</code> na toj platformi već zauzete sistemskim prečicama ili ustaljenim prečicama aplikacija.</p>
-<h3 id="izbornik-datoteka">Izbornik <code>Datoteka</code></h3>
+<p>Prečice s interpunkcijom imenovane su po tasterima američke tastature. Na drugom rasporedu pritisnite taster na istom mjestu, bez obzira na to šta je na njemu napisano: na mađarskoj tastaturi taster s oznakom <code>é</code> radi kao <code>;</code>, a onaj s oznakom <code>á</code> kao <code>'</code>, pa <code>Ctrl+'</code> znači <code>Ctrl</code> i taster <code>á</code>. U izbornicima su i dalje prikazani američki nazivi. Na macOS-u izbornici umjesto toga prikazuju tastere vašeg rasporeda.</p>
+<h3 id="izbornik-datoteka">Izbornik “Datoteka”</h3>
 <ul>
 <li><code>Ctrl+O</code>: Otvara dokument.</li>
 <li><code>Ctrl+L</code> (macOS: <code>Cmd+Option+O</code>): Otvara dokument s web poveznice.</li>
+<li>“Skeniraj dokument” i “Spremi sken kao” nemaju vlastite prečice; možete im ih dodijeliti u dijalogu “Prilagođavanje prečica na tastaturi”.</li>
 <li><code>Ctrl+F4</code> (macOS: <code>Cmd+W</code>): Zatvara trenutni dokument.</li>
 <li><code>Ctrl+Shift+F4</code> (macOS: <code>Cmd+Shift+W</code>): Zatvara sve otvorene dokumente.</li>
 <li><code>Ctrl+Shift+T</code>: Ponovo otvara posljednji zatvoreni dokument.</li>
@@ -188,7 +244,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+E</code>: Izvozi trenutni dokument kao običan tekst.</li>
 <li><code>Ctrl+Q</code>: Izlazi iz programa (samo na Windowsu; na macOS-u se ova stavka nalazi u izborniku aplikacije).</li>
 </ul>
-<h3 id="izbornik-uredi">Izbornik <code>Uredi</code></h3>
+<h3 id="izbornik-uredi">Izbornik “Uredi”</h3>
 <ul>
 <li><code>Ctrl+F</code>: Otvara dijalog “Traži”.</li>
 <li><code>F3</code> (macOS: <code>Cmd+G</code>): Traži sljedeće.</li>
@@ -197,7 +253,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Kopira sve od označenog početka odabira do trenutnog položaja.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Vraća vas na označeni početak odabira, a označeni početak ostaje sačuvan.</li>
 </ul>
-<h3 id="izbornik-prikaz">Izbornik <code>Prikaz</code></h3>
+<h3 id="izbornik-prikaz">Izbornik “Prikaz”</h3>
 <ul>
 <li><code>F5</code>: Ponovo učitava trenutni dokument s diska ili ga ponovo preuzima ako je otvoren s poveznice. Radi bez obzira na to da li je u postavkama uključena opcija “Automatski ponovo učitaj izmijenjene dokumente”.</li>
 <li><code>Ctrl+Alt+W</code>: Uključuje i isključuje prelamanje riječi.</li>
@@ -205,14 +261,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Otvara trenutni sadržaj u web prikazu.</li>
 <li><code>Ctrl+U</code>: Prikazuje izvorni sadržaj dokumenta u novoj kartici.</li>
 </ul>
-<h3 id="izbornik-idi">Izbornik <code>Idi</code></h3>
+<h3 id="izbornik-idi">Izbornik “Idi”</h3>
 <ul>
 <li><code>Ctrl+T</code>: Prikazuje sadržaj.</li>
 <li><code>F7</code>: Prikazuje popis elemenata.</li>
 <li><code>Ctrl+G</code> (macOS: <code>Cmd+L</code>): Otvara dijalog “Idi na red”.</li>
 <li><code>Ctrl+Shift+G</code> (macOS: <code>Cmd+Shift+L</code>): Otvara dijalog “Idi na postotak”.</li>
 <li><code>Ctrl+P</code>: Otvara dijalog “Idi na stranicu” (kad dokument to podržava).</li>
-<li><code>=</code>: Izgovara trenutni postotak pročitanog dokumenta i stranicu, npr. “15%, stranica 30”. Kod dokumenata koji nemaju brojeve stranica stranica se izostavlja.</li>
+<li><code>=</code>: Izgovara trenutni postotak pročitanog dokumenta i stranicu, npr. “15%, stranica 30”. Kod dokumenata koji nemaju brojeve stranica stranica se izostavlja. U zvučnoj knjizi zatim slijedi dokle ste stigli i koliko ona traje, npr. “15%, 1:02:03 od 10:30:00”.</li>
 <li><code>Alt+Strelica lijevo</code> (macOS: <code>Cmd+[</code>): Ide natrag u historiji kretanja.</li>
 <li><code>Alt+Strelica desno</code> (macOS: <code>Cmd+]</code>): Ide naprijed u historiji kretanja.</li>
 <li><code>[</code>: Prethodni odjeljak.</li>
@@ -242,7 +298,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Shift+,</code>: Prelazi na početak trenutnog bloka (popisa ili tabele).</li>
 <li><code>,</code>: Prelazi iza kraja trenutnog bloka (popisa ili tabele).</li>
 </ul>
-<h3 id="izbornik-oznake">Izbornik <code>Oznake</code></h3>
+<h3 id="izbornik-oznake">Izbornik “Oznake”</h3>
 <ul>
 <li><code>Ctrl+Shift+B</code>: Dodaje i uklanja oznaku na trenutnom odabiru ili položaju.</li>
 <li><code>Ctrl+Shift+N</code>: Dodaje ili uređuje bilješku oznake na trenutnom odabiru ili položaju.</li>
@@ -257,9 +313,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>/</code>: Postavlja privremenu oznaku.</li>
 <li><code>\</code>: Prelazi na privremenu oznaku.</li>
 </ul>
-<h3 id="izbornik-zvuk">Izbornik <code>Zvuk</code></h3>
+<h3 id="izbornik-zvuk">Izbornik “Zvuk”</h3>
 <ul>
 <li><code>Ctrl+Razmak</code> (macOS: <code>Control+Razmak</code>, tj. fizički taster Ctrl, jer <code>Cmd+Razmak</code> otvara Spotlight): Pokreće ili pauzira zvučnu naraciju.</li>
+<li><code>Ctrl+J</code>: Prelazi na određeno vrijeme u snimku. Upišite ga kao <code>1:23:45</code>, <code>23:45</code> ili <code>45</code> sekundi, ili ispred stavite <code>+</code> ili <code>-</code> da biste se pomjerili od trenutnog mjesta, npr. <code>+5:00</code>. Dijalog pokazuje dokle ste stigli i koliko knjiga traje.</li>
+<li><code>Shift+=</code>: Govori dokle ste stigli u poglavlju i koliko ga je ostalo, npr. “Poglavlje 3, 4:10 od 12:00, preostalo: 7:50”. U knjizi bez snimljenog zvuka govori postotak poglavlja i broj preostalih riječi, npr. “Poglavlje 3, 42%, 1850 riječi je preostalo”.</li>
 <li><code>'</code>: Premotava zvučnu naraciju naprijed.</li>
 <li><code>;</code>: Premotava zvučnu naraciju natrag.</li>
 <li><code>Shift+'</code>: Povećava korak premotavanja.</li>
@@ -269,7 +327,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+'</code>: Pojačava zvučnu naraciju.</li>
 <li><code>Ctrl+;</code>: Utišava zvučnu naraciju.</li>
 </ul>
-<h3 id="izbornik-alati">Izbornik <code>Alati</code></h3>
+<h3 id="izbornik-alati">Izbornik “Alati”</h3>
 <ul>
 <li><code>Ctrl+W</code> (macOS: <code>Control+W</code>, tj. fizički taster Ctrl umjesto tastera Cmd): Prikazuje broj riječi u trenutnom dokumentu.</li>
 <li><code>Ctrl+I</code>: Prikazuje informacije o dokumentu.</li>
@@ -278,7 +336,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+S</code>: Uključuje i isključuje odbrojavanje za spavanje.</li>
 <li><code>Ctrl+,</code>: Otvara postavke (na macOS-u se nalaze u izborniku aplikacije).</li>
 </ul>
-<h3 id="izbornik-pomoć">Izbornik <code>Pomoć</code></h3>
+<h3 id="izbornik-pomoć">Izbornik “Pomoć”</h3>
 <ul>
 <li><code>Ctrl+F1</code>: Prikazuje dijalog “O Paperbacku”.</li>
 <li><code>F1</code>: Prikazuje dokumentaciju u zadanom pretraživaču.</li>
@@ -296,6 +354,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> na slici koja nije poveznica: Prikazuje tekst prepoznat na slici, u prikazu koji se zatvara tasterom <code>Escape</code>. Sama slika se ne mijenja, a ni tekst dokumenta.</li>
 <li><code>Shift+F10</code> ili taster <code>Aplikacije</code> u dokumentu: Otvara kontekstni izbornik. Kada je kursor na slici u PDF, EPUB, HTML, Markdown, CHM ili FB2 dokumentu ili u stripu, nudi i spremanje slike u datoteku, a na Windowsu i macOS-u i čitanje teksta sa slike. Tako se čita i slika koja je ujedno poveznica.</li>
 </ul>
+<h2 id="scribe-for-documents">Scribe for Documents</h2>
+<p>Scribe for Documents je internetska usluga kompanije Pneuma Solutions koja dokumente čini pristupačnim: čita skenirane stranice i opisuje slike. Na Windowsu i macOS-u Paperback joj može poslati dokument i pročitati ono što se vrati. Potreban vam je Scribe račun, a pretvaranje troši jednu vašu Scribe stranicu za svaku stranicu dokumenta.</p>
+<ul>
+<li><strong>Prijava:</strong> dugme “Prijavi se” na kartici “Scribe” u postavkama otvara vaš pretraživač. Prijavite se tamo, pa se vratite u Paperback. Kartica zatim prikazuje vaš račun i koliko vam je stranica preostalo, a “Upravljaj računom” otvara vaš račun na web stranici Scribe. Paperback čuva prijavu u Credential Manageru na Windowsu i u Keychainu na macOS-u, a “Odjavi se” je uklanja.</li>
+<li><strong>Zadane postavke pretvaranja:</strong> na kartici “Scribe” postavljaju se i zadane postavke vašeg računa za nova pretvaranja: jezik i dijalekt, glas, njegov spol i brzina govora te brajeva tabela i broj ćelija po redu. Ove zadane postavke dijele web stranica i aplikacije Scribe. Spremaju se kada odaberete “U redu”.</li>
+<li><strong>“Usluge” &gt; “Scribe” &gt; “Pretvori dokument”</strong> pretvara otvoreni dokument ili neki drugi koji odaberete. Prije početka Paperback kaže koliko će stranica potrošiti i koliko vam ih je preostalo. Ako ih nemate dovoljno, Scribe pretvara besplatni pregled prvih stranica. Pretvoreni tekst popunjava se kako Scribe šalje stranice, pa možete početi čitati prije nego što sve bude gotovo. Pretvoreni otvoreni dokument pojavljuje se u kartici tog dokumenta.</li>
+<li><strong>“Usluge” &gt; “Scribe” &gt; “Moji dokumenti”</strong> prikazuje dokumente na vašem Scribe računu, da biste neki ponovo otvorili ili premjestili u smeće. Scribe trajno briše dokument iz smeća nakon 7 dana.</li>
+</ul>
+<p>Paperback ne čuva kopiju pretvorenog dokumenta: on ostaje na vašem Scribe računu.</p>
 <h2 id="ios-i-android">iOS i Android</h2>
 <p>Aplikacije za iOS i Android koriste isti mehanizam za čitanje kao i verzija za računare, pa otvaraju iste formate i na isti način pamte gdje ste stali. Napravljene su za korištenje s VoiceOverom na iOS-u i TalkBackom na Androidu.</p>
 <h3 id="otvaranje-dokumenata">Otvaranje dokumenata</h3>
@@ -307,6 +374,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="čitanje-i-slušanje">Čitanje i slušanje</h3>
 <p>Svaka aplikacija nudi dva načina čitanja dokumenta. U tekstualnom načinu rada tekst čitate pomoću čitača zaslona. U načinu čitanja naglas Paperback vam čita tekst glasom koji odaberete u postavkama i nastavlja čitati u pozadini i na zaključanom zaslonu. Između ta dva načina rada prebacujete se iz izbornika “Više opcija”.</p>
 <p>Zvučne knjige, poput DAISY, M4B i MP3 knjiga, umjesto toga reprodukuju vlastiti snimak.</p>
+<p>U načinu čitanja naglas zaslon pokazuje koliko ste odmakli kroz knjigu. Dodirnite to da biste umjesto toga vidjeli poglavlje: njegov naziv, koliko ste odmakli kroz njega i koliko je u njemu riječi preostalo, npr. “Poglavlje 3, 42%, 1.850 riječi je preostalo”. U zvučnoj knjizi prikazuje vrijeme, npr. “Poglavlje 3, 4:10 od 12:00, preostalo: 7:50”. Ponovo dodirnite da se vratite na cijelu knjigu.</p>
 <h3 id="traka-za-čitanje">Traka za čitanje</h3>
 <p>Traka na dnu zaslona sadrži, s lijeva na desno:</p>
 <ul>
@@ -315,15 +383,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Brzinu govora. Kliznite prema gore ili dolje po njoj da biste promijenili koliko brzo Paperback čita.</li>
 </ul>
 <p>Također možete kliznuti prema gore ili dolje po dugmetu za reprodukciju da biste se pomjerili za jednu jedinicu kretanja, bez posezanja za dugmadi za prethodno i sljedeće. Ako koristite samo to, postavka “Sakrij dugmad za prethodno i sljedeće” uklanja ih kako ne bi smetala čitaču zaslona. Postavka “Klizanje prema gore pomjera naprijed” određuje u kojem smjeru klizanje pomjera.</p>
+<h3 id="oznake-i-bilješke">Oznake i bilješke</h3>
+<p>Dugme za oznaku na vrhu zaslona označava mjesto na kojem se nalazite. Dodirnite ga da biste dodali oznaku na odlomak na kojem ste, a ponovnim dodirom je uklanjate. Čitač zaslona kaže “Odabrano” kada odlomak već ima oznaku. Prije uklanjanja oznake koja ima bilješku pojavljuje se pitanje.</p>
+<ul>
+<li>U načinu čitanja naglas oznaka se postavlja na početak odlomka koji se čita, pa se pri povratku na nju taj odlomak čita ispočetka. U tekstualnom načinu rada postavlja se na odlomak na kojem se nalazite.</li>
+<li>U zvučnoj knjizi bez teksta, kao što je MP3 knjiga, oznaka umjesto toga pamti tačno vrijeme, kao i na računaru.</li>
+<li>Dugo pritisnite dugme za oznaku ili koristite njegove radnje čitača zaslona da biste dodali ili uredili bilješku ili otvorili popis oznaka. Dok pišete bilješku, čitanje je pauzirano i nastavlja se kada zatvorite bilješku.</li>
+<li>U načinu čitanja naglas bilješka odlomka prikazuje se ispod njega. Dodirnite bilješku da biste je uredili.</li>
+<li>U tekstualnom načinu rada svaki odlomak ima radnje čitača zaslona za dodavanje i uklanjanje oznake te za dodavanje i uređivanje bilješke. Na iOS-u označeni odlomak nakon svog teksta kaže “Oznaka” ili svoju bilješku, a rotor “Oznaka” prelazi s jedne oznake na drugu.</li>
+<li><strong>Oznake</strong> u izborniku “Više opcija” prikazuju sve oznake i bilješke, uz filtre “Sve”, “Oznake” i “Bilješke”. Popis se otvara na onoj koja je najbliža mjestu na kojem se nalazite. Odaberite neku da biste prešli na nju. Kliznite po oznaci na iOS-u, dugo je pritisnite na Androidu ili koristite radnje čitača zaslona da biste uredili njenu bilješku ili je izbrisali.</li>
+<li>Kada dokument ima oznake, “Oznaka” se pridružuje jedinicama kretanja na traci za čitanje, pa se dugmadima za prethodno i sljedeće krećete među njima.</li>
+</ul>
+<p>Oznake i bilješke iste su kao na računaru, pa se prenose između uređaja u <code>.paperback</code> datoteci dokumenta.</p>
 <h3 id="više-opcija">Više opcija</h3>
 <p>U izborniku “Više opcija” nalazi se sve ostalo. Neke stavke rade malo drugačije u svakoj od aplikacija.</p>
 <ul>
 <li><strong>Prebaci na čitanje naglas ili Prebaci na tekstualni način:</strong> prebacuje između načina čitanja naglas i tekstualnog načina rada, opisanih iznad. U tekstualnom načinu rada stavka “Čitaj naglas” pokreće i pauzira čitanje naglas bez napuštanja tekstualnog načina rada.</li>
 <li><strong>Sadržaj:</strong> poglavlja knjige, otvorena na poglavlju koje trenutno čitate. Odaberite poglavlje da biste odmah prešli na njega. Stavke koje sadrže podređena poglavlja mogu se proširiti i sažeti pomoću radnji čitača zaslona.</li>
+<li><strong>Oznake:</strong> vaše oznake i bilješke u ovom dokumentu, opisane iznad.</li>
 <li><strong>Elementi:</strong> popis naslova ili poveznica u dokumentu. Između njih se prebacujete biračem “Vrsta” na iOS-u ili karticama na Androidu, a zatim odaberete stavku da biste prešli na nju.</li>
 <li><strong>Traži:</strong> upišite šta tražite ili odaberite raniju pretragu iz historije pretraživanja te odaberite želite li razlikovati velika i mala slova, tražiti samo cijele riječi ili koristiti regularni izraz. “Traži prethodno” i “Traži sljedeće” prelaze na rezultat i izgovaraju gdje ste se našli, a pretraga ostaje otvorena kako biste mogli nastaviti. U načinu čitanja naglas traženje se pojavljuje i kao jedinica kretanja na traci za čitanje, pa se i odatle možete kretati kroz rezultate. Opcija <strong>Zaustavi čitanje nakon rezultata pretrage</strong> u postavkama, pod “Tekst u govor”, podrazumijevano je uključena i zaustavlja čitanje nakon odlomka koji sadrži rezultat. Isključite je ako želite da se čitanje nastavi od rezultata, a da se kontrolama za prethodno i sljedeće na traci za čitanje i dalje krećete po pretrazi.</li>
 <li><strong>Idi na:</strong> prelazi na red, stranicu ili postotak dokumenta. Šta od toga želite, birate biračem “Način”.</li>
 <li><strong>Nedavni dokumenti:</strong> svi dokumenti koje ste otvorili, pri čemu svaki ima status “Trenutno otvoreno”, “Zatvoreno” ili “Datoteka nedostaje”. Svaki od njih ima dvije radnje čitača zaslona: “Ukloni” ga uklanja s popisa, a “Pronađi” vam omogućava da pronađete dokument čija je datoteka premještena. “Očisti nedavne dokumente” prazni popis bez brisanja ijednog dokumenta.</li>
+<li><strong>Zatvori sve:</strong> zatvara sve otvorene dokumente.</li>
 <li><strong>Broj riječi:</strong> broj riječi u dokumentu.</li>
 <li><strong>Informacije o dokumentu:</strong> naslov, autor, naziv datoteke, koliko ste odmakli kroz dokument te broj riječi, redova i znakova. Za zvučnu knjigu prikazuje i broj datoteka te, kada Paperback to može utvrditi, njihovo ukupno i prosječno trajanje.</li>
 <li><strong>Izvoz:</strong> sprema dokument kao običan tekst, HTML ili Markdown.</li>
@@ -338,7 +420,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </li>
 </ul>
 <h3 id="tastature-i-slušalice">Tastature i slušalice</h3>
-<p>Uz tastaturu rade sve prečice iz verzije za računare za otvaranje knjiga, nedavne dokumente, traženje, dijalog “Idi na”, sadržaj, broj riječi, informacije o dokumentu, izvoz i odbrojavanje za spavanje, s tim da se na iOS-u umjesto <code>Ctrl</code> koristi <code>Cmd</code>. Isto vrijedi i za tastere s jednim slovom za kretanje po naslovima, stranicama, poveznicama i ostalim elementima, a <code>Razmak</code> pokreće i pauzira reprodukciju. Na iOS-u tasteri s jednim slovom stižu do Paperbacka samo kada je VoiceOverova funkcija brzog kretanja jednim slovom (Quick Nav) isključena.</p>
+<p>Uz tastaturu rade sve prečice iz verzije za računare za otvaranje knjiga, nedavne dokumente, traženje, dijalog “Idi na”, sadržaj, broj riječi, informacije o dokumentu, izvoz i odbrojavanje za spavanje, s tim da se na iOS-u umjesto <code>Ctrl</code> koristi <code>Cmd</code>. Isto vrijedi i za tastere s jednim slovom za kretanje po naslovima, stranicama, poveznicama i ostalim elementima, a <code>Razmak</code> pokreće i pauzira reprodukciju. I tasteri za oznake isti su kao na računaru: <code>B</code> i <code>Shift+B</code> prelaze na sljedeću i prethodnu oznaku, <code>N</code> i <code>Shift+N</code> na sljedeću i prethodnu bilješku, <code>Ctrl+Shift+B</code> dodaje ili uklanja oznaku, <code>Ctrl+Shift+N</code> dodaje ili uređuje bilješku, a <code>Ctrl+B</code> otvara popis oznaka. Na iOS-u tasteri s jednim slovom stižu do Paperbacka samo kada je VoiceOverova funkcija brzog kretanja jednim slovom (Quick Nav) isključena.</p>
 <p>Na Androidu dugme na slušalicama jednim pritiskom pokreće i pauzira reprodukciju, s dva pritiska ide naprijed, a s tri pritiska vraća natrag.</p>
 <h2 id="podržani-jezici">Podržani jezici</h2>
 <p>Paperback je preveden na mnoge različite jezike, a novi prijevodi se stalno dodaju. Potpuni popis nalazi se u nastavku.</p>
@@ -392,7 +474,6 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h2 id="dnevnik-promjena">Dnevnik promjena</h2>
 <h3 id="verzija-11">Verzija 1.1</h3>
-<p>Verzija 1.1 donosi novi mehanizam za PDF, iznova izgrađen tekstualni način na iOS-u, OCR na Linuxu, otvaranje dokumenata s poveznica, podršku za decenijama stare Word, Write i PowerPoint datoteke i još mnogo toga.</p>
 <h4 id="dodano">Dodano</h4>
 <h5 id="općenito">Općenito</h5>
 <ul>
@@ -618,7 +699,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>NVDA više ne prekida obavještenje kada dokument nema stranica.</li>
 <li>Pritiskanje dugmeta “U redu” u sadržaju bez pomjeranja sada vodi na stavku koja je već bila odabrana.</li>
 <li>Sadržaj, popis elemenata i popis oznaka više ne usporavaju niti se zamrzavaju u knjigama s hiljadama stavki.</li>
-<li>Strelice gore i dolje sada pamte kolonu kursora za svaki dokument posebno, umjesto da je prenose kada promijenite karticu.</li>
+<li>Tasteri <code>Strelica gore</code> i <code>Strelica dolje</code> sada pamte kolonu kursora za svaki dokument posebno, umjesto da je prenose kada promijenite karticu.</li>
 </ul>
 <h5 id="zvučne-knjige-2">Zvučne knjige</h5>
 <ul>
@@ -727,14 +808,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Kartica “Čitljivost”, koja sadrži sljedeće opcije:
 <ul>
-<li>Prelamanje riječi (premješteno iz opće kartice);</li>
-<li>Prikazuj tabele unutar teksta (novo u ovom izdanju, pogledajte ispod);</li>
-<li>Font;</li>
-<li>Boja pozadine;</li>
-<li>Prored;</li>
-<li>Razmak između odlomaka;</li>
-<li>Razmak između slova;</li>
-<li>Poravnanje teksta.</li>
+<li>“Prelamanje riječi” (premješteno iz opće kartice);</li>
+<li>“Prikazuj tabele unutar teksta” (novo u ovom izdanju, pogledajte ispod);</li>
+<li>“Font”;</li>
+<li>“Boja pozadine”;</li>
+<li>“Prored”;</li>
+<li>“Razmak između odlomaka”;</li>
+<li>“Razmak između slova”;</li>
+<li>“Poravnanje teksta”.</li>
 </ul>
 </li>
 <li>Stavka izbornika “Prelamanje riječi” i odgovarajuća prečica.</li>
@@ -1067,7 +1148,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ispravljene su ugniježđene stavke sadržaja u EPUB knjigama koje su ponekad postavljale kursor na pogrešno mjesto.</li>
 <li>Ispravljeno je rušenje programa pri izlasku u određenim slučajevima.</li>
 <li>Dodan je potvrdni okvir u postavke za uključivanje ili isključivanje prelamanja riječi.</li>
-<li>Sada je moguće podržati razvoj Paperbacka donacijom, bilo putem nove stavke “Doniraj” u izborniku <code>Pomoć</code> ili putem poveznice “Sponsor this project” na dnu glavne stranice GitHub repozitorija.</li>
+<li>Sada je moguće podržati razvoj Paperbacka donacijom, bilo putem nove stavke “Doniraj” u izborniku “Pomoć” ili putem poveznice “Sponsor this project” na dnu glavne stranice GitHub repozitorija.</li>
 <li>Markdown dokumenti sada će uvijek imati naslov, a Paperback bi sada trebao moći učitati gotovo svaku Markdown datoteku.</li>
 <li>PDF dokumenti sada će uvijek imati naslov, čak i ako nedostaju metapodaci.</li>
 <li>Biblioteka za rad s PDF dokumentima zamijenjena je onom koju koristi Chromium, što omogućava znatno pouzdaniju obradu PDF dokumenata.</li>
