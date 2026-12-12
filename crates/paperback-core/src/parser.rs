@@ -530,17 +530,22 @@ pub fn add_heading_markers_where(
 
 /// Where an entry's heading starts and what it says. An anchor inside the line that is the entry's title heads the whole line, read as written: such books often space the label the same way after a drop cap's letter ("C HAPTER 1"). So does an anchor inside a short line that holds its label, as in "Word 18: CONCUR (kun-KUR)" with the anchor before the word, so a screen reader announces the line as it reads.
 fn toc_heading(buffer: &DocumentBuffer, item: &TocItem) -> (DocPos, String) {
-	title_line(buffer, item)
-		.map_or_else(|| (item.offset, item.name.clone()), |line| (line.start, line.text.to_string()))
+	title_line(buffer, item).map_or_else(
+		// An entry already moved to its line's start no longer shows that its anchor was inside the line, so the move left the line's text with it.
+		|| (item.offset, item.title_line.as_ref().unwrap_or(&item.name).clone()),
+		|line| (line.start, line.text.to_string()),
+	)
 }
 
-/// Moves each entry whose anchor falls inside its title line to that line's start, so choosing it lands where its heading does. An entry whose label is the whole line is named as the line reads; one whose line says more keeps its own, shorter label.
+/// Moves each entry whose anchor falls inside its title line to that line's start, so choosing it lands where its heading does. An entry whose label is the whole line is named as the line reads; one whose line says more keeps its own, shorter label, and the line goes in its `title_line` for its heading to read.
 pub fn align_toc_to_title_lines(buffer: &DocumentBuffer, items: &mut [TocItem]) {
 	for item in items {
 		if let Some(line) = title_line(buffer, item) {
 			item.offset = line.start;
 			if line.is_label {
 				item.name = line.text.to_string();
+			} else {
+				item.title_line = Some(line.text.to_string());
 			}
 		}
 		align_toc_to_title_lines(buffer, &mut item.children);
