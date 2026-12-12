@@ -10,9 +10,10 @@ use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 use super::reader_ctrl::ctrl_len;
 use super::{
 	document_manager::DocumentTab,
+	pictures,
 	readability::{
-		ReadabilityStyle, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_readability_format_to_ctrl,
-		build_font_from_readability,
+		ParagraphLook, ReadabilityStyle, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
+		apply_paragraph_look_to_range, apply_readability_format_to_ctrl, build_font_from_readability,
 	},
 	reader_ctrl::ReaderCtrl,
 };
@@ -25,7 +26,7 @@ use super::{
 #[cfg(target_os = "windows")]
 use crate::rtf::{RtfFontInfo, build_rtf, build_rtf_for_whole_control, sanitize_for_rich_edit};
 use crate::{
-	text_format::{FormatSegment, merge_formatting_markers},
+	text_format::{FormatSegment, heading_point_size, merge_formatting_markers},
 	text_window::{self, CtrlPos, TextWindow},
 };
 
@@ -38,7 +39,7 @@ pub(super) fn load_window_into_ctrl(
 	session: &DocumentSession,
 	target_pos: DocPos,
 	doc_len: DocLen,
-) -> TextWindow {
+) -> (TextWindow, WindowSlice) {
 	let slice = if text_window::should_use_whole_document(doc_len) {
 		session.get_window(DocPos::ZERO, doc_len.as_pos())
 	} else {
@@ -47,15 +48,18 @@ pub(super) fn load_window_into_ctrl(
 	};
 	let window = TextWindow::of(&slice);
 	fill_text_ctrl_with_formatting(text_ctrl, &slice, &window);
-	window
+	(window, slice)
 }
 
-/// TODO(windowing): doesn't reapply readability spacing/alignment, since the navigation chokepoints calling this have no `ConfigManager`; fix by caching the last-applied values on `DocumentTab`.
 pub fn reload_window_around(tab: &mut DocumentTab, doc_offset: DocPos, reason: &'static str) {
 	let doc_len = tab.session.document_len();
 	let (from_start, from_end) = (tab.window.start(), tab.window.end());
 	let started = Instant::now();
-	tab.window = load_window_into_ctrl(tab.text_ctrl, &tab.session, doc_offset, doc_len);
+	let (window, slice) = load_window_into_ctrl(tab.text_ctrl, &tab.session, doc_offset, doc_len);
+	tab.window = window;
+	let last = tab.text_ctrl.get_last_position().get();
+	apply_paragraph_look_to_range(tab.text_ctrl.widget(), tab.look.get(), 0, last);
+	pictures::show(tab.text_ctrl, &tab.session, &slice, &tab.window, false);
 	let elapsed_ms = started.elapsed().as_millis();
 	// Moving the loaded start is what can lose a screen reader's place mid Say-All, so every move is logged with the path that caused it.
 	if from_start != tab.window.start() {
@@ -74,8 +78,19 @@ pub fn reload_window_around(tab: &mut DocumentTab, doc_offset: DocPos, reason: &
 }
 
 /// Returns false if the append did not complete, so the caller rebuilds rather than trusting a control left part-way through a chunk.
-pub(super) fn append_slice_to_ctrl(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) -> bool {
+pub(super) fn append_slice_to_ctrl(
+	text_ctrl: ReaderCtrl,
+	session: &DocumentSession,
+	slice: &WindowSlice,
+	window: &TextWindow,
+	look: ParagraphLook,
+) -> bool {
+	let base = text_ctrl.get_last_position().get();
 	let appended = append_formatted_slice(text_ctrl, slice, window);
+	if appended {
+		apply_paragraph_look_to_range(text_ctrl.widget(), look, base, text_ctrl.get_last_position().get());
+		pictures::show(text_ctrl, session, slice, window, true);
+	}
 	#[cfg(target_os = "windows")]
 	if appended {
 		mark_links(text_ctrl, slice, window);
@@ -85,7 +100,7 @@ pub(super) fn append_slice_to_ctrl(text_ctrl: ReaderCtrl, slice: &WindowSlice, w
 
 fn append_formatted_slice(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) -> bool {
 	let content = slice.text.as_str();
-	let segments = merge_formatting_markers(&slice.markers);
+	let segments = merge_formatting_markers(&slice.markers, &slice.paragraphs);
 	#[cfg(target_os = "windows")]
 	if !(segments.is_empty() && slice.paragraphs.is_empty())
 		&& let Some(font) = text_ctrl.get_font()
@@ -132,6 +147,7 @@ const RTF_STREAM_MIN_SEGMENTS: usize = 128;
 /// The font goes on before the fill, which reads it back for the RTF font table.
 pub(super) fn style_and_fill(
 	text_ctrl: ReaderCtrl,
+	session: &DocumentSession,
 	slice: &WindowSlice,
 	window: &TextWindow,
 	style: &ReadabilityStyle,
@@ -139,6 +155,7 @@ pub(super) fn style_and_fill(
 	if let Some(font) = build_font_from_readability(&style.rf) {
 		text_ctrl.set_font(&font);
 	}
+	apply_margins(text_ctrl.widget());
 	apply_foreground_color_to_ctrl(text_ctrl.widget(), style.rf.color);
 	apply_bg_color_to_ctrl(text_ctrl.widget(), style.bg_color);
 	fill_text_ctrl_with_formatting(text_ctrl, slice, window);
@@ -149,6 +166,7 @@ pub(super) fn style_and_fill(
 		style.letter_spacing,
 		style.text_alignment,
 	);
+	pictures::show(text_ctrl, session, slice, window, false);
 }
 
 pub(super) fn fill_text_ctrl_with_formatting(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {
@@ -159,7 +177,7 @@ pub(super) fn fill_text_ctrl_with_formatting(text_ctrl: ReaderCtrl, slice: &Wind
 
 fn fill_formatted(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {
 	let content = slice.text.as_str();
-	let segments = merge_formatting_markers(&slice.markers);
+	let segments = merge_formatting_markers(&slice.markers, &slice.paragraphs);
 	#[cfg(target_os = "windows")]
 	if (segments.len() >= RTF_STREAM_MIN_SEGMENTS || !slice.paragraphs.is_empty())
 		&& let Some(font) = text_ctrl.get_font()
@@ -237,12 +255,15 @@ fn apply_formatting_markers_to_ctrl_from_segments(
 	text_ctrl.freeze();
 	for seg in segments {
 		let mut attr = TextAttr::new();
+		let bold = seg.bold || seg.heading.is_some();
 		if let Some(base) = &base_font {
 			let style = if seg.italic { FontStyle::Italic } else { base.get_style() };
-			let weight = if seg.bold { FontWeight::Bold } else { base.get_weight() };
+			let weight = if bold { FontWeight::Bold } else { base.get_weight() };
 			let underlined = seg.underline || base.is_underlined();
+			let base_size = base.get_point_size();
+			let point_size = seg.heading.map_or(base_size, |level| heading_point_size(base_size, level));
 			if let Some(mut font) = Font::new_with_details(
-				base.get_point_size(),
+				point_size,
 				base.get_family().as_i32(),
 				style.as_i32(),
 				weight.as_i32(),
@@ -259,7 +280,7 @@ fn apply_formatting_markers_to_ctrl_from_segments(
 				attr.set_font(&font);
 			}
 		} else {
-			if seg.bold {
+			if bold {
 				attr.set_font_weight(FontWeight::Bold);
 			}
 			if seg.italic {

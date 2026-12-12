@@ -21,6 +21,11 @@ mod menu_ids;
 mod navigation;
 #[cfg(target_os = "windows")]
 mod paragraph_format;
+mod pictures;
+#[cfg(target_os = "macos")]
+mod pictures_macos;
+#[cfg(target_os = "windows")]
+mod pictures_windows;
 mod readability;
 #[cfg(target_os = "macos")]
 mod readability_macos;

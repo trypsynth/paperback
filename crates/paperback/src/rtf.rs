@@ -4,7 +4,7 @@ use std::{borrow::Cow, fmt::Write as _};
 
 use paperback_core::{document::DocPos, session::ParagraphFormat};
 
-use crate::text_format::FormatSegment;
+use crate::text_format::{FormatSegment, heading_point_size};
 
 /// `RichEdit` silently drops U+FFF9..=U+FFFF (found by sweeping the whole BMP through `EM_STREAMIN`), shifting every offset after them; a space is what `wxTextCtrl::SetValue` substitutes.
 /// U+FFFD from malformed input is the common one: it used to fail the round-trip check on every load and fall back to per-span `SetStyle`, taking seconds.
@@ -32,6 +32,7 @@ struct ActiveStyle {
 	bold: bool,
 	italic: bool,
 	underline: bool,
+	heading: Option<u8>,
 }
 
 /// `RichEdit` maps only these names to its built-in heading styles, which a screen reader sees through the Text Object Model; they carry no formatting.
@@ -53,9 +54,13 @@ pub fn build_rtf(
 	escape_font_name(&font.face_name, &mut out);
 	out.push_str(";}}\n");
 	out.push_str(STYLESHEET);
-	out.push_str("\\uc1\\pard\\f0\\fs");
 	// RTF font size is in half-points.
-	out.push_str(&(font.point_size.max(1) * 2).to_string());
+	let half_points = |level: Option<u8>| {
+		let base = font.point_size.max(1);
+		2 * level.map_or(base, |level| heading_point_size(base, level))
+	};
+	out.push_str("\\uc1\\pard\\f0\\fs");
+	out.push_str(&half_points(None).to_string());
 	out.push_str("\\b0\\i0\\ulnone\n");
 	let mut seg_idx = 0;
 	let mut current = ActiveStyle::default();
@@ -91,12 +96,17 @@ pub fn build_rtf(
 			seg_idx += 1;
 		}
 		let active = segments.get(seg_idx).filter(|s| s.start <= position && position < s.end);
+		// A heading is drawn in bold whether or not the book marks it so.
 		let style = active.map_or_else(ActiveStyle::default, |s| ActiveStyle {
-			bold: s.bold,
+			bold: s.bold || s.heading.is_some(),
 			italic: s.italic,
 			underline: s.underline,
+			heading: s.heading,
 		});
 		if style != current {
+			if style.heading != current.heading {
+				let _ = write!(out, "\\fs{}", half_points(style.heading));
+			}
 			if style.bold != current.bold {
 				out.push_str(if style.bold { "\\b" } else { "\\b0" });
 			}
@@ -189,7 +199,14 @@ mod tests {
 	}
 
 	fn seg(start: usize, end: usize, bold: bool, italic: bool, underline: bool) -> FormatSegment {
-		FormatSegment { start: DocPos::from_raw(start), end: DocPos::from_raw(end), bold, italic, underline }
+		FormatSegment {
+			start: DocPos::from_raw(start),
+			end: DocPos::from_raw(end),
+			bold,
+			italic,
+			underline,
+			heading: None,
+		}
 	}
 
 	#[test]
