@@ -50,6 +50,7 @@ Paperback supports the following formats and extensions:
 
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
 * Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, `.pef`)
+* Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading.
 * Comic book archives (`.cbz`, `.cbr`)
 * CHM help files (`.chm`)
 * DAISY books (`.opf`, `.zip`)

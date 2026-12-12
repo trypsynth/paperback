@@ -208,6 +208,13 @@ formats! {
 		mime_types: ["application/x-pef+xml"],
 		flags: SUPPORTS_PAGES | SUPPORTS_TOC,
 	},
+	/// Japanese braille, back-translated to kana with MOMO's table rather than the reader's liblouis one.
+	BES {
+		name: "BES Braille Files",
+		extensions: ["bes", "bet"],
+		mime_types: ["application/x-bes"],
+		flags: SUPPORTS_PAGES,
+	},
 	MARKDOWN {
 		name: "Markdown Files",
 		extensions: ["md", "markdown", "mdx", "mdown", "mdwn", "mkd", "mkdn", "mkdown", "ronn"],

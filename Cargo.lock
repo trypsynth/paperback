@@ -385,7 +385,7 @@ dependencies = [
  "regex",
  "rustc-hash",
  "shlex",
- "syn 3.0.10",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -1036,7 +1036,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote 1.0.47",
- "syn 3.0.10",
+ "syn 2.0.119",
 ]
 
 [[package]]
@@ -2840,6 +2840,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "momors-braille"
+version = "0.14.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8c33381de2087ad3b6dbd09afbf470ebf9b380d89fa528e2ded985ff44f3e567"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+ "toml 1.2.3+spec-1.1.0",
+]
+
+[[package]]
+name = "momors-braille-format"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "df9712138029556bb081a25a1e48fdd770490f639ea49831d356b0ccf5eaf8d9"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "moxcms"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3459,6 +3479,8 @@ dependencies = [
  "math-core",
  "mathcat",
  "memchr",
+ "momors-braille",
+ "momors-braille-format",
  "mp4ameta",
  "odf-crypto",
  "office-crypto",

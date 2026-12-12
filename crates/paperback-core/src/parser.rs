@@ -174,6 +174,7 @@ impl ParserRegistry {
 				INFO => info::InfoParser,
 				BRF => braille::BrfParser,
 				PEF => braille::PefParser,
+				BES => braille::BesParser,
 				MARKDOWN => markdown::MarkdownParser,
 				M4B => m4b::M4bParser,
 				MP3 => mp3::Mp3Parser,

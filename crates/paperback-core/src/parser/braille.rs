@@ -3,6 +3,7 @@
 //! Both hold braille a translator already produced, wrapped to the embosser's line length and page height. The parser joins the wrapped lines back into paragraphs, back-translates each with the reader's braille table through louis-rs, and keeps a marker at the start of every embossed page.
 use std::{iter, mem, str::from_utf8};
 
+mod bes;
 mod bopf;
 mod document;
 mod national_ascii;
@@ -19,6 +20,7 @@ use roxmltree::{Document as XmlDocument, Node};
 pub(crate) use self::document::{back_translate_document, keep_braille_document};
 use self::national_ascii::NationalAscii;
 pub use self::{
+	bes::BesParser,
 	bopf::BopfParser,
 	tables::{
 		BrailleCode, BrailleTable, DEFAULT_TABLE, back_translator, braille_tables, chosen_table, table_for_code,
@@ -330,15 +332,15 @@ fn is_blank(line: &str) -> bool {
 /// The pages as print, a paragraph to a line, with a marker where each page begins.
 fn back_translate(pages: &[Page], translator: &Translator, context: &ParserContext) -> DocumentBuffer {
 	let layout = Layout::of(pages, context.strip_running_text);
-	let translated: Vec<(String, Vec<usize>)> = layout
-		.paragraphs
-		.par_iter()
-		.map(
-			|paragraph| {
-				if context.keep_braille { as_braille(paragraph) } else { translate_paragraph(translator, paragraph) }
-			},
-		)
-		.collect();
+	print_buffer(&layout, |paragraph| {
+		if context.keep_braille { as_braille(paragraph) } else { translate_paragraph(translator, paragraph) }
+	})
+}
+
+/// The layout's paragraphs, each as `translate` gives it, a paragraph to a line, with a marker where each page begins. `translate` returns the paragraph's text and, for each of its cells, where that cell's text begins.
+fn print_buffer(layout: &Layout, translate: impl Fn(&str) -> (String, Vec<usize>) + Sync) -> DocumentBuffer {
+	let translated: Vec<(String, Vec<usize>)> =
+		layout.paragraphs.par_iter().map(|paragraph| translate(paragraph)).collect();
 	let mut buffer = DocumentBuffer::new();
 	let mut paragraph_starts = Vec::with_capacity(translated.len());
 	for (text, _) in &translated {
