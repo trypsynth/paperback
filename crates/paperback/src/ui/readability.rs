@@ -4,6 +4,8 @@ use std::ptr::addr_of_mut;
 use paperback_core::config::{ConfigManager, ReadabilityFont};
 use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
+#[cfg(target_os = "linux")]
+use super::readability_linux as linux;
 #[cfg(target_os = "macos")]
 use super::readability_macos as macos;
 
@@ -62,10 +64,8 @@ pub fn apply_paragraph_look_to_range(text_ctrl: TextCtrl, look: ParagraphLook, s
 	}
 	// Windows takes its left margin as an indent too, so that a paragraph opening with hidden text can draw its first line back
 	// over the width that text still takes.
-	#[cfg(not(target_os = "macos"))]
+	#[cfg(target_os = "windows")]
 	attr.set_left_indent(MARGIN_TENTHS_MM, 0);
-	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	attr.set_right_indent(MARGIN_TENTHS_MM);
 	text_ctrl.set_style(start, end, &attr);
 	#[cfg(target_os = "macos")]
 	macos::apply_spacing(
@@ -99,6 +99,11 @@ pub fn apply_line_spacing_to_ctrl(text_ctrl: TextCtrl, line_spacing: i32) {
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
 	#[cfg(target_os = "macos")]
 	macos::apply_spacing(text_ctrl, &macos::Spacing { line: Some(line_spacing), ..Default::default() });
+	#[cfg(target_os = "linux")]
+	linux::apply_spacing(
+		text_ctrl,
+		linux::Spacing { line: Some(line_spacing_pixels(text_ctrl, line_spacing)), paragraph: None },
+	);
 }
 
 /// The system's own text is sized for menus and labels, too small to read a book in, so the default reading font is the system font a
@@ -227,7 +232,6 @@ pub const fn paragraph_spacing_tenths_mm(setting: i32) -> i32 {
 }
 
 /// Space between the text and the edges of the window, in device-independent pixels.
-#[cfg(any(target_os = "windows", target_os = "macos"))]
 const MARGIN_DIP: i32 = 16;
 
 /// Keeps the text off the window's edges. A new font can reset the margins on Windows, so this goes on after every change of font.
@@ -258,14 +262,27 @@ pub fn apply_margins(text_ctrl: TextCtrl) {
 	}
 	#[cfg(target_os = "macos")]
 	macos::apply_margins(text_ctrl, f64::from(MARGIN_DIP));
-	// GTK takes margins as paragraph indents, which `apply_readability_format_to_ctrl` sets with the text.
-	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	let _ = text_ctrl;
+	#[cfg(target_os = "linux")]
+	linux::apply_margins(text_ctrl, MARGIN_DIP);
 }
 
-/// About 4 millimetres, close to the margin the Mac gets.
-#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-const MARGIN_TENTHS_MM: i32 = 40;
+/// The space GTK adds between lines for a line spacing setting, as a share of the font's line height.
+#[cfg(target_os = "linux")]
+fn line_spacing_pixels(text_ctrl: TextCtrl, setting: i32) -> i32 {
+	let height = text_ctrl.get_char_height();
+	match setting {
+		1 => height / 2,
+		2 => height,
+		_ => 0,
+	}
+}
+
+/// [`paragraph_spacing_tenths_mm`] in pixels, at 96 to the inch.
+#[cfg(target_os = "linux")]
+const fn paragraph_spacing_pixels(setting: i32) -> i32 {
+	paragraph_spacing_tenths_mm(setting) * 96 / 254
+}
+
 /// [`MARGIN_DIP`], at about 2.65 tenths of a millimetre to a device-independent pixel.
 #[cfg(target_os = "windows")]
 const MARGIN_TENTHS_MM: i32 = 42;
@@ -276,6 +293,8 @@ pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	text_ctrl.set_style(0, text_ctrl.get_last_position(), &attr);
 	#[cfg(target_os = "macos")]
 	macos::apply_spacing(text_ctrl, &macos::Spacing { paragraph: Some(spacing), ..Default::default() });
+	#[cfg(target_os = "linux")]
+	linux::apply_spacing(text_ctrl, linux::Spacing { line: None, paragraph: Some(paragraph_spacing_pixels(spacing)) });
 }
 
 #[cfg_attr(
@@ -297,6 +316,14 @@ pub fn apply_readability_format_to_ctrl(
 	macos::apply_spacing(
 		text_ctrl,
 		&macos::Spacing { line: Some(line_spacing), paragraph: Some(para_spacing), letter: Some(letter_spacing) },
+	);
+	#[cfg(target_os = "linux")]
+	linux::apply_spacing(
+		text_ctrl,
+		linux::Spacing {
+			line: Some(line_spacing_pixels(text_ctrl, line_spacing)),
+			paragraph: Some(paragraph_spacing_pixels(para_spacing)),
+		},
 	);
 	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
 	let _ = letter_spacing;
@@ -334,10 +361,8 @@ pub fn apply_readability_format_to_ctrl(
 	attr.set_paragraph_spacing_after(paragraph_spacing_tenths_mm(para_spacing));
 	// Windows takes its left margin as an indent too, so that a paragraph opening with hidden text can draw its first line back
 	// over the width that text still takes.
-	#[cfg(not(target_os = "macos"))]
+	#[cfg(target_os = "windows")]
 	attr.set_left_indent(MARGIN_TENTHS_MM, 0);
-	#[cfg(not(any(target_os = "windows", target_os = "macos")))]
-	attr.set_right_indent(MARGIN_TENTHS_MM);
 	if alignment > 0 {
 		attr.set_alignment(match alignment {
 			1 => 2,

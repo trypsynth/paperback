@@ -27,6 +27,8 @@ mod pictures_macos;
 #[cfg(target_os = "windows")]
 mod pictures_windows;
 mod readability;
+#[cfg(target_os = "linux")]
+mod readability_linux;
 #[cfg(target_os = "macos")]
 mod readability_macos;
 mod reader_ctrl;
