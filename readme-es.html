@@ -88,23 +88,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#registro-de-cambios">Registro de cambios</a><ul>
-<li><a href="#versión-11">Versión 1.1</a><ul>
+<li><a href="#versión-12">Versión 1.2</a><ul>
 <li><a href="#añadido">Añadido</a></li>
 <li><a href="#changed">Changed</a></li>
+<li><a href="#corregido">Corregido</a></li>
+</ul>
+</li>
+<li><a href="#versión-11">Versión 1.1</a><ul>
+<li><a href="#añadido-1">Añadido</a></li>
+<li><a href="#changed-1">Changed</a></li>
 <li><a href="#correcciones">Correcciones</a></li>
 </ul>
 </li>
 <li><a href="#versión-10">Versión 1.0</a><ul>
-<li><a href="#añadido-1">Añadido</a></li>
-<li><a href="#corregido">Corregido</a></li>
-<li><a href="#ios-y-android-3">iOS y Android</a></li>
+<li><a href="#añadido-2">Añadido</a></li>
+<li><a href="#corregido-1">Corregido</a></li>
+<li><a href="#ios-y-android-5">iOS y Android</a></li>
 </ul>
 </li>
 <li><a href="#versión-092">Versión 0.9.2</a></li>
 <li><a href="#versión-091">Versión 0.9.1</a></li>
 <li><a href="#versión-090">Versión 0.9.0</a><ul>
-<li><a href="#añadido-2">Añadido</a></li>
-<li><a href="#corregido-1">Corregido</a></li>
+<li><a href="#añadido-3">Añadido</a></li>
+<li><a href="#corregido-2">Corregido</a></li>
 </ul>
 </li>
 <li><a href="#versión-085">Versión 0.8.5</a></li>
@@ -473,9 +479,129 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="registro-de-cambios">Registro de cambios</h2>
-<h3 id="versión-11">Versión 1.1</h3>
+<h3 id="versión-12">Versión 1.2</h3>
 <h4 id="añadido">Añadido</h4>
+<h5 id="escaneando">Escaneando</h5>
+<ul>
+<li>Archivo &gt; Escanear documento escanea papel desde un escáner de cristal o con alimentador de documentos, por una cara o por ambas, a través del soporte de escaneo propio del sistema, incluidos los escáneres de red. Paperback anuncia cada paso en voz alta, lee todas las páginas con OCR a medida que llegan, gira las páginas que se insertaron al revés o de lado, y abre el escaneo como un documento que puedes leer, buscar y exportar.</li>
+<li>Escanear de nuevo reemplaza una página que salió mal, los lados en blanco se pueden omitir en escaneos de dos caras, y Guardar escaneo como mantiene el escaneo, con su texto, donde elijas. Un escaneo interrumpido por un fallo se recupera hasta su última página completa.</li>
+</ul>
+<h5 id="leer-en-voz-alta">Leer en voz alta</h5>
+<ul>
+<li>Leer cualquier documento en voz alta, con voces de OneCore o SAPI 5 en Windows y con las voces propias del sistema en macOS. <code>Ctrl+Space</code> inicia y detiene la lectura, las teclas de búsqueda saltan párrafos, y las teclas de velocidad y volumen funcionan como lo hacen para los libros de audio.</li>
+<li>Elige la voz, velocidad, tono y pausa entre párrafos en la pestaña Audio de Configuración, pruébalos con un botón de muestra y asigna a un libro su propia voz.</li>
+<li>La lectura comienza en la posición del cursor, comienza de nuevo dondequiera que lo muevas, y mueve el cursor a cada palabra conforme se pronuncia.</li>
+<li>Un diccionario de pronunciación, desde la pestaña Audio de Configuración, cambia cómo se leen las palabras en voz alta: cada regla reemplaza una palabra o un patrón, puede coincidir solo con palabras completas o ser una expresión regular, y puede activarse y desactivarse.</li>
+</ul>
+<h5 id="braille">Braille</h5>
+<ul>
+<li>Los archivos Braille Ready (<code>.brf</code>) y los libros PEF se abren retro-traducidos a impresión, en el código braille que elijas en Configuración.</li>
+<li>Los libros eBraille (<code>.ebrl</code>) se abren en impresión cuando la incluyen, y de lo contrario se retro-traducen con el código braille que especifican.</li>
+<li>Los libros braille NLS BARD, del zip o su <code>.bopf</code>, se abren como un único libro de todos sus volúmenes, en el código braille que especifican los nombres de su paquete.</li>
+<li>Para leer libros braille en una pantalla braille, un ajuste en la pestaña Documentos de Configuración los mantiene en braille, como braille Unicode, para que el lector de pantalla muestre el braille del transcriptor en lugar de traducir la impresión de nuevo a braille. <code>pb --keep-braille</code> hace lo mismo.</li>
+<li>Se reconocen los archivos braille escritos en ASCII braille de otro país, como noruego, danés, francés, español, eslovaco, checo o húngaro.</li>
+</ul>
+<h5 id="scribe-para-documentos-1">Scribe para Documentos</h5>
+<ul>
+<li>Convierte documentos con Scribe para Documentos de Pneuma Solutions, en Windows y macOS, desde Servicios &gt; Scribe &gt; Convertir documento, y comienza a leer mientras llegan las páginas. Una conversión del documento abierto aparece en su pestaña.</li>
+<li>Inicia sesión en Scribe en la pestaña Scribe de Configuración, donde también puedes ver las páginas que te quedan y establecer los valores predeterminados de conversión de tu cuenta.</li>
+<li>Servicios &gt; Scribe &gt; Mis documentos abre de nuevo tus conversiones anteriores, o las mueve a la papelera.</li>
+</ul>
+<h5 id="nuevos-formatos">Nuevos Formatos</h5>
+<ul>
+<li>Documentos XPS y OpenXPS.</li>
+<li>Archivos RAR y cómics RAR (<code>.cbr</code>).</li>
+<li>Manuales GNU Info, comprimidos o divididos, con sus menús, referencias cruzadas e índice.</li>
+<li>Archivos de ayuda y libros OS/2 (<code>.inf</code>, <code>.hlp</code>), con sus imágenes y enlaces.</li>
+<li>Libros PalmDOC.</li>
+<li>Páginas <code>.shtml</code> y libros EPUB que no están comprimidos, abiertos por su <code>.opf</code>.</li>
+<li>Un archivo zip de partes MP3 o M4B se abre como un único audiolibro.</li>
+<li>Archivos de ayuda Qt (<code>.qch</code>), la documentación que Qt Assistant y Qt Creator leen, como los propios de Qt y CMake.</li>
+<li>Libros QRead (<code>.qrd</code>), las copias que QRead guardó de cada libro que abrió, que se abren donde QRead lo dejó la primera vez.</li>
+</ul>
+<h5 id="audiolibros">Audiolibros</h5>
+<ul>
+<li>Ir a Hora (<code>Ctrl+J</code>) salta a una hora, como <code>1:23:45</code> o <code>+5:00</code>.</li>
+<li><code>=</code> también dice cuánto has avanzado en el libro y cuánto dura, y <code>Shift+=</code> dice lo mismo para el capítulo, también en el menú Audio como Announce Chapter Time.</li>
+<li>Ir a Porcentaje reproduce desde ese punto, no desde el inicio del capítulo en el que se encuentra.</li>
+<li>Los botones de reproducir, pausar y saltar de un auricular controlan el libro, y la reproducción se mueve a un nuevo dispositivo de salida predeterminado cuando cambia.</li>
+</ul>
 <h5 id="general">General</h5>
+<ul>
+<li>Informar de un problema, en el menú Ayuda, envía un informe de qué salió mal, y se ofrece al siguiente inicio después de que Paperback se cierre inesperadamente.</li>
+<li><code>Shift+=</code> en un libro de texto dice cuánto has avanzado en el capítulo y cuántas palabras quedan.</li>
+<li>Las imágenes con una descripción vacía en libros EPUB e HTML se muestran cuando son lo suficientemente grandes para ser contenido, como cartas escaneadas y figuras.</li>
+<li>Las fórmulas dentro de enlaces y celdas de tabla se pueden navegar.</li>
+<li>La exportación HTML conserva las citas en bloque, figuras, listas de definiciones, apartados, saltos de línea, superíndices y subíndices.</li>
+<li>En Windows, los lectores de pantalla dicen “link” en los enlaces de un documento mientras lees, y hacer clic en un enlace lo sigue, como lo hace <code>Enter</code>.</li>
+<li>Una configuración de disposición de página para PDF leídos fuera de orden, en la pestaña Documentos de Configuración y para un documento en Vista &gt; Disposición de Página: por columnas encuentra las columnas desde donde se encuentra el texto en lugar de seguir el documento, y puede mantener cada línea separada. Reemplaza la configuración que mantenía las líneas separadas. <code>pb --layout</code> hace lo mismo.</li>
+</ul>
+<h5 id="ios-y-android-1">iOS y Android</h5>
+<ul>
+<li>Ir a tiene un modo Tiempo para libros de audio, con <code>Cmd+J</code> en un teclado iPad, y la pantalla de reproducción muestra cuánto tiempo lleva y cuánto dura el libro.</li>
+<li>Cada libro recuerda su unidad de navegación.</li>
+<li>Cerrar todo, en el menú Más opciones, cierra todos los documentos abiertos.</li>
+<li>Marcapáginas y notas, desde un botón en la barra superior del lector: mantenlo pulsado, o usa las acciones del lector de pantalla, para añadir una nota o abrir la lista de Marcadores. Son los mismos marcapáginas que guarda el escritorio, así que viajan en archivos <code>.paperback</code>, y las teclas de marcapáginas del escritorio funcionan con un teclado.</li>
+<li>Al pulsar el progreso debajo de la barra de lectura en voz alta, se cambia al del capítulo: su nombre, porcentaje y palabras restantes, o sus tiempos en un libro de audio.</li>
+<li>La configuración de Disposición de Página para PDFs leídos fuera de orden está en Configuración, y en el menú Más opciones para un documento PDF o XPS.</li>
+<li>Android tiene un diccionario de voz, en Configuración, y ambas aplicaciones ahora leen sus reglas exactamente como lo hace el escritorio. Las reglas guardadas en iOS se transfieren la primera vez que se abre.</li>
+</ul>
+<h5 id="pb">pb</h5>
+<ul>
+<li>pb es de dos a cuatro veces más rápido en la mayoría de formatos de texto, y convierte tantos documentos a la vez como procesadores haya, o tantos como indique <code>--jobs</code>.</li>
+<li><code>--braille-table</code> elige el código de un libro braille, <code>--list-braille-tables</code> enumera los códigos, e <code>--version</code> indica qué versión de pb es.</li>
+</ul>
+<h4 id="changed">Changed</h4>
+<ul>
+<li>Settings is split into six tabs, one for each kind of setting.</li>
+<li>PDFs, big CHM references, and MOBI books open faster.</li>
+<li>The Windows installer asks about less: Paperback shows in Open with for every format it reads, and setup only offers to make it the default app for EPUB books and PDFs. The Start Menu shortcut is now on by default.</li>
+<li>The Windows installer opens in your Windows display language when Paperback is translated into it, and asks which language to use when it isn’t.</li>
+</ul>
+<h4 id="corregido">Corregido</h4>
+<h5 id="general-1">General</h5>
+<ul>
+<li>Los atajos de puntuación funcionan en cada disposición de teclado, coincidiendo con la posición de la tecla en un teclado estadounidense.</li>
+<li>Paperback ya no se cuelga cuando un atajo con <code>Shift</code> y puntuación abre Configuración, cuando se abre un archivo que no puede leer desde la línea de comandos, o cuando los resultados de OCR, un archivo de otra copia o el temporizador de suspensión llegan mientras un diálogo está abierto.</li>
+<li>Los documentos HTML y XML muy profundamente anidados ya no causan bloqueos.</li>
+<li>Una configuración que no se cargue se mantiene como un archivo <code>.bad</code> en lugar de ser sobrescrita, y guardar ya no puede dejarla escrita a medias.</li>
+<li>Archivo &gt; Salir guarda el tamaño de la ventana y la pestaña abierta, y elimina el icono de bandeja.</li>
+<li>Paperback oculto en la bandeja ya no mantiene un núcleo de procesador ocupado, y los diálogos cerrados ya no permanecen en memoria.</li>
+<li>Abrir varios archivos mientras Paperback está en ejecución abre todos ellos.</li>
+<li>El título del documento se anuncia cuando se abre sin que un diálogo se cierre primero.</li>
+<li>El número de capítulo de una entrada de contenidos se anuncia junto con su título.</li>
+<li>En macOS y Linux, un documento demasiado largo para cargarse de una vez ya no se adelanta a su final y lo guarda como la posición de lectura.</li>
+<li>En macOS, la reproducción se mueve al nuevo dispositivo de salida predeterminado, por ejemplo cuando se desconectan los auriculares, en lugar de quedarse en silencio hasta que Paperback se reinicie.</li>
+<li>En macOS, VoiceOver lee los controles de cada grupo de Configuración dentro del grupo, nombra los campos numéricos, como Velocidad de lectura, después de sus etiquetas, y ya no lee dos veces el nombre de una lista desplegable.</li>
+</ul>
+<h5 id="documentos">Documentos</h5>
+<ul>
+<li>Las páginas que utilizan una tabla para su diseño se leen como texto, por lo que Buscar, <code>Enter</code> y los encabezados funcionan en ellas.</li>
+<li>Las listas de palabras que reinician su numeración numeran igual cada vez, a partir de su valor de reinicio.</li>
+<li>Las filas de tabla de OpenDocument dentro de filas de encabezado y grupos de filas ya no se descartan.</li>
+<li>Las listas anidadas en libros DTBook mantienen sus niveles.</li>
+<li>Los archivos MOBI dañados ya no causan bloqueos.</li>
+<li>Una página de manual que redirige a una que no está instalada indica qué página.</li>
+<li>Los archivos de texto en una página de códigos de Europa Central u otra página de códigos nacional, y los archivos de texto DOS, se abren con los caracteres correctos en lugar de símbolos dentro de las palabras.</li>
+<li>Una entrada de contenido cuyo anclaje cae dentro de su línea de título, como después de una letra capital, llega al inicio de esa línea, y su encabezado se lee tal como está escrito.</li>
+<li>La exportación de Markdown ya no escribe marcadores de negrita o cursiva vacíos.</li>
+</ul>
+<h5 id="ios-y-android-2">iOS y Android</h5>
+<ul>
+<li>iOS: la lectura en voz alta ya no se detiene después del primer párrafo en iOS 27.3.</li>
+<li>iOS: cerrar un libro descargado lo mantiene cerrado.</li>
+<li>Android: los enlaces, las imágenes y las tablas ya no se colocan incorrectamente después de un emoji en la misma línea.</li>
+<li>Eliminar un documento abierto de Documentos recientes lo cierra, como en Windows.</li>
+<li>iOS: VoiceOver ya no ofrece Eliminar dos veces en Documentos recientes, y Tamaño de texto y Pausa entre párrafos en Configuración son cada uno un control ajustable.</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>La compilación de Linux se ejecuta en Ubuntu 24.04 y otros sistemas con su glibc, nuevamente.</li>
+<li>Un archivo enviado a una copia en ejecución se abre inmediatamente.</li>
+</ul>
+<h3 id="versión-11">Versión 1.1</h3>
+<h4 id="añadido-1">Añadido</h4>
+<h5 id="general-2">General</h5>
 <ul>
 <li>Una traducción al húngaro y guía de usuario.</li>
 <li>Abrir un documento desde un enlace, en todas las plataformas. <code>F5</code> lo descarga de nuevo.</li>
@@ -491,7 +617,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Cada elemento de menú tiene su propia tecla de acceso en todos los idiomas.</li>
 <li>Un archivo zip ilegible se abre como una lista de los documentos dentro.</li>
 </ul>
-<h5 id="nuevos-formatos">Nuevos Formatos</h5>
+<h5 id="nuevos-formatos-1">Nuevos Formatos</h5>
 <ul>
 <li>Word para Windows 1 y 2, Word para DOS, Word para Mac 4 y 5, y las ediciones Unicode de Word 6 y 95.</li>
 <li>PowerPoint 95.</li>
@@ -529,7 +655,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Directivas Sphinx en reStructuredText.</li>
 <li>Las imágenes sin descripción se muestran como [Image].</li>
 </ul>
-<h5 id="ios-y-android-1">iOS y Android</h5>
+<h5 id="ios-y-android-3">iOS y Android</h5>
 <ul>
 <li>Una fila Idioma en Configuración.</li>
 <li>Información del documento muestra tu progreso y, en un audiolibro, el número de archivos y el tiempo de duración.</li>
@@ -549,11 +675,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Una aplicación universal, nativa en Intel y Apple silicon.</li>
 <li>pb se incluye en la aplicación.</li>
 </ul>
-<h5 id="pb">pb</h5>
+<h5 id="pb-1">pb</h5>
 <ul>
 <li>Convertir por página, una carpeta completa, una lista de archivos (<code>--files-from</code>), o un enlace.</li>
 </ul>
-<h4 id="changed">Changed</h4>
+<h4 id="changed-1">Changed</h4>
 <ul>
 <li>The menu bar is reorganized into eight menus.</li>
 <li>The status bar says “Progreso” instead of “Leyendo”.</li>
@@ -564,7 +690,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The Windows executable is 3 MB smaller.</li>
 </ul>
 <h4 id="correcciones">Correcciones</h4>
-<h5 id="general-1">General</h5>
+<h5 id="general-3">General</h5>
 <ul>
 <li>Atajos de puntuación en distribuciones de teclado que requieren Shift; Atajos flags cualquiera que tu distribución no pueda escribir.</li>
 <li>El foco vuelve al documento después de <code>Win+D</code>.</li>
@@ -577,7 +703,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Las actualizaciones en Linux encuentran sus descargas, y una AppImage se actualiza como AppImage.</li>
 <li>La línea de comentario en archivos Word y OpenDocument se traduce.</li>
 </ul>
-<h5 id="documentos">Documentos</h5>
+<h5 id="documentos-1">Documentos</h5>
 <ul>
 <li>Archivos de Windows Write que se abrieron como binarios.</li>
 <li>PDF: texto repetido en saltos de página en PDF etiquetados, columnas segundas leídas primero, espacios perdidos y guiones al final de línea, texto en fuentes Type 3, y puntos líderes de contenidos.</li>
@@ -598,7 +724,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>El comando del menú de contexto de VoiceOver abre el propio de Paperback.</li>
 <li>Los atajos de menú ya no se anuncian sobre lo que hacen.</li>
 </ul>
-<h5 id="ios-y-android-2">iOS y Android</h5>
+<h5 id="ios-y-android-4">iOS y Android</h5>
 <ul>
 <li>iOS: el lanzamiento ya no se detiene al restaurar libros grandes.</li>
 <li>iOS: se reabre en la pestaña que estabas leyendo, cerrar una pestaña ya no lee el libro anterior, y los Documentos recientes mantienen su orden.</li>
@@ -610,8 +736,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="versión-10">Versión 1.0</h3>
 <p>1.0 es el primer lanzamiento en las cinco plataformas: Windows, macOS, Linux, iOS y Android, con las aplicaciones de iOS y Android en la App Store y Google Play.</p>
-<h4 id="añadido-1">Añadido</h4>
-<h5 id="general-2">General</h5>
+<h4 id="añadido-2">Añadido</h4>
+<h5 id="general-4">General</h5>
 <ul>
 <li>Compatibilidad con Linux, como AppImage o tar.gz, con integración de escritorio para que los documentos se abran desde el administrador de archivos.</li>
 <li>Marca el inicio de una selección con <code>Alt+F9</code>, copia todo desde allí hasta donde hayas llegado con <code>Alt+F10</code>, y vuelve a la marca con <code>Alt+Shift+F9</code>, para copiar un largo tramo de texto sin pasar por él con Shift+flecha. Los tres están en Herramientas &gt; Seleccionar y copiar.</li>
@@ -619,7 +745,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>El cuadro Acerca de ahora muestra la licencia de Paperback y todos los traductores.</li>
 <li>Una traducción al ucraniano.</li>
 </ul>
-<h5 id="nuevos-formatos-1">Nuevos Formatos</h5>
+<h5 id="nuevos-formatos-2">Nuevos Formatos</h5>
 <ul>
 <li>Archivos de cómics (<code>.cbz</code>).</li>
 <li>Audiolibros M4B, divididos en sus capítulos.</li>
@@ -644,7 +770,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Los libros KF8 (AZW3) ahora admiten navegación por secciones.</li>
 <li>Las páginas EPUB que son solo una imagen ahora muestran una línea para ella, para que puedas aterrizar en ellas en lugar de saltarlas directamente.</li>
 </ul>
-<h5 id="audiolibros">Audiolibros</h5>
+<h5 id="audiolibros-1">Audiolibros</h5>
 <ul>
 <li>Controles de velocidad de reproducción, desde media velocidad hasta tres veces más rápido. Use <code>Ctrl+Shift+.</code> y <code>Ctrl+Shift+,</code>, o el menú Herramientas.</li>
 <li>Marcapáginas y notas en libros solo de audio ahora recuerdan la hora exacta en la que los configuró.</li>
@@ -669,13 +795,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Los encabezados ahora se dibujan con un tamaño que coincide con su nivel, y las imágenes y tablas se separan del texto que las rodea.</li>
 </ul>
-<h5 id="pb-1">pb</h5>
+<h5 id="pb-2">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> enumera todos los formatos que pb puede leer.</li>
 <li>pb ahora indica qué archivo no pudo leer y por qué.</li>
 </ul>
-<h4 id="corregido">Corregido</h4>
-<h5 id="general-3">General</h5>
+<h4 id="corregido-1">Corregido</h4>
+<h5 id="general-5">General</h5>
 <ul>
 <li>Un libro reabierto al iniciar ahora se lee de inmediato, en lugar de permanecer en silencio hasta que se cierre y se abra nuevamente.</li>
 <li>Un documento cuyo archivo ha desaparecido ahora se puede eliminar de Todos los documentos, en lugar de permanecer en la lista sin importar cuántas veces confirmes.</li>
@@ -739,7 +865,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Los archivos de texto sin formato guardados con la extensión <code>.rtf</code> ahora se abren como texto, en lugar de fallar con un error.</li>
 <li>Las palabras de control RTF ya no aparecen como texto.</li>
 </ul>
-<h4 id="ios-y-android-3">iOS y Android</h4>
+<h4 id="ios-y-android-5">iOS y Android</h4>
 <p>Las aplicaciones iOS y Android abren todos los formatos que lo hace la versión de escritorio, e incluyen:</p>
 <ul>
 <li>Lectura en voz alta, con tu elección de voz, velocidad y tono; un control de velocidad del habla en la propia barra de lectura; y una pausa opcional entre párrafos.</li>
@@ -784,8 +910,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>El diálogo de actualización ahora está traducido.</li>
 </ul>
 <h3 id="versión-090">Versión 0.9.0</h3>
-<h4 id="añadido-2">Añadido</h4>
-<h5 id="general-4">General</h5>
+<h4 id="añadido-3">Añadido</h4>
+<h5 id="general-6">General</h5>
 <ul>
 <li>Una herramienta CLI, llamada pb, para convertir rápidamente cualquiera de los formatos compatibles de Paperback a HTML, Markdown o texto sin formato.</li>
 <li>Una opción para recargar documentos que han sido modificados por otros programas en el disco.</li>
@@ -877,8 +1003,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Los documentos de PowerPoint ahora admiten tablas.</li>
 </ul>
-<h4 id="corregido-1">Corregido</h4>
-<h5 id="general-5">General</h5>
+<h4 id="corregido-2">Corregido</h4>
+<h5 id="general-7">General</h5>
 <ul>
 <li>Los documentos codificados en codificaciones CJK heredadas, como GBK, Big5 y Shift_JIS, ahora se renderizarán correctamente en lugar de como un montón de caracteres ilegibles.</li>
 <li>“Reabrir última cerrada” intentando reabrir el archivo readme incluido.</li>

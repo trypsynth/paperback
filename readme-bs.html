@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - verzija 1.1</title>
+<title>Paperback - verzija 1.2</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---verzija-11">Paperback - verzija 1.1</h1>
+<h1 id="paperback---verzija-12">Paperback - verzija 1.2</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#uvod">Uvod</a></li>
@@ -88,23 +88,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#dnevnik-promjena">Dnevnik promjena</a><ul>
-<li><a href="#verzija-11">Verzija 1.1</a><ul>
+<li><a href="#verzija-12">Verzija 1.2</a><ul>
 <li><a href="#dodano">Dodano</a></li>
 <li><a href="#promijenjeno">Promijenjeno</a></li>
 <li><a href="#ispravljeno">Ispravljeno</a></li>
 </ul>
 </li>
-<li><a href="#verzija-10">Verzija 1.0</a><ul>
+<li><a href="#verzija-11">Verzija 1.1</a><ul>
 <li><a href="#dodano-1">Dodano</a></li>
+<li><a href="#promijenjeno-1">Promijenjeno</a></li>
 <li><a href="#ispravljeno-1">Ispravljeno</a></li>
-<li><a href="#ios-i-android-3">iOS i Android</a></li>
+</ul>
+</li>
+<li><a href="#verzija-10">Verzija 1.0</a><ul>
+<li><a href="#dodano-2">Dodano</a></li>
+<li><a href="#ispravljeno-2">Ispravljeno</a></li>
+<li><a href="#ios-i-android-5">iOS i Android</a></li>
 </ul>
 </li>
 <li><a href="#verzija-092">Verzija 0.9.2</a></li>
 <li><a href="#verzija-091">Verzija 0.9.1</a></li>
 <li><a href="#verzija-090">Verzija 0.9.0</a><ul>
-<li><a href="#dodano-2">Dodano</a></li>
-<li><a href="#ispravljeno-2">Ispravljeno</a></li>
+<li><a href="#dodano-3">Dodano</a></li>
+<li><a href="#ispravljeno-3">Ispravljeno</a></li>
 </ul>
 </li>
 <li><a href="#verzija-085">Verzija 0.8.5</a></li>
@@ -473,9 +479,129 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="dnevnik-promjena">Dnevnik promjena</h2>
-<h3 id="verzija-11">Verzija 1.1</h3>
+<h3 id="verzija-12">Verzija 1.2</h3>
 <h4 id="dodano">Dodano</h4>
+<h5 id="skeniranje">Skeniranje</h5>
+<ul>
+<li>“Datoteka” &gt; “Skeniraj dokument” skenira papir sa stakla skenera ili iz ulagača dokumenata, s jedne ili obje strane, pomoću sistemske podrške za skeniranje, uključujući mrežne skenere. Paperback izgovara svaki korak, čita svaku stranicu pomoću OCR-a čim stigne, okreće stranice ubačene naopako ili bočno i otvara sken kao dokument koji možete čitati, pretraživati i izvesti.</li>
+<li>“Ponovo skeniraj” zamjenjuje stranicu koja je loše ispala, prazne strane mogu se izostaviti kod dvostranog skeniranja, a “Spremi sken kao” sprema sken, s njegovim tekstom, gdje odaberete. Sken prekinut rušenjem programa oporavlja se do posljednje potpune stranice.</li>
+</ul>
+<h5 id="čitanje-naglas">Čitanje naglas</h5>
+<ul>
+<li>Svaki dokument možete slušati naglas, uz OneCore ili SAPI 5 glasove na Windowsu i sistemske glasove na macOS-u. <code>Ctrl+Razmak</code> pokreće i zaustavlja čitanje, tasteri za premotavanje preskaču odlomke, a tasteri za brzinu i jačinu rade kao u zvučnim knjigama.</li>
+<li>Na kartici “Zvuk” u postavkama odaberite glas, brzinu, visinu glasa i pauzu između odlomaka, isprobajte ih dugmetom za uzorak i dodijelite pojedinoj knjizi vlastiti glas.</li>
+<li>Čitanje počinje od kursora, ponovo počinje gdje god ga pomjerite i pomjera kursor na svaku riječ dok se izgovara.</li>
+<li>Govorni rječnik, na kartici “Zvuk” u postavkama, mijenja način na koji se riječi čitaju naglas: svako pravilo zamjenjuje riječ ili uzorak, može se odnositi samo na cijele riječi ili biti regularni izraz i može se uključiti i isključiti.</li>
+</ul>
+<h5 id="brajica">Brajica</h5>
+<ul>
+<li>Braille Ready Files (<code>.brf</code>) i PEF knjige otvaraju se prevedene natrag u običan tekst, prema brajevom kodu koji odaberete u postavkama.</li>
+<li>eBraille knjige (<code>.ebrl</code>) otvaraju se kao običan tekst kada ga sadrže, a u suprotnom se prevode natrag pomoću brajevog koda koji navode.</li>
+<li>NLS BARD brajeve knjige, iz ZIP datoteke ili njenog <code>.bopf</code>, otvaraju se kao jedna knjiga od svih svezaka, prema brajevom kodu navedenom u njihovom paketu.</li>
+<li>Za čitanje brajevih knjiga na brajevom redu, postavka na kartici “Dokumenti” zadržava ih na brajici, kao Unicode brajicu, pa čitač zaslona prikazuje brajicu onoga ko je knjigu pripremio umjesto da običan tekst ponovo prevodi na brajicu. <code>pb --keep-braille</code> radi isto.</li>
+<li>Prepoznaju se brajeve datoteke pisane brajevim ASCII skupom druge zemlje, kao što su norveški, danski, francuski, španski, slovački, češki ili mađarski.</li>
+</ul>
+<h5 id="scribe-for-documents-1">Scribe for Documents</h5>
+<ul>
+<li>Dokumente možete pretvarati pomoću usluge Scribe for Documents kompanije Pneuma Solutions, na Windowsu i macOS-u, iz “Usluge” &gt; “Scribe” &gt; “Pretvori dokument”, i početi čitati dok stranice još stižu. Pretvoreni otvoreni dokument pojavljuje se u njegovoj kartici.</li>
+<li>Prijavite se na Scribe na kartici “Scribe” u postavkama, gdje možete vidjeti i koliko vam je stranica preostalo te postaviti zadane postavke pretvaranja svog računa.</li>
+<li>“Usluge” &gt; “Scribe” &gt; “Moji dokumenti” ponovo otvara ranije pretvorene dokumente ili ih premješta u smeće.</li>
+</ul>
+<h5 id="novi-formati">Novi formati</h5>
+<ul>
+<li>XPS i OpenXPS dokumenti.</li>
+<li>RAR arhive i RAR stripovi (<code>.cbr</code>).</li>
+<li>GNU Info priručnici, komprimovani gzipom ili podijeljeni, s njihovim izbornicima, unakrsnim referencama i indeksom.</li>
+<li>OS/2 datoteke pomoći i knjige (<code>.inf</code>, <code>.hlp</code>), s njihovim slikama i poveznicama.</li>
+<li>PalmDOC knjige.</li>
+<li><code>.shtml</code> stranice i EPUB knjige koje nisu zapakovane u ZIP, a otvaraju se preko svoje <code>.opf</code> datoteke.</li>
+<li>ZIP arhiva s MP3 ili M4B dijelovima otvara se kao jedna zvučna knjiga.</li>
+<li>Qt datoteke pomoći (<code>.qch</code>), dokumentacija koju čitaju Qt Assistant i Qt Creator, kao što je dokumentacija za Qt i CMake.</li>
+<li>QRead knjige (<code>.qrd</code>), kopije koje je QRead spremio od svake knjige koju je otvorio, a koje se prvi put otvaraju tamo gdje je QRead stao.</li>
+</ul>
+<h5 id="zvučne-knjige">Zvučne knjige</h5>
+<ul>
+<li>“Idi na vrijeme” (<code>Ctrl+J</code>) prelazi na određeno vrijeme, kao što je <code>1:23:45</code> ili <code>+5:00</code>.</li>
+<li><code>=</code> sada govori i dokle ste stigli u knjizi i koliko ona traje, a <code>Shift+=</code> govori isto za poglavlje, što se nalazi i u izborniku “Zvuk” kao “Najavi napredak poglavlja”.</li>
+<li>“Idi na postotak” reprodukuje od te tačke, a ne od početka poglavlja u kojem se ona nalazi.</li>
+<li>Dugmad za reprodukciju, pauzu i preskakanje na slušalicama upravljaju knjigom, a reprodukcija prelazi na novi zadani izlazni uređaj kada se on promijeni.</li>
+</ul>
 <h5 id="općenito">Općenito</h5>
+<ul>
+<li>“Prijavi problem”, u izborniku “Pomoć”, šalje izvještaj o tome šta je pošlo po zlu, a nudi se i pri sljedećem pokretanju nakon što se Paperback neočekivano zatvori.</li>
+<li><code>Shift+=</code> u tekstualnoj knjizi govori koliko ste odmakli kroz poglavlje i koliko je riječi preostalo.</li>
+<li>Slike s praznim opisom u EPUB i HTML knjigama prikazuju se kada su dovoljno velike da budu dio sadržaja, kao što su skenirana pisma i figure.</li>
+<li>Moguće je kretati se i do formula unutar poveznica i ćelija tabela.</li>
+<li>HTML izvoz zadržava blok citate, figure, popise definicija, bočne napomene, prijelome redova te gornje i donje indekse.</li>
+<li>Na Windowsu čitači zaslona dok čitate govore “poveznica” na poveznicama u dokumentu, a klik na poveznicu je otvara, kao i <code>Enter</code>.</li>
+<li>Postavka rasporeda stranice za PDF dokumente koji se čitaju pogrešnim redoslijedom, na kartici “Dokumenti” u postavkama te za pojedini dokument u “Prikaz” &gt; “Raspored stranice”: opcija po kolonama pronalazi kolone prema položaju teksta umjesto da prati dokument, a može i svaki red držati zasebno. Zamjenjuje postavku koja je redove držala zasebno. <code>pb --layout</code> radi isto.</li>
+</ul>
+<h5 id="ios-i-android-1">iOS i Android</h5>
+<ul>
+<li>“Idi na” ima način “Vrijeme” za zvučne knjige, s prečicom <code>Cmd+J</code> na iPad tastaturi, a zaslon za reprodukciju pokazuje dokle ste stigli i koliko knjiga traje.</li>
+<li>Svaka knjiga pamti svoju jedinicu kretanja.</li>
+<li>“Zatvori sve”, u izborniku “Više opcija”, zatvara sve otvorene dokumente.</li>
+<li>Oznake i bilješke, preko dugmeta u gornjoj traci čitača: dugo ga pritisnite ili koristite radnje čitača zaslona da biste dodali bilješku ili otvorili popis oznaka. To su iste oznake koje čuva verzija za računare, pa se prenose u <code>.paperback</code> datotekama, a uz tastaturu rade i tasteri za oznake s računara.</li>
+<li>Dodir na napredak ispod trake za čitanje naglas prebacuje ga na napredak poglavlja: njegov naziv, postotak i preostale riječi, ili njegova vremena u zvučnoj knjizi.</li>
+<li>Postavka rasporeda stranice za PDF dokumente koji se čitaju pogrešnim redoslijedom nalazi se u postavkama, a za pojedini PDF ili XPS dokument u izborniku “Više opcija”.</li>
+<li>Android ima govorni rječnik, u postavkama, a obje aplikacije sada primjenjuju njegova pravila potpuno isto kao verzija za računare. Pravila spremljena na iOS-u prenose se pri prvom otvaranju.</li>
+</ul>
+<h5 id="pb">pb</h5>
+<ul>
+<li>pb je dva do četiri puta brži na većini tekstualnih formata i istovremeno pretvara onoliko dokumenata koliko ima procesora ili koliko navede <code>--jobs</code>.</li>
+<li><code>--braille-table</code> bira kod brajeve knjige, <code>--list-braille-tables</code> ispisuje popis kodova, a <code>--version</code> kaže o kojem se pb-u radi.</li>
+</ul>
+<h4 id="promijenjeno">Promijenjeno</h4>
+<ul>
+<li>Postavke su podijeljene na šest kartica, po jedna za svaku vrstu postavki.</li>
+<li>PDF dokumenti, veliki CHM priručnici i MOBI knjige otvaraju se brže.</li>
+<li>Instalacijski program za Windows postavlja manje pitanja: Paperback se prikazuje u izborniku “Otvori pomoću” za svaki format koji čita, a instalacija nudi samo da ga postavi kao zadanu aplikaciju za EPUB knjige i PDF datoteke. Prečica u izborniku Start sada je podrazumijevano uključena.</li>
+<li>Instalacijski program za Windows otvara se na jeziku prikaza vašeg Windowsa kada je Paperback preveden na njega, a pita koji jezik koristiti kada nije.</li>
+</ul>
+<h4 id="ispravljeno">Ispravljeno</h4>
+<h5 id="općenito-1">Općenito</h5>
+<ul>
+<li>Prečice s interpunkcijom rade na svakom rasporedu tastature, prema položaju tastera na američkoj tastaturi.</li>
+<li>Paperback se više ne zamrzava kada prečica sa <code>Shift</code> i interpunkcijskim znakom otvori postavke, kada se iz komandne linije otvori datoteka koju ne može pročitati ili kada rezultati OCR-a, datoteka iz druge instance ili odbrojavanje za spavanje stignu dok je otvoren neki dijalog.</li>
+<li>Vrlo duboko ugniježđeni HTML i XML dokumenti više ne ruše program.</li>
+<li>Konfiguracija koja se ne može učitati čuva se kao <code>.bad</code> datoteka umjesto da bude prepisana, a spremanje je više ne može ostaviti napola zapisanu.</li>
+<li>“Datoteka” &gt; “Izlaz” sprema veličinu prozora i otvorenu karticu te uklanja ikonu iz sistemske trake.</li>
+<li>Paperback sakriven u sistemskoj traci više ne opterećuje jezgro procesora, a zatvoreni dijalozi više ne ostaju u memoriji.</li>
+<li>Otvaranje više datoteka dok je Paperback pokrenut otvara ih sve.</li>
+<li>Naslov dokumenta najavljuje se kada se dokument otvori, a da se prije toga ne zatvara nijedan dijalog.</li>
+<li>Broj poglavlja stavke sadržaja najavljuje se zajedno s njegovim naslovom.</li>
+<li>Na macOS-u i Linuxu dokument predug da bi se učitao odjednom više ne bježi do svog kraja i ne sprema to kao položaj čitanja.</li>
+<li>Na macOS-u reprodukcija prelazi na novi zadani izlazni uređaj, na primjer kada se iskopčaju slušalice, umjesto da utihne dok se Paperback ponovo ne pokrene.</li>
+<li>Na macOS-u VoiceOver čita kontrole svake grupe u postavkama unutar te grupe, brojčana polja kao što je brzina čitanja imenuje prema njihovim oznakama i više ne čita naziv padajućeg popisa dva puta.</li>
+</ul>
+<h5 id="dokumenti">Dokumenti</h5>
+<ul>
+<li>Stranice koje za raspored koriste tabelu čitaju se kao tekst, pa u njima rade traženje, <code>Enter</code> i naslovi.</li>
+<li>Wordovi popisi koji ponovo počinju numeraciju numerišu se svaki put isto, od vrijednosti od koje počinju iznova.</li>
+<li>Redovi OpenDocument tabela unutar redova zaglavlja i grupa redova više se ne ispuštaju.</li>
+<li>Ugniježđeni popisi u DTBook knjigama zadržavaju svoje nivoe.</li>
+<li>Oštećene MOBI datoteke više ne ruše program.</li>
+<li>Stranica priručnika koja preusmjerava na stranicu koja nije instalirana navodi koja je to stranica.</li>
+<li>Tekstualne datoteke u srednjoevropskoj ili drugoj nacionalnoj kodnoj stranici te DOS tekstualne datoteke otvaraju se s ispravnim znakovima umjesto sa simbolima unutar riječi.</li>
+<li>Stavka sadržaja čije se sidro nalazi unutar reda s naslovom, kao iza ukrasnog početnog slova, vodi na početak tog reda, a naslov se čita onako kako je red napisan.</li>
+<li>Markdown izvoz više ne zapisuje prazne oznake za podebljani ili kurzivni tekst.</li>
+</ul>
+<h5 id="ios-i-android-2">iOS i Android</h5>
+<ul>
+<li>iOS: čitanje naglas više se ne zaustavlja nakon prvog odlomka na iOS-u 27.3.</li>
+<li>iOS: zatvorena preuzeta knjiga ostaje zatvorena.</li>
+<li>Android: poveznice, slike i tabele više se ne postavljaju pogrešno iza emoji znaka u istom redu.</li>
+<li>Uklanjanje otvorenog dokumenta iz nedavnih dokumenata zatvara ga, kao i na Windowsu.</li>
+<li>iOS: VoiceOver u nedavnim dokumentima više ne nudi radnju “Ukloni” dva puta, a veličina teksta i pauza između odlomaka u postavkama su po jedna podesiva kontrola.</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>Verzija za Linux ponovo radi na Ubuntuu 24.04 i drugim sistemima s njegovim glibc-om.</li>
+<li>Datoteka poslana pokrenutoj instanci otvara se odmah.</li>
+</ul>
+<h3 id="verzija-11">Verzija 1.1</h3>
+<h4 id="dodano-1">Dodano</h4>
+<h5 id="općenito-2">Općenito</h5>
 <ul>
 <li>Prijevod na mađarski jezik i korisnički vodič na mađarskom.</li>
 <li>Otvaranje dokumenta s poveznice, na svim platformama. <code>F5</code> ga ponovo preuzima.</li>
@@ -491,7 +617,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Svaka stavka izbornika ima vlastiti taster za brzi pristup na svakom jeziku.</li>
 <li>ZIP arhiva koju Paperback ne može pročitati kao dokument otvara se kao popis dokumenata koje sadrži.</li>
 </ul>
-<h5 id="novi-formati">Novi formati</h5>
+<h5 id="novi-formati-1">Novi formati</h5>
 <ul>
 <li>Word za Windows 1 i 2, Word za DOS, Word za Mac 4 i 5 te Unicode izdanja Worda 6 i 95.</li>
 <li>PowerPoint 95.</li>
@@ -506,7 +632,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Prepoznati tekst prati raspored stranice i pamti se, pa se skenirani dokument otvara sa svojim tekstom.</li>
 <li>Skupni OCR može ponovo prepoznati stranice koje već imaju tekst, prepoznaje više stranica istovremeno i zaustavlja se kada zatvorite dokument.</li>
 </ul>
-<h5 id="zvučne-knjige">Zvučne knjige</h5>
+<h5 id="zvučne-knjige-1">Zvučne knjige</h5>
 <ul>
 <li>Brzine do 4x na svim platformama, koje se pamte između sesija.</li>
 <li>Kontrole jačine zvuka.</li>
@@ -529,7 +655,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sphinx direktive u reStructuredText dokumentima.</li>
 <li>Slike bez opisa prikazuju se kao [Slika].</li>
 </ul>
-<h5 id="ios-i-android-1">iOS i Android</h5>
+<h5 id="ios-i-android-3">iOS i Android</h5>
 <ul>
 <li>Red “Jezik” u postavkama.</li>
 <li>“Informacije o dokumentu” prikazuju koliko ste odmakli, a za zvučnu knjigu i broj datoteka i trajanje.</li>
@@ -549,11 +675,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Univerzalna aplikacija koja izvorno radi i na Intelovim procesorima i na Apple siliconu.</li>
 <li>pb je uključen u aplikaciju.</li>
 </ul>
-<h5 id="pb">pb</h5>
+<h5 id="pb-1">pb</h5>
 <ul>
 <li>Pretvaranje po stranicama, cijele mape, popisa datoteka (<code>--files-from</code>) ili dokumenta s poveznice.</li>
 </ul>
-<h4 id="promijenjeno">Promijenjeno</h4>
+<h4 id="promijenjeno-1">Promijenjeno</h4>
 <ul>
 <li>Traka izbornika je reorganizovana u osam izbornika.</li>
 <li>Statusna traka prikazuje “Napredak” umjesto “Čitanje”.</li>
@@ -563,8 +689,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Pretvaranje MOBI, Word i HTML dokumenata, “Traži sve” i pretraga u dijalogu “Svi dokumenti” su brži.</li>
 <li>Izvršna datoteka za Windows manja je za 3 MB.</li>
 </ul>
-<h4 id="ispravljeno">Ispravljeno</h4>
-<h5 id="općenito-1">Općenito</h5>
+<h4 id="ispravljeno-1">Ispravljeno</h4>
+<h5 id="općenito-3">Općenito</h5>
 <ul>
 <li>Prečice s interpunkcijom na rasporedima tastature na kojima je za njih potreban <code>Shift</code>; dijalog za prečice na tastaturi označava svaku prečicu koju vaš raspored ne može otkucati.</li>
 <li>Fokus se vraća na dokument nakon <code>Win+D</code>.</li>
@@ -577,7 +703,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ažuriranja na Linuxu pronalaze svoja preuzimanja, a AppImage se ažurira kao AppImage.</li>
 <li>Red s komentarom u Word i OpenDocument datotekama je preveden.</li>
 </ul>
-<h5 id="dokumenti">Dokumenti</h5>
+<h5 id="dokumenti-1">Dokumenti</h5>
 <ul>
 <li>Windows Write datoteke koje su se otvarale kao binarne.</li>
 <li>PDF: tekst koji se ponavljao na prijelomima stranica u označenim PDF dokumentima, druge kolone koje su se čitale prije prvih, izgubljeni razmaci i crtice na kraju redova, tekst u Type 3 fontovima i tačkice u sadržaju.</li>
@@ -598,7 +724,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>VoiceOverova komanda za kontekstni izbornik otvara Paperbackov kontekstni izbornik.</li>
 <li>Prečice iz izbornika više se ne izgovaraju preko onoga što rade.</li>
 </ul>
-<h5 id="ios-i-android-2">iOS i Android</h5>
+<h5 id="ios-i-android-4">iOS i Android</h5>
 <ul>
 <li>iOS: pokretanje aplikacije više se ne prekida dok se vraćaju velike knjige.</li>
 <li>iOS: aplikacija se ponovo otvara na kartici koju ste čitali, zatvaranje kartice više ne čita prethodnu knjigu, a nedavni dokumenti zadržavaju svoj redoslijed.</li>
@@ -610,8 +736,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="verzija-10">Verzija 1.0</h3>
 <p>Verzija 1.0 je prvo izdanje dostupno na svih pet platformi: Windowsu, macOS-u, Linuxu, iOS-u i Androidu, a aplikacije za iOS i Android nalaze se na App Storeu i Google Playu.</p>
-<h4 id="dodano-1">Dodano</h4>
-<h5 id="općenito-2">Općenito</h5>
+<h4 id="dodano-2">Dodano</h4>
+<h5 id="općenito-4">Općenito</h5>
 <ul>
 <li>Podrška za Linux, u obliku AppImage ili tar.gz paketa, uz integraciju s radnim okruženjem, tako da se dokumenti otvaraju iz upravitelja datoteka.</li>
 <li>Početak odabira možete označiti pomoću <code>Alt+F9</code>, sve od tog mjesta do mjesta do kojeg ste stigli kopirati pomoću <code>Alt+F10</code>, a na označeni početak vratiti se pomoću <code>Alt+Shift+F9</code>. Tako dug dio teksta možete kopirati bez označavanja strelicama uz <code>Shift</code>. Sve tri komande nalaze se u izborniku “Alati” &gt; “Odabir i kopiranje”.</li>
@@ -619,7 +745,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Dijalog “O Paperbacku” sada prikazuje licencu Paperbacka i sve prevoditelje.</li>
 <li>Prijevod na ukrajinski jezik.</li>
 </ul>
-<h5 id="novi-formati-1">Novi formati</h5>
+<h5 id="novi-formati-2">Novi formati</h5>
 <ul>
 <li>Arhive stripova (<code>.cbz</code>).</li>
 <li>M4B zvučne knjige, podijeljene na poglavlja.</li>
@@ -644,7 +770,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>KF8 (AZW3) knjige sada podržavaju kretanje po odjeljcima.</li>
 <li>EPUB stranice koje sadrže samo sliku sada za nju prikazuju jedan red, tako da se možete zaustaviti na njima umjesto da ih odmah preskočite.</li>
 </ul>
-<h5 id="zvučne-knjige-1">Zvučne knjige</h5>
+<h5 id="zvučne-knjige-2">Zvučne knjige</h5>
 <ul>
 <li>Kontrole brzine reprodukcije, od upola sporije do tri puta brže. Koristite <code>Ctrl+Shift+.</code> i <code>Ctrl+Shift+,</code> ili izbornik “Alati”.</li>
 <li>Oznake i bilješke u knjigama koje sadrže samo zvuk sada pamte tačno vrijeme u kojem ste ih postavili.</li>
@@ -669,13 +795,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Naslovi se sada prikazuju veličinom koja odgovara njihovom nivou, a slike i tabele su odvojene od okolnog teksta.</li>
 </ul>
-<h5 id="pb-1">pb</h5>
+<h5 id="pb-2">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> prikazuje sve formate koje pb može pročitati.</li>
 <li>pb sada navodi koju datoteku nije mogao pročitati i zašto.</li>
 </ul>
-<h4 id="ispravljeno-1">Ispravljeno</h4>
-<h5 id="općenito-3">Općenito</h5>
+<h4 id="ispravljeno-2">Ispravljeno</h4>
+<h5 id="općenito-5">Općenito</h5>
 <ul>
 <li>Knjiga koja se ponovo otvori pri pokretanju sada se odmah čita, umjesto da ostane prazna dok je ne zatvorite i ponovo otvorite.</li>
 <li>Dokument čija datoteka nedostaje sada se može ukloniti iz dijaloga “Svi dokumenti”, umjesto da ostaje na popisu koliko god puta potvrdili uklanjanje.</li>
@@ -701,7 +827,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sadržaj, popis elemenata i popis oznaka više ne usporavaju niti se zamrzavaju u knjigama s hiljadama stavki.</li>
 <li>Tasteri <code>Strelica gore</code> i <code>Strelica dolje</code> sada pamte kolonu kursora za svaki dokument posebno, umjesto da je prenose kada promijenite karticu.</li>
 </ul>
-<h5 id="zvučne-knjige-2">Zvučne knjige</h5>
+<h5 id="zvučne-knjige-3">Zvučne knjige</h5>
 <ul>
 <li>Reprodukcija zvuka na macOS-u sada koristi <code>Ctrl+Razmak</code>, jer <code>Command+Razmak</code> pripada Spotlightu.</li>
 </ul>
@@ -739,7 +865,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tekstualne datoteke spremljene s ekstenzijom <code>.rtf</code> sada se otvaraju kao tekst, umjesto da otvaranje ne uspije uz grešku.</li>
 <li>RTF kontrolne riječi više se ne prikazuju kao tekst.</li>
 </ul>
-<h4 id="ios-i-android-3">iOS i Android</h4>
+<h4 id="ios-i-android-5">iOS i Android</h4>
 <p>Aplikacije za iOS i Android otvaraju sve formate koje otvara i verzija za računare, a uključuju:</p>
 <ul>
 <li>Čitanje naglas, s odabirom glasa, brzine i visine glasa, kontrolom brzine govora direktno na traci za čitanje i opcionalnom pauzom između odlomaka.</li>
@@ -784,8 +910,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Dijalog za ažuriranje sada je preveden.</li>
 </ul>
 <h3 id="verzija-090">Verzija 0.9.0</h3>
-<h4 id="dodano-2">Dodano</h4>
-<h5 id="općenito-4">Općenito</h5>
+<h4 id="dodano-3">Dodano</h4>
+<h5 id="općenito-6">Općenito</h5>
 <ul>
 <li>CLI alat pod nazivom pb, čiji je cilj jednostavno pretvaranje svih formata datoteka koje Paperback podržava u HTML, Markdown ili običan tekst.</li>
 <li>Opcija za ponovno učitavanje dokumenata koje su na disku izmijenili drugi programi.</li>
@@ -863,7 +989,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Podrška za DAISY 2.0 knjige.</li>
 <li>Podrška za reprodukciju zvuka u DAISY 2.02 knjigama.</li>
 </ul>
-<h5 id="zvučne-knjige-3">Zvučne knjige</h5>
+<h5 id="zvučne-knjige-4">Zvučne knjige</h5>
 <ul>
 <li>Mogućnost reprodukcije zvučnih knjiga, trenutno uz podršku za DAISY knjige sa zvukom (uključujući DAISY knjige sa zvukom i tekstom) i ZIP arhive sa zvučnim datotekama.</li>
 <li>Prečice na tastaturi i stavke izbornika za pokretanje i pauziranje zvučne naracije, premotavanje unaprijed i unatrag te podešavanje koraka premotavanja.</li>
@@ -877,8 +1003,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>PowerPoint dokumenti sada podržavaju tabele.</li>
 </ul>
-<h4 id="ispravljeno-2">Ispravljeno</h4>
-<h5 id="općenito-5">Općenito</h5>
+<h4 id="ispravljeno-3">Ispravljeno</h4>
+<h5 id="općenito-7">Općenito</h5>
 <ul>
 <li>Dokumenti kodirani u starijim CJK kodiranjima, poput GBK, Big5 i Shift_JIS, sada se ispravno prikazuju, umjesto kao niz nečitljivih znakova.</li>
 <li>Ispravljena je greška zbog koje je stavka “Ponovo otvori posljednji zatvoreni” pokušavala ponovo otvoriti priloženu datoteku s uputama.</li>

@@ -88,23 +88,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#versiegeschiedenis">Versiegeschiedenis</a><ul>
-<li><a href="#versie-11">Versie 1.1</a><ul>
+<li><a href="#versie-12">Versie 1.2</a><ul>
 <li><a href="#toegevoegd">Toegevoegd</a></li>
 <li><a href="#gewijzigd">Gewijzigd</a></li>
 <li><a href="#opgelost">Opgelost</a></li>
 </ul>
 </li>
-<li><a href="#versie-10">Versie 1.0</a><ul>
+<li><a href="#versie-11">Versie 1.1</a><ul>
 <li><a href="#toegevoegd-1">Toegevoegd</a></li>
+<li><a href="#gewijzigd-1">Gewijzigd</a></li>
 <li><a href="#opgelost-1">Opgelost</a></li>
-<li><a href="#ios-en-android-3">iOS en Android</a></li>
+</ul>
+</li>
+<li><a href="#versie-10">Versie 1.0</a><ul>
+<li><a href="#toegevoegd-2">Toegevoegd</a></li>
+<li><a href="#opgelost-2">Opgelost</a></li>
+<li><a href="#ios-en-android-5">iOS en Android</a></li>
 </ul>
 </li>
 <li><a href="#versie-092">Versie 0.9.2</a></li>
 <li><a href="#versie-091">Versie 0.9.1</a></li>
 <li><a href="#versie-090">Versie 0.9.0</a><ul>
-<li><a href="#toegevoegd-2">Toegevoegd</a></li>
-<li><a href="#opgelost-2">Opgelost</a></li>
+<li><a href="#toegevoegd-3">Toegevoegd</a></li>
+<li><a href="#opgelost-3">Opgelost</a></li>
 </ul>
 </li>
 <li><a href="#versie-085">Versie 0.8.5</a></li>
@@ -473,9 +479,129 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="versiegeschiedenis">Versiegeschiedenis</h2>
-<h3 id="versie-11">Versie 1.1</h3>
+<h3 id="versie-12">Versie 1.2</h3>
 <h4 id="toegevoegd">Toegevoegd</h4>
+<h5 id="scannen">Scannen</h5>
+<ul>
+<li>Bestand &gt; Document scannen scant papier met een flatbedscanner of een scanner met documentinvoer, één zijde of beide zijden, via de eigen scanondersteuning van het systeem, netwerkscanners inbegrepen. Paperback zegt elke stap hardop, leest elke pagina met OCR zodra hij binnenkomt, zet pagina’s die ondersteboven of een kwartslag gedraaid zijn ingevoerd rechtop, en opent de scan als een document dat je kunt lezen, doorzoeken en exporteren.</li>
+<li>Opnieuw scannen vervangt een pagina die slecht is uitgevallen, lege zijden kunnen uit dubbelzijdige scans worden weggelaten, en Scan opslaan als bewaart de scan, met de tekst, waar jij wilt. Een scan die door een crash is afgebroken, wordt hersteld tot en met de laatste volledige pagina.</li>
+</ul>
+<h5 id="voorlezen">Voorlezen</h5>
+<ul>
+<li>Elk document voorlezen met OneCore- of SAPI 5-stemmen op Windows en de eigen stemmen van het systeem op macOS. <code>Ctrl+Spatie</code> start en stopt het voorlezen, de spoeltoetsen slaan alinea’s over, en de toetsen voor snelheid en volume werken zoals bij audioboeken.</li>
+<li>Kies de stem, snelheid, toonhoogte en pauze tussen alinea’s op het tabblad Audio van Instellingen, probeer ze met een voorbeeldknop uit, en geef één boek zijn eigen stem.</li>
+<li>Het voorlezen begint bij de cursor, begint opnieuw waar je die ook naartoe verplaatst, en verplaatst de cursor mee naar elk woord dat wordt gesproken.</li>
+<li>Een uitspraakwoordenboek, op het tabblad Audio van Instellingen, bepaalt hoe woorden worden voorgelezen: elke regel vervangt een woord of een patroon, kan alleen hele woorden vinden of een reguliere expressie zijn, en kan in- en uitgeschakeld worden.</li>
+</ul>
+<h5 id="braille">Braille</h5>
+<ul>
+<li>Braille Ready Files (<code>.brf</code>) en PEF-boeken openen terugvertaald naar zwartschrift, in de braillecode die je kiest in Instellingen.</li>
+<li>eBraille-boeken (<code>.ebrl</code>) openen in zwartschrift als ze dat bevatten, en worden anders terugvertaald met de braillecode die ze opgeven.</li>
+<li>NLS BARD-brailleboeken, uit het ZIP-bestand of de <code>.bopf</code>, openen als één boek met al hun banden, in de braillecode die hun pakket opgeeft.</li>
+<li>Om brailleboeken op een brailleleesregel te lezen, laat een instelling op het tabblad Documenten van Instellingen ze in braille, als Unicode-braille, zodat de schermlezer de braille van de transcribent toont in plaats van het zwartschrift weer naar braille te vertalen. <code>pb --keep-braille</code> doet hetzelfde.</li>
+<li>Braillebestanden geschreven in het braille-ASCII van een ander land, zoals Noors, Deens, Frans, Spaans, Slowaaks, Tsjechisch of Hongaars, worden herkend.</li>
+</ul>
+<h5 id="scribe-for-documents-1">Scribe for Documents</h5>
+<ul>
+<li>Converteer op Windows en macOS documenten met Scribe for Documents van Pneuma Solutions, via Diensten &gt; Scribe &gt; Document converteren, en begin al te lezen terwijl de pagina’s binnenkomen. Een conversie van het geopende document verschijnt in het tabblad ervan.</li>
+<li>Meld je aan bij Scribe op het tabblad Scribe van Instellingen, waar je ook ziet hoeveel pagina’s je nog hebt en de standaardinstellingen voor conversie van je account kiest.</li>
+<li>Diensten &gt; Scribe &gt; Mijn documenten opent je eerdere conversies opnieuw of verplaatst ze naar de prullenbak.</li>
+</ul>
+<h5 id="nieuwe-indelingen">Nieuwe indelingen</h5>
+<ul>
+<li>XPS- en OpenXPS-documenten.</li>
+<li>RAR-archieven en RAR-comics (<code>.cbr</code>).</li>
+<li>GNU Info-handleidingen, gecomprimeerd of opgesplitst, met hun menu’s, kruisverwijzingen en index.</li>
+<li>OS/2-helpbestanden en -boeken (<code>.inf</code>, <code>.hlp</code>) met hun afbeeldingen en links.</li>
+<li>PalmDOC-boeken.</li>
+<li><code>.shtml</code>-pagina’s en EPUB-boeken die niet gecomprimeerd zijn, geopend via hun <code>.opf</code>.</li>
+<li>Een ZIP-bestand met MP3- of M4B-onderdelen opent als één audioboek.</li>
+<li>Qt-helpbestanden (<code>.qch</code>), de documentatie die Qt Assistant en Qt Creator lezen, zoals die van Qt en CMake zelf.</li>
+<li>QRead-boeken (<code>.qrd</code>), de kopieën die QRead van elk geopend boek opsloeg, en die openen waar QRead de eerste keer was gebleven.</li>
+</ul>
+<h5 id="audioboeken">Audioboeken</h5>
+<ul>
+<li>Ga naar tijd (<code>Ctrl+J</code>) springt naar een tijdstip, zoals <code>1:23:45</code> of <code>+5:00</code>.</li>
+<li><code>=</code> meldt ook hoe ver je in het boek bent en hoe lang het duurt, en <code>Shift+=</code> doet hetzelfde voor het hoofdstuk, ook in het menu Audio als Voortgang in hoofdstuk melden.</li>
+<li>Ga naar percentage speelt af vanaf dat punt, niet vanaf het begin van het hoofdstuk waarin het valt.</li>
+<li>De knoppen voor afspelen, pauzeren en overslaan op een headset bedienen het boek, en het afspelen gaat over naar een nieuw standaarduitvoerapparaat als dat verandert.</li>
+</ul>
 <h5 id="algemeen">Algemeen</h5>
+<ul>
+<li>Probleem melden, in het menu Help, stuurt een rapport over wat er misging, en wordt bij de volgende start aangeboden als Paperback onverwacht is afgesloten.</li>
+<li><code>Shift+=</code> in een tekstboek meldt hoe ver je in het hoofdstuk bent en hoeveel woorden er nog over zijn.</li>
+<li>Afbeeldingen met een lege beschrijving in EPUB- en HTML-boeken worden getoond wanneer ze groot genoeg zijn om inhoud te zijn, zoals gescande brieven en figuren.</li>
+<li>Je kunt naar formules in links en tabelcellen navigeren.</li>
+<li>HTML-export behoudt citaatblokken, figuren, definitielijsten, kaders, regeleinden, superscripts en subscripts.</li>
+<li>Op Windows zeggen schermlezers “link” bij de links in een document terwijl je leest, en een klik op een link volgt die, net als <code>Enter</code>.</li>
+<li>Een instelling voor de pagina-indeling van PDF’s die in de verkeerde volgorde worden gelezen, op het tabblad Documenten van Instellingen en voor één document in Beeld &gt; Pagina-indeling: Per kolom zoekt de kolommen op basis van waar de tekst staat in plaats van het document te volgen, en kan elke regel apart houden. Dit vervangt de instelling die regels apart hield. <code>pb --layout</code> doet hetzelfde.</li>
+</ul>
+<h5 id="ios-en-android-1">iOS en Android</h5>
+<ul>
+<li>Ga naar heeft voor audioboeken een modus Tijd, met <code>Cmd+J</code> op een iPad-toetsenbord, en het afspeelscherm toont hoe ver je bent en hoe lang het boek duurt.</li>
+<li>Elk boek onthoudt zijn navigatie-eenheid.</li>
+<li>Alles sluiten, in het menu Meer opties, sluit elk geopend document.</li>
+<li>Bladwijzers en notities, via een knop in de bovenbalk van de lezer: houd die ingedrukt of gebruik de acties van de schermlezer om een notitie toe te voegen of de lijst Bladwijzers te openen. Het zijn dezelfde bladwijzers die de desktopversie bewaart, dus je kunt ze uitwisselen via <code>.paperback</code>-bestanden, en de bladwijzertoetsen van de desktopversie werken met een toetsenbord.</li>
+<li>Tikken op de voortgang onder de voorleesbalk schakelt naar die van het hoofdstuk: de naam, het percentage en de resterende woorden, of de tijden in een audioboek.</li>
+<li>De instelling voor de pagina-indeling van PDF’s die in de verkeerde volgorde worden gelezen, staat in Instellingen, en in het menu Meer opties voor één PDF- of XPS-document.</li>
+<li>Android heeft een uitspraakwoordenboek in Instellingen, en beide apps lezen hun regels nu precies zoals de desktopversie. Regels die op iOS zijn opgeslagen, worden overgenomen de eerste keer dat de app opent.</li>
+</ul>
+<h5 id="pb">pb</h5>
+<ul>
+<li>pb is twee tot vier keer sneller bij de meeste tekstindelingen en converteert net zoveel documenten tegelijk als processoren aanwezig zijn, of zoveel als <code>--jobs</code> zegt.</li>
+<li><code>--braille-table</code> kiest de code van een brailleboek, <code>--list-braille-tables</code> somt de codes op, en <code>--version</code> zegt welke pb het is.</li>
+</ul>
+<h4 id="gewijzigd">Gewijzigd</h4>
+<ul>
+<li>Instellingen is opgesplitst in zes tabbladen, één voor elk soort instelling.</li>
+<li>PDF’s, grote CHM-helpbestanden en MOBI-boeken openen sneller.</li>
+<li>Het Windows-installatieprogramma vraagt minder: Paperback verschijnt in Openen met voor elke indeling die het leest, en het installatieprogramma biedt alleen aan het als standaardapp voor EPUB-boeken en PDF’s in te stellen. De snelkoppeling in het startmenu staat nu standaard aan.</li>
+<li>Het Windows-installatieprogramma opent in de weergavetaal van Windows als Paperback in die taal is vertaald, en vraagt welke taal je wilt gebruiken als dat niet zo is.</li>
+</ul>
+<h4 id="opgelost">Opgelost</h4>
+<h5 id="algemeen-1">Algemeen</h5>
+<ul>
+<li>Sneltoetsen met leestekens werken op elke toetsenbordindeling, op basis van de plaats van de toets op een Amerikaans toetsenbord.</li>
+<li>Paperback loopt niet langer vast wanneer een sneltoets met <code>Shift</code> en een leesteken Instellingen opent, wanneer een bestand dat niet kan worden gelezen vanuit de terminal wordt geopend, of wanneer OCR-resultaten, een bestand van een ander exemplaar of de slaaptimer binnenkomen terwijl een venster open is.</li>
+<li>Zeer diep geneste HTML- en XML-documenten crashen niet langer.</li>
+<li>Een configuratie die niet kan worden geladen, wordt als <code>.bad</code>-bestand behouden in plaats van overschreven te worden, en opslaan kan dit niet meer half geschreven achterlaten.</li>
+<li>Bestand &gt; Afsluiten slaat de grootte en het geopende tabblad van het venster op en verwijdert het systeemvakpictogram.</li>
+<li>Als Paperback in het systeemvak verborgen is, houdt het niet langer een processorkern bezig, en gesloten vensters blijven niet langer in het geheugen.</li>
+<li>Het openen van meerdere bestanden terwijl Paperback draait, opent ze allemaal.</li>
+<li>De titel van een document wordt gemeld als het opent zonder dat eerst een venster sluit.</li>
+<li>Het hoofdstuknummer van een inhoudsopgave-item wordt samen met de titel gemeld.</li>
+<li>Op macOS en Linux loopt een document dat te lang is om in één keer te laden niet langer door tot het einde, en wordt dat niet langer als leespositie opgeslagen.</li>
+<li>Op macOS gaat het afspelen over naar het nieuwe standaarduitvoerapparaat, bijvoorbeeld als je een koptelefoon loskoppelt, in plaats van stil te blijven tot Paperback opnieuw start.</li>
+<li>Op macOS leest VoiceOver de besturingselementen van elke groep in Instellingen binnen die groep voor, benoemt het getalvelden zoals Leessnelheid naar hun labels, en leest het de naam van een keuzelijst niet langer twee keer voor.</li>
+</ul>
+<h5 id="documenten">Documenten</h5>
+<ul>
+<li>Pagina’s die een tabel voor hun indeling gebruiken, worden als tekst gelezen, zodat Zoeken, <code>Enter</code> en koppen erin werken.</li>
+<li>Lijsten in Word die hun nummering opnieuw beginnen, nummeren elke keer hetzelfde, vanaf hun startwaarde.</li>
+<li>OpenDocument-tabelrijen binnen koprijen en rijgroepen worden niet langer weggelaten.</li>
+<li>Geneste lijsten in DTBook-boeken behouden hun niveaus.</li>
+<li>Beschadigde MOBI-bestanden crashen niet langer.</li>
+<li>Een manual page die doorverwijst naar een pagina die niet is geïnstalleerd, zegt welke pagina dat is.</li>
+<li>Tekstbestanden in een Centraal-Europese of andere nationale codetabel, en DOS-tekstbestanden, openen met de juiste tekens in plaats van symbolen in woorden.</li>
+<li>Een inhoudsopgave-item waarvan het anker in de titelregel valt, zoals na een initiaal, komt uit aan het begin van die regel, en de kop wordt gelezen zoals de regel geschreven staat.</li>
+<li>Markdown-export schrijft niet langer lege markeringen voor vet of cursief.</li>
+</ul>
+<h5 id="ios-en-android-2">iOS en Android</h5>
+<ul>
+<li>iOS: het voorlezen stopt niet langer na de eerste alinea op iOS 27.3.</li>
+<li>iOS: een gedownload boek dat je sluit, blijft gesloten.</li>
+<li>Android: links, afbeeldingen en tabellen worden niet langer verkeerd geplaatst na een emoji in dezelfde regel.</li>
+<li>Een geopend document uit Recente documenten verwijderen sluit het, zoals op Windows.</li>
+<li>iOS: VoiceOver biedt Verwijderen niet langer twee keer in Recente documenten aan, en Tekstgrootte en Alineapauze in Instellingen zijn elk één regelbaar besturingselement.</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>De Linux-build draait weer op Ubuntu 24.04 en andere systemen met dezelfde glibc.</li>
+<li>Een bestand dat naar een draaiend exemplaar wordt verzonden, opent meteen.</li>
+</ul>
+<h3 id="versie-11">Versie 1.1</h3>
+<h4 id="toegevoegd-1">Toegevoegd</h4>
+<h5 id="algemeen-2">Algemeen</h5>
 <ul>
 <li>Een Hongaarse vertaling en handleiding.</li>
 <li>Een document openen via een link, op elk platform. <code>F5</code> downloadt het opnieuw.</li>
@@ -491,7 +617,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Elk menu-item heeft in elke taal zijn eigen letter, die je in het menu kunt gebruiken om het item te activeren.</li>
 <li>Een onleesbaar ZIP-bestand wordt geopend als een lijst met de documenten erin.</li>
 </ul>
-<h5 id="nieuwe-indelingen">Nieuwe indelingen</h5>
+<h5 id="nieuwe-indelingen-1">Nieuwe indelingen</h5>
 <ul>
 <li>Word voor Windows 1 en 2, Word voor DOS, Word voor Mac 4 en 5, en de Unicode-edities van Word 6 en 95.</li>
 <li>PowerPoint 95.</li>
@@ -506,7 +632,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Herkende tekst volgt de opmaak van de pagina en wordt onthouden, dus een gescand document wordt met zijn tekst geopend.</li>
 <li>Bulk-OCR kan pagina’s met tekst opnieuw herkennen, leest meerdere pagina’s tegelijk en stopt wanneer je het document sluit.</li>
 </ul>
-<h5 id="audioboeken">Audioboeken</h5>
+<h5 id="audioboeken-1">Audioboeken</h5>
 <ul>
 <li>Overal snelheden tot 4x, die tussen sessies worden onthouden.</li>
 <li>Volumeregeling.</li>
@@ -529,7 +655,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sphinx-instructies in reStructuredText.</li>
 <li>Afbeeldingen zonder beschrijving worden getoond als [Afbeelding].</li>
 </ul>
-<h5 id="ios-en-android-1">iOS en Android</h5>
+<h5 id="ios-en-android-3">iOS en Android</h5>
 <ul>
 <li>Een optie Taal in Instellingen.</li>
 <li>Documentinformatie toont je voortgang, en het aantal bestanden en de totale tijdsduur van een audioboek.</li>
@@ -549,11 +675,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Een universele app, native op Intel en Apple silicon.</li>
 <li>pb is inbegrepen in de app.</li>
 </ul>
-<h5 id="pb">pb</h5>
+<h5 id="pb-1">pb</h5>
 <ul>
 <li>Converteren per pagina, van een hele map, van een lijst met bestanden (<code>--files-from</code>) of van een link.</li>
 </ul>
-<h4 id="gewijzigd">Gewijzigd</h4>
+<h4 id="gewijzigd-1">Gewijzigd</h4>
 <ul>
 <li>De menubalk is opnieuw ingedeeld in acht menu’s.</li>
 <li>De statusbalk zegt “Voortgang” in plaats van “Lezen”.</li>
@@ -563,8 +689,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MOBI-, Word- en HTML-conversie, Alles zoeken en zoeken in Alle documenten zijn sneller.</li>
 <li>Het uitvoerbare bestand voor Windows is 3 MB kleiner.</li>
 </ul>
-<h4 id="opgelost">Opgelost</h4>
-<h5 id="algemeen-1">Algemeen</h5>
+<h4 id="opgelost-1">Opgelost</h4>
+<h5 id="algemeen-3">Algemeen</h5>
 <ul>
 <li>Sneltoetsen met leestekens op toetsenbordindelingen waarvoor Shift nodig is; Toetsenbordsneltoetsen aanpassen markeert sneltoetsen die je indeling niet kan typen.</li>
 <li>De focus keert terug naar het document na <code>Win+D</code>.</li>
@@ -577,7 +703,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Linux-updates vinden hun downloads, en een AppImage wordt bijgewerkt als AppImage.</li>
 <li>De opmerkingsregel in Word- en OpenDocument-bestanden wordt vertaald.</li>
 </ul>
-<h5 id="documenten">Documenten</h5>
+<h5 id="documenten-1">Documenten</h5>
 <ul>
 <li>Windows Write-bestanden die als binair bestand werden geopend.</li>
 <li>PDF: herhaalde tekst bij pagina-einden in getagde PDF’s, tweede kolommen die eerst werden gelezen, verloren spaties en afbreekstreepjes aan regeleinden, tekst in Type 3-lettertypen en de punten die de regels in inhoudsopgaven opvullen.</li>
@@ -598,7 +724,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>De contextmenuopdracht van VoiceOver opent het contextmenu van Paperback.</li>
 <li>Menusneltoetsen overstemmen niet langer de melding van wat ze doen.</li>
 </ul>
-<h5 id="ios-en-android-2">iOS en Android</h5>
+<h5 id="ios-en-android-4">iOS en Android</h5>
 <ul>
 <li>iOS: starten wordt niet langer afgebroken terwijl grote boeken worden heropend.</li>
 <li>iOS: de app opent weer op het tabblad waarop je las, een tabblad sluiten leest het vorige boek niet langer voor, en Recente documenten behouden hun volgorde.</li>
@@ -610,8 +736,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="versie-10">Versie 1.0</h3>
 <p>1.0 is de eerste release op alle vijf de platforms: Windows, macOS, Linux, iOS en Android, met de iOS- en Android-apps in de App Store en op Google Play.</p>
-<h4 id="toegevoegd-1">Toegevoegd</h4>
-<h5 id="algemeen-2">Algemeen</h5>
+<h4 id="toegevoegd-2">Toegevoegd</h4>
+<h5 id="algemeen-4">Algemeen</h5>
 <ul>
 <li>Linux-ondersteuning, als AppImage of tar.gz, met desktopintegratie zodat documenten vanuit je bestandsbeheerder worden geopend.</li>
 <li>Markeer het begin van een selectie met <code>Alt+F9</code>, kopieer alles van daar tot waar je bent uitgekomen met <code>Alt+F10</code> en ga terug naar de markering met <code>Alt+Shift+F9</code>, om een lang stuk tekst te kopiëren zonder er met shift+pijltjes doorheen te hoeven gaan. Alle drie staan onder Extra &gt; Selecteren en kopiëren.</li>
@@ -619,7 +745,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Het venster Over toont nu de licentie van Paperback en alle vertalers.</li>
 <li>Een Oekraïense vertaling.</li>
 </ul>
-<h5 id="nieuwe-indelingen-1">Nieuwe indelingen</h5>
+<h5 id="nieuwe-indelingen-2">Nieuwe indelingen</h5>
 <ul>
 <li>Comicarchieven (<code>.cbz</code>).</li>
 <li>M4B-audioboeken, opgesplitst in hun hoofdstukken.</li>
@@ -644,7 +770,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>KF8-boeken (AZW3) ondersteunen nu sectienavigatie.</li>
 <li>EPUB-pagina’s die alleen uit een afbeelding bestaan, tonen daar nu een regel voor, zodat je erop kunt landen in plaats van er direct voorbij te gaan.</li>
 </ul>
-<h5 id="audioboeken-1">Audioboeken</h5>
+<h5 id="audioboeken-2">Audioboeken</h5>
 <ul>
 <li>Bediening van de afspeelsnelheid, van halve snelheid tot drie keer zo snel. Gebruik <code>Ctrl+Shift+.</code> en <code>Ctrl+Shift+,</code>, of het menu Extra.</li>
 <li>Bladwijzers en notities in boeken met alleen audio onthouden nu het exacte tijdstip waarop je ze hebt gezet.</li>
@@ -669,13 +795,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Koppen worden nu weergegeven in een grootte die past bij hun niveau, en afbeeldingen en tabellen staan los van de tekst eromheen.</li>
 </ul>
-<h5 id="pb-1">pb</h5>
+<h5 id="pb-2">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> toont elke indeling die pb kan lezen.</li>
 <li>pb meldt nu welk bestand het niet kon lezen, en waarom.</li>
 </ul>
-<h4 id="opgelost-1">Opgelost</h4>
-<h5 id="algemeen-3">Algemeen</h5>
+<h4 id="opgelost-2">Opgelost</h4>
+<h5 id="algemeen-5">Algemeen</h5>
 <ul>
 <li>Een boek dat bij het opstarten wordt heropend, is nu meteen te lezen, in plaats van stil te blijven tot het gesloten en opnieuw geopend werd.</li>
 <li>Een document waarvan het bestand ontbreekt, kan nu uit Alle documenten worden verwijderd, in plaats van in de lijst te blijven staan hoe vaak je ook bevestigt.</li>
@@ -701,7 +827,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>De inhoudsopgave, de elementenlijst en de bladwijzerlijst haperen of bevriezen niet meer bij boeken met duizenden items.</li>
 <li>Pijl omhoog en pijl omlaag onthouden hun kolom nu per document, in plaats van die mee te nemen wanneer je van tabblad wisselt.</li>
 </ul>
-<h5 id="audioboeken-2">Audioboeken</h5>
+<h5 id="audioboeken-3">Audioboeken</h5>
 <ul>
 <li>Voor het afspelen van audio wordt op macOS nu <code>Control+Spatie</code> gebruikt, omdat <code>Command+Spatie</code> van Spotlight is.</li>
 </ul>
@@ -739,7 +865,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Plattetekstbestanden die met de extensie <code>.rtf</code> zijn opgeslagen, worden nu als tekst geopend, in plaats van te mislukken met een foutmelding.</li>
 <li>RTF-opmaakcodes verschijnen niet langer als tekst.</li>
 </ul>
-<h4 id="ios-en-android-3">iOS en Android</h4>
+<h4 id="ios-en-android-5">iOS en Android</h4>
 <p>De iOS- en Android-apps openen elke indeling die de desktopversie ondersteunt, en bevatten:</p>
 <ul>
 <li>Voorlezen, met je eigen keuze van stem, snelheid en toonhoogte; een regelaar voor de spraaksnelheid direct op de leesbalk; en een optionele pauze tussen alinea’s.</li>
@@ -784,8 +910,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Het updatevenster is nu vertaald.</li>
 </ul>
 <h3 id="versie-090">Versie 0.9.0</h3>
-<h4 id="toegevoegd-2">Toegevoegd</h4>
-<h5 id="algemeen-4">Algemeen</h5>
+<h4 id="toegevoegd-3">Toegevoegd</h4>
+<h5 id="algemeen-6">Algemeen</h5>
 <ul>
 <li>Een terminalprogramma, pb genaamd, om snel elke door Paperback ondersteunde indeling om te zetten naar HTML, Markdown of platte tekst.</li>
 <li>Een optie om documenten opnieuw te laden die door andere programma’s op de schijf zijn gewijzigd.</li>
@@ -863,7 +989,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ondersteuning voor DAISY 2.0-boeken.</li>
 <li>Ondersteuning voor het afspelen van DAISY 2.02-audio.</li>
 </ul>
-<h5 id="audioboeken-3">Audioboeken</h5>
+<h5 id="audioboeken-4">Audioboeken</h5>
 <ul>
 <li>De mogelijkheid om audioboeken af te spelen, momenteel met ondersteuning voor zowel DAISY-audio (inclusief DAISY-audio + tekst) als ZIP’s met audiobestanden.</li>
 <li>Sneltoetsen en menu-items om de audio af te spelen/te pauzeren, vooruit en terug te spoelen en de spoelstap aan te passen.</li>
@@ -877,8 +1003,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>PowerPoint-documenten ondersteunen nu tabellen.</li>
 </ul>
-<h4 id="opgelost-2">Opgelost</h4>
-<h5 id="algemeen-5">Algemeen</h5>
+<h4 id="opgelost-3">Opgelost</h4>
+<h5 id="algemeen-7">Algemeen</h5>
 <ul>
 <li>Documenten in verouderde CJK-coderingen, zoals GBK, Big5 en Shift_JIS, worden nu correct weergegeven in plaats van als een brij mojibake.</li>
 <li>Opgelost dat ‘Laatst gesloten heropenen’ de meegeleverde handleiding probeerde te heropenen.</li>

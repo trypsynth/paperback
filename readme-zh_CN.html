@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - 版本 1.1</title>
+<title>Paperback - 版本 1.2</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---版本-11">Paperback - 版本 1.1</h1>
+<h1 id="paperback---版本-12">Paperback - 版本 1.2</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#简介">简介</a></li>
@@ -88,23 +88,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#更新日志">更新日志</a><ul>
-<li><a href="#版本-11">版本 1.1</a><ul>
+<li><a href="#版本-12">版本 1.2</a><ul>
 <li><a href="#新增">新增</a></li>
 <li><a href="#更改">更改</a></li>
 <li><a href="#修复">修复</a></li>
 </ul>
 </li>
-<li><a href="#版本-10">版本 1.0</a><ul>
+<li><a href="#版本-11">版本 1.1</a><ul>
 <li><a href="#新增-1">新增</a></li>
+<li><a href="#更改-1">更改</a></li>
 <li><a href="#修复-1">修复</a></li>
-<li><a href="#ios-和-android-3">iOS 和 Android</a></li>
+</ul>
+</li>
+<li><a href="#版本-10">版本 1.0</a><ul>
+<li><a href="#新增-2">新增</a></li>
+<li><a href="#修复-2">修复</a></li>
+<li><a href="#ios-和-android-5">iOS 和 Android</a></li>
 </ul>
 </li>
 <li><a href="#版本-092">版本 0.9.2</a></li>
 <li><a href="#版本-091">版本 0.9.1</a></li>
 <li><a href="#版本-090">版本 0.9.0</a><ul>
-<li><a href="#新增-2">新增</a></li>
-<li><a href="#修复-2">修复</a></li>
+<li><a href="#新增-3">新增</a></li>
+<li><a href="#修复-3">修复</a></li>
 </ul>
 </li>
 <li><a href="#版本-085">版本 0.8.5</a></li>
@@ -473,9 +479,129 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="更新日志">更新日志</h2>
-<h3 id="版本-11">版本 1.1</h3>
+<h3 id="版本-12">版本 1.2</h3>
 <h4 id="新增">新增</h4>
+<h5 id="扫描">扫描</h5>
+<ul>
+<li>“文件 &gt; 扫描文档”可通过系统自带的扫描支持（含网络扫描仪）从平板或输稿器扫描纸张，支持单面或双面。Paperback 会逐步语音提示，页面送达即用 OCR 读取，自动转正放倒或偏斜的页面，并把扫描结果打开为可阅读、搜索和导出的文档。</li>
+<li>“重新扫描”可替换效果不佳的页面，双面扫描可略过空白面，“扫描另存为”会把扫描及其文本保存在您指定的位置。因崩溃而中断的扫描会恢复到最后一个完整页面。</li>
+</ul>
+<h5 id="朗读">朗读</h5>
+<ul>
+<li>可朗读任何文档：Windows 上使用 OneCore 或 SAPI 5 语音，macOS 上使用系统自带语音。<code>Ctrl+Space</code> 开始／停止朗读，跳转键跳过段落，速度和音量键的用法与有声书相同。</li>
+<li>在设置的“音频”选项卡中选择语音、速率、音高和段落间暂停，可用示例按钮试听，还可为单本书单独指定语音。</li>
+<li>朗读从光标处开始，光标移动到哪里就从哪里重新开始，并随朗读把光标移到每个单词上。</li>
+<li>设置“音频”选项卡中的语音词典可改变单词的朗读方式：每条规则替换一个单词或一个模式，可设为仅匹配全字或使用正则表达式，并可单独开启／关闭。</li>
+</ul>
+<h5 id="盲文">盲文</h5>
+<ul>
+<li>Braille Ready Files（<code>.brf</code>）和 PEF 图书会按您在设置中选择的盲文编码反向转换为明文打开。</li>
+<li>eBraille 图书（<code>.ebrl</code>）在含明文时按明文打开，否则按其指定的盲文编码反向转换。</li>
+<li>NLS BARD 盲文图书可从 zip 或其 <code>.bopf</code> 打开，其所有卷合为一本，并使用包中指定的盲文编码。</li>
+<li>若要在盲文显示器上阅读盲文图书，设置“文档”选项卡中有一项可将其保留为盲文（Unicode 盲文），这样屏幕阅读器显示的是转录者的盲文，而不是把明文再转回盲文。<code>pb --keep-braille</code> 作用相同。</li>
+<li>可识别用其他国家盲文 ASCII 编写的盲文文件，如挪威语、丹麦语、法语、西班牙语、斯洛伐克语、捷克语或匈牙利语。</li>
+</ul>
+<h5 id="scribe-for-documents-1">Scribe for Documents</h5>
+<ul>
+<li>在 Windows 和 macOS 上，可从“服务 &gt; Scribe &gt; 转换文档”用 Pneuma Solutions 的 Scribe for Documents 转换文档，并在页面送达时就开始阅读。对当前文档进行的转换会显示在其标签页中。</li>
+<li>在设置的“Scribe”选项卡中登录 Scribe，那里也可查看剩余页数并设置账户的转换默认值。</li>
+<li>“服务 &gt; Scribe &gt; 我的文档”可重新打开此前的转换结果，或将它们移到回收站。</li>
+</ul>
+<h5 id="新格式">新格式</h5>
+<ul>
+<li>XPS 和 OpenXPS 文档。</li>
+<li>RAR 压缩包和 RAR 漫画（<code>.cbr</code>）。</li>
+<li>GNU Info 手册，可经 gzip 压缩或分卷，含菜单、交叉引用和索引。</li>
+<li>OS/2 帮助文件和图书（<code>.inf</code>、<code>.hlp</code>），含图片和链接。</li>
+<li>PalmDOC 图书。</li>
+<li><code>.shtml</code> 页面，以及未压缩、通过其 <code>.opf</code> 打开的 EPUB 图书。</li>
+<li>由 MP3 或 M4B 片段组成的 zip 会作为一本有声书打开。</li>
+<li>Qt 帮助文件（<code>.qch</code>），即 Qt Assistant 和 Qt Creator 读取的文档，如 Qt 和 CMake 自身的文档。</li>
+<li>QRead 图书（<code>.qrd</code>），即 QRead 为每本打开过的书保存的副本，首次打开时会从 QRead 上次离开的位置继续。</li>
+</ul>
+<h5 id="有声书">有声书</h5>
+<ul>
+<li>“转到时间”（<code>Ctrl+J</code>）可跳转到某个时间点，如 <code>1:23:45</code> 或 <code>+5:00</code>。</li>
+<li><code>=</code> 还会朗读您在全书中的进度和总时长；<code>Shift+=</code> 对章节做同样的事，对应音频菜单中的“朗读章节时间”。</li>
+<li>“转到百分比”从该位置开始播放，而不是从它所在章节的开头播放。</li>
+<li>耳机的播放、暂停和跳过按钮可控制图书，默认输出设备变更时播放会自动切换过去。</li>
+</ul>
 <h5 id="常规">常规</h5>
+<ul>
+<li>帮助菜单中的“报告问题”可发送问题报告；Paperback 意外关闭后，下次启动时会主动询问。</li>
+<li>在文本图书中按 <code>Shift+=</code> 会朗读本章已读进度和剩余字数。</li>
+<li>EPUB 和 HTML 图书中描述为空的图片，若尺寸足以构成正文内容（如扫描信件和插图），现在会显示出来。</li>
+<li>可以导航到链接和表格单元格内的公式。</li>
+<li>HTML 导出会保留块引用、图形、定义列表、旁注、换行、上标和下标。</li>
+<li>在 Windows 上，阅读时屏幕阅读器会对文档中的链接朗读“链接”，点击链接即可跟随，效果与按 <code>Enter</code> 相同。</li>
+<li>新增针对乱序 PDF 的页面布局设置，位于设置的“文档”选项卡，也可在“视图 &gt; 页面布局”中为单个文档指定：按列会根据文本位置查找分栏而不遵循文档顺序，并可使每行保持独立。它取代了原来保持每行独立的设置。<code>pb --layout</code> 作用相同。</li>
+</ul>
+<h5 id="ios-和-android-1">iOS 和 Android</h5>
+<ul>
+<li>“转到”新增有声书的时间模式，iPad 键盘上用 <code>Cmd+J</code>；播放界面会显示当前进度和全书时长。</li>
+<li>每本书会记住自己的导航单位。</li>
+<li>“更多选项”菜单中的“全部关闭”可关闭所有已打开的文档。</li>
+<li>书签和笔记来自阅读器顶栏的按钮：长按它，或使用屏幕阅读器操作，可添加笔记或打开书签列表。它们与桌面版保存的是同一批书签，因此会通过 <code>.paperback</code> 文件同步，桌面版的书签按键在键盘上同样可用。</li>
+<li>轻点朗读栏下方的进度可切换为本章进度：章节名、百分比和剩余字数；有声书则显示时间。</li>
+<li>针对乱序 PDF 的页面布局设置位于设置中，也可在“更多选项”菜单中为单个 PDF 或 XPS 文档指定。</li>
+<li>Android 在设置中新增语音词典，两个应用现在都按与桌面版完全相同的方式读取规则。iOS 上保存的规则会在首次打开时迁移过来。</li>
+</ul>
+<h5 id="pb">pb</h5>
+<ul>
+<li>pb 在多数文本格式上快了二到四倍，并可同时转换与处理器数量相同的文档数，或按 <code>--jobs</code> 指定的数量。</li>
+<li><code>--braille-table</code> 选择盲文图书的编码，<code>--list-braille-tables</code> 列出所有编码，<code>--version</code> 显示 pb 版本。</li>
+</ul>
+<h4 id="更改">更改</h4>
+<ul>
+<li>设置拆分为六个选项卡，每类设置一个。</li>
+<li>PDF、大型 CHM 参考资料和 MOBI 图书打开更快。</li>
+<li>Windows 安装程序询问的项更少了：Paperback 对它支持的每种格式都会出现在“打开方式”中，安装时只询问是否设为 EPUB 图书和 PDF 的默认应用。“开始”菜单快捷方式现在默认勾选。</li>
+<li>当 Paperback 已翻译成 Windows 显示语言时，安装程序会以该语言打开；否则会询问使用哪种语言。</li>
+</ul>
+<h4 id="修复">修复</h4>
+<h5 id="常规-1">常规</h5>
+<ul>
+<li>标点快捷键现在在所有键盘布局上都可用，按美式键盘上的键位匹配。</li>
+<li>修复了以下情况导致的卡死：带 <code>Shift</code> 和标点的快捷键打开设置、从命令行打开无法读取的文件，以及对话框打开期间收到 OCR 结果、来自另一个实例的文件或睡眠定时器通知。</li>
+<li>嵌套极深的 HTML 和 XML 文档不再崩溃。</li>
+<li>无法加载的配置会保留为 <code>.bad</code> 文件而不被覆盖，保存时也不会再写一半。</li>
+<li>“文件 &gt; 退出”会保存窗口大小和打开的标签页，并移除托盘图标。</li>
+<li>隐藏在托盘中的 Paperback 不再占用一个处理器核心，已关闭的对话框也不再留在内存中。</li>
+<li>在 Paperback 运行时打开多个文件，现在会全部打开。</li>
+<li>文档在不先关闭对话框的情况下打开时，也会朗读其标题。</li>
+<li>目录条目会连同标题一起朗读章节编号。</li>
+<li>在 macOS 和 Linux 上，过长而无法一次加载的文档不再会跑到末尾并把那里保存为阅读位置。</li>
+<li>在 macOS 上，默认输出设备变更时（如拔下耳机）播放会切换过去，而不是一直静音到 Paperback 重启。</li>
+<li>在 macOS 上，VoiceOver 会在每个设置组内朗读该组的控件，按标签命名数字字段（如“阅读速度”），并且不再把下拉框名称读两遍。</li>
+</ul>
+<h5 id="文档">文档</h5>
+<ul>
+<li>用表格排版的页面会作为文本读取，因此查找、<code>Enter</code> 和标题在其中都能正常工作。</li>
+<li>重新开始编号的 Word 列表现在每次都从重新编号的值开始，结果一致。</li>
+<li>不再丢弃 OpenDocument 中位于表头行和行组内的表格行。</li>
+<li>DTBook 图书中的嵌套列表会保留其层级。</li>
+<li>损坏的 MOBI 文件不再导致崩溃。</li>
+<li>man 手册页若重定向到未安装的页面，现在会说明是哪个页面。</li>
+<li>使用中欧或其他国家代码页的文本文件，以及 DOS 文本文件，现在会正确显示字符，而不是词内出现符号。</li>
+<li>目录条目的锚点若落在其标题行内部（如首字下沉之后），现在会定位到该行开头，标题也按该行原样朗读。</li>
+<li>Markdown 导出不再写入空的粗体或斜体标记。</li>
+</ul>
+<h5 id="ios-和-android-2">iOS 和 Android</h5>
+<ul>
+<li>iOS：在 iOS 27.3 上朗读不再在第一个段落后停止。</li>
+<li>iOS：关闭已下载的图书后，它会保持关闭状态。</li>
+<li>Android：同一行出现表情符号后，链接、图片和表格不再错位。</li>
+<li>从“最近文档”中移除已打开的文档会同时关闭它，与 Windows 上一致。</li>
+<li>iOS：VoiceOver 在“最近文档”中不再把“移除”提供两次；设置中的“文本大小”和“段落暂停”各自改用一个可调节控件。</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>Linux 版本重新可在 Ubuntu 24.04 及使用相同 glibc 的其他系统上运行。</li>
+<li>发送到正在运行的实例的文件会立即打开。</li>
+</ul>
+<h3 id="版本-11">版本 1.1</h3>
+<h4 id="新增-1">新增</h4>
+<h5 id="常规-2">常规</h5>
 <ul>
 <li>匈牙利语翻译和用户手册。</li>
 <li>在所有平台上都支持从链接打开文档。按 <code>F5</code> 可重新下载。</li>
@@ -491,7 +617,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>每种语言下，每个菜单项都拥有各自的访问键。</li>
 <li>无法读取的 zip 会打开为其中文档的列表。</li>
 </ul>
-<h5 id="新格式">新格式</h5>
+<h5 id="新格式-1">新格式</h5>
 <ul>
 <li>Word for Windows 1 和 2、Word for DOS、Word for Mac 4 和 5，以及 Word 6 和 95 的 Unicode 版本。</li>
 <li>PowerPoint 95。</li>
@@ -506,7 +632,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>识别出的文本会遵循页面布局并被记住，因此扫描文档再次打开时会带有其文本。</li>
 <li>批量 OCR 可重新处理已有文本的页面、同时读取多页，并在您关闭文档时停止。</li>
 </ul>
-<h5 id="有声书">有声书</h5>
+<h5 id="有声书-1">有声书</h5>
 <ul>
 <li>各处最高支持 4 倍速，并在不同会话间保持记忆。</li>
 <li>音量控制。</li>
@@ -529,7 +655,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>reStructuredText 中的 Sphinx 指令。</li>
 <li>没有描述的图片显示为 [图片]。</li>
 </ul>
-<h5 id="ios-和-android-1">iOS 和 Android</h5>
+<h5 id="ios-和-android-3">iOS 和 Android</h5>
 <ul>
 <li>设置中的语言行。</li>
 <li>文档信息显示您的阅读进度，以及有声书的文件数量和播放时长。</li>
@@ -549,11 +675,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>通用应用，在 Intel 和 Apple 芯片上均为原生运行。</li>
 <li>应用内含 pb。</li>
 </ul>
-<h5 id="pb">pb</h5>
+<h5 id="pb-1">pb</h5>
 <ul>
 <li>可按页、整个文件夹、文件列表（<code>--files-from</code>）或链接进行转换。</li>
 </ul>
-<h4 id="更改">更改</h4>
+<h4 id="更改-1">更改</h4>
 <ul>
 <li>菜单栏重组为八个菜单。</li>
 <li>状态栏显示“进度”，而非“阅读”。</li>
@@ -563,8 +689,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MOBI、Word 和 HTML 转换、“查找全部”以及“所有文档”搜索都更快。</li>
 <li>Windows 可执行文件减小了 3 MB。</li>
 </ul>
-<h4 id="修复">修复</h4>
-<h5 id="常规-1">常规</h5>
+<h4 id="修复-1">修复</h4>
+<h5 id="常规-3">常规</h5>
 <ul>
 <li>需要 Shift 才能输入标点符号的键盘布局上的标点快捷键；“自定义快捷键”会标记出您的布局无法输入的按键。</li>
 <li>按 <code>Win+D</code> 后焦点会返回文档。</li>
@@ -577,7 +703,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Linux 更新能找到其下载内容，且 AppImage 会以 AppImage 方式更新。</li>
 <li>Word 和 OpenDocument 文件中的批注行已可翻译。</li>
 </ul>
-<h5 id="文档">文档</h5>
+<h5 id="文档-1">文档</h5>
 <ul>
 <li>以二进制打开的 Windows Write 文件。</li>
 <li>PDF：带标签 PDF 中在分页处重复的文本、第二列被优先读取、丢失的空格和行末连字符、Type 3 字体中的文本，以及目录的省略号引导线。</li>
@@ -598,7 +724,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>VoiceOver 的上下文菜单命令会打开 Paperback 自己的菜单。</li>
 <li>菜单快捷键不再覆盖其执行结果的朗读。</li>
 </ul>
-<h5 id="ios-和-android-2">iOS 和 Android</h5>
+<h5 id="ios-和-android-4">iOS 和 Android</h5>
 <ul>
 <li>iOS：恢复大型图书时启动不再被终止。</li>
 <li>iOS：会在您正在阅读的标签页上重新打开，关闭标签页不再朗读上一本书，且“最近文档”会保持其顺序。</li>
@@ -610,8 +736,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="版本-10">版本 1.0</h3>
 <p>1.0 是首个在全部五个平台——Windows、macOS、Linux、iOS 和 Android——上发布的版本，其中 iOS 和 Android 应用已在 App Store 和 Google Play 上架。</p>
-<h4 id="新增-1">新增</h4>
-<h5 id="常规-2">常规</h5>
+<h4 id="新增-2">新增</h4>
+<h5 id="常规-4">常规</h5>
 <ul>
 <li>Linux 支持，以 AppImage 或 tar.gz 形式提供，并具有桌面集成，因此文档可以从文件管理器中打开。</li>
 <li>使用 <code>Alt+F9</code> 标记选区起点，使用 <code>Alt+F10</code> 将从那里到您到达位置的所有内容复制，使用 <code>Alt+Shift+F9</code> 跳回标记处，从而无需用 Shift+方向键选取即可复制长段文本。这三项都在“工具 &gt; 选择并复制”下。</li>
@@ -619,7 +745,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>关于对话框现在显示 Paperback 的许可证和所有翻译者。</li>
 <li>乌克兰语翻译。</li>
 </ul>
-<h5 id="新格式-1">新格式</h5>
+<h5 id="新格式-2">新格式</h5>
 <ul>
 <li>漫画压缩包（<code>.cbz</code>）。</li>
 <li>M4B 有声书，按章节分割。</li>
@@ -644,7 +770,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>KF8（AZW3）图书现在支持章节导航。</li>
 <li>仅包含图片的 EPUB 页面现在会为其显示一行，因此您可以定位到它们，而不是直接跳过。</li>
 </ul>
-<h5 id="有声书-1">有声书</h5>
+<h5 id="有声书-2">有声书</h5>
 <ul>
 <li>播放速度控制，从半速到三倍速。使用 <code>Ctrl+Shift+.</code> 和 <code>Ctrl+Shift+,</code>，或工具菜单。</li>
 <li>纯音频图书中的书签和笔记现在会记住您设置它们的确切时间。</li>
@@ -669,13 +795,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>标题现在按其级别以相应大小绘制，图片和表格与周围文本分开。</li>
 </ul>
-<h5 id="pb-1">pb</h5>
+<h5 id="pb-2">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> 列出 pb 可以读取的所有格式。</li>
 <li>pb 现在会说明它无法读取哪个文件以及原因。</li>
 </ul>
-<h4 id="修复-1">修复</h4>
-<h5 id="常规-3">常规</h5>
+<h4 id="修复-2">修复</h4>
+<h5 id="常规-5">常规</h5>
 <ul>
 <li>启动时重新打开的图书现在会立即朗读，而不是保持沉默直到关闭并再次打开。</li>
 <li>文件已丢失的文档现在可以从“所有文档”中移除，而不是无论您确认多少次都留在列表中。</li>
@@ -701,7 +827,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>目录、元素列表和书签列表在有数千个条目的书籍上不再卡顿或冻结。</li>
 <li>上箭头和下箭头现在会按文档记住其列位置，而不是在切换选项卡时延续。</li>
 </ul>
-<h5 id="有声书-2">有声书</h5>
+<h5 id="有声书-3">有声书</h5>
 <ul>
 <li>音频播放在 macOS 上现在使用 <code>Control+Space</code>，因为 <code>Command+Space</code> 属于 Spotlight。</li>
 </ul>
@@ -739,7 +865,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>以 <code>.rtf</code> 扩展名保存的纯文本文件现在作为文本打开，而不是因错误而失败。</li>
 <li>RTF 控制字不再显示为文本。</li>
 </ul>
-<h4 id="ios-和-android-3">iOS 和 Android</h4>
+<h4 id="ios-和-android-5">iOS 和 Android</h4>
 <p>iOS 和 Android 应用可打开桌面版支持的所有格式，并包括：</p>
 <ul>
 <li>朗读，可选择语音、速率和音高，阅读栏上直接有语音速率控制，以及可选的段落间暂停。</li>
@@ -784,8 +910,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>更新对话框现已翻译。</li>
 </ul>
 <h3 id="版本-090">版本 0.9.0</h3>
-<h4 id="新增-2">新增</h4>
-<h5 id="常规-4">常规</h5>
+<h4 id="新增-3">新增</h4>
+<h5 id="常规-6">常规</h5>
 <ul>
 <li>一个名为 pb 的命令行工具，可快速将 Paperback 支持的任何格式转换为 HTML、Markdown 或纯文本。</li>
 <li>一个选项，用于重新加载已被其他程序在磁盘上修改的文档。</li>
@@ -863,7 +989,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>支持 DAISY 2.0 图书。</li>
 <li>支持 DAISY 2.02 音频播放。</li>
 </ul>
-<h5 id="有声书-3">有声书</h5>
+<h5 id="有声书-4">有声书</h5>
 <ul>
 <li>能够播放有声书，目前支持 DAISY 音频（包括 DAISY 音频+文本）和音频文件压缩包。</li>
 <li>用于播放/暂停朗读、前后跳转以及调整跳转步长的键盘快捷键和菜单项。</li>
@@ -877,8 +1003,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>PowerPoint 文档现在支持表格。</li>
 </ul>
-<h4 id="修复-2">修复</h4>
-<h5 id="常规-5">常规</h5>
+<h4 id="修复-3">修复</h4>
+<h5 id="常规-7">常规</h5>
 <ul>
 <li>使用旧版 CJK 编码（如 GBK、Big5 和 Shift_JIS）的文档现在可以正确渲染，而不会显示为一堆乱码。</li>
 <li>“重新打开上次关闭的文档”试图重新打开捆绑的 readme。</li>

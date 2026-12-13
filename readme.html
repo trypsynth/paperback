@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - version 1.1</title>
+<title>Paperback - version 1.2</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---version-11">Paperback - version 1.1</h1>
+<h1 id="paperback---version-12">Paperback - version 1.2</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#introduction">Introduction</a></li>
@@ -88,23 +88,29 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#changelog">Changelog</a><ul>
-<li><a href="#version-11">Version 1.1</a><ul>
+<li><a href="#version-12">Version 1.2</a><ul>
 <li><a href="#added">Added</a></li>
 <li><a href="#changed">Changed</a></li>
 <li><a href="#fixed">Fixed</a></li>
 </ul>
 </li>
-<li><a href="#version-10">Version 1.0</a><ul>
+<li><a href="#version-11">Version 1.1</a><ul>
 <li><a href="#added-1">Added</a></li>
+<li><a href="#changed-1">Changed</a></li>
 <li><a href="#fixed-1">Fixed</a></li>
-<li><a href="#ios-and-android-3">iOS and Android</a></li>
+</ul>
+</li>
+<li><a href="#version-10">Version 1.0</a><ul>
+<li><a href="#added-2">Added</a></li>
+<li><a href="#fixed-2">Fixed</a></li>
+<li><a href="#ios-and-android-5">iOS and Android</a></li>
 </ul>
 </li>
 <li><a href="#version-092">Version 0.9.2</a></li>
 <li><a href="#version-091">Version 0.9.1</a></li>
 <li><a href="#version-090">Version 0.9.0</a><ul>
-<li><a href="#added-2">Added</a></li>
-<li><a href="#fixed-2">Fixed</a></li>
+<li><a href="#added-3">Added</a></li>
+<li><a href="#fixed-3">Fixed</a></li>
 </ul>
 </li>
 <li><a href="#version-085">Version 0.8.5</a></li>
@@ -473,9 +479,129 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
-<h3 id="version-11">Version 1.1</h3>
+<h3 id="version-12">Version 1.2</h3>
 <h4 id="added">Added</h4>
+<h5 id="scanning">Scanning</h5>
+<ul>
+<li>File &gt; Scan Document scans paper from a flatbed or document feeder scanner, one side or both, through the system’s own scanning support, network scanners included. Paperback says each step out loud, reads every page with OCR as it arrives, turns pages that went in upside down or sideways, and opens the scan as a document you can read, search, and export.</li>
+<li>Rescan replaces a page that came out badly, blank sides can be left out of two-sided scans, and Save Scan As keeps the scan, with its text, where you choose. A scan cut short by a crash is recovered up to its last complete page.</li>
+</ul>
+<h5 id="read-aloud">Read Aloud</h5>
+<ul>
+<li>Read any document aloud, with OneCore or SAPI 5 voices on Windows and the system’s own voices on macOS. <code>Ctrl+Space</code> starts and stops reading, the seek keys skip paragraphs, and the speed and volume keys work as they do for audio books.</li>
+<li>Choose the voice, rate, pitch, and pause between paragraphs in the Audio tab of Settings, try them with a sample button, and give one book its own voice.</li>
+<li>Reading starts at the caret, starts again wherever you move it, and moves the caret to each word as it’s spoken.</li>
+<li>A speech dictionary, from the Audio tab of Settings, changes how words are read aloud: each rule replaces a word or a pattern, can match whole words only or be a regular expression, and can be turned on and off.</li>
+</ul>
+<h5 id="braille">Braille</h5>
+<ul>
+<li>Braille Ready Files (<code>.brf</code>) and PEF books open back-translated to print, in the braille code you choose in Settings.</li>
+<li>eBraille books (<code>.ebrl</code>) open in print when they carry it, and are otherwise back-translated with the braille code they name.</li>
+<li>NLS BARD braille books, from the zip or its <code>.bopf</code>, open as one book of all their volumes, in the braille code their package names.</li>
+<li>To read braille books on a braille display, a setting in the Documents tab of Settings keeps them in braille, as Unicode braille, so the screen reader shows the transcriber’s braille instead of translating print back into braille. <code>pb --keep-braille</code> does the same.</li>
+<li>Braille files written in another country’s braille ASCII, such as Norwegian, Danish, French, Spanish, Slovak, Czech, or Hungarian, are recognized.</li>
+</ul>
+<h5 id="scribe-for-documents-1">Scribe for Documents</h5>
+<ul>
+<li>Convert documents with Pneuma Solutions’ Scribe for Documents, on Windows and macOS, from Services &gt; Scribe &gt; Convert Document, and start reading while the pages arrive. A conversion of the open document appears in its tab.</li>
+<li>Sign in to Scribe on the Scribe tab of Settings, where you can also see the pages you have left and set your account’s conversion defaults.</li>
+<li>Services &gt; Scribe &gt; My Documents opens your earlier conversions again, or moves them to the trash.</li>
+</ul>
+<h5 id="new-formats">New Formats</h5>
+<ul>
+<li>XPS and OpenXPS documents.</li>
+<li>RAR archives and RAR comics (<code>.cbr</code>).</li>
+<li>GNU Info manuals, gzipped or split, with their menus, cross-references, and index.</li>
+<li>OS/2 help files and books (<code>.inf</code>, <code>.hlp</code>), with their pictures and links.</li>
+<li>PalmDOC books.</li>
+<li><code>.shtml</code> pages, and EPUB books that aren’t zipped, opened by their <code>.opf</code>.</li>
+<li>A zip of MP3 or M4B parts opens as one audio book.</li>
+<li>Qt help files (<code>.qch</code>), the documentation Qt Assistant and Qt Creator read, such as Qt’s and CMake’s own.</li>
+<li>QRead books (<code>.qrd</code>), the copies QRead saved of each book it opened, which open where QRead left off the first time.</li>
+</ul>
+<h5 id="audio-books">Audio Books</h5>
+<ul>
+<li>Go to Time (<code>Ctrl+J</code>) jumps to a time, such as <code>1:23:45</code> or <code>+5:00</code>.</li>
+<li><code>=</code> also says how far into the book you are and how long it runs, and <code>Shift+=</code> says the same for the chapter, also in the Audio menu as Announce Chapter Time.</li>
+<li>Go to Percent plays from that point, not the start of the chapter it falls in.</li>
+<li>A headset’s play, pause, and skip buttons control the book, and playback moves to a new default output device when it changes.</li>
+</ul>
 <h5 id="general">General</h5>
+<ul>
+<li>Report a Problem, in the Help menu, sends a report of what went wrong, and is offered at the next start after Paperback closes unexpectedly.</li>
+<li><code>Shift+=</code> in a text book says how far through the chapter you are and how many words are left.</li>
+<li>Pictures with an empty description in EPUB and HTML books show when they’re big enough to be content, such as scanned letters and figures.</li>
+<li>Formulas inside links and table cells can be navigated to.</li>
+<li>HTML export keeps block quotes, figures, definition lists, asides, line breaks, superscripts, and subscripts.</li>
+<li>On Windows, screen readers say “link” on the links in a document as you read, and clicking a link follows it, as <code>Enter</code> does.</li>
+<li>A page layout setting for PDFs read out of order, in the Documents tab of Settings and for one document in View &gt; Page Layout: by columns finds the columns from where the text sits instead of following the document, and can keep every line apart. It replaces the setting that kept lines apart. <code>pb --layout</code> does the same.</li>
+</ul>
+<h5 id="ios-and-android-1">iOS and Android</h5>
+<ul>
+<li>Go To has a Time mode for audio books, with <code>Cmd+J</code> on an iPad keyboard, and the playing screen shows how far in you are and how long the book runs.</li>
+<li>Each book remembers its navigation unit.</li>
+<li>Close All, in the More options menu, closes every open document.</li>
+<li>Bookmarks and notes, from a button in the reader’s top bar: hold it, or use the screen reader’s actions, to add a note or open the Bookmarks list. They are the same bookmarks the desktop keeps, so they travel in <code>.paperback</code> files, and the desktop’s bookmark keys work with a keyboard.</li>
+<li>Tapping the progress under the read-aloud bar switches it to the chapter’s: its name, percentage, and words left, or its times in an audio book.</li>
+<li>The page layout setting for PDFs read out of order is in Settings, and in the More options menu for one PDF or XPS document.</li>
+<li>Android has a speech dictionary, in Settings, and both apps now read their rules exactly as the desktop does. Rules saved on iOS move over the first time it opens.</li>
+</ul>
+<h5 id="pb">pb</h5>
+<ul>
+<li>pb is two to four times faster on most text formats, and converts as many documents at once as there are processors, or as many as <code>--jobs</code> says.</li>
+<li><code>--braille-table</code> chooses a braille book’s code, <code>--list-braille-tables</code> lists the codes, and <code>--version</code> says which pb it is.</li>
+</ul>
+<h4 id="changed">Changed</h4>
+<ul>
+<li>Settings is split into six tabs, one for each kind of setting.</li>
+<li>PDFs, big CHM references, and MOBI books open faster.</li>
+<li>The Windows installer asks about less: Paperback shows in Open with for every format it reads, and setup only offers to make it the default app for EPUB books and PDFs. The Start Menu shortcut is now on by default.</li>
+<li>The Windows installer opens in your Windows display language when Paperback is translated into it, and asks which language to use when it isn’t.</li>
+</ul>
+<h4 id="fixed">Fixed</h4>
+<h5 id="general-1">General</h5>
+<ul>
+<li>Punctuation shortcuts work on every keyboard layout, matched by the key’s place on a US keyboard.</li>
+<li>Paperback no longer hangs when a shortcut with <code>Shift</code> and punctuation opens Settings, when a file it can’t read is opened from the command line, or when OCR results, a file from another copy, or the sleep timer arrive while a dialog is open.</li>
+<li>Very deeply nested HTML and XML documents no longer crash.</li>
+<li>A configuration that won’t load is kept as a <code>.bad</code> file instead of being overwritten, and saving can no longer leave it half written.</li>
+<li>File &gt; Exit saves the window’s size and open tab, and removes the tray icon.</li>
+<li>Paperback hidden in the tray no longer keeps a processor core busy, and closed dialogs no longer stay in memory.</li>
+<li>Opening several files while Paperback is running opens all of them.</li>
+<li>The document’s title is announced when it opens without a dialog closing first.</li>
+<li>A contents entry’s chapter number is announced with its title.</li>
+<li>On macOS and Linux, a document too long to load at once no longer runs ahead to its end and saves that as the reading position.</li>
+<li>On macOS, playback moves to the new default output device, such as when headphones are unplugged, instead of going silent until Paperback restarts.</li>
+<li>On macOS, VoiceOver reads each Settings group’s controls inside the group, names number fields such as Reading speed after their labels, and no longer reads a dropdown’s name twice.</li>
+</ul>
+<h5 id="documents">Documents</h5>
+<ul>
+<li>Pages that use a table for their layout read as text, so Find, <code>Enter</code>, and headings work in them.</li>
+<li>Word lists that restart their numbering number the same every time, from their restart value.</li>
+<li>OpenDocument table rows inside header rows and row groups are no longer dropped.</li>
+<li>Nested lists in DTBook books keep their levels.</li>
+<li>Damaged MOBI files no longer crash.</li>
+<li>A man page that redirects to one that isn’t installed says which page.</li>
+<li>Text files in a Central European or other national code page, and DOS text files, open with the right characters instead of symbols inside words.</li>
+<li>A contents entry whose anchor falls inside its title line, as after a drop cap, lands at the start of that line, and its heading reads as the line is written.</li>
+<li>Markdown export no longer writes empty bold or italic markers.</li>
+</ul>
+<h5 id="ios-and-android-2">iOS and Android</h5>
+<ul>
+<li>iOS: reading aloud no longer stops after the first paragraph on iOS 27.3.</li>
+<li>iOS: closing a downloaded book keeps it closed.</li>
+<li>Android: links, pictures, and tables are no longer placed wrongly after an emoji in the same line.</li>
+<li>Removing an open document from Recent Documents closes it, as on Windows.</li>
+<li>iOS: VoiceOver no longer offers Remove twice in Recent Documents, and Text Size and Paragraph Pause in Settings are each one adjustable control.</li>
+</ul>
+<h5 id="linux">Linux</h5>
+<ul>
+<li>The Linux build runs on Ubuntu 24.04, and other systems with its glibc, again.</li>
+<li>A file sent to a running copy opens at once.</li>
+</ul>
+<h3 id="version-11">Version 1.1</h3>
+<h4 id="added-1">Added</h4>
+<h5 id="general-2">General</h5>
 <ul>
 <li>A Hungarian translation and user guide.</li>
 <li>Open a document from a link, on every platform. <code>F5</code> downloads it again.</li>
@@ -491,7 +617,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Every menu item has its own access key in every language.</li>
 <li>An unreadable zip opens as a list of the documents inside.</li>
 </ul>
-<h5 id="new-formats">New Formats</h5>
+<h5 id="new-formats-1">New Formats</h5>
 <ul>
 <li>Word for Windows 1 and 2, Word for DOS, Word for Mac 4 and 5, and the Unicode editions of Word 6 and 95.</li>
 <li>PowerPoint 95.</li>
@@ -506,7 +632,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Recognized text follows the page’s layout, and is remembered, so a scanned document opens with its text.</li>
 <li>Batch OCR can redo pages that have text, reads several pages at once, and stops when you close the document.</li>
 </ul>
-<h5 id="audio-books">Audio Books</h5>
+<h5 id="audio-books-1">Audio Books</h5>
 <ul>
 <li>Speeds up to 4x everywhere, remembered across sessions.</li>
 <li>Volume controls.</li>
@@ -529,7 +655,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sphinx directives in reStructuredText.</li>
 <li>Pictures with no description show as [Image].</li>
 </ul>
-<h5 id="ios-and-android-1">iOS and Android</h5>
+<h5 id="ios-and-android-3">iOS and Android</h5>
 <ul>
 <li>A Language row in Settings.</li>
 <li>Document Info shows your progress, and an audio book’s file count and running time.</li>
@@ -549,11 +675,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A universal app, native on Intel and Apple silicon.</li>
 <li>pb is included in the app.</li>
 </ul>
-<h5 id="pb">pb</h5>
+<h5 id="pb-1">pb</h5>
 <ul>
 <li>Convert by page, a whole folder, a list of files (<code>--files-from</code>), or a link.</li>
 </ul>
-<h4 id="changed">Changed</h4>
+<h4 id="changed-1">Changed</h4>
 <ul>
 <li>The menu bar is reorganized into eight menus.</li>
 <li>The status bar says “Progress” instead of “Reading”.</li>
@@ -563,8 +689,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MOBI, Word, and HTML conversion, Find All, and All Documents search are faster.</li>
 <li>The Windows executable is 3 MB smaller.</li>
 </ul>
-<h4 id="fixed">Fixed</h4>
-<h5 id="general-1">General</h5>
+<h4 id="fixed-1">Fixed</h4>
+<h5 id="general-3">General</h5>
 <ul>
 <li>Punctuation shortcuts on keyboard layouts that need Shift for them; Keyboard Shortcuts flags any your layout can’t type.</li>
 <li>Focus returns to the document after <code>Win+D</code>.</li>
@@ -577,7 +703,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Linux updates find their downloads, and an AppImage updates as an AppImage.</li>
 <li>The comment line in Word and OpenDocument files is translated.</li>
 </ul>
-<h5 id="documents">Documents</h5>
+<h5 id="documents-1">Documents</h5>
 <ul>
 <li>Windows Write files that opened as binary.</li>
 <li>PDF: text repeated at page breaks in tagged PDFs, second columns read first, lost spaces and line-end hyphens, text in Type 3 fonts, and contents dot leaders.</li>
@@ -598,7 +724,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>VoiceOver’s context menu command opens Paperback’s own.</li>
 <li>Menu shortcuts are no longer announced over what they do.</li>
 </ul>
-<h5 id="ios-and-android-2">iOS and Android</h5>
+<h5 id="ios-and-android-4">iOS and Android</h5>
 <ul>
 <li>iOS: launch no longer killed while restoring large books.</li>
 <li>iOS: reopens on the tab you were reading, closing a tab no longer reads the previous book, and Recent Documents keep their order.</li>
@@ -610,8 +736,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="version-10">Version 1.0</h3>
 <p>1.0 is the first release on all five platforms: Windows, macOS, Linux, iOS, and Android, with the iOS and Android apps in the App Store and Google Play.</p>
-<h4 id="added-1">Added</h4>
-<h5 id="general-2">General</h5>
+<h4 id="added-2">Added</h4>
+<h5 id="general-4">General</h5>
 <ul>
 <li>Linux support, as an AppImage or a tar.gz, with desktop integration so documents open from your file manager.</li>
 <li>Mark the beginning of a selection with <code>Alt+F9</code>, copy everything from there to wherever you have got to with <code>Alt+F10</code>, and go back to the mark with <code>Alt+Shift+F9</code>, for copying a long span of text without shift-arrowing through it. All three are under Tools &gt; Select and copy.</li>
@@ -619,7 +745,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The About box now shows Paperback’s license and every translator.</li>
 <li>A Ukrainian translation.</li>
 </ul>
-<h5 id="new-formats-1">New Formats</h5>
+<h5 id="new-formats-2">New Formats</h5>
 <ul>
 <li>Comic book archives (<code>.cbz</code>).</li>
 <li>M4B audiobooks, split into their chapters.</li>
@@ -644,7 +770,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>KF8 (AZW3) books now support section navigation.</li>
 <li>EPUB pages that are only a picture now show a line for it, so you can land on them instead of skipping straight past.</li>
 </ul>
-<h5 id="audio-books-1">Audio Books</h5>
+<h5 id="audio-books-2">Audio Books</h5>
 <ul>
 <li>Playback speed controls, from half speed to three times as fast. Use <code>Ctrl+Shift+.</code> and <code>Ctrl+Shift+,</code>, or the Tools menu.</li>
 <li>Bookmarks and notes in audio-only books now remember the exact time you set them at.</li>
@@ -669,13 +795,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Headings are now drawn at a size that matches their level, and images and tables are set apart from the text around them.</li>
 </ul>
-<h5 id="pb-1">pb</h5>
+<h5 id="pb-2">pb</h5>
 <ul>
 <li><code>pb --list-formats</code> lists every format pb can read.</li>
 <li>pb now says which file it could not read, and why.</li>
 </ul>
-<h4 id="fixed-1">Fixed</h4>
-<h5 id="general-3">General</h5>
+<h4 id="fixed-2">Fixed</h4>
+<h5 id="general-5">General</h5>
 <ul>
 <li>A book reopened at startup now reads straight away, rather than staying silent until it was closed and opened again.</li>
 <li>A document whose file has gone missing can now be removed from All Documents, instead of staying in the list however often you confirm.</li>
@@ -701,7 +827,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The table of contents, the elements list, and the bookmarks list no longer lag or freeze on books with thousands of entries.</li>
 <li>Up and Down arrow now remember their column per document, instead of carrying it over when you switch tabs.</li>
 </ul>
-<h5 id="audio-books-2">Audio Books</h5>
+<h5 id="audio-books-3">Audio Books</h5>
 <ul>
 <li>Audio playback now uses <code>Control+Space</code> on macOS, since <code>Command+Space</code> belongs to Spotlight.</li>
 </ul>
@@ -739,7 +865,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Plain text files saved with an <code>.rtf</code> extension now open as text, rather than failing with an error.</li>
 <li>RTF control words no longer show up as text.</li>
 </ul>
-<h4 id="ios-and-android-3">iOS and Android</h4>
+<h4 id="ios-and-android-5">iOS and Android</h4>
 <p>The iOS and Android apps open every format the desktop does, and include:</p>
 <ul>
 <li>Read aloud, with your choice of voice, rate, and pitch; a speech rate control right on the reading bar; and an optional pause between paragraphs.</li>
@@ -784,8 +910,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The update dialog is now translated.</li>
 </ul>
 <h3 id="version-090">Version 0.9.0</h3>
-<h4 id="added-2">Added</h4>
-<h5 id="general-4">General</h5>
+<h4 id="added-3">Added</h4>
+<h5 id="general-6">General</h5>
 <ul>
 <li>A CLI tool, called pb, to quickly convert any of Paperback’s supported formats to HTML, Markdown, or plain text.</li>
 <li>An option to reload documents that have been modified by other programs on disk.</li>
@@ -863,7 +989,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Support for DAISY 2.0 books.</li>
 <li>Support for DAISY 2.02 audio playback.</li>
 </ul>
-<h5 id="audio-books-3">Audio Books</h5>
+<h5 id="audio-books-4">Audio Books</h5>
 <ul>
 <li>The ability to play audio books, currently supporting both DAISY audio (including DAISY audio + text) and zips of audio files.</li>
 <li>Keyboard shortcuts and menu items to play/pause narration, seek forward and backward, and adjust the seek amount.</li>
@@ -877,8 +1003,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>PowerPoint documents now support tables.</li>
 </ul>
-<h4 id="fixed-2">Fixed</h4>
-<h5 id="general-5">General</h5>
+<h4 id="fixed-3">Fixed</h4>
+<h5 id="general-7">General</h5>
 <ul>
 <li>Documents encoded in legacy CJK encodings, such as GBK, Big5, and Shift_JIS, will now render properly instead of as a bunch of mojibake.</li>
 <li>“Reopen last closed” attempting to reopen the bundled readme.</li>
