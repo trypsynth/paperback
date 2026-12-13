@@ -60,6 +60,9 @@ const QRD_MIME_INFO: &str = r#"<?xml version="1.0" encoding="UTF-8"?>
 </mime-info>
 "#;
 
+/// The other formats nothing on Linux has a type for. `.pef` is also a Pentax camera's raw photo, and `.inf` is most often a Windows setup file, so those two are told apart by what is in them.
+const BOOKS_MIME_INFO: &str = include_str!("../assets/linux-mime-types.xml");
+
 pub fn maybe_run_first_run_setup(parent: &Frame, config: &Mutex<ConfigManager>) {
 	let Ok(appimage_path) = env::var("APPIMAGE") else { return };
 	if config.lock().unwrap().get_app_bool(SETUP_DONE_KEY, false) {
@@ -227,6 +230,7 @@ fn install_mime_info() {
 		("paperback-daisy.xml", DAISY_OPF_MIME_INFO),
 		("paperback-qch.xml", QCH_MIME_INFO),
 		("paperback-qrd.xml", QRD_MIME_INFO),
+		("paperback-books.xml", BOOKS_MIME_INFO),
 	];
 	if packages.iter().any(|(name, info)| fs::write(mime_packages_dir.join(name), info).is_err()) {
 		return;

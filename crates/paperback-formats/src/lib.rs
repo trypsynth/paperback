@@ -330,6 +330,18 @@ mod tests {
 	}
 
 	#[test]
+	fn the_linux_desktop_entry_lists_every_mime_type() {
+		let entry = include_str!("../../../paperback.desktop");
+		let line = entry.lines().find_map(|line| line.strip_prefix("MimeType=")).expect("a MimeType line");
+		let listed: Vec<&str> = line.split(';').collect();
+		for format in ALL {
+			for mime in format.mime_types {
+				assert!(listed.contains(mime), "{}: '{mime}' is missing from paperback.desktop", format.name);
+			}
+		}
+	}
+
+	#[test]
 	fn extensions_are_lowercase_and_dotless() {
 		for format in ALL {
 			for ext in format.extensions {

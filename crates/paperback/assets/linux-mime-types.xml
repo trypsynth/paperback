@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+	<mime-type type="application/x-brf">
+		<comment>Braille Ready File</comment>
+		<sub-class-of type="text/plain"/>
+		<glob pattern="*.brf"/>
+	</mime-type>
+	<mime-type type="application/x-pef+xml">
+		<comment>Portable Embosser Format braille</comment>
+		<sub-class-of type="application/xml"/>
+		<magic priority="60">
+			<match type="string" value="&lt;pef" offset="0:1024"/>
+		</magic>
+		<glob pattern="*.pef"/>
+	</mime-type>
+	<mime-type type="application/x-bes">
+		<comment>BES braille file</comment>
+		<magic priority="60">
+			<match type="string" value="%BET" offset="0"/>
+		</magic>
+		<glob pattern="*.bes"/>
+		<glob pattern="*.bet"/>
+	</mime-type>
+	<mime-type type="application/x-bopf+xml">
+		<comment>BARD braille book</comment>
+		<sub-class-of type="application/xml"/>
+		<glob pattern="*.bopf"/>
+	</mime-type>
+	<mime-type type="application/ebrl+zip">
+		<comment>eBraille book</comment>
+		<sub-class-of type="application/zip"/>
+		<glob pattern="*.ebrl"/>
+	</mime-type>
+	<mime-type type="application/vnd.amazon.ebook">
+		<comment>Kindle book</comment>
+		<glob pattern="*.azw"/>
+	</mime-type>
+	<mime-type type="application/x-info">
+		<comment>GNU Info manual</comment>
+		<sub-class-of type="text/plain"/>
+		<glob pattern="*.info"/>
+	</mime-type>
+	<mime-type type="application/x-os2-inf">
+		<comment>OS/2 help book</comment>
+		<magic priority="60">
+			<match type="string" value="HSP\x01" offset="0"/>
+		</magic>
+	</mime-type>
+</mime-info>
