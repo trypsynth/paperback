@@ -1,4 +1,4 @@
-# Paperback - verzija 1.1
+# Paperback - verzija 1.2
 
 ## Uvod
 
