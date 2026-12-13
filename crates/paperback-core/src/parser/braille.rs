@@ -359,6 +359,10 @@ fn print_buffer(layout: &Layout, translate: impl Fn(&str) -> (String, Vec<usize>
 		};
 		buffer.add_marker(Marker::new(MarkerType::PageBreak, position).with_text(format!("Page {}", index + 1)));
 	}
+	for &heading in &layout.headings {
+		let marker = Marker::new(MarkerType::Heading1, paragraph_starts[heading]);
+		buffer.add_marker(marker.with_level(1).with_text(translated[heading].0.clone()));
+	}
 	buffer
 }
 
@@ -381,6 +385,8 @@ struct Layout {
 	paragraphs: Vec<String>,
 	/// The paragraph and cell each page's first line starts at, or `None` for pages after the last text.
 	page_starts: Vec<Option<(usize, usize)>>,
+	/// The paragraphs the file says are headings. A BRF says nothing of the kind.
+	headings: Vec<usize>,
 }
 
 impl Layout {

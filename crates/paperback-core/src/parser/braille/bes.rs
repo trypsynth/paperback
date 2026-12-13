@@ -2,17 +2,32 @@
 //!
 //! A file is braille as it is embossed, read with MOMO's `momors-braille-format`. Unlike a BRF, each line says whether its paragraph ends there or wraps onto the next, so paragraphs are joined by that rather than guessed from their indents. MOMO's `momors-braille` back-translates the braille to kana; kanji can't come back, as brailling a text keeps only its reading.
 
-use std::{fs, iter, mem, sync::OnceLock};
+use std::{collections::HashMap, fs, iter, mem, sync::OnceLock};
 
 use anyhow::{Context, Result};
 use momors_braille::{BackTransUnknownCharPolicy, BrailleBackTranslator};
-use momors_braille_format::{PrintImage, read_bes, read_bet};
+use momors_braille_format::{Line, PrintImage, read_bes, read_bet};
 
 use super::{BLANK, Layout, NUMBER_SIGN, as_braille, is_digit_cell, print_buffer};
 use crate::{
 	document::{Document, ParserContext},
-	parser::{Parser, util::path::extract_title_from_path},
+	parser::{
+		Parser,
+		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
+	},
 };
+
+/// In a page's data, ends each line.
+const LINE_END: u8 = 0xfe;
+
+/// Before the end of a line, says how far in the wrapped lines after it are set, in the byte after it.
+const INDENT_MARK: u8 = 0xf6;
+
+/// Before the end of a line, says the next line is a heading, one the transcriber picked for the contents page.
+const HEADING_MARK: u8 = 0xf4;
+
+/// How much further in than its first line a heading's later lines are set at most. A marked line further in than that is the author's name, set to the right under the title.
+const HEADING_STEP: usize = 4;
 
 /// Dot 2, a small tsu, which a run of stands for the leaders between a contents entry and its page number.
 const LEADER: char = '\u{2802}';
@@ -24,8 +39,9 @@ impl Parser for BesParser {
 		tracing::debug!(path = %context.file_path, "parsing BES file");
 		let bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BES file '{}'", context.file_path))?;
-		let image = read(&bytes).with_context(|| format!("'{}' is not a BES or BET file", context.file_path))?;
-		let layout = layout(&image, context.strip_running_text);
+		let (image, heading_lines) =
+			read(&bytes).with_context(|| format!("'{}' is not a BES or BET file", context.file_path))?;
+		let layout = layout(&image, &heading_lines, context.strip_running_text);
 		let buffer = if context.keep_braille {
 			print_buffer(&layout, as_braille)
 		} else {
@@ -34,14 +50,55 @@ impl Parser for BesParser {
 		};
 		tracing::debug!(path = %context.file_path, pages = image.pages.len(), "parsed BES file");
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
+		document.toc_items = build_toc_from_buffer(&buffer);
 		document.set_buffer(buffer);
 		Ok(document)
 	}
 }
 
+/// The lines of each page that are headings.
+type HeadingLines = Vec<Vec<usize>>;
+
 /// BES and BET share a magic and differ in the version after it, and a file named either way may be the other.
-fn read(bytes: &[u8]) -> momors_braille_format::Result<PrintImage> {
-	if bytes.get(4) == Some(&b'2') { read_bet(bytes) } else { read_bes(bytes) }
+fn read(bytes: &[u8]) -> momors_braille_format::Result<(PrintImage, HeadingLines)> {
+	if bytes.get(4) == Some(&b'2') {
+		return Ok((read_bet(bytes)?, Vec::new()));
+	}
+	let mut bytes = bytes.to_vec();
+	let heading_lines = take_marks(&mut bytes);
+	Ok((read_bes(&bytes)?, heading_lines))
+}
+
+/// Finds the headings a BES file marks, and blanks out the indents it gives wrapped lines. `read_bes` skips both marks but not the indent's own byte, which it reads as a cell at the end of the line. Writing the mark over that byte leaves it nothing to read, and the page as long as it says it is.
+fn take_marks(bytes: &mut [u8]) -> HeadingLines {
+	// two headers of 512 bytes, then a byte before the first page
+	const PAGES: usize = 1024;
+	const PAGE_MARK: u8 = 0xfd;
+	let mut heading_lines = Vec::new();
+	let mut start = if bytes.get(PAGES) == Some(&0xff) { PAGES + 1 } else { PAGES };
+	// each page is its size, which counts itself, and its data
+	while let Some(&[low, high]) = bytes.get(start..start + 2) {
+		let size = usize::from(u16::from_le_bytes([low, high]));
+		let Some([PAGE_MARK, page @ ..]) = bytes.get_mut(start + 2..start + size) else { break };
+		let mut lines = Vec::new();
+		let mut line = 0;
+		let mut index = 0;
+		while index < page.len() {
+			match page[index] {
+				LINE_END => line += 1,
+				HEADING_MARK => lines.push(line + 1),
+				INDENT_MARK if page.get(index + 1).is_some_and(|&next| next != LINE_END) => {
+					index += 1;
+					page[index] = INDENT_MARK;
+				}
+				_ => {}
+			}
+			index += 1;
+		}
+		heading_lines.push(lines);
+		start += size;
+	}
+	heading_lines
 }
 
 /// Cells it has no kana for are kept as cells rather than dropped, so a reader sees that something was there.
@@ -84,8 +141,8 @@ fn back_translate(translator: &BrailleBackTranslator, paragraph: &str) -> (Strin
 	(result.text, positions)
 }
 
-/// The braille rejoined into paragraphs by the line ends the file records, and where each page begins. A page's first line is kept for its header: blank, or a page number at its end, after a title that is running text.
-fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
+/// The braille rejoined into paragraphs by the line ends the file records, and where each page begins. A page's first line is kept for its header: blank, or a page number at its end, after a title that is running text. `heading_lines` are the lines the file marks as headings.
+fn layout(image: &PrintImage, heading_lines: &[Vec<usize>], strip_running_text: bool) -> Layout {
 	let mut layout = Layout::default();
 	let mut current: Option<String> = None;
 	// how far in the current paragraph's first line starts, for an entry whose lines are set under it
@@ -98,7 +155,8 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 		.map(|line| line.content.trim_end_matches(BLANK).chars().count())
 		.max()
 		.unwrap_or(0);
-	for page in &image.pages {
+	for (page_index, page) in image.pages.iter().enumerate() {
+		let headings = page_headings(page, heading_lines.get(page_index).map_or(&[], Vec::as_slice));
 		layout.page_starts.push(None);
 		waiting_pages.push(layout.page_starts.len() - 1);
 		for (index, line) in page.iter().enumerate() {
@@ -116,13 +174,28 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 			}
 			let next = page.get(index + 1).map(|line| line.content.as_str());
 			let ends = boxed || (ends && !next.is_some_and(|next| hangs(&content, indent, first_indent, next, width)));
+			// A heading's lines are one paragraph, however they were ended, and the line before one isn't part of it.
+			let ends = match (headings.get(&index), headings.get(&(index + 1))) {
+				(Some(this), Some(next)) => next.first != this.first,
+				(None, Some(_)) => true,
+				(Some(_), None) => line.logical_end,
+				_ => ends,
+			};
 			let content = without_leaders(content.trim_start_matches(BLANK));
 			if content.trim_end_matches(BLANK).is_empty() || is_frame(&content) {
 				layout.finish(&mut current);
 				continue;
 			}
+			let starts_heading = headings.get(&index).filter(|heading| heading.first == index);
+			if starts_heading.is_some() {
+				// the last page's text can stop without saying its paragraph ended
+				finish_trimmed(&mut layout, &mut current);
+			}
 			let paragraph_index = layout.paragraphs.len();
 			let paragraph = current.get_or_insert_with(String::new);
+			if starts_heading.is_some_and(|heading| !heading.is_author) {
+				layout.headings.push(paragraph_index);
+			}
 			// A wrapped line keeps the blank cell it broke at, and one that broke inside a word, as a long address does, has none to keep.
 			let cell = paragraph.chars().count();
 			for page in mem::take(&mut waiting_pages) {
@@ -133,18 +206,64 @@ fn layout(image: &PrintImage, strip_running_text: bool) -> Layout {
 				paragraph.push(BLANK);
 			}
 			if ends {
-				let trimmed = paragraph.trim_end_matches(BLANK).len();
-				paragraph.truncate(trimmed);
-				layout.finish(&mut current);
+				finish_trimmed(&mut layout, &mut current);
 			}
 		}
 	}
+	finish_trimmed(&mut layout, &mut current);
+	layout
+}
+
+/// Ends the open paragraph, without the blank cell its last line broke at.
+fn finish_trimmed(layout: &mut Layout, current: &mut Option<String>) {
 	if let Some(paragraph) = current.as_mut() {
 		let trimmed = paragraph.trim_end_matches(BLANK).len();
 		paragraph.truncate(trimmed);
 	}
-	layout.finish(&mut current);
-	layout
+	layout.finish(current);
+}
+
+/// The heading a marked line belongs to.
+struct HeadingLine {
+	/// The heading's first line.
+	first: usize,
+	/// Whether it's the author's name, which the transcriber marks along with the title above it for the contents page to give both.
+	is_author: bool,
+}
+
+/// Gathers a page's marked lines into headings, as a title of two or three lines has each of them marked.
+fn page_headings(page: &[Line], marked: &[usize]) -> HashMap<usize, HeadingLine> {
+	// the lines an author's post and society can take between the title and the name
+	const AUTHOR_WITHIN: usize = 4;
+	let mut headings: HashMap<usize, HeadingLine> = HashMap::new();
+	// the last title's last line, and its indent
+	let mut title: Option<(usize, usize)> = None;
+	for &index in marked {
+		// the rule over a title can be marked with it
+		let Some(line) = page.get(index).filter(|line| !is_frame(line.content.trim_start_matches(BLANK))) else {
+			continue;
+		};
+		let indent = indent_of(&line.content);
+		if let Some(above) = index.checked_sub(1).and_then(|above| headings.get(&above)) {
+			let first = above.first;
+			let first_indent = indent_of(&page[first].content);
+			let is_author = above.is_author;
+			if !page[index - 1].logical_end || (first_indent..=first_indent + HEADING_STEP).contains(&indent) {
+				headings.insert(index, HeadingLine { first, is_author });
+				if !is_author {
+					title = Some((index, first_indent));
+				}
+				continue;
+			}
+		}
+		let is_author = title
+			.is_some_and(|(last, title_indent)| index - last <= AUTHOR_WITHIN && indent > title_indent + HEADING_STEP);
+		headings.insert(index, HeadingLine { first: index, is_author });
+		if !is_author {
+			title = Some((index, indent));
+		}
+	}
+	headings
 }
 
 fn indent_of(content: &str) -> usize {
@@ -204,12 +323,17 @@ const fn is_lower_digit_cell(cell: char) -> bool {
 	)
 }
 
-/// A line of one cell over and over, perhaps with a corner at either end, draws a frame around a title or a box, as ⠿⠛⠛⠛⠿ does. It is decoration, not text, so it only ends the paragraph before it.
+/// A line of one cell over and over, perhaps with a corner at either end, draws a frame around a title or a box, as ⠿⠛⠛⠛⠿ does, and so does a longer one of two cells in turn, as ⠪⠕⠪⠕. It is decoration, not text, so it only ends the paragraph before it.
 fn is_frame(content: &str) -> bool {
 	let cells: Vec<char> = content.trim_end_matches(BLANK).chars().collect();
 	const SHORTEST: usize = 6;
 	if cells.len() < SHORTEST {
 		return false;
+	}
+	// longer than a word that says a thing over and over
+	const SHORTEST_PAIRED: usize = 16;
+	if cells.len() >= SHORTEST_PAIRED && !cells.contains(&BLANK) && cells.iter().zip(&cells[2..]).all(|(a, b)| a == b) {
+		return true;
 	}
 	let inner = &cells[1..cells.len() - 1];
 	inner.iter().all(|&cell| cell == inner[0] && cell != BLANK)
@@ -274,7 +398,7 @@ fn is_page_number(cells: &[char]) -> bool {
 
 #[cfg(test)]
 mod tests {
-	use momors_braille_format::{Line, write_bes};
+	use momors_braille_format::write_bes;
 
 	use super::*;
 	use crate::{document::MarkerType, util::test_support::TempDir};
@@ -366,6 +490,8 @@ mod tests {
 		assert!(is_frame("⠖⠒⠒⠒⠒⠒⠒⠲"));
 		assert!(!is_frame("⠞⠈⠺⠡⠴⠔⠀⠓⠜⠒"));
 		assert!(!is_frame("⠿⠛⠿"));
+		assert!(is_frame("⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕"));
+		assert!(!is_frame("⠪⠕⠪⠕⠪⠕"));
 		assert_eq!(without_leaders("⠥⠂⠨⠮⠒⠀⠂⠂⠂⠂⠂⠀⠼⠉"), "⠥⠂⠨⠮⠒⠀⠼⠉");
 		assert_eq!(without_leaders("⠥⠂⠕"), "⠥⠂⠕");
 		assert_eq!(without_leaders("⠀⠀⠀⠂⠂⠂⠂⠂⠂⠂⠂"), "⠀⠀⠀");
@@ -411,6 +537,91 @@ mod tests {
 		assert!(!hangs("⠀⠀⠓⠜⠒⠲", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 6));
 		assert!(!hangs("⠀⠀⠓⠜⠒", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 32));
 		assert!(hangs("⠀⠀⠓⠜⠒", 2, 2, "⠀⠀⠀⠀⠞⠒⠚⠩", 6));
+	}
+
+	/// `write_bes` writes neither mark, so each is put in by hand: `marks` gives a page, a line, and what goes before that line's end.
+	fn with_marks(image: &PrintImage, marks: &[(usize, usize, &[u8])]) -> Vec<u8> {
+		let bytes = write_bes(image);
+		let mut out = bytes[..1025].to_vec();
+		let mut start = 1025;
+		for page in 0..image.pages.len() {
+			let size = usize::from(u16::from_le_bytes([bytes[start], bytes[start + 1]]));
+			let mut data = Vec::new();
+			let mut line = 0;
+			for &byte in &bytes[start + 2..start + size] {
+				if byte == LINE_END {
+					for (_, _, mark) in marks.iter().filter(|mark| (mark.0, mark.1) == (page, line)) {
+						data.extend_from_slice(mark);
+					}
+					line += 1;
+				}
+				data.push(byte);
+			}
+			out.extend(u16::try_from(data.len() + 2).unwrap().to_le_bytes());
+			out.extend(data);
+			start += size;
+		}
+		out.extend_from_slice(&bytes[start..]);
+		out
+	}
+
+	fn parse_bytes(bytes: Vec<u8>) -> Document {
+		let dir = TempDir::new("bes-parser");
+		let path = dir.write_str("book.bes", bytes);
+		BesParser.parse(&ParserContext::new(path)).expect("parse BES file")
+	}
+
+	#[test]
+	fn a_wrapped_line_s_indent_is_not_a_cell() {
+		// as the Braille Authority's newsletter 27 has it, where the 8 read as ⠈ and ran into the 9 after it
+		let pages = image(&[&[("⠀⠀⠀⠀⠀⠀⠀⠀⠼⠁", false), ("⠀⠀⠀⠀⠀⠀⠮⠒⠪⠩⠀", false), ("⠼⠊⠐⠡⠝", true), ("⠀⠀⠓⠜⠒", true)]]);
+		let document = parse_bytes(with_marks(&pages, &[(0, 1, &[INDENT_MARK, 0xa8]), (0, 2, &[INDENT_MARK, 0xa0])]));
+		assert_eq!(document.buffer.content, format!("{} 9ガツ\nリヨー\n", kana("⠮⠒⠪⠩")));
+	}
+
+	fn kana(cells: &str) -> String {
+		back_translate(translator().unwrap(), cells).0
+	}
+
+	#[test]
+	fn marked_lines_are_headings() {
+		// a title over two lines, the author's society, which isn't marked, and the author, which is; then a heading after text
+		let pages = image(&[&[
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠼⠁", false),
+			("⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕⠪⠕", false),
+			("⠀⠀⠀⠀⠀⠀⠓⠜⠒", true),
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠞⠒⠚⠩", true),
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠟⠴⠐⠳", true),
+			("⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠴⠏", true),
+			("⠀⠀⠓⠜⠒⠲", true),
+			("⠀⠀⠀⠀⠞⠒⠚⠩", true),
+			("⠀⠀⠓⠜⠒⠲", true),
+		]]);
+		let mark: &[u8] = &[HEADING_MARK];
+		let document =
+			parse_bytes(with_marks(&pages, &[(0, 0, mark), (0, 1, mark), (0, 2, mark), (0, 4, mark), (0, 6, mark)]));
+		assert_eq!(document.buffer.content, "リヨー トーロク\nテンジ\nアンネ\nリヨー。\nトーロク\nリヨー。\n");
+		let headings: Vec<(&str, usize)> = document
+			.buffer
+			.markers
+			.iter()
+			.filter(|marker| marker.mtype == MarkerType::Heading1)
+			.map(|marker| (marker.text.as_str(), marker.position.get()))
+			.collect();
+		assert_eq!(headings, [("リヨー トーロク", 0), ("トーロク", 22)]);
+		let toc: Vec<&str> = document.toc_items.iter().map(|item| item.name.as_str()).collect();
+		assert_eq!(toc, ["リヨー トーロク", "トーロク"]);
+	}
+
+	#[test]
+	fn a_heading_ends_the_text_the_last_page_stopped_in() {
+		let pages = image(&[
+			&[("⠀⠀⠀⠀⠀⠀⠀⠀⠼⠁", false), ("⠀⠀⠓⠜⠒⠀", false)],
+			&[("⠀⠀⠀⠀⠀⠀⠀⠀⠼⠃", false), ("⠀⠀⠀⠀⠀⠀⠞⠒⠚⠩", true), ("⠀⠀⠟⠴⠐⠳", true)],
+		]);
+		let document = parse_bytes(with_marks(&pages, &[(1, 0, &[HEADING_MARK])]));
+		assert_eq!(document.buffer.content, "リヨー\nトーロク\nテンジ\n");
+		assert_eq!(document.toc_items[0].name, "トーロク");
 	}
 
 	#[test]
