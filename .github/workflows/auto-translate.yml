@@ -48,8 +48,6 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: stable
-      - name: Cache Rust build artifacts
-        uses: Swatinem/rust-cache@v2
       - name: Install gettext
         run: sudo apt-get update && sudo apt-get install -y gettext
       - name: Translate

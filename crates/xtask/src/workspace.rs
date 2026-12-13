@@ -42,6 +42,24 @@ pub(crate) use shipfitter::package::crate_version;
 /// The core as the mobile apps link it: the FFI, and Open from URL.
 pub const MOBILE_CORE_FEATURES: &str = "uniffi,fetch";
 
+/// Set to `1` for CI's pull request builds, which only have to show that the packages build: it makes the app about four times faster to compile, and bigger and slower to run.
+pub fn quick_build() -> bool {
+	env::var_os("PAPERBACK_QUICK_BUILD").is_some_and(|value| value == "1")
+}
+
+/// For `cargo rustc --release`, before and after its other arguments, in a quick build. These reach Paperback's own crates alone: changing the profile would rebuild every dependency instead of using the ones master's builds cached.
+pub const QUICK_PROFILE: [&str; 8] = [
+	"--config",
+	"profile.release.package.paperback.codegen-units=16",
+	"--config",
+	"profile.release.package.pb.codegen-units=16",
+	"--config",
+	"profile.release.package.paperback-core.codegen-units=16",
+	"--config",
+	"profile.release.package.paperback-formats.codegen-units=16",
+];
+pub const QUICK_RUSTC: [&str; 3] = ["--", "-C", "lto=thin"];
+
 pub fn build_host_ffi_library(cargo: &str) -> Result<PathBuf, Box<dyn Error>> {
 	let status = Command::new(cargo)
 		.current_dir(project_root())
