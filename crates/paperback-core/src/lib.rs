@@ -16,10 +16,14 @@ pub mod session;
 pub mod speech;
 #[cfg(any(feature = "fetch", feature = "scribe"))]
 pub mod tls;
+#[cfg(feature = "uniffi")]
+mod translations;
 pub mod types;
 pub mod util;
 pub mod version;
 
+#[cfg(feature = "uniffi")]
+pub use crate::translations::set_core_language;
 pub use crate::{
 	document::MarkerType,
 	export::ExportFormat,

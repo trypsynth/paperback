@@ -258,7 +258,7 @@ fn reads_spanish_files_as_north_american_braille_ascii() {
 		"          #JHJAE .BARCELONA\r\n",
 	);
 	let document =
-		parse_with(&BrfParser, "es.brf", title_page, |context| ParserContext { braille_table: "es.tbl", ..context })
+		parse_with(&BrfParser, "es.brf", title_page, |context| ParserContext { braille_table: "es-g1.ctb", ..context })
 			.unwrap();
 	assert_eq!(
 		document.buffer.content,
@@ -731,6 +731,12 @@ fn lists_the_tables_people_choose_by_name() {
 	assert_eq!(tables[unnamed].label(), "sk-sk-g1.utb");
 	assert_eq!(table_name(DEFAULT_TABLE), Some(DEFAULT_TABLE));
 	assert_eq!(table_name("no-such-table.ctb"), None);
+}
+
+#[test]
+fn a_table_liblouis_merged_away_is_read_as_the_one_that_took_it_over() {
+	assert_eq!(chosen_table("es.tbl"), "es-g1.ctb");
+	assert_eq!(chosen_table("no-such-table.ctb"), DEFAULT_TABLE);
 }
 
 #[rstest::rstest]

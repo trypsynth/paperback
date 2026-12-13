@@ -118,3 +118,43 @@ fn activate_link_returns_not_found_when_reference_missing() {
 	assert!(!result.found);
 	assert_eq!(result.action, LinkAction::NotFound);
 }
+
+/// RNIB sends each day's newspaper as a zip of web pages, one per supplement, and every page names its articles `contref1`, `contref2` and so on.
+#[test]
+fn a_zip_of_web_pages_reads_each_page_and_keeps_its_contents_links_to_itself() {
+	use std::{fs::File, io::Write};
+
+	use zip::{ZipWriter, write::FileOptions};
+
+	use crate::util::test_support::TempDir;
+
+	let page = |paper: &str| {
+		format!(
+			r##"<html><body><h1>{paper}</h1><ul><li><a href="#contref1">To the {paper} story</a></li></ul><h2 id="contref1">{paper} story</h2><p>Text.</p></body></html>"##
+		)
+	};
+	let dir = TempDir::new("html-zip");
+	let path = dir.join("The Paper - HTML.zip");
+	let mut writer = ZipWriter::new(File::create(&path).unwrap());
+	// The zip's order, not the names', is the paper's: the main paper first.
+	for (name, paper) in [("Paper_-_HTML.html", "News"), ("Paper_-_Fun_-_HTML.html", "Fun")] {
+		writer.start_file(name, FileOptions::<()>::default()).unwrap();
+		writer.write_all(page(paper).as_bytes()).unwrap();
+	}
+	writer.finish().unwrap();
+	let session = DocumentSession::new(&path.to_string_lossy(), "", "", ParseSettings::default()).expect("parse zip");
+	let content = session.content();
+	let at = |text: &str| {
+		DocLen::of(&content[..content.find(text).unwrap_or_else(|| panic!("{text:?} not in {content:?}"))]).as_pos()
+	};
+	assert!(at("News") < at("Fun"), "the zip's first page comes first: {content:?}");
+	for paper in ["News", "Fun"] {
+		let result = session.activate_link(at(&format!("To the {paper} story")) + 2.into());
+		assert_eq!(result.action, LinkAction::Internal, "{paper}'s contents link");
+		assert_eq!(
+			result.offset,
+			at(&format!("\n{paper} story\n")) + 1.into(),
+			"{paper}'s link lands on its own story"
+		);
+	}
+}

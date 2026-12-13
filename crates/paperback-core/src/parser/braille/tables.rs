@@ -153,7 +153,16 @@ pub fn table_for_code(code: BrailleCode) -> Option<&'static str> {
 /// The table a reader picked, read from its saved setting, or the default when the setting names no table Paperback has, as after an update drops one.
 #[must_use]
 pub fn chosen_table(setting: &str) -> &'static str {
-	table_name(setting).unwrap_or(DEFAULT_TABLE)
+	table_name(renamed(setting)).unwrap_or(DEFAULT_TABLE)
+}
+
+/// Where liblouis has folded a table into another, the one that took it over, so a reader who picked the old one keeps their language.
+fn renamed(name: &str) -> &str {
+	match name {
+		// liblouis 3.40 merged it into the grade 1 table.
+		"es.tbl" => "es-g1.ctb",
+		name => name,
+	}
 }
 
 /// The packed table named `name`, as a `'static` name, or `None` when there is no such table.

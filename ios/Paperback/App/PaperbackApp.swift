@@ -11,6 +11,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 		didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
 	) -> Bool {
 		application.beginReceivingRemoteControlEvents()
+		setCoreLanguage(language: coreLanguage(Bundle.main.preferredLocalizations.first))
 		return true
 	}
 

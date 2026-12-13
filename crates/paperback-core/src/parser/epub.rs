@@ -7,7 +7,8 @@ use zip::ZipArchive;
 use crate::{
 	document::{Document, Marker, MarkerType, ParserContext},
 	parser::{
-		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines, util::path::extract_title_from_path,
+		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines,
+		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
 	},
 	t,
 	util::{package as unpacked, zip::read_zip_entry_by_name},
@@ -20,7 +21,7 @@ mod spine;
 mod toc;
 
 pub(crate) use package::rootfiles;
-use package::{find_container_path, parse_package};
+use package::{ManifestItem, find_container_path, parse_package};
 use pages::build_epub_pages;
 use spine::convert_spine_items;
 use toc::build_epub_toc;
@@ -44,6 +45,55 @@ impl Parser for EpubParser {
 		unpacked::point_images_at(&mut document, &copy.root);
 		Ok(document)
 	}
+}
+
+/// A zip of web pages, as newspapers for blind readers come: each page is read in the order the zip holds them, as a book's spine would be, so each page's own links and contents go where they should. The zip's order is the publisher's, as names need not sort the main paper ahead of its supplements.
+pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
+	let file =
+		File::open(&context.file_path).with_context(|| format!("Failed to open ZIP file '{}'", context.file_path))?;
+	let archive = ZipArchive::new(BufReader::new(file))
+		.with_context(|| format!("Failed to read ZIP archive '{}'", context.file_path))?;
+	let pages: Vec<String> = archive
+		.file_names()
+		.flatten()
+		.filter(|name| {
+			let lower = name.to_ascii_lowercase();
+			// macOS's Archive Utility adds a resource fork beside each file, which is no page.
+			!lower.starts_with("__macosx/")
+				&& [".html", ".htm", ".xhtml"].iter().any(|extension| lower.ends_with(extension))
+		})
+		.map(String::from)
+		.collect();
+	if pages.is_empty() {
+		return Err(NotThisFormat("A zip with no web pages").into());
+	}
+	let manifest: HashMap<String, ManifestItem> = pages
+		.iter()
+		.map(|path| {
+			let item = ManifestItem {
+				id: path.clone(),
+				path: path.clone(),
+				media_type: "application/xhtml+xml".to_string(),
+				properties: Vec::new(),
+			};
+			(path.clone(), item)
+		})
+		.collect();
+	let conversion =
+		convert_spine_items(&context.file_path, &archive.metadata(), &manifest, &pages, context.render_tables_inline);
+	if conversion.sections.is_empty() {
+		// TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+		anyhow::bail!(t("No readable content found in the ZIP archive"));
+	}
+	let toc_items = build_toc_from_buffer(&conversion.buffer);
+	let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
+	document.set_buffer(conversion.buffer);
+	document.id_positions = conversion.id_positions;
+	document.manifest_items = manifest.into_values().map(|item| (item.id, item.path)).collect();
+	document.spine_items = pages;
+	document.toc_items = toc_items;
+	tracing::debug!(path = %context.file_path, pages = document.spine_items.len(), "parsed zip of web pages");
+	Ok(document)
 }
 
 /// The book whose package document is `rootfile`, or the first `container.xml` names, for a book that holds several renditions, such as eBraille's braille and print.

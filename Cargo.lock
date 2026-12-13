@@ -1625,6 +1625,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "gethostname"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
+dependencies = [
+ "rustix",
+ "windows-link 0.2.1",
+]
+
+[[package]]
 name = "getopts"
 version = "0.2.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3377,24 +3387,24 @@ dependencies = [
 
 [[package]]
 name = "pagescan"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67a8b21bc89b76cb4c7f1a4fd1a18a00a487e4c2734efa27bf2af699a96f9dfa"
+checksum = "61626a20f2eed05e52145d1ce5c00d4b43f6f22d6344517e8b659934692b3e13"
 dependencies = [
  "image",
- "libloading 0.8.9",
+ "libloading 0.9.1",
  "objc2",
  "objc2-foundation",
  "objc2-image-capture-core",
  "serde",
  "tempfile",
- "windows 0.62.2",
- "windows-core 0.62.2",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
 ]
 
 [[package]]
 name = "paperback"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -3434,12 +3444,13 @@ dependencies = [
  "windows-core 0.101.0",
  "wx-utils",
  "wxdragon",
+ "x11rb",
  "zip",
 ]
 
 [[package]]
 name = "paperback-core"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -3475,6 +3486,7 @@ dependencies = [
  "office-crypto",
  "paperback-formats",
  "patois",
+ "patois-build",
  "percent-encoding",
  "pulldown-cmark",
  "rars",
@@ -3511,7 +3523,7 @@ dependencies = [
 
 [[package]]
 name = "paperback-formats"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "bitflags 2.13.2",
 ]
@@ -3600,7 +3612,7 @@ dependencies = [
 
 [[package]]
 name = "pb"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -4870,9 +4882,9 @@ dependencies = [
 
 [[package]]
 name = "shipfitter"
-version = "0.2.6"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a76cc647c5313eccb3f0f198953e9165d6d1b6b6a449afe5855f7eadad2c2378"
+checksum = "05fef21d7821c5e9c5bee8c855992b77d4a53db05b8c8947f28cd45c6e26b8d6"
 dependencies = [
  "embed-manifest",
  "finl_unicode",
@@ -6902,6 +6914,23 @@ checksum = "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
 dependencies = [
  "tap",
 ]
+
+[[package]]
+name = "x11rb"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a8885a854a8bfdf87a301e53e41b17c5f8f33639903131338b997b1eb614f44"
+dependencies = [
+ "gethostname",
+ "rustix",
+ "x11rb-protocol",
+]
+
+[[package]]
+name = "x11rb-protocol"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "acf4d1bc32aa46eec18caa634ec3cf4c05bfa151f12b93b510b15190f69a1ca8"
 
 [[package]]
 name = "xattr"

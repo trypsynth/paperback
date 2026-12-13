@@ -1,7 +1,7 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use paperback_core::config::default_window_hotkey;
 use paperback_core::config::{ActionId, KeyChord, ShortcutCategory, ShortcutsConfig};
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use patois::t;
 use wx_utils::{
 	shortcuts,
@@ -9,7 +9,7 @@ use wx_utils::{
 };
 use wxdragon::prelude::*;
 
-/// Everything the Keyboard Shortcuts dialog edits: the menu commands, and the window hotkey, which only Windows registers.
+/// Everything the Keyboard Shortcuts dialog edits: the menu commands, and the window hotkey, which only Windows and Linux register.
 #[derive(Clone)]
 pub struct Keymap {
 	pub shortcuts: ShortcutsConfig,
@@ -19,7 +19,7 @@ pub struct Keymap {
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum Shortcut {
 	Command(ActionId),
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	WindowHotkey,
 }
 
@@ -29,12 +29,12 @@ struct CategorizedShortcuts(Keymap);
 
 impl CategorizedShortcuts {
 	/// The system-wide tab comes after every category.
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	fn is_global(tab: usize) -> bool {
 		tab == ShortcutCategory::all().len()
 	}
 
-	#[cfg(not(target_os = "windows"))]
+	#[cfg(not(any(target_os = "windows", target_os = "linux")))]
 	const fn is_global(_tab: usize) -> bool {
 		false
 	}
@@ -47,7 +47,7 @@ impl ShortcutModel for CategorizedShortcuts {
 		// TRANSLATORS: Tab label in the Keyboard Shortcuts dialog naming a category of shortcuts (e.g. Navigation, File).
 		let tabs = ShortcutCategory::all().iter().map(|c| c.display_name());
 		// TRANSLATORS: Tab in the Keyboard Shortcuts dialog for shortcuts that work in every program, not only while Paperback has focus
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		let tabs = tabs.chain([t("System-Wide")]);
 		tabs.collect()
 	}
@@ -58,7 +58,7 @@ impl ShortcutModel for CategorizedShortcuts {
 	}
 
 	fn actions(&self, tab: usize) -> Vec<Shortcut> {
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		if Self::is_global(tab) {
 			return vec![Shortcut::WindowHotkey];
 		}
@@ -72,7 +72,7 @@ impl ShortcutModel for CategorizedShortcuts {
 		match action {
 			Shortcut::Command(action) => action.display_name(),
 			// TRANSLATORS: The window hotkey's row in the Keyboard Shortcuts dialog; it brings Paperback to the front, or hides it again
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			Shortcut::WindowHotkey => t("Show or Hide Paperback"),
 		}
 	}
@@ -80,7 +80,7 @@ impl ShortcutModel for CategorizedShortcuts {
 	fn chord(&self, _tab: usize, action: Shortcut) -> Option<KeyChord> {
 		match action {
 			Shortcut::Command(action) => self.0.shortcuts.get_chord(action),
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			Shortcut::WindowHotkey => self.0.window_hotkey.clone(),
 		}
 	}
@@ -88,7 +88,7 @@ impl ShortcutModel for CategorizedShortcuts {
 	fn set_chord(&mut self, _tab: usize, action: Shortcut, chord: Option<KeyChord>) {
 		match action {
 			Shortcut::Command(action) => self.0.shortcuts.set_chord(action, chord),
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			Shortcut::WindowHotkey => self.0.window_hotkey = chord,
 		}
 	}
@@ -96,13 +96,13 @@ impl ShortcutModel for CategorizedShortcuts {
 	fn reset_action(&mut self, _tab: usize, action: Shortcut) {
 		match action {
 			Shortcut::Command(action) => self.0.shortcuts.reset_action(action),
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			Shortcut::WindowHotkey => self.0.window_hotkey = Some(default_window_hotkey()),
 		}
 	}
 
 	fn reset_all(&mut self, tab: usize) {
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		if Self::is_global(tab) {
 			self.0.window_hotkey = Some(default_window_hotkey());
 			return;

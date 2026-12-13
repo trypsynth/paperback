@@ -1,9 +1,18 @@
 use std::{cell::RefCell, rc::Rc};
 
 use paperback_core::config::KeyChord;
+#[cfg(target_os = "windows")]
 use wx_utils::global_hotkeys::GlobalHotkeys;
+use wx_utils::tray::Visibility;
 
+#[cfg(target_os = "linux")]
+use self::x11::GlobalHotkeys;
+#[cfg(target_os = "linux")]
+pub(super) use self::x11::bring_app_forward;
 use crate::ipc::IpcCommand;
+
+#[cfg(target_os = "linux")]
+mod x11;
 
 pub(super) type HotkeyHandle = GlobalHotkeys;
 
@@ -27,4 +36,24 @@ pub(super) fn re_register_hotkey(hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>
 	// Released before registering again, or the new registration would find the chord still taken.
 	drop(hotkey_handle.borrow_mut().take());
 	*hotkey_handle.borrow_mut() = start_hotkey_listener(hotkey);
+}
+
+/// What the window in front is, which decides what the hotkey does.
+pub(super) enum InFront {
+	Elsewhere,
+	/// The main window, or a dialog of Paperback's own over it.
+	Paperback,
+	/// GTK's dialog for choosing a file to open or save to.
+	#[cfg(target_os = "linux")]
+	FileChooser,
+}
+
+#[cfg(target_os = "windows")]
+pub(super) fn in_front(visibility: &Visibility) -> InFront {
+	if visibility.is_active() { InFront::Paperback } else { InFront::Elsewhere }
+}
+
+#[cfg(target_os = "linux")]
+pub(super) fn in_front(_visibility: &Visibility) -> InFront {
+	x11::in_front()
 }

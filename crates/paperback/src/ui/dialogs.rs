@@ -67,6 +67,8 @@ pub mod scan;
 pub use open_url::{confirm_download, show_open_url_dialog};
 mod options;
 pub(crate) use options::AUDIO_SEEK_AMOUNTS_SECONDS;
+#[cfg(target_os = "linux")]
+pub use options::is_settings_open;
 pub use options::{OptionsContext, OptionsDialogResult, PlaySample, show_options_dialog};
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_documents;
