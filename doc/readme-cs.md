@@ -1,4 +1,4 @@
-# Paperback - verze 1.1
+# Paperback - verze 1.2
 
 ## Představení
 

@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
@@ -6,7 +6,7 @@ use paperback_core::config::ConfigManager;
 use patois::t;
 use wxdragon::{prelude::*, timer::Timer};
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::HotkeyHandle;
 use super::{
 	DocumentManager, FindDialogState, MainWindow, background, commands, dialogs, find, get_update_channel, help, menu,
@@ -24,14 +24,14 @@ impl MainWindow {
 		find_dialog: &Rc<Mutex<Option<FindDialogState>>>,
 		live_region_label: StaticText,
 		from_keyboard: &Rc<Cell<bool>>,
-		#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+		#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 	) -> Vec<Rc<Timer<Frame>>> {
 		let frame_copy = *frame;
 		let dm = Rc::clone(doc_manager);
 		let config = Rc::clone(config);
 		let find_dialog = Rc::clone(find_dialog);
 		let from_keyboard = Rc::clone(from_keyboard);
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		let hotkey_handle_for_options = Rc::clone(hotkey_handle);
 		let sleep_timer = sleep_timer::SleepTimer::new(frame, doc_manager, &config);
 		// Taken before the menu closure captures the SleepTimer: the returned vec is what keeps the wx timer alive.
@@ -189,7 +189,7 @@ impl MainWindow {
 						&frame_copy,
 						&dm,
 						&config,
-						#[cfg(target_os = "windows")]
+						#[cfg(any(target_os = "windows", target_os = "linux"))]
 						&hotkey_handle_for_options,
 					);
 				}
@@ -198,7 +198,7 @@ impl MainWindow {
 						&frame_copy,
 						&dm,
 						&config,
-						#[cfg(target_os = "windows")]
+						#[cfg(any(target_os = "windows", target_os = "linux"))]
 						&hotkey_handle_for_options,
 					);
 				}

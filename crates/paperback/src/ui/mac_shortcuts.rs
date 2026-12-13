@@ -1,10 +1,10 @@
 //! Run app shortcuts before Cocoa selects their menu items and `VoiceOver` reads their labels.
 
-use std::{cell::Cell, ptr, ptr::NonNull, rc::Rc, sync::Mutex};
+use std::{cell::Cell, mem, ptr, ptr::NonNull, rc::Rc, sync::Mutex};
 
 use block2::RcBlock;
-use objc2::{MainThreadMarker, rc::Retained};
-use objc2_app_kit::{NSApplication, NSEvent, NSEventMask, NSEventModifierFlags, NSView, NSWindow};
+use objc2::{MainThreadMarker, rc::Retained, runtime::Sel, sel};
+use objc2_app_kit::{NSApplication, NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSView, NSWindow};
 use paperback_core::config::{ActionId, ConfigManager, KeyChord};
 use wxdragon::prelude::*;
 
@@ -133,6 +133,63 @@ pub fn install(
 	});
 }
 
+/// The action a standard editing shortcut sends to the focused control: Command+A, C, V or X, in lowercase as `AppKit` spells a button's key equivalent.
+fn editing_action(key: &str) -> Option<Sel> {
+	match key {
+		"a" => Some(sel!(selectAll:)),
+		"c" => Some(sel!(copy:)),
+		"v" => Some(sel!(paste:)),
+		"x" => Some(sel!(cut:)),
+		_ => None,
+	}
+}
+
+fn has_button_for(view: &NSView, key: &str) -> bool {
+	view.subviews().iter().any(|subview| {
+		subview.downcast_ref::<NSButton>().is_some_and(|button| {
+			button.isEnabled()
+				&& button.keyEquivalent().to_string() == key
+				&& button.keyEquivalentModifierMask().0 & COMMAND != 0
+		}) || has_button_for(&subview, key)
+	})
+}
+
+/// wxWidgets turns a button's access key into a Command shortcut on macOS, and `AppKit` offers a key to a window's buttons before its focused control. So Command+A in Find pressed "Find &All", and Command+C in All Documents asked to clear the list, instead of selecting or copying in the focused field or list. In any window but the main one, a standard editing shortcut that a button would take goes to the focused control instead.
+pub fn keep_editing_keys_for_controls(frame: Frame) {
+	let Some(main_thread) = MainThreadMarker::new() else { return };
+	let monitor = RcBlock::new(move |event_ptr: NonNull<NSEvent>| -> *mut NSEvent {
+		let unchanged = event_ptr.as_ptr();
+		// AppKit lends the event for the duration of this UI-thread callback.
+		let event = unsafe { event_ptr.as_ref() };
+		if event.modifierFlags().0 & (COMMAND | CONTROL | OPTION | SHIFT) != COMMAND {
+			return unchanged;
+		}
+		let Some(key) = event.charactersIgnoringModifiers().map(|characters| characters.to_string().to_lowercase())
+		else {
+			return unchanged;
+		};
+		let Some(action) = editing_action(&key) else { return unchanged };
+		let Some(window) = event.window(main_thread) else { return unchanged };
+		// The main window's own shortcuts run its menu commands, which announce what they did.
+		if frame.is_valid() {
+			// wxWidgets owns the frame's view while it's valid.
+			let view = unsafe { &*frame.get_handle().cast::<NSView>() };
+			if view.window().is_some_and(|frame_window| Retained::as_ptr(&frame_window) == Retained::as_ptr(&window)) {
+				return unchanged;
+			}
+		}
+		if !window.contentView().is_some_and(|content| has_button_for(&content, &key)) {
+			return unchanged;
+		}
+		// A nil target sends the action to the key window's first responder, the focused field or list. A control that can't do it, such as Copy in a list, lets the key do nothing rather than press the button.
+		unsafe { NSApplication::sharedApplication(main_thread).sendAction_to_from(action, None, None) };
+		ptr::null_mut()
+	});
+	// The handler only runs on the main thread, where AppKit delivers local events. It lasts as long as the app, so the token is never needed to remove it.
+	let token = unsafe { NSEvent::addLocalMonitorForEventsMatchingMask_handler(NSEventMask::KeyDown, &monitor) };
+	mem::forget(token);
+}
+
 #[cfg(test)]
 mod tests {
 	use paperback_core::config::ShortcutsConfig;
@@ -156,6 +213,15 @@ mod tests {
 		assert_eq!(shortcut_action(&shortcuts, WXK_SPACE, COMMAND), None);
 		assert_eq!(shortcut_action(&shortcuts, 'F' as i32, CONTROL | COMMAND), Some(ActionId::ToggleFullScreen));
 		assert_eq!(shortcut_action(&shortcuts, 'F' as i32, COMMAND), Some(ActionId::Find));
+	}
+
+	#[test]
+	fn only_the_standard_editing_keys_are_kept_for_controls() {
+		assert_eq!(editing_action("a"), Some(sel!(selectAll:)));
+		assert_eq!(editing_action("c"), Some(sel!(copy:)));
+		assert_eq!(editing_action("v"), Some(sel!(paste:)));
+		assert_eq!(editing_action("x"), Some(sel!(cut:)));
+		assert_eq!(editing_action("d"), None, "Command+D and other access keys still press their buttons");
 	}
 
 	#[test]

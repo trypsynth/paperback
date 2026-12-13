@@ -80,18 +80,37 @@ fn reads_mirrored(page: &DynamicImage, recognize: &mut Recognize<'_>) -> bool {
 		.any(|flipped| recognize(flipped).is_ok_and(|(lines, ..)| check::plausible_text(&lines) >= SIDE_TEXT_WORDS))
 }
 
-/// `recognize` reads one image; it's called again for each other orientation tried, only when the page as scanned reads poorly.
+/// Whether the OCR engine reads a page upside down by itself. Apple's Vision does; Windows' OCR and Tesseract read an upside-down page as nonsense instead, with plenty of it looking like words.
+const ENGINE_TURNS_PAGES: bool = cfg!(target_os = "macos");
+
+/// `recognize` reads one image; it's called again for each other orientation tried.
 pub fn read(page: &DynamicImage, recognize: &mut dyn FnMut(&DynamicImage) -> Result<Reading, OcrError>) -> ReadPage {
+	read_with(page, recognize, !ENGINE_TURNS_PAGES)
+}
+
+/// With `try_upside_down`, the page is always read upside down as well, since a page of text read upside down comes back as plenty of word-shaped nonsense ("puo", "aq", "pauom"), far more than [`check::worth_turning`] lets through; which way wins is still up to [`check::best_turn`]. All four ways are tried only when the page as scanned reads poorly.
+fn read_with(
+	page: &DynamicImage,
+	recognize: &mut dyn FnMut(&DynamicImage) -> Result<Reading, OcrError>,
+	try_upside_down: bool,
+) -> ReadPage {
 	let (mut lines, mut width, mut height) = match recognize(page) {
 		Ok(reading) => reading,
 		Err(error) => return ReadPage { error: Some(error), ..ReadPage::default() },
 	};
 	let mut result = ReadPage::default();
 	let upright = check::plausible_text(&lines);
-	if check::worth_turning(upright) {
+	let turns: &[Turn] = if check::worth_turning(upright) {
+		&Turn::OTHERS
+	} else if try_upside_down {
+		&[Turn::Half]
+	} else {
+		&[]
+	};
+	if !turns.is_empty() {
 		let mut tried = vec![(Turn::None, upright)];
 		let mut best: Option<(Turn, DynamicImage, Reading)> = None;
-		for turn in Turn::OTHERS {
+		for &turn in turns {
 			let turned = turn.apply(page);
 			let Ok(reading) = recognize(&turned) else { continue };
 			let words = check::plausible_text(&reading.0);
@@ -184,10 +203,50 @@ mod tests {
 		}
 	}
 
+	/// What Windows' OCR read from a page of a novel scanned upside down: word-shaped nonsense, much of which counts as plausible.
+	const READ_UPSIDE_DOWN: &str = "dn SDM uns aaogaq ewo puo. u06aq JOM put op 04 paaa6D gue ur suoq uo 4uads. aq ptnoM Kauow noq4 PDOJ uoto s60qpuos o punq. pauom euos euop aq ptnoqs epuap asnoqtooq nouno. puo dö4saoop paddD1 MON paq oaa UöAöU poq. pws uöLB UöAö paqsom ö6püq ö d0ds suamsau vapto pool o aeqWöLJöJ plnoo KpoqoN. upanqo puwaq w SIOLJWD PöAOLJ poq pauuo 014M. puo aepun öJöM sppu uamot udv JO puo es öUOLJ";
+
+	/// Like [`stand_in`], but with a full page of text, which read the wrong way up comes back as plenty of word-shaped nonsense, as Windows' OCR and Tesseract give: on the real page, 86 plausible words against 155 the right way up.
+	fn nonsense_upside_down(calls: &mut usize) -> impl FnMut(&DynamicImage) -> Result<Reading, OcrError> + '_ {
+		let page = [PARAGRAPH; 4].join(". ");
+		move |image| {
+			*calls += 1;
+			let readable = image.to_luma8().get_pixel(0, 0).0[0] == 0;
+			let text = if readable { page.as_str() } else { READ_UPSIDE_DOWN };
+			Ok((words(text, 2.0), image.width(), image.height()))
+		}
+	}
+
 	#[test]
-	fn an_upright_page_is_read_once() {
+	fn upside_down_nonsense_is_more_than_enough_to_skip_turning() {
+		// Why an engine that can't read a page upside down has to try it anyway.
+		assert!(!check::worth_turning(check::plausible_text(&words(READ_UPSIDE_DOWN, 2.0))));
+	}
+
+	#[test]
+	fn a_page_read_upside_down_as_nonsense_is_turned() {
 		let mut calls = 0;
-		let read = read(&page_turned(Turn::None), &mut stand_in(&mut calls));
+		let read = read_with(&page_turned(Turn::Half), &mut nonsense_upside_down(&mut calls), true);
+		assert_eq!(calls, 2);
+		assert_eq!(read.turn, Some(Turn::Half));
+		assert!(read.turned.is_some());
+		assert!(read.lines[0].text.starts_with("The committee"));
+	}
+
+	#[test]
+	fn an_upright_page_is_also_read_upside_down_and_kept_as_it_is() {
+		let mut calls = 0;
+		let read = read_with(&page_turned(Turn::None), &mut nonsense_upside_down(&mut calls), true);
+		assert_eq!(calls, 2);
+		assert_eq!(read.turn, None);
+		assert!(read.turned.is_none());
+		assert!(read.lines[0].text.starts_with("The committee"));
+	}
+
+	#[test]
+	fn an_engine_that_turns_pages_itself_reads_an_upright_page_once() {
+		let mut calls = 0;
+		let read = read_with(&page_turned(Turn::None), &mut stand_in(&mut calls), false);
 		assert_eq!(calls, 1);
 		assert_eq!(read.turn, None);
 		assert!(read.turned.is_none());

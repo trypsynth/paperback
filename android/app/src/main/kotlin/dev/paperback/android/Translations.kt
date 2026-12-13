@@ -9,9 +9,14 @@ object Translations {
 
 	internal var pluralRule: PluralRule? = null
 
+	/** The catalogue the app's strings come from, named as its po file is (`hu`, `pt_br`), which the core's own strings are then translated with too. */
+	var language: String = "en"
+		private set
+
 	fun load(context: Context) {
 		val match = bestLocaleMatch(assetLocaleTags(context, "translations", "", ".json"), Locale.getDefault())
 			?: return
+		language = match
 		try {
 			val json = context.assets
 				.open("translations/$match.json")

@@ -8,7 +8,7 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <div class="hero">
 <div class="hero-text">
 <h1>Read anything, on anything</h1>
-<p class="lede">Every book and document in one app. EPUBs, PDFs, Word files, Kindle books, and more open side by side in tabs, and you read and search them all the same way. Paperback can read any of them out loud, too.</p>
+<p class="lede">Every book and document in one app. EPUBs, PDFs, Word files, and more open side by side in tabs, and you read and search them all the same way. Paperback can read any of them out loud, too.</p>
 <ul class="cta">
 <li><a id="hero-download" href="/downloads">Download Paperback</a></li>
 <li id="hero-phones"><a href="/downloads#mobile-apps">iPhone, iPad, and Android</a></li>
@@ -79,7 +79,7 @@ The [manual](/readme.html) lists every feature and keyboard shortcut.
 
 ## Formats
 
-Paperback opens more than twenty formats, including EPUB, Kindle books, PDF (even scanned ones), Word, PowerPoint, web pages, DAISY books, and MP3 and M4B audiobooks.
+Paperback opens more than twenty formats, including EPUB, PDF (even scanned ones), Word, PowerPoint, web pages, DAISY books, and MP3 and M4B audiobooks.
 
 <details>
 <summary>See all the formats Paperback opens</summary>
@@ -94,7 +94,7 @@ Paperback opens more than twenty formats, including EPUB, Kindle books, PDF (eve
 <li>Markdown</li>
 <li>Microsoft Word (.docx, .doc, and Word 6 and 95)</li>
 <li>M4B audio books</li>
-<li>MOBI, AZW, and AZW3 (Kindle)</li>
+<li>MOBI, AZW, and AZW3, without DRM</li>
 <li>MP3 audio books</li>
 <li>OpenDocument text and presentations</li>
 <li>PDF, including scanned PDFs through OCR</li>

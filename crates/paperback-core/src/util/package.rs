@@ -59,11 +59,13 @@ pub fn is_braille_package(package: &str) -> bool {
 	})
 }
 
-/// Whether a package document is a DAISY 3 book's: its manifest holds DTBook or SMIL, or it names the DAISY standard, Z39.86.
+/// Whether a package document is a DAISY 3 book's: its manifest holds DTBook or SMIL. Naming the DAISY standard, Z39.86, isn't enough, as a Bookshare EPUB made from a DAISY book names it as its source format, and an EPUB's read-along audio is SMIL too, but typed `application/smil+xml`.
 #[must_use]
 pub fn is_daisy_package(package: &str) -> bool {
 	let lower = package.to_ascii_lowercase();
-	lower.contains("application/x-dtbook+xml") || lower.contains("application/smil") || lower.contains("z39.86")
+	lower.contains("application/x-dtbook+xml")
+		|| lower.contains("\"application/smil\"")
+		|| lower.contains("'application/smil'")
 }
 
 /// The zip copy of the book whose package document is `opf`, made the first time and reused while none of its files change, so the book keeps its reading position. The book's folder is the nearest one above `opf` whose `META-INF/container.xml` names it, as in an unzipped EPUB, or else `opf`'s own, as in an eBraille file set, whose container this writes.
@@ -218,6 +220,18 @@ fn write_zip(root: &Path, container: &str, files: &BTreeSet<String>, output: &Pa
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	#[test]
+	fn an_epub_made_from_a_daisy_book_is_not_one() {
+		// as Bookshare's EPUBs name the DAISY book they were made from, with read-along audio as an EPUB has it
+		let epub = r#"<package version="3.0"><metadata><meta property="dcterms:format">ANSI/NISO Z39.86-2005</meta></metadata><manifest><item href="c1.smil" media-type="application/smil+xml"/></manifest></package>"#;
+		assert!(!is_daisy_package(epub));
+		let daisy = r#"<package><manifest><item href="book.xml" media-type="application/x-dtbook+xml"/><item href="s1.smil" media-type="application/smil"/></manifest></package>"#;
+		assert!(is_daisy_package(daisy));
+		assert!(is_daisy_package(
+			r#"<package><manifest><item href="s1.smil" media-type="application/smil"/></manifest></package>"#
+		));
+	}
 
 	#[test]
 	fn resolves_manifest_paths_inside_the_book() {

@@ -170,7 +170,7 @@ formats! {
 	},
 	HTML {
 		name: "HTML Files",
-		extensions: ["htm", "html", "shtml", "xhtml"],
+		extensions: ["htm", "html", "shtml", "xhtml", "zip"],
 		mime_types: ["text/html", "application/xhtml+xml"],
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
 	},
@@ -375,10 +375,10 @@ mod tests {
 		assert!(PDF.installer.offered_as_default && !PDF.installer.default_checked);
 	}
 
-	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310).
+	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310). A `.zip` of pages is a newspaper, as RNIB sends them.
 	#[test]
-	fn html_covers_server_side_include_pages() {
-		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml"]);
+	fn html_covers_server_side_include_pages_and_zips_of_pages() {
+		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml", "zip"]);
 	}
 
 	/// The Word parser marks lists, their items and pages, and the mobile apps only offer those to step through for a format that claims them.

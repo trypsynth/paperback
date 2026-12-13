@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
@@ -9,7 +9,7 @@ use patois::t;
 use wxdragon::utils;
 use wxdragon::{prelude::*, timer::Timer};
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::HotkeyHandle;
 use super::{
 	DocumentManager, close_active_document_announced, display_title, menu, tab_index_for_key,
@@ -154,12 +154,12 @@ pub(super) fn bind_teardown(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
 	timers: &[Rc<Timer<Frame>>],
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
 	let dm_for_close = Rc::clone(doc_manager);
 	let config_for_close = Rc::clone(config);
 	let timers_for_close = timers.to_vec();
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	let hotkey_for_close = Rc::clone(hotkey_handle);
 	frame.on_close(move |event| {
 		// Blocking on a lock held further up the stack hangs here for good, so the log says whether that's what happened.
@@ -211,7 +211,7 @@ pub(super) fn bind_teardown(
 		// Here rather than only after the event loop, since Windows may end the process once it has closed the window at shutdown.
 		problem_report::end_session();
 		// Dropping the registration gives the chord back to the system.
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		drop(hotkey_for_close.borrow_mut().take());
 		// A tick during teardown reaches a destroyed handler, an access violation; stopped only past the macOS veto, or they'd stay stopped when the window came back.
 		for timer in &timers_for_close {

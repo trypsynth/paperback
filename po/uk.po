@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 17:17+0000\n"
-"PO-Revision-Date: 2026-12-03 15:56+0200\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"PO-Revision-Date: 2026-12-07 00:41+0200\n"
 "Last-Translator: Ivan Shtefuriak <ip0877@gmail.com>\n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -237,6 +237,253 @@ msgstr ""
 "Не встановлено жодної мови для розпізнавання тексту (OCR). Встановіть мовний "
 "пакет Tesseract за допомогою вашого менеджера пакетів."
 
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "Планшет"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+msgid "Document feeder, one side"
+msgstr "Автоподавач документів, одностороннє сканування"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "Автоподавач документів, двостороннє сканування"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+msgid "Page %d: no text found."
+msgstr "Сторінка %d: текст не знайдено."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Сторінка %d: %d символ."
+msgstr[1] "Сторінка %d: %d символи."
+msgstr[2] "Сторінка %d: %d символів."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Сторінка %d: %d слово."
+msgstr[1] "Сторінка %d: %d слова."
+msgstr[2] "Сторінка %d: %d слів."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "Сторінку %d було перевернуто догори дригом; виправлено."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "Сторінку %d було повернуто набік; виправлено."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "Частина тексту торкається краю, отже сторінка може лежати нерівно."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "Знайдено лише трохи тексту, отже сторінка може лежати нерівно."
+
+msgid ""
+"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
+"go on to the next page."
+msgstr ""
+"Щоб відсканувати її ще раз, вирівняйте сторінку та виберіть «Пересканувати». "
+"Інакше натисніть Enter, щоб перейти до наступної сторінки."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid ""
+"Page %d looks blank. If it is the wrong side up, turn it over and choose "
+"Rescan. Otherwise choose Skip to leave it out."
+msgstr ""
+"Сторінка %d виглядає порожньою. Якщо вона лежить не тим боком, переверніть "
+"її та виберіть «Пересканувати». Інакше виберіть «Пропустити», щоб не "
+"додавати її."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Вона виглядає порожньою; можливо, її покладено не тим боком."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid ""
+"Every page was blank. The pages might be the wrong side up. Turn the stack "
+"over and scan again."
+msgstr ""
+"Усі сторінки виявилися порожніми. Можливо, їх покладено не тим боком. "
+"Переверніть стос і відскануйте ще раз."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid ""
+"Put the next page on the glass and press Enter to scan it, or press Escape "
+"to finish."
+msgstr ""
+"Покладіть наступну сторінку на скло та натисніть Enter, щоб відсканувати її, "
+"або натисніть Escape, щоб завершити."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "Відскановано %d сторінку."
+msgstr[1] "Відскановано %d сторінки."
+msgstr[2] "Відскановано %d сторінок."
+
+msgid ""
+"%d blank page left out. It might have been the wrong side up; turn it over "
+"and choose Scan More to scan it again."
+msgid_plural ""
+"%d blank pages left out. They might have been the wrong side up; turn them "
+"over and choose Scan More to scan them again."
+msgstr[0] ""
+"Пропущено %d порожню сторінку. Можливо, папір було покладено не тим боком; "
+"переверніть його та виберіть «Сканувати ще», щоб відсканувати повторно."
+msgstr[1] ""
+"Пропущено %d порожні сторінки. Можливо, папір було покладено не тим боком; "
+"переверніть його та виберіть «Сканувати ще», щоб відсканувати повторно."
+msgstr[2] ""
+"Пропущено %d порожніх сторінок. Можливо, папір було покладено не тим боком; "
+"переверніть його та виберіть «Сканувати ще», щоб відсканувати повторно."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d аркуш"
+msgstr[1] "%d аркуші"
+msgstr[2] "%d аркушів"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d сторінка"
+msgstr[1] "%d сторінки"
+msgstr[2] "%d сторінок"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "Пропущено %d порожній бік"
+msgstr[1] "Пропущено %d порожні боки"
+msgstr[2] "Пропущено %d порожніх боків"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+#| msgid "{}, {}, modified {}{}"
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr ""
+"Щоб відсканувати ще, завантажте їх і натисніть Enter. Натисніть Escape, щоб "
+"завершити."
+
+#. TRANSLATORS: Said when a scan starts
+msgid "Scanning."
+msgstr "Сканування."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "Пошук сканерів..."
+
+msgid ""
+"No scanners were found. Check that the scanner is turned on and connected, "
+"and that the system's own scanning app can see it, then try again."
+msgstr ""
+"Сканерів не знайдено. Перевірте, чи сканер увімкнено та під’єднано, і чи "
+"бачить його вбудований системний застосунок для сканування, а потім "
+"повторіть спробу."
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "Сканування зупинено."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "Сканування вже триває."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "Сканування зупинено: %s"
+
+msgid ""
+"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
+"network scanners, from your package manager."
+msgstr ""
+"Для сканування потрібен SANE. Установіть пакет sane-utils, а для мережевих "
+"сканерів — також sane-airscan через менеджер пакетів."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Відсканований документ, %d сторінка."
+msgstr[1] "Відсканований документ, %d сторінки."
+msgstr[2] "Відсканований документ, %d сторінок."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr ""
+"Завершення сканування. Paperback повідомить, коли документ буде готовий."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid ""
+"This scan is still being read. Save or close it once Paperback says the "
+"document is complete."
+msgstr ""
+"Цей скан ще обробляється. Збережіть або закрийте його, щойно Paperback "
+"повідомить, що документ готовий."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid ""
+"A scan is still being read. Quit anyway? Pages already added are kept; pages "
+"not yet read are lost."
+msgstr ""
+"Скан ще обробляється. Усе одно вийти? Уже додані сторінки буде збережено, а "
+"ще не оброблені — втрачено."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Зупинити сканування? Відскановані наразі сторінки буде збережено."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+msgid "Page %d could not be saved: %s."
+msgstr "Не вдалося зберегти сторінку %d: %s."
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] "Сканування зупинено. %d попередню сторінку збережено."
+msgstr[1] "Сканування зупинено. %d попередні сторінки збережено."
+msgstr[2] "Сканування зупинено. %d попередніх сторінок збережено."
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "Відскановану сторінку не вдалося обробити, тому її пропущено."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "Наразі %d сторінка."
+msgstr[1] "Наразі %d сторінки."
+msgstr[2] "Наразі %d сторінок."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "Ще %d сторінка мала зауваження."
+msgstr[1] "Ще %d сторінки мали зауваження."
+msgstr[2] "Ще %d сторінок мали зауваження."
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid ""
+"Several pages in a row had no text that could be read. The OCR language "
+"might not match the document."
+msgstr ""
+"На кількох сторінках поспіль не вдалося розпізнати текст. Можливо, мова "
+"розпізнавання не збігається з мовою документа."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid ""
+"that folder is where Paperback keeps scans in progress. Choose another "
+"folder."
+msgstr ""
+"у цій папці Paperback зберігає скани в процесі обробки. Виберіть іншу папку."
+
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
 msgstr "Немає наступного абзацу."
@@ -433,6 +680,22 @@ msgstr "Відкрити з &посилання ..."
 msgid "Open documents from web links"
 msgstr "Відкривати документи за вебпосиланнями"
 
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+msgid "&Scan Document..."
+msgstr "&Сканувати документ..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "Сканувати сторінки зі сканера та прочитати їх"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+msgid "Sa&ve Scan As..."
+msgstr "Зберегти с&кан як..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "Зберегти відсканований документ"
+
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
 msgstr "&Закрити"
@@ -443,7 +706,7 @@ msgstr "Закрити поточний документ"
 
 #. TRANSLATORS: Menu item in the File menu to close all open documents.
 msgid "Close &All"
-msgstr "Закрити &Усі"
+msgstr "Закрити &всі"
 
 #. TRANSLATORS: Status-bar help text for the File > Close All menu item.
 msgid "Close all documents"
@@ -915,6 +1178,7 @@ msgid "Missing"
 msgstr "Відсутній"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Відкрити"
 
@@ -1922,6 +2186,167 @@ msgstr "Scribe"
 msgid "Advanced"
 msgstr "Розширені налаштування"
 
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+msgid "Scan Document"
+msgstr "Сканування документа"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "&Сканер:"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s (не відповідає)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+msgid "So&urce:"
+msgstr "&Джерело:"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "&Колір:"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "Відтінки сірого"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "Кольоровий"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+msgid "&Resolution:"
+msgstr "&Роздільна здатність:"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%d точок на дюйм"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "&Пропускати порожні сторінки"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "&Знайти інші сканери..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "&Сканувати"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+msgid "Scanning"
+msgstr "Сканування"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "Сканувати &ще"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+msgid "Scan &Next Page"
+msgstr "Сканувати &наступну сторінку"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "П&ересканувати"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "Пр&опустити"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "&Зупинити"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+msgid "&Done"
+msgstr "&Готово"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+msgid "Save Scan"
+msgstr "Збереження скану"
+
+msgid ""
+"%s hasn't been saved. Save it before closing? If you don't, the scan is "
+"deleted."
+msgstr ""
+"Документ «%s» не збережено. Зберегти його перед закриттям? Інакше скан буде "
+"видалено."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+msgid "&Save..."
+msgstr "&Зберегти..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+msgid "&Don't Save"
+msgstr "&Не зберігати"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+msgid "Save Scan As"
+msgstr "Зберегти скан як"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Архіви коміксів (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "%s вже існує. Замінити?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "Незбережені скани"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] "Paperback знайшов %d незбережений скан з минулого разу."
+msgstr[1] "Paperback знайшов %d незбережені скани з минулого разу."
+msgstr[2] "Paperback знайшов %d незбережених сканів з минулого разу."
+
+msgid ""
+"%d of them was cut short when Paperback closed unexpectedly, and its "
+"complete pages have been recovered."
+msgid_plural ""
+"%d of them were cut short when Paperback closed unexpectedly, and their "
+"complete pages have been recovered."
+msgstr[0] ""
+"%d із них було перервано, коли Paperback несподівано закрився, але всі "
+"готові сторінки відновлено."
+msgstr[1] ""
+"%d із них було перервано, коли Paperback несподівано закрився, але всі "
+"готові сторінки відновлено."
+msgstr[2] ""
+"%d із них було перервано, коли Paperback несподівано закрився, але всі "
+"готові сторінки відновлено."
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural ""
+"%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "%d із них не вдалося відкрити зараз; дані залишено без змін."
+msgstr[1] "%d із них не вдалося відкрити зараз; дані залишено без змін."
+msgstr[2] "%d із них не вдалося відкрити зараз; дані залишено без змін."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr ""
+"Відкрити їх зараз? Якщо вибрати «Залишити на потім», програма запитає знову "
+"наступного разу."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+msgid "&Delete..."
+msgstr "&Видалити..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "&Залишити на потім"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] "Видалити %d незбережений скан? Цю дію не можна скасувати."
+msgstr[1] "Видалити %d незбережені скани? Цю дію не можна скасувати."
+msgstr[2] "Видалити %d незбережених сканів? Цю дію не можна скасувати."
+
 #. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 msgid "My Scribe Documents"
 msgstr "Мої документи Scribe"
@@ -1941,13 +2366,6 @@ msgstr "Назва"
 #. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
 msgid "Added"
 msgstr "Додано"
-
-#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
-msgid "%d page"
-msgid_plural "%d pages"
-msgstr[0] "%d сторінка"
-msgstr[1] "%d сторінки"
-msgstr[2] "%d сторінок"
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 msgid "Move to &Trash"
@@ -2060,6 +2478,10 @@ msgstr "Імпорт даних документа"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Потрібно ввести пароль."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Не вдалося зберегти скан: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3119,6 +3541,32 @@ msgstr "Перейти до &відсотка"
 msgid "Go to percent"
 msgstr "Перейти до відсотка"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "Scan"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr "«Зберегти скан як» призначено лише для відсканованих документів.)"
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Збережено як %s."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr "Відновлення перерваних сканів..."
+
+msgid ""
+"%s was cut short when Paperback closed; its complete pages have been "
+"recovered."
+msgstr ""
+"«%s» було перервано, коли Paperback закрився; усі готові сторінки відновлено."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "«%s» не вдалося відкрити зараз; файл збережено."
+
 #. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
 msgid "Convert with Scribe"
 msgstr "Перетворення за допомогою Scribe"
@@ -3300,6 +3748,14 @@ msgstr "Відкрити..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "Відкрити з посилання..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Scan Document..."
+msgstr "Сканувати документ..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Save Scan As..."
+msgstr "Зберегти скан як..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
@@ -5983,12 +6439,6 @@ msgstr ""
 
 #~ msgid "1.5\\u{00d7}"
 #~ msgstr "1.5\\u{00d7}"
-
-#~ msgid "Selected %d character."
-#~ msgid_plural "Selected %d characters."
-#~ msgstr[0] "Вибрано %d символ."
-#~ msgstr[1] "Вибрано %d символи."
-#~ msgstr[2] "Вибрано %d символів."
 
 #~ msgid "Update failed"
 #~ msgstr "Оновлення не вдалося"

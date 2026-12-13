@@ -29,6 +29,9 @@ pub struct HtmlParser;
 
 impl Parser for HtmlParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
+		if Path::new(&context.file_path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("zip")) {
+			return super::epub::parse_html_zip(context);
+		}
 		tracing::debug!(path = %context.file_path, "parsing html file");
 		let bytes = fs::read(&context.file_path)
 			.with_context(|| format!("Failed to open HTML file '{}'", context.file_path))?;
