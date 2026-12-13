@@ -4860,9 +4860,9 @@ dependencies = [
 
 [[package]]
 name = "shipfitter"
-version = "0.2.6"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a76cc647c5313eccb3f0f198953e9165d6d1b6b6a449afe5855f7eadad2c2378"
+checksum = "05fef21d7821c5e9c5bee8c855992b77d4a53db05b8c8947f28cd45c6e26b8d6"
 dependencies = [
  "embed-manifest",
  "finl_unicode",
