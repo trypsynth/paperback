@@ -2,7 +2,7 @@ use std::{env, error::Error, process::Command};
 
 use crate::{
 	docs, print_help,
-	workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root},
+	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
 };
 
 pub fn android() -> Result<(), Box<dyn Error>> {
@@ -72,6 +72,7 @@ pub fn android() -> Result<(), Box<dyn Error>> {
 			"--crate-type",
 			"cdylib",
 		])
+		.args(if quick_build() { [&QUICK_PROFILE[..], &QUICK_RUSTC].concat() } else { Vec::new() })
 		.status()?;
 	if !status.success() {
 		return Err("cargo ndk build failed".into());
