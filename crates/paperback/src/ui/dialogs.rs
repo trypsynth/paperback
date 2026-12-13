@@ -57,7 +57,7 @@ pub use image_text::show_image_text_dialog;
 #[cfg(target_os = "linux")]
 mod linux_setup;
 #[cfg(target_os = "linux")]
-pub use linux_setup::{AssociationChoice, ChoiceAction, show_linux_setup_dialog};
+pub use linux_setup::{ChoiceAction, SetupChoice, show_linux_setup_dialog};
 mod note_entry;
 pub use note_entry::show_note_entry_dialog;
 mod open_as;
@@ -67,6 +67,8 @@ pub mod scan;
 pub use open_url::{confirm_download, show_open_url_dialog};
 mod options;
 pub(crate) use options::AUDIO_SEEK_AMOUNTS_SECONDS;
+#[cfg(target_os = "linux")]
+pub use options::is_settings_open;
 pub use options::{OptionsContext, OptionsDialogResult, PlaySample, show_options_dialog};
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_documents;

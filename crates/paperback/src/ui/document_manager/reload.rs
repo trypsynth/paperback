@@ -17,7 +17,7 @@ use super::{
 use crate::{
 	text_window::{TextWindow, should_use_whole_document, target_window_bounds},
 	ui::{
-		readability::{ReadabilityStyle, readability_style},
+		readability::{ParagraphLook, ReadabilityStyle, readability_style},
 		text_render::style_and_fill,
 	},
 	working_copy::WorkingCopy,
@@ -314,7 +314,8 @@ pub(super) fn install_session(
 		tab.session.get_window(start, end)
 	};
 	tab.window = TextWindow::of(&slice);
-	style_and_fill(tab.text_ctrl, &slice, &tab.window, style);
+	style_and_fill(tab.text_ctrl, &tab.session, &slice, &tab.window, style);
+	tab.look.set(ParagraphLook::of(style));
 	tab.panel.layout();
 	let restored = tab.window.to_local(restored_pos);
 	tab.text_ctrl.set_insertion_point(restored);

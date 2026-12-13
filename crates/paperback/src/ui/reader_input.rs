@@ -78,7 +78,7 @@ pub(super) fn build_text_ctrl(
 				.map(|(title, html)| (dm.frame, title, html))
 		};
 		if let Some((frame, title, html)) = dialog {
-			super::dialogs::show_web_view_dialog(&frame, &title, &html, false, None);
+			super::dialogs::show_web_view_dialog(&frame, &title, &html, false);
 		} else {
 			let mut dm = dm_for_enter.lock().unwrap();
 			dm.activate_current_link();

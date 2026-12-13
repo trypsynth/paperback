@@ -55,7 +55,7 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 	let mut entries = commands::menu_entries(&[ActionId::Reload], config);
 	entries.extend([
 		MenuEntry::Separator,
-		check(menu_ids::TOGGLE_WORD_WRAP, word_wrap_label, word_wrap_help, config.get_app_bool("word_wrap", false)),
+		check(menu_ids::TOGGLE_WORD_WRAP, word_wrap_label, word_wrap_help, config.get_app_bool("word_wrap", true)),
 		check(menu_ids::TOGGLE_FULL_SCREEN, full_screen_label, full_screen_help, false),
 		// TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 		submenu(t("Page &Layout"), t("How this document's pages are read"), page_layouts),

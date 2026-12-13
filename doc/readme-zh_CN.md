@@ -1,4 +1,4 @@
-# Paperback - 版本 1.1
+# Paperback - 版本 1.2
 
 ## 简介
 

@@ -1,4 +1,4 @@
-use std::{env, fs, fs::File, io::Write};
+use std::{env, fs, fs::File, io::Write, path::Path};
 
 use zip::{ZipWriter, write::FileOptions};
 
@@ -8,6 +8,7 @@ use crate::{
 	config::ConfigManager,
 	document::DocLen,
 	types::{NavDirection, NavTarget},
+	util::test_support::TempDir,
 };
 
 #[test]
@@ -344,4 +345,47 @@ fn navigate_section_names_each_file_of_a_real_plain_audio_zip() {
 	}
 	assert_eq!(announced, vec!["Track 10", "Track 2", "Track 1"]);
 	assert!(!session.navigate_section(position, false, false).found, "no file before the first to step onto");
+}
+
+/// A vocabulary book (#1383) with no headings of its own, whose contents point at the word in the middle of each entry's line.
+fn write_epub_with_contents_inside_lines(path: &Path) {
+	let mut writer = ZipWriter::new(fs::File::create(path).unwrap());
+	for (name, text) in [
+		(
+			"META-INF/container.xml",
+			r#"<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0"><rootfiles><rootfile full-path="content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>"#,
+		),
+		(
+			"content.opf",
+			r#"<package xmlns="http://www.idpf.org/2007/opf" version="2.0"><metadata/><manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/><item id="words" href="words.html" media-type="application/xhtml+xml"/></manifest><spine toc="ncx"><itemref idref="words"/></spine></package>"#,
+		),
+		(
+			"toc.ncx",
+			r#"<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><navMap><navPoint id="a"><navLabel><text>VANGUARD</text></navLabel><content src="words.html#a"/></navPoint><navPoint id="b"><navLabel><text>CONCUR</text></navLabel><content src="words.html#b"/></navPoint></navMap></ncx>"#,
+		),
+		(
+			"words.html",
+			r#"<html><body><p>Level 1</p><p>Word 17: <span id="a"></span>VANGUARD (VAN-gahrd)</p><p>The forefront of an action.</p><p>Word 18: <span id="b"></span>CONCUR (kun-KUR)</p><p>To agree.</p></body></html>"#,
+		),
+	] {
+		writer.start_file(name, FileOptions::<()>::default()).unwrap();
+		writer.write_all(text.as_bytes()).unwrap();
+	}
+	writer.finish().unwrap();
+}
+
+#[test]
+fn a_heading_made_from_a_contents_entry_inside_a_line_reads_the_whole_line() {
+	let dir = TempDir::new("contents_inside_lines");
+	let path = dir.join("words.epub");
+	write_epub_with_contents_inside_lines(&path);
+	let session = DocumentSession::new(&path.to_string_lossy(), "", "", ParseSettings::default()).unwrap();
+	let first = session.navigate_heading(0.into(), false, true, 0);
+	assert_eq!(first.marker_text, "Word 17: VANGUARD (VAN-gahrd)");
+	let second = session.navigate_heading(first.offset, false, true, 0);
+	assert_eq!(second.marker_text, "Word 18: CONCUR (kun-KUR)");
+	let headings: Vec<String> = session.heading_tree(0.into()).items.into_iter().map(|item| item.text).collect();
+	assert_eq!(headings, ["Word 17: VANGUARD (VAN-gahrd)", "Word 18: CONCUR (kun-KUR)"]);
+	let contents: Vec<&str> = session.handle.document().toc_items.iter().map(|item| item.name.as_str()).collect();
+	assert_eq!(contents, ["VANGUARD", "CONCUR"], "the contents keep the book's own labels");
 }

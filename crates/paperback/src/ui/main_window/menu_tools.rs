@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
@@ -7,7 +7,7 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, dialogs, menu, update_title_from_manager};
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
 
@@ -87,9 +87,8 @@ pub(super) fn handle_options(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
-	let current_language = TranslationManager::instance().lock().unwrap().current_language();
 	let book = dm.lock().unwrap().active_tab().map(|tab| tab.file_path.to_string_lossy().into_owned());
 	let configured_engine = config.lock().unwrap().get_app_string("tts_engine", "");
 	// Reading pauses the first time the sample plays, so the sample isn't spoken over the book, and carries on once Settings closes.
@@ -114,16 +113,39 @@ pub(super) fn handle_options(
 		}
 		return;
 	};
-	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book.as_deref());
+	// A different engine stops reading, so there's nothing left to carry on.
+	let engine_changed = apply_settings(
+		frame,
+		dm,
+		config,
+		book.as_deref(),
+		&options,
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
+		hotkey_handle,
+	);
+	if paused_reading.get() && !engine_changed {
+		dm.lock().unwrap().resume_read_aloud();
+	}
+}
+
+/// Saves `options` and applies whatever differs from the config to the open documents, the speech engine and the menus. Returns whether the speech engine changed, which stops reading.
+fn apply_settings(
+	frame: &Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	book: Option<&str>,
+	options: &dialogs::OptionsDialogResult,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+) -> bool {
+	let current_language = TranslationManager::instance().lock().unwrap().current_language();
+	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book);
 	let cfg = config.lock().unwrap();
-	options.save(&cfg, book.as_deref());
+	options.save(&cfg, book);
 	logkeeper::set_level(options.advanced.log_level);
 	cfg.flush();
 	tracing::info!("settings saved");
-	#[cfg(target_os = "windows")]
-	{
-		re_register_hotkey(hotkey_handle, options.general.hotkey.as_ref());
-	}
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
+	re_register_hotkey(hotkey_handle, options.general.hotkey.as_ref());
 	drop(cfg);
 	let (was, look) = (&old.appearance, &options.appearance);
 	let font_changed = was.readability_font != look.readability_font;
@@ -165,21 +187,17 @@ pub(super) fn handle_options(
 		let dm_ref = dm.lock().unwrap();
 		update_title_from_manager(frame, &dm_ref);
 	}
-	match (&old.audio.speech, &options.audio.speech) {
-		(Some(was), Some(now)) if was != now => {
-			let mut dm_ref = dm.lock().unwrap();
-			// A different engine stops reading, so there's nothing left to carry on.
-			if was.engine == now.engine {
-				dm_ref.restart_read_aloud();
-				if paused_reading.get() {
-					dm_ref.resume_read_aloud();
-				}
-			} else {
-				dm_ref.set_speech_engine(&now.engine);
-			}
+	let mut engine_changed = false;
+	if let (Some(was), Some(now)) = (&old.audio.speech, &options.audio.speech)
+		&& was != now
+	{
+		let mut dm_ref = dm.lock().unwrap();
+		if was.engine == now.engine {
+			dm_ref.restart_read_aloud();
+		} else {
+			dm_ref.set_speech_engine(&now.engine);
+			engine_changed = true;
 		}
-		_ if paused_reading.get() => dm.lock().unwrap().resume_read_aloud(),
-		_ => {}
 	}
 	let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
 	frame.set_menu_bar(menu_bar);
@@ -189,13 +207,14 @@ pub(super) fn handle_options(
 	drop(dm_ref);
 	menu::update_menu_item_states(frame, has_docs);
 	menu::update_reopen_state(frame, has_reopen);
+	engine_changed
 }
 
 pub(super) fn handle_customize_shortcuts(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
 	let initial = {
 		let cfg = config.lock().unwrap();
@@ -208,7 +227,7 @@ pub(super) fn handle_customize_shortcuts(
 			cfg.set_hotkey(updated.window_hotkey.as_ref());
 			cfg.flush();
 		}
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		if updated.window_hotkey != initial.window_hotkey {
 			re_register_hotkey(hotkey_handle, updated.window_hotkey.as_ref());
 		}

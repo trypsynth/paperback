@@ -1,24 +1,27 @@
-# Paperback - version 1.1
+# Paperback - version 1.2
 
 ## Introduction
 
-Paperback is a lightweight, fast, and accessible reader for ebooks, documents, and audio books, for everyone, from casual readers to heavy power users. It's designed for screen reader accessibility, fast speeds, and a bloat-free experience.
+Paperback is a reader for ebooks, documents, and audiobooks. EPUBs, PDFs, Word files, and more open side by side in tabs, and you move through, search, and bookmark them all with the same commands. It can read any of them out loud, too.
+
+Paperback works fully with screen readers, but it isn't only for blind readers: you can choose the font, size, colors, and spacing that suit you.
 
 ## System Requirements
 
-Paperback runs on Windows 10/11, all the modern versions of ARM macOS, Linux, iOS 17 and later, and Android 7 and later. The iOS and Android apps are on the App Store and Google Play.
+Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux systems. On iPhone and iPad it needs iOS 17 or later, and on Android it needs Android 7 or later. The phone apps are on the App Store and Google Play.
 
 ## Features
 
-* Completely standalone, not requiring any software to be installed on your computer to start reading.
-* Incredibly fast, even on old hardware.
-* Simple tabbed interface, allowing you to open as many documents as you want side-by-side.
+* Needs nothing else installed to start reading.
+* Big books open in a moment, even on an old computer.
+* Keeps as many documents open in tabs as you like.
 * Saves your exact reading position across every document you open.
 * Optionally remembers what documents you had open when you closed the program, and restores them on next launch.
 * Includes navigation functionality similar to that found in the web browsing mode of many screen readers to quickly and easily navigate through documents.
 * Includes a robust find dialog, including features such as history and regular expression support.
 * Can be run entirely portably, or installed with file associations automatically set up.
-* Supports a massive array of common file formats.
+* Opens more than twenty formats, listed under Currently supported file types.
+* Reads any document out loud in the voice you choose, as fast or slow as you like.
 * Plays audio books, with adjustable speed and bookmarks that remember the exact time.
 * Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.
 * Scans paper documents from a flatbed or document feeder scanner, saying each step out loud, and reads them with OCR.
@@ -50,6 +53,7 @@ Paperback supports the following formats and extensions:
 
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
 * Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, `.pef`)
+* Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
 * Comic book archives (`.cbz`, `.cbr`)
 * CHM help files (`.chm`)
 * DAISY books (`.opf`, `.zip`)

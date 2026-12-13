@@ -111,7 +111,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_IMAGES,
 	},
 	/// Qt Compressed Help, as `qhelpgenerator` builds it for Qt Assistant and Qt Creator.
-	/// `application/x-qt-qch` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-qt-qch` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	QCH {
 		name: "Qt Compressed Help files",
 		extensions: ["qch"],
@@ -119,7 +119,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_SECTIONS | SUPPORTS_IMAGES | SUPPORTS_FIGURES,
 	},
 	/// Books saved by QRead, a discontinued reader; often the only copy left of a book it opened.
-	/// `application/x-qread` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-qread` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	QRD {
 		name: "QRead books",
 		extensions: ["qrd"],
@@ -127,7 +127,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_PAGES,
 	},
 	/// Declared ahead of [`WORD`] so it gets first crack at the `.zip` both claim.
-	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	DAISY {
 		name: "DAISY Books",
 		extensions: ["opf", "zip"],
@@ -170,7 +170,7 @@ formats! {
 	},
 	HTML {
 		name: "HTML Files",
-		extensions: ["htm", "html", "shtml", "xhtml"],
+		extensions: ["htm", "html", "shtml", "xhtml", "zip"],
 		mime_types: ["text/html", "application/xhtml+xml"],
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
 	},
@@ -207,6 +207,13 @@ formats! {
 		extensions: ["pef"],
 		mime_types: ["application/x-pef+xml"],
 		flags: SUPPORTS_PAGES | SUPPORTS_TOC,
+	},
+	/// Japanese braille, back-translated to kana with MOMO's table rather than the reader's liblouis one.
+	BES {
+		name: "BES Braille Files",
+		extensions: ["bes", "bet"],
+		mime_types: ["application/x-bes"],
+		flags: SUPPORTS_PAGES,
 	},
 	MARKDOWN {
 		name: "Markdown Files",
@@ -375,10 +382,10 @@ mod tests {
 		assert!(PDF.installer.offered_as_default && !PDF.installer.default_checked);
 	}
 
-	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310).
+	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310). A `.zip` of pages is a newspaper, as RNIB sends them.
 	#[test]
-	fn html_covers_server_side_include_pages() {
-		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml"]);
+	fn html_covers_server_side_include_pages_and_zips_of_pages() {
+		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml", "zip"]);
 	}
 
 	/// The Word parser marks lists, their items and pages, and the mobile apps only offer those to step through for a format that claims them.

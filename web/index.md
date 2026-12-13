@@ -16,7 +16,7 @@ description: Paperback opens ebooks, documents, and audiobooks, and can read any
 <p class="hero-note">Free for Windows, Mac, and Linux. $19.99 for iPhone, iPad, and Android. No ads, no tracking.</p>
 </div>
 <div class="hero-shots">
-<img class="shot-mac" src="/images/screens/mac-reading.jpg" width="1200" height="900" alt="Paperback on a Mac, showing the first chapter of Pride and Prejudice in large, clear text." />
+<img class="shot-mac" src="/images/screens/mac-reading.jpg" width="1200" height="900" alt="Paperback on a Mac, showing the start of chapter two of Pride and Prejudice: an illustrated first letter above the text, in large, clear type with space between paragraphs." />
 <img class="shot-phone" src="/images/screens/iphone-reading.jpg" width="508" height="1100" alt="Paperback on an iPhone, showing the first chapter of Alice's Adventures in Wonderland." />
 </div>
 </div>

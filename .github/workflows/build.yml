@@ -404,6 +404,9 @@ jobs:
         targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
     - name: Install cargo-ndk
       run: cargo install cargo-ndk
+    # The mobile core carries its translations, compiled by gettext's msgfmt.
+    - name: Install gettext
+      run: sudo apt-get update && sudo apt-get install -y gettext
     - name: Cache Rust dependencies
       uses: Swatinem/rust-cache@v2
     - name: Cache Gradle packages
@@ -469,6 +472,11 @@ jobs:
         targets: aarch64-apple-ios,aarch64-apple-ios-sim
     - name: Cache Rust build artifacts
       uses: Swatinem/rust-cache@v2
+    # The mobile core carries its translations, compiled by gettext's msgfmt.
+    - name: Install gettext
+      run: |
+        brew install gettext
+        echo "/opt/homebrew/opt/gettext/bin" >> $GITHUB_PATH
     - name: Build the XCFramework and Swift bindings
       run: cargo xtask ios --release
     # Unsigned build: sideloading tools add the tester's own signature on install.
