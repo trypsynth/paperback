@@ -33,6 +33,12 @@ impl ReaderCtrl {
 	}
 
 	pub fn show_position(self, pos: CtrlPos) {
+		// A picture above the first paragraph is above the text on the Mac, where showing the first character would cut it off.
+		#[cfg(target_os = "macos")]
+		if pos.get() == 0 {
+			scroll_to_top(self.0);
+			return;
+		}
 		self.0.show_position(pos.get());
 	}
 
@@ -69,5 +75,20 @@ impl Deref for ReaderCtrl {
 
 	fn deref(&self) -> &TextCtrl {
 		&self.0
+	}
+}
+
+#[cfg(target_os = "macos")]
+fn scroll_to_top(text_ctrl: TextCtrl) {
+	use objc2_app_kit::{NSScrollView, NSView};
+	use objc2_foundation::NSPoint;
+	let scroll_view = text_ctrl.get_handle().cast::<NSScrollView>();
+	if scroll_view.is_null() {
+		return;
+	}
+	// wxWidgets' text control is an NSScrollView around the text view, and this runs on the UI thread.
+	if let Some(view) = unsafe { &*scroll_view }.documentView() {
+		let view: &NSView = &view;
+		view.scrollPoint(NSPoint::new(0.0, 0.0));
 	}
 }

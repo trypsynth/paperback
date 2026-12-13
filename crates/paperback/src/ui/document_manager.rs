@@ -21,7 +21,7 @@ use crate::{
 	audio_player::AudioPlayer,
 	read_aloud::Speaker,
 	text_window::TextWindow,
-	ui::{bookmark_sounds::Unit, navigation::announce, reader_ctrl::ReaderCtrl},
+	ui::{bookmark_sounds::Unit, navigation::announce, readability::ParagraphLook, reader_ctrl::ReaderCtrl},
 	working_copy::WorkingCopy,
 };
 
@@ -57,6 +57,8 @@ pub struct DocumentTab {
 	pub selection_mark: Cell<Option<DocPos>>,
 	/// Covers the whole document except for huge ones, which get a partial window.
 	pub window: TextWindow,
+	/// The spacing and alignment last applied, which `text_render` applies again to each part of a large book it loads.
+	pub look: Cell<ParagraphLook>,
 	ocr_job: Option<ocr::OcrJob>,
 }
 

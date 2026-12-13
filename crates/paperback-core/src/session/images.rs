@@ -68,6 +68,38 @@ impl DocumentSession {
 			.map(|marker| marker.reference.clone())
 	}
 
+	/// A picture's bytes by the source a [`super::PicturePlace`] names.
+	pub fn picture_bytes(&self, source: &str) -> Result<Vec<u8>> {
+		self.image_bytes(source)
+	}
+
+	/// The bytes of several pictures, in order, reading a zipped book's directory once rather than once a picture.
+	pub fn pictures_bytes(&self, sources: &[&str]) -> Vec<Result<Vec<u8>>> {
+		let extension = Path::new(&self.file_path).extension().map(|ext| ext.to_string_lossy().to_ascii_lowercase());
+		let zipped = matches!(extension.as_deref(), Some("epub" | "ebrl" | "cbz" | "cbr" | "rar"));
+		let archive = zipped
+			.then(|| {
+				let file = File::open(rar::as_zip(Path::new(&self.file_path)).ok()?).ok()?;
+				ZipArchive::new(BufReader::new(file)).ok()
+			})
+			.flatten();
+		let Some(mut archive) = archive else {
+			return sources.iter().map(|source| self.image_bytes(source)).collect();
+		};
+		sources
+			.iter()
+			.map(
+				|source| {
+					if is_data_uri(source) {
+						decode_data_uri(source)
+					} else {
+						read_zip_entry_bytes(&mut archive, source)
+					}
+				},
+			)
+			.collect()
+	}
+
 	fn image_bytes(&self, source: &str) -> Result<Vec<u8>> {
 		if is_data_uri(source) {
 			return decode_data_uri(source);
