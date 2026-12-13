@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 01:48+0000\n"
+"POT-Creation-Date: 2026-12-05 10:21-0700\n"
 "PO-Revision-Date: 2026-09-23 13:11+0200\n"
 "Last-Translator: Peter Vágner <pvagner@pvagner.sk>\n"
 "Language-Team: slovak\n"
@@ -28,8 +28,8 @@ msgid ""
 "%s closed unexpectedly the last time it ran. Would you like to report the "
 "problem?"
 msgstr ""
-"Posledné spustenie aplikácie %s bolo neočakávane ukončené. Chceli by ste nahlásiť "
-"problém?"
+"Posledné spustenie aplikácie %s bolo neočakávane ukončené. Chceli by ste "
+"nahlásiť problém?"
 
 #. TRANSLATORS: Check box in the question asked after a crash, which stops the question being asked again
 msgid "&Don't ask again"
@@ -40,8 +40,8 @@ msgid ""
 "%s closed unexpectedly the last time it ran. Describe what you were doing "
 "when it happened."
 msgstr ""
-"Posledné spustenie aplikácie %s bolo neočakávane ukončené. Opíšte, čo ste práve robili "
-"keď sa to stalo."
+"Posledné spustenie aplikácie %s bolo neočakávane ukončené. Opíšte, čo ste "
+"práve robili keď sa to stalo."
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog
 msgid "Describe the problem, and what you were doing when it happened."
@@ -63,8 +63,9 @@ msgid ""
 "The report also includes %s's version and your operating system. Select "
 "Preview to see everything that will be sent."
 msgstr ""
-"Hlásenie obsahuje aj číslo verzie aplikácie %s a informácie o operačnom systéme. "
-"Vyberte tlačidlo Ukážka a skontrolujte si údaje, ktoré budú odoslané."
+"Hlásenie obsahuje aj číslo verzie aplikácie %s a informácie o operačnom "
+"systéme. Vyberte tlačidlo Ukážka a skontrolujte si údaje, ktoré budú "
+"odoslané."
 
 #. TRANSLATORS: Button in the Report a Problem dialog that shows the report before it is sent
 msgid "&Preview"
@@ -84,6 +85,8 @@ msgstr "Zrušiť"
 msgid "Report Preview"
 msgstr "Ukážka hlásenia"
 
+#. TRANSLATORS: Title of an error message
+#. TRANSLATORS: Generic error dialog title
 #. TRANSLATORS: Title of an error message
 #. TRANSLATORS: Generic error dialog title
 msgid "Error"
@@ -113,8 +116,8 @@ msgid ""
 "Email can't be delivered to that address. Check it for typing mistakes, or "
 "leave it blank."
 msgstr ""
-"Na adresu, ktorú ste zadali nie je možné posielať správy. Skontrolujte, či je zadaná správne, "
-"alebo pole nechajte prázdne."
+"Na adresu, ktorú ste zadali nie je možné posielať správy. Skontrolujte, či "
+"je zadaná správne, alebo pole nechajte prázdne."
 
 #. TRANSLATORS: Shown when the report server has taken as many reports as it will for the day
 msgid "Too many reports have been sent today."
@@ -153,6 +156,30 @@ msgstr "Hlásenie bolo uložené."
 msgid "The report couldn't be saved: %s"
 msgstr "Hlásenie nie je možné uložiť: %s"
 
+#. TRANSLATORS: Checkbox in the Windows installer for a Paperback shortcut in the Start Menu, beside Inno Setup's own "Create a desktop shortcut". The & marks the key that checks it.
+msgid "Create a &Start Menu shortcut"
+msgstr "Vytvoriť odkaz v &ponuke štart"
+
+#. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+msgid "Make Paperback the default app for EPUB books (*.epub)"
+msgstr ""
+"Nastaviť Paperback ako predvolenú aplikáciu pre knihy vo formáte EPUB "
+"(*.epub)"
+
+#. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+msgid "Make Paperback the default app for PDF files (*.pdf)"
+msgstr "Nastaviť Paperback ako predvolenú aplikáciu pre PDF súbory (*.pdf)"
+
+#. TRANSLATORS: Checkbox in the Windows installer adding Paperback's folder to the PATH environment variable, so pb, Paperback's command-line converter, runs from any command prompt.
+msgid "Add Paperback's folder to PATH, for the pb command"
+msgstr ""
+"Pridať inštalačný priečinok Paperback do premennej prostredia PATH, umožní "
+"ľahšie spúšťať konvertor pb cez príkazový riadok"
+
+#. TRANSLATORS: The file type File Explorer shows for a document set to open in Paperback, as in its Type column.
+msgid "Paperback Document"
+msgstr "Dokument aplikácie PaperBack"
+
 #. TRANSLATORS: Download window message while Paperback asks a web server about a link; %s is the link
 msgid "Checking %s"
 msgstr "Kontroluje sa %s"
@@ -177,7 +204,7 @@ msgstr "Pridať nástroj pb ovládaný z príkazového riadku do premennej PATH"
 
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format, same as the Windows installer's "assoc_zip" task.
+#. than tied to one format.
 msgid "ZIP Archives (.zip)"
 msgstr "Archívy ZIP (.zip)"
 
@@ -185,7 +212,7 @@ msgstr "Archívy ZIP (.zip)"
 msgid "OCR needs Tesseract. Install it from your package manager."
 msgstr ""
 "Optické rozpoznávanie textu OCR vyžaduje aplikáciu Tesseract. Nainštalujte "
-"si Tesseract cez správcu balíkov."
+"si balík Tesseract cez správcu balíkov."
 
 #. TRANSLATORS: Announced when the OCR engine fails on a page
 msgid "OCR failed."
@@ -207,8 +234,260 @@ msgid ""
 "package manager."
 msgstr ""
 "Nie je nainštalovaný žiadny jazyk optického rozpoznávania textu. "
-"Nainštalujte si jazykové balíčky pre aplikáciu Tesseract cez systémového "
-"správcu balíkov."
+"Nainštalujte si jazykové balíčky pre aplikáciu Tesseract cez správcu balíkov "
+"systému."
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
+msgid "Flatbed"
+msgstr "Plochý skener"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the tray that pulls pages through one at a time, scanning one side of each
+msgid "Document feeder, one side"
+msgstr "Podávač dokumentov, jednostranný"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
+msgid "Document feeder, both sides"
+msgstr "Podávač dokumentov, obojstranný"
+
+#. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
+msgid "Page %d: no text found."
+msgstr "Strana %d: nebol nájdený žiadny text."
+
+#. TRANSLATORS: Announced after a scanned page in a language written without spaces (such as Chinese, Japanese or Thai) is read; the first %d is the page number, the second the number of characters found
+msgid "Page %d: %d character."
+msgid_plural "Page %d: %d characters."
+msgstr[0] "Strana %d: %d znak."
+msgstr[1] "Strana %d: %d znaky."
+msgstr[2] "Strana %d: %d znakov."
+
+#. TRANSLATORS: Announced after a scanned page is read; the first %d is the page number, the second the number of words found
+msgid "Page %d: %d word."
+msgid_plural "Page %d: %d words."
+msgstr[0] "Strana %d: %d slovo."
+msgstr[1] "Strana %d: %d slová."
+msgstr[2] "Strana %d: %d slov."
+
+#. TRANSLATORS: Said after a scanned page that was upside down and has been turned the right way up; %d is the page number
+msgid "Page %d was upside down; corrected."
+msgstr "Strana %d bola otočená hore nohami; opravené."
+
+#. TRANSLATORS: Said after a scanned page that was sideways and has been turned the right way up; %d is the page number
+msgid "Page %d was sideways; corrected."
+msgstr "Strana %d bola otočená na bok; opravené."
+
+#. TRANSLATORS: Said after a scanned page whose text runs up against an edge of the scan
+msgid "Some text touches the edge, so the page might not be lined up."
+msgstr "Časť textu zasahuje do okraja, strana nemusí byť zarovnaná správne."
+
+#. TRANSLATORS: Said after a scanned page on which only a few words were found
+msgid "Only a little text was found, so the page might not be lined up."
+msgstr "Našiel sa len krátky text, strana nemusí byť zarovnaná správne."
+
+msgid ""
+"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
+"go on to the next page."
+msgstr ""
+"Ak chcete stranu skenovať znovu, vyrovnajte ju a potvrďte tlačidlo „Skenovať "
+"znovu“. V opačnom prípade stlačte kláves Enter a pokračujte skenovaním "
+"ďalšej strany."
+
+#. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
+msgid ""
+"Page %d looks blank. If it is the wrong side up, turn it over and choose "
+"Rescan. Otherwise choose Skip to leave it out."
+msgstr ""
+"Strana %d vyzerá byť prázdna. Ak nie je otočená správne, prevráťte "
+"ju a potvrďte tlačidlo „Skenovať znovu“. V opačnom prípade stranu vynechajte "
+"tlačidlom „Preskočiť“."
+
+#. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
+msgid "It looks blank; it might be the wrong side up."
+msgstr "Prázdna strana; nemusí byť otočená správne."
+
+#. TRANSLATORS: Said when every page from the document feeder came out blank
+msgid ""
+"Every page was blank. The pages might be the wrong side up. Turn the stack "
+"over and scan again."
+msgstr ""
+"Všetky strany vyzerajú byť prázdne. Možno nie sú otočené správne. "
+"Otočte papiere v podávači a skenujte znova."
+
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+msgid ""
+"Put the next page on the glass and press Enter to scan it, or press Escape "
+"to finish."
+msgstr ""
+"Položte ďalšiu stranu na sklo a pokračujte v skenovaní ďalšej strany "
+"stlačením klávesu Enter, alebo stlačte kláves Escape, ak chcete skenovanie "
+"ukončiť teraz."
+
+#. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
+msgid "Scanned %d page."
+msgid_plural "Scanned %d pages."
+msgstr[0] "Naskenovaná %d strana."
+msgstr[1] "Naskenované %d strany."
+msgstr[2] "Naskenovaných %d strán."
+
+msgid ""
+"%d blank page left out. It might have been the wrong side up; turn it over "
+"and choose Scan More to scan it again."
+msgid_plural ""
+"%d blank pages left out. They might have been the wrong side up; turn them "
+"over and choose Scan More to scan them again."
+msgstr[0] ""
+"%d prázdna strana bola vynechaná. Možno nebola otočená správne; "
+"otočte ju, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ju znova."
+msgstr[1] ""
+"%d prázdne strany boli vynechané. Možno neboli otočené správne; "
+"otočte ich, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich znova."
+msgstr[2] ""
+"%d prázdnych strán bolo vynechaných. Možno neboli otočené správne; "
+"otočte ich, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich "
+"znova."
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
+msgid "%d sheet"
+msgid_plural "%d sheets"
+msgstr[0] "%d hárok"
+msgstr[1] "%d hárky"
+msgstr[2] "%d hárkov"
+
+#. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of pages kept in the document
+#. TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
+msgid "%d page"
+msgid_plural "%d pages"
+msgstr[0] "%d strana"
+msgstr[1] "%d strany"
+msgstr[2] "%d strán"
+
+msgid "%d blank side skipped"
+msgid_plural "%d blank sides skipped"
+msgstr[0] "%d prázdna strana preskočená"
+msgstr[1] "%d prázdne strany preskočené"
+msgstr[2] "%d prázdnych strán preskočených"
+
+#. TRANSLATORS: The summary after a two-sided feeder scan, built from the three parts above, in this order: sheets, pages, blank sides skipped
+msgid "{}, {}, {}."
+msgstr "{}, {}, {}."
+
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+msgid "To scan more, load them and press Enter. Press Escape to finish."
+msgstr ""
+"Ak chcete pridať strany, vložte ich a pokračujte v skenovaní stlačením "
+"klávesu Enter, alebo stlačte kláves Escape, ak chcete skenovanie ukončiť "
+"teraz."
+
+#. TRANSLATORS: Said when a scan starts
+msgid "Scanning."
+msgstr "Skenovanie."
+
+#. TRANSLATORS: Shown while Paperback asks the system which scanners there are
+msgid "Looking for scanners..."
+msgstr "Vyhľadávanie skenerov..."
+
+msgid ""
+"No scanners were found. Check that the scanner is turned on and connected, "
+"and that the system's own scanning app can see it, then try again."
+msgstr ""
+"Nenašli sa žiadne skenery. Skontrolujte, či je skener zapnutý a pripojený a "
+"či ho dokáže rozpoznať aplikácia na skenovanie zabudovaná do systému, a "
+"potom to skúste znova."
+
+#. TRANSLATORS: Said when the reader stops a scan
+msgid "Scan stopped."
+msgstr "Skenovanie zastavené."
+
+#. TRANSLATORS: Said when Scan Document is chosen while a scan is already running
+msgid "A scan is already running."
+msgstr "Skenovanie je už spustené."
+
+#. TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
+msgid "The scan stopped: %s"
+msgstr "Skenovanie bolo zastavené: %s"
+
+msgid ""
+"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
+"network scanners, from your package manager."
+msgstr ""
+"Pre funkčnosť skenovania je vyžadovaná aplikácia SANE. Cez správcu balíkov "
+"systému si nainštalujte balík sane-utils alebo aj balík sane-airscan s "
+"podporou sieťových skenerov."
+
+#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+msgid "Scanned document, %d page."
+msgid_plural "Scanned document, %d pages."
+msgstr[0] "Naskenovaný dokument, %d strana."
+msgstr[1] "Naskenovaný dokument, %d strany."
+msgstr[2] "Naskenovaný dokument, %d strán."
+
+#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+msgid "Finishing the scan. Paperback will say when the document is complete."
+msgstr ""
+"Skenovanie ukončené. PaperBack vás upozorní, keď bude dokument pripravený."
+
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
+msgid ""
+"This scan is still being read. Save or close it once Paperback says the "
+"document is complete."
+msgstr ""
+"Stále prebieha rozpoznávanie naskenovaných strán. Uložiť alebo zavrieť "
+"budete môcť, keď vás PaperBack upozorní, že je dokument pripravený."
+
+#. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
+msgid ""
+"A scan is still being read. Quit anyway? Pages already added are kept; pages "
+"not yet read are lost."
+msgstr ""
+"Stále prebieha rozpoznávanie naskenovaných strán. Napriek tomu ukončiť? Už "
+"rozpoznané strany ostanú zachované, ešte nerozpoznané strany sa stratia."
+
+#. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
+msgid "Stop scanning? The pages scanned so far are kept."
+msgstr "Zastaviť skenovanie? Už naskenované strany ostanú zachované."
+
+#. TRANSLATORS: Said when a scanned page can't be saved; the first %d is the page number, %s the reason
+msgid "Page %d could not be saved: %s."
+msgstr "Stranu %d nie je možné uložiť: %s."
+
+msgid "Scanning stopped. The %d page before it is safe."
+msgid_plural "Scanning stopped. The %d pages before it are safe."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
+msgid "A scanned page could not be read and was left out."
+msgstr "Naskenovaná strana bola vynechaná, pretože ju nie je možné prečítať."
+
+#. TRANSLATORS: Said every few seconds while the document feeder scans; %d is the number of pages added so far
+msgid "%d page so far."
+msgid_plural "%d pages so far."
+msgstr[0] "Zatiaľ %d strana."
+msgstr[1] "Zatiaľ %d strany."
+msgstr[2] "Zatiaľ %d strán."
+
+#. TRANSLATORS: Said at the end of a document feeder scan after the first few notes about particular pages; %d is how many more pages had a note
+msgid "%d more page had a note."
+msgid_plural "%d more pages had a note."
+msgstr[0] "Poznámky pre ďalšiu %d stranu."
+msgstr[1] "Poznámky pre ďalšie %d strany."
+msgstr[2] "Poznámky pre ďalších %d strán."
+
+#. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
+msgid ""
+"Several pages in a row had no text that could be read. The OCR language "
+"might not match the document."
+msgstr ""
+"Z niekoľkých po sebe nasledujúcich strán nebolo možné prečítať žiadny text. "
+"Jazyk rozpoznávania textu sa pravdepodobne nezhoduje s jazykom dokumentu."
+
+#. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
+msgid ""
+"that folder is where Paperback keeps scans in progress. Choose another "
+"folder."
+msgstr ""
+"PaperBack v tomto priečinku ukladá rozpracované skeny. Vyberte prosím iný "
+"priečinok."
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
@@ -231,8 +510,8 @@ msgid ""
 "This book doesn't say how long its audio runs, so Paperback can't go to a "
 "time in it."
 msgstr ""
-"Táto kniha neobsahuje informácie o dĺžke prehrávania zvuku, Paperback nedokáže "
-"prejsť na zadaný čas."
+"Táto kniha neobsahuje informácie o dĺžke prehrávania zvuku, Paperback "
+"nedokáže prejsť na zadaný čas."
 
 #. TRANSLATORS: Announced when asking for the time in an audiobook's chapter while the length of its files isn't known, such as in many DAISY books
 msgid "This book doesn't say how long its audio runs."
@@ -406,6 +685,22 @@ msgstr "Otvoriť &URL..."
 msgid "Open documents from web links"
 msgstr "Otvoriť dokumenty z webových odkazov"
 
+#. TRANSLATORS: Menu item in the File menu to scan pages from a scanner into a new document
+msgid "&Scan Document..."
+msgstr "&Skenovať dokument..."
+
+#. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
+msgid "Scan pages from a scanner and read them"
+msgstr "Nasnímať strany zo skenera a spracovať na čítanie"
+
+#. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
+msgid "Sa&ve Scan As..."
+msgstr "Uložiť naskeno&vaný dokument ako..."
+
+#. TRANSLATORS: Status-bar help text for the File > Save Scan As menu item.
+msgid "Save the scanned document to keep it"
+msgstr "Uložiť a uchovať si naskenovaný dokument"
+
 #. TRANSLATORS: Menu item in the File menu to close the current document.
 msgid "&Close"
 msgstr "&Zavrieť"
@@ -447,7 +742,6 @@ msgid "Remove all documents from the Recent Documents list"
 msgstr "Vymazať všetky dokumenty zo zoznamu nedávnych"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
-#. TRANSLATORS: System tray menu item to quit the application
 msgid "E&xit"
 msgstr "U&končiť"
 
@@ -765,7 +1059,9 @@ msgstr "Oznámiť priebeh &kapitoly"
 
 #. TRANSLATORS: Status-bar help text for the Announce Chapter Progress menu item.
 msgid "Say how far into this chapter you are and how much is left"
-msgstr "Oznámiť koľko z aktuálnej kapitoli už máte za sebou a koľko ostáva do jej konca"
+msgstr ""
+"Oznámiť koľko z aktuálnej kapitoli už máte za sebou a koľko ostáva do jej "
+"konca"
 
 #. TRANSLATORS: Menu item in the Audio menu to skip the audio narration forward.
 msgid "Seek Audio &Forward"
@@ -886,6 +1182,7 @@ msgid "Missing"
 msgstr "Nenájdené"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Otvoriť"
 
@@ -1111,6 +1408,7 @@ msgid "Links"
 msgstr "Odkazy"
 
 #. TRANSLATORS: Choice option in the view dropdown to show the list of pages
+#. TRANSLATORS: Column of the My Scribe Documents list: how many pages the document has
 msgid "Pages"
 msgstr "Strany"
 
@@ -1125,6 +1423,7 @@ msgstr "Zoznamy"
 #. TRANSLATORS: Placeholder text shown in the elements list when a document element has no text content
 #. TRANSLATORS: Placeholder text shown in the table of contents tree when an entry has no title
 #. TRANSLATORS: Fallback document title shown in tabs and lists when a document has no title and its file name cannot be determined
+#. TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
 msgid "Untitled"
 msgstr "Nepomenovaný"
 
@@ -1258,7 +1557,7 @@ msgid ""
 "No suitable parser was found for {}.\n"
 "How would you like to open this file?"
 msgstr ""
-"Nebol nájdený žiaden vyhovujúci parser na otvorenie súboru {}.\n"
+"Nebol nájdený žiadny vyhovujúci parser na otvorenie súboru {}.\n"
 "Ako si želáte tento súbor otvoriť?"
 
 #. TRANSLATORS: Label for the format selection dropdown
@@ -1409,9 +1708,20 @@ msgstr "V bloku"
 msgid "Choose a colour"
 msgstr "Vybrať farbu"
 
-#. TRANSLATORS: Option to play sound effects when bookmarks or notes are encountered
-msgid "Play &sounds on bookmarks and notes"
-msgstr "Prehrávať &zvuky pre záložky a poznámky"
+#. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
+msgid "Never"
+msgstr "Nikdy"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the caret moves onto a bookmark or note
+msgid "When the caret is on a bookmark"
+msgstr "Pri prechode presne na záložku"
+
+#. TRANSLATORS: Bookmark sounds option: a sound plays when the word, line or paragraph the caret moves to holds a bookmark or note
+msgid "When the word, line or paragraph you move to has a bookmark"
+msgstr "Pri prechode na slovo, riadok alebo odsek so záložkou"
+
+msgid "Bookmark and note &sounds:"
+msgstr "Zvuková &signalizácia záložiek a poznámok"
 
 #. TRANSLATORS: Option to move the reading caret to follow along with audio narration as it plays
 msgid "&Sync caret to audio playback"
@@ -1434,6 +1744,7 @@ msgid "&Engine:"
 msgstr "Hla&sový výstup:"
 
 #. TRANSLATORS: Label of the list of voices on the Audio tab of Settings
+#. TRANSLATORS: Label of the text-to-speech voice for converted audio, on the Scribe tab of Settings
 msgid "&Voice:"
 msgstr "&Hlas:"
 
@@ -1455,21 +1766,40 @@ msgstr "Použiť tento hlas, tempo a výšku len pre túto &knihu"
 msgid "Play Sa&mple"
 msgstr "Prehr&ať ukážku"
 
+#. TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
+msgid "Speech &Dictionary..."
+msgstr "Rečový &slovník..."
+
 #. TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
 msgid "System default"
 msgstr "Predvolený systémový"
 
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+#. TRANSLATORS: First option of the conversion language, dialect, voice and gender lists on the Scribe tab of Settings: let Scribe choose
+msgid "Automatic"
+msgstr "Automaticky"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
+msgid "By columns, ignoring the document's own order"
+msgstr "Podľa stĺpcov, ignoruje poradie dokumentu"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
+msgid "By columns, keeping every line apart"
+msgstr "Podľa stĺpcov, text na samostatných riadkoch"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
-msgstr "Keď zmeníte niektoré z týchto nastavení, po stlačení tlačidla OK sa opätovne načítajú otvorené dokumenty."
+msgstr ""
+"Po zmene niektorého z týchto nastavení sa po stlačení tlačidla OK opätovne "
+"načítajú všetky otvorené dokumenty."
 
 #. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
 msgid "Render tables &inline"
 msgstr "Vnorené spracovanie tabul&iek"
 
-#. TRANSLATORS: Option to join the wrapped lines of a page back into paragraphs, in documents laid out as pages, such as PDFs, taking away the hyphen at a line break that split a word. Turning it off keeps every line and every hyphen as they are, which suits poetry and anything whose line breaks are the content.
-msgid "&Join wrapped lines into paragraphs"
-msgstr "Spá&jať zalomené riadky do odsekov"
+#. TRANSLATORS: Label for the dropdown choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the View menu
+msgid "Page &layout of PDF and XPS documents:"
+msgstr "Roz&loženie strany dokumentov PDF a XPS:"
 
 #. TRANSLATORS: Option to take the headers and footers a document repeats on every page out of the text, in documents laid out as pages, such as PDFs. Turning it off keeps them, which suits a document whose page-edge lines are content.
 msgid "Remove repeated page &headers and footers"
@@ -1484,6 +1814,12 @@ msgstr ""
 #. TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 msgid "&Braille code of BRF and PEF books:"
 msgstr "&Brailová tabuľka pre knihy vo formáte BRF a PEF:"
+
+#. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
+msgid "&Keep braille books in braille, for reading on a braille display"
+msgstr ""
+"Brailové knihy ponechať v brailovom písme, na čítanie pomocou brailového "
+"riadka"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1577,6 +1913,247 @@ msgstr "&Vysvietiť nájdený text"
 msgid "&Reading speed (words per minute):"
 msgstr "&Rýchlosť čítania (počet slov za minútu):"
 
+#. TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
+msgid "Conversion &language:"
+msgstr "Jazyk &konverzie:"
+
+#. TRANSLATORS: Label of the dialect of the conversion language, such as British English, on the Scribe tab of Settings
+msgid "&Dialect:"
+msgstr "&Dialekt:"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Female"
+msgstr "Ženský"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings
+msgid "Male"
+msgstr "Mužský"
+
+#. TRANSLATORS: Option of the voice gender on the Scribe tab of Settings, a gender-neutral voice
+msgid "Neutral"
+msgstr "Neutrálny"
+
+#. TRANSLATORS: Label of the voice gender, used when no voice is chosen, on the Scribe tab of Settings
+msgid "Voice &gender:"
+msgstr "&Pohlavie hlasu:"
+
+msgid "%s times"
+msgstr "%s krát"
+
+#. TRANSLATORS: Label of the text-to-speech speaking rate on the Scribe tab of Settings
+msgid "Speaking &rate:"
+msgstr "Tempo &reči:"
+
+#. TRANSLATORS: Label of the braille translation table for converted braille, on the Scribe tab of Settings
+msgid "&Braille table:"
+msgstr "&Brailová tabuľka:"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille cells per li&ne:"
+msgstr "Počet brailovýh buniek &na riadok:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings
+msgid "Spli&t braille into pages"
+msgstr "Rozdeliť brail na &strany"
+
+#. TRANSLATORS: Label on the Scribe tab of Settings
+msgid "Braille lines &per page:"
+msgstr "&Počet brailových riadkov na stranu:"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to make converted documents in large print
+msgid "Large pr&int"
+msgstr "Zväčš&ený text"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings to describe the images in converted documents
+msgid "&Add image descriptions"
+msgstr "Prid&ať popisy obrázkov"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings. Beta means the feature is still being tested.
+msgid "Process mat&hematical notation (beta)"
+msgstr "Spracovať matema&tický zápis (beta)"
+
+#. TRANSLATORS: Option on the Scribe tab of Settings for Scribe to send an email when a conversion finishes
+msgid "&Email me when a conversion is complete"
+msgstr "Poslať &email po dokončení konverzie"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
+msgid "&Manage Account..."
+msgstr "&Spravovať účet..."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
+msgid "Checking your Scribe account..."
+msgstr "Kontrola účtu scribe..."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings
+msgid "Sign &Out"
+msgstr "Odhlásiť sa"
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that opens the browser to sign in to Scribe
+msgid "&Sign In..."
+msgstr "Prihlásiť sa."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the sign-in can't start
+msgid "Paperback couldn't start the sign-in. Please try again."
+msgstr "Nie je možné spustiť prihlasovanie. Prosím, skúste to znova neskôr."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser doesn't open to sign in
+msgid "Paperback couldn't open your browser to sign in."
+msgstr "Nie je možné otvoriť webový prehliadač na prihlásenie."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while the reader signs in in the browser
+msgid "Sign in to Scribe in your browser, then come back to Paperback."
+msgstr ""
+"Prihláste sa do služby Scribe cez webový prehliadač a vráťte sa späť do "
+"aplikácie Paperback."
+
+#. TRANSLATORS: Button on the Scribe tab of Settings that stops waiting for the browser sign-in
+msgid "&Cancel Sign-In"
+msgstr "&Zrušiť prihlásenie"
+
+#. TRANSLATORS: The page the browser shows once it hands the Scribe sign-in back to Paperback
+msgid "You can close this page and go back to Paperback."
+msgstr "Môžete túto stránku zatvoriť a prejsť späť do aplikácie Paperback."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after the reader cancels signing in
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader turns down the sign-in in the browser
+msgid "Sign-in cancelled."
+msgstr "Prihlásenie zrušené."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser didn't come back in time
+msgid "The sign-in took too long. Please try again."
+msgstr "Prihlasovanie trvalo veľmi dlho. Prosím skúste to znova."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings while finishing the sign-in
+msgid "Signing in..."
+msgstr "Prihlasovanie..."
+
+msgid "Paperback couldn't load your conversion settings: %s"
+msgstr "Nie je možné načítať nastavenia konverzie: %s"
+
+#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+msgid "Paperback couldn't save your Scribe conversion settings: %s"
+msgstr "Nie je možné uložiť nastavenia konverzie cez službu Scribe: %s"
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings after signing out
+msgid "You've signed out of Scribe."
+msgstr "Odhlásili ste sa zo služby Scribe."
+
+msgid "Paperback couldn't open your browser."
+msgstr "Nie je možné otvoriť webový prehliadač."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the reader isn't signed in
+msgid "You're not signed in to Scribe."
+msgstr "Nie ste prihlásení do služby Scribe."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings. %s is the reader's name or email address; %d is how many pages they can still convert. Plural form is chosen by that number.
+msgid "Signed in as %s. %d page left."
+msgid_plural "Signed in as %s. %d pages left."
+msgstr[0] "Prihlásený ako %s. Zostáva %d strana."
+msgstr[1] "Prihlásený ako %s. Zostávajú %d strany."
+msgstr[2] "Prihlásený ako %s. Zostáva %d strán."
+
+#. TRANSLATORS: Shown on the Scribe tab of Settings when the browser comes back with an answer that doesn't belong to this sign-in
+msgid "The sign-in didn't finish. Please try again."
+msgstr "Nie je možné dokončiť prihlásenie. Prosím, skúste to znova neskôr."
+
+#. TRANSLATORS: Title of the speech dictionary dialog, opened from the Read Aloud group on the Audio tab of Settings
+msgid "Speech Dictionary"
+msgstr "Rečový slovník"
+
+#. TRANSLATORS: Label of the list of speech dictionary rules, which are applied in order and can each be turned on or off
+msgid "&Rules:"
+msgstr "P&ravidlá:"
+
+#. TRANSLATORS: Button in the speech dictionary dialog that adds a rule
+msgid "&Add..."
+msgstr "Prid&ať..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that edits the current rule
+msgid "&Edit..."
+msgstr "&Upraviť..."
+
+#. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
+msgid "Re&move"
+msgstr "&Odstrániť"
+
+#. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
+msgid "removed"
+msgstr "odstránené"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches whole words only
+msgid "whole words"
+msgstr "celé slová"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches inside words too
+msgid "words"
+msgstr "slová"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches a regular expression across a paragraph
+msgid "paragraphs, regular expression"
+msgstr "odseky, regulárny výraz"
+
+#. TRANSLATORS: In the speech dictionary's list, a rule that matches text across a paragraph
+msgid "paragraphs"
+msgstr "odseky"
+
+#. TRANSLATORS: In the speech dictionary, a rule that applies to every voice
+msgid "all voices"
+msgstr "všetky hlasy"
+
+#. TRANSLATORS: Title of the dialog that adds a speech dictionary rule
+msgid "Add Rule"
+msgstr "Pridať pravidlo"
+
+#. TRANSLATORS: Title of the dialog that edits a speech dictionary rule
+msgid "Edit Rule"
+msgstr "Upraviť pravidlo"
+
+#. TRANSLATORS: Label of the text a speech dictionary rule matches, or its regular expression
+msgid "&Pattern:"
+msgstr "&Vzor:"
+
+msgid "&Replacement:"
+msgstr "Nah&radiť s:"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+msgid "&Applies to:"
+msgstr "&Použiť pre:"
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches words
+msgid "Words"
+msgstr "Slová"
+
+#. TRANSLATORS: Speech dictionary rule scope: the rule matches across a whole paragraph, and can be a regular expression
+msgid "Whole paragraphs"
+msgstr "Celé odseky"
+
+#. TRANSLATORS: Label of the choice of voices a speech dictionary rule applies to
+msgid "&Voices:"
+msgstr "&Hlasy:"
+
+#. TRANSLATORS: First choice of voices for a speech dictionary rule
+msgid "All voices"
+msgstr "Všetky hlasy"
+
+#. TRANSLATORS: A choice of voices for a speech dictionary rule: every voice of one language; %s is the language
+msgid "Voices in %s"
+msgstr "Hlasy pre jazyk %s"
+
+#. TRANSLATORS: Check box: a word rule matches only whole words, not part of a longer word
+msgid "Match &whole words only"
+msgstr "Hľadať &celé slová"
+
+#. TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
+msgid "Regular e&xpression"
+msgstr "R&egulárny výraz"
+
+#. TRANSLATORS: Shown when a speech dictionary rule is saved without a pattern
+msgid "Type a pattern for the rule."
+msgstr "Zadajte vzor pravidla."
+
+msgid "The regular expression isn't valid: %s"
+msgstr "Regulárny výraz nie je platný: %s"
+
 #. TRANSLATORS: Title of the Settings dialog
 msgid "Settings"
 msgstr "Nastavenia"
@@ -1602,9 +2179,211 @@ msgstr "Vzhľad"
 msgid "Documents"
 msgstr "Dokumenty"
 
+msgid "Scribe"
+msgstr "Scribe"
+
 #. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 msgid "Advanced"
 msgstr "Pokročilé"
+
+#. TRANSLATORS: Title of the dialog that sets up a scan
+#. TRANSLATORS: Title of error and information messages from scanning
+msgid "Scan Document"
+msgstr "Skenovať dokument"
+
+#. TRANSLATORS: Label for the list of scanners in the Scan Document dialog
+msgid "Sc&anner:"
+msgstr "Sk&ener:"
+
+#. TRANSLATORS: A scanner in the Scan Document dialog whose details could not be read; %s is its name
+msgid "%s (not responding)"
+msgstr "%s (neodpovedá)"
+
+#. TRANSLATORS: Label for the choice of where the scanner takes the paper from
+msgid "So&urce:"
+msgstr "Zdr&oj:"
+
+#. TRANSLATORS: Label for the choice between scanning in grayscale or in color
+msgid "C&olor:"
+msgstr "&Farba:"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in shades of gray, which OCR reads as well as color
+msgid "Grayscale"
+msgstr "Farby šedi"
+
+#. TRANSLATORS: A choice in the Scan Document dialog: scan in color
+msgid "Color"
+msgstr "Farebne"
+
+#. TRANSLATORS: Label for the choice of scanning resolution, in dots per inch
+msgid "&Resolution:"
+msgstr "&Rozlíšenie:"
+
+#. TRANSLATORS: A scanning resolution; %d is the number of dots per inch
+msgid "%d DPI"
+msgstr "%d DPI"
+
+#. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
+msgid "S&kip blank pages"
+msgstr "Pres&kočiť prázdne strany"
+
+#. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
+msgid "&Find Other Scanners..."
+msgstr "Vy&hľadať ďalšie skenery..."
+
+#. TRANSLATORS: Button in the Scan Document dialog that starts scanning
+msgid "&Scan"
+msgstr "&Skenovať"
+
+#. TRANSLATORS: Title of the window that stays open while pages are scanned
+msgid "Scanning"
+msgstr "Skenovanie"
+
+#. TRANSLATORS: Button in the Scanning window that runs the document feeder again for more pages
+msgid "Scan &More"
+msgstr "Naskenovať &viac"
+
+#. TRANSLATORS: Button in the Scanning window that scans the next page on the flatbed
+msgid "Scan &Next Page"
+msgstr "Skenovať n&asledujúcu stranu"
+
+#. TRANSLATORS: Button in the Scanning window that scans the last page again
+msgid "&Rescan"
+msgstr "Skenovať &znovu"
+
+#. TRANSLATORS: Button in the Scanning window that goes on without scanning the last page again
+msgid "S&kip"
+msgstr "Pre&skočiť"
+
+#. TRANSLATORS: Button in the Scanning window that stops the scan in progress
+msgid "S&top"
+msgstr "Zas&taviť"
+
+#. TRANSLATORS: Button in the Scanning window that closes it and goes to the scanned document
+msgid "&Done"
+msgstr "&Hotovo"
+
+#. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+msgid "Save Scan"
+msgstr "Uložiť sken"
+
+msgid ""
+"%s hasn't been saved. Save it before closing? If you don't, the scan is "
+"deleted."
+msgstr ""
+"Dokument %s nebol uložený. Uložiť pred zatvorením? Ak sken neuložíte, bude "
+"vymazaný."
+
+#. TRANSLATORS: Button that saves a scanned document before closing it
+msgid "&Save..."
+msgstr "&Uložiť..."
+
+#. TRANSLATORS: Button that closes a scanned document without saving it, deleting it
+msgid "&Don't Save"
+msgstr "&Neuložiť"
+
+#. TRANSLATORS: Title of the file picker for saving a scanned document
+msgid "Save Scan As"
+msgstr "Uložiť sken ako"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+msgid "Comic book archives (*.cbz)|*.cbz"
+msgstr "Archív komixov (*.cbz)|*.cbz"
+
+#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+msgid "%s already exists. Replace it?"
+msgstr "Súbor %s už existuje. Chcete ho nahradiť?"
+
+#. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
+msgid "Unsaved Scans"
+msgstr "Neuložené skeny"
+
+msgid "Paperback found %d unsaved scan from last time."
+msgid_plural "Paperback found %d unsaved scans from last time."
+msgstr[0] ""
+"Bol nájdený %d neuložený naskenovaný dokument z posledného spustenia."
+msgstr[1] ""
+"Boli nájdené %d neuložené naskenované dokumenty z posledného spustenia."
+msgstr[2] ""
+"Bolo nájdených %d neuložených naskenovaných dokumentov z posledného "
+"spustenia."
+
+msgid ""
+"%d of them was cut short when Paperback closed unexpectedly, and its "
+"complete pages have been recovered."
+msgid_plural ""
+"%d of them were cut short when Paperback closed unexpectedly, and their "
+"complete pages have been recovered."
+msgstr[0] ""
+"Spracovanie %d dokumentu bolo predčasne zrušené pri neočakávanom ukončení "
+"aplikácie Paperback a zachránené boli všetky pôvodné strany."
+msgstr[1] ""
+"Spracovanie %d dokumentov bolo predčasne zrušené pri neočakávanom ukončení "
+"aplikácie Paperback a zachránené boli všetky pôvodné strany."
+msgstr[2] ""
+"Spracovanie %d dokumentov bolo predčasne zrušené pri neočakávanom ukončení "
+"aplikácie Paperback a zachránené boli všetky pôvodné strany."
+
+msgid "%d of them could not be opened just now; it is kept as it is."
+msgid_plural ""
+"%d of them could not be opened just now; they are kept as they are."
+msgstr[0] "%d z nich nie je možné načítať; Dokument zostáva v tomto stave."
+msgstr[1] "%d z nich nie je možné načítať; Dokument zostáva v tomto stave."
+msgstr[2] "%d z nich nie je možné načítať; Dokument zostáva v tomto stave."
+
+#. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
+msgid "Open them now? Keep for Later asks again next time."
+msgstr "Otvoriť teraz? Nechať na neskôr sa opýta pri ďalšom spustení."
+
+#. TRANSLATORS: Button that deletes the unsaved scans found at start, after asking to confirm
+msgid "&Delete..."
+msgstr "O&dstrániť..."
+
+#. TRANSLATORS: Button that leaves the unsaved scans found at start for next time
+msgid "&Keep for Later"
+msgstr "Nechať na nes&kôr"
+
+msgid "Delete %d unsaved scan? This can't be undone."
+msgid_plural "Delete %d unsaved scans? This can't be undone."
+msgstr[0] ""
+"Odstrániť %d neuložený naskenovaný dokument? Toto nie je možné vrátiť späť."
+msgstr[1] ""
+"Odstrániť %d neuložené naskenované dokumenty? Toto nie je možné vrátiť späť."
+msgstr[2] ""
+"Odstrániť %d neuložených naskenovaných dokumentov? Toto nie je možné vrátiť "
+"späť."
+
+#. TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
+msgid "My Scribe Documents"
+msgstr "Moje dokumenty Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > My Documents when the reader's account has no documents
+msgid "You have no documents in Scribe yet."
+msgstr "V účte Scribe zatiaľ nemáte žiadne dokumenty."
+
+#. TRANSLATORS: Label of the list of documents in the reader's Scribe account
+msgid "&Documents:"
+msgstr "&Dokumenty:"
+
+#. TRANSLATORS: Column of the My Scribe Documents list
+msgid "Title"
+msgstr "Názov"
+
+#. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
+msgid "Added"
+msgstr "Pridané"
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
+msgid "Move to &Trash"
+msgstr "Premiestniť do &koša"
+
+#. TRANSLATORS: Title of the error when a document can't be moved to the trash in the My Scribe Documents dialog
+msgid "Move to Trash"
+msgstr "Premiestniť do koša"
+
+msgid "Moved to the trash. Scribe deletes it for good in 7 days."
+msgstr ""
+"Premiestnené do koša. Úplné vymazanie v službe Scribe sa spustí po 7 dňoch."
 
 msgid "System-Wide"
 msgstr "Pre celý systém"
@@ -1706,6 +2485,10 @@ msgstr "Importovať údaje dokumentu"
 msgid "Password is required."
 msgstr "Heslo je povinné."
 
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Nie je možné uložiť naskenovaný dokument: %s"
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
 msgstr "&Heslo:"
@@ -1755,7 +2538,7 @@ msgstr "OCR dokončené."
 
 #. TRANSLATORS: Announced when OCR runs on a page but finds no recognizable text
 msgid "No text found."
-msgstr "Nebol nájdený žiaden text."
+msgstr "Nebol nájdený žiadny text."
 
 #. TRANSLATORS: Announced when batch OCR is stopped early; %d is the number of pages recognized before it stopped
 msgid "Batch OCR stopped. %d page recognized."
@@ -2365,6 +3148,18 @@ msgstr "&Prispieť"
 msgid "Support Paperback development"
 msgstr "Podporiť vývoj aplikácie Paperback"
 
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that uploads a document to Scribe to convert
+msgid "&Convert Document..."
+msgstr "&Konvertovať dokument..."
+
+#. TRANSLATORS: Item in the Scribe submenu of the Services menu that lists the documents in the reader's Scribe account
+msgid "&My Documents..."
+msgstr "&Moje dokumenty..."
+
+#. TRANSLATORS: Submenu of the Services menu for Scribe for Documents, Pneuma Solutions' document conversion service
+msgid "&Scribe"
+msgstr "&Scribe"
+
 #. TRANSLATORS: Menu item in the Tools menu to show the document's word count.
 msgid "&Word Count..."
 msgstr "&Počet slov..."
@@ -2428,6 +3223,53 @@ msgstr "&Zobraziť zdrojový kód"
 #. TRANSLATORS: Status-bar help text for the View Source menu item.
 msgid "Open the document source in a new tab"
 msgstr "Otvoriť zdrojový kód dokumentu na novej karte"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+msgid "&Same as Other Documents"
+msgstr "Ako o&statné dokumenty"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
+msgid "Read this document with the page layout set in Settings"
+msgstr "Prečíta obsah dokumentu v rozložení vybratom v nastaveniach"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
+msgid "&Automatic"
+msgstr "&Automaticky"
+
+#. TRANSLATORS: Status-bar help text for the Automatic page layout item
+msgid "Read this document in its own order, joining wrapped lines"
+msgstr ""
+"Prečíta obsah dokumentu v prirodzenom poradí spojením zalomených riadkov"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+msgid "By &Columns"
+msgstr "Podľa s&tĺpcov"
+
+#. TRANSLATORS: Status-bar help text for the By Columns page layout item
+msgid ""
+"Find the columns of each page instead of following the document's own order"
+msgstr ""
+"Rozpozná stĺpce na každej strane namiesto prirodzeného usporiadania dokumentu"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+msgid "By Columns, &Every Line Apart"
+msgstr "Podľa stĺpcov, každý riadok zvlášť"
+
+#. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
+msgid "Find the columns of each page and keep every line separate"
+msgstr ""
+"Rozpozná stĺpce na každej strane a ponechá text v samostatných riadkoch"
+
+#. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+msgid "Page &Layout"
+msgstr "Roz&loženie strany"
+
+msgid "How this document's pages are read"
+msgstr "Poradie čítania obsahu strán v dokumente"
+
+#. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
+msgid "&Services"
+msgstr "&Služby"
 
 #. TRANSLATORS: Top-level "File" menu label in the menu bar
 msgid "&File"
@@ -2708,6 +3550,148 @@ msgstr "Prejsť na &percentá"
 msgid "Go to percent"
 msgstr "Prejsť na percentá"
 
+#. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+msgid "Scan"
+msgstr "Sken"
+
+#. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
+msgid "Save Scan As is for scanned documents."
+msgstr ""
+"Uložiť naskenovaný dokument ako je určený len pre naskenované dokumenty."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Uložené do súboru %s."
+
+#. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
+msgid "Recovering scans that were cut short..."
+msgstr ""
+"Záchrana naskenovaných dokumentov, ktorých spracovanie bolo prerušené..."
+
+msgid ""
+"%s was cut short when Paperback closed; its complete pages have been "
+"recovered."
+msgstr ""
+"Spracovanie %s bolo prerušené pred ukončením aplikácie Paperback. Boli "
+"zachránené pôvodné strany."
+
+#. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
+msgid "%s could not be opened just now. It has been kept."
+msgstr "%s nie je možné načítať; Dokument zostáva v tomto stave."
+
+#. TRANSLATORS: Title of messages about converting a document with Scribe for Documents, Pneuma Solutions' conversion service
+msgid "Convert with Scribe"
+msgstr "Konvertovať v službe Scribe"
+
+#. TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
+msgid "Sign in to Scribe first, on the Scribe tab of Settings."
+msgstr ""
+"Najprv sa prihláste do účtu Scribe, tlačidlom na karte Scribe v nastaveniach."
+
+#. TRANSLATORS: Asked by Services > Scribe > Convert Document. %s is the document's file name.
+msgid "Convert %s with Scribe?"
+msgstr "Konvertovať dokument %s v službe scribe?"
+
+#. TRANSLATORS: Buttons of the question whether to convert a document with Scribe
+msgid "&Convert"
+msgstr "&Konvertovať"
+
+msgid "C&hoose Another File..."
+msgstr "Vybrať &iný súbor..."
+
+msgid "You have %d page left."
+msgid_plural "You have %d pages left."
+msgstr[0] "Zostáva %d strana."
+msgstr[1] "Zostávajú %d strany."
+msgstr[2] "Zostáva %d strán."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
+msgid "Converting it all takes %d page."
+msgid_plural "Converting it all takes %d pages."
+msgstr[0] "Na konverziu celého dokumentu potrebujete %d stranu."
+msgstr[1] "Na konverziu celého dokumentu potrebujete %d strany."
+msgstr[2] "Na konverziu celého dokumentu potrebujete %d strán."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, after saying the reader has too few pages left for all of it
+msgid "Scribe will convert only a free preview of its first pages."
+msgstr "Scribe skonvertuje len niekoľko prvých strán na ukážku."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many of the reader's pages converting it uses. Plural form is chosen by that number.
+msgid "Converting it uses %d page."
+msgid_plural "Converting it uses %d pages."
+msgstr[0] "Konverzia spotrebuje %d stranu."
+msgstr[1] "Konverzia spotrebuje %d strany."
+msgstr[2] "Konverzia spotrebuje %d strán."
+
+msgid ""
+"Scribe counts its pages as it lays the document out, and uses one of yours "
+"for each."
+msgstr ""
+"Služba Scribe počíta jednotlivé strany pri formátovaní dokumentu a postupne "
+"odpočítava z vašich predplatených strán."
+
+#. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
+msgid "Converting uses one of your Scribe pages for each page of the document."
+msgstr ""
+"Služba Scribe počíta jednotlivé strany pri formátovaní dokumentu a postupne "
+"odpočítava z vašich predplatených strán až kým neskonvertuje celý dokument."
+
+msgid "Choose a Document to Convert with Scribe"
+msgstr "Vyberte dokument na konverziu cez službu Scribe"
+
+#. TRANSLATORS: Tab title of a document from Scribe for Documents. %s is the document's name.
+msgid "%s (Scribe)"
+msgstr "%s (Scribe)"
+
+#. TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
+msgid "Uploading to Scribe..."
+msgstr "Nahrávanie do služby Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
+msgid "Opening from Scribe..."
+msgstr "Načítanie zo služby Scribe..."
+
+#. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
+msgid ""
+"Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgstr ""
+"Nie je možné vytvoriť dočasnú kópiu na prečítanie skonvertovaného dokumentu: "
+"%s"
+
+msgid "Ready for reading. More pages are on the way."
+msgstr "Pripravené na čítanie. Prebieha spracovanie ďalších strán."
+
+msgid "This document needs a password to convert."
+msgstr "Na konverziu tohoto dokumentu je vyžadované heslo."
+
+#. TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
+msgid "%s is ready."
+msgstr "Dokument %s je pripravený."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe has it queued to convert
+msgid "Waiting in line at Scribe..."
+msgstr "Čaká na konverziu v službe Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab as Scribe starts converting it
+msgid "Scribe is starting the conversion..."
+msgstr "Spustená konverzia v službe Scribe..."
+
+#. TRANSLATORS: Shown in a document's tab while Scribe converts it. %s is how far through it is, as a percentage.
+msgid "Converting: %s%"
+msgstr "Konverzia: %s%"
+
+#. TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
+msgid "Describing images: %s%"
+msgstr "Popisovanie obrázkov: %s%"
+
+#. TRANSLATORS: Shown when Scribe finds the reader signed out
+msgid "Sign in to Scribe again, on the Scribe tab of Settings."
+msgstr "Znovu sa prihláste do služby Scribe, na karte Scribe v nastaveniach."
+
+#. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
+msgid "Scribe couldn't convert the document."
+msgstr "Nie je možné skonvertovať dokument v službe Scribe."
+
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
 msgid_plural "%d characters copied."
@@ -2765,10 +3749,6 @@ msgstr "&Obnoviť"
 msgid "Restore Paperback"
 msgstr "Obnoviť okno aplikácie Paperback"
 
-#. TRANSLATORS: Status bar help text for the tray menu's "Exit" item
-msgid "Exit Paperback"
-msgstr "Ukončiť Paperback"
-
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open..."
 msgstr "Otvoriť..."
@@ -2776,6 +3756,14 @@ msgstr "Otvoriť..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Open from URL..."
 msgstr "Otvoriť URL..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Scan Document..."
+msgstr "Skenovať dokument"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Save Scan As..."
+msgstr "Uložiť naskenovaný dokument ako..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Close All"
@@ -3330,7 +4318,7 @@ msgstr "Nie je možné skonvertovať prvky spine: {}"
 
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
-msgstr "Dokument EPUB neobsahuje žiaden čitateľný obsah ({})"
+msgstr "Dokument EPUB neobsahuje žiadny čitateľný obsah ({})"
 
 #. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 msgid "No readable content found in the ZIP archive"
@@ -3616,8 +4604,9 @@ msgid ""
 "Paperback can't open a RAR archive split into parts. Join the parts into one "
 "archive to read it here."
 msgstr ""
-"Paperback nedokáže otvoriť archívy vo formáte RAR rozdelené na časti. "
-"Spojte všetky časti do samostatného archívu, ak ho chcete čítať v aplikácii Paperback."
+"Paperback nedokáže otvoriť archívy vo formáte RAR rozdelené na časti. Spojte "
+"všetky časti do samostatného archívu, ak ho chcete čítať v aplikácii "
+"Paperback."
 
 msgid "Current version is not a valid semver."
 msgstr "Aktuálna verzia nie je platný semver."
@@ -3744,16 +4733,15 @@ msgstr "Záznam:"
 msgid "Update cancelled."
 msgstr "Aktualizácia zrušená"
 
+msgid ""
+"%s will quit and open the update's disk image. Drag the new version into "
+"Applications to finish installing."
+msgstr ""
+"Aplikácia %s sa ukončí a otvorí obraz disku s aktualizáciou. Inštaláciu "
+"dokončíte pretiahnutím novej verzie do priečinka Aplikácie."
+
 msgid "Failed to open disk image"
 msgstr "Nie je možné otvoriť obraz disku"
-
-msgid ""
-"The update has been downloaded and its disk image opened. Quit %s and drag "
-"the new version into Applications to finish installing."
-msgstr ""
-"Aktualizácia bola stiahnutá a obraz disku bol úspešne otvorený. Inštaláciu "
-"dokončíte tak, že ukončíte %s a pretiahnete novú verziu do priečinka "
-"Aplikácie."
 
 msgid "Invalid application metadata"
 msgstr "Neplatné meta údaje aplikácie"
@@ -3836,8 +4824,12 @@ msgstr "Bezpečnostná chyba"
 msgid "The update server returned HTTP error %s."
 msgstr "Aktualizačný server vrátil chybu HTTP %s."
 
-msgid "Could not reach the update server: %s"
-msgstr "Aktualizačný server nie je dostupný: %s"
+msgid ""
+"Could not reach the update server. Check your internet connection and try "
+"again."
+msgstr ""
+"Nie je možné pripojiť sa k aktualizačnému serveru. Skontrolujte funkčnosť "
+"pripojenia a skúste to znovu neskôr."
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -3972,6 +4964,15 @@ msgstr "Obnoviť skratky"
 msgid "{} (not on this keyboard layout)"
 msgstr "{} (nedostupné v tomto rozložení)"
 
+msgid "&Show/Hide"
+msgstr "&Zobraziť/Skryť"
+
+msgid "Show or hide the window"
+msgstr "Zobraziť alebo skryť okno"
+
+msgid "Close the app"
+msgstr "Zatvoriť aplikáciu"
+
 #: kt swift
 msgid "Export Document Data"
 msgstr "Exportovať údaje dokumentu"
@@ -4078,6 +5079,7 @@ msgstr "Otvoriť knihu"
 msgid "Locate"
 msgstr "Nájsť umiestnenie"
 
+#. TRANSLATORS: Button confirming removal of a bookmark and its note
 #: kt swift
 msgid "Remove"
 msgstr "Odstrániť"
@@ -4126,11 +5128,6 @@ msgstr "Tempo reči"
 msgid "Pitch"
 msgstr "Výška"
 
-#. TRANSLATORS: Row label navigating to the custom speech pronunciation dictionary
-#: swift
-msgid "Speech Dictionary"
-msgstr "Rečový slovník"
-
 #: kt swift
 msgid "Play Sample"
 msgstr "Prehrať ukážku"
@@ -4170,20 +5167,10 @@ msgstr "Obnoviť naposledy otvorené dokumenty"
 msgid "Swipe up moves forward"
 msgstr "Švihnutím nahor posúvať vpred"
 
-#. TRANSLATORS: Row label for the document's title in the Document Info sheet
-#: kt swift
-msgid "Title"
-msgstr "Názov"
-
 #. TRANSLATORS: Row label for the document's author in the Document Info sheet
 #: kt swift
 msgid "Author"
 msgstr "Autor"
-
-#. TRANSLATORS: Row label for the document's total word count
-#: kt swift
-msgid "Words"
-msgstr "Slová"
 
 #. TRANSLATORS: Row label for the document's total line count
 #: kt swift
@@ -4275,27 +5262,27 @@ msgid "Pattern & Replacement"
 msgstr "Vzor a nahradenie"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the text (or regex) to search for
-#: swift
+#: kt swift
 msgid "Pattern"
 msgstr "Vzor"
 
 #. TRANSLATORS: Placeholder for the text field where the user enters the replacement text
-#: swift
+#: kt swift
 msgid "Replacement"
 msgstr "Nahradiť s"
 
 #. TRANSLATORS: Toggle limiting a word-scope rule to whole-word matches only (no partial-word matches)
-#: swift
+#: kt swift
 msgid "Whole word only"
 msgstr "Len celé slová"
 
 #. TRANSLATORS: Toggle enabling regex matching for a paragraph-scope rule; "\1" is a regex backreference syntax and must stay untranslated
-#: swift
+#: kt swift
 msgid "Regular expression (\\1 = first capture group)"
 msgstr "Regulárny výraz (\\1 = prvá zachytená skupina)"
 
 #. TRANSLATORS: Toggle for whether this text-substitution rule is currently active
-#: swift
+#: kt swift
 msgid "Enabled"
 msgstr "Povolené"
 
@@ -4305,7 +5292,7 @@ msgid "Apply to"
 msgstr "Použiť pre"
 
 #. TRANSLATORS: Row label leading to the voice-filter picker for this rule
-#: swift
+#: kt swift
 msgid "Voices"
 msgstr "Hlasy"
 
@@ -4314,20 +5301,10 @@ msgstr "Hlasy"
 msgid "New Rule"
 msgstr "Nové pravidlo"
 
-#. TRANSLATORS: Navigation title shown when creating a new text-substitution rule vs. editing an existing one
-#: swift
-msgid "Edit Rule"
-msgstr "Upraviť pravidlo"
-
-#. TRANSLATORS: Button to save the rule and dismiss the editor
-#: swift
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+#: kt swift
 msgid "Save"
 msgstr "Uložiť"
-
-#. TRANSLATORS: Row label for selecting all TTS voices as the target of a rule, rather than a specific language or voice
-#: swift
-msgid "All voices"
-msgstr "Všetky hlasy"
 
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
@@ -4377,13 +5354,8 @@ msgstr "Zastaviť časovač"
 msgid "Start Timer"
 msgstr "Spustiť časovač"
 
-#. TRANSLATORS: Accessibility label for the "+" button that adds a new speech dictionary rule
-#: swift
-msgid "Add Rule"
-msgstr "Pridať pravidlo"
-
 #. TRANSLATORS: Message shown when no speech dictionary rules have been created yet
-#: swift
+#: kt swift
 msgid "No Rules"
 msgstr "Žiadne pravidlá"
 
@@ -4621,14 +5593,6 @@ msgstr "Rozbaliť"
 #: swift kt
 msgid "This document contains {} words."
 msgstr "Tento dokument obsahuje {} slov."
-
-#. TRANSLATORS: Unit label shown under the large word-count number. Which of the
-#. three forms is used depends on the target language's own plural rule, read
-#. from its catalogue (see nt() in Translations.kt). The "many" form's trailing
-#. character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: kt
-msgid "words"
-msgstr "slová"
 
 #. TRANSLATORS: Accessibility action on a text line to dismiss the in-document search
 #: kt
@@ -5254,6 +6218,217 @@ msgstr "Čitateľnosť"
 msgid "Time"
 msgstr "Čas"
 
+#. TRANSLATORS: Shown and announced with how far through a book's chapter the reader is: the number of words left in it; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
+#: kt swift
+msgid "{} word left"
+msgstr "zostáva {} slovo"
+
+#: kt swift
+msgid "{} words left"
+msgstr "Zostáva {} slov"
+
+#: kt swift
+msgid "{} words left⁣"
+msgstr "Zostáva {} slov"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show book progress"
+msgstr "Zobraziť priebeh knihy"
+
+#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#: kt swift
+msgid "Show chapter progress"
+msgstr "Zobraziť priebeh kapitoly"
+
+#. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
+#: kt swift
+msgid "Bookmark"
+msgstr "Záložka"
+
+#. TRANSLATORS: Announced after clearing a bookmark's note, which keeps the bookmark
+#: kt swift
+msgid "Note deleted."
+msgstr "Poznámka vymazaná."
+
+#. TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
+#: kt swift
+msgid "Note: {}"
+msgstr "Poznámka: {}"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Add Bookmark"
+msgstr "Pridať záložku"
+
+#. TRANSLATORS: VoiceOver action on a paragraph in text mode that marks or unmarks it with a bookmark
+#: kt swift
+msgid "Remove Bookmark"
+msgstr "Odstrániť záložku"
+
+#. TRANSLATORS: VoiceOver value of the bookmark button when the bookmark at the current paragraph has a note
+#: kt swift
+msgid "Has note"
+msgstr "Obsahuje poznámku"
+
+#. TRANSLATORS: Title of the alert confirming removal of a bookmark that has a note
+#: kt swift
+msgid "Remove this bookmark and its note?"
+msgstr "Odstrániť túto záložku s poznámkou?"
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Edit Note..."
+msgstr "Upraviť poznámku..."
+
+#. TRANSLATORS: Menu item / accessibility action to write a note on the current bookmark, or to change the one it has
+#: kt swift
+msgid "Add Note..."
+msgstr "Pridať poznámku..."
+
+#. TRANSLATORS: Label for the picker choosing whether the Bookmarks screen shows everything, only bookmarks, or only notes
+#: swift
+msgid "Show"
+msgstr "Zobraziť"
+
+#. TRANSLATORS: Swipe / accessibility action deleting a bookmark from the Bookmarks screen
+#: kt swift
+msgid "Delete"
+msgstr "Odstrániť"
+
+#. TRANSLATORS: Title shown when the current document has no bookmarks or notes
+#: kt swift
+msgid "No Bookmarks"
+msgstr "Žiadne záložky"
+
+#. TRANSLATORS: Description shown under the "No Bookmarks" title
+#: kt swift
+msgid "Tap the bookmark button while reading to mark your place."
+msgstr "Stlačte tlačidlo Záložka počas čítania na označenie miesta."
+
+#. TRANSLATORS: VoiceOver hint on the note shown under the passage being read
+#: swift
+msgid "Double-tap to edit."
+msgstr "Upravíte poklepaním."
+
+#. TRANSLATORS: Heading over the passage (or audiobook time) a bookmark note is attached to
+#: swift
+msgid "Bookmarked"
+msgstr "Záložka"
+
+#. TRANSLATORS: Heading over the text field where a bookmark's note is typed
+#: swift
+msgid "Note"
+msgstr "Poznámka"
+
+#. TRANSLATORS: Button that clears a bookmark's note but keeps the bookmark
+#: kt swift
+msgid "Delete Note"
+msgstr "Vymazať poznámku"
+
+#. TRANSLATORS: TalkBack action label for a long press on the bookmark button, which opens its note and list options
+#: kt
+msgid "show note and bookmark options"
+msgstr "Zobraziť možnosti záložiek a poznámok"
+
+#. TRANSLATORS: TalkBack action label for a bookmark in the Bookmarks screen, read as "double tap to go to bookmark"
+#: kt
+msgid "go to bookmark"
+msgstr "Prejsť na záložku"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
+#: kt swift
+msgid "Same as Other Documents"
+msgstr "Rovnaké ako aj pre ostatné dokumenty"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
+#: kt swift
+msgid "By Columns"
+msgstr "Podľa stĺpcov"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
+#: kt swift
+msgid "By Columns, Every Line Apart"
+msgstr "Podľa stĺpcov, každý riadok zvlášť"
+
+#. TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
+#: kt swift
+msgid "Page Layout"
+msgstr "Rozloženie strany"
+
+#. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
+#: kt swift
+msgid "Page layout of PDF and XPS documents"
+msgstr "Rozloženie strany pre dokumenty PDF a XPS"
+
+#. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
+#: kt
+msgid "Applies to"
+msgstr "Použiť pre"
+
+#. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
+#: kt
+msgid "Change how words are read aloud, without changing the document."
+msgstr "Upravte výslovnosť slov a fráz bez zmeny obsahu dokumentu."
+
+#: kt
+msgid "Moved to {} of {}"
+msgstr "Premiestnené na {} z {}"
+
+#. TRANSLATORS: Announced after a speech dictionary rule is deleted
+#: kt
+msgid "Rule deleted"
+msgstr "Pravidlo odstránené"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place earlier, so it applies sooner
+#: kt
+msgid "Move Up"
+msgstr "Premiestniť vyššie"
+
+#. TRANSLATORS: Menu item and TalkBack action moving a speech dictionary rule one place later, so it applies later
+#: kt
+msgid "Move Down"
+msgstr "Premiestniť nižšie"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule off, so it no longer changes what is read aloud
+#: kt
+msgid "Turn Off"
+msgstr "Zakázať"
+
+#. TRANSLATORS: TalkBack action turning a speech dictionary rule back on
+#: kt
+msgid "Turn On"
+msgstr "Povoliť"
+
+#. TRANSLATORS: TalkBack state of a speech dictionary rule that is on
+#: kt
+msgid "On"
+msgstr "Povolené"
+
+#. TRANSLATORS: TalkBack action label for a rule in the Speech Dictionary, read as "double tap to edit rule"
+#: kt
+msgid "edit rule"
+msgstr "Upraviť pravidlo"
+
+#. TRANSLATORS: Shown under "No Rules" in the Speech Dictionary, saying how to make the first rule
+#: kt
+msgid "Use Add Rule to change how a word or pattern is read aloud."
+msgstr ""
+"Klepnite na tlačidlo Pridať pravidlo, ak chcete zmeniť, ako sa vyslovujú "
+"niektoré slová alebo ich časti."
+
+#~ msgid "Play &sounds on bookmarks and notes"
+#~ msgstr "Prehrávať &zvuky pre záložky a poznámky"
+
+#~ msgid "&Join wrapped lines into paragraphs"
+#~ msgstr "Spá&jať zalomené riadky do odsekov"
+
+#~ msgid "Exit Paperback"
+#~ msgstr "Ukončiť Paperback"
+
+#~ msgid "Could not reach the update server: %s"
+#~ msgstr "Aktualizačný server nie je dostupný: %s"
+
 #~ msgid "Failed to create IPC server"
 #~ msgstr "Nie je možné spustiť server IPC"
 
@@ -5280,12 +6455,6 @@ msgstr "Čas"
 
 #~ msgid "1.5\\u{00d7}"
 #~ msgstr "1,5\\u{00d7}"
-
-#~ msgid "Selected %d character."
-#~ msgid_plural "Selected %d characters."
-#~ msgstr[0] "Vybratý %d znak."
-#~ msgstr[1] "Vybraté %d znaky."
-#~ msgstr[2] "Vybratých %d znakov."
 
 #~ msgid "Update failed"
 #~ msgstr "Aktualizácia zlyhala"
