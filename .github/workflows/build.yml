@@ -506,6 +506,19 @@ jobs:
       with:
         submodules: recursive
         fetch-depth: 0
+    # On the macos-26 image of 2026-12-07, making the DMG failed with "No space left on device", probably because the universal build had filled the disk.
+    - name: Free disk space
+      run: |
+        df -h /System/Volumes/Data
+        selected=$(realpath "$(xcode-select -p)/../..")
+        for xcode in /Applications/Xcode*.app; do
+          if [ ! -L "$xcode" ] && [ "$(realpath "$xcode")" != "$selected" ]; then
+            sudo rm -rf "$xcode"
+          fi
+        done
+        sudo rm -rf "$HOME/Library/Android/sdk"
+        xcodebuild -version
+        df -h /System/Volumes/Data
     - name: Install dependencies
       run: |
         brew install cmake ninja gettext minisign
@@ -559,6 +572,11 @@ jobs:
       env:
         MACOSX_DEPLOYMENT_TARGET: "15.0"
       run: cargo release
+    - name: Show disk space after a failed build
+      if: failure()
+      run: |
+        df -h
+        du -sh target target/release/Paperback.app target/release/*.dmg-staging || true
     # Why this checks the catalog tree and not the binary: see build-windows.
     - name: Check wxWidgets translations were built
       shell: bash
