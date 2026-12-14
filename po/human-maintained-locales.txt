@@ -18,4 +18,3 @@ pl
 sk
 sr
 zh_CN
-uk
