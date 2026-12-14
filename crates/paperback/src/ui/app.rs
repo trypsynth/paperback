@@ -9,7 +9,7 @@ use std::{
 		atomic::{AtomicBool, AtomicUsize, Ordering},
 	},
 	thread,
-	time::Duration,
+	time::{Duration, SystemTime},
 };
 
 use paperback_core::config::ConfigManager;
@@ -21,7 +21,7 @@ use crate::ipc::commands_from_message;
 #[cfg(target_os = "linux")]
 use crate::linux_integration;
 use crate::{
-	config_ext::{config_toml_path, get_update_channel},
+	config_ext::{config_toml_path, get_update_channel, is_waiting_after_refusal},
 	ipc::target_for_argument,
 	legacy_config::migrate_if_needed,
 	problem_report,
@@ -90,7 +90,11 @@ impl PaperbackApp {
 		});
 		let (check_updates, channel) = {
 			let cfg = config.lock().unwrap();
-			(cfg.get_app_bool("check_for_updates_on_startup", true), get_update_channel(&cfg))
+			let waiting = is_waiting_after_refusal(&cfg, SystemTime::now());
+			if waiting {
+				tracing::info!("not checking for updates, since one was refused recently");
+			}
+			(cfg.get_app_bool("check_for_updates_on_startup", true) && !waiting, get_update_channel(&cfg))
 		};
 		if check_updates {
 			main_window.check_for_updates(true, channel);
@@ -167,6 +171,11 @@ fn listen_for_other_copies() {
 }
 
 /// Force-closes so normal persistence and audio cleanup run, which the updater's default `process::exit` would skip, without macOS's hide-on-close veto.
+/// Starts the wait before the next startup check.
+pub fn note_update_refused(at: SystemTime) {
+	when_unlocked(move |window| window.note_update_refused(at));
+}
+
 pub fn quit_for_update() {
 	// The update has downloaded and its installer waits for this process to end, so these lines say how far quitting got when it stalls (#1344).
 	tracing::info!("update ready to install; quitting for it");

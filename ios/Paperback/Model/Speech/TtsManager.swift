@@ -653,8 +653,9 @@ final class TtsManager: NSObject {
 	}
 }
 
-/// Ends each written utterance on whichever comes first: the zero-length buffer, which the iOS 27.3 beta stopped sending and which comes twice on 26.5, or didFinish, which some older iOS versions are said to send unreliably for writes.
-private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
+/// Ends each written utterance on didFinish. A zero-length buffer isn't the end by itself: iOS 27.2 splits a long paragraph at sentence ends about every 210 characters and sends one after each part. It only ends the utterance when nothing follows it for `quietLimit`, because some older iOS versions are said to send didFinish unreliably for writes.
+/// Not private, so that the tests can reach it.
+final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @unchecked Sendable {
 	// Unchecked because `buffers` and `ended` are only touched under the tracker's lock, and `speaker` is a weak reference set once at init.
 	private final class Pending: @unchecked Sendable {
 		let utterance: AVSpeechUtterance
@@ -663,6 +664,8 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 		let done: @MainActor ([AVAudioPCMBuffer]) -> Void
 		var buffers: [AVAudioPCMBuffer] = []
 		var ended = false
+		/// Counts every buffer, empty or not, so that a wait can tell whether anything came since it began.
+		var received = 0
 		init(
 			utterance: AVSpeechUtterance, synthesizer: AVSpeechSynthesizer,
 			done: @escaping @MainActor ([AVAudioPCMBuffer]) -> Void
@@ -673,6 +676,7 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 			self.done = done
 		}
 	}
+	private static let quietLimit: TimeInterval = 5
 	private let lock = NSLock()
 	// Each entry holds its utterance, so no other utterance can take its address and match a delegate call meant for it.
 	private var pending: [ObjectIdentifier: Pending] = [:]
@@ -697,13 +701,17 @@ private final class SynthesisTracker: NSObject, AVSpeechSynthesizerDelegate, @un
 	private func start(_ entry: Pending, on synthesizer: AVSpeechSynthesizer) {
 		synthesizer.write(entry.utterance) { [self] buffer in
 			guard let pcm = buffer as? AVAudioPCMBuffer else { return }
-			if pcm.frameLength > 0 {
-				lock.withLock {
-					if !entry.ended { entry.buffers.append(pcm) }
-				}
-			} else {
-				end(entry)
+			let received = lock.withLock {
+				entry.received += 1
+				if pcm.frameLength > 0, !entry.ended { entry.buffers.append(pcm) }
+				return entry.received
 			}
+			if pcm.frameLength == 0 { endIfQuiet(entry, since: received) }
+		}
+	}
+	private func endIfQuiet(_ entry: Pending, since received: Int) {
+		DispatchQueue.main.asyncAfter(deadline: .now() + Self.quietLimit) { [self] in
+			if lock.withLock({ entry.received == received }) { end(entry) }
 		}
 	}
 	private func end(_ entry: Pending) {

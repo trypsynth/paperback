@@ -14,7 +14,7 @@ use serde::Deserialize;
 
 use crate::{
 	docs,
-	workspace::{MOBILE_CORE_FEATURES, build_host_ffi_library, project_root},
+	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
 };
 
 #[derive(Parser)]
@@ -128,10 +128,20 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 	if release {
 		build_args.push("--release");
 	}
+	let quick = release && quick_build();
+	if quick {
+		build_args.extend(QUICK_PROFILE);
+	}
+	let rustc_args: &[&str] = if quick { &QUICK_RUSTC } else { &[] };
 	// Without the simulator slice xcodebuild fails with "no library for this platform was found".
 	for (target, label) in [("aarch64-apple-ios", "device"), ("aarch64-apple-ios-sim", "simulator")] {
 		println!("Building for {target} ({label})...");
-		let status = Command::new(&cargo).current_dir(&root).args(&build_args).args(["--target", target]).status()?;
+		let status = Command::new(&cargo)
+			.current_dir(&root)
+			.args(&build_args)
+			.args(["--target", target])
+			.args(rustc_args)
+			.status()?;
 		if !status.success() {
 			return Err(format!("cargo build for {target} failed").into());
 		}

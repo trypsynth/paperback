@@ -32,7 +32,7 @@ use crate::{
 	t,
 	util::{
 		text::url_decode,
-		zip::{read_zip_entry_by_name_with_password, zip_entry_name_resolver},
+		zip::{entry_names, read_zip_entry_by_name_with_password, zip_entry_name_resolver},
 	},
 };
 
@@ -49,7 +49,7 @@ fn resolve_picture_entries(document: &mut Document, path: &Path) {
 	else {
 		return;
 	};
-	let names: Vec<String> = archive.file_names().flatten().map(String::from).collect();
+	let names: Vec<String> = entry_names(&archive).map(String::from).collect();
 	let mut folders: Vec<String> = names
 		.iter()
 		.filter(|name| {
@@ -100,10 +100,7 @@ fn parse_archive(context: &ParserContext, path: &Path) -> Result<Document> {
 	let file = File::open(path).context("Failed to open zip file")?;
 	let mut archive = ZipArchive::new(BufReader::new(file)).context("Failed to read zip archive")?;
 	let entry_name = zip_entry_name_resolver(&archive);
-	// zip 9 hands back a Result per name; one that will not decode cannot match what this scan looks for, so drop it rather than fail the file.
-	let opf_path = archive
-		.file_names()
-		.flatten()
+	let opf_path = entry_names(&archive)
 		.find(|n| Path::new(&**n).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("opf")))
 		.map(String::from);
 	let opf_found = opf_path.is_some();
@@ -146,8 +143,7 @@ fn parse_archive(context: &ParserContext, path: &Path) -> Result<Document> {
 		}
 		tracing::warn!(opf_name = %opf_name, "opf found but no dtbook manifest item, trying daisy 2.02");
 	}
-	let ncc_path =
-		archive.file_names().flatten().find(|n| n.ends_with("ncc.html") || n.ends_with("NCC.html")).map(String::from);
+	let ncc_path = entry_names(&archive).find(|n| n.ends_with("ncc.html") || n.ends_with("NCC.html")).map(String::from);
 	let ncc_found = ncc_path.is_some();
 	if let Some(ncc_name) = ncc_path {
 		let ncc_content = read_zip_entry_by_name_with_password(&mut archive, &ncc_name, context.password.as_deref())
@@ -201,12 +197,8 @@ fn parse_archive(context: &ParserContext, path: &Path) -> Result<Document> {
 	tracing::warn!(opf_found, ncc_found, "exhausted daisy 3 and daisy 2.02 detection attempts in zip archive");
 	// A DTBook on its own, without the package file a full DAISY 3 book has, is how the DAISY Consortium publishes some text samples.
 	#[expect(clippy::needless_collect, reason = "the names borrow the archive the search then reads from")]
-	let xml_names: Vec<String> = archive
-		.file_names()
-		.flatten()
-		.filter(|name| name.to_ascii_lowercase().ends_with(".xml"))
-		.map(String::from)
-		.collect();
+	let xml_names: Vec<String> =
+		entry_names(&archive).filter(|name| name.to_ascii_lowercase().ends_with(".xml")).map(String::from).collect();
 	if let Some(dtbook_name) = xml_names.into_iter().find(|name| {
 		read_zip_entry_by_name_with_password(&mut archive, name, context.password.as_deref())
 			.is_ok_and(|xml| xml.contains("<dtbook"))
@@ -248,9 +240,7 @@ fn dtbook_document<R: Read + Seek>(
 		anyhow::bail!(t("Failed to convert DTBook XML to text"));
 	};
 	let mut toc_items = None;
-	let ncx_path = archive
-		.file_names()
-		.flatten()
+	let ncx_path = entry_names(archive)
 		.find(|n| Path::new(&**n).extension().is_some_and(|ext| ext.eq_ignore_ascii_case("ncx")))
 		.map(String::from);
 	if let Some(ncx_name) = ncx_path {

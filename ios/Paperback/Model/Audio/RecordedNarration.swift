@@ -27,6 +27,8 @@ final class RecordedNarration {
 	var onSeekLanded: ((Int64) -> Void)?
 	var onClipChanged: ((Int64) -> Void)?
 	var onDetached: (() -> Void)?
+	/// The place or the speed changed without playback starting or stopping, so a clock shown elsewhere has to be set again.
+	var onClockChanged: (() -> Void)?
 
 	init(config: ConfigManagerFfi, player: DaisyAudioPlayer? = nil) {
 		self.config = config
@@ -40,6 +42,7 @@ final class RecordedNarration {
 		}
 		player.onRelativeSeekLanded = { [weak self] elapsedMs in
 			self?.onSeekLanded?(elapsedMs)
+			self?.onClockChanged?()
 		}
 		player.onClipChanged = { [weak self] position in
 			self?.onClipChanged?(position)
@@ -64,6 +67,7 @@ final class RecordedNarration {
 		speed = clamped
 		player.speed = clamped
 		config.setAppString(key: Self.speedKey, value: "\(clamped)")
+		onClockChanged?()
 	}
 
 	private(set) var isPlaying = false
@@ -105,14 +109,24 @@ final class RecordedNarration {
 	@discardableResult
 	func seekToPosition(_ position: Int64) -> Bool {
 		let moved = player.seekToPosition(position)
-		if moved { persistPosition() }
+		if moved {
+			persistPosition()
+			onClockChanged?()
+		}
 		return moved
 	}
 
 	@discardableResult
-	func seekToMs(_ elapsedMs: Int64) -> Bool { player.seekToMs(elapsedMs) }
+	func seekToMs(_ elapsedMs: Int64) -> Bool {
+		let moved = player.seekToMs(elapsedMs)
+		if moved { onClockChanged?() }
+		return moved
+	}
 
 	var elapsedMs: Int64? { player.elapsedMs }
+
+	/// Where playing starts or goes on, even while a file is still loading.
+	var resumePointMs: Int64? { player.resumePointMs() }
 
 	@discardableResult
 	func seekRelativeMs(_ deltaMs: Int64) -> Bool { player.seekRelativeMs(deltaMs) }

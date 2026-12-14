@@ -21,7 +21,14 @@ mod menu_ids;
 mod navigation;
 #[cfg(target_os = "windows")]
 mod paragraph_format;
+mod pictures;
+#[cfg(target_os = "macos")]
+mod pictures_macos;
+#[cfg(target_os = "windows")]
+mod pictures_windows;
 mod readability;
+#[cfg(target_os = "linux")]
+mod readability_linux;
 #[cfg(target_os = "macos")]
 mod readability_macos;
 mod reader_ctrl;
@@ -46,7 +53,7 @@ mod window_geometry;
 pub use app::keep_door;
 #[cfg(target_os = "windows")]
 pub(crate) use app::main_window_from_ptr;
-pub use app::{PaperbackApp, quit_for_update};
+pub use app::{PaperbackApp, note_update_refused, quit_for_update};
 #[cfg(target_os = "linux")]
-pub use dialogs::{AssociationChoice, ChoiceAction, show_linux_setup_dialog};
+pub use dialogs::{ChoiceAction, SetupChoice, show_linux_setup_dialog};
 pub use main_window::MainWindow;

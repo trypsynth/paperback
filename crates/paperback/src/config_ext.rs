@@ -4,6 +4,7 @@ use std::{
 	path::PathBuf,
 	str::FromStr,
 	sync::OnceLock,
+	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 use homeport::Homeport;
@@ -44,7 +45,43 @@ pub fn get_update_channel(config: &ConfigManager) -> UpdateChannel {
 }
 
 pub fn set_update_channel(config: &ConfigManager, channel: UpdateChannel) {
+	if channel != get_update_channel(config) {
+		// What the other channel offers is a different question from the one that got a no.
+		config.remove_app_key(UPDATE_REFUSED_AT);
+	}
 	config.set_app_string("update_channel", &channel.to_string());
+}
+
+/// When the last update was refused, in seconds since 1970. A string, since an `i32` of them ends in 2038.
+const UPDATE_REFUSED_AT: &str = "update_refused_at";
+
+/// The choices for how long to wait before offering an update again after one is refused, in hours. 0 asks at the next start.
+pub const UPDATE_WAITS: [i32; 4] = [0, 1, 12, 24];
+
+const DEFAULT_UPDATE_WAIT: i32 = 12;
+
+pub fn get_update_wait(config: &ConfigManager) -> i32 {
+	let hours = config.get_app_int("update_wait_hours", DEFAULT_UPDATE_WAIT);
+	if UPDATE_WAITS.contains(&hours) { hours } else { DEFAULT_UPDATE_WAIT }
+}
+
+pub fn set_update_wait(config: &ConfigManager, hours: i32) {
+	config.set_app_int("update_wait_hours", hours);
+}
+
+pub fn set_update_refused(config: &ConfigManager, at: SystemTime) {
+	let seconds = at.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
+	config.set_app_string(UPDATE_REFUSED_AT, &seconds.to_string());
+}
+
+/// Whether an update was refused too recently to offer one again at startup. Never so if the clock has since been set back, which could otherwise hide updates for years.
+pub fn is_waiting_after_refusal(config: &ConfigManager, now: SystemTime) -> bool {
+	let Ok(refused) = config.get_app_string(UPDATE_REFUSED_AT, "").parse() else { return false };
+	let wait = Duration::from_hours(u64::try_from(get_update_wait(config)).unwrap_or_default());
+	UNIX_EPOCH
+		.checked_add(Duration::from_secs(refused))
+		.and_then(|refused| now.duration_since(refused).ok())
+		.is_some_and(|since| since < wait)
 }
 
 /// Debug is what every log was written at before the level could be chosen, so an existing config with no level keeps it.
@@ -88,7 +125,45 @@ pub fn config_toml_path() -> PathBuf {
 mod tests {
 	use logkeeper::Level;
 
-	use super::parse_log_level;
+	use super::*;
+
+	fn config() -> (tempfile::TempDir, ConfigManager) {
+		let dir = tempfile::tempdir().unwrap();
+		let mut config = ConfigManager::new();
+		assert!(config.initialize(dir.path().join("Paperback.toml")));
+		(dir, config)
+	}
+
+	#[test]
+	fn a_refused_update_is_not_offered_again_until_the_wait_is_over() {
+		let (_dir, config) = config();
+		let refused = UNIX_EPOCH + Duration::from_hours(500_000);
+		let after = |minutes| is_waiting_after_refusal(&config, refused + Duration::from_mins(minutes));
+		assert!(!after(0), "nothing was refused");
+		set_update_refused(&config, refused);
+		assert!(after(0));
+		assert!(after(12 * 60 - 1));
+		assert!(!after(12 * 60));
+		set_update_wait(&config, 1);
+		assert!(after(59));
+		assert!(!after(60));
+		set_update_wait(&config, 0);
+		assert!(!after(0));
+		set_update_wait(&config, 5);
+		assert!(after(11 * 60), "a wait that isn't offered is the default");
+		assert!(!is_waiting_after_refusal(&config, refused - Duration::from_secs(1)), "the clock was set back");
+	}
+
+	#[test]
+	fn changing_the_update_channel_ends_the_wait() {
+		let (_dir, config) = config();
+		let now = SystemTime::now();
+		set_update_refused(&config, now);
+		set_update_channel(&config, UpdateChannel::Stable);
+		assert!(is_waiting_after_refusal(&config, now));
+		set_update_channel(&config, UpdateChannel::Dev);
+		assert!(!is_waiting_after_refusal(&config, now));
+	}
 
 	#[test]
 	fn a_missing_or_unknown_log_level_is_debug() {

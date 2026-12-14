@@ -1,4 +1,4 @@
-# Paperback - バージョン1.1
+# Paperback - バージョン1.2
 
 ## はじめに
 

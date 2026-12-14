@@ -13,6 +13,10 @@ on:
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
+# GitHub keeps 10 GB of caches for the whole repository and deletes the least recently used past that, which used to leave most jobs building everything from scratch. So only master saves Rust caches, and only the jobs that gain the most from one have it: the Linux jobs and the Android packages do without. Check the total (`gh cache list`) before adding another.
+env:
+  # Debug info is about half of a test build's cache, and nothing here reads it.
+  CARGO_PROFILE_DEV_DEBUG: 0
 jobs:
   # What a pull request touches, so the jobs that cost the most can sit out the ones that cannot
   # break them. A translation or documentation pull request still gets the Windows tests and the
@@ -74,8 +78,9 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Both Android jobs build the same thing.
+          shared-key: android-bindings
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
       # The unit tests run on the host JVM and never call into the native library, but the code
       # they cover is compiled against the uniffi types, so the bindings have to exist for the
@@ -143,8 +148,9 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Both Android jobs build the same thing.
+          shared-key: android-bindings
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
       # Same reasoning as the unit test job: the app module only compiles once the uniffi types
       # exist, and generating them is a host build of paperback-core with no NDK involved.
@@ -192,10 +198,14 @@ jobs:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: macos-latest
+    env:
+      # What this does: see build.yml.
+      PAPERBACK_QUICK_BUILD: ${{ github.event_name == 'pull_request' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v7
         with:
           submodules: recursive
+          fetch-depth: 0
       # First, so a formatting slip fails in seconds instead of after the Rust build. The
       # swift-format that ships with Xcode, so there's nothing to install. Generated/ is
       # uniffi's output and is left out.
@@ -211,43 +221,37 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
-      # The XCFramework and the Swift bindings both have to exist before xcodebuild runs: the
-      # app imports the generated paperback.swift, and the project links the framework. This is
-      # the same task the release build uses, so a break in either shows up here.
-      # The framework is the Rust side of the app, so it only changes when that does. Keyed on
-      # everything `cargo xtask ios` reads: the Rust sources and lockfile, the task itself, and
-      # the catalogues and readmes it turns into the app's strings and help.
-      - name: Cache the built XCFramework
-        id: xcframework
-        uses: actions/cache@v6
-        with:
-          path: |
-            ios/paperbackFFI.xcframework
-            ios/Paperback/Generated
-            ios/Paperback/Readmes
-            ios/Paperback/*.lproj
-          key: xcframework-${{ hashFiles('Cargo.lock', 'crates/**/*.rs', 'crates/xtask/src/ios.rs', 'po/*.po', 'doc/readme*.md') }}
       # The mobile core carries its translations, compiled by gettext's msgfmt.
       - name: Install gettext
-        if: steps.xcframework.outputs.cache-hit != 'true'
         run: |
           brew install gettext
           echo "/opt/homebrew/opt/gettext/bin" >> "$GITHUB_PATH"
+      # The XCFramework and the Swift bindings both have to exist before xcodebuild runs: the
+      # app imports the generated paperback.swift, and the project links the framework.
       - name: Build the XCFramework and Swift bindings
-        if: steps.xcframework.outputs.cache-hit != 'true'
         run: cargo xtask ios --release
-      # No signing: CI has no certificate, and an unsigned build still compiles and links every
-      # Swift file, which is what this job is for. Producing an .ipa needs the release flow.
+      # Unsigned: sideloading tools add the tester's own signature on install.
       # Warnings fail the job here rather than in the project, so a local build is never blocked
       # by one while you're mid-change.
       - name: Build the app
         run: >
           xcodebuild -project ios/Paperback.xcodeproj -scheme Paperback
           -configuration Release -destination 'generic/platform=iOS'
+          -derivedDataPath ios/DerivedData
           CODE_SIGNING_ALLOWED=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=YES build
+      - name: Package the unsigned IPA
+        run: |
+          mkdir -p "$RUNNER_TEMP/ipa/Payload"
+          cp -R ios/DerivedData/Build/Products/Release-iphoneos/Paperback.app "$RUNNER_TEMP/ipa/Payload/"
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$GITHUB_WORKSPACE/paperback-ios-unsigned.ipa" Payload)
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: paperback-ios-unsigned
+          path: paperback-ios-unsigned.ipa
+          retention-days: 30
       # The unit tests are hosted by the app, so they need a simulator to run in. Picking the
       # first available iPhone by udid rather than naming a model keeps this working when the
       # runner image changes which devices it ships.
@@ -294,8 +298,7 @@ jobs:
         id: rust-cache
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
       # A pull request that changes Cargo.lock restores a partial cache, and wxdragon-sys then rebuilds wxWidgets on top of the old CMake tree. The debug .pdb files that leaves behind are corrupt, and the UI tests' link of paperback-core fails on them (LNK1103). Building wxWidgets afresh on a miss avoids that.
       - name: Rebuild wxWidgets on a partial cache
@@ -341,8 +344,7 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Run tests
         run: cargo test --workspace
@@ -379,12 +381,6 @@ jobs:
         with:
           toolchain: stable
           components: clippy
-      - name: Cache Rust dependencies
-        uses: Swatinem/rust-cache@v2
-        with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
-          save-if: ${{ github.ref == 'refs/heads/master' }}
       - name: Run tests
         run: cargo test --workspace
       # The default profile shares the wxWidgets build with the workspace tests.
@@ -426,8 +422,7 @@ jobs:
       - name: Cache Rust dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          # Writing the cache takes about five minutes. Only master writes one; a pull request
-          # restores it and skips the write, which is the slowest step in several of these jobs.
+          # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
       # -D warnings fails the job on any warning, including the pedantic and nursery groups the
       # lint table in Cargo.toml turns on. macOS and Linux run the same check in their test jobs.

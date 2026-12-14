@@ -1,4 +1,4 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
 use std::{cell::Cell, rc::Rc, sync::Mutex};
 
@@ -7,7 +7,7 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, dialogs, menu, update_title_from_manager};
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
 
@@ -87,7 +87,7 @@ pub(super) fn handle_options(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
 	let book = dm.lock().unwrap().active_tab().map(|tab| tab.file_path.to_string_lossy().into_owned());
 	let configured_engine = config.lock().unwrap().get_app_string("tts_engine", "");
@@ -120,7 +120,7 @@ pub(super) fn handle_options(
 		config,
 		book.as_deref(),
 		&options,
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		hotkey_handle,
 	);
 	if paused_reading.get() && !engine_changed {
@@ -135,7 +135,7 @@ fn apply_settings(
 	config: &Rc<Mutex<ConfigManager>>,
 	book: Option<&str>,
 	options: &dialogs::OptionsDialogResult,
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) -> bool {
 	let current_language = TranslationManager::instance().lock().unwrap().current_language();
 	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book);
@@ -144,10 +144,8 @@ fn apply_settings(
 	logkeeper::set_level(options.advanced.log_level);
 	cfg.flush();
 	tracing::info!("settings saved");
-	#[cfg(target_os = "windows")]
-	{
-		re_register_hotkey(hotkey_handle, options.general.hotkey.as_ref());
-	}
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
+	re_register_hotkey(hotkey_handle, options.general.hotkey.as_ref());
 	drop(cfg);
 	let (was, look) = (&old.appearance, &options.appearance);
 	let font_changed = was.readability_font != look.readability_font;
@@ -216,7 +214,7 @@ pub(super) fn handle_customize_shortcuts(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	#[cfg(target_os = "windows")] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
+	#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 ) {
 	let initial = {
 		let cfg = config.lock().unwrap();
@@ -229,7 +227,7 @@ pub(super) fn handle_customize_shortcuts(
 			cfg.set_hotkey(updated.window_hotkey.as_ref());
 			cfg.flush();
 		}
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		if updated.window_hotkey != initial.window_hotkey {
 			re_register_hotkey(hotkey_handle, updated.window_hotkey.as_ref());
 		}

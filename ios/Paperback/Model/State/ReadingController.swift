@@ -641,15 +641,27 @@ final class ReadingController {
 	}
 
 	func updateNowPlaying() {
+		MPNowPlayingInfoCenter.default().nowPlayingInfo = nowPlayingInfo()
+	}
+
+	func nowPlayingInfo() -> [String: Any] {
+		let speed = hasAudio ? Double(narration?.speed ?? 1) : 1
 		var info: [String: Any] = [
 			MPMediaItemPropertyMediaType: MPMediaType.audioBook.rawValue,
-			MPNowPlayingInfoPropertyPlaybackRate: isPlayingNow ? 1.0 : 0.0,
+			MPNowPlayingInfoPropertyPlaybackRate: isPlayingNow ? speed : 0.0,
 			MPNowPlayingInfoPropertyDefaultPlaybackRate: 1.0,
 		]
 		if let title = context?.activeTitle {
 			info[MPMediaItemPropertyTitle] = title
 		}
 		info[MPMediaItemPropertyArtist] = "Paperback"
-		MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+		// The system counts on from here by itself, at the rate above.
+		if hasAudio, let session = activeSession, session.audioTimeKnownFfi(),
+			let elapsedMs = narration?.resumePointMs ?? audioElapsedMs()
+		{
+			info[MPNowPlayingInfoPropertyElapsedPlaybackTime] = Double(elapsedMs) / 1000
+			info[MPMediaItemPropertyPlaybackDuration] = Double(session.audioTotalDurationMsFfi()) / 1000
+		}
+		return info
 	}
 }

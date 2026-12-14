@@ -1625,6 +1625,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "gethostname"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
+dependencies = [
+ "rustix",
+ "windows-link 0.2.1",
+]
+
+[[package]]
 name = "getopts"
 version = "0.2.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2830,6 +2840,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "momors-braille"
+version = "0.14.7"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c629a7d4cda49c7ba197099906e657518f757972ae79ef975471dae22f1cc302"
+dependencies = [
+ "serde",
+ "thiserror 2.0.21",
+ "toml 1.2.3+spec-1.1.0",
+]
+
+[[package]]
+name = "momors-braille-format"
+version = "0.15.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1467304b1569ce33b22172949715a7186fef1c55a15d78bb9e3f9f7fe1a84c38"
+dependencies = [
+ "thiserror 2.0.21",
+]
+
+[[package]]
 name = "moxcms"
 version = "0.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3374,7 +3404,7 @@ dependencies = [
 
 [[package]]
 name = "paperback"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -3414,12 +3444,13 @@ dependencies = [
  "windows-core 0.101.0",
  "wx-utils",
  "wxdragon",
+ "x11rb",
  "zip",
 ]
 
 [[package]]
 name = "paperback-core"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -3448,6 +3479,8 @@ dependencies = [
  "math-core",
  "mathcat",
  "memchr",
+ "momors-braille",
+ "momors-braille-format",
  "mp4ameta",
  "odf-crypto",
  "office-crypto",
@@ -3490,7 +3523,7 @@ dependencies = [
 
 [[package]]
 name = "paperback-formats"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "bitflags 2.13.2",
 ]
@@ -3579,7 +3612,7 @@ dependencies = [
 
 [[package]]
 name = "pb"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -4832,7 +4865,7 @@ dependencies = [
 [[package]]
 name = "ship-shape"
 version = "0.6.1"
-source = "git+https://github.com/accessware/ship-shape?rev=72541bdff1525d8291f25f4ac402a8b75261f5d1#72541bdff1525d8291f25f4ac402a8b75261f5d1"
+source = "git+https://github.com/accessware/ship-shape?rev=24ff80b06f3c828f593dc9810a51c8a5777247b8#24ff80b06f3c828f593dc9810a51c8a5777247b8"
 dependencies = [
  "homeport",
  "minisign-verify",
@@ -4849,9 +4882,9 @@ dependencies = [
 
 [[package]]
 name = "shipfitter"
-version = "0.2.6"
+version = "0.2.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a76cc647c5313eccb3f0f198953e9165d6d1b6b6a449afe5855f7eadad2c2378"
+checksum = "05fef21d7821c5e9c5bee8c855992b77d4a53db05b8c8947f28cd45c6e26b8d6"
 dependencies = [
  "embed-manifest",
  "finl_unicode",
@@ -6881,6 +6914,23 @@ checksum = "05f360fc0b24296329c78fda852a1e9ae82de9cf7b27dae4b7f62f118f77b9ed"
 dependencies = [
  "tap",
 ]
+
+[[package]]
+name = "x11rb"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a8885a854a8bfdf87a301e53e41b17c5f8f33639903131338b997b1eb614f44"
+dependencies = [
+ "gethostname",
+ "rustix",
+ "x11rb-protocol",
+]
+
+[[package]]
+name = "x11rb-protocol"
+version = "0.14.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "acf4d1bc32aa46eec18caa634ec3cf4c05bfa151f12b93b510b15190f69a1ca8"
 
 [[package]]
 name = "xattr"

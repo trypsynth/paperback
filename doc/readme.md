@@ -1,24 +1,27 @@
-# Paperback - version 1.1
+# Paperback - version 1.2
 
 ## Introduction
 
-Paperback is a lightweight, fast, and accessible reader for ebooks, documents, and audio books, for everyone, from casual readers to heavy power users. It's designed for screen reader accessibility, fast speeds, and a bloat-free experience.
+Paperback is a reader for ebooks, documents, and audiobooks. EPUBs, PDFs, Word files, and more open side by side in tabs, and you move through, search, and bookmark them all with the same commands. It can read any of them out loud, too.
+
+Paperback works fully with screen readers, but it isn't only for blind readers: you can choose the font, size, colors, and spacing that suit you.
 
 ## System Requirements
 
-Paperback runs on Windows 10/11, all the modern versions of ARM macOS, Linux, iOS 17 and later, and Android 7 and later. The iOS and Android apps are on the App Store and Google Play.
+Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux systems. On iPhone and iPad it needs iOS 17 or later, and on Android it needs Android 7 or later. The phone apps are on the App Store and Google Play.
 
 ## Features
 
-* Completely standalone, not requiring any software to be installed on your computer to start reading.
-* Incredibly fast, even on old hardware.
-* Simple tabbed interface, allowing you to open as many documents as you want side-by-side.
+* Needs nothing else installed to start reading.
+* Big books open in a moment, even on an old computer.
+* Keeps as many documents open in tabs as you like.
 * Saves your exact reading position across every document you open.
 * Optionally remembers what documents you had open when you closed the program, and restores them on next launch.
 * Includes navigation functionality similar to that found in the web browsing mode of many screen readers to quickly and easily navigate through documents.
 * Includes a robust find dialog, including features such as history and regular expression support.
 * Can be run entirely portably, or installed with file associations automatically set up.
-* Supports a massive array of common file formats.
+* Opens more than twenty formats, listed under Currently supported file types.
+* Reads any document out loud in the voice you choose, as fast or slow as you like.
 * Plays audio books, with adjustable speed and bookmarks that remember the exact time.
 * Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.
 * Scans paper documents from a flatbed or document feeder scanner, saying each step out loud, and reads them with OCR.
@@ -50,6 +53,7 @@ Paperback supports the following formats and extensions:
 
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
 * Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, `.pef`)
+* Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
 * Comic book archives (`.cbz`, `.cbr`)
 * CHM help files (`.chm`)
 * DAISY books (`.opf`, `.zip`)
@@ -123,6 +127,13 @@ Paperback tells you, in plain words, when something about a page looks wrong:
 ### Saving what you scanned
 
 A new scan is a work in progress, kept in the `scans` folder in Paperback's settings folder until you save it. To keep it, choose File > Save Scan As and pick where it goes. It's saved as a comic book archive (`.cbz`) of the page images, which Paperback and other comic book readers open. The text Paperback read is stored inside the archive, beside each page, so reopening it, even on another computer, doesn't run OCR again; other comic readers simply ignore it. After saving, the saved copy is the one open in Paperback.
+
+To send or print a scan, pick another file type in Save Scan As:
+
+* JPEG images (`.jpg`) saves each page as a picture. One page is saved under the name you give, and several get their number after it, such as `Receipt 1.jpg` and `Receipt 2.jpg`.
+* PDF documents (`.pdf`) keeps all the pages together in one file, each at its size on paper.
+
+Both hold only pictures of the pages, not the text Paperback read, so the scan stays open and still counts as unsaved. If you save one of these when you're asked about closing an unsaved scan, Paperback closes the scan and deletes it once the file is saved.
 
 When you close a scan you haven't saved, Paperback asks whether to save it first. If you choose Don't Save, the scan is deleted.
 
@@ -265,6 +276,10 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Enter` on a scanned PDF page: Recognize the page with OCR.
 * `Enter` on a picture that is not a link: Show the text recognized in the picture, in a view `Escape` closes. The picture itself is left alone, and the document's text is not changed.
 * `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2, or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
+
+## Updates
+
+Paperback checks for updates when it starts, unless you turn that off on the General tab of Settings. If you say no to an update, it waits 12 hours before it asks again when it starts. On the same tab, you can change that to 1 hour or 1 day, or have it ask the next time it starts. Check for Updates in the Help menu always checks right away.
 
 ## Scribe for Documents
 

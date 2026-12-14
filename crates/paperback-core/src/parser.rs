@@ -62,6 +62,12 @@ pub const PASSWORD_REQUIRED_ERROR_PREFIX: &str = "[password_required]";
 #[error("[password_required]{0}")]
 pub struct PasswordRequired(pub String);
 
+/// A book locked with DRM, as stores and libraries sell and lend them. Paperback can't remove DRM, so it says so, rather than failing as if the file were broken.
+pub(crate) fn drm_protected() -> anyhow::Error {
+	// TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+	anyhow::anyhow!(t("This book is protected by DRM, so Paperback can't open it."))
+}
+
 /// A parser's answer for a file of an extension it shares but in a format that isn't its own, such as a DAISY book's `.opf` to the EPUB parser. It is never the error shown, since the file's own parser has a better one.
 #[derive(Debug, thiserror::Error)]
 #[error("{0} isn't this parser's format")]
@@ -174,6 +180,7 @@ impl ParserRegistry {
 				INFO => info::InfoParser,
 				BRF => braille::BrfParser,
 				PEF => braille::PefParser,
+				BES => braille::BesParser,
 				MARKDOWN => markdown::MarkdownParser,
 				M4B => m4b::M4bParser,
 				MP3 => mp3::Mp3Parser,
@@ -528,24 +535,41 @@ pub fn add_heading_markers_where(
 	}
 }
 
-/// Where an entry's heading starts and what it says. An anchor inside the line that is the entry's title, as after a drop cap's letter, heads the whole line, and the line is read as written: such books often space the label the same way ("C HAPTER 1").
+/// Where an entry's heading starts and what it says. An anchor inside the line that is the entry's title heads the whole line, read as written: such books often space the label the same way after a drop cap's letter ("C HAPTER 1"). So does an anchor inside a short line that holds its label, as in "Word 18: CONCUR (kun-KUR)" with the anchor before the word, so a screen reader announces the line as it reads.
 fn toc_heading(buffer: &DocumentBuffer, item: &TocItem) -> (DocPos, String) {
-	title_line(buffer, item)
-		.map_or_else(|| (item.offset, item.name.clone()), |(start, title)| (start, title.to_string()))
+	title_line(buffer, item).map_or_else(
+		// An entry already moved to its line's start no longer shows that its anchor was inside the line, so the move left the line's text with it.
+		|| (item.offset, item.title_line.as_ref().unwrap_or(&item.name).clone()),
+		|line| (line.start, line.text.to_string()),
+	)
 }
 
-/// Moves each entry whose anchor falls inside the line that is its title to that line's start, named as the line reads, so choosing it lands where its heading does.
+/// Moves each entry whose anchor falls inside its title line to that line's start, so choosing it lands where its heading does. An entry whose label is the whole line is named as the line reads; one whose line says more keeps its own, shorter label, and the line goes in its `title_line` for its heading to read.
 pub fn align_toc_to_title_lines(buffer: &DocumentBuffer, items: &mut [TocItem]) {
 	for item in items {
-		if let Some((start, title)) = title_line(buffer, item) {
-			item.offset = start;
-			item.name = title.to_string();
+		if let Some(line) = title_line(buffer, item) {
+			item.offset = line.start;
+			if line.is_label {
+				item.name = line.text.to_string();
+			} else {
+				item.title_line = Some(line.text.to_string());
+			}
 		}
 		align_toc_to_title_lines(buffer, &mut item.children);
 	}
 }
 
-fn title_line<'a>(buffer: &'a DocumentBuffer, item: &TocItem) -> Option<(DocPos, &'a str)> {
+struct TitleLine<'a> {
+	start: DocPos,
+	text: &'a str,
+	/// The line says what the label says and nothing more, spacing aside.
+	is_label: bool,
+}
+
+/// The longest line, in characters, taken to be a title that holds an entry's label among other words. A longer one is a paragraph with an anchor in it.
+const MAX_TITLE_LINE_CHARS: usize = 120;
+
+fn title_line<'a>(buffer: &'a DocumentBuffer, item: &TocItem) -> Option<TitleLine<'a>> {
 	let newlines = buffer.newline_positions();
 	let after = newlines.partition_point(|newline| *newline < item.offset);
 	let line_start = if after == 0 { DocPos::ZERO } else { newlines[after - 1] + DocLen::from_raw(1) };
@@ -556,10 +580,15 @@ fn title_line<'a>(buffer: &'a DocumentBuffer, item: &TocItem) -> Option<(DocPos,
 		|text: &str| text.chars().filter(|c| !c.is_whitespace()).flat_map(char::to_lowercase).collect::<String>();
 	let start = line_start + DocLen::from_raw(line.chars().take_while(|c| c.is_whitespace()).count());
 	// An anchor at the start of its line already lands right, and its label may well be truer than the text, which can split a word ("Un compromised").
-	if item.offset <= start || title.is_empty() || squeezed(title) != squeezed(&item.name) {
+	if item.offset <= start || title.is_empty() {
 		return None;
 	}
-	Some((start, title))
+	let (title_squeezed, label_squeezed) = (squeezed(title), squeezed(&item.name));
+	let is_label = title_squeezed == label_squeezed;
+	let holds_label = !label_squeezed.is_empty()
+		&& title.chars().count() <= MAX_TITLE_LINE_CHARS
+		&& title_squeezed.contains(&label_squeezed);
+	(is_label || holds_label).then_some(TitleLine { start, text: title, is_label })
 }
 
 /// Skips entries whose span already holds a real heading, so a well-marked-up book is left alone and nothing is announced twice; classic Gutenberg EPUBs and old CHMs and MOBIs need this.

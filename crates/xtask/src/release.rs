@@ -1,13 +1,9 @@
-#[cfg(target_os = "macos")]
-use std::process::Command;
-use std::{error::Error, path::Path};
+use std::{env, error::Error, path::Path, process::Command};
 
-#[cfg(not(target_os = "macos"))]
-use shipfitter::package::cargo_build_release;
 #[cfg(not(target_os = "macos"))]
 use shipfitter::package::{self, Zip};
 
-use crate::workspace::project_root;
+use crate::workspace::{QUICK_PROFILE, QUICK_RUSTC, project_root, quick_build};
 
 pub fn release() -> Result<(), Box<dyn Error>> {
 	// One package per invocation: built together, Cargo leaks wxdragon-sys's library paths into pb, whose comctl32 imports then fail with "entry point not found" without paperback.exe's manifest.
@@ -15,7 +11,9 @@ pub fn release() -> Result<(), Box<dyn Error>> {
 	return build_mac_dmg(&project_root());
 	#[cfg(not(target_os = "macos"))]
 	{
-		cargo_build_release(&project_root(), &["paperback", "pb"])?;
+		for package in ["paperback", "pb"] {
+			build(&project_root(), package, None)?;
+		}
 		let target_dir = project_root().join("target/release");
 		let exe_name = if cfg!(windows) { "paperback.exe" } else { "paperback" };
 		let pb_exe_name = if cfg!(windows) { "pb.exe" } else { "pb" };
@@ -35,20 +33,36 @@ pub fn release() -> Result<(), Box<dyn Error>> {
 	}
 }
 
+fn build(root: &Path, package: &str, target: Option<&str>) -> Result<(), Box<dyn Error>> {
+	let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
+	let mut command = Command::new(cargo);
+	command.current_dir(root);
+	if quick_build() {
+		command.args(["rustc", "--release", "-p", package, "--bin", package]).args(QUICK_PROFILE);
+	} else {
+		command.args(["build", "--release", "-p", package]);
+	}
+	if let Some(target) = target {
+		command.args(["--target", target]);
+	}
+	if quick_build() {
+		command.args(QUICK_RUSTC);
+	}
+	run(&mut command)
+}
+
 /// Universal, so Intel Macs get the single `paperback.dmg` the updater and website look for.
 #[cfg(target_os = "macos")]
 fn build_mac_dmg(root: &Path) -> Result<(), Box<dyn Error>> {
-	use std::{env, fs, process::Command};
+	use std::fs;
 
 	use shipfitter::macos::{dmg, sign};
 
 	const TARGETS: [&str; 2] = ["aarch64-apple-darwin", "x86_64-apple-darwin"];
-	let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
 	// One package per invocation, for the reason given in `release`.
 	for target in TARGETS {
 		for package in ["paperback", "pb"] {
-			let args = ["build", "--release", "-p", package, "--target", target];
-			run(Command::new(&cargo).current_dir(root).args(args))?;
+			build(root, package, Some(target))?;
 		}
 	}
 	let slices = TARGETS.map(|target| root.join("target").join(target).join("release"));
@@ -76,7 +90,6 @@ fn build_mac_dmg(root: &Path) -> Result<(), Box<dyn Error>> {
 	Ok(())
 }
 
-#[cfg(target_os = "macos")]
 fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {
 	if command.status()?.success() { Ok(()) } else { Err(format!("{command:?} failed").into()) }
 }

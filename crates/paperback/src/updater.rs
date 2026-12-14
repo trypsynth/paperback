@@ -1,4 +1,4 @@
-use std::{env, sync::Arc};
+use std::{env, sync::Arc, time::SystemTime};
 
 use homeport::InstallKind as HomeInstallKind;
 use paperback_core::version;
@@ -10,7 +10,7 @@ use wxdragon::prelude::*;
 
 use crate::{
 	config_ext::{UpdateChannel, home},
-	ui::quit_for_update,
+	ui::{note_update_refused, quit_for_update},
 };
 
 const PAPERBACK_GITHUB_REPO: &str = "trypsynth/paperback";
@@ -37,7 +37,8 @@ pub fn run_update_check(parent: &Frame, silent: bool, channel: UpdateChannel) {
 	.with_commit(version::COMMIT_HASH)
 	.with_install_kind(install_kind)
 	.with_user_agent(version::user_agent())
-	.with_asset_suffix(UPDATE_ASSET_SUFFIX);
+	.with_asset_suffix(UPDATE_ASSET_SUFFIX)
+	.with_declined_handler(|| note_update_refused(SystemTime::now()));
 	#[cfg(target_os = "macos")]
 	let config = if let Some(directory) = env::var_os("PAPERBACK_CONFIG_DIR") {
 		config.with_macos_relaunch_env("PAPERBACK_CONFIG_DIR", directory)

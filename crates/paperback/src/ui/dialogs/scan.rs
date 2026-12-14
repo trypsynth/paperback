@@ -1,11 +1,17 @@
 //! The two windows of File > Scan document: the settings, and the Scanning window that stays open while pages come in. Neither shows anything of the scanner's own; every step is spoken instead.
-use std::{cell::RefCell, ffi::OsStr, path::PathBuf, rc::Rc};
+use std::{
+	cell::RefCell,
+	path::{Path, PathBuf},
+	rc::Rc,
+};
 
+use paperback_core::scan::archive::ScanArchive;
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::{add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding};
 use crate::scanning::{
+	export::{self, Format},
 	messages,
 	remembered::Remembered,
 	scanner::{ColorMode, RESOLUTIONS, ScanSettings, ScannerInfo, Source},
@@ -310,12 +316,20 @@ pub fn ask_to_save_scan(parent: &dyn WxWidget, title: &str) -> CloseChoice {
 	}
 }
 
-/// Where to save a scan, as a comic book archive, which is what it is.
-pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<PathBuf> {
+/// Where to save the scan at `source`, and as what: a comic book archive, which is what it is, or pictures of its pages.
+pub fn choose_save_path(parent: &dyn WxWidget, source: &Path, title: &str) -> Option<(PathBuf, Format)> {
 	// TRANSLATORS: Title of the file picker for saving a scanned document
 	let caption = t("Save Scan As");
-	// TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
-	let wildcard = t("Comic book archives (*.cbz)|*.cbz");
+	// In the order of `Format::ALL`.
+	let wildcard = [
+		// TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
+		t("Comic book archives (*.cbz)|*.cbz"),
+		// TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+		t("JPEG images (*.jpg)|*.jpg;*.jpeg"),
+		// TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+		t("PDF documents (*.pdf)|*.pdf"),
+	]
+	.join("|");
 	let dialog = FileDialog::builder(parent)
 		.with_message(&caption)
 		.with_default_file(&format!("{title}.cbz"))
@@ -325,31 +339,31 @@ pub fn choose_save_path(parent: &dyn WxWidget, title: &str) -> Option<PathBuf> {
 	if dialog.show_modal() != ID_OK {
 		return None;
 	}
-	let chosen = PathBuf::from(dialog.get_path()?);
-	let path = with_cbz_extension(chosen.clone());
+	let typed = PathBuf::from(dialog.get_path()?);
+	let picked = usize::try_from(dialog.get_filter_index()).ok().and_then(|index| Format::ALL.get(index).copied());
+	let (format, path) = Format::choose(&typed, picked.unwrap_or(Format::Archive));
+	// Only images are numbered by page. A scan that can't be read fails when it's saved, which says why.
+	let pages = if format == Format::Jpeg { ScanArchive::open(source).map_or(1, |scan| scan.page_count()) } else { 1 };
 	// The picker asked about overwriting the name as typed; a name it never saw gets asked about here.
-	if path != chosen && path.exists() {
-		// TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
-		let question = t("%s already exists. Replace it?").replacen(
+	let taken: Vec<_> =
+		export::files(&path, format, pages).into_iter().filter(|file| *file != typed && file.exists()).collect();
+	let question = match taken.as_slice() {
+		[] => return Some((path, format)),
+		// TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
+		[file] => t("%s already exists. Replace it?").replacen(
 			"%s",
-			&path.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default(),
+			&file.file_name().unwrap_or_default().to_string_lossy(),
 			1,
-		);
-		if !wx_utils::confirm(parent, question, &caption) {
-			return None;
-		}
-	}
-	Some(path)
-}
-
-/// The archive is a comic book archive whatever the reader typed, so Paperback and other readers know it. `.cbz` is added to the name, never put in place of what follows its last dot: "Dr. Smith letter" stays itself.
-fn with_cbz_extension(path: PathBuf) -> PathBuf {
-	if path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("cbz")) {
-		return path;
-	}
-	let mut name = path.file_name().map(OsStr::to_os_string).unwrap_or_default();
-	name.push(".cbz");
-	path.with_file_name(name)
+		),
+		files => patois::nt(
+			// TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+			"%d of the image files already exists. Replace it?",
+			"%d of the image files already exist. Replace them?",
+			u64::try_from(files.len()).unwrap_or(u64::MAX),
+		)
+		.replacen("%d", &files.len().to_string(), 1),
+	};
+	wx_utils::confirm(parent, question, &caption).then_some((path, format))
 }
 
 /// What to do with scans in progress left from last time.
@@ -443,22 +457,5 @@ pub fn ask_about_unsaved_scans(
 			}
 		}
 		_ => UnsavedChoice::Later,
-	}
-}
-
-#[cfg(test)]
-mod tests {
-	use std::path::PathBuf;
-
-	use super::with_cbz_extension;
-
-	#[test]
-	fn cbz_is_added_to_the_name_not_put_in_place_of_its_last_dot() {
-		let named = |name: &str| with_cbz_extension(PathBuf::from("/saved").join(name));
-		assert_eq!(named("Dr. Smith letter"), PathBuf::from("/saved/Dr. Smith letter.cbz"));
-		assert_eq!(named("Report v1.2"), PathBuf::from("/saved/Report v1.2.cbz"));
-		assert_eq!(named("Bank letter.cbz"), PathBuf::from("/saved/Bank letter.cbz"));
-		assert_eq!(named("Bank letter.CBZ"), PathBuf::from("/saved/Bank letter.CBZ"));
-		assert_eq!(named("notes.txt"), PathBuf::from("/saved/notes.txt.cbz"));
 	}
 }

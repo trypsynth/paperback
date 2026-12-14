@@ -1,4 +1,5 @@
 use std::{
+	borrow::Cow,
 	collections::{HashMap, HashSet},
 	fs::{self, File},
 	io::{self, BufReader, Read, Seek},
@@ -8,7 +9,7 @@ use std::{
 use anyhow::{Context, Result};
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use sha1::{Digest, Sha1};
-use zip::{ZipArchive, result::ZipError};
+use zip::{ZipArchive, read::ZipFile, result::ZipError};
 
 use crate::{
 	parser::{PasswordRequired, parser_supports_path},
@@ -61,15 +62,22 @@ pub fn read_zip_entry_bytes_with_password<R: Read + Seek>(
 	name: &str,
 	password: Option<&str>,
 ) -> Result<Vec<u8>> {
-	let mut entry = match password {
-		Some(pass) => {
-			archive.by_name_decrypt(name, pass.as_bytes()).with_context(|| format!("Failed to get entry '{name}'"))?
-		}
-		None => archive.by_name(name).with_context(|| format!("Failed to get entry '{name}'"))?,
-	};
+	let mut entry = open_zip_entry(archive, name, password)?;
 	let mut contents = Vec::new();
 	entry.read_to_end(&mut contents).with_context(|| format!("Failed to read entry '{name}'"))?;
 	Ok(contents)
+}
+
+pub fn open_zip_entry<'a, R: Read + Seek>(
+	archive: &'a mut ZipArchive<R>,
+	name: &str,
+	password: Option<&str>,
+) -> Result<ZipFile<'a, R>> {
+	match password {
+		Some(password) => archive.by_name_decrypt(name, password.as_bytes()),
+		None => archive.by_name(name),
+	}
+	.with_context(|| format!("Failed to get entry '{name}'"))
 }
 
 pub fn extract_zip_entry_to_file<R: Read + Seek>(
@@ -86,12 +94,7 @@ pub fn extract_zip_entry_to_file_with_password<R: Read + Seek>(
 	output_path: &Path,
 	password: Option<&str>,
 ) -> Result<()> {
-	let mut entry = match password {
-		Some(pass) => {
-			archive.by_name_decrypt(name, pass.as_bytes()).with_context(|| format!("Failed to get entry '{name}'"))?
-		}
-		None => archive.by_name(name).with_context(|| format!("Failed to get entry '{name}'"))?,
-	};
+	let mut entry = open_zip_entry(archive, name, password)?;
 	if let Some(parent) = output_path.parent() {
 		fs::create_dir_all(parent).with_context(|| format!("Failed to create directory '{}'", parent.display()))?;
 	}
@@ -116,6 +119,16 @@ pub fn zip_entry_name_resolver<R: Read + Seek>(archive: &ZipArchive<R>) -> impl 
 	}
 }
 
+/// A zip made on a Mac carries a `._` copy of each file, in a `__MACOSX` folder or beside it. It has the file's extension, but only holds metadata.
+pub fn is_macos_metadata(name: &str) -> bool {
+	name.split('/').any(|part| part.eq_ignore_ascii_case("__MACOSX")) || file_name_of(name).starts_with("._")
+}
+
+/// The entries to look for a book's files in. A name that will not decode can't match what a parser looks for, so it is dropped rather than failing the file.
+pub fn entry_names<R: Read + Seek>(archive: &ZipArchive<R>) -> impl Iterator<Item = Cow<'_, str>> {
+	archive.file_names().flatten().filter(|name| !is_macos_metadata(name))
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ZipEntryInfo {
 	/// As stored, so it can be passed back to the extract helpers.
@@ -125,9 +138,7 @@ pub struct ZipEntryInfo {
 
 /// Reads only the central directory, because each entry's own header costs a seek, which takes seconds on a big archive.
 pub fn list_zip_entries<R: Read + Seek>(archive: &ZipArchive<R>) -> Vec<ZipEntryInfo> {
-	archive
-		.file_names()
-		.flatten()
+	entry_names(archive)
 		.filter(|name| {
 			!name.ends_with('/') && Path::new(&**name).components().all(|c| matches!(c, Component::Normal(_)))
 		})

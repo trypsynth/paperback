@@ -1,7 +1,7 @@
 use std::{
 	cell::Cell,
 	path::{Path, PathBuf},
-	rc::Rc,
+	rc::{Rc, Weak},
 	sync::Mutex,
 	time::Instant,
 };
@@ -21,7 +21,7 @@ use crate::{
 	audio_player::AudioPlayer,
 	read_aloud::Speaker,
 	text_window::TextWindow,
-	ui::{bookmark_sounds::Unit, navigation::announce, reader_ctrl::ReaderCtrl},
+	ui::{bookmark_sounds::Unit, navigation::announce, readability::ParagraphLook, reader_ctrl::ReaderCtrl},
 	working_copy::WorkingCopy,
 };
 
@@ -57,6 +57,8 @@ pub struct DocumentTab {
 	pub selection_mark: Cell<Option<DocPos>>,
 	/// Covers the whole document except for huge ones, which get a partial window.
 	pub window: TextWindow,
+	/// The spacing and alignment last applied, which `text_render` applies again to each part of a large book it loads.
+	pub look: Cell<ParagraphLook>,
 	ocr_job: Option<ocr::OcrJob>,
 }
 
@@ -107,6 +109,8 @@ pub struct DocumentManager {
 	tabs: Vec<DocumentTab>,
 	pub(super) config: Rc<Mutex<ConfigManager>>,
 	live_region_label: StaticText,
+	/// For work that ends after the call that started it has returned.
+	this: Weak<Mutex<Self>>,
 	last_position_save: Cell<Option<Instant>>,
 	last_sound_position: Cell<Option<DocPos>>,
 	/// The word, line or paragraph the last move went to, under the unit setting.
@@ -136,6 +140,7 @@ impl DocumentManager {
 		config: Rc<Mutex<ConfigManager>>,
 		live_region_label: StaticText,
 		from_keyboard: Rc<Cell<bool>>,
+		this: Weak<Mutex<Self>>,
 	) -> Self {
 		Self {
 			frame,
@@ -143,6 +148,7 @@ impl DocumentManager {
 			tabs: Vec::new(),
 			config,
 			live_region_label,
+			this,
 			last_position_save: Cell::new(None),
 			last_sound_position: Cell::new(None),
 			last_sound_unit: Cell::new(None),

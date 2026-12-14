@@ -2,11 +2,12 @@
 use std::{cell::RefCell, rc::Rc};
 
 use paperback_core::config::{ConfigManager, KeyChord, ShortcutsConfig};
-use patois::{t, wx, wx::populate_language_choice};
+use patois::{nt, t, wx, wx::populate_language_choice};
 use wxdragon::prelude::*;
 
 use super::{super::link_spin_label, OPTION_PADDING, labeled_row};
 use crate::{
+	config_ext::{UPDATE_WAITS, get_update_wait, set_update_wait},
 	translation_manager::TranslationManager,
 	ui::dialogs::{Keymap, prompt_for_shortcuts},
 };
@@ -21,6 +22,8 @@ pub struct GeneralSettings {
 	pub start_maximized: bool,
 	pub minimize_to_tray: bool,
 	pub check_for_updates_on_startup: bool,
+	/// One of [`UPDATE_WAITS`].
+	pub update_wait: i32,
 	/// A language code, or empty for the system's language.
 	pub language: String,
 	pub hotkey: Option<KeyChord>,
@@ -36,6 +39,7 @@ impl GeneralSettings {
 			start_maximized: config.get_app_bool("start_maximized", false),
 			minimize_to_tray: config.get_app_bool("minimize_to_tray", false),
 			check_for_updates_on_startup: config.get_app_bool("check_for_updates_on_startup", true),
+			update_wait: get_update_wait(config),
 			language: config.get_app_string("language", ""),
 			hotkey: config.get_hotkey(),
 			shortcuts: config.get_shortcuts(),
@@ -49,6 +53,7 @@ impl GeneralSettings {
 		config.set_app_bool("start_maximized", self.start_maximized);
 		config.set_app_bool("minimize_to_tray", self.minimize_to_tray);
 		config.set_app_bool("check_for_updates_on_startup", self.check_for_updates_on_startup);
+		set_update_wait(config, self.update_wait);
 		config.set_app_string("language", &self.language);
 		config.set_hotkey(self.hotkey.as_ref());
 		config.set_shortcuts(&self.shortcuts);
@@ -62,6 +67,7 @@ pub(super) struct GeneralTab {
 	start_maximized: CheckBox,
 	minimize_to_tray: CheckBox,
 	check_for_updates: CheckBox,
+	update_wait: Choice,
 	language: Choice,
 	language_codes: Vec<String>,
 	current_language: String,
@@ -90,6 +96,13 @@ impl GeneralTab {
 		let check_for_updates =
 			// TRANSLATORS: Option to check for app updates automatically on startup
 			CheckBox::builder(&panel).with_label(&t("Check for &updates on startup")).build();
+		// TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+		let update_wait_label_text = t("After I say &no to an update, ask again:");
+		let update_wait_label = StaticText::builder(&panel).with_label(&update_wait_label_text).build();
+		let update_wait = Choice::builder(&panel).build();
+		for hours in UPDATE_WAITS {
+			update_wait.append(&update_wait_name(hours));
+		}
 		// TRANSLATORS: Label for the language selection dropdown
 		let language_label_text = t("&Language:");
 		let language_label = StaticText::builder(&panel).with_label(&language_label_text).build();
@@ -108,6 +121,7 @@ impl GeneralTab {
 		#[cfg(not(target_os = "windows"))]
 		minimize_to_tray.show(false);
 		sizer.add(&check_for_updates, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add_sizer(&labeled_row(update_wait_label, &update_wait, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(language_label, &language, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&shortcuts_button, 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
@@ -117,6 +131,8 @@ impl GeneralTab {
 		start_maximized.set_value(settings.start_maximized);
 		minimize_to_tray.set_value(settings.minimize_to_tray);
 		check_for_updates.set_value(settings.check_for_updates_on_startup);
+		let wait_index = UPDATE_WAITS.iter().position(|hours| *hours == settings.update_wait).unwrap_or_default();
+		update_wait.set_selection(u32::try_from(wait_index).unwrap_or_default());
 		let current_language = if settings.language.is_empty() {
 			TranslationManager::instance().lock().unwrap().current_language()
 		} else {
@@ -143,6 +159,7 @@ impl GeneralTab {
 			start_maximized,
 			minimize_to_tray,
 			check_for_updates,
+			update_wait,
 			language,
 			language_codes,
 			current_language,
@@ -159,10 +176,32 @@ impl GeneralTab {
 			start_maximized: self.start_maximized.is_checked(),
 			minimize_to_tray: self.minimize_to_tray.is_checked(),
 			check_for_updates_on_startup: self.check_for_updates.is_checked(),
+			update_wait: self
+				.update_wait
+				.get_selection()
+				.and_then(|index| UPDATE_WAITS.get(index as usize).copied())
+				.unwrap_or_default(),
 			language: wx::resolve_language_choice(&self.language, &self.language_codes)
 				.unwrap_or_else(|| self.current_language.clone()),
 			hotkey: self.hotkey.borrow().clone(),
 			shortcuts: self.shortcuts.borrow().clone(),
+		}
+	}
+}
+
+fn update_wait_name(hours: i32) -> String {
+	match hours {
+		// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+		0 => t("Next time Paperback starts"),
+		// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+		24 => t("After 1 day"),
+		hours => {
+			// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+			nt("After %d hour", "After %d hours", u64::try_from(hours).unwrap_or_default()).replacen(
+				"%d",
+				&hours.to_string(),
+				1,
+			)
 		}
 	}
 }

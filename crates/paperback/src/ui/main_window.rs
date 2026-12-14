@@ -1,6 +1,12 @@
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
-use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex};
+use std::{
+	cell::Cell,
+	path::Path,
+	rc::{Rc, Weak},
+	sync::Mutex,
+	time::SystemTime,
+};
 
 use paperback_core::config::ConfigManager;
 use patois::t;
@@ -21,7 +27,7 @@ use crate::macos_audio;
 #[cfg(target_os = "windows")]
 use crate::windows_audio;
 use crate::{
-	config_ext::{UpdateChannel, get_update_channel},
+	config_ext::{UpdateChannel, get_update_channel, set_update_refused},
 	ipc::Target,
 	updater,
 };
@@ -43,9 +49,9 @@ mod window_events;
 pub use links::{download_again, open_links};
 pub(crate) use parser_ready::{ensure_parser_ready_for_path, resolve_zip_path};
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 mod hotkey;
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "linux"))]
 use hotkey::{HotkeyHandle, re_register_hotkey, start_hotkey_listener};
 
 use crate::ui::navigation::announce;
@@ -61,7 +67,7 @@ pub struct MainWindow {
 	tray: tray::TrayIcon,
 	live_region_label: StaticText,
 	_find_dialog: Rc<Mutex<Option<FindDialogState>>>,
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	_hotkey_handle: Rc<RefCell<Option<HotkeyHandle>>>,
 	/// `Timer`'s `Drop` destroys the `wxTimer`, so recurring timers must live as long as the window.
 	_timers: Vec<Rc<Timer<Frame>>>,
@@ -106,19 +112,22 @@ impl MainWindow {
 		panel.set_sizer(sizer, true);
 		// Shared by the frame's char hook, the macOS event monitor and the menu dispatcher so a command can tell a shortcut from a menu click. See `menu_events::bind_key_source`.
 		let from_keyboard = Rc::new(Cell::new(false));
-		let doc_manager = Rc::new(Mutex::new(DocumentManager::new(
-			frame,
-			notebook,
-			Rc::clone(&config),
-			live_region_label,
-			Rc::clone(&from_keyboard),
-		)));
+		let doc_manager = Rc::new_cyclic(|this| {
+			Mutex::new(DocumentManager::new(
+				frame,
+				notebook,
+				Rc::clone(&config),
+				live_region_label,
+				Rc::clone(&from_keyboard),
+				Weak::clone(this),
+			))
+		});
 		let find_dialog = Rc::new(Mutex::new(None));
 		#[cfg(target_os = "windows")]
 		windows_audio::watch_default_output();
 		#[cfg(target_os = "macos")]
 		macos_audio::watch_default_output();
-		#[cfg(target_os = "windows")]
+		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey().as_ref())));
 		let timers = Self::bind_menu_events(
 			&frame,
@@ -127,12 +136,13 @@ impl MainWindow {
 			&find_dialog,
 			live_region_label,
 			&from_keyboard,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
 		menu_events::bind_key_source(&frame, &config, Rc::clone(&from_keyboard));
 		#[cfg(target_os = "macos")]
 		{
+			super::mac_shortcuts::keep_editing_keys_for_controls(frame);
 			let dm = Rc::clone(&doc_manager);
 			let dm_for_key = Rc::clone(&doc_manager);
 			super::mac_shortcuts::install(
@@ -160,7 +170,7 @@ impl MainWindow {
 			&doc_manager,
 			&config,
 			&timers,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
 		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config), live_region_label);
@@ -173,7 +183,7 @@ impl MainWindow {
 			tray,
 			live_region_label,
 			_find_dialog: find_dialog,
-			#[cfg(target_os = "windows")]
+			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			_hotkey_handle: hotkey_handle,
 			_timers: timers,
 		}
@@ -193,6 +203,13 @@ impl MainWindow {
 		self.frame.show(true);
 		self.frame.raise();
 		self.doc_manager.lock().unwrap().restore_focus();
+	}
+
+	pub(super) fn note_update_refused(&self, at: SystemTime) {
+		let config = self.config.lock().unwrap();
+		set_update_refused(&config, at);
+		// Paperback may be killed, or its computer shut down, before it would next save.
+		config.flush();
 	}
 
 	pub fn check_for_updates(&self, silent: bool, channel: UpdateChannel) {

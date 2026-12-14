@@ -111,7 +111,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_IMAGES,
 	},
 	/// Qt Compressed Help, as `qhelpgenerator` builds it for Qt Assistant and Qt Creator.
-	/// `application/x-qt-qch` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-qt-qch` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	QCH {
 		name: "Qt Compressed Help files",
 		extensions: ["qch"],
@@ -119,7 +119,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_SECTIONS | SUPPORTS_IMAGES | SUPPORTS_FIGURES,
 	},
 	/// Books saved by QRead, a discontinued reader; often the only copy left of a book it opened.
-	/// `application/x-qread` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-qread` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	QRD {
 		name: "QRead books",
 		extensions: ["qrd"],
@@ -127,7 +127,7 @@ formats! {
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_PAGES,
 	},
 	/// Declared ahead of [`WORD`] so it gets first crack at the `.zip` both claim.
-	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux association dialog installs a shared-mime-info entry for it.
+	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	DAISY {
 		name: "DAISY Books",
 		extensions: ["opf", "zip"],
@@ -207,6 +207,13 @@ formats! {
 		extensions: ["pef"],
 		mime_types: ["application/x-pef+xml"],
 		flags: SUPPORTS_PAGES | SUPPORTS_TOC,
+	},
+	/// Japanese braille, back-translated to kana with MOMO's table rather than the reader's liblouis one.
+	BES {
+		name: "BES Braille Files",
+		extensions: ["bes", "bet"],
+		mime_types: ["application/x-bes"],
+		flags: SUPPORTS_PAGES,
 	},
 	MARKDOWN {
 		name: "Markdown Files",
@@ -320,6 +327,18 @@ mod tests {
 		names.sort_unstable();
 		names.dedup();
 		assert_eq!(names.len(), count, "format names must be unique");
+	}
+
+	#[test]
+	fn the_linux_desktop_entry_lists_every_mime_type() {
+		let entry = include_str!("../../../paperback.desktop");
+		let line = entry.lines().find_map(|line| line.strip_prefix("MimeType=")).expect("a MimeType line");
+		let listed: Vec<&str> = line.split(';').collect();
+		for format in ALL {
+			for mime in format.mime_types {
+				assert!(listed.contains(mime), "{}: '{mime}' is missing from paperback.desktop", format.name);
+			}
+		}
 	}
 
 	#[test]

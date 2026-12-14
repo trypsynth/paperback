@@ -1,4 +1,9 @@
-use std::{fs::File, io, io::BufReader, path::Path};
+use std::{
+	fs::File,
+	io,
+	io::{BufReader, Cursor},
+	path::Path,
+};
 
 use anyhow::{Context, Result};
 use zip::ZipArchive;
@@ -106,6 +111,12 @@ impl PageRenderer {
 
 fn decode_page(bytes: &[u8], max_dimension: u32) -> Result<RenderedPage> {
 	decode_image(bytes, max_dimension).context("failed to decode a comic archive page")
+}
+
+/// A picture's width and height in pixels, read from its header without decoding it.
+#[must_use]
+pub fn picture_size(bytes: &[u8]) -> Option<(u32, u32)> {
+	image::ImageReader::new(Cursor::new(bytes)).with_guessed_format().ok()?.into_dimensions().ok()
 }
 
 pub fn decode_image(bytes: &[u8], max_dimension: u32) -> Result<RenderedPage> {

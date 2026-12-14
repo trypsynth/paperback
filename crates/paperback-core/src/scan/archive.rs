@@ -12,7 +12,7 @@ use std::{
 };
 
 use anyhow::{Context, Error, Result};
-use flate2::read::DeflateDecoder;
+use flate2::{Crc, read::DeflateDecoder};
 use image::{DynamicImage, ImageFormat};
 use tempfile::Builder;
 use zip::{CompressionMethod, ZipArchive, ZipWriter, write::SimpleFileOptions};
@@ -35,6 +35,8 @@ pub struct ScanArchive {
 	title: String,
 	/// Kept here, since this is the archive's only writer, so adding a page doesn't read the archive first.
 	pages: usize,
+	/// Dots per inch, stored in each page added, so a page saved as another kind of file keeps its size on paper.
+	dpi: Option<u32>,
 }
 
 impl ScanArchive {
@@ -50,20 +52,25 @@ impl ScanArchive {
 			path = dir.join(format!("{title}.{EXTENSION}"));
 			counter += 1;
 		}
-		Ok(Self { path, title, pages: 0 })
+		Ok(Self { path, title, pages: 0, dpi: None })
+	}
+
+	/// The resolution the pages added from now on were scanned at.
+	pub const fn set_resolution(&mut self, dpi: u32) {
+		self.dpi = Some(dpi);
 	}
 
 	/// An archive written before, such as the source of Save Scan As. Its pages are counted once, here.
 	pub fn open(path: &Path) -> Result<Self> {
 		let title = path.file_stem().map(|stem| stem.to_string_lossy().into_owned()).unwrap_or_default();
-		let mut archive = Self { path: path.to_path_buf(), title, pages: 0 };
+		let mut archive = Self { path: path.to_path_buf(), title, pages: 0, dpi: None };
 		archive.pages = page_names(&mut archive.read()?).len();
 		Ok(archive)
 	}
 
 	/// A copy at `destination` titled `title`, for Save Scan As. The pages are copied as they are; only the title changes.
 	pub fn copy_to(&self, destination: &Path, title: &str) -> Result<Self> {
-		let copy = Self { path: destination.to_path_buf(), title: title.to_string(), pages: self.pages };
+		let copy = Self { path: destination.to_path_buf(), title: title.to_string(), pages: self.pages, dpi: self.dpi };
 		let mut archive = self.read()?;
 		let dir = destination.parent().unwrap_or_else(|| Path::new("."));
 		let mut builder = Builder::new();
@@ -115,7 +122,8 @@ impl ScanArchive {
 			anyhow::bail!("a scanned document holds at most {MAXIMUM_PAGES} pages");
 		}
 		let number = self.pages + 1;
-		let entries = page_entries(number, png, text);
+		let png = self.with_resolution(png);
+		let entries = page_entries(number, &png, text);
 		if self.path.exists() {
 			let file = OpenOptions::new().read(true).write(true).open(&self.path)?;
 			// What an append overwrites, kept so a failed one can be undone.
@@ -156,12 +164,43 @@ impl ScanArchive {
 		if number == 0 || number > self.pages {
 			anyhow::bail!("page {number} is not in the scan");
 		}
-		let entries = page_entries(number, png, text);
+		let png = self.with_resolution(png);
+		let entries = page_entries(number, &png, text);
 		self.rewrite(&[entry_name(number), text_entry_name(number)], &entries)
 	}
 
 	pub fn replace_page(&mut self, number: usize, page: &DynamicImage) -> Result<()> {
 		self.replace(number, &encode_png(page)?, "")
+	}
+
+	/// Hands each page's PNG to `take`, in order, until it returns false.
+	pub fn each_page(&self, take: &mut dyn FnMut(Vec<u8>) -> Result<bool>) -> Result<()> {
+		let mut archive = self.read()?;
+		for name in page_names(&mut archive) {
+			let mut png = Vec::new();
+			archive.by_name(&name)?.read_to_end(&mut png)?;
+			if !take(png)? {
+				break;
+			}
+		}
+		Ok(())
+	}
+
+	fn with_resolution<'a>(&self, png: &'a [u8]) -> Cow<'a, [u8]> {
+		let Some(dpi) = self.dpi.filter(|_| png.starts_with(PNG_SIGNATURE) && png.len() >= PNG_HEADER_END) else {
+			return Cow::Borrowed(png);
+		};
+		// An inch is 0.0254 m, or 127 / 5000.
+		let per_meter = dpi.saturating_mul(5000).saturating_add(63) / 127;
+		let mut chunk = b"pHYs".to_vec();
+		chunk.extend(per_meter.to_be_bytes());
+		chunk.extend(per_meter.to_be_bytes());
+		// The unit: meters.
+		chunk.push(1);
+		let mut crc = Crc::new();
+		crc.update(&chunk);
+		let (header, rest) = png.split_at(PNG_HEADER_END);
+		Cow::Owned([header, &9_u32.to_be_bytes(), &chunk, &crc.sum().to_be_bytes(), rest].concat())
 	}
 
 	fn read(&self) -> Result<ZipArchive<BufReader<File>>> {
@@ -378,6 +417,31 @@ impl<R: Read + Seek> IntactEntries<R> {
 	}
 }
 
+const PNG_SIGNATURE: &[u8] = b"\x89PNG\r\n\x1a\n";
+/// The signature and the IHDR chunk, which is always first and 25 bytes long.
+const PNG_HEADER_END: usize = 33;
+
+/// The dots per inch a scanned page's PNG says it has; none in a scan made before they were stored.
+#[must_use]
+pub fn resolution(png: &[u8]) -> Option<u32> {
+	let mut rest = png.strip_prefix(PNG_SIGNATURE)?;
+	loop {
+		let (length, after) = rest.split_first_chunk::<4>()?;
+		let (kind, after) = after.split_first_chunk::<4>()?;
+		let (data, after) = after.split_at_checked(u32::from_be_bytes(*length) as usize)?;
+		match kind {
+			b"pHYs" => {
+				let (per_meter, _) = data.split_first_chunk::<4>()?;
+				let dpi = u32::try_from((u64::from(u32::from_be_bytes(*per_meter)) * 127 + 2500) / 5000).ok()?;
+				return (data.last() == Some(&1) && dpi > 0).then_some(dpi);
+			}
+			b"IDAT" => return None,
+			// Past the checksum.
+			_ => rest = after.get(4..)?,
+		}
+	}
+}
+
 pub fn encode_png(page: &DynamicImage) -> Result<Vec<u8>> {
 	let mut png = Cursor::new(Vec::new());
 	page.write_to(&mut png, ImageFormat::Png).context("failed to encode the scanned page")?;
@@ -483,6 +547,27 @@ mod tests {
 				image::load_from_memory(&bytes).unwrap().width()
 			})
 			.collect()
+	}
+
+	#[test]
+	fn pages_keep_the_resolution_they_were_scanned_at() {
+		let dir = tempfile::tempdir().unwrap();
+		let mut archive = ScanArchive::create(dir.path(), "Scan").unwrap();
+		archive.append_page(&page(1)).unwrap();
+		for dpi in [150, 200, 300, 400, 600] {
+			archive.set_resolution(dpi);
+			archive.append_page(&page(dpi)).unwrap();
+		}
+		archive.replace_page(2, &page(7)).unwrap();
+		let copy = archive.copy_to(&dir.path().join("Copy.cbz"), "Copy").unwrap();
+		let mut found = Vec::new();
+		copy.each_page(&mut |png| {
+			found.push((image::load_from_memory(&png)?.width(), resolution(&png)));
+			Ok(found.len() < 5)
+		})
+		.unwrap();
+		assert_eq!(found, vec![(1, None), (7, Some(600)), (200, Some(200)), (300, Some(300)), (400, Some(400))]);
+		assert_eq!(resolution(b"not a png"), None);
 	}
 
 	#[test]

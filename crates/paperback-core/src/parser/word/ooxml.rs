@@ -24,7 +24,7 @@ use crate::{
 		},
 	},
 	t,
-	util::zip::read_zip_entry_by_name,
+	util::zip::{entry_names, read_zip_entry_by_name},
 };
 
 mod annotations;
@@ -41,13 +41,8 @@ pub(super) fn parse_word_zip(context: &ParserContext, render_tables_inline: bool
 	let mut archive = ZipArchive::new(BufReader::new(file))
 		.with_context(|| format!("Failed to read ZIP archive '{}'", context.file_path))?;
 	tracing::debug!(path = %context.file_path, entries = archive.len(), "scanning zip archive for embedded docx entries");
-	// zip 9 hands back a Result per name; one that will not decode cannot be a `.docx` we want, so drop it rather than fail the file.
-	let mut docx_names: Vec<String> = archive
-		.file_names()
-		.flatten()
-		.filter(|name| name.to_ascii_lowercase().ends_with(".docx"))
-		.map(String::from)
-		.collect();
+	let mut docx_names: Vec<String> =
+		entry_names(&archive).filter(|name| name.to_ascii_lowercase().ends_with(".docx")).map(String::from).collect();
 	if docx_names.is_empty() {
 		tracing::warn!(path = %context.file_path, "no docx entries found in zip archive");
 		// TRANSLATORS: Error shown when a ZIP file contains no readable Word document content

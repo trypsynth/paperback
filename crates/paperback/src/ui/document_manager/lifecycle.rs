@@ -1,4 +1,10 @@
-use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex, time::Instant};
+use std::{
+	cell::Cell,
+	path::{Path, PathBuf},
+	rc::{Rc, Weak},
+	sync::Mutex,
+	time::Instant,
+};
 
 use paperback_core::{document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession};
 use patois::t;
@@ -12,13 +18,15 @@ use super::{
 use crate::{
 	audio_player,
 	audio_player::AudioPlayer,
-	scanning::{messages, store},
+	scanning::{export::Format, messages, store},
 	shell,
 	ui::{
 		dialogs::scan::{CloseChoice, ask_to_save_scan, choose_save_path},
+		main_window::update_title_from_manager,
+		menu, pictures,
 		readability::{
-			apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_readability_format_to_ctrl,
-			build_font_from_readability,
+			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
+			apply_readability_format_to_ctrl, build_font_from_readability,
 		},
 		reader_input, scan_session,
 		text_render::load_window_into_ctrl,
@@ -187,13 +195,14 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
-		let word_wrap = config.get_app_bool("word_wrap", false);
+		let word_wrap = config.get_app_bool("word_wrap", true);
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();
 		if let Some(font) = build_font_from_readability(&rf) {
 			text_ctrl.set_font(&font);
 		}
+		apply_margins(text_ctrl.widget());
 		apply_foreground_color_to_ctrl(text_ctrl.widget(), rf.color);
 		apply_bg_color_to_ctrl(text_ctrl.widget(), config.get_bg_color());
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
@@ -205,14 +214,21 @@ impl DocumentManager {
 		}
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
-		let window = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
+		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
+		let look = ParagraphLook {
+			line_spacing: config.get_line_spacing(),
+			paragraph_spacing: config.get_paragraph_spacing(),
+			letter_spacing: config.get_letter_spacing(),
+			alignment: config.get_text_alignment(),
+		};
 		apply_readability_format_to_ctrl(
 			text_ctrl.widget(),
-			config.get_line_spacing(),
-			config.get_paragraph_spacing(),
-			config.get_letter_spacing(),
-			config.get_text_alignment(),
+			look.line_spacing,
+			look.paragraph_spacing,
+			look.letter_spacing,
+			look.alignment,
 		);
+		pictures::show(text_ctrl, &session, &slice, &window, false);
 		// `insert_page(select: true)` can synchronously fire page-changed, whose handler locks `self.config` again; `Mutex` isn't reentrant, so holding it here deadlocked the app.
 		drop(config);
 		let tab_index = at.filter(|&at| at < self.tabs.len()).unwrap_or(self.tabs.len());
@@ -244,6 +260,7 @@ impl DocumentManager {
 				preferred_column: Cell::new(None),
 				selection_mark: Cell::new(None),
 				window,
+				look: Cell::new(look),
 				ocr_job: None,
 			},
 		);
@@ -304,14 +321,16 @@ impl DocumentManager {
 		match ask_to_save_scan(&self.notebook, &title) {
 			CloseChoice::Cancel => false,
 			CloseChoice::Save => {
-				let Some(destination) = choose_save_path(&self.notebook, &title) else {
+				let Some((destination, format)) = choose_save_path(&self.notebook, &path, &title) else {
 					return false;
 				};
+				if format != Format::Archive {
+					self.export_then_close(path, destination, format);
+					return false;
+				}
 				let title_path = destination.clone();
 				if let Err(error) = store::save_copy(&path, &destination) {
-					// TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-					let message = t("The scan could not be saved: %s").replacen("%s", &error.to_string(), 1);
-					show_error_dialog(&self.notebook, &message, &t("Error"));
+					show_error_dialog(&self.notebook, &messages::not_saved(&error), &t("Error"));
 					return false;
 				}
 				tracing::info!(path = %title_path.display(), at = position.get(), "saved a scan before closing it");
@@ -319,6 +338,30 @@ impl DocumentManager {
 			}
 			CloseChoice::Discard => self.discard_scan(index, &path),
 		}
+	}
+
+	/// Saves the scan's pages as images or a PDF, and closes it once that's done. It stays open if saving fails or is cancelled.
+	fn export_then_close(&self, path: PathBuf, destination: PathBuf, format: Format) {
+		let (this, frame) = (Weak::clone(&self.this), self.frame);
+		let scan = path.clone();
+		scan_session::export_pages(frame, self.live_region_label, path, destination, format, move || {
+			let Some(this) = this.upgrade() else { return };
+			let mut manager = this.lock().unwrap();
+			if let Some(index) = manager.find_tab_by_path(&scan) {
+				manager.discard_scan(index, &scan);
+				update_title_from_manager(&frame, &manager);
+				let has_docs = manager.tab_count() > 0;
+				let has_reopen = manager.has_recently_closed();
+				if has_docs {
+					manager.restore_focus();
+				} else {
+					manager.notebook().set_focus();
+				}
+				drop(manager);
+				menu::update_menu_item_states(&frame, has_docs);
+				menu::update_reopen_state(&frame, has_reopen);
+			}
+		});
 	}
 
 	pub(crate) fn discard_scan(&mut self, index: usize, path: &Path) -> bool {
@@ -367,6 +410,9 @@ impl DocumentManager {
 		}
 		// Before the tab goes, or the worker keeps its own clone of the cancel flag and reads on for a closed document; quiet, since the count would describe a document no longer open.
 		self.stop_ocr_at(index, true);
+		if let Some(tab) = self.tabs.get(index) {
+			pictures::forget(tab.text_ctrl);
+		}
 		let _page = self.notebook.get_page(index);
 		self.notebook.remove_page(index);
 		self.tabs.remove(index);
