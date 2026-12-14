@@ -26,7 +26,7 @@ use crate::{
 		menu, pictures,
 		readability::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
-			apply_readability_format_to_ctrl, build_font_from_readability,
+			build_font_from_readability,
 		},
 		reader_input, scan_session,
 		text_render::load_window_into_ctrl,
@@ -208,26 +208,22 @@ impl DocumentManager {
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
 		panel.set_sizer(sizer, true);
+		// The notebook sizes the page only once it's added, and text loaded before that is wrapped at the control's tiny default width, then all over again at the real one (#1456).
+		panel.set_size(self.notebook.get_client_size());
+		panel.layout();
 		let path_str = path.to_string_lossy();
 		if let Some(start) = session.start_position() {
 			config.seed_document_position(&path_str, start);
 		}
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
-		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
 		let look = ParagraphLook {
 			line_spacing: config.get_line_spacing(),
 			paragraph_spacing: config.get_paragraph_spacing(),
 			letter_spacing: config.get_letter_spacing(),
 			alignment: config.get_text_alignment(),
 		};
-		apply_readability_format_to_ctrl(
-			text_ctrl.widget(),
-			look.line_spacing,
-			look.paragraph_spacing,
-			look.letter_spacing,
-			look.alignment,
-		);
+		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len, look);
 		pictures::show(text_ctrl, &session, &slice, &window, false);
 		// `insert_page(select: true)` can synchronously fire page-changed, whose handler locks `self.config` again; `Mutex` isn't reentrant, so holding it here deadlocked the app.
 		drop(config);

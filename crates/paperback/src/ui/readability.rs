@@ -8,6 +8,8 @@ use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 use super::readability_linux as linux;
 #[cfg(target_os = "macos")]
 use super::readability_macos as macos;
+#[cfg(target_os = "windows")]
+use crate::rtf::{RtfAlignment, RtfLook};
 
 pub struct ReadabilityStyle {
 	pub rf: ReadabilityFont,
@@ -36,11 +38,48 @@ impl ParagraphLook {
 			alignment: style.text_alignment,
 		}
 	}
+
+	/// The same settings [`apply_readability_format_to_ctrl`] makes, for text loaded as RTF.
+	#[cfg(target_os = "windows")]
+	pub fn rtf(self) -> RtfLook {
+		RtfLook {
+			left_indent: twips(MARGIN_TENTHS_MM),
+			space_after: twips(paragraph_spacing_tenths_mm(self.paragraph_spacing)),
+			letter_spacing: i32::from(letter_spacing_twips(self.letter_spacing)),
+			line_spacing: match self.line_spacing {
+				1 => 360,
+				2 => 480,
+				_ => 0,
+			},
+			alignment: match self.alignment {
+				0 => None,
+				1 => Some(RtfAlignment::Centre),
+				2 => Some(RtfAlignment::Right),
+				3 => Some(RtfAlignment::Justified),
+				_ => Some(RtfAlignment::Left),
+			},
+		}
+	}
+}
+
+/// From tenths of a millimetre, rounded down as wxWidgets does.
+#[cfg(target_os = "windows")]
+const fn twips(tenths_mm: i32) -> i32 {
+	tenths_mm * 1440 / 254
+}
+
+#[cfg(target_os = "windows")]
+const fn letter_spacing_twips(setting: i32) -> i16 {
+	match setting {
+		1 => 20,
+		2 => 40,
+		_ => 0,
+	}
 }
 
 /// For text just loaded into a control that already has the look, such as the next part of a large book. `SetStyle` keeps the caret and
-/// selection where they were, where setting the whole control's format would move them. Letter spacing on Windows is left to the
-/// whole-control path, since only a selection takes it there.
+/// selection where they were, where setting the whole control's format would move them. Windows loads text as RTF, which carries the look.
+#[cfg(not(target_os = "windows"))]
 pub fn apply_paragraph_look_to_range(text_ctrl: TextCtrl, look: ParagraphLook, start: i64, end: i64) {
 	if end <= start {
 		return;
@@ -62,10 +101,6 @@ pub fn apply_paragraph_look_to_range(text_ctrl: TextCtrl, look: ParagraphLook, s
 			_ => 1,
 		});
 	}
-	// Windows takes its left margin as an indent too, so that a paragraph opening with hidden text can draw its first line back
-	// over the width that text still takes.
-	#[cfg(target_os = "windows")]
-	attr.set_left_indent(MARGIN_TENTHS_MM, 0);
 	text_ctrl.set_style(start, end, &attr);
 	#[cfg(target_os = "macos")]
 	macos::apply_spacing(
@@ -195,11 +230,6 @@ pub fn apply_letter_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 		return;
 	}
 	let hwnd = HWND(hwnd_ptr);
-	let spacing_twips: i16 = match spacing {
-		1 => 20,
-		2 => 40,
-		_ => 0,
-	};
 	unsafe {
 		let mut caret: u32 = 0;
 		SendMessageW(hwnd, EM_GETSEL, Some(WPARAM(addr_of_mut!(caret) as usize)), None);
@@ -207,7 +237,7 @@ pub fn apply_letter_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 		let mut cf = CHARFORMAT2W::default();
 		cf.Base.cbSize = size_of::<CHARFORMAT2W>() as u32;
 		cf.Base.dwMask = CFM_SPACING;
-		cf.sSpacing = spacing_twips;
+		cf.sSpacing = letter_spacing_twips(spacing);
 		SendMessageW(hwnd, EM_SETCHARFORMAT, Some(WPARAM(SCF_ALL as usize)), Some(LPARAM(&raw const cf as isize)));
 		SendMessageW(hwnd, EM_SETSEL, Some(WPARAM(caret as usize)), Some(LPARAM(caret as isize)));
 	}
@@ -388,15 +418,10 @@ pub fn apply_readability_format_to_ctrl(
 			const SCF_ALL: u32 = 4;
 			const WM_SETREDRAW: u32 = 11;
 			if letter_spacing != 0 {
-				let spacing_twips: i16 = match letter_spacing {
-					1 => 20,
-					2 => 40,
-					_ => 0,
-				};
 				let mut cf = CHARFORMAT2W::default();
 				cf.Base.cbSize = size_of::<CHARFORMAT2W>() as u32;
 				cf.Base.dwMask = CFM_SPACING;
-				cf.sSpacing = spacing_twips;
+				cf.sSpacing = letter_spacing_twips(letter_spacing);
 				SendMessageW(
 					hwnd,
 					EM_SETCHARFORMAT,

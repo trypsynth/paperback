@@ -293,16 +293,9 @@ pub fn show_find_dialog(
 		return;
 	};
 	state.switch_to_query_view();
-	let text_ctrl = {
-		let dm = doc_manager.lock().unwrap();
-		dm.active_tab().map(|tab| tab.text_ctrl)
-	};
-	if let Some(text_ctrl) = text_ctrl {
-		let (start, end) = text_ctrl.get_selection();
-		if start != end {
-			let selection = text_ctrl.get_string_selection();
-			state.set_find_text(&selection);
-		}
+	let selection = doc_manager.lock().unwrap().active_tab().map(DocumentTab::selected_text).unwrap_or_default();
+	if !selection.is_empty() {
+		state.set_find_text(&selection);
 	}
 	state.dialog.show(true);
 	state.dialog.raise();
@@ -313,16 +306,9 @@ fn ensure_query(state: &FindDialogState, doc_manager: &Rc<Mutex<DocumentManager>
 	if !state.find_text().trim().is_empty() {
 		return true;
 	}
-	let text_ctrl = {
-		let dm = doc_manager.lock().unwrap();
-		dm.active_tab().map(|tab| tab.text_ctrl)
-	};
-	if let Some(text_ctrl) = text_ctrl {
-		let (start, end) = text_ctrl.get_selection();
-		if start != end {
-			let selection = text_ctrl.get_string_selection();
-			state.set_find_text(&selection);
-		}
+	let selection = doc_manager.lock().unwrap().active_tab().map(DocumentTab::selected_text).unwrap_or_default();
+	if !selection.is_empty() {
+		state.set_find_text(&selection);
 	}
 	!state.find_text().trim().is_empty()
 }

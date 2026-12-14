@@ -8,10 +8,17 @@ use crate::text_format::{FormatSegment, heading_point_size};
 
 /// `RichEdit` silently drops U+FFF9..=U+FFFF (found by sweeping the whole BMP through `EM_STREAMIN`), shifting every offset after them; a space is what `wxTextCtrl::SetValue` substitutes.
 /// U+FFFD from malformed input is the common one: it used to fail the round-trip check on every load and fall back to per-span `SetStyle`, taking seconds.
+///
+/// With a variation selector anywhere in the text, such as the U+FE0F in many emoji, `RichEdit` can lay all of it out about ten times slower, and on some launches drops the line break before a character that has one, moving every later offset (#1456). A word joiner is as invisible and does neither.
 #[must_use]
 pub fn sanitize_for_rich_edit(content: &str) -> Cow<'_, str> {
-	if content.chars().any(is_discarded_by_rich_edit) {
-		Cow::Owned(content.replace(is_discarded_by_rich_edit, " "))
+	let replacement = |ch| match ch {
+		'\u{FE00}'..='\u{FE0F}' => Some('\u{2060}'),
+		ch if is_discarded_by_rich_edit(ch) => Some(' '),
+		_ => None,
+	};
+	if content.chars().any(|ch| replacement(ch).is_some()) {
+		Cow::Owned(content.chars().map(|ch| replacement(ch).unwrap_or(ch)).collect())
 	} else {
 		Cow::Borrowed(content)
 	}
@@ -21,10 +28,56 @@ const fn is_discarded_by_rich_edit(ch: char) -> bool {
 	matches!(ch, '\u{FFF9}'..='\u{FFFF}')
 }
 
-pub struct RtfFontInfo {
+/// What the whole text is set in.
+pub struct RtfBase {
 	pub face_name: String,
 	/// Same units as `wxdragon::widgets::font::Font::get_point_size()`.
 	pub point_size: i32,
+	pub look: RtfLook,
+}
+
+/// The reader's spacing and alignment settings. Setting them after the text is in lays the whole text out a second time, which is slow in a big book (#1456).
+#[derive(Default, Clone, Copy)]
+pub struct RtfLook {
+	/// The indents and spacings are in twips.
+	pub left_indent: i32,
+	pub space_after: i32,
+	pub letter_spacing: i32,
+	/// In 240ths of a line, where zero leaves the spacing at its default.
+	pub line_spacing: i32,
+	pub alignment: Option<RtfAlignment>,
+}
+
+#[derive(Clone, Copy)]
+pub enum RtfAlignment {
+	Left,
+	Centre,
+	Right,
+	Justified,
+}
+
+impl RtfLook {
+	/// The control words that follow every `\pard`, which takes these settings back to their defaults.
+	fn paragraph_words(&self) -> String {
+		let mut words = String::new();
+		if self.left_indent != 0 {
+			let _ = write!(words, "\\li{}", self.left_indent);
+		}
+		if self.space_after != 0 {
+			let _ = write!(words, "\\sa{}", self.space_after);
+		}
+		if self.line_spacing != 0 {
+			let _ = write!(words, "\\sl{}\\slmult1", self.line_spacing);
+		}
+		words.push_str(match self.alignment {
+			None => "",
+			Some(RtfAlignment::Left) => "\\ql",
+			Some(RtfAlignment::Centre) => "\\qc",
+			Some(RtfAlignment::Right) => "\\qr",
+			Some(RtfAlignment::Justified) => "\\qj",
+		});
+		words
+	}
 }
 
 #[derive(Default, Clone, Copy, PartialEq)]
@@ -43,12 +96,7 @@ const LIST_ITEM_WITHOUT_MARKER: &str = "{\\*\\pn\\pnlvlcont\\pnindent0{\\pntxtb\
 
 /// Both slices are walked with one forward cursor, so they must be sorted and non-overlapping or entries shadow each other instead of combining.
 #[must_use]
-pub fn build_rtf(
-	content: &str,
-	segments: &[FormatSegment],
-	paragraphs: &[ParagraphFormat],
-	font: &RtfFontInfo,
-) -> String {
+pub fn build_rtf(content: &str, segments: &[FormatSegment], paragraphs: &[ParagraphFormat], font: &RtfBase) -> String {
 	let mut out = String::with_capacity(content.len() + segments.len() * 12 + 256);
 	out.push_str("{\\rtf1\\ansi\\ansicpg1252\\deff0{\\fonttbl{\\f0 ");
 	escape_font_name(&font.face_name, &mut out);
@@ -59,9 +107,14 @@ pub fn build_rtf(
 		let base = font.point_size.max(1);
 		2 * level.map_or(base, |level| heading_point_size(base, level))
 	};
-	out.push_str("\\uc1\\pard\\f0\\fs");
+	let look = font.look.paragraph_words();
+	let _ = write!(out, "\\uc1\\pard{look}\\f0\\fs");
 	out.push_str(&half_points(None).to_string());
-	out.push_str("\\b0\\i0\\ulnone\n");
+	out.push_str("\\b0\\i0\\ulnone");
+	if font.look.letter_spacing != 0 {
+		let _ = write!(out, "\\expndtw{}", font.look.letter_spacing);
+	}
+	out.push('\n');
 	let mut seg_idx = 0;
 	let mut current = ActiveStyle::default();
 	let mut paragraph_idx = 0;
@@ -80,6 +133,7 @@ pub fn build_rtf(
 			if paragraph != current_paragraph {
 				let (heading_level, list_item) = paragraph;
 				out.push_str("\\pard");
+				out.push_str(&look);
 				if let Some(level) = heading_level {
 					let _ = write!(out, "\\s{level}");
 				}
@@ -131,7 +185,7 @@ pub fn build_rtf_for_whole_control(
 	content: &str,
 	segments: &[FormatSegment],
 	paragraphs: &[ParagraphFormat],
-	font: &RtfFontInfo,
+	font: &RtfBase,
 ) -> String {
 	let mut rtf = build_rtf(content, segments, paragraphs, font);
 	if content.ends_with('\n') {
@@ -186,8 +240,8 @@ mod tests {
 
 	use super::*;
 
-	fn font() -> RtfFontInfo {
-		RtfFontInfo { face_name: "Segoe UI".to_string(), point_size: 10 }
+	fn font() -> RtfBase {
+		RtfBase { face_name: "Segoe UI".to_string(), point_size: 10, look: RtfLook::default() }
 	}
 
 	fn parse_back(rtf: &str, test: &str) -> Document {
@@ -219,6 +273,14 @@ mod tests {
 	fn sanitize_replaces_the_characters_rich_edit_discards() {
 		let content = "Before: r\u{FFFD}sum\u{FFFD}";
 		assert_eq!(sanitize_for_rich_edit(content), "Before: r sum ");
+	}
+
+	#[test]
+	fn sanitize_replaces_variation_selectors_and_keeps_what_they_follow() {
+		assert_eq!(
+			sanitize_for_rich_edit("Intro\n⚙\u{FE0F} ≨\u{FE00} 👩\u{200D}💻"),
+			"Intro\n⚙\u{2060} ≨\u{2060} 👩\u{200D}💻"
+		);
 	}
 
 	#[test]
@@ -337,6 +399,29 @@ mod tests {
 	fn heading_paragraph_gets_its_style_and_the_next_paragraph_resets() {
 		let rtf = build_rtf("Intro\nTitle\nBody", &[], &[paragraph(6, 12, Some(2), false)], &font());
 		assert!(rtf.contains("Intro\\par\n\\pard\\s2 Title\\par\n\\pard Body"));
+	}
+
+	#[test]
+	fn the_look_follows_every_paragraph_reset() {
+		for (alignment, word) in [
+			(RtfAlignment::Left, "ql"),
+			(RtfAlignment::Centre, "qc"),
+			(RtfAlignment::Right, "qr"),
+			(RtfAlignment::Justified, "qj"),
+		] {
+			let look = RtfLook {
+				left_indent: 238,
+				space_after: 141,
+				letter_spacing: 20,
+				line_spacing: 360,
+				alignment: Some(alignment),
+			};
+			let base = RtfBase { look, ..font() };
+			let rtf = build_rtf("Intro\nTitle\nBody", &[], &[paragraph(6, 12, Some(2), false)], &base);
+			assert_eq!(rtf.matches("\\pard").count(), 3);
+			assert_eq!(rtf.matches(&format!("\\pard\\li238\\sa141\\sl360\\slmult1\\{word}")).count(), 3);
+			assert_eq!(rtf.matches("\\expndtw20").count(), 1);
+		}
 	}
 
 	#[test]
