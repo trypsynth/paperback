@@ -25,8 +25,8 @@ msgstr "Dodaj narzędzie wiersza poleceń pb do zmiennej PATH"
 #. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
 #. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
 #. than tied to one format, same as the Windows installer's "assoc_zip" task.
-msgid "ZIP Archives (.zip)"
-msgstr "Archiwa ZIP (.zip)"
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "Archiwa ZIP (.zip)"
 
 #. TRANSLATORS: Announced when OCR can't run because the system has no OCR language installed
 msgid "No OCR language is installed. Add one in your system language settings."
@@ -930,8 +930,8 @@ msgid "Set Up Paperback"
 msgstr "Konfiguracja Paperbacka"
 
 #. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
-msgid "Choose which file types should open in Paperback:"
-msgstr "Wybierz typy plików, które mają się otwierać w Paperbacku:"
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Wybierz typy plików, które mają się otwierać w Paperbacku:"
 
 #. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
 msgid "Set Up"
@@ -6612,3 +6612,63 @@ msgstr "Skanuj dokument..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Save Scan As..."
 msgstr "Zapisz skan jako..."
+
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+msgid "Create a desktop shortcut"
+msgstr "Utwórz skrót na pulpicie"
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+#, c-format
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "Zapisano %d obraz: od „%s” do „%s”."
+msgstr[1] "Zapisano %d obrazy: od „%s” do „%s”."
+msgstr[2] "Zapisano %d obrazów: od „%s” do „%s”."
+
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
+msgid "Choose how to set up Paperback:"
+msgstr "Wybierz, jak skonfigurować Paperbacka:"
+
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+msgid "After I say &no to an update, ask again:"
+msgstr "Po odrzuceniu aktualizacji zapytaj pono&wnie:"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "Next time Paperback starts"
+msgstr "Przy następnym uruchomieniu Paperbacka"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "After 1 day"
+msgstr "Po 1 dniu"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#, c-format
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "Po %d godzinie"
+msgstr[1] "Po %d godzinach"
+msgstr[2] "Po %d godzinach"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "Obrazy JPEG (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "Dokumenty PDF (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+#, c-format
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "%d plik obrazu już istnieje. Zastąpić go?"
+msgstr[1] "%d pliki obrazów już istnieją. Zastąpić je?"
+msgstr[2] "%d plików obrazów już istnieje. Zastąpić je?"
+
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+msgid "Saving the scan..."
+msgstr "Zapisywanie skanu..."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "Paperback nie może otworzyć tej książki, ponieważ jest zabezpieczona mechanizmem DRM."
