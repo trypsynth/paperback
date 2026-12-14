@@ -466,6 +466,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * Formulas inside links and table cells can be navigated to.
 * HTML export keeps block quotes, figures, definition lists, asides, line breaks, superscripts, and subscripts.
 * On Windows, screen readers say "link" on the links in a document as you read, and clicking a link follows it, as `Enter` does.
+* A Remove links setting, in the Documents tab of Settings on Windows, stops screen readers saying "link" on links while reading, as before. Links can still be moved between, listed, and followed.
 * A page layout setting for PDFs read out of order, in the Documents tab of Settings and for one document in View > Page Layout: by columns finds the columns from where the text sits instead of following the document, and can keep every line apart. It replaces the setting that kept lines apart. `pb --layout` does the same.
 
 ##### iOS and Android

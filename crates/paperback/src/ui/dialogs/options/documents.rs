@@ -14,6 +14,7 @@ pub struct DocumentSettings {
 	pub markdown_dollar_math: bool,
 	pub braille_table: &'static str,
 	pub keep_braille: bool,
+	pub remove_links: bool,
 }
 
 impl DocumentSettings {
@@ -25,6 +26,7 @@ impl DocumentSettings {
 			markdown_dollar_math: config.get_app_bool("markdown_dollar_math", true),
 			braille_table: braille::chosen_table(&config.get_app_string("braille_table", braille::DEFAULT_TABLE)),
 			keep_braille: config.get_app_bool("keep_braille", false),
+			remove_links: config.get_app_bool("remove_links", false),
 		}
 	}
 
@@ -35,6 +37,7 @@ impl DocumentSettings {
 		config.set_app_bool("markdown_dollar_math", self.markdown_dollar_math);
 		config.set_app_string("braille_table", self.braille_table);
 		config.set_app_bool("keep_braille", self.keep_braille);
+		config.set_app_bool("remove_links", self.remove_links);
 	}
 }
 
@@ -56,6 +59,7 @@ pub(super) struct DocumentsTab {
 	markdown_dollar_math: CheckBox,
 	braille_table: Choice,
 	keep_braille: CheckBox,
+	remove_links: CheckBox,
 }
 
 impl DocumentsTab {
@@ -83,6 +87,10 @@ impl DocumentsTab {
 			// TRANSLATORS: Option to read text between dollar signs in Markdown documents, such as $x^2$, as a math formula. Turning it off keeps the dollar signs as plain text, which suits documents that use them for other things, such as shell variables or prices.
 			.with_label(&t("Read text between dollar signs as &math in Markdown"))
 			.build();
+		let remove_links = CheckBox::builder(&panel)
+			// TRANSLATORS: Option (Windows only) to stop marking the links in a document's text, so screen readers don't say "link" on them while reading. The links can still be moved between, listed and followed.
+			.with_label(&t("Remove li&nks"))
+			.build();
 		// TRANSLATORS: Label for the dropdown choosing the braille code that Braille Ready Files (BRF) and PEF books are written in, so Paperback can turn their braille back into print
 		let braille_table_label_text = t("&Braille code of BRF and PEF books:");
 		let braille_table_label = StaticText::builder(&panel).with_label(&braille_table_label_text).build();
@@ -104,6 +112,11 @@ impl DocumentsTab {
 		for check in [&strip_running_text, &markdown_dollar_math] {
 			sizer.add(check, 0, SizerFlag::All, OPTION_PADDING);
 		}
+		// Only Windows marks link text.
+		#[cfg(target_os = "windows")]
+		sizer.add(&remove_links, 0, SizerFlag::All, OPTION_PADDING);
+		#[cfg(not(target_os = "windows"))]
+		remove_links.show(false);
 		sizer.add_sizer(&labeled_row(braille_table_label, &braille_table, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&keep_braille, 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
@@ -113,6 +126,7 @@ impl DocumentsTab {
 		page_layout.set_selection(u32::try_from(layout_index).unwrap_or_default());
 		strip_running_text.set_value(settings.strip_running_text);
 		markdown_dollar_math.set_value(settings.markdown_dollar_math);
+		remove_links.set_value(settings.remove_links);
 		let table_index = braille::braille_tables()
 			.iter()
 			.position(|table| table.file_name == settings.braille_table)
@@ -126,6 +140,7 @@ impl DocumentsTab {
 			markdown_dollar_math,
 			braille_table,
 			keep_braille,
+			remove_links,
 		}
 	}
 
@@ -145,6 +160,7 @@ impl DocumentsTab {
 				.and_then(|index| braille::braille_tables().get(index as usize))
 				.map_or(braille::DEFAULT_TABLE, |table| table.file_name),
 			keep_braille: self.keep_braille.is_checked(),
+			remove_links: self.remove_links.is_checked(),
 		}
 	}
 }
