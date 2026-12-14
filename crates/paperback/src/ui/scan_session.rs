@@ -32,7 +32,7 @@ use paperback_core::{
 };
 use patois::t;
 use wx_utils::{
-	progress::{Ended, run_without_estimate},
+	progress::{Ended, run_with_progress, run_without_estimate},
 	show_error, show_info,
 };
 use wxdragon::prelude::*;
@@ -40,6 +40,7 @@ use wxdragon::prelude::*;
 use crate::{
 	ocr::{self, OcrError, saved_pages_dir},
 	scanning::{
+		export::{self, Format},
 		messages,
 		pages::{self, Mode},
 		remembered::Remembered,
@@ -313,7 +314,7 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		Source::FeederDuplex => Mode::BothSidesAll,
 	};
 	// TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
-	let archive = match ScanArchive::create(&store::scans_dir(), &t("Scan")) {
+	let mut archive = match ScanArchive::create(&store::scans_dir(), &t("Scan")) {
 		Ok(archive) => archive,
 		Err(error) => {
 			tracing::warn!(%error, "could not make the folder for scanned documents");
@@ -325,6 +326,7 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 			return;
 		}
 	};
+	archive.set_resolution(settings.dpi);
 	let window = ScanningWindow::build(&shared.frame, settings.source.is_feeder());
 	bind_buttons(window);
 	let now = Instant::now();
@@ -1169,15 +1171,58 @@ pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, label: Static
 		announce_for_command(label, from_keyboard, messages::still_reading());
 		return;
 	}
-	let Some(destination) = choose_save_path(&frame, &document_title) else { return };
+	let Some((destination, format)) = choose_save_path(&frame, &source, &document_title) else { return };
+	if format != Format::Archive {
+		// The scan itself stays open and unsaved: these hold its pictures, not its text.
+		export_pages(frame, label, source, destination, format, || {});
+		return;
+	}
 	if let Err(error) = save_to(dm, &source, &destination, position) {
 		show_error(&frame, error, &title());
 		return;
 	}
 	update_title_from_manager(&frame, &dm.lock().unwrap());
-	let name = destination.file_name().map(|name| name.to_string_lossy().into_owned()).unwrap_or_default();
-	// TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-	announce(label, t("Saved as %s.").replacen("%s", &name, 1));
+	announce(label, messages::saved(&[destination]));
+}
+
+/// Saves the pages of the scan at `source` as images or a PDF, behind a progress window. `saved` is called once they're all there, and not if the reader cancelled.
+pub(crate) fn export_pages(
+	frame: Frame,
+	label: StaticText,
+	source: PathBuf,
+	destination: PathBuf,
+	format: Format,
+	saved: impl FnOnce() + 'static,
+) {
+	run_with_progress(
+		&frame,
+		// TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
+		&t("Save Scan"),
+		// TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+		&t("Saving the scan..."),
+		move |progress| {
+			let pages = ScanArchive::open(&source)?.page_count();
+			let total = u64::try_from(pages).ok();
+			let finished = export::save(&source, &destination, format, &mut |done| {
+				progress.set(u64::try_from(done).unwrap_or(u64::MAX), total);
+				!progress.is_cancelled()
+			})?;
+			anyhow::Ok(finished.then(|| export::files(&destination, format, pages)))
+		},
+		move |result, ended| match result {
+			Ok(Some(files)) => {
+				if ended == Ended::Completed {
+					saved();
+				}
+				announce(label, messages::saved(&files));
+			}
+			Ok(None) => {}
+			Err(error) => {
+				tracing::warn!(error = format!("{error:#}"), "could not save a scan's pages");
+				show_error(&frame, messages::not_saved(&error), &title());
+			}
+		},
+	);
 }
 
 /// Saves `source` as `destination`; a scan in progress is then discarded and the saved copy opened in its place, at `position`.
@@ -1192,8 +1237,7 @@ pub(crate) fn save_to(
 	}
 	store::save_copy(source, destination).map_err(|error| {
 		tracing::warn!(%error, "could not save a scan");
-		// TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-		t("The scan could not be saved: %s").replacen("%s", &error.to_string(), 1)
+		messages::not_saved(&error)
 	})?;
 	if !store::is_in_progress(source) {
 		return Ok(());

@@ -1,6 +1,11 @@
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
-use std::{cell::Cell, path::Path, rc::Rc, sync::Mutex};
+use std::{
+	cell::Cell,
+	path::Path,
+	rc::{Rc, Weak},
+	sync::Mutex,
+};
 
 use paperback_core::config::ConfigManager;
 use patois::t;
@@ -106,13 +111,16 @@ impl MainWindow {
 		panel.set_sizer(sizer, true);
 		// Shared by the frame's char hook, the macOS event monitor and the menu dispatcher so a command can tell a shortcut from a menu click. See `menu_events::bind_key_source`.
 		let from_keyboard = Rc::new(Cell::new(false));
-		let doc_manager = Rc::new(Mutex::new(DocumentManager::new(
-			frame,
-			notebook,
-			Rc::clone(&config),
-			live_region_label,
-			Rc::clone(&from_keyboard),
-		)));
+		let doc_manager = Rc::new_cyclic(|this| {
+			Mutex::new(DocumentManager::new(
+				frame,
+				notebook,
+				Rc::clone(&config),
+				live_region_label,
+				Rc::clone(&from_keyboard),
+				Weak::clone(this),
+			))
+		});
 		let find_dialog = Rc::new(Mutex::new(None));
 		#[cfg(target_os = "windows")]
 		windows_audio::watch_default_output();

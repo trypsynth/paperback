@@ -1,5 +1,7 @@
 //! Everything the scan run says, in one place so the wording reads as one voice and the tests can hold it. Spoken in the order a sighted person would notice: the page and its words, then anything odd about it.
 
+use std::path::PathBuf;
+
 use paperback_core::scan::check::{TextAmount, Turn};
 use patois::{nt, t};
 
@@ -202,6 +204,33 @@ pub fn finishing() -> String {
 pub fn still_reading() -> String {
 	// TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
 	t("This scan is still being read. Save or close it once Paperback says the document is complete.")
+}
+
+/// Save Scan As, once the scan is saved to `files`: several for a scan saved as images, a page in each.
+#[must_use]
+pub fn saved(files: &[PathBuf]) -> String {
+	let name = |file: Option<&PathBuf>| {
+		file.and_then(|file| file.file_name()).map(|name| name.to_string_lossy().into_owned()).unwrap_or_default()
+	};
+	if files.len() <= 1 {
+		// TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+		return t("Saved as %s.").replacen("%s", &name(files.first()), 1);
+	}
+	nt(
+		// TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+		"Saved %d image, %s to %s.",
+		"Saved %d images, %s to %s.",
+		count(files.len()),
+	)
+	.replacen("%d", &files.len().to_string(), 1)
+	.replacen("%s", &name(files.first()), 1)
+	.replacen("%s", &name(files.last()), 1)
+}
+
+#[must_use]
+pub fn not_saved(error: &anyhow::Error) -> String {
+	// TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+	t("The scan could not be saved: %s").replacen("%s", &error.to_string(), 1)
 }
 
 #[must_use]

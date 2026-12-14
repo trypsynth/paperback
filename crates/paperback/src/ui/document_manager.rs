@@ -1,7 +1,7 @@
 use std::{
 	cell::Cell,
 	path::{Path, PathBuf},
-	rc::Rc,
+	rc::{Rc, Weak},
 	sync::Mutex,
 	time::Instant,
 };
@@ -109,6 +109,8 @@ pub struct DocumentManager {
 	tabs: Vec<DocumentTab>,
 	pub(super) config: Rc<Mutex<ConfigManager>>,
 	live_region_label: StaticText,
+	/// For work that ends after the call that started it has returned.
+	this: Weak<Mutex<Self>>,
 	last_position_save: Cell<Option<Instant>>,
 	last_sound_position: Cell<Option<DocPos>>,
 	/// The word, line or paragraph the last move went to, under the unit setting.
@@ -138,6 +140,7 @@ impl DocumentManager {
 		config: Rc<Mutex<ConfigManager>>,
 		live_region_label: StaticText,
 		from_keyboard: Rc<Cell<bool>>,
+		this: Weak<Mutex<Self>>,
 	) -> Self {
 		Self {
 			frame,
@@ -145,6 +148,7 @@ impl DocumentManager {
 			tabs: Vec::new(),
 			config,
 			live_region_label,
+			this,
 			last_position_save: Cell::new(None),
 			last_sound_position: Cell::new(None),
 			last_sound_unit: Cell::new(None),

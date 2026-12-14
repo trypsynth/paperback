@@ -128,6 +128,13 @@ Paperback tells you, in plain words, when something about a page looks wrong:
 
 A new scan is a work in progress, kept in the `scans` folder in Paperback's settings folder until you save it. To keep it, choose File > Save Scan As and pick where it goes. It's saved as a comic book archive (`.cbz`) of the page images, which Paperback and other comic book readers open. The text Paperback read is stored inside the archive, beside each page, so reopening it, even on another computer, doesn't run OCR again; other comic readers simply ignore it. After saving, the saved copy is the one open in Paperback.
 
+To send or print a scan, pick another file type in Save Scan As:
+
+* JPEG images (`.jpg`) saves each page as a picture. One page is saved under the name you give, and several get their number after it, such as `Receipt 1.jpg` and `Receipt 2.jpg`.
+* PDF documents (`.pdf`) keeps all the pages together in one file, each at its size on paper.
+
+Both hold only pictures of the pages, not the text Paperback read, so the scan stays open and still counts as unsaved. If you save one of these when you're asked about closing an unsaved scan, Paperback closes the scan and deletes it once the file is saved.
+
 When you close a scan you haven't saved, Paperback asks whether to save it first. If you choose Don't Save, the scan is deleted.
 
 Paperback never deletes a scan you haven't chosen to delete. A scan still open when you quit comes back the next time if Paperback is set to reopen your documents. Otherwise, or if it wasn't reopened, Paperback tells you at start how many unsaved scans it found from last time and offers to open them: choose Open, Delete (which asks you to confirm), or Keep for Later to be asked again next time. If Paperback closed unexpectedly while adding a page, the scan is repaired at the next start: every page that was complete is kept, and Paperback tells you so.
