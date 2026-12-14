@@ -1,26 +1,29 @@
-<!-- machine-translated from doc/readme.md (source-hash: c88e7f3aca0cd60d; sections: af99ce08,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - versão 1.2
 
 ## Introdução
 
-Paperback é um leitor leve, rápido e acessível para livros eletrônicos, documentos e audiolivros, para todos, desde leitores ocasionais até usuários avançados. É projetado para acessibilidade com leitores de tela, velocidades rápidas e uma experiência sem excesso de recursos.
+Paperback é um leitor de e-books, documentos e audiolivros. EPUBs, PDFs, arquivos do Word e outros formatos abrem lado a lado em abas, e você navega, pesquisa e adiciona marcadores em todos com os mesmos comandos. Ele também pode ler qualquer um deles em voz alta.
+
+O Paperback funciona totalmente com leitores de tela, mas não é só para leitores cegos: você pode escolher a fonte, o tamanho, as cores e o espaçamento que preferir.
 
 ## Requisitos do Sistema
 
-Paperback funciona em Windows 10/11, todas as versões modernas do ARM macOS, Linux, iOS 17 e posterior, e Android 7 e posterior. Os aplicativos para iOS e Android estão disponíveis na App Store e no Google Play.
+O Paperback funciona no Windows 10 e posterior, no macOS 15 e posterior e na maioria dos sistemas Linux. No iPhone e no iPad, ele exige o iOS 17 ou posterior, e no Android, o Android 7 ou posterior. Os aplicativos para celular estão na App Store e no Google Play.
 
 ## Recursos
 
-* Totalmente independente, não requer software instalado no seu computador para começar a ler.
-* Incrivelmente rápido, mesmo em hardware antigo.
-* Interface com abas simples, permitindo que você abra quantos documentos quiser lado a lado.
+* Não precisa de nada mais instalado para começar a ler.
+* Livros grandes abrem em instantes, mesmo em um computador antigo.
+* Mantém abertos em abas quantos documentos você quiser.
 * Salva sua posição exata de leitura em cada documento que você abre.
 * Opcionalmente lembra quais documentos você tinha abertos quando fechou o programa e os restaura no próximo lançamento.
 * Inclui funcionalidade de navegação semelhante à encontrada no modo de navegação da web de muitos leitores de tela para navegar rápida e facilmente pelos documentos.
 * Inclui um robusto diálogo de busca, com recursos como histórico e suporte a expressões regulares.
 * Pode ser executado totalmente de forma portátil ou instalado com associações de arquivo configuradas automaticamente.
-* Suporta uma enorme variedade de formatos de arquivo comuns.
+* Abre mais de vinte formatos, listados em Tipos de arquivo atualmente suportados.
+* Lê qualquer documento em voz alta com a voz que você escolher, na velocidade que preferir, mais rápida ou mais lenta.
 * Reproduz audiolivros, com velocidade ajustável e marcadores que lembram o tempo exato.
 * Lê páginas de PDF digitalizadas com OCR integrado no Windows e macOS, ou com Tesseract no Linux.
 * Digitaliza documentos em papel de um scanner de mesa plana ou alimentador automático, dizendo cada passo em voz alta, e os lê com OCR.
@@ -52,6 +55,7 @@ Paperback suporta os seguintes formatos e extensões:
 
 * Livros braille BARD da Biblioteca Nacional de Serviços, lidos como um livro de todos os seus volumes, traduzidos de volta com o código braille nomeado em seu pacote (o `.zip` que o BARD baixa, ou seu `.bopf` uma vez descompactado)
 * Arquivos Pronto em Braille e livros em Formato Embossador Portátil, traduzidos de volta para impressão com a tabela braille que você escolher (`.brf`, `.pef`)
+* Arquivos braille japonês do BES e dos editores que o escrevem, traduzidos de volta para kana com o tradutor de braille japonês do [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Os kanji não podem ser recuperados, já que transcrever um texto em braille mantém apenas a sua leitura. As linhas que o transcritor marcou como títulos também são títulos no Paperback e formam o índice.
 * Arquivos de livros em quadrinhos (`.cbz`, `.cbr`)
 * Arquivos de ajuda CHM (`.chm`)
 * Livros DAISY (`.opf`, `.zip`)
@@ -125,6 +129,13 @@ Paperback informa a você, em palavras simples, quando algo sobre uma página pa
 ### Salvando o que você digitalizou
 
 Uma nova digitalização é um trabalho em progresso, mantida na pasta `scans` da pasta de configurações do Paperback até que você a salve. Para mantê-la, escolha Arquivo > Salvar Digitalização Como e escolha para onde ela vai. Ela é salva como um arquivo de livro em quadrinhos (`.cbz`) das imagens das páginas, que Paperback e outros leitores de livros em quadrinhos abrem. O texto que Paperback leu é armazenado dentro do arquivo, ao lado de cada página, portanto, reabrir, mesmo em outro computador, não executa OCR novamente; outros leitores de livros em quadrinhos simplesmente o ignoram. Depois de salvar, a cópia salva é a que fica aberta no Paperback.
+
+Para enviar ou imprimir uma digitalização, escolha outro tipo de arquivo em Salvar digitalização como:
+
+* Imagens JPEG (`.jpg`) salva cada página como uma imagem. Uma página é salva com o nome que você der, e várias recebem o número depois dele, como `Receipt 1.jpg` e `Receipt 2.jpg`.
+* Documentos PDF (`.pdf`) mantém todas as páginas juntas em um único arquivo, cada uma em seu tamanho no papel.
+
+Ambos guardam apenas imagens das páginas, não o texto que o Paperback leu, então a digitalização continua aberta e ainda conta como não salva. Se você salvar um deles quando for perguntado sobre fechar uma digitalização não salva, o Paperback fecha a digitalização e a exclui assim que o arquivo for salvo.
 
 Quando você fecha uma digitalização que não salvou, Paperback pergunta se deseja salvá-la primeiro. Se você escolher Não Salvar, a digitalização é deletada.
 
@@ -267,6 +278,10 @@ Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado do
 * `Enter` em uma página PDF digitalizada: Reconhecer a página com OCR.
 * `Enter` em uma imagem que não é um link: Mostrar o texto reconhecido na imagem, em uma exibição que `Escape` fecha. A imagem em si é deixada intacta, e o texto do documento não é alterado.
 * `Shift+F10` ou a tecla Menu/Aplicativo no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou livro de quadrinhos, também oferece salvar a imagem em um arquivo e, no Windows e no macOS, ler o texto nela, que é como ler uma imagem que também é um link.
+
+## Atualizações
+
+O Paperback verifica atualizações ao iniciar, a menos que você desative essa opção na aba Geral das Configurações. Se você recusar uma atualização, ele espera 12 horas antes de perguntar novamente ao iniciar. Na mesma aba, você pode alterar esse intervalo para 1 hora ou 1 dia, ou fazer com que ele pergunte na próxima vez que for iniciado. Verificar atualizações, no menu Ajuda, sempre verifica imediatamente.
 
 ## Scribe para Documentos
 

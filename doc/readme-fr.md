@@ -1,26 +1,29 @@
-<!-- machine-translated from doc/readme.md (source-hash: c88e7f3aca0cd60d; sections: af99ce08,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - version 1.2
 
 ## Introduction
 
-Paperback est un lecteur léger, rapide et accessible pour les livres électroniques, les documents et les livres audio, pour tous, des lecteurs occasionnels aux utilisateurs expérimentés. Il est conçu pour l'accessibilité avec lecteur d'écran, les performances rapides et une expérience sans superflu.
+Paperback est un lecteur de livres électroniques, de documents et de livres audio. Les EPUB, les PDF, les fichiers Word et bien d'autres s'ouvrent côte à côte dans des onglets, et vous les parcourez, y effectuez des recherches et y ajoutez des signets avec les mêmes commandes. Il peut aussi tous les lire à voix haute.
+
+Paperback fonctionne parfaitement avec les lecteurs d'écran, mais il n'est pas réservé aux lecteurs aveugles : vous pouvez choisir la police, la taille, les couleurs et l'espacement qui vous conviennent.
 
 ## Configuration requise
 
-Paperback s'exécute sur Windows 10/11, toutes les versions modernes d'ARM macOS, Linux, iOS 17 et versions ultérieures, et Android 7 et versions ultérieures. Les applications iOS et Android se trouvent sur l'App Store et Google Jouer.
+Paperback s'exécute sur Windows 10 et versions ultérieures, macOS 15 et versions ultérieures, et la plupart des systèmes Linux. Sur iPhone et iPad, il nécessite iOS 17 ou version ultérieure, et sur Android, il nécessite Android 7 ou version ultérieure. Les applications pour téléphone se trouvent sur l'App Store et Google Play.
 
 ## Fonctionnalités
 
-* Complètement autonome, ne nécessitant aucun logiciel à installer sur votre ordinateur pour commencer à lire.
-* Incroyablement rapide, même sur du matériel ancien.
-* Interface à onglets simple, vous permettant d'ouvrir autant de documents que vous le souhaitez côte à côte.
+* Ne nécessite aucun autre logiciel pour commencer à lire.
+* Les gros livres s'ouvrent en un instant, même sur un ordinateur ancien.
+* Garde ouverts autant de documents que vous le souhaitez dans des onglets.
 * Enregistre votre position de lecture exacte dans chaque document que vous ouvrez.
 * Mémorise optionnellement les documents que vous aviez ouverts lors de la fermeture du programme, et les restaure au prochain lancement.
 * Inclut une fonctionnalité de navigation similaire à celle que l'on trouve dans le mode de navigation Web de nombreux lecteurs d'écran pour naviguer rapidement et facilement dans les documents.
 * Inclut une boîte de dialogue de recherche robuste, avec des fonctionnalités telles que l'historique et la prise en charge des expressions régulières.
 * Peut être exécuté entièrement de manière portable, ou installé avec les associations de fichiers configurées automatiquement.
-* Prend en charge un vaste tableau de formats de fichiers courants.
+* Ouvre plus de vingt formats, listés sous Types de fichiers actuellement pris en charge.
+* Lit n'importe quel document à voix haute avec la voix de votre choix, aussi vite ou aussi lentement que vous le souhaitez.
 * Lit les audiolivres, avec vitesse ajustable et signets qui mémorisent l'heure exacte.
 * Lit les pages PDF numérisées avec l'OCR intégré à Windows et macOS, ou avec Tesseract sous Linux.
 * Numérise les documents papier à partir d'un scanner à lit plat ou alimentateur automatique de documents, en énonçant chaque étape à haute voix, et les lit avec OCR.
@@ -52,6 +55,7 @@ Paperback prend en charge les formats et extensions suivants :
 
 * Livres braille BARD de la National Library Service, lus comme un seul livre de tous leurs volumes, rétro-traduits avec le code braille nommé dans leur paquet (le `.zip` téléchargé par BARD, ou son `.bopf` une fois décompressé)
 * Fichiers Prêt braille et livres au format Portable Embosser Format, rétro-traduits en braille pour l'impression avec la table braille que vous choisissez (`.brf`, `.pef`)
+* Fichiers braille japonais de BES et des éditeurs qui l'écrivent, rétro-traduits en kana avec le traducteur de braille japonais de [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Les kanji ne peuvent pas être restitués, car la transcription d'un texte en braille ne conserve que sa lecture. Les lignes que le transcripteur a marquées comme des titres sont aussi des titres dans Paperback et forment la table des matières.
 * Archives de bandes dessinées (`.cbz`, `.cbr`)
 * Fichiers d'aide CHM (`.chm`)
 * Livres DAISY (`.opf`, `.zip`)
@@ -125,6 +129,13 @@ Paperback vous indique, en langage clair, quand quelque chose ne semble pas corr
 ### Enregistrement de ce que vous avez numérisé
 
 Une nouvelle numérisation est un travail en cours, conservé dans le dossier `scans` du dossier des paramètres de Paperback jusqu'à ce que vous l'enregistriez. Pour la conserver, choisissez Fichier > Enregistrer la numérisation sous et sélectionnez où elle doit être enregistrée. Elle est enregistrée comme une archive de bande dessinée (`.cbz`) des images de page, que Paperback et d'autres lecteurs de bande dessinée ouvrent. Le texte lu par Paperback est stocké dans l'archive, à côté de chaque page, de sorte que la réouverture, même sur un autre ordinateur, n'exécute pas OCR à nouveau ; les autres lecteurs de bande dessinée l'ignorent simplement. Après l'enregistrement, la copie enregistrée est celle ouverte dans Paperback.
+
+Pour envoyer ou imprimer une numérisation, choisissez un autre type de fichier dans Enregistrer la numérisation sous :
+
+* Images JPEG (`.jpg`) enregistre chaque page sous forme d'image. Une seule page est enregistrée sous le nom que vous indiquez, et plusieurs pages reçoivent leur numéro après ce nom, comme `Receipt 1.jpg` et `Receipt 2.jpg`.
+* Documents PDF (`.pdf`) conserve toutes les pages ensemble dans un seul fichier, chacune à sa taille sur papier.
+
+Les deux ne contiennent que des images des pages, pas le texte lu par Paperback, de sorte que la numérisation reste ouverte et compte toujours comme non enregistrée. Si vous enregistrez l'un de ces formats lorsqu'on vous interroge sur la fermeture d'une numérisation non enregistrée, Paperback ferme la numérisation et la supprime une fois le fichier enregistré.
 
 Lorsque vous fermez une numérisation que vous n'avez pas enregistrée, Paperback vous demande si vous souhaitez d'abord l'enregistrer. Si vous choisissez Ne pas enregistrer, la numérisation est supprimée.
 
@@ -267,6 +278,10 @@ Les raccourcis de ponctuation sont nommés d'après les touches d'un clavier US.
 * `Enter` sur une page PDF numérisée : Reconnaître la page avec OCR.
 * `Enter` sur une image qui n'est pas un lien : Afficher le texte reconnu dans l'image, dans une vue que `Escape` ferme. L'image elle-même n'est pas modifiée, et le texte du document n'est pas changé.
 * `Shift+F10` ou la touche Menu/Application dans le texte du document : Ouvrir le menu contextuel. Sur une image dans un PDF, EPUB, HTML, Markdown, CHM, FB2 ou une bande dessinée, il propose également d'enregistrer l'image dans un fichier, et sur Windows et macOS de lire le texte qu'elle contient, ce qui permet de lire une image qui est aussi un lien.
+
+## Mises à jour
+
+Paperback recherche les mises à jour au démarrage, sauf si vous désactivez cette option dans l'onglet Général des Paramètres. Si vous refusez une mise à jour, il attend 12 heures avant de la proposer de nouveau au démarrage. Dans le même onglet, vous pouvez remplacer ce délai par 1 heure ou 1 jour, ou choisir qu'il la propose de nouveau dès le prochain démarrage. Rechercher les mises à jour, dans le menu Aide, lance toujours la vérification immédiatement.
 
 ## Scribe for Documents
 
