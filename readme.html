@@ -229,6 +229,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="saving-what-you-scanned">Saving what you scanned</h3>
 <p>A new scan is a work in progress, kept in the <code>scans</code> folder in Paperback’s settings folder until you save it. To keep it, choose File &gt; Save Scan As and pick where it goes. It’s saved as a comic book archive (<code>.cbz</code>) of the page images, which Paperback and other comic book readers open. The text Paperback read is stored inside the archive, beside each page, so reopening it, even on another computer, doesn’t run OCR again; other comic readers simply ignore it. After saving, the saved copy is the one open in Paperback.</p>
+<p>To send or print a scan, pick another file type in Save Scan As:</p>
+<ul>
+<li>JPEG images (<code>.jpg</code>) saves each page as a picture. One page is saved under the name you give, and several get their number after it, such as <code>Receipt 1.jpg</code> and <code>Receipt 2.jpg</code>.</li>
+<li>PDF documents (<code>.pdf</code>) keeps all the pages together in one file, each at its size on paper.</li>
+</ul>
+<p>Both hold only pictures of the pages, not the text Paperback read, so the scan stays open and still counts as unsaved. If you save one of these when you’re asked about closing an unsaved scan, Paperback closes the scan and deletes it once the file is saved.</p>
 <p>When you close a scan you haven’t saved, Paperback asks whether to save it first. If you choose Don’t Save, the scan is deleted.</p>
 <p>Paperback never deletes a scan you haven’t chosen to delete. A scan still open when you quit comes back the next time if Paperback is set to reopen your documents. Otherwise, or if it wasn’t reopened, Paperback tells you at start how many unsaved scans it found from last time and offers to open them: choose Open, Delete (which asks you to confirm), or Keep for Later to be asked again next time. If Paperback closed unexpectedly while adding a page, the scan is repaired at the next start: every page that was complete is kept, and Paperback tells you so.</p>
 <p>To save just the text, use File &gt; Export to Plain Text or Export to Markdown. To read a page again, use Recognize Current Page (<code>Ctrl+Shift+R</code>).</p>
