@@ -5,6 +5,7 @@ use std::{
 	path::Path,
 	rc::{Rc, Weak},
 	sync::Mutex,
+	time::SystemTime,
 };
 
 use paperback_core::config::ConfigManager;
@@ -26,7 +27,7 @@ use crate::macos_audio;
 #[cfg(target_os = "windows")]
 use crate::windows_audio;
 use crate::{
-	config_ext::{UpdateChannel, get_update_channel},
+	config_ext::{UpdateChannel, get_update_channel, set_update_refused},
 	ipc::Target,
 	updater,
 };
@@ -202,6 +203,13 @@ impl MainWindow {
 		self.frame.show(true);
 		self.frame.raise();
 		self.doc_manager.lock().unwrap().restore_focus();
+	}
+
+	pub(super) fn note_update_refused(&self, at: SystemTime) {
+		let config = self.config.lock().unwrap();
+		set_update_refused(&config, at);
+		// Paperback may be killed, or its computer shut down, before it would next save.
+		config.flush();
 	}
 
 	pub fn check_for_updates(&self, silent: bool, channel: UpdateChannel) {

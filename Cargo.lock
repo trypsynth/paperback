@@ -4865,7 +4865,7 @@ dependencies = [
 [[package]]
 name = "ship-shape"
 version = "0.6.1"
-source = "git+https://github.com/accessware/ship-shape?rev=72541bdff1525d8291f25f4ac402a8b75261f5d1#72541bdff1525d8291f25f4ac402a8b75261f5d1"
+source = "git+https://github.com/accessware/ship-shape?rev=24ff80b06f3c828f593dc9810a51c8a5777247b8#24ff80b06f3c828f593dc9810a51c8a5777247b8"
 dependencies = [
  "homeport",
  "minisign-verify",

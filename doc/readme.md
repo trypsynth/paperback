@@ -277,6 +277,10 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Enter` on a picture that is not a link: Show the text recognized in the picture, in a view `Escape` closes. The picture itself is left alone, and the document's text is not changed.
 * `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2, or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
 
+## Updates
+
+Paperback checks for updates when it starts, unless you turn that off on the General tab of Settings. If you say no to an update, it waits 12 hours before it asks again when it starts. On the same tab, you can change that to 1 hour or 1 day, or have it ask the next time it starts. Check for Updates in the Help menu always checks right away.
+
 ## Scribe for Documents
 
 Scribe for Documents is Pneuma Solutions' online service for making documents accessible: it reads scanned pages and describes pictures. On Windows and macOS, Paperback can send it a document and read what comes back. You need a Scribe account, and converting uses one of your Scribe pages for each page of the document.

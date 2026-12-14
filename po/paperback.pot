@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.2.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 18:30-0700\n"
+"POT-Creation-Date: 2026-12-13 18:54-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1763,6 +1763,10 @@ msgstr ""
 msgid "Check for &updates on startup"
 msgstr ""
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+msgid "After I say &no to an update, ask again:"
+msgstr ""
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr ""
@@ -1770,6 +1774,20 @@ msgstr ""
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
 msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "Next time Paperback starts"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "After 1 day"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] ""
+msgstr[1] ""
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
