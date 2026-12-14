@@ -130,6 +130,9 @@ final class AppViewModel {
 		narration.onSeekLanded = { [weak self] elapsedMs in
 			self?.reading.announceAudioSeekLanded(elapsedMs)
 		}
+		narration.onClockChanged = { [weak self] in
+			self?.reading.updateNowPlaying()
+		}
 		reading.narration = narration
 
 		let ttsManager = reading.ttsManager

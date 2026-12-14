@@ -1,4 +1,5 @@
 import AVFoundation
+import MediaPlayer
 import Observation
 import XCTest
 
@@ -40,6 +41,8 @@ private final class SectionAudioSession: DocumentSession, @unchecked Sendable {
 	override func audioSourceDirectPathFfi(index: Int32) -> String { audioPath }
 	override func audioExtractSourceFfi(index: Int32, outputPath: String) -> Bool { false }
 	override func audioTotalDurationMsFfi() -> Int64 { 30_000 }
+	var timeKnown = true
+	override func audioTimeKnownFfi() -> Bool { timeKnown }
 	override func audioNextSourceAfterFfi(currentSource: Int32) -> Int32 { -1 }
 }
 
@@ -193,6 +196,37 @@ final class RecordedNavigationTests: XCTestCase {
 			narration.detach()
 			XCTAssertFalse(reading.isPlayingNow)
 		}
+	}
+
+	/// Without both times, the lock screen shows a recording as if it were a live stream.
+	func testNowPlayingSaysHowFarIntoTheBookAndHowLongItIs() {
+		let session = SectionAudioSession(noHandle: .init())
+		let narration = RecordedNarration(config: AudioPositionConfig(noHandle: .init()))
+		narration.attach(to: DocumentTab(title: "Book", url: URL(fileURLWithPath: "/book"), session: session))
+		defer { narration.detach() }
+		let context = AudioReadingContext()
+		context.activeSession = session
+		let reading = ReadingController()
+		reading.context = context
+		reading.narration = narration
+		var updates = 0
+		narration.onClockChanged = { updates += 1 }
+
+		XCTAssertTrue(narration.seekToMs(12_500))
+		XCTAssertEqual(updates, 1)
+		var info = reading.nowPlayingInfo()
+		XCTAssertEqual(info[MPNowPlayingInfoPropertyElapsedPlaybackTime] as? Double, 12.5)
+		XCTAssertEqual(info[MPMediaItemPropertyPlaybackDuration] as? Double, 30)
+		XCTAssertEqual(info[MPNowPlayingInfoPropertyPlaybackRate] as? Double, 0)
+		narration.setSpeed(2)
+		XCTAssertEqual(updates, 2)
+		narration.play()
+		XCTAssertEqual(reading.nowPlayingInfo()[MPNowPlayingInfoPropertyPlaybackRate] as? Double, 2)
+
+		session.timeKnown = false
+		info = reading.nowPlayingInfo()
+		XCTAssertNil(info[MPMediaItemPropertyPlaybackDuration])
+		XCTAssertNil(info[MPNowPlayingInfoPropertyElapsedPlaybackTime])
 	}
 
 	private func writeSilentAudio(to url: URL) throws {

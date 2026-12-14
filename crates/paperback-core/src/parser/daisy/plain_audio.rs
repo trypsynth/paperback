@@ -1,18 +1,18 @@
 use std::{
 	cmp::Ordering,
-	io::{Cursor, Read, Seek},
+	io::{BufReader, Cursor, Read, Seek},
 	iter::Peekable,
 	path::Path,
 	str::Chars,
 };
 
-use lofty::{prelude::*, probe::Probe};
+use lofty::{config::ParseOptions, prelude::*, probe::Probe, properties::FileProperties};
 use zip::ZipArchive;
 
 use crate::{
 	audio::{AudioLocation, AudioTimelineBuilder},
 	document::{DocLen, Document, DocumentBuffer, Marker, MarkerType, TocItem},
-	util::zip::read_zip_entry_bytes_with_password,
+	util::zip::{entry_names, open_zip_entry, read_zip_entry_bytes_with_password},
 };
 
 const PLAIN_AUDIO_EXTENSIONS: &[&str] =
@@ -62,10 +62,66 @@ fn take_number(chars: &mut Peekable<Chars>) -> u64 {
 }
 
 /// A container and tag probe, no full decode; `None` (WMA, which `lofty` does not know, or a bad entry) gets a placeholder rather than failing the whole document.
+/// Whole files are only read where nothing less will do, since a zip of audiobooks can be several gigabytes.
 fn probe_duration_ms<R: Read + Seek>(archive: &mut ZipArchive<R>, entry: &str, password: Option<&str>) -> Option<u64> {
+	// An entry that isn't compressed can be read from anywhere, like a file.
+	if password.is_none()
+		&& let Ok(stored) = archive.by_name_seek(entry)
+	{
+		return properties_of(BufReader::new(stored)).map(|properties| duration_ms(&properties));
+	}
+	if Path::new(entry).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("mp3"))
+		&& let Some(ms) = mp3_duration_from_start(archive, entry, password)
+	{
+		return Some(ms);
+	}
 	let bytes = read_zip_entry_bytes_with_password(archive, entry, password).ok()?;
-	let tagged_file = Probe::new(Cursor::new(bytes)).guess_file_type().ok()?.read().ok()?;
-	u64::try_from(tagged_file.properties().duration().as_millis()).ok()
+	properties_of(Cursor::new(bytes)).map(|properties| duration_ms(&properties))
+}
+
+fn properties_of<R: Read + Seek>(reader: R) -> Option<FileProperties> {
+	// The tags aren't wanted, and can hold megabytes of cover art.
+	let options = ParseOptions::new().read_tags(false);
+	Some(Probe::new(reader).options(options).guess_file_type().ok()?.read().ok()?.properties().clone())
+}
+
+fn duration_ms(properties: &FileProperties) -> u64 {
+	u64::try_from(properties.duration().as_millis()).unwrap_or(u64::MAX)
+}
+
+/// An MP3's length from its first frames, where an encoder that varies the bitrate writes how many frames follow. Without that, the bitrate and the file's size give it, which is how `lofty` works it out from a whole file.
+fn mp3_duration_from_start<R: Read + Seek>(
+	archive: &mut ZipArchive<R>,
+	entry: &str,
+	password: Option<&str>,
+) -> Option<u64> {
+	const FRAMES: u64 = 64 * 1024;
+	const ID3_HEADER: u64 = 10;
+	/// More than the longest frame.
+	const FRAME_MS: u64 = 150;
+	let mut file = open_zip_entry(archive, entry, password).ok()?;
+	let size = file.size();
+	let mut start = Vec::new();
+	file.by_ref().take(ID3_HEADER).read_to_end(&mut start).ok()?;
+	let tag = match start.as_slice() {
+		// Seven bits in each byte.
+		[b'I', b'D', b'3', _, _, _, length @ ..] => {
+			ID3_HEADER + length.iter().fold(0, |length, byte| (length << 7) | u64::from(byte & 0x7F))
+		}
+		_ => 0,
+	};
+	file.take(tag + FRAMES).read_to_end(&mut start).ok()?;
+	let read = u64::try_from(start.len()).ok()?;
+	let properties = properties_of(Cursor::new(start))?;
+	let found = duration_ms(&properties);
+	if read >= size {
+		return Some(found);
+	}
+	let bitrate = u64::from(properties.audio_bitrate().filter(|bitrate| *bitrate > 0)?);
+	// Kilobits per second, so this is in milliseconds.
+	let at_bitrate = |bytes: u64| bytes * 8 / bitrate;
+	// No longer than what was read means that it was worked out from that alone. The last frame, cut short by the end of it, counts in full.
+	Some(if found > at_bitrate(read) + FRAME_MS { found } else { at_bitrate(size.saturating_sub(tag)) })
 }
 
 /// Marked `audio_only` because there is no text spine for a reading unit to step through, so read-aloud UIs navigate it by elapsed time instead.
@@ -78,9 +134,8 @@ pub(super) fn build_plain_audio_zip_document<R: Read + Seek>(
 	password: Option<&str>,
 ) -> Option<Document> {
 	const PLACEHOLDER_CLIP_DURATION_MS: u64 = 24 * 60 * 60 * 1000;
-	// zip 9 hands back a Result per name; one that will not decode cannot be an audio file we want, so drop it rather than fail the file.
 	let mut entries: Vec<String> =
-		archive.file_names().flatten().filter(|name| is_plain_audio_entry(name)).map(String::from).collect();
+		entry_names(archive).filter(|name| is_plain_audio_entry(name)).map(String::from).collect();
 	if entries.is_empty() {
 		return None;
 	}

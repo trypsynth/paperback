@@ -15,7 +15,10 @@ use crate::{
 		},
 	},
 	t,
-	util::{text::collapse_whitespace, zip::read_zip_entry_bytes},
+	util::{
+		text::collapse_whitespace,
+		zip::{entry_names, read_zip_entry_bytes},
+	},
 };
 
 type Metadata = (String, String);
@@ -28,8 +31,7 @@ fn read_fb2_bytes(path: &str) -> Result<Vec<u8>> {
 	}
 	let mut archive =
 		ZipArchive::new(Cursor::new(bytes)).with_context(|| format!("Failed to read ZIP archive '{path}'"))?;
-	let Some(name) =
-		archive.file_names().flatten().find(|name| name.to_ascii_lowercase().ends_with(".fb2")).map(String::from)
+	let Some(name) = entry_names(&archive).find(|name| name.to_ascii_lowercase().ends_with(".fb2")).map(String::from)
 	else {
 		// TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 		anyhow::bail!(t("No readable content found in the ZIP archive"));
