@@ -139,6 +139,17 @@ fn an_image_on_its_own_line_is_an_image_with_its_description() {
 }
 
 #[test]
+fn an_image_unit_gives_its_picture_unless_it_is_on_the_web() {
+	let layout = html(
+		"<p><img src=\"data:image/png;base64,iVBORw0KGgo=\" alt=\"A cat\"></p><p>Words</p><p><img src=\"https://example.com/a.png\" alt=\"Far\"></p>",
+	);
+	assert_eq!(layout.picture(0), b"\x89PNG\r\n\x1a\n");
+	assert!(layout.picture(1).is_empty());
+	assert!(layout.picture(2).is_empty());
+	assert!(layout.picture(99).is_empty());
+}
+
+#[test]
 fn links_sit_where_their_text_is_in_the_unit() {
 	let layout =
 		html("<p>Go <a href=\"#end\">there</a> or <a href=\"https://example.com\">out</a>.</p><p id=\"end\">End</p>");
