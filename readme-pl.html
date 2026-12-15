@@ -71,6 +71,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#dodatkowe-klawisze-w-widoku-dokumentu">Dodatkowe klawisze w widoku dokumentu</a></li>
 </ul>
 </li>
+<li><a href="#aktualizacje">Aktualizacje</a></li>
 <li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-i-android">iOS i Android</a><ul>
 <li><a href="#otwieranie-dokumentów">Otwieranie dokumentów</a></li>
@@ -132,20 +133,22 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="wprowadzenie">Wprowadzenie</h2>
-<p>Paperback to lekki, szybki i dostępny czytnik e-booków, dokumentów i audiobooków dla wszystkich: od osób czytających okazjonalnie po zaawansowanych użytkowników. Został zaprojektowany z myślą o dostępności dla czytników ekranu, dużej szybkości działania i wygodzie bez zbędnych dodatków.</p>
+<p>Paperback to czytnik e-booków, dokumentów i audiobooków. Książki EPUB, pliki PDF, dokumenty Worda i inne pliki można otwierać jednocześnie na osobnych kartach. Do poruszania się po nich, wyszukiwania i dodawania zakładek służą te same polecenia. Paperback może też czytać dokumenty na głos.</p>
+<p>Z Paperbacka można w pełni korzystać za pomocą czytnika ekranu. Program nie jest jednak przeznaczony wyłącznie dla osób niewidomych: można dostosować krój i rozmiar pisma, kolory oraz odstępy do własnych potrzeb.</p>
 <h2 id="wymagania-systemowe">Wymagania systemowe</h2>
-<p>Paperback działa w systemach Windows 10/11, we wszystkich nowoczesnych wersjach macOS na procesorach ARM, w Linuksie, w iOS 17 i nowszych oraz w Androidzie 7 i nowszych. Aplikacje na iOS i Androida są dostępne w App Store i Google Play.</p>
+<p>Paperback działa w systemie Windows 10 lub nowszym, w macOS 15 lub nowszym (na komputerach z procesorami Intel i Apple Silicon) oraz w większości dystrybucji Linuksa. Na iPhonie i iPadzie wymaga wersji 17 lub nowszej systemu iOS lub iPadOS, a na urządzeniach z Androidem wersji 7 lub nowszej. Aplikacje mobilne są dostępne w App Store i Google Play.</p>
 <h2 id="funkcje">Funkcje</h2>
 <ul>
-<li>Całkowicie samodzielna aplikacja, która nie wymaga instalowania dodatkowego oprogramowania na komputerze, aby zacząć czytać.</li>
-<li>Bardzo szybkie działanie, nawet na starszym sprzęcie.</li>
-<li>Prosty interfejs z kartami, który pozwala otworzyć obok siebie tyle dokumentów, ile chcesz.</li>
+<li>Nie trzeba instalować dodatkowego oprogramowania, żeby zacząć czytać.</li>
+<li>Nawet na starszym komputerze duże książki otwierają się w mgnieniu oka.</li>
+<li>Można otworzyć dowolną liczbę dokumentów na osobnych kartach.</li>
 <li>Zapisuje dokładną pozycję czytania w każdym otwieranym dokumencie.</li>
 <li>Opcjonalnie zapamiętuje dokumenty otwarte przy zamknięciu programu i przywraca je przy następnym uruchomieniu.</li>
 <li>Zawiera funkcje nawigacji podobne do tych znanych z trybu przeglądania stron internetowych w wielu czytnikach ekranu, aby szybko i łatwo poruszać się po dokumentach.</li>
 <li>Zawiera rozbudowany dialog Znajdź, między innymi z historią i obsługą wyrażeń regularnych.</li>
 <li>Może działać w pełni przenośnie albo zostać zainstalowany z automatycznym skojarzeniem typów plików.</li>
-<li>Obsługuje ogromną liczbę popularnych formatów plików.</li>
+<li>Otwiera ponad dwadzieścia formatów wymienionych w rozdziale „Aktualnie obsługiwane typy plików”.</li>
+<li>Czyta dokumenty na głos wybranym głosem i w wybranym tempie.</li>
 <li>Odtwarza audiobooki z regulacją szybkości i zakładkami zapamiętującymi dokładną pozycję w nagraniu.</li>
 <li>Odczytuje zeskanowane strony PDF za pomocą OCR wbudowanego w Windows i macOS albo programu Tesseract w systemie Linux.</li>
 <li>Pozwala dodawać zakładki i notatki, aby zaznaczać miejsca i do nich wracać.</li>
@@ -169,6 +172,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Książki brajlowskie BARD z National Library Service, których wszystkie tomy są odczytywane jako jedna książka, przekształcane z brajla na tekst z użyciem kodu brajlowskiego wskazanego w pakiecie (archiwum <code>.zip</code> pobrane z BARD lub plik <code>.bopf</code> po jego rozpakowaniu)</li>
 <li>Pliki BRF (Braille Ready Files) i książki PEF (Portable Embosser Format), przekształcane z brajla na zwykły tekst przy użyciu wybranej tablicy brajlowskiej (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (<code>.bes</code>, <code>.bet</code>). Translator japońskiego brajla <a href="https://github.com/ji6czd/momo">MOMO</a> przekształca je na zapis w kanie. Znaków kanji nie da się odtworzyć, bo zapis brajlowski zachowuje tylko ich wymowę. Wiersze oznaczone przez osobę przygotowującą zapis brajlowski jako nagłówki są też nagłówkami w Paperbacku i tworzą spis treści.</li>
 <li>Archiwa komiksów (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Pliki pomocy CHM (<code>.chm</code>)</li>
 <li>Książki DAISY (<code>.opf</code>, <code>.zip</code>)</li>
@@ -227,6 +231,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="zapisywanie-skanu">Zapisywanie skanu</h3>
 <p>Paperback przechowuje skan w toku w podfolderze <code>scans</code> folderu ustawień. Aby go zachować, wybierz <strong>Plik &gt; Zapisz skan jako…</strong> i wskaż miejsce zapisu. Paperback zapisuje obrazy stron w archiwum komiksów (<code>.cbz</code>), które można otworzyć w nim samym lub w innych czytnikach komiksów. W archiwum obok obrazów jest też rozpoznany tekst, dlatego przy ponownym otwarciu skanu w Paperbacku, również na innym komputerze, OCR nie musi go rozpoznawać od nowa. Inne czytniki komiksów po prostu pomijają ten tekst. Po zapisaniu w Paperbacku otwarta jest zapisana kopia.</p>
+<p>Aby wysłać lub wydrukować skan, wybierz inny typ pliku w oknie <strong>Zapisz skan jako</strong>:</p>
+<ul>
+<li><strong>Obrazy JPEG (*.jpg)</strong>: każda strona trafia do osobnego pliku. Przy jednej stronie plik otrzymuje podaną nazwę, a przy kilku do nazwy każdego pliku dopisywany jest numer strony, na przykład <code>Paragon 1.jpg</code> i <code>Paragon 2.jpg</code>.</li>
+<li><strong>Dokumenty PDF (*.pdf)</strong>: wszystkie strony trafiają do jednego pliku i zachowują swoje wymiary na papierze.</li>
+</ul>
+<p>JPEG i PDF zawierają tylko obrazy stron, bez rozpoznanego tekstu. Po takim zapisie skan pozostaje otwarty i nadal jest traktowany jako niezapisany. Jeśli wybierzesz JPEG lub PDF w odpowiedzi na pytanie o zapis przed zamknięciem niezapisanego skanu, Paperback zamknie i usunie skan roboczy po pomyślnym zapisaniu plików.</p>
 <p>Gdy zamykasz niezapisany skan, Paperback pyta, czy zapisać go przed zamknięciem. Jeśli wybierzesz <strong>Nie zapisuj</strong>, skan zostanie usunięty.</p>
 <p>Paperback nie usuwa skanów bez Twojej decyzji. Jeśli przy zamknięciu programu skan był otwarty i włączono ponowne otwieranie dokumentów, Paperback spróbuje otworzyć go przy następnym uruchomieniu. Jeśli skan nie zostanie przywrócony, program poda liczbę znalezionych niezapisanych skanów z poprzedniej sesji. Możesz wybrać <strong>Otwórz</strong>, <strong>Usuń…</strong> (Paperback poprosi o potwierdzenie) lub <strong>Zachowaj na później</strong>, aby pytanie pojawiło się przy następnym uruchomieniu. Jeśli Paperback zamknął się niespodziewanie podczas dodawania strony, przy następnym uruchomieniu naprawi skan, zachowa wszystkie strony zapisane w całości i poinformuje o odzyskaniu.</p>
 <p>Aby zapisać tylko tekst, z podmenu <strong>Plik &gt; Eksport</strong> wybierz <strong>Eksportuj do zwykłego tekstu…</strong> lub <strong>Eksportuj do Markdown…</strong>. Aby ponownie rozpoznać tekst na stronie, wybierz <strong>Rozpoznaj bieżącą stronę</strong> (<code>Ctrl+Shift+R</code>).</p>
@@ -361,6 +371,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> na obrazie, który nie jest odnośnikiem: pokaż tekst rozpoznany na obrazie w osobnym widoku. Widok zamkniesz klawiszem <code>Escape</code>. Ani obraz, ani tekst dokumentu się nie zmieniają.</li>
 <li><code>Shift+F10</code> albo klawisz menu aplikacji w tekście dokumentu: otwórz menu kontekstowe. Na obrazie w dokumencie PDF, EPUB, HTML, Markdown, CHM, FB2 lub w komiksie menu pozwala także zapisać obraz do pliku, a w systemach Windows i macOS odczytać tekst z obrazu. W ten sposób odczytasz tekst z obrazu, który jest jednocześnie odnośnikiem.</li>
 </ul>
+<h2 id="aktualizacje">Aktualizacje</h2>
+<p>Paperback sprawdza aktualizacje przy uruchomieniu, chyba że wyłączysz opcję <strong>Sprawdzaj aktualizacje przy uruchomieniu</strong> na karcie <strong>Ogólne</strong> w oknie <strong>Ustawienia</strong>. Gdy odmówisz zainstalowania aktualizacji, domyślnie program zapyta o nią ponownie przy pierwszym uruchomieniu po upływie 12 godzin. Na tej samej karcie, na liście <strong>Po odrzuceniu aktualizacji zapytaj ponownie:</strong>, możesz wybrać <strong>Po 1 godzinie</strong>, <strong>Po 1 dniu</strong> lub <strong>Przy następnym uruchomieniu Paperbacka</strong>. Polecenie <strong>Sprawdź aktualizacje</strong> w menu <strong>Pomoc</strong> sprawdza dostępność aktualizacji od razu, niezależnie od tego ustawienia.</p>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>Scribe for Documents to usługa internetowa firmy Pneuma Solutions, która zwiększa dostępność dokumentów: rozpoznaje tekst na zeskanowanych stronach i opisuje obrazy. W systemach Windows i macOS Paperback może wysłać dokument do Scribe i otworzyć wynik konwersji do czytania. Potrzebujesz konta w Scribe. Każda strona konwertowanego dokumentu wykorzystuje jedną stronę z limitu na koncie.</p>
 <ul>
