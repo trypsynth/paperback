@@ -6,6 +6,8 @@ use paperback_core::{
 };
 use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
+#[cfg(target_os = "macos")]
+use super::link_format_macos::apply_link_marks;
 #[cfg(not(target_os = "windows"))]
 use super::readability::apply_paragraph_look_to_range;
 #[cfg(target_os = "windows")]
@@ -90,7 +92,7 @@ pub(super) fn append_slice_to_ctrl(
 	if appended {
 		pictures::show(text_ctrl, session, slice, window, true);
 	}
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	if appended {
 		mark_links(text_ctrl, slice, window);
 	}
@@ -145,7 +147,7 @@ fn rtf_base(text_ctrl: ReaderCtrl, look: ParagraphLook) -> Option<RtfBase> {
 	Some(RtfBase { face_name: font.get_face_name(), point_size: font.get_point_size(), look: look.rtf() })
 }
 
-#[cfg(target_os = "windows")]
+#[cfg(any(target_os = "windows", target_os = "macos"))]
 fn mark_links(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {
 	let started = Instant::now();
 	apply_link_marks(text_ctrl, |offset: DocPos| window.to_local(slice.start + offset.from_start()), &slice.markers);
@@ -177,7 +179,7 @@ fn fill_text_ctrl_with_formatting(
 	look: ParagraphLook,
 ) {
 	fill_formatted(text_ctrl, slice, window, look);
-	#[cfg(target_os = "windows")]
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
 	mark_links(text_ctrl, slice, window);
 }
 
