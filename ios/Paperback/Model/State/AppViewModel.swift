@@ -5,7 +5,10 @@ import UIKit
 @MainActor
 @Observable
 final class AppViewModel {
-	var tabs: [DocumentTab] = []
+	var tabs: [DocumentTab] = [] {
+		// Recent Documents says which are open, and tabs come and go without the list being read again, at launch above all.
+		didSet { markOpenRecents() }
+	}
 	// TTS stops on a tab switch because a paused buffer stays scheduled on the audio node and would bleed into the next book.
 	var activeTabId: UUID? = nil {
 		didSet {
@@ -199,7 +202,7 @@ final class AppViewModel {
 	/// False when the document couldn't be opened, including when it asks for a password.
 	@discardableResult
 	func openDocument(url: URL, password: String? = nil, track: Bool = true) -> Bool {
-		if let existing = tabs.first(where: { $0.url == url }) {
+		if let existing = tabs.first(where: { Self.comparablePath($0.url) == Self.comparablePath(url) }) {
 			activeTabId = existing.id
 			return true
 		}
@@ -358,7 +361,8 @@ final class AppViewModel {
 					if activePath == request.path { activePath = path }
 				}
 				switch result {
-				case .success(let session) where !tabs.contains(where: { $0.url == request.url }):
+				case .success(let session)
+				where !tabs.contains(where: { Self.comparablePath($0.url) == Self.comparablePath(request.url) }):
 					restored.append(addTab(url: request.url, session: session, scopeStarted: request.scopeStarted))
 					// Refreshed in case it went stale.
 					saveBookmark(for: request.url, path: path)
@@ -501,19 +505,33 @@ final class AppViewModel {
 
 	private func loadRecentsFromConfig() {
 		let paths = configManager.getRecentDocuments()
-		let openPaths = Set(tabs.map { $0.url.path(percentEncoded: false) })
-		recentDocuments = paths.map { path in
+		// One file can be in the list under two spellings of its path, from before they were compared alike; the most recent stands for both.
+		var seen = Set<String>()
+		recentDocuments = paths.compactMap { path in
 			// Files picked from outside the app's container aren't readable by bare path once the picker's grant ends, so the bookmark is needed.
 			let resolved = resolvedURL(forPath: path)
 			let url = resolved ?? URL(fileURLWithPath: path)
 			let title = url.deletingPathExtension().lastPathComponent
-			return RecentDocument(
-				title: title,
-				url: url,
-				isMissing: resolved == nil,
-				isOpen: openPaths.contains(path)
-			)
+			guard seen.insert(Self.comparablePath(url)).inserted else { return nil }
+			return RecentDocument(title: title, url: url, isMissing: resolved == nil)
 		}
+		markOpenRecents()
+	}
+
+	private func markOpenRecents() {
+		let open = Set(tabs.map { Self.comparablePath($0.url) })
+		for index in recentDocuments.indices {
+			let isOpen = open.contains(Self.comparablePath(recentDocuments[index].url))
+			if recentDocuments[index].isOpen != isOpen { recentDocuments[index].isOpen = isOpen }
+		}
+	}
+
+	/// One file can be named with or without /private in front, or with a bookmark's spelling of the path, so they are compared resolved.
+	nonisolated static func comparablePath(_ url: URL) -> String {
+		var path = url.standardizedFileURL.resolvingSymlinksInPath().path(percentEncoded: false)
+		// A folder that exists comes back with a slash on the end.
+		while path.count > 1, path.hasSuffix("/") { path.removeLast() }
+		return path
 	}
 
 	func addRecentDocument(url: URL, title: String) {
@@ -537,14 +555,19 @@ final class AppViewModel {
 
 	/// An open tab of it is closed first, as on Windows, so it isn't left open or brought back at the next launch, and closing it can't write back the position just removed.
 	func removeRecentDocument(url: URL) {
-		let path = url.path(percentEncoded: false)
-		for tab in tabs where tab.url.path(percentEncoded: false) == path {
+		let file = Self.comparablePath(url)
+		for tab in tabs where Self.comparablePath(tab.url) == file {
 			closeTab(tab)
 		}
-		configManager.removeDocumentHistory(path: path)
+		// Every spelling of the file's path the list holds, as the list shows them as one.
+		let paths = Set(
+			configManager.getRecentDocuments().filter { Self.comparablePath(URL(fileURLWithPath: $0)) == file })
+		for path in paths.union([url.path(percentEncoded: false)]) {
+			configManager.removeDocumentHistory(path: path)
+			UserDefaults.standard.removeObject(forKey: bookmarkKey(path))
+		}
 		configManager.flush()
-		UserDefaults.standard.removeObject(forKey: bookmarkKey(path))
-		recentDocuments.removeAll { $0.url == url }
+		recentDocuments.removeAll { Self.comparablePath($0.url) == file }
 	}
 
 	private func resolvedURL(forPath path: String) -> URL? {
