@@ -34,11 +34,6 @@ struct DocumentMenu: View {
 					Button(t("Speech for This Book")) { viewModel.navigation.showBookSpeech = true }
 				}
 			}
-			.accessibilityActions {
-				if !viewModel.reading.isAudioOnly {
-					Button(toggleModeTitle) { viewModel.reading.toggleTextMode() }
-				}
-			}
 	}
 
 	/// A recording reads itself, so voice settings mean nothing to it.
@@ -53,11 +48,6 @@ struct DocumentMenu: View {
 			.accessibilityRemoveTraits(.isButton)
 			.accessibilityAction(named: t("Settings")) { viewModel.navigation.showSettings = true }
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
-	}
-
-	// TRANSLATORS: VoiceOver action switching between listening to the book and reading its text; names the one it switches to, as the Listen and Read switch on the screen does
-	private var toggleModeTitle: String {
-		viewModel.reading.isTextMode ? t("Switch to Listening") : t("Switch to Reading")
 	}
 
 	private var fullMenuButton: some View {
