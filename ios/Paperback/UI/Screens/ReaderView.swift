@@ -24,11 +24,15 @@ struct ReaderView: View {
 						.environment(viewModel)
 						.frame(maxWidth: 320)
 						.padding(.horizontal, 16)
-						.padding(.vertical, 8)
+						.padding(.top, viewModel.tabs.isEmpty ? 8 : 2)
+						.padding(.bottom, 10)
 						.frame(maxWidth: .infinity)
-						.background(.bar)
-						.overlay(alignment: .bottom) { Divider() }
 				}
+			}
+			// One band for the tabs and the switch, so the top of the screen reads as a single header rather than three bars.
+			.background(.bar)
+			.overlay(alignment: .bottom) {
+				if !viewModel.tabs.isEmpty { Divider() }
 			}
 		}
 		.navigationDestination(isPresented: $navigation.showToc) {
@@ -161,6 +165,12 @@ struct ReaderView: View {
 
 	@ToolbarContentBuilder
 	private var readerToolbar: some ToolbarContent {
+		// The active tab right under the bar already names the book, to the eye and to VoiceOver, so the title would only say it twice.
+		if !viewModel.tabs.isEmpty {
+			ToolbarItem(placement: .principal) {
+				Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+			}
+		}
 		ToolbarItemGroup(placement: .topBarTrailing) {
 			if viewModel.activeTab != nil {
 				BookmarkButton().environment(viewModel)

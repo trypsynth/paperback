@@ -162,7 +162,7 @@ final class BookView: UIScrollView {
 			guard let range = unit.range(of: link) else { continue }
 			text.addAttributes(
 				[
-					.foregroundColor: isHighContrast ? textColor : UIColor.link,
+					.foregroundColor: isHighContrast ? textColor : (UIColor(named: "AccentColor") ?? .link),
 					.underlineStyle: NSUnderlineStyle.single.rawValue,
 				], range: NSRange(range, in: unit.text))
 		}

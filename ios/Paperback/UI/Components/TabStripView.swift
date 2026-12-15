@@ -24,8 +24,6 @@ struct TabStripView: View {
 			}
 		}
 		.frame(height: 44)
-		.background(.bar)
-		.overlay(alignment: .bottom) { Divider() }
 	}
 }
 

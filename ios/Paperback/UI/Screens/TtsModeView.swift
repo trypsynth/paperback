@@ -63,12 +63,13 @@ struct TtsModeView: View {
 					.frame(maxWidth: .infinity)
 			} else {
 				Text(viewModel.reading.currentSegmentText)
-					.readabilityStyle(viewModel)
+					// Larger than in Read, since one passage has the screen to itself.
+					.readabilityStyle(viewModel, emphasis: 1.3)
 			}
 		}
 		.padding(20)
 		.readingBackground(viewModel)
-		.background(Color(.secondarySystemBackground))
+		.background(Color("PassageCard"))
 		.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 	}
 

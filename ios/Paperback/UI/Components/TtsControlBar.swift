@@ -89,7 +89,8 @@ struct TtsControlBar: View {
 			} label: {
 				Image(systemName: viewModel.reading.isPlayingNow ? "pause.fill" : "play.fill")
 					.font(.title2)
-					.foregroundStyle(.white)
+					// White can't be read on the dark appearance's light accent.
+					.foregroundStyle(Color("OnAccent"))
 					.frame(width: 56, height: 56)
 					.background(Circle().fill(.tint))
 			}

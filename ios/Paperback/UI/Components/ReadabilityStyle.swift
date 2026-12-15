@@ -3,6 +3,8 @@ import SwiftUI
 /// Size multiplies Dynamic Type rather than fixing a point size, so text already enlarged system-wide scales further here.
 struct ReadabilityStyle: ViewModifier {
 	let scalePercent: Int
+	/// Over the reader's own size, for a passage that has the screen to itself.
+	var emphasis: CGFloat = 1
 	let lineSpacingChoice: Int
 	let paragraphSpacingChoice: Int
 	let alignmentChoice: Int
@@ -14,7 +16,7 @@ struct ReadabilityStyle: ViewModifier {
 
 	@ScaledMetric(relativeTo: .body) private var baseSize: CGFloat = 17
 
-	private var fontSize: CGFloat { baseSize * CGFloat(scalePercent) / 100 }
+	private var fontSize: CGFloat { baseSize * CGFloat(scalePercent) / 100 * emphasis }
 
 	private var lineSpacing: CGFloat {
 		switch lineSpacingChoice {
@@ -82,10 +84,11 @@ struct ReadingBackground: ViewModifier {
 }
 
 extension View {
-	func readabilityStyle(_ viewModel: AppViewModel) -> some View {
+	func readabilityStyle(_ viewModel: AppViewModel, emphasis: CGFloat = 1) -> some View {
 		modifier(
 			ReadabilityStyle(
 				scalePercent: viewModel.textScalePercent,
+				emphasis: emphasis,
 				lineSpacingChoice: viewModel.lineSpacingChoice,
 				paragraphSpacingChoice: viewModel.paragraphSpacingChoice,
 				alignmentChoice: viewModel.textAlignmentChoice,
