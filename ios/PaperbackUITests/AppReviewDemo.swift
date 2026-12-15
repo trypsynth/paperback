@@ -1,6 +1,7 @@
 import XCTest
 
 // Walks the typical flow App Review asked to see recorded on a physical device. It expects the books from ios/Scripts/capture-screenshots.sh in the app's Documents folder, and pauses between steps so the recording can be followed.
+@MainActor
 final class AppReviewDemo: XCTestCase {
 	private let app = XCUIApplication()
 

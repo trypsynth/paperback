@@ -299,6 +299,7 @@ The iOS and Android apps use the same reading engine as the desktop, so they ope
 ### Opening documents
 
 * Use the Open Book button, or open a document from the Files app or another app and choose Paperback.
+* On iOS, with no document open, Try a Sample Book opens the illustrated *Alice's Adventures in Wonderland* that comes with the app. It's saved in Paperback's folder in the Files app, so you can delete it there.
 * On Android, you can turn on the in-app file browser in Settings instead. It needs the All Files Access permission, and opens large files straight away instead of copying them first.
 * Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, the long press, and the button's screen reader actions, also open Recent Documents.
 

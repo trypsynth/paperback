@@ -375,6 +375,21 @@ final class AppViewModel {
 		}
 	}
 
+	/// The illustrated Alice that comes with the app, copied out to Documents first so it is the reader's own book, which keeps its place across updates and shows in Files.
+	func openSampleBook() {
+		let name = "Alice's Adventures in Wonderland.epub"
+		let copy = URL.documentsDirectory.appending(path: name)
+		if !FileManager.default.fileExists(atPath: copy.path(percentEncoded: false)) {
+			guard let bundled = Bundle.main.url(forResource: name, withExtension: nil),
+				(try? FileManager.default.copyItem(at: bundled, to: copy)) != nil
+			else {
+				debugMessage = t("Failed to load document.")
+				return
+			}
+		}
+		openDocument(url: copy)
+	}
+
 	func openHelpDocument() {
 		let preferred = Bundle.main.preferredLocalizations.first ?? "en"
 		let lang = preferred.split(separator: "-").first.map(String.init) ?? preferred

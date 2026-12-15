@@ -313,6 +313,8 @@ final class BookView: UIScrollView {
 			if usedPictures == pictureViews.count {
 				let view = UIImageView()
 				view.contentMode = .scaleAspectFit
+				view.layer.cornerRadius = 4
+				view.clipsToBounds = true
 				view.isAccessibilityElement = false
 				// Smart Invert would turn a photo into its negative.
 				view.accessibilityIgnoresInvertColors = true
@@ -347,6 +349,9 @@ final class BookView: UIScrollView {
 			} else if let picture = model.picture(index) {
 				let view = nextPictureView()
 				view.image = picture
+				// Line art is often black ink on nothing, which a dark page would swallow, so it gets a sheet of light paper.
+				let onDark = traitCollection.userInterfaceStyle == .dark && picture.hasTransparency
+				view.backgroundColor = onDark ? UIColor(red: 0.984, green: 0.973, blue: 0.953, alpha: 1) : nil
 				let size = pictureSize(picture, width: frame.width)
 				view.frame = CGRect(
 					x: frame.midX - size.width / 2, y: frame.minY, width: size.width, height: size.height)
@@ -690,6 +695,16 @@ final class BookView: UIScrollView {
 				let element = element(forLink: found.link, inUnit: found.unit)
 			else { return nil }
 			return UIAccessibilityCustomRotorItemResult(targetElement: element, targetRange: nil)
+		}
+	}
+}
+
+extension UIImage {
+	fileprivate var hasTransparency: Bool {
+		guard let alpha = cgImage?.alphaInfo else { return false }
+		switch alpha {
+		case .none, .noneSkipFirst, .noneSkipLast: return false
+		default: return true
 		}
 	}
 }
