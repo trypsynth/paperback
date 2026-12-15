@@ -300,7 +300,7 @@ The iOS and Android apps use the same reading engine as the desktop, so they ope
 
 * Use the Open Book button, or open a document from the Files app or another app and choose Paperback.
 * On Android, you can turn on the in-app file browser in Settings instead. It needs the All Files Access permission, and opens large files straight away instead of copying them first.
-* Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, the long press, and the button's screen reader actions, also open Recent Documents and Close All.
+* Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, the long press, and the button's screen reader actions, also open Recent Documents.
 
 ### Reading and listening
 
@@ -345,7 +345,7 @@ The More Options menu is where everything else lives. Some items work a little d
 * **Find:** type what to look for, or pick an earlier search from Search History, and choose whether to match case, match whole words only, or use a regular expression. Find Previous and Find Next jump to a match and say where it landed, and Find stays open so you can keep going. In read aloud mode, Find also shows up as a navigation unit on the reading bar, so you can step through the matches from there too. **Stop reading after search matches** in Settings under Text to Speech is on by default and stops after reading the paragraph containing a match. Turn it off to keep reading from the match while the reading bar's previous and next controls still navigate by Find.
 * **Go To:** jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.
 * **Recent Documents** (on iOS, on the Open Book button's long press)**:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
-* **Close All** (on iOS, on the Open Book button's long press)**:** closes every open document.
+* **Close All** (on iOS, a long press or screen reader action on any tab, with more than one open)**:** closes every open document.
 * **Word Count (Android):** the number of words in the document. On iOS, Document Info has it.
 * **Document Info:** the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.
 * **Export:** saves the document as plain text, HTML, or Markdown.

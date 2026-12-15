@@ -33,6 +33,9 @@ private struct TabChip: View {
 
 	private var isActive: Bool { tab.id == viewModel.activeTabId }
 
+	// TRANSLATORS: Menu item / accessibility action closing every open document
+	private var closeAllTitle: String { t("Close All") }
+
 	var body: some View {
 		ZStack(alignment: .trailing) {
 			Button {
@@ -51,6 +54,25 @@ private struct TabChip: View {
 			.accessibilityLabel(tab.title)
 			.accessibilityAddTraits(isActive ? .isSelected : [])
 			.accessibilityAction(named: t("Close")) { viewModel.closeTab(tab) }
+			.accessibilityActions {
+				if viewModel.tabs.count > 1 {
+					Button(closeAllTitle) { viewModel.closeAllTabs() }
+				}
+			}
+			.contextMenu {
+				Button {
+					viewModel.closeTab(tab)
+				} label: {
+					Label(t("Close"), systemImage: "xmark")
+				}
+				if viewModel.tabs.count > 1 {
+					Button(role: .destructive) {
+						viewModel.closeAllTabs()
+					} label: {
+						Label(closeAllTitle, systemImage: "xmark.circle")
+					}
+				}
+			}
 
 			Button {
 				viewModel.closeTab(tab)

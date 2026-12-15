@@ -17,7 +17,6 @@ struct DocumentDataTransferMenu: ViewModifier {
 			withPickersAndFeedback(content)
 				.accessibilityAction(named: t("Open from URL...")) { viewModel.navigation.showOpenFromURL = true }
 				.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
-				.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 				.accessibilityAction(named: t("Import Document Data")) { showImportPicker = true }
 				.accessibilityAction(named: t("Export Document Data")) { beginExport() }
 		} else {
@@ -42,13 +41,6 @@ struct DocumentDataTransferMenu: ViewModifier {
 						// TRANSLATORS: Menu item to open the list of recently opened documents
 						Label(t("Recent Documents"), systemImage: "clock")
 					}
-					Button {
-						viewModel.closeAllTabs()
-					} label: {
-						// TRANSLATORS: Menu item / accessibility action closing every open document
-						Label(t("Close All"), systemImage: "xmark.circle")
-					}
-					.disabled(viewModel.activeTab == nil)
 				}
 				// TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 				Section(t("Document Data")) {

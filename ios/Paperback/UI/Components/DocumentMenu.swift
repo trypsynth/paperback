@@ -28,7 +28,6 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Find")) { viewModel.navigation.showFind = true }
 			.accessibilityAction(named: t("Elements")) { viewModel.navigation.showElements = true }
 			.accessibilityAction(named: t("Table of Contents")) { viewModel.navigation.showToc = true }
-			.accessibilityAction(named: t("Bookmarks")) { viewModel.navigation.showBookmarks = true }
 			.accessibilityActions {
 				if speaksWithTts {
 					Button(t("Speech for This Book")) { viewModel.navigation.showBookSpeech = true }
