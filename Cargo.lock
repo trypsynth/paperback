@@ -3387,8 +3387,9 @@ dependencies = [
 
 [[package]]
 name = "pagescan"
-version = "0.1.1"
-source = "git+https://github.com/PneumaSolutions/pagescan?branch=document-cameras#480fd89d8a6046d42bb3657133bab8e3a227c1b6"
+version = "0.1.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6e5b6b07c3a01b6d5d668b891739aaa7739d932c4d610d7b791e275a7a26c198"
 dependencies = [
  "image",
  "libloading 0.9.1",
