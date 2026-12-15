@@ -32,7 +32,11 @@ struct Shown {
 thread_local! {
 	/// Keyed by the text view's address.
 	static SHOWN: RefCell<HashMap<usize, Shown>> = RefCell::new(HashMap::new());
+	/// Text views asked to be placed while a placement was going, keyed like `SHOWN`.
+	static PENDING: RefCell<Vec<usize>> = const { RefCell::new(Vec::new()) };
 }
+
+const MAX_REPLACEMENTS: usize = 4;
 
 fn key(text_view: &NSTextView) -> usize {
 	ptr::from_ref(text_view).addr()
@@ -98,54 +102,79 @@ fn image_view(bytes: &[u8], mtm: MainThreadMarker) -> Option<Retained<NSImageVie
 
 /// Places every picture whose paragraph is on the screen or within a screen of it, and hides the rest, which may have been left
 /// where their text used to be.
+///
+/// Asking the layout manager where the text is lays it out first, which can resize the text view and post its frame-change
+/// notification while a placement is still going: an audiobook whose only content is its cover does (#1459). That placement
+/// measured the screen before the text moved, so the nested call is queued and run once it finishes, not dropped.
 fn place(key: usize) {
 	let Some(mtm) = MainThreadMarker::new() else { return };
-	SHOWN.with_borrow_mut(|shown| {
-		let Some(entry) = shown.get_mut(&key) else { return };
-		let text_view = &entry.text_view;
-		let (Some(layout), Some(container)) =
-			(unsafe { text_view.layoutManager() }, unsafe { text_view.textContainer() })
-		else {
+	let started = SHOWN.with(|cell| {
+		let Ok(mut shown) = cell.try_borrow_mut() else { return false };
+		place_now(&mut shown, key, mtm);
+		true
+	});
+	if !started {
+		PENDING.with_borrow_mut(|pending| {
+			if !pending.contains(&key) {
+				pending.push(key);
+			}
+		});
+		return;
+	}
+	// Bounded, in case placing keeps resizing the view and asking to be placed again.
+	for _ in 0..MAX_REPLACEMENTS {
+		let Some(next) = PENDING.with_borrow_mut(|pending| (!pending.is_empty()).then(|| pending.remove(0))) else {
 			return;
 		};
-		let inset = text_view.textContainerInset();
-		let visible = text_view.visibleRect();
-		let near = NSRect::new(
-			NSPoint::new(0.0, (visible.origin.y - visible.size.height - inset.height).max(0.0)),
-			NSSize::new(visible.size.width.max(1.0), visible.size.height * 3.0),
-		);
-		let glyphs = layout.glyphRangeForBoundingRect_inTextContainer(near, &container);
-		let chars = unsafe { layout.characterRangeForGlyphRange_actualGlyphRange(glyphs, ptr::null_mut()) };
-		let width = text_view.bounds().size.width;
-		let available = 2.0f64.mul_add(-inset.width, width).max(1.0);
-		for picture in &mut entry.pictures {
-			let Ok(index) = usize::try_from(picture.placed.paragraph.get()) else { continue };
-			if index < chars.location || index >= chars.location + chars.length.max(1) {
-				if let Some(view) = &picture.view {
-					view.setHidden(true);
-				}
-				continue;
+		SHOWN.with_borrow_mut(|shown| place_now(shown, next, mtm));
+	}
+	PENDING.with_borrow_mut(Vec::clear);
+}
+
+fn place_now(shown: &mut HashMap<usize, Shown>, key: usize, mtm: MainThreadMarker) {
+	let Some(entry) = shown.get_mut(&key) else { return };
+	let text_view = &entry.text_view;
+	let (Some(layout), Some(container)) = (unsafe { text_view.layoutManager() }, unsafe { text_view.textContainer() })
+	else {
+		return;
+	};
+	let inset = text_view.textContainerInset();
+	let visible = text_view.visibleRect();
+	let near = NSRect::new(
+		NSPoint::new(0.0, (visible.origin.y - visible.size.height - inset.height).max(0.0)),
+		NSSize::new(visible.size.width.max(1.0), visible.size.height * 3.0),
+	);
+	let glyphs = layout.glyphRangeForBoundingRect_inTextContainer(near, &container);
+	let chars = unsafe { layout.characterRangeForGlyphRange_actualGlyphRange(glyphs, ptr::null_mut()) };
+	let width = text_view.bounds().size.width;
+	let available = 2.0f64.mul_add(-inset.width, width).max(1.0);
+	for picture in &mut entry.pictures {
+		let Ok(index) = usize::try_from(picture.placed.paragraph.get()) else { continue };
+		if index < chars.location || index >= chars.location + chars.length.max(1) {
+			if let Some(view) = &picture.view {
+				view.setHidden(true);
 			}
-			if picture.view.is_none() {
-				picture.view = image_view(&picture.placed.bytes, mtm);
-				if let Some(view) = &picture.view {
-					text_view.addSubview(view);
-				}
-			}
-			let Some(view) = &picture.view else { continue };
-			let glyph = layout.glyphIndexForCharacterAtIndex(index);
-			let line = unsafe { layout.lineFragmentRectForGlyphAtIndex_effectiveRange(glyph, ptr::null_mut()) };
-			let scale = (available / picture.placed.width).min(1.0);
-			let (w, h) = (picture.placed.width * scale, picture.placed.height * scale);
-			// The text view is flipped, so y grows downward, and a line's fragment starts with the space its paragraph holds above it.
-			let frame = NSRect::new(
-				NSPoint::new(((width - w) / 2.0).round(), (line.origin.y + inset.height + picture.placed.top).round()),
-				NSSize::new(w, h),
-			);
-			view.setFrame(frame);
-			view.setHidden(false);
+			continue;
 		}
-	});
+		if picture.view.is_none() {
+			picture.view = image_view(&picture.placed.bytes, mtm);
+			if let Some(view) = &picture.view {
+				text_view.addSubview(view);
+			}
+		}
+		let Some(view) = &picture.view else { continue };
+		let glyph = layout.glyphIndexForCharacterAtIndex(index);
+		let line = unsafe { layout.lineFragmentRectForGlyphAtIndex_effectiveRange(glyph, ptr::null_mut()) };
+		let scale = (available / picture.placed.width).min(1.0);
+		let (w, h) = (picture.placed.width * scale, picture.placed.height * scale);
+		// The text view is flipped, so y grows downward, and a line's fragment starts with the space its paragraph holds above it.
+		let frame = NSRect::new(
+			NSPoint::new(((width - w) / 2.0).round(), (line.origin.y + inset.height + picture.placed.top).round()),
+			NSSize::new(w, h),
+		);
+		view.setFrame(frame);
+		view.setHidden(false);
+	}
 }
 
 /// Lets go of a reading view's pictures before the view is destroyed.
