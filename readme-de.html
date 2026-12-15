@@ -71,6 +71,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#zusätzliche-tasten-in-der-dokumentansicht">Zusätzliche Tasten in der Dokumentansicht</a></li>
 </ul>
 </li>
+<li><a href="#updates">Updates</a></li>
 <li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-und-android">iOS und Android</a><ul>
 <li><a href="#öffnen-von-dokumenten">Öffnen von Dokumenten</a></li>
@@ -132,20 +133,22 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="einleitung">Einleitung</h2>
-<p>Paperback ist ein schlanker, schneller und zugänglicher Reader für E-Books, Dokumente und Hörbücher für alle – von gelegentlichen Lesern bis zu Powerusern. Er ist für Bildschirmleser-Zugänglichkeit, schnelle Geschwindigkeit und ein aufgeräumtes Erlebnis ohne Ballast konzipiert.</p>
+<p>Paperback ist ein Reader für E-Books, Dokumente und Hörbücher. EPUBs, PDFs, Word-Dateien und mehr werden nebeneinander in Tabs geöffnet, und du navigierst, durchsuchst und setzt Lesezeichen in allen mit denselben Befehlen. Außerdem kann Paperback jedes davon laut vorlesen.</p>
+<p>Paperback funktioniert vollständig mit Bildschirmlesern, richtet sich aber nicht nur an blinde Leser: Schriftart, Schriftgröße, Farben und Abstände lassen sich nach deinen Wünschen einstellen.</p>
 <h2 id="systemanforderungen">Systemanforderungen</h2>
-<p>Paperback läuft auf Windows 10/11, allen modernen Versionen von ARM macOS, Linux, iOS 17 und später sowie Android 7 und später. Die iOS- und Android-Apps sind im App Store und Google Play verfügbar.</p>
+<p>Paperback läuft unter Windows 10 und neuer, macOS 15 und neuer sowie auf den meisten Linux-Systemen. Auf iPhone und iPad wird iOS 17 oder neuer benötigt, unter Android Android 7 oder neuer. Die Apps für Smartphones sind im App Store und bei Google Play erhältlich.</p>
 <h2 id="funktionen">Funktionen</h2>
 <ul>
-<li>Vollständig eigenständig, es muss keine Software auf dem Computer installiert werden, um mit dem Lesen zu beginnen.</li>
-<li>Unglaublich schnell, auch auf alter Hardware.</li>
-<li>Einfache Registerkarten-Oberfläche, mit der beliebig viele Dokumente nebeneinander geöffnet werden können.</li>
+<li>Muss nichts weiter installiert werden, um mit dem Lesen zu beginnen.</li>
+<li>Große Bücher öffnen sich in einem Augenblick, auch auf einem alten Computer.</li>
+<li>Hält beliebig viele Dokumente in Registerkarten geöffnet.</li>
 <li>Speichert die genaue Leseposition in jedem Dokument.</li>
 <li>Merkt sich optional, welche Dokumente geöffnet waren, und stellt sie beim nächsten Start wieder her.</li>
 <li>Bietet Navigationsfunktionen ähnlich denen im Webbrowser-Modus vieler Bildschirmleser, um schnell und einfach durch Dokumente zu navigieren.</li>
 <li>Enthält einen robusten Suchdialog mit Funktionen wie Verlauf und Unterstützung für reguläre Ausdrücke.</li>
 <li>Kann vollständig portabel ausgeführt oder mit automatisch eingerichteten Dateizuordnungen installiert werden.</li>
-<li>Unterstützt eine große Vielfalt gängiger Dateiformate.</li>
+<li>Öffnet mehr als zwanzig Formate, aufgelistet unter „Aktuell unterstützte Dateitypen“.</li>
+<li>Liest jedes Dokument laut vor, mit der Stimme deiner Wahl, so schnell oder langsam, wie du möchtest.</li>
 <li>Spielt Hörbücher mit verstellbarer Geschwindigkeit ab, und Lesezeichen merken sich die genaue Zeit.</li>
 <li>Liest eingescannte PDF-Seiten mit der in Windows und macOS integrierten Texterkennung oder mit Tesseract unter Linux.</li>
 <li>Scannt Papierdokumente von einem Flachbettscanner oder Dokumenteneinzug, spricht dabei jeden Schritt laut an und liest sie mit Texterkennung.</li>
@@ -168,6 +171,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>BARD-Braille-Bücher aus der National Library Service, gelesen als ein Buch aller ihrer Bände, rückübersetzt mit dem im Paket benannten Braille-Code (die <code>.zip</code>-Datei, die BARD herunterlädt, oder deren <code>.bopf</code> nach dem Entpacken)</li>
 <li>Braille Ready Files und Portable Embosser Format-Bücher, rückübersetzt in Druck mit der von dir gewählten Braille-Tabelle (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Japanische Braille-Dateien von BES und den Editoren, die es schreiben, rückübersetzt in Kana mit dem japanischen Braille-Übersetzer von <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji können nicht zurückgewonnen werden, da beim Übertragen eines Textes in Braille nur seine Lesung erhalten bleibt. Zeilen, die der Übertragende als Überschriften markiert hat, sind auch in Paperback Überschriften und bilden das Inhaltsverzeichnis.</li>
 <li>Comic-Book-Archive (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM-Hilfedateien (<code>.chm</code>)</li>
 <li>DAISY-Bücher (<code>.opf</code>, <code>.zip</code>)</li>
@@ -226,6 +230,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="speichern-der-gescannten-inhalte">Speichern der gescannten Inhalte</h3>
 <p>Ein neuer Scan ist eine laufende Arbeit, die im Ordner <code>scans</code> in Paperbacks Einstellungsordner gespeichert ist, bis du ihn speicherst. Um ihn zu behalten, wähle Datei &gt; Scan speichern unter und wähle den Speicherort. Er wird als Comic-Book-Archiv (<code>.cbz</code>) der Seiten bilder gespeichert, das Paperback und andere Comic-Reader öffnen. Der von Paperback erkannte Text wird im Archiv neben jeder Seite gespeichert, sodass das erneute Öffnen, auch auf einem anderen Computer, die Texterkennung nicht erneut durchführt; andere Comic-Reader ignorieren ihn einfach. Nach dem Speichern ist die gespeicherte Kopie diejenige, die in Paperback offen ist.</p>
+<p>Um einen Scan zu versenden oder zu drucken, wähle in „Scan speichern unter“ einen anderen Dateityp:</p>
+<ul>
+<li>JPEG-Bilder (<code>.jpg</code>) speichert jede Seite als Bild. Eine einzelne Seite wird unter dem von dir angegebenen Namen gespeichert, bei mehreren folgt danach ihre Nummer, etwa <code>Receipt 1.jpg</code> und <code>Receipt 2.jpg</code>.</li>
+<li>PDF-Dokumente (<code>.pdf</code>) behält alle Seiten zusammen in einer Datei, jede in ihrer Größe auf Papier.</li>
+</ul>
+<p>Beide enthalten nur Bilder der Seiten, nicht den von Paperback erkannten Text, sodass der Scan geöffnet bleibt und weiterhin als ungespeichert gilt. Wenn du einen dieser Dateitypen speicherst, während du beim Schließen eines ungespeicherten Scans gefragt wirst, schließt Paperback den Scan und löscht ihn, sobald die Datei gespeichert ist.</p>
 <p>Wenn du einen Scan schließt, den du nicht gespeichert hast, fragt Paperback, ob er zuerst gespeichert werden soll. Wenn du Nicht speichern wählst, wird der Scan gelöscht.</p>
 <p>Paperback löscht nie einen Scan, den du nicht löschen wolltest. Ein Scan, der noch offen ist, wenn du das Programm beendest, kommt beim nächsten Mal zurück, wenn Paperback so eingestellt ist, deine Dokumente erneut zu öffnen. Andernfalls oder wenn er nicht erneut geöffnet wurde, teilt Paperback dir beim Start mit, wie viele ungespeicherte Scans von letztem Mal gefunden wurden, und bietet an, sie zu öffnen: wähle Öffnen, Löschen (das dich zur Bestätigung auffordert) oder Später speichern, um beim nächsten Mal erneut gefragt zu werden. Wenn Paperback unerwartet geschlossen wurde, während eine Seite hinzugefügt wurde, wird der Scan beim nächsten Start repariert: jede Seite, die vollständig war, wird behalten, und Paperback teilt dir das mit.</p>
 <p>Um nur den Text zu speichern, verwende Datei &gt; Als nur Text exportieren oder Als Markdown exportieren. Um eine Seite erneut zu lesen, verwende Aktuelle Seite erkennen (<code>Ctrl+Shift+R</code>).</p>
@@ -360,6 +370,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> auf einem Bild, das kein Link ist: Den in dem Bild erkannten Text in einer Ansicht anzeigen, die <code>Escape</code> schließt. Das Bild selbst bleibt unverändert, und der Text des Dokuments wird nicht verändert.</li>
 <li><code>Shift+F10</code> oder die Menü-/Anwendungstaste im Dokumenttext: Das Kontextmenü öffnen. Auf einem Bild in einem PDF, EPUB, HTML, Markdown, CHM, FB2 oder Comicbuch bietet es auch an, das Bild in einer Datei zu speichern, und unter Windows und macOS den Text darin zu lesen, womit du ein Bild lesen kannst, das auch ein Link ist.</li>
 </ul>
+<h2 id="updates">Updates</h2>
+<p>Paperback sucht beim Start nach Updates, es sei denn, das wird auf der Registerkarte „Allgemein“ der Einstellungen ausgeschaltet. Wird ein Update abgelehnt, wartet Paperback beim nächsten Start 12 Stunden, bevor erneut gefragt wird. Auf derselben Registerkarte lässt sich das auf 1 Stunde oder 1 Tag ändern, oder es wird erst beim übernächsten Start wieder gefragt. „Auf Updates prüfen“ im Menü „Hilfe“ prüft immer sofort.</p>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>Scribe for Documents ist der Online-Service von Pneuma Solutions zur Barrierefreiheit von Dokumenten: Er liest eingescannte Seiten und beschreibt Bilder. Auf Windows und macOS kann Paperback ihm ein Dokument senden und das Ergebnis lesen. Du brauchst ein Scribe-Konto, und eine Konvertierung verwendet eine deiner Scribe-Seiten pro Dokumentseite.</p>
 <ul>

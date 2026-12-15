@@ -71,6 +71,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#atalhos-adicionais-de-exibição-de-documento">Atalhos adicionais de exibição de documento</a></li>
 </ul>
 </li>
+<li><a href="#atualizações">Atualizações</a></li>
 <li><a href="#scribe-para-documentos">Scribe para Documentos</a></li>
 <li><a href="#ios-e-android">iOS e Android</a><ul>
 <li><a href="#abrindo-documentos">Abrindo documentos</a></li>
@@ -132,20 +133,22 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="introdução">Introdução</h2>
-<p>Paperback é um leitor leve, rápido e acessível para livros eletrônicos, documentos e audiolivros, para todos, desde leitores ocasionais até usuários avançados. É projetado para acessibilidade com leitores de tela, velocidades rápidas e uma experiência sem excesso de recursos.</p>
+<p>Paperback é um leitor de e-books, documentos e audiolivros. EPUBs, PDFs, arquivos do Word e outros formatos abrem lado a lado em abas, e você navega, pesquisa e adiciona marcadores em todos com os mesmos comandos. Ele também pode ler qualquer um deles em voz alta.</p>
+<p>O Paperback funciona totalmente com leitores de tela, mas não é só para leitores cegos: você pode escolher a fonte, o tamanho, as cores e o espaçamento que preferir.</p>
 <h2 id="requisitos-do-sistema">Requisitos do Sistema</h2>
-<p>Paperback funciona em Windows 10/11, todas as versões modernas do ARM macOS, Linux, iOS 17 e posterior, e Android 7 e posterior. Os aplicativos para iOS e Android estão disponíveis na App Store e no Google Play.</p>
+<p>O Paperback funciona no Windows 10 e posterior, no macOS 15 e posterior e na maioria dos sistemas Linux. No iPhone e no iPad, ele exige o iOS 17 ou posterior, e no Android, o Android 7 ou posterior. Os aplicativos para celular estão na App Store e no Google Play.</p>
 <h2 id="recursos">Recursos</h2>
 <ul>
-<li>Totalmente independente, não requer software instalado no seu computador para começar a ler.</li>
-<li>Incrivelmente rápido, mesmo em hardware antigo.</li>
-<li>Interface com abas simples, permitindo que você abra quantos documentos quiser lado a lado.</li>
+<li>Não precisa de nada mais instalado para começar a ler.</li>
+<li>Livros grandes abrem em instantes, mesmo em um computador antigo.</li>
+<li>Mantém abertos em abas quantos documentos você quiser.</li>
 <li>Salva sua posição exata de leitura em cada documento que você abre.</li>
 <li>Opcionalmente lembra quais documentos você tinha abertos quando fechou o programa e os restaura no próximo lançamento.</li>
 <li>Inclui funcionalidade de navegação semelhante à encontrada no modo de navegação da web de muitos leitores de tela para navegar rápida e facilmente pelos documentos.</li>
 <li>Inclui um robusto diálogo de busca, com recursos como histórico e suporte a expressões regulares.</li>
 <li>Pode ser executado totalmente de forma portátil ou instalado com associações de arquivo configuradas automaticamente.</li>
-<li>Suporta uma enorme variedade de formatos de arquivo comuns.</li>
+<li>Abre mais de vinte formatos, listados em Tipos de arquivo atualmente suportados.</li>
+<li>Lê qualquer documento em voz alta com a voz que você escolher, na velocidade que preferir, mais rápida ou mais lenta.</li>
 <li>Reproduz audiolivros, com velocidade ajustável e marcadores que lembram o tempo exato.</li>
 <li>Lê páginas de PDF digitalizadas com OCR integrado no Windows e macOS, ou com Tesseract no Linux.</li>
 <li>Digitaliza documentos em papel de um scanner de mesa plana ou alimentador automático, dizendo cada passo em voz alta, e os lê com OCR.</li>
@@ -168,6 +171,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Livros braille BARD da Biblioteca Nacional de Serviços, lidos como um livro de todos os seus volumes, traduzidos de volta com o código braille nomeado em seu pacote (o <code>.zip</code> que o BARD baixa, ou seu <code>.bopf</code> uma vez descompactado)</li>
 <li>Arquivos Pronto em Braille e livros em Formato Embossador Portátil, traduzidos de volta para impressão com a tabela braille que você escolher (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Arquivos braille japonês do BES e dos editores que o escrevem, traduzidos de volta para kana com o tradutor de braille japonês do <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Os kanji não podem ser recuperados, já que transcrever um texto em braille mantém apenas a sua leitura. As linhas que o transcritor marcou como títulos também são títulos no Paperback e formam o índice.</li>
 <li>Arquivos de livros em quadrinhos (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Arquivos de ajuda CHM (<code>.chm</code>)</li>
 <li>Livros DAISY (<code>.opf</code>, <code>.zip</code>)</li>
@@ -226,6 +230,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="salvando-o-que-você-digitalizou">Salvando o que você digitalizou</h3>
 <p>Uma nova digitalização é um trabalho em progresso, mantida na pasta <code>scans</code> da pasta de configurações do Paperback até que você a salve. Para mantê-la, escolha Arquivo &gt; Salvar Digitalização Como e escolha para onde ela vai. Ela é salva como um arquivo de livro em quadrinhos (<code>.cbz</code>) das imagens das páginas, que Paperback e outros leitores de livros em quadrinhos abrem. O texto que Paperback leu é armazenado dentro do arquivo, ao lado de cada página, portanto, reabrir, mesmo em outro computador, não executa OCR novamente; outros leitores de livros em quadrinhos simplesmente o ignoram. Depois de salvar, a cópia salva é a que fica aberta no Paperback.</p>
+<p>Para enviar ou imprimir uma digitalização, escolha outro tipo de arquivo em Salvar digitalização como:</p>
+<ul>
+<li>Imagens JPEG (<code>.jpg</code>) salva cada página como uma imagem. Uma página é salva com o nome que você der, e várias recebem o número depois dele, como <code>Receipt 1.jpg</code> e <code>Receipt 2.jpg</code>.</li>
+<li>Documentos PDF (<code>.pdf</code>) mantém todas as páginas juntas em um único arquivo, cada uma em seu tamanho no papel.</li>
+</ul>
+<p>Ambos guardam apenas imagens das páginas, não o texto que o Paperback leu, então a digitalização continua aberta e ainda conta como não salva. Se você salvar um deles quando for perguntado sobre fechar uma digitalização não salva, o Paperback fecha a digitalização e a exclui assim que o arquivo for salvo.</p>
 <p>Quando você fecha uma digitalização que não salvou, Paperback pergunta se deseja salvá-la primeiro. Se você escolher Não Salvar, a digitalização é deletada.</p>
 <p>Paperback nunca deleta uma digitalização que você não escolheu deletar. Uma digitalização ainda aberta quando você sai reaparece da próxima vez se Paperback estiver configurado para reabrir seus documentos. Caso contrário, ou se não foi reaberta, Paperback informa no início quantas digitalizações não salvas encontrou da última vez e oferece abri-las: escolha Abrir, Excluir (que solicita confirmação) ou Guardar para Depois para ser perguntado novamente na próxima vez. Se Paperback fechou inesperadamente enquanto adicionava uma página, a digitalização é reparada no próximo início: cada página que estava completa é mantida, e Paperback informa isso.</p>
 <p>Para salvar apenas o texto, use Arquivo &gt; Exportar para Texto Simples ou Exportar para Markdown. Para ler uma página novamente, use Reconhecer Página Atual (<code>Ctrl+Shift+R</code>).</p>
@@ -360,6 +370,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> em uma imagem que não é um link: Mostrar o texto reconhecido na imagem, em uma exibição que <code>Escape</code> fecha. A imagem em si é deixada intacta, e o texto do documento não é alterado.</li>
 <li><code>Shift+F10</code> ou a tecla Menu/Aplicativo no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou livro de quadrinhos, também oferece salvar a imagem em um arquivo e, no Windows e no macOS, ler o texto nela, que é como ler uma imagem que também é um link.</li>
 </ul>
+<h2 id="atualizações">Atualizações</h2>
+<p>O Paperback verifica atualizações ao iniciar, a menos que você desative essa opção na aba Geral das Configurações. Se você recusar uma atualização, ele espera 12 horas antes de perguntar novamente ao iniciar. Na mesma aba, você pode alterar esse intervalo para 1 hora ou 1 dia, ou fazer com que ele pergunte na próxima vez que for iniciado. Verificar atualizações, no menu Ajuda, sempre verifica imediatamente.</p>
 <h2 id="scribe-para-documentos">Scribe para Documentos</h2>
 <p>Scribe para Documentos é o serviço online da Pneuma Solutions para tornar documentos acessíveis: ele lê páginas digitalizadas e descreve imagens. No Windows e macOS, o Paperback pode enviar um documento a ele e ler o que volta. Você precisa de uma conta Scribe, e cada conversão usa uma de suas páginas Scribe para cada página do documento.</p>
 <ul>

@@ -71,6 +71,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#aanvullende-toetsen-voor-de-documentweergave">Aanvullende toetsen voor de documentweergave</a></li>
 </ul>
 </li>
+<li><a href="#updates">Updates</a></li>
 <li><a href="#scribe-for-documents">Scribe for Documents</a></li>
 <li><a href="#ios-en-android">iOS en Android</a><ul>
 <li><a href="#documenten-openen">Documenten openen</a></li>
@@ -132,20 +133,22 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </nav>
 <h2 id="inleiding">Inleiding</h2>
-<p>Paperback is een lichtgewicht, snelle en toegankelijke lezer voor e-books, documenten en audioboeken, voor iedereen, van vrijetijdslezers tot ervaren powerusers. Het is ontworpen met het oog op schermlezertoegankelijkheid, hoge snelheid en een gebruikerservaring zonder overbodige ballast.</p>
+<p>Paperback is een lezer voor e-books, documenten en audioboeken. EPUB’s, PDF’s, Word-bestanden en meer openen naast elkaar in tabbladen, en je navigeert door ze allemaal, doorzoekt ze en plaatst bladwijzers met dezelfde opdrachten. Paperback kan ze ook allemaal voorlezen.</p>
+<p>Paperback werkt volledig met schermlezers, maar is niet alleen voor blinde lezers: je kunt het lettertype, de grootte, de kleuren en de regelafstand kiezen die bij jou passen.</p>
 <h2 id="systeemvereisten">Systeemvereisten</h2>
-<p>Paperback draait op Windows 10/11, alle moderne versies van macOS op ARM, Linux, iOS 17 of nieuwer en Android 7 of nieuwer. De iOS- en Android-apps staan in de App Store en op Google Play.</p>
+<p>Paperback draait op Windows 10 en nieuwer, macOS 15 en nieuwer en de meeste Linux-systemen. Op iPhone en iPad heeft het iOS 17 of nieuwer nodig, en op Android heeft het Android 7 of nieuwer nodig. De apps voor telefoons staan in de App Store en op Google Play.</p>
 <h2 id="functies">Functies</h2>
 <ul>
-<li>Volledig zelfstandig; er hoeft geen software op je computer te worden geïnstalleerd om te kunnen lezen.</li>
-<li>Bijzonder snel, zelfs op oude hardware.</li>
-<li>Eenvoudige interface met tabbladen, waarmee je zoveel documenten naast elkaar kunt openen als je wilt.</li>
+<li>Heeft niets anders nodig om te beginnen met lezen.</li>
+<li>Grote boeken openen in een oogwenk, zelfs op een oude computer.</li>
+<li>Houdt zoveel documenten in tabbladen open als je wilt.</li>
 <li>Bewaart je exacte leespositie in elk document dat je opent.</li>
 <li>Onthoudt desgewenst welke documenten je open had toen je het programma afsloot en heropent ze bij de volgende start.</li>
 <li>Bevat navigatiefunctionaliteit die lijkt op de bladermodus van veel schermlezers, om snel en eenvoudig door documenten te navigeren.</li>
 <li>Bevat een robuust zoekvenster, met functies zoals geschiedenis en ondersteuning voor reguliere expressies.</li>
 <li>Kan volledig portable worden uitgevoerd of worden geïnstalleerd met automatisch ingestelde bestandstoewijzingen.</li>
-<li>Ondersteunt een enorme reeks gangbare bestandsindelingen.</li>
+<li>Opent meer dan twintig indelingen, vermeld onder Momenteel ondersteunde bestandstypen.</li>
+<li>Leest elk document hardop voor in de stem die je kiest, zo snel of langzaam als je wilt.</li>
 <li>Speelt audioboeken af, met instelbare snelheid en bladwijzers die het exacte tijdstip onthouden.</li>
 <li>Leest gescande PDF-pagina’s met de OCR die in Windows en macOS is ingebouwd, of met Tesseract op Linux.</li>
 <li>Scant papieren documenten met een flatbedscanner of een scanner met documentinvoer, zegt elke stap hardop en leest ze met OCR.</li>
@@ -168,6 +171,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>BARD-brailleboeken van de National Library Service, gelezen als één boek met al hun banden, terugvertaald met de braillecode die in hun pakket staat (de <code>.zip</code> die je van BARD downloadt, of de <code>.bopf</code> ervan na het uitpakken)</li>
 <li>Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Japanse braillebestanden van BES en de editors die het schrijven, terugvertaald naar kana met de Japanse braillevertaler van <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.</li>
 <li>Comicarchieven (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM-helpbestanden (<code>.chm</code>)</li>
 <li>DAISY-boeken (<code>.opf</code>, <code>.zip</code>)</li>
@@ -226,6 +230,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="opslaan-wat-je-hebt-gescand">Opslaan wat je hebt gescand</h3>
 <p>Een nieuwe scan is werk in uitvoering en blijft in de map <code>scans</code> in de instellingenmap van Paperback tot je hem opslaat. Om hem te bewaren, kies je Bestand &gt; Scan opslaan als en kies je waar hij komt. Hij wordt opgeslagen als comicarchief (<code>.cbz</code>) met de afbeeldingen van de pagina’s, dat Paperback en andere comiclezers kunnen openen. De tekst die Paperback heeft gelezen, wordt bij elke pagina in het archief bewaard, zodat de OCR bij heropenen, zelfs op een andere computer, niet nog eens hoeft te draaien; andere comiclezers negeren hem gewoon. Na het opslaan heb je in Paperback de opgeslagen kopie open.</p>
+<p>Om een scan te versturen of af te drukken, kies je in Scan opslaan als een ander bestandstype:</p>
+<ul>
+<li>JPEG-afbeeldingen (<code>.jpg</code>) slaat elke pagina op als afbeelding. Eén pagina wordt opgeslagen onder de naam die je opgeeft, en bij meerdere pagina’s komt het nummer erachter, zoals <code>Receipt 1.jpg</code> en <code>Receipt 2.jpg</code>.</li>
+<li>PDF-documenten (<code>.pdf</code>) bewaart alle pagina’s samen in één bestand, elk op zijn grootte op papier.</li>
+</ul>
+<p>Beide bevatten alleen afbeeldingen van de pagina’s, niet de tekst die Paperback heeft gelezen, dus de scan blijft open en telt nog steeds als niet opgeslagen. Als je een van deze opslaat wanneer je gevraagd wordt over het sluiten van een niet-opgeslagen scan, sluit Paperback de scan en verwijdert hem zodra het bestand is opgeslagen.</p>
 <p>Wanneer je een scan sluit die je niet hebt opgeslagen, vraagt Paperback of je deze eerst wilt opslaan. Als je Niet opslaan kiest, wordt de scan verwijderd.</p>
 <p>Paperback verwijdert een scan alleen als jij daarvoor kiest. Een scan die nog open is als je afsluit, komt de volgende keer terug als Paperback is ingesteld om je documenten te heropenen. Anders, of als hij niet is heropend, meldt Paperback bij het starten hoeveel niet-opgeslagen scans het van de vorige keer heeft gevonden en biedt het aan ze te openen: kies Openen, Verwijderen (waarna je moet bevestigen) of Bewaren voor later om de volgende keer opnieuw te worden gevraagd. Als Paperback onverwacht afsloot terwijl een pagina werd toegevoegd, wordt de scan bij de volgende start hersteld: elke volledige pagina blijft bewaard, en Paperback meldt dat.</p>
 <p>Om alleen de tekst op te slaan, gebruik je Bestand &gt; Exporteren naar platte tekst of Exporteren naar Markdown. Om een pagina opnieuw te lezen, gebruik je Huidige pagina herkennen (<code>Ctrl+Shift+R</code>).</p>
@@ -360,6 +370,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Enter</code> op een afbeelding die geen link is: De in de afbeelding herkende tekst tonen, in een weergave die je met <code>Escape</code> sluit. De afbeelding zelf blijft ongewijzigd, en de documenttekst ook.</li>
 <li><code>Shift+F10</code> of de menu- of applicatietoets in de documenttekst: Het contextmenu openen. Op een afbeelding in een PDF, EPUB, HTML, Markdown, CHM, FB2 of comicarchief kun je daar ook de afbeelding opslaan in een bestand, en op Windows en macOS de tekst erin lezen. Zo lees je een afbeelding die ook een link is.</li>
 </ul>
+<h2 id="updates">Updates</h2>
+<p>Paperback controleert op updates wanneer het start, tenzij je dat uitschakelt op het tabblad Algemeen van Instellingen. Als je een update weigert, wacht Paperback 12 uur voordat het bij het starten opnieuw vraagt. Op hetzelfde tabblad kun je dat wijzigen naar 1 uur of 1 dag, of Paperback laten vragen bij de volgende keer dat het start. Controleren op updates in het menu Help controleert altijd direct.</p>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>Scribe for Documents is de onlinedienst van Pneuma Solutions die documenten toegankelijk maakt: hij leest gescande pagina’s en beschrijft afbeeldingen. Op Windows en macOS kan Paperback er een document naartoe sturen en lezen wat terugkomt. Je hebt een Scribe-account nodig, en converteren gebruikt één van je Scribe-pagina’s voor elke pagina van het document.</p>
 <ul>
