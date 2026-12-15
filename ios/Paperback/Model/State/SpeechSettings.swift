@@ -61,14 +61,12 @@ final class SpeechSettings {
 		defaultRate = rate
 		config?.setAppString(key: "tts_speech_rate", value: "\(rate)")
 		apply()
-		speakAgain()
 	}
 
 	func setDefaultPitch(_ pitch: Float) {
 		defaultPitch = pitch
 		config?.setAppString(key: "tts_pitch", value: "\(pitch)")
 		apply()
-		speakAgain()
 	}
 
 	/// nil follows the app's voice again.
@@ -80,32 +78,11 @@ final class SpeechSettings {
 	func setBookRatePercent(_ percent: Int?) {
 		book.ratePercent = percent.map { Int32(min(max($0, 0), 100)) }
 		saveBook()
-		speakAgain()
 	}
 
 	func setBookPitchPercent(_ percent: Int?) {
 		book.pitchPercent = percent.map { Int32(min(max($0, 0), 100)) }
 		saveBook()
-		speakAgain()
-	}
-
-	@ObservationIgnored private var pendingRestart: Task<Void, Never>?
-
-	/// The rate and pitch are fixed in a paragraph once it is spoken, so a change would otherwise wait for the next one. A paused paragraph is dropped, for Play to start again; one being spoken starts again once the swipes stop.
-	private func speakAgain() {
-		guard let tts, !tts.isSpeakingSample else { return }
-		pendingRestart?.cancel()
-		if tts.isPaused {
-			tts.stop()
-			return
-		}
-		guard tts.isSpeaking else { return }
-		pendingRestart = Task { @MainActor [weak self] in
-			try? await Task.sleep(for: .milliseconds(400))
-			guard let self, !Task.isCancelled, let tts = self.tts, tts.isSpeaking, !tts.isSpeakingSample else { return }
-			tts.stop()
-			self.onRestart?()
-		}
 	}
 
 	private func saveBook() {

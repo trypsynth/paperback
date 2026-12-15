@@ -89,8 +89,6 @@ final class TtsManager: NSObject {
 	var isPaused = false {
 		didSet { if oldValue != isPaused { onPlaybackStateChanged?() } }
 	}
-	/// Settings' sample rather than the book, which a change of rate or pitch must not swap for the book.
-	private(set) var isSpeakingSample = false
 
 	var speechRate: Float = AVSpeechUtteranceDefaultSpeechRate {
 		didSet {
@@ -202,7 +200,6 @@ final class TtsManager: NSObject {
 	func speakSample(_ text: String) {
 		invalidatePrefetch()
 		internalStop()
-		isSpeakingSample = true
 		speechGeneration += 1
 		let gen = speechGeneration
 		isSpeaking = true
@@ -339,7 +336,6 @@ final class TtsManager: NSObject {
 
 	// `isAutoAdvance` only from the utterance-finished callback: a user seek to the same text as the armed buffer would otherwise no-op instead of cutting off the audio.
 	func speak(_ text: String, isAutoAdvance: Bool = false) {
-		isSpeakingSample = false
 		let text = preprocessText(text)
 		// A stale armed buffer is not claimed: falling through stops the node and takes the re-synthesized one, so a setting change is heard a paragraph sooner at the cost of a blip.
 		if isAutoAdvance, !armedIsStale, text == armedText, let box = armedBox {
