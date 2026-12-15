@@ -126,9 +126,9 @@ private struct ProgressScrubber: View {
 	/// Where a drag has got to, applied when the finger lifts so the book isn't sought on every step of it.
 	@State private var dragging: Double?
 
+	/// The slider is labelled Book progress, so the bare percentage says the rest.
 	private var through: String {
-		// TRANSLATORS: How far through the document the reader has got, shown under the Listen screen's progress slider and read as its value; {} is a whole-number percentage
-		t("{}% through").replacingOccurrences(of: "{}", with: "\(dragging.map { Int($0) } ?? percent)")
+		"\(dragging.map { Int($0) } ?? percent)%"
 	}
 
 	var body: some View {

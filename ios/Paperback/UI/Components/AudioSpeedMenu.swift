@@ -23,18 +23,18 @@ struct AudioSpeedMenu: View {
 				.barChip()
 				.frame(width: 84, alignment: .trailing)
 		}
-		// TRANSLATORS: VoiceOver label for the read-aloud bar's control that speeds up or slows down a book's recorded audio
-		.accessibilityLabel(t("Audio Speed"))
-		.accessibilityValue(audioSpeedLabel(narration.speed))
-		.accessibilityRemoveTraits(.isButton)
-		// Swiped, like the voice's rate, so a double-tap opening the presets would only be in the way.
-		.accessibilityAction {}
-		.accessibilityAdjustableAction { direction in
-			switch direction {
-			case .increment: narration.setSpeed(narration.speed + audioSpeedStep)
-			case .decrement: narration.setSpeed(narration.speed - audioSpeedStep)
-			@unknown default: break
-			}
+		// Swiped, like the voice's rate, as a plain adjustable element: a menu is always announced as a pop-up button, and its presets would only be in the way.
+		.accessibilityRepresentation {
+			// TRANSLATORS: VoiceOver label for the read-aloud bar's control that speeds up or slows down a book's recorded audio
+			Text(t("Audio Speed"))
+				.accessibilityValue(audioSpeedLabel(narration.speed))
+				.accessibilityAdjustableAction { direction in
+					switch direction {
+					case .increment: narration.setSpeed(narration.speed + audioSpeedStep)
+					case .decrement: narration.setSpeed(narration.speed - audioSpeedStep)
+					@unknown default: break
+					}
+				}
 		}
 	}
 }
