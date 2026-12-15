@@ -49,22 +49,6 @@ struct ReaderView: View {
 		.navigationDestination(isPresented: $navigation.showRecents) {
 			RecentDocumentsView().environment(viewModel)
 		}
-		// TRANSLATORS: Title of the alert dialog showing the current document's word count
-		.alert(t("Word Count"), isPresented: $navigation.showWordCount) {
-			// TRANSLATORS: Button dismissing the word count alert
-			Button(t("OK"), role: .cancel) {}
-		} message: {
-			if let stats = viewModel.activeSession?.getStatsFfi() {
-				// TRANSLATORS: The document's word count; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
-				let sentence = nt(
-					t("This document contains {} word."),
-					t("This document contains {} words."),
-					t("This document contains {} words.⁣"),
-					Int(stats.wordCount)
-				)
-				Text(sentence.replacingOccurrences(of: "{}", with: stats.wordCount.formatted()))
-			}
-		}
 		.sheet(isPresented: $navigation.showDocumentInfo) {
 			DocumentInfoSheet().environment(viewModel)
 		}

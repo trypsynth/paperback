@@ -5,6 +5,7 @@ extension UTType {
 	fileprivate static let paperbackData = UTType(filenameExtension: "paperback") ?? .data
 }
 
+/// The Open button's long press and VoiceOver actions: everything about documents in general rather than the open one, which is the More menu's.
 struct DocumentDataTransferMenu: ViewModifier {
 	@Environment(AppViewModel.self) private var viewModel
 	@State private var exportURL: URL? = nil
@@ -15,36 +16,57 @@ struct DocumentDataTransferMenu: ViewModifier {
 		if viewModel.activeTab != nil {
 			withPickersAndFeedback(content)
 				.accessibilityAction(named: t("Open from URL...")) { viewModel.navigation.showOpenFromURL = true }
+				.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
+				.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 				.accessibilityAction(named: t("Import Document Data")) { showImportPicker = true }
 				.accessibilityAction(named: t("Export Document Data")) { beginExport() }
 		} else {
 			withPickersAndFeedback(content)
 				.accessibilityAction(named: t("Open from URL...")) { viewModel.navigation.showOpenFromURL = true }
+				.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
 		}
 	}
 
 	private func withPickersAndFeedback(_ content: Content) -> some View {
 		content
 			.contextMenu {
-				Button {
-					viewModel.navigation.showOpenFromURL = true
-				} label: {
-					Label(t("Open from URL..."), systemImage: "link")
+				Section {
+					Button {
+						viewModel.navigation.showOpenFromURL = true
+					} label: {
+						Label(t("Open from URL..."), systemImage: "link")
+					}
+					Button {
+						viewModel.navigation.showRecents = true
+					} label: {
+						// TRANSLATORS: Menu item to open the list of recently opened documents
+						Label(t("Recent Documents"), systemImage: "clock")
+					}
+					Button {
+						viewModel.closeAllTabs()
+					} label: {
+						// TRANSLATORS: Menu item / accessibility action closing every open document
+						Label(t("Close All"), systemImage: "xmark.circle")
+					}
+					.disabled(viewModel.activeTab == nil)
 				}
-				Button {
-					beginExport()
-				} label: {
-					// TRANSLATORS: Long-press menu item to export a document's saved settings and bookmarks to a .paperback file
-					Label(t("Export Document Data"), systemImage: "square.and.arrow.up")
+				// TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
+				Section(t("Document Data")) {
+					Button {
+						beginExport()
+					} label: {
+						// TRANSLATORS: Long-press menu item to export a document's saved settings and bookmarks to a .paperback file
+						Label(t("Export Document Data"), systemImage: "square.and.arrow.up")
+					}
+					.disabled(viewModel.activeTab == nil)
+					Button {
+						showImportPicker = true
+					} label: {
+						// TRANSLATORS: Long-press menu item to import a document's saved settings and bookmarks from a .paperback file
+						Label(t("Import Document Data"), systemImage: "square.and.arrow.down")
+					}
+					.disabled(viewModel.activeTab == nil)
 				}
-				.disabled(viewModel.activeTab == nil)
-				Button {
-					showImportPicker = true
-				} label: {
-					// TRANSLATORS: Long-press menu item to import a document's saved settings and bookmarks from a .paperback file
-					Label(t("Import Document Data"), systemImage: "square.and.arrow.down")
-				}
-				.disabled(viewModel.activeTab == nil)
 			}
 			.shareSheet(for: $exportURL)
 			.fileImporter(

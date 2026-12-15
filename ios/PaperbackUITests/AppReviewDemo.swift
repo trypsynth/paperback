@@ -42,7 +42,7 @@ final class AppReviewDemo: XCTestCase {
 		pause(3)
 		tap("Pride and Prejudice")
 		pause(3)
-		menu("Recent Documents")
+		openButtonMenu("Recent Documents")
 		pause(3)
 		goBack()
 		pause(1)
@@ -81,6 +81,14 @@ final class AppReviewDemo: XCTestCase {
 
 	private func menu(_ item: String) {
 		tap("More options")
+		pause(1)
+		tap(item)
+	}
+
+	/// What is about documents in general is on the Open button's long press.
+	private func openButtonMenu(_ item: String) {
+		XCTAssertTrue(matches("Open Book").firstMatch.waitForExistence(timeout: 10), "no Open Book button")
+		element("Open Book").press(forDuration: 1)
 		pause(1)
 		tap(item)
 	}

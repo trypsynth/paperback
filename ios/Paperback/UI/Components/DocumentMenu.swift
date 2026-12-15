@@ -20,13 +20,10 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
 			.accessibilityAction(named: t("Sleep Timer")) { viewModel.navigation.showSleepTimer = true }
 			.accessibilityAction(named: t("Document Info")) { viewModel.navigation.showDocumentInfo = true }
-			.accessibilityAction(named: t("Word Count")) { viewModel.navigation.showWordCount = true }
 	}
 
 	private var fullMenu: some View {
 		fullMenuAccessibilityBase
-			.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
-			.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 			.accessibilityAction(named: t("Go To")) { viewModel.navigation.showGoTo = true }
 			.accessibilityAction(named: t("Find")) { viewModel.navigation.showFind = true }
 			.accessibilityAction(named: t("Elements")) { viewModel.navigation.showElements = true }
@@ -54,12 +51,12 @@ struct DocumentMenu: View {
 		!viewModel.reading.hasAudio
 	}
 
-	// Text mode has no reading bar, so this is the way to start reading aloud without leaving it.
+	// Text mode has no reading bar, so this action starts reading aloud without reaching for the play button over the text.
 	private var showsReadAloud: Bool {
 		viewModel.reading.isTextMode && !viewModel.reading.isAudioOnly
 	}
 
-	// TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
+	// TRANSLATORS: VoiceOver action, and the label of the play button over the text, toggling text-to-speech playback; names what it does
 	private var readAloudTitle: String {
 		viewModel.reading.isPlayingNow ? t("Pause Read Aloud") : t("Read Aloud")
 	}
@@ -73,39 +70,25 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
 	}
 
-	// TRANSLATORS: Menu item and VoiceOver action switching between listening to the book and reading its text; names the one it switches to, as the Listen and Read switch at the top of the screen does
+	// TRANSLATORS: VoiceOver action switching between listening to the book and reading its text; names the one it switches to, as the Listen and Read switch on the screen does
 	private var toggleModeTitle: String {
 		viewModel.reading.isTextMode ? t("Switch to Listening") : t("Switch to Reading")
 	}
 
 	private var fullMenuButton: some View {
+		// Switching modes and reading aloud are on the screen itself, and what concerns every document is on the Open button, so this holds only finding your way and this book.
 		Menu {
-			modeToggleItem
-			if showsReadAloud {
-				Button {
-					viewModel.reading.togglePlayPause()
-				} label: {
-					Label(readAloudTitle, systemImage: viewModel.reading.isPlayingNow ? "pause" : "play")
-				}
+			// TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+			Section(t("Navigate")) {
+				navigationItems
 			}
-			Divider()
-			navigationItems
-			Divider()
-			infoItems
-			Divider()
-			sleepTimerItem
-			if speaksWithTts {
-				Button {
-					viewModel.navigation.showBookSpeech = true
-				} label: {
-					Label(t("Speech for This Book"), systemImage: "person.wave.2")
-				}
+			// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+			Section(t("This Book")) {
+				bookItems
 			}
-			if let layout = viewModel.activeDocumentPageLayout {
-				pageLayoutPicker(layout)
+			Section {
+				helpAndSettingsItems
 			}
-			Divider()
-			helpAndSettingsItems
 		} label: {
 			Image(systemName: "ellipsis.circle")
 		}
@@ -138,7 +121,6 @@ struct DocumentMenu: View {
 			// TRANSLATORS: Menu item / accessibility action opening the list of the document's bookmarks and notes
 			Label(t("Bookmarks"), systemImage: "bookmark")
 		}
-		Divider()
 		Button {
 			viewModel.navigation.showFind = true
 		} label: {
@@ -153,30 +135,22 @@ struct DocumentMenu: View {
 		}
 	}
 
-	@ViewBuilder private var infoItems: some View {
-		Button {
-			viewModel.navigation.showRecents = true
-		} label: {
-			// TRANSLATORS: Menu item to open the list of recently opened documents
-			Label(t("Recent Documents"), systemImage: "clock")
+	@ViewBuilder private var bookItems: some View {
+		if speaksWithTts {
+			Button {
+				viewModel.navigation.showBookSpeech = true
+			} label: {
+				Label(t("Speech for This Book"), systemImage: "person.wave.2")
+			}
 		}
-		Button {
-			viewModel.closeAllTabs()
-		} label: {
-			// TRANSLATORS: Menu item / accessibility action closing every open document
-			Label(t("Close All"), systemImage: "xmark.circle")
-		}
-		Divider()
-		Button {
-			viewModel.navigation.showWordCount = true
-		} label: {
-			// TRANSLATORS: Menu item to show word/character/line count statistics for the document
-			Label(t("Word Count"), systemImage: "textformat.123")
+		sleepTimerItem
+		if let layout = viewModel.activeDocumentPageLayout {
+			pageLayoutPicker(layout)
 		}
 		Button {
 			viewModel.navigation.showDocumentInfo = true
 		} label: {
-			// TRANSLATORS: Menu item to show document metadata (title, author, format, etc.)
+			// TRANSLATORS: Menu item to show document metadata (title, author, format, etc.) and its word count
 			Label(t("Document Info"), systemImage: "info.circle")
 		}
 		Button {
@@ -186,16 +160,6 @@ struct DocumentMenu: View {
 			Label(t("Export Document"), systemImage: "square.and.arrow.up")
 		}
 		.disabled(viewModel.supportedExportFormats.isEmpty)
-	}
-
-	@ViewBuilder private var modeToggleItem: some View {
-		if !viewModel.reading.isAudioOnly {
-			Button {
-				viewModel.reading.toggleTextMode()
-			} label: {
-				Label(toggleModeTitle, systemImage: viewModel.reading.isTextMode ? "headphones" : "book")
-			}
-		}
 	}
 
 	private var sleepTimerItem: some View {
