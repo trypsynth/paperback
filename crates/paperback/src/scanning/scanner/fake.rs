@@ -202,7 +202,7 @@ mod tests {
 
 	#[test]
 	fn settings_keys_round_trip() {
-		for source in [Source::Flatbed, Source::Feeder, Source::FeederDuplex] {
+		for source in [Source::Flatbed, Source::Feeder, Source::FeederDuplex, Source::Camera] {
 			assert_eq!(Source::from_key(source.key()), Some(source));
 		}
 		assert_eq!(Source::from_key("film"), None);

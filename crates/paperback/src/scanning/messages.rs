@@ -20,6 +20,8 @@ pub fn source_name(source: Source) -> String {
 		Source::Feeder => t("Document feeder, one side"),
 		// TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 		Source::FeederDuplex => t("Document feeder, both sides"),
+		// TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+		Source::Camera => t("Camera"),
 	}
 }
 
