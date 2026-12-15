@@ -2,23 +2,26 @@
 
 ## Johdanto
 
-Paperback on kevyt ja saavutettava e- ja asiakirjojen luku- ja äänikirjojen kuuntelusovellus kaikille satunnaisista lukijoista vaativiin tehokäyttäjiin. Se on suunniteltu ruudunlukijaystävällisyyttä, suorituskykyä ja turhista ominaisuuksista riisuttua käyttökokemusta ajatellen.
+Paperback on kevyt ja saavutettava e- ja asiakirjojen luku- ja äänikirjojen kuuntelusovellus kaikille satunnaisista lukijoista vaativiin tehokäyttäjiin. Se on suunniteltu ruudunlukijaystävällisyyttä, suorituskykyä ja turhista ominaisuuksista riisuttua käyttökokemusta ajatellen. EPUB-kirjat, PDF- ja Word-asiakirjat sekä monet muut tiedostomuodot voi avata samanaikaisesti omille välilehdilleen. Niissä on mahdollista liikkua, etsiä tekstiä ja lisätä kirjanmerkkejä samoilla komennoilla. Tekstiä voi myös lukea tekstistä puheeksi -toiminnolla.
+
+Paperback on täysin yhteensopiva ruudunlukijoiden kanssa, mutta sopii myös näkeville käyttäjille. Voit mukauttaa fontin, fonttikoon, värit ja tekstin välitykset mieleisiksesi.
 
 ## Järjestelmävaatimukset
 
-Paperback toimii Windows 10:ssä ja 11:ssä, kaikissa uusissa ARM-pohjaisissa macOSin versioissa, Linuxissa, iOS 17:ssä ja sitä uudemmissa sekä Android 7:ssä ja sitä uudemmissa versioissa. iOS- ja Android-sovellukset ovat saatavilla App Storesta ja Google Playsta.
+Paperback toimii Windows 10:ssä ja sitä uudemmissa, macOS 15:ssä ja uudemmissa ja useimmissa Linux-jakeluissa. iPhonessa ja iPadissa sovellus edellyttää iOS 17:ää tai uudempaa ja Android-laitteissa Android 7:ää tai uudempaa versiota. Mobiilisovellukset ovat saatavilla App Storesta ja Google Playsta.
 
 ## Ominaisuudet
 
-* Toimii täysin itsenäisesti ilman kolmannen osapuolen ohjelmistojen asentamista.
-* Toimii erittäin nopeasti myös vanhalla laitteistolla.
-* Yksinkertainen välilehtikäyttöliittymä, jonka avulla voit avata rajattoman määrän asiakirjoja.
+* Lukemisen aloittaminen ei edellytä muiden sovellusten asentamista.
+* Suuretkin kirjat avautuvat nopeasti myös vanhalla tietokoneella.
+* Voit pitää eri välilehdillä avoinna rajattoman määrän asiakirjoja.
 * Tallentaa avaamiesi asiakirjojen tarkan lukukohdan.
 * Muistaa valinnaisesti, mitkä asiakirjat olivat avoinna ohjelmaa suljettaessa, ja avaa ne seuraavalla käynnistyskerralla.
 * Ruudunlukijoista tuttu verkkoselaustilaa muistuttava navigointitoiminto, jonka avulla voit liikkua asiakirjoissa nopeasti ja vaivattomasti.
 * Tehokas tekstin etsimisen valintaikkuna, joka tukee hakuhistoriaa ja säännöllisiä lausekkeita.
 * Voidaan käyttää massamuistiversiona tai asentaa siten, että tiedostokytkennät määritetään automaattisesti.
-* Tukee erittäin kattavasti yleisiä tiedostomuotoja.
+* Tukee yli 20 eri tiedostomuotoa, joiden luettelo on kohdassa ”Tuettavat tiedostomuodot”.
+* Lukee asiakirjoja tekstistä puheeksi -toiminnolla valitsemallasi puheäänellä ja haluamallasi nopeudella.
 * Toistaa äänikirjoja ja tukee niiden toistonopeuden muuttamista  sekä tarkan kohdan muistavia kirjanmerkkejä.
 * Mahdollistaa skannattujen PDF-asiakirjojen lukemisen Windowsin ja macOSin tekstintunnistuksen tai Linuxissa Tesseractin avulla.
 * Skannaa paperisia asiakirjoja skannerin lasilta tai arkinsyöttölaitteesta, ilmoittaa jokaisesta vaiheesta ja mahdollistaa asiakirjojen sisällön lukemisen tekstintunnistuksen avulla.
@@ -50,6 +53,7 @@ Paperback tukee seuraavia tiedostomuotoja:
 
 * National Library Service -palvelun BARD-pistekirjat, joiden niteet luetaan yhtenä kirjana. Pistekirjoitus muunnetaan tavalliseksi tekstiksi kirjapaketissa ilmoitetun pistetaulukon avulla (BARD-palvelusta ladatut `.zip`-paketit tai purettujen pakettien `.bopf`-tiedostot)
 * Braille Ready File- ja Portable Embosser Format -muodossa olevat pistekirjat (`.brf`, `.pef`), joiden pistekirjoitus muunnetaan tavalliseksi tekstiksi käyttäjän valitseman pistetaulukon avulla
+* Japaninkieliset `.bes`- ja `.bet`-pistekirjoitustiedostot, jotka on luotu BES-ohjelmalla tai muilla kyseistä tiedostomuotoa tukevilla muokkausohjelmilla, muunnetaan kana-kirjoitukseksi  [MOMO](https://github.com/ji6czd/momo)-pistekirjoituskääntäjällä. Kanji-merkkien palauttaminen ei ole mahdollista, sillä vain tekstin lukutapa säilyy pistekirjoitukseksi muunnettaessa. Paperback tunnistaa otsikoiksi merkityt rivit ja muodostaa niistä sisällysluettelon.
 * Sarjakuvapaketit (`.cbz`, `.cbr`)
 * CHM-ohjetiedostot (`.chm`)
 * DAISY-kirjat (`.opf`, `.zip`)
@@ -124,7 +128,14 @@ Paperback ilmoittaa selkeästi, jos skannatussa sivussa näyttää olevan jotain
 
 Uusi skannaus säilytetään aluksi tallentamattomana Paperbackin asetuskansion `scans`-alikansiossa. Jos haluat tallentaa asiakirjan, valitse Tiedosto > Tallenna skannaus nimellä ja määritä tallennuspaikka. Asiakirja tallennetaan skannattujen sivujen kuvista koostuvaksi sarjakuvapaketiksi (`.cbz`), jonka voi avata Paperbackilla ja muilla sarjakuvien lukuohjelmilla. Paperback tallentaa tunnistetun tekstin pakettiin kunkin kuvan yhteyteen, joten tekstintunnistusta ei tarvitse tehdä uudelleen, vaikka tiedosto avattaisiin toisella tietokoneella. Muut sarjakuvien lukuohjelmat jättävät tunnistetun tekstin huomiotta. Tallennuksen jälkeen Paperbackissa on avoinna asiakirjan tallennettu kopio.
 
-Kun suljet tallentamattoman skannauksen, Paperback kysyy, haluatko tallentaa sen ensin. Jos valitset Älä tallenna, skannaus poistetaan.
+Jos haluat lähettää skannauksen jonnekin tai tulostaa sen, valitse Tallenna skannaus nimellä -valintaikkunassa jokin muu tiedostomuoto:
+
+* JPEG-kuvat (`.jpg`): Sivut tallennetaan erillisiksi kuvatiedostoiksi. Jos sivuja on vain yksi, tiedosto tallennetaan antamallasi nimellä. Mikäli sivuja on useita, tiedostonimeen lisätään järjestysnumero, esimerkiksi `Kuitti 1.jpg` ja `Kuitti 2.jpg`.
+* PDF-asiakirjat (`.pdf`): Kaikki sivut tallennetaan samaan tiedostoon siten, että niiden alkuperäinen paperikoko säilyy.
+
+Näihin tiedostomuotoihin tallentuvat vain sivujen kuvat ilman Paperbackin tunnistamaa tekstiä. Tämän vuoksi skannaus jää avoimeksi ja sitä pidetään edelleen tallentamattomana. Jos tallennat sen sulkemisen yhteydessä jompaankumpaan näistä muodoista, Paperback sulkee skannauksen ja poistaa sen tallennuksen valmistuttua.
+
+Kun suljet tallentamattoman skannauksen, Paperback kysyy, haluatko ensin tallentaa sen. Jos valitset Älä tallenna, skannaus poistetaan.
 
 Paperback ei koskaan poista skannausta, ellet itse valitse sen poistamista. Kun suljet Paperbackin ja skannaus on edelleen avoinna, se avataan seuraavalla käynnistyskerralla uudelleen, jos asiakirjojen automaattinen uudelleenavaaminen on käytössä. Jos toiminto ei ole käytössä tai skannausta ei avattu uudelleen, Paperback ilmoittaa käynnistyessään edelliseltä käyttökerralta löytyneiden tallentamattomien skannausten määrän ja tarjoaa mahdollisuuden niiden avaamiseen. Valittavissa ovat Avaa, Poista ja Säilytä toistaiseksi. Poista-valinta edellyttää vahvistusta. Säilytä toistaiseksi -vaihtoehdolla Paperback kysyy skannauksesta uudelleen seuraavalla käynnistyskerralla. Jos Paperback sulkeutui odottamattomasti sivua lisättäessä, skannaus korjataan seuraavan käynnistyksen yhteydessä. Valmiit sivut säilytetään, mistä sovellus myös ilmoittaa.
 
@@ -265,6 +276,10 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Enter` skannatun PDF-asiakirjan sivulla: Suorita sivun tekstintunnistus.
 * `Enter` muun kuin linkkinä toimivan kuvan kohdalla: Näyttää kuvasta tunnistetun tekstin Esc-näppäimellä suljettavassa näkymässä. Kuvaan tai asiakirjan tekstiin ei tehdä muutoksia.
 * `Vaihto+F10` tai sovellusnäppäin asiakirjan tekstissä: Avaa pikavalikko. PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2- ja sarjakuvakirjoissa on lisäksi mahdollista tallentaa kohdistimen kohdalla oleva kuva tiedostoksi sekä Windowsissa ja macOSissa lukea sen teksti, mikä mahdollistaa myös linkkinä toimivan kuvan sisällön lukemisen.
+
+## Päivitykset
+
+Paperback tarkistaa päivitykset käynnistyessään, ellet poista automaattista päivitysten tarkistusta käytöstä asetusikkunan Yleiset-välilehdellä. Jos hylkäät päivitysehdotuksen, sovellus odottaa 12 tuntia ennen kuin kysyy päivityksestä uudelleen käynnistyksen yhteydessä. Samalla välilehdellä voit vaihtaa odotusajaksi yhden tunnin, päivän tai seuraavan käynnistyksen. Ohje-valikon Tarkista päivitykset -komento tarkistaa päivitykset heti.
 
 ## Asiakirjojen muuntaminen Scribe for Documents -palvelulla
 
@@ -1144,7 +1159,7 @@ iOS- ja Android-sovellukset tukevat samoja tiedostomuotoja kuin työpöytäversi
 * Lisätty viimeksi avattujen asiakirjojen valikko. Siihen tallennetaan tällä hetkellä 10 viimeksi avattua asiakirjaa, ja Enter-näppäimen painaminen jonkin kohteen kohdalla avaa kyseisen asiakirjan luettavaksi.
 * Etsi-valintaikkuna on kirjoitettu kokonaan uudelleen, joten sitä on nyt paljon helpompi käyttää. Siihen on lisätty myös viimeisimmän 25 haun historia sekä sääntölausekkeiden tuki.
 * Aiemmin avatut asiakirjat muistetaan nyt myös sovelluksen uudelleenkäynnistyksen jälkeen. Tämä toiminto voidaan määrittää Työkalut-valikon uudesta Asetukset-kohdasta.
-* Lisätty näppäinkomento Vaihto+F1, joka avaa readme-tiedoston suoraan Paperbackissa.
+* Lisätty näppäinkomento Vaihto+F1, joka avaa readme-tiedoston Paperbackissa.
 
 ### Versio 0.1.0
 * Ensimmäinen julkaisu.
