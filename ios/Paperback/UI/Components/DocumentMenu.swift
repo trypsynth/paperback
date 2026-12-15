@@ -37,8 +37,10 @@ struct DocumentMenu: View {
 					Button(t("Speech for This Book")) { viewModel.navigation.showBookSpeech = true }
 				}
 			}
-			.accessibilityAction(named: toggleModeActionName) {
-				viewModel.reading.toggleTextMode()
+			.accessibilityActions {
+				if !viewModel.reading.isAudioOnly {
+					Button(toggleModeTitle) { viewModel.reading.toggleTextMode() }
+				}
 			}
 			.accessibilityActions {
 				if showsReadAloud {
@@ -71,9 +73,9 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
 	}
 
-	// TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-	private var toggleModeActionName: String {
-		viewModel.reading.isTextMode ? t("Switch to TTS Mode") : t("Switch to Text Mode")
+	// TRANSLATORS: Menu item and VoiceOver action switching between listening to the book and reading its text; names the one it switches to, as the Listen and Read switch at the top of the screen does
+	private var toggleModeTitle: String {
+		viewModel.reading.isTextMode ? t("Switch to Listening") : t("Switch to Reading")
 	}
 
 	private var fullMenuButton: some View {
@@ -186,14 +188,13 @@ struct DocumentMenu: View {
 		.disabled(viewModel.supportedExportFormats.isEmpty)
 	}
 
-	private var modeToggleItem: some View {
-		Button {
-			viewModel.reading.toggleTextMode()
-		} label: {
-			// TRANSLATORS: Menu item toggling between spoken (TTS) reading mode and visual text reading mode; label reflects the mode it will switch TO
-			let title: String = viewModel.reading.isTextMode ? t("Switch to TTS Mode") : t("Switch to Text Mode")
-			let icon: String = viewModel.reading.isTextMode ? "speaker.wave.2" : "text.alignleft"
-			Label(title, systemImage: icon)
+	@ViewBuilder private var modeToggleItem: some View {
+		if !viewModel.reading.isAudioOnly {
+			Button {
+				viewModel.reading.toggleTextMode()
+			} label: {
+				Label(toggleModeTitle, systemImage: viewModel.reading.isTextMode ? "headphones" : "book")
+			}
 		}
 	}
 

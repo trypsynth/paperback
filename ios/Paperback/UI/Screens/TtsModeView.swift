@@ -5,25 +5,22 @@ struct TtsModeView: View {
 
 	var body: some View {
 		VStack(spacing: 16) {
-			Spacer()
-			ScrollView {
-				Text(
-					viewModel.reading.currentSegmentText.isEmpty
-						// TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-						? t("Press play to start listening.")
-						: viewModel.reading.currentSegmentText
-				)
-				.readabilityStyle(viewModel)
-				.padding(.horizontal, 24)
+			if let chapter = chapterTitle {
+				Text(chapter)
+					.font(.subheadline.weight(.semibold))
+					.foregroundStyle(.secondary)
+					.lineLimit(1)
+					.padding(.horizontal, 4)
+					.accessibilityAddTraits(.isHeader)
 			}
-			.frame(maxHeight: 400)
-			.readingBackground(viewModel)
+			Spacer(minLength: 0)
+			passage
+			Spacer(minLength: 0)
 			if let lineText = positionLine {
 				Text(lineText)
 					.font(.caption)
 					.foregroundStyle(.secondary)
 					.lineLimit(1)
-					.padding(.horizontal, 24)
 					// The text above is the real content, so VoiceOver reading both would say the same words twice.
 					.accessibilityHidden(true)
 			}
@@ -35,8 +32,7 @@ struct TtsModeView: View {
 				let reading = viewModel.reading
 				let chapter = reading.showsChapterProgress ? reading.chapterProgress() : nil
 				if let chapter {
-					progressBlock(
-						percent: Int(chapter.percent), lines: [chapterProgressText(chapter)], showsChapter: true)
+					progressBlock(percent: Int(chapter.percent), lines: [untitled(chapter)], showsChapter: true)
 				} else if let percent = reading.progressPercent() {
 					// TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
 					let through = t("{}% through").replacingOccurrences(of: "{}", with: "\(percent)")
@@ -50,8 +46,50 @@ struct TtsModeView: View {
 					.font(.caption)
 					.foregroundStyle(.secondary)
 			}
-			Spacer()
 		}
+		.padding(.horizontal, 20)
+		.padding(.top, 12)
+		.padding(.bottom, 8)
+	}
+
+	/// The passage being read, in a card as tall as it needs, which scrolls once it is taller than the room there is.
+	private var passage: some View {
+		ViewThatFits(in: .vertical) {
+			passageCard
+			ScrollView { passageCard }
+				.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+		}
+	}
+
+	private var passageCard: some View {
+		Group {
+			if viewModel.reading.currentSegmentText.isEmpty {
+				// TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
+				Text(t("Press play to start listening."))
+					.foregroundStyle(.secondary)
+					.frame(maxWidth: .infinity)
+			} else {
+				Text(viewModel.reading.currentSegmentText)
+					.readabilityStyle(viewModel)
+			}
+		}
+		.padding(20)
+		.readingBackground(viewModel)
+		.background(Color(.secondarySystemBackground))
+		.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+	}
+
+	/// The chapter's progress without its name, which is already the screen's heading.
+	private func untitled(_ chapter: ChapterProgressFfi) -> String {
+		var chapter = chapter
+		chapter.title = ""
+		return chapterProgressText(chapter)
+	}
+
+	/// The chapter being read, as the screen's heading.
+	private var chapterTitle: String? {
+		let title = viewModel.reading.chapterProgress()?.title.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+		return title.isEmpty ? nil : title
 	}
 
 	private func noteCard(_ note: String) -> some View {
@@ -66,7 +104,6 @@ struct TtsModeView: View {
 				.background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
 		}
 		.buttonStyle(.plain)
-		.padding(.horizontal, 24)
 		// TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
 		.accessibilityLabel(t("Note: {}").replacingOccurrences(of: "{}", with: note))
 		// TRANSLATORS: VoiceOver hint on the note shown under the passage being read
@@ -87,7 +124,6 @@ struct TtsModeView: View {
 					.multilineTextAlignment(.center)
 			}
 		}
-		.padding(.horizontal, 24)
 		.contentShape(Rectangle())
 		if viewModel.reading.canShowChapterProgress {
 			Button {

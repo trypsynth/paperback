@@ -51,6 +51,8 @@ final class ReadingController {
 		didSet { if isTextMode != oldValue { onTextModeChanged?(isTextMode) } }
 	}
 	@ObservationIgnored var onTextModeChanged: ((Bool) -> Void)?
+	/// An audiobook has no text to show, so it stays on the listening screen whichever mode was last chosen.
+	var showsText: Bool { isTextMode && !isAudioOnly }
 	/// The reading screen, for places the app chose: VoiceOver follows a jump, but only the page follows reading aloud.
 	@ObservationIgnored var onTextModeJump: ((Int64) -> Void)?
 	@ObservationIgnored var onTextModeFollow: ((Int64) -> Void)?

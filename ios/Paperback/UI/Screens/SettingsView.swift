@@ -9,40 +9,53 @@ func voiceName(_ identifier: String?, in voices: [AVSpeechSynthesisVoice]) -> St
 	return voice.name
 }
 
-/// Doubles as the presets menu and the screen reader's adjustable value for the row.
-@MainActor
-private func percentMenu(_ label: String, percent: Binding<Int>, presets: [Int]) -> some View {
-	SpeechPercentMenu(accessibilityLabel: label, percent: percent, presets: presets) {
-		Text("\(percent.wrappedValue)%")
-			.foregroundStyle(.secondary)
-			.monospacedDigit()
-	}
-}
-
-// The sliders are for touch; a screen reader gets the percent menu instead, as on the read-aloud bar.
-struct SpeechRateRow: View {
-	@Binding var rate: Float
+/// A percent with a slider under it, read by a screen reader as one adjustable value that a swipe moves a percent at a time. There are no presets to pick from here, since a double-tap on a value that is swiped gave a short list of numbers nobody asked for.
+private struct SpeechPercentRow: View {
+	let title: String
+	let accessibilityTitle: String
+	@Binding var percent: Int
+	let slider: Slider<EmptyView, EmptyView>
 
 	var body: some View {
 		VStack(alignment: .leading, spacing: 4) {
 			HStack {
-				// TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
-				Text(t("Rate")).accessibilityHidden(true)
+				Text(title)
 				Spacer()
-				percentMenu(
-					// TRANSLATORS: VoiceOver accessibility label for the speech rate control in Settings
-					t("Speech Rate"),
-					percent: Binding(get: { percentForSpeechRate(rate) }, set: { rate = speechRateForPercent($0) }),
-					presets: speechRatePresets
-				)
+				Text("\(percent)%")
+					.foregroundStyle(.secondary)
+					.monospacedDigit()
 			}
-			Slider(
+			slider
+		}
+		.accessibilityElement(children: .ignore)
+		.accessibilityLabel(accessibilityTitle)
+		.accessibilityValue("\(percent)%")
+		.accessibilityAdjustableAction { direction in
+			switch direction {
+			case .increment: percent += speechPercentStep
+			case .decrement: percent -= speechPercentStep
+			@unknown default: break
+			}
+		}
+	}
+}
+
+struct SpeechRateRow: View {
+	@Binding var rate: Float
+
+	var body: some View {
+		SpeechPercentRow(
+			// TRANSLATORS: Label above the speech rate slider
+			title: t("Rate"),
+			// TRANSLATORS: VoiceOver accessibility label for the speech rate control in Settings
+			accessibilityTitle: t("Speech Rate"),
+			percent: Binding(get: { percentForSpeechRate(rate) }, set: { rate = speechRateForPercent($0) }),
+			slider: Slider(
 				value: $rate,
 				in: AVSpeechUtteranceMinimumSpeechRate...AVSpeechUtteranceMaximumSpeechRate,
 				step: (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate) / 100
 			)
-			.accessibilityHidden(true)
-		}
+		)
 	}
 }
 
@@ -50,25 +63,18 @@ struct SpeechPitchRow: View {
 	@Binding var pitch: Float
 
 	var body: some View {
-		VStack(alignment: .leading, spacing: 4) {
-			HStack {
-				// TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
-				Text(t("Pitch")).accessibilityHidden(true)
-				Spacer()
-				percentMenu(
-					// TRANSLATORS: VoiceOver accessibility label for the pitch control in Settings
-					t("Pitch"),
-					percent: Binding(get: { percentForPitch(pitch) }, set: { pitch = pitchForPercent($0) }),
-					presets: pitchPresets
-				)
-			}
-			Slider(
+		SpeechPercentRow(
+			// TRANSLATORS: Label above the speech pitch slider
+			title: t("Pitch"),
+			// TRANSLATORS: VoiceOver accessibility label for the pitch control in Settings
+			accessibilityTitle: t("Pitch"),
+			percent: Binding(get: { percentForPitch(pitch) }, set: { pitch = pitchForPercent($0) }),
+			slider: Slider(
 				value: $pitch,
 				in: pitchRange,
 				step: (pitchRange.upperBound - pitchRange.lowerBound) / 100
 			)
-			.accessibilityHidden(true)
-		}
+		)
 	}
 }
 
@@ -126,6 +132,9 @@ private struct TtsSettingsSection<VoiceDestination: View>: View {
 				// TRANSLATORS: Explanation of the Find playback setting; turning it off lets reading continue without changing the navigation unit
 				Text(t("Turn off to continue reading while navigating by search matches."))
 			}
+			// The explanation is a hint, so it isn't read as part of the name, and is skipped by a swipe that is only looking for settings.
+			.accessibilityLabel(t("Stop reading after search matches"))
+			.accessibilityHint(t("Turn off to continue reading while navigating by search matches."))
 			NavigationLink {
 				SpeechDictionaryView()
 			} label: {
@@ -226,7 +235,9 @@ struct SettingsView: View {
 					isOn: Binding(
 						get: { viewModel.swipeUpMovesForward },
 						set: { viewModel.swipeUpMovesForward = $0 }
-					))
+					)
+				)
+				.accessibilityHint(swipeFooter)
 				// TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
 				Toggle(
 					t("Hide previous and next buttons"),
@@ -238,8 +249,8 @@ struct SettingsView: View {
 				// TRANSLATORS: Section header in Settings grouping general app behavior toggles
 				Text(t("Behavior"))
 			} footer: {
-				// TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
-				Text(t("With VoiceOver, swipe up on the play button to move forward, or down to move back."))
+				// The toggle it explains reads it as its hint, so swiping doesn't stop on it as well.
+				Text(swipeFooter).accessibilityHidden(true)
 			}
 			Section {
 				// iOS keeps a language for each app on its own page in the Settings app, which is where the system lets one be chosen: an app that changes it itself only sees the change after a relaunch.
@@ -255,9 +266,9 @@ struct SettingsView: View {
 						Text(t("Language"))
 					}
 				}
+				.accessibilityHint(languageFooter)
 			} footer: {
-				// TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
-				Text(t("Opens Paperback in the Settings app, where its language can be changed."))
+				Text(languageFooter).accessibilityHidden(true)
 			}
 			ReadabilitySettingsSection(viewModel: viewModel)
 			// TRANSLATORS: Section header in Settings grouping how documents are read in
@@ -292,6 +303,16 @@ struct SettingsView: View {
 		// TRANSLATORS: Navigation bar title of the Settings screen
 		.navigationTitle(t("Settings"))
 		.navigationBarTitleDisplayMode(.inline)
+	}
+
+	// TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
+	private var swipeFooter: String {
+		t("With VoiceOver, swipe up on the play button to move forward, or down to move back.")
+	}
+
+	// TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
+	private var languageFooter: String {
+		t("Opens Paperback in the Settings app, where its language can be changed.")
 	}
 
 	/// Named in its own language, as the iOS language list names them.

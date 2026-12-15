@@ -130,8 +130,13 @@ struct ReaderView: View {
 	@ViewBuilder
 	private var mainContent: some View {
 		if let tab = viewModel.activeTab {
-			if viewModel.reading.isTextMode {
+			if viewModel.reading.showsText {
 				TextModeView(tab: tab)
+					.overlay(alignment: .bottomTrailing) {
+						ReadAloudButton().environment(viewModel)
+							.padding(.trailing, 20)
+							.padding(.bottom, 12)
+					}
 			} else {
 				TtsModeView()
 			}
@@ -142,7 +147,7 @@ struct ReaderView: View {
 
 	@ViewBuilder
 	private var bottomBar: some View {
-		if !viewModel.reading.isTextMode, viewModel.activeTab != nil {
+		if !viewModel.reading.showsText, viewModel.activeTab != nil {
 			if #available(iOS 26, *) {
 				// An inset Liquid Glass pill, to match Safari's bottom toolbar.
 				TtsControlBar()
@@ -164,6 +169,12 @@ struct ReaderView: View {
 
 	@ToolbarContentBuilder
 	private var readerToolbar: some ToolbarContent {
+		// Takes the title's place; the tab strip under it already names the book.
+		if viewModel.activeTab != nil, !viewModel.reading.isAudioOnly {
+			ToolbarItem(placement: .principal) {
+				ReadingModePicker().environment(viewModel)
+			}
+		}
 		ToolbarItemGroup(placement: .topBarTrailing) {
 			if viewModel.activeTab != nil {
 				BookmarkButton().environment(viewModel)

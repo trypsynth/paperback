@@ -18,11 +18,10 @@ struct AudioSpeedMenu: View {
 				}
 			}
 		} label: {
-			Text(audioSpeedLabel(narration.speed))
-				.font(.caption)
-				.foregroundStyle(.secondary)
+			Label(audioSpeedLabel(narration.speed), systemImage: "gauge.with.dots.needle.33percent")
 				.monospacedDigit()
-				.frame(width: 72, alignment: .trailing)
+				.barChip()
+				.frame(width: 84, alignment: .trailing)
 		}
 		// TRANSLATORS: VoiceOver label for the read-aloud bar's control that speeds up or slows down a book's recorded audio
 		.accessibilityLabel(t("Audio Speed"))

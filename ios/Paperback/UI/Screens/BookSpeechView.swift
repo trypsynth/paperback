@@ -16,6 +16,7 @@ struct BookSpeechView: View {
 					isOn: Binding(
 						get: { speech.book.voice != nil },
 						set: { speech.setBookVoice($0 ? (speech.effectiveVoice ?? "") : nil) }))
+				.accessibilityHint(followsSettings)
 				if let voice = speech.book.voice {
 					NavigationLink {
 						VoicePickerView(ttsManager: ttsManager, selected: voice.isEmpty ? nil : voice) { identifier in
@@ -37,6 +38,7 @@ struct BookSpeechView: View {
 					isOn: Binding(
 						get: { speech.book.ratePercent != nil },
 						set: { speech.setBookRatePercent($0 ? percentForSpeechRate(speech.defaultRate) : nil) }))
+				.accessibilityHint(followsSettings)
 				if let percent = speech.book.ratePercent {
 					SpeechRateRow(
 						rate: Binding(
@@ -49,6 +51,7 @@ struct BookSpeechView: View {
 					isOn: Binding(
 						get: { speech.book.pitchPercent != nil },
 						set: { speech.setBookPitchPercent($0 ? percentForPitch(speech.defaultPitch) : nil) }))
+				.accessibilityHint(followsSettings)
 				if let percent = speech.book.pitchPercent {
 					SpeechPitchRow(
 						pitch: Binding(
@@ -56,8 +59,8 @@ struct BookSpeechView: View {
 							set: { speech.setBookPitchPercent(percentForPitch($0)) }))
 				}
 			} footer: {
-				// TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
-				Text(t("Whatever is switched off follows Settings."))
+				// Each switch reads it as its hint, so swiping doesn't stop on it as well.
+				Text(followsSettings).accessibilityHidden(true)
 			}
 			Button {
 				ttsManager.speakSample(speechSampleText)
@@ -69,4 +72,7 @@ struct BookSpeechView: View {
 		.navigationTitle(t("Speech for This Book"))
 		.navigationBarTitleDisplayMode(.inline)
 	}
+
+	// TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does, also VoiceOver's hint on each switch
+	private var followsSettings: String { t("Whatever is switched off follows Settings.") }
 }
