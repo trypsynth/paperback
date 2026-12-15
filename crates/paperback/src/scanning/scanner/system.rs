@@ -32,7 +32,19 @@ impl SystemScanner {
 
 impl Scanner for SystemScanner {
 	fn list(&self) -> Result<Vec<ScannerInfo>, ScanError> {
-		let devices = pagescan::list_scanners().map_err(|error| convert(&error, false))?;
+		let cameras = pagescan::list_cameras().unwrap_or_else(|error| {
+			tracing::warn!(error = %error.message, "could not list cameras");
+			Vec::new()
+		});
+		let mut devices = match pagescan::list_scanners() {
+			Ok(devices) => devices,
+			Err(error) if cameras.is_empty() => return Err(convert(&error, false)),
+			Err(error) => {
+				tracing::warn!(error = %error.message, "could not list scanners");
+				Vec::new()
+			}
+		};
+		devices.extend(cameras);
 		Ok(devices.into_iter().map(info).collect())
 	}
 
@@ -81,6 +93,10 @@ impl Scanner for SystemScanner {
 		*self.current.lock().unwrap() = Current::default();
 	}
 
+	fn close(&self) {
+		pagescan::close_cameras();
+	}
+
 	fn events_on_main_thread(&self) -> bool {
 		cfg!(target_os = "macos")
 	}
@@ -88,7 +104,11 @@ impl Scanner for SystemScanner {
 
 fn options(scanner: &str, settings: ScanSettings) -> ScanOptions {
 	let mut options = ScanOptions::new(scanner);
-	options.source = if settings.source.is_feeder() { SourceChoice::Feeder } else { SourceChoice::Flatbed };
+	options.source = match settings.source {
+		Source::Flatbed => SourceChoice::Flatbed,
+		Source::Feeder | Source::FeederDuplex => SourceChoice::Feeder,
+		Source::Camera => SourceChoice::Auto,
+	};
 	options.duplex = settings.source == Source::FeederDuplex;
 	options.dpi = settings.dpi;
 	options.color = match settings.color {
@@ -109,6 +129,9 @@ fn info(device: pagescan::Device) -> ScannerInfo {
 	}
 	if device.sources.iter().any(|source| source.kind == SourceKind::Feeder && source.duplex) {
 		sources.push(Source::FeederDuplex);
+	}
+	if device.sources.iter().any(|source| source.kind == SourceKind::Camera) {
+		sources.push(Source::Camera);
 	}
 	ScannerInfo { id: device.id, name: device.name, sources, problem: device.error }
 }
@@ -143,6 +166,13 @@ mod tests {
 	fn a_two_sided_feeder_offers_both_feeder_choices() {
 		let info = info(device(&[(SourceKind::Flatbed, false), (SourceKind::Feeder, true)]));
 		assert_eq!(info.sources, vec![Source::Flatbed, Source::Feeder, Source::FeederDuplex]);
+	}
+
+	#[test]
+	fn a_camera_offers_itself_and_scans_from_its_own_source() {
+		assert_eq!(info(device(&[(SourceKind::Camera, false)])).sources, vec![Source::Camera]);
+		let options = options("camera:x", ScanSettings { source: Source::Camera, ..ScanSettings::default() });
+		assert_eq!((options.source, options.duplex), (SourceChoice::Auto, false));
 	}
 
 	#[test]

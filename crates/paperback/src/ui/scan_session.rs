@@ -312,6 +312,7 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		Source::Feeder => Mode::Feeder,
 		Source::FeederDuplex if skip_blank_sides => Mode::BothSidesSmart,
 		Source::FeederDuplex => Mode::BothSidesAll,
+		Source::Camera => Mode::Camera,
 	};
 	// TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 	let mut archive = match ScanArchive::create(&store::scans_dir(), &t("Scan")) {
@@ -326,7 +327,10 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 			return;
 		}
 	};
-	archive.set_resolution(settings.dpi);
+	// A camera's is set from each picture as it comes.
+	if settings.source != Source::Camera {
+		archive.set_resolution(settings.dpi);
+	}
 	let window = ScanningWindow::build(&shared.frame, settings.source.is_feeder());
 	bind_buttons(window);
 	let now = Instant::now();
@@ -639,8 +643,17 @@ struct Kept {
 /// A page is read (and turned if need be) before it's added, so it goes into the document once, already the right way up, with its text.
 fn sort_page(page: &DynamicImage, png: Vec<u8>, mode: Mode, recognize: &mut Recognize<'_>) -> Sorted {
 	match mode {
-		Mode::Flatbed if pages::is_blank(page) => Sorted::Blank,
+		Mode::Flatbed | Mode::Camera if pages::is_blank(page) => Sorted::Blank,
 		Mode::Flatbed => keep(png, pages::read(page, recognize), false, false),
+		Mode::Camera => {
+			let page = pages::brighten(page);
+			let png = encode_png(&page).unwrap_or_else(|error| {
+				tracing::warn!(%error, "a brightened camera page could not be encoded; keeping it as taken");
+				png
+			});
+			let read = pages::read(&page, &mut |image: &DynamicImage| recognize(&pages::enlarged(image)));
+			keep(png, read, false, false)
+		}
 		Mode::Feeder | Mode::BothSidesAll => {
 			let blank = pages::is_blank(page);
 			let read = if blank { pages::ReadPage::default() } else { pages::read(page, recognize) };
@@ -746,18 +759,23 @@ impl OcrJob<'_> {
 						tracing::warn!(%error, "a scanned page could not be decoded again");
 						post(Event::Unreadable);
 					}
-					Ok(page) => match sort_page(&page, png, self.mode, recognize) {
-						Sorted::Blank => post(Event::Blank),
-						Sorted::Dropped => post(Event::Dropped),
-						Sorted::Keep(kept) => match self.store(*kept) {
-							Ok(stored) => post(Event::Stored(Box::new(stored))),
-							Err(event) => {
-								failed = true;
-								(self.cancel)();
-								post(event);
-							}
-						},
-					},
+					Ok(page) => {
+						if self.mode == Mode::Camera {
+							self.archive.lock().unwrap().set_resolution(pages::camera_dpi(&page));
+						}
+						match sort_page(&page, png, self.mode, recognize) {
+							Sorted::Blank => post(Event::Blank),
+							Sorted::Dropped => post(Event::Dropped),
+							Sorted::Keep(kept) => match self.store(*kept) {
+								Ok(stored) => post(Event::Stored(Box::new(stored))),
+								Err(event) => {
+									failed = true;
+									(self.cancel)();
+									post(event);
+								}
+							},
+						}
+					}
 				},
 			}
 		}
@@ -1355,7 +1373,7 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 
 /// The Scanning window has closed: a scan still running is stopped, and the reader is taken to the document. If pages are still being read, the final count is said when they're done.
 fn finish() {
-	let Some((dm, label, pages, running, over)) = with_session(|session| {
+	let Some((dm, scanner, label, pages, running, over)) = with_session(|session| {
 		session.window = None;
 		let running = session.run.is_some();
 		if running {
@@ -1363,10 +1381,18 @@ fn finish() {
 		} else if session.dirty {
 			session.flush();
 		}
-		(Rc::clone(&session.shared.dm), session.shared.label, session.pages, running, session.is_over())
+		(
+			Rc::clone(&session.shared.dm),
+			Arc::clone(&session.shared.scanner),
+			session.shared.label,
+			session.pages,
+			running,
+			session.is_over(),
+		)
 	}) else {
 		return;
 	};
+	scanner.close();
 	if over {
 		SESSION.set(None);
 	}
@@ -1638,6 +1664,25 @@ mod tests {
 		assert_eq!(outcome.archive.page_count(), 3);
 		let numbers: Vec<i32> = archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
 		assert_eq!(numbers, vec![2]);
+	}
+
+	#[test]
+	fn a_camera_page_is_kept_brightened_and_sized_from_its_picture() {
+		let mut dim = sheet(false, false, true);
+		dim.pixels_mut().for_each(|pixel| pixel.0[0] = pixel.0[0] / 2 + 40);
+		let outcome = run_into(Mode::Camera, vec![DynamicImage::ImageLuma8(dim)], |_| {}, None);
+		assert!(matches!(&outcome.events[0], Event::Stored(stored) if stored.number == 1));
+		let mut kept = Vec::new();
+		outcome
+			.archive
+			.each_page(&mut |png| {
+				kept.push(png);
+				Ok(true)
+			})
+			.unwrap();
+		assert_eq!(archive::resolution(&kept[0]), Some(300 / 11));
+		let page = image::load_from_memory(&kept[0]).unwrap().to_luma8();
+		assert_eq!((page.get_pixel(5, 5).0[0], page.get_pixel(100, 62).0[0]), (255, 0));
 	}
 
 	#[test]

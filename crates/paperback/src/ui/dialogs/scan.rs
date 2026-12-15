@@ -74,15 +74,17 @@ pub fn show_scan_settings_dialog(
 	// TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
 	let skip_blank_sides = CheckBox::builder(&dialog).with_label(&t("S&kip blank pages")).build();
 	let sources_shown: Rc<RefCell<Vec<Source>>> = Rc::new(RefCell::new(Vec::new()));
-	let feeder_chosen = {
+	let source_chosen = {
 		let sources_shown = Rc::clone(&sources_shown);
 		move || {
 			let sources = sources_shown.borrow();
-			source_choice
-				.get_selection()
-				.and_then(|index| sources.get(usize::try_from(index).ok()?).copied())
-				.is_some_and(Source::is_feeder)
+			source_choice.get_selection().and_then(|index| sources.get(usize::try_from(index).ok()?).copied())
 		}
+	};
+	// A camera's picture is the size it is, and blank pages are a feeder's concern.
+	let fit_to_source = move |source: Option<Source>| {
+		skip_blank_sides.enable(source.is_some_and(Source::is_feeder));
+		resolution_choice.enable(source != Some(Source::Camera));
 	};
 	let show_settings = {
 		let sources_shown = Rc::clone(&sources_shown);
@@ -98,16 +100,16 @@ pub fn show_scan_settings_dialog(
 			}
 			let selected = sources.iter().position(|source| *source == settings.source).unwrap_or(0);
 			source_choice.set_selection(u32::try_from(selected).unwrap_or(0));
+			fit_to_source(sources.get(selected).copied());
 			*sources_shown.borrow_mut() = sources;
 			skip_blank_sides.set_value(remembered.skip_blank_sides(scanner));
-			skip_blank_sides.enable(settings.source.is_feeder());
 			color_choice.set_selection(u32::from(settings.color == ColorMode::Color));
 			let dpi = RESOLUTIONS.iter().position(|dpi| *dpi == settings.dpi).unwrap_or(2);
 			resolution_choice.set_selection(u32::try_from(dpi).unwrap_or(2));
 		}
 	};
 	show_settings(first);
-	source_choice.on_selection_changed(move |_| skip_blank_sides.enable(feeder_chosen()));
+	source_choice.on_selection_changed(move |_| fit_to_source(source_chosen()));
 	scanner_choice.on_selection_changed(move |event| {
 		if let Some(index) = event.get_selection().and_then(|index| usize::try_from(index).ok()) {
 			show_settings(index);
