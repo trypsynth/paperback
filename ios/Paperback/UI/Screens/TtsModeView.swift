@@ -33,13 +33,6 @@ struct TtsModeView: View {
 				if let percent = reading.progressPercent() {
 					ProgressScrubber(reading: reading, percent: percent)
 				}
-				if let chapter = reading.chapterProgress() {
-					// TRANSLATORS: Under the Listen screen's progress slider: how far through the current chapter the reader is; {} is like "30%, 120 words left"
-					Text(t("This chapter: {}").replacingOccurrences(of: "{}", with: untitled(chapter)))
-						.font(.caption)
-						.foregroundStyle(.secondary)
-						.multilineTextAlignment(.center)
-				}
 			}
 			if let remaining = viewModel.reading.sleepTimerRemaining {
 				Text(String(format: "Sleep timer: %d:%02d", remaining / 60, remaining % 60))
@@ -77,13 +70,6 @@ struct TtsModeView: View {
 		.readingBackground(viewModel)
 		.background(Color(.secondarySystemBackground))
 		.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-	}
-
-	/// The chapter's progress without its name, which is already the screen's heading.
-	private func untitled(_ chapter: ChapterProgressFfi) -> String {
-		var chapter = chapter
-		chapter.title = ""
-		return chapterProgressText(chapter)
 	}
 
 	/// The chapter being read, as the screen's heading.

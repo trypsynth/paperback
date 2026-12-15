@@ -27,6 +27,8 @@ struct AudioSpeedMenu: View {
 		.accessibilityLabel(t("Audio Speed"))
 		.accessibilityValue(audioSpeedLabel(narration.speed))
 		.accessibilityRemoveTraits(.isButton)
+		// Swiped, like the voice's rate, so a double-tap opening the presets would only be in the way.
+		.accessibilityAction {}
 		.accessibilityAdjustableAction { direction in
 			switch direction {
 			case .increment: narration.setSpeed(narration.speed + audioSpeedStep)

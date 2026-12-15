@@ -472,7 +472,6 @@ final class ReadingController {
 		return progress
 	}
 
-
 	/// How far into the recording, such as "1:02:03 of 10:30:00", or nil while a file's length is unknown.
 	func audioTimeText() -> String? {
 		guard let session = activeSession, let elapsed = audioElapsedMs() else { return nil }

@@ -28,6 +28,8 @@ private struct SpeechPercentRow: View {
 			slider
 		}
 		.accessibilityElement(children: .ignore)
+		// Otherwise a double-tap lands on the slider's middle and sets it to half.
+		.accessibilityAction {}
 		.accessibilityLabel(accessibilityTitle)
 		.accessibilityValue("\(percent)%")
 		.accessibilityAdjustableAction { direction in
