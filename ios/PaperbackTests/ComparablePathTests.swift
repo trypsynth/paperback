@@ -22,3 +22,26 @@ final class ComparablePathTests: XCTestCase {
 			AppViewModel.comparablePath(URL(fileURLWithPath: "/tmp//a.epub")))
 	}
 }
+
+final class CurrentContainerTests: XCTestCase {
+	private let home = "/var/mobile/Containers/Data/Application/NEW-ID"
+
+	/// Reinstalling gave the app a new folder, and the sample book in Documents was listed as missing under the old one.
+	func testABookInAnEarlierFolderIsLookedForInThisOne() {
+		XCTAssertEqual(
+			AppViewModel.pathInCurrentContainer(
+				"/var/mobile/Containers/Data/Application/OLD-ID/Documents/Alice.epub", home: home),
+			"\(home)/Documents/Alice.epub")
+	}
+
+	func testABookAlreadyInThisFolderIsLeftAlone() {
+		XCTAssertNil(AppViewModel.pathInCurrentContainer("\(home)/Documents/Alice.epub", home: home))
+		XCTAssertNil(AppViewModel.pathInCurrentContainer("/private\(home)/Documents/Alice.epub", home: home))
+	}
+
+	func testABookOutsideAnyAppFolderIsLeftAlone() {
+		XCTAssertNil(
+			AppViewModel.pathInCurrentContainer(
+				"/var/mobile/Library/Mobile Documents/com~apple~CloudDocs/Alice.epub", home: home))
+	}
+}

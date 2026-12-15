@@ -510,6 +510,12 @@ final class AppViewModel {
 		recentDocuments = paths.compactMap { path in
 			// Files picked from outside the app's container aren't readable by bare path once the picker's grant ends, so the bookmark is needed.
 			let resolved = resolvedURL(forPath: path)
+			if let resolved, case let moved = resolved.path(percentEncoded: false),
+				moved == Self.pathInCurrentContainer(path), !paths.contains(moved)
+			{
+				// Found in the app's new folder, so its place and the rest move there with it; a book already kept at the new path keeps its own, and this entry is only left out below.
+				movePathSettings(from: path, to: moved)
+			}
 			let url = resolved ?? URL(fileURLWithPath: path)
 			let title = url.deletingPathExtension().lastPathComponent
 			guard seen.insert(Self.comparablePath(url)).inserted else { return nil }
@@ -529,6 +535,8 @@ final class AppViewModel {
 	/// One file can be named with or without /private in front, or with a bookmark's spelling of the path, so they are compared resolved.
 	nonisolated static func comparablePath(_ url: URL) -> String {
 		var path = url.standardizedFileURL.resolvingSymlinksInPath().path(percentEncoded: false)
+		// Only a path that exists is resolved, so the link /var is to /private/var is undone here too.
+		if path.hasPrefix("/private/var/") || path.hasPrefix("/private/tmp/") { path.removeFirst("/private".count) }
 		// A folder that exists comes back with a slash on the end.
 		while path.count > 1, path.hasSuffix("/") { path.removeLast() }
 		return path
@@ -561,7 +569,9 @@ final class AppViewModel {
 		}
 		// Every spelling of the file's path the list holds, as the list shows them as one.
 		let paths = Set(
-			configManager.getRecentDocuments().filter { Self.comparablePath(URL(fileURLWithPath: $0)) == file })
+			configManager.getRecentDocuments().filter {
+				Self.comparablePath(URL(fileURLWithPath: Self.pathInCurrentContainer($0) ?? $0)) == file
+			})
 		for path in paths.union([url.path(percentEncoded: false)]) {
 			configManager.removeDocumentHistory(path: path)
 			UserDefaults.standard.removeObject(forKey: bookmarkKey(path))
@@ -577,7 +587,20 @@ final class AppViewModel {
 				return url
 			}
 		}
-		return FileManager.default.fileExists(atPath: path) ? URL(fileURLWithPath: path) : nil
+		if FileManager.default.fileExists(atPath: path) { return URL(fileURLWithPath: path) }
+		if let moved = Self.pathInCurrentContainer(path), FileManager.default.fileExists(atPath: moved) {
+			return URL(fileURLWithPath: moved)
+		}
+		return nil
+	}
+
+	/// A book in the app's own folder is kept under that folder's path, and iOS can give the app a new folder when it is installed again, so the same place in the present folder is where to look. Nil for a path outside an app's folder, or already in this one.
+	nonisolated static func pathInCurrentContainer(_ path: String, home: String = NSHomeDirectory()) -> String? {
+		guard let marker = path.range(of: "/Containers/Data/Application/") else { return nil }
+		let rest = path[marker.upperBound...]
+		guard let slash = rest.firstIndex(of: "/") else { return nil }
+		let moved = home + rest[slash...]
+		return comparablePath(URL(fileURLWithPath: moved)) == comparablePath(URL(fileURLWithPath: path)) ? nil : moved
 	}
 
 	/// A file in the app's own folder, such as one downloaded from a link, is found by its bookmark at a new path once an update moves the app's container, so what was kept under the old path moves to the new one. Otherwise closing it wouldn't clear it from the documents restored at launch.
