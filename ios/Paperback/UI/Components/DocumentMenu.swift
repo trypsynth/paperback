@@ -39,26 +39,11 @@ struct DocumentMenu: View {
 					Button(toggleModeTitle) { viewModel.reading.toggleTextMode() }
 				}
 			}
-			.accessibilityActions {
-				if showsReadAloud {
-					Button(readAloudTitle) { viewModel.reading.togglePlayPause() }
-				}
-			}
 	}
 
 	/// A recording reads itself, so voice settings mean nothing to it.
 	private var speaksWithTts: Bool {
 		!viewModel.reading.hasAudio
-	}
-
-	// Text mode has no reading bar, so this action starts reading aloud without reaching for the play button over the text.
-	private var showsReadAloud: Bool {
-		viewModel.reading.isTextMode && !viewModel.reading.isAudioOnly
-	}
-
-	// TRANSLATORS: VoiceOver action, and the label of the play button over the text, toggling text-to-speech playback; names what it does
-	private var readAloudTitle: String {
-		viewModel.reading.isPlayingNow ? t("Pause Read Aloud") : t("Read Aloud")
 	}
 
 	private var emptyMenu: some View {

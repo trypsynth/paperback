@@ -304,7 +304,7 @@ The iOS and Android apps use the same reading engine as the desktop, so they ope
 
 ### Reading and listening
 
-Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. On iOS, the Listen and Read switch under the tabs moves between them, and in Read a play button over the text starts reading aloud from where you are. On Android, switch between them from the More Options menu.
+Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. On iOS, the Listen and Read switch under the tabs moves between them. On Android, switch between them from the More Options menu.
 
 Audio books, like DAISY, M4B, and MP3 books, play their own recording instead.
 

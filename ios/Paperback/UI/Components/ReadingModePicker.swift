@@ -21,25 +21,3 @@ struct ReadingModePicker: View {
 		.pickerStyle(.segmented)
 	}
 }
-
-/// Reading the text has no playback bar, so this starts and stops reading aloud from where the reader is without going back to Listen.
-struct ReadAloudButton: View {
-	@Environment(AppViewModel.self) private var viewModel
-
-	var body: some View {
-		let playing = viewModel.reading.isPlayingNow
-		Button {
-			viewModel.reading.togglePlayPause()
-		} label: {
-			Image(systemName: playing ? "pause.fill" : "play.fill")
-				.font(.title2)
-				.foregroundStyle(.white)
-				.frame(width: 56, height: 56)
-				.background(Circle().fill(.tint))
-				.shadow(color: .black.opacity(0.2), radius: 6, y: 2)
-		}
-		.buttonStyle(.plain)
-		// TRANSLATORS: VoiceOver label for the round button over the text that starts or pauses reading aloud; names what tapping it does
-		.accessibilityLabel(playing ? t("Pause Read Aloud") : t("Read Aloud"))
-	}
-}

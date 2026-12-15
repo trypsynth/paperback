@@ -129,11 +129,6 @@ struct ReaderView: View {
 		if let tab = viewModel.activeTab {
 			if viewModel.reading.showsText {
 				TextModeView(tab: tab)
-					.overlay(alignment: .bottomTrailing) {
-						ReadAloudButton().environment(viewModel)
-							.padding(.trailing, 20)
-							.padding(.bottom, 12)
-					}
 			} else {
 				TtsModeView()
 			}
