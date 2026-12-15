@@ -172,4 +172,3 @@ private struct ProgressScrubber: View {
 		}
 	}
 }
-

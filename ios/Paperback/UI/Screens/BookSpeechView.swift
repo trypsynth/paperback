@@ -11,12 +11,8 @@ struct BookSpeechView: View {
 		Form {
 			Section {
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a voice of its own instead of the one in Settings
-				Toggle(
-					t("Own Voice"),
-					isOn: Binding(
-						get: { speech.book.voice != nil },
-						set: { speech.setBookVoice($0 ? (speech.effectiveVoice ?? "") : nil) }))
-				.accessibilityHint(followsSettings)
+				Toggle(t("Own Voice"), isOn: ownVoice)
+					.accessibilityHint(followsSettings)
 				if let voice = speech.book.voice {
 					NavigationLink {
 						VoicePickerView(ttsManager: ttsManager, selected: voice.isEmpty ? nil : voice) { identifier in
@@ -33,12 +29,8 @@ struct BookSpeechView: View {
 					}
 				}
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a speech rate of its own instead of the one in Settings
-				Toggle(
-					t("Own Rate"),
-					isOn: Binding(
-						get: { speech.book.ratePercent != nil },
-						set: { speech.setBookRatePercent($0 ? percentForSpeechRate(speech.defaultRate) : nil) }))
-				.accessibilityHint(followsSettings)
+				Toggle(t("Own Rate"), isOn: ownRate)
+					.accessibilityHint(followsSettings)
 				if let percent = speech.book.ratePercent {
 					SpeechRateRow(
 						rate: Binding(
@@ -46,12 +38,8 @@ struct BookSpeechView: View {
 							set: { speech.setBookRatePercent(percentForSpeechRate($0)) }))
 				}
 				// TRANSLATORS: Switch in Speech for This Book giving the open book a pitch of its own instead of the one in Settings
-				Toggle(
-					t("Own Pitch"),
-					isOn: Binding(
-						get: { speech.book.pitchPercent != nil },
-						set: { speech.setBookPitchPercent($0 ? percentForPitch(speech.defaultPitch) : nil) }))
-				.accessibilityHint(followsSettings)
+				Toggle(t("Own Pitch"), isOn: ownPitch)
+					.accessibilityHint(followsSettings)
 				if let percent = speech.book.pitchPercent {
 					SpeechPitchRow(
 						pitch: Binding(
@@ -74,5 +62,23 @@ struct BookSpeechView: View {
 	}
 
 	// TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does, also VoiceOver's hint on each switch
+	private var ownVoice: Binding<Bool> {
+		Binding(
+			get: { speech.book.voice != nil },
+			set: { speech.setBookVoice($0 ? (speech.effectiveVoice ?? "") : nil) })
+	}
+
+	private var ownRate: Binding<Bool> {
+		Binding(
+			get: { speech.book.ratePercent != nil },
+			set: { speech.setBookRatePercent($0 ? percentForSpeechRate(speech.defaultRate) : nil) })
+	}
+
+	private var ownPitch: Binding<Bool> {
+		Binding(
+			get: { speech.book.pitchPercent != nil },
+			set: { speech.setBookPitchPercent($0 ? percentForPitch(speech.defaultPitch) : nil) })
+	}
+
 	private var followsSettings: String { t("Whatever is switched off follows Settings.") }
 }

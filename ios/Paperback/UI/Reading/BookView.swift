@@ -92,7 +92,9 @@ final class BookView: UIScrollView {
 	}
 
 	private var pageColor: UIColor {
-		guard isHighContrast else { return style.paper ? UIColor(named: "PaperPage") ?? .systemBackground : .systemBackground }
+		guard isHighContrast else {
+			return style.paper ? UIColor(named: "PaperPage") ?? .systemBackground : .systemBackground
+		}
 		return traitCollection.userInterfaceStyle == .dark ? .black : .white
 	}
 
@@ -199,7 +201,8 @@ final class BookView: UIScrollView {
 		var height = pictureSize(picture, width: width).height
 		if !model.unit(index).description.isEmpty {
 			configure(caption: sizingLabel, forUnit: index)
-			height += captionGap + sizingLabel.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+			let caption = sizingLabel.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+			height += captionGap + caption.height
 		}
 		return ceil(height)
 	}
