@@ -14,8 +14,21 @@ struct ReaderView: View {
 				.safeAreaInset(edge: .bottom) { bottomBar }
 		}
 		.safeAreaInset(edge: .top, spacing: 0) {
-			if !viewModel.tabs.isEmpty {
-				TabStripView().environment(viewModel)
+			VStack(spacing: 0) {
+				if !viewModel.tabs.isEmpty {
+					TabStripView().environment(viewModel)
+				}
+				// Under the tabs, so VoiceOver reaches it after the bar and the open books, just before what it switches.
+				if viewModel.activeTab != nil, !viewModel.reading.isAudioOnly {
+					ReadingModePicker()
+						.environment(viewModel)
+						.frame(maxWidth: 320)
+						.padding(.horizontal, 16)
+						.padding(.vertical, 8)
+						.frame(maxWidth: .infinity)
+						.background(.bar)
+						.overlay(alignment: .bottom) { Divider() }
+				}
 			}
 		}
 		.navigationDestination(isPresented: $navigation.showToc) {
@@ -169,12 +182,6 @@ struct ReaderView: View {
 
 	@ToolbarContentBuilder
 	private var readerToolbar: some ToolbarContent {
-		// Takes the title's place; the tab strip under it already names the book.
-		if viewModel.activeTab != nil, !viewModel.reading.isAudioOnly {
-			ToolbarItem(placement: .principal) {
-				ReadingModePicker().environment(viewModel)
-			}
-		}
 		ToolbarItemGroup(placement: .topBarTrailing) {
 			if viewModel.activeTab != nil {
 				BookmarkButton().environment(viewModel)

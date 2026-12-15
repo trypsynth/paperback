@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Listening and reading the text side by side in the navigation bar, so it is plain which one is showing and how to get to the other.
+/// Listening and reading the text side by side under the tabs, so it is plain which one is showing and how to get to the other.
 struct ReadingModePicker: View {
 	@Environment(AppViewModel.self) private var viewModel
 
@@ -19,7 +19,6 @@ struct ReadingModePicker: View {
 			Text(t("Read")).tag(true)
 		}
 		.pickerStyle(.segmented)
-		.fixedSize()
 	}
 }
 
