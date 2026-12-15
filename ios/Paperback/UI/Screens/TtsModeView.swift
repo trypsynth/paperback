@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TtsModeView: View {
 	@Environment(AppViewModel.self) private var viewModel
+	@Environment(\.colorSchemeContrast) private var systemContrast
 
 	var body: some View {
 		VStack(spacing: 16) {
@@ -43,6 +44,13 @@ struct TtsModeView: View {
 		.padding(.horizontal, 20)
 		.padding(.top, 12)
 		.padding(.bottom, 8)
+		.frame(maxWidth: .infinity, maxHeight: .infinity)
+		// The same page as Read's, so switching modes doesn't flash from paper to white.
+		.background {
+			if viewModel.paperPage && !viewModel.highContrastText && systemContrast != .increased {
+				Color("PaperPage").ignoresSafeArea()
+			}
+		}
 	}
 
 	/// The passage being read, in a card as tall as it needs, which scrolls once it is taller than the room there is.
@@ -52,6 +60,8 @@ struct TtsModeView: View {
 			ScrollView { passageCard }
 				.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
 		}
+		// On an iPad or a phone on its side, a comfortable line rather than one across the whole screen.
+		.frame(maxWidth: 680)
 	}
 
 	private var passageCard: some View {

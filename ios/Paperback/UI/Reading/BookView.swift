@@ -7,6 +7,8 @@ struct ReadingStyle: Equatable {
 	var paragraphSpacingChoice = 0
 	var alignmentChoice = 0
 	var highContrast = false
+	var serif = false
+	var paper = false
 }
 
 /// The whole book as one accessibility container, so Read All never runs out of elements; a page of it is drawn, and turns to follow focus.
@@ -26,6 +28,7 @@ final class BookView: UIScrollView {
 	/// Frames of the units on the page, from `pageStart` on, in this view's coordinates.
 	private var pageFrames: [CGRect] = []
 	private var labels: [UILabel] = []
+	private var pictureViews: [UIImageView] = []
 	/// The label drawing each unit on the page that isn't a table row.
 	private var labelOfUnit: [Int: UILabel] = [:]
 	private var liveElements: [Int: ParagraphElement] = [:]
@@ -84,12 +87,12 @@ final class BookView: UIScrollView {
 	}
 
 	private var textColor: UIColor {
-		guard isHighContrast else { return .label }
+		guard isHighContrast else { return style.paper ? UIColor(named: "PaperText") ?? .label : .label }
 		return traitCollection.userInterfaceStyle == .dark ? .white : .black
 	}
 
 	private var pageColor: UIColor {
-		guard isHighContrast else { return .systemBackground }
+		guard isHighContrast else { return style.paper ? UIColor(named: "PaperPage") ?? .systemBackground : .systemBackground }
 		return traitCollection.userInterfaceStyle == .dark ? .black : .white
 	}
 
@@ -132,7 +135,10 @@ final class BookView: UIScrollView {
 		case .paragraph, .listItem:
 			break
 		}
-		let font = UIFont.systemFont(ofSize: size)
+		var font = UIFont.systemFont(ofSize: size)
+		if style.serif, let serif = font.fontDescriptor.withDesign(.serif) {
+			font = UIFont(descriptor: serif, size: size)
+		}
 		guard !traits.isEmpty, let descriptor = font.fontDescriptor.withSymbolicTraits(traits) else { return font }
 		return UIFont(descriptor: descriptor, size: size)
 	}
@@ -152,7 +158,50 @@ final class BookView: UIScrollView {
 
 	private var textArea: CGRect {
 		let safe = bounds.inset(by: safeAreaInsets)
-		return safe.inset(by: UIEdgeInsets(top: 16, left: layoutMargins.left, bottom: 16, right: layoutMargins.right))
+		let area = safe.inset(
+			by: UIEdgeInsets(top: 16, left: layoutMargins.left, bottom: 16, right: layoutMargins.right))
+		// About 70 characters a line, the most that reads comfortably; a phone held upright is narrower than this anyway.
+		let comfortable = bodySize * 36
+		guard area.width > comfortable else { return area }
+		return area.insetBy(dx: ((area.width - comfortable) / 2).rounded(.down), dy: 0)
+	}
+
+	// MARK: Pictures
+
+	/// A picture's caption: its description, small and centred under it as in a printed book.
+	private func configure(caption label: UILabel, forUnit index: Int) {
+		let paragraph = NSMutableParagraphStyle()
+		paragraph.alignment = .center
+		var font = UIFont.systemFont(ofSize: bodySize * 0.85)
+		if style.serif, let serif = font.fontDescriptor.withDesign(.serif) {
+			font = UIFont(descriptor: serif, size: font.pointSize)
+		}
+		label.attributedText = NSAttributedString(
+			string: model.unit(index).description,
+			attributes: [
+				.font: font, .paragraphStyle: paragraph,
+				.foregroundColor: isHighContrast ? textColor : UIColor.secondaryLabel,
+			])
+		label.numberOfLines = 0
+	}
+
+	/// Space between a picture and its caption.
+	private var captionGap: CGFloat { bodySize * 0.5 }
+
+	/// A picture no bigger than its own size, as wide as the text at most, and short enough to leave room for text on the page.
+	private func pictureSize(_ picture: UIImage, width: CGFloat) -> CGSize {
+		let tallest = max(textArea.height * 0.6, 1)
+		let scale = min(1, width / picture.size.width, tallest / picture.size.height)
+		return CGSize(width: floor(picture.size.width * scale), height: floor(picture.size.height * scale))
+	}
+
+	private func heightOfPicture(_ picture: UIImage, unit index: Int, width: CGFloat) -> CGFloat {
+		var height = pictureSize(picture, width: width).height
+		if !model.unit(index).description.isEmpty {
+			configure(caption: sizingLabel, forUnit: index)
+			height += captionGap + sizingLabel.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
+		}
+		return ceil(height)
 	}
 
 	private func configure(_ label: UILabel, forUnit index: Int) {
@@ -196,6 +245,8 @@ final class BookView: UIScrollView {
 					).height)
 			}
 			height = ceil(height)
+		} else if let picture = model.picture(index) {
+			height = heightOfPicture(picture, unit: index, width: width)
 		} else {
 			configure(sizingLabel, forUnit: index)
 			height = ceil(sizingLabel.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
@@ -254,6 +305,20 @@ final class BookView: UIScrollView {
 		pageFrames = pageFrames(from: pageStart)
 		labelOfUnit.removeAll()
 		var used = 0
+		var usedPictures = 0
+		func nextPictureView() -> UIImageView {
+			if usedPictures == pictureViews.count {
+				let view = UIImageView()
+				view.contentMode = .scaleAspectFit
+				view.isAccessibilityElement = false
+				// Smart Invert would turn a photo into its negative.
+				view.accessibilityIgnoresInvertColors = true
+				addSubview(view)
+				pictureViews.append(view)
+			}
+			usedPictures += 1
+			return pictureViews[usedPictures - 1]
+		}
 		func nextLabel() -> UILabel {
 			if used == labels.count {
 				let label = UILabel()
@@ -276,6 +341,22 @@ final class BookView: UIScrollView {
 					).insetBy(dx: 3, dy: 0)
 					label.isHidden = false
 				}
+			} else if let picture = model.picture(index) {
+				let view = nextPictureView()
+				view.image = picture
+				let size = pictureSize(picture, width: frame.width)
+				view.frame = CGRect(
+					x: frame.midX - size.width / 2, y: frame.minY, width: size.width, height: size.height)
+				view.isHidden = false
+				if !model.unit(index).description.isEmpty {
+					let label = nextLabel()
+					configure(caption: label, forUnit: index)
+					label.frame = CGRect(
+						x: frame.minX, y: view.frame.maxY + captionGap, width: frame.width,
+						height: frame.maxY - view.frame.maxY - captionGap)
+					label.isHidden = false
+					labelOfUnit[index] = label
+				}
 			} else {
 				let label = nextLabel()
 				configure(label, forUnit: index)
@@ -286,6 +367,10 @@ final class BookView: UIScrollView {
 		}
 		for label in labels[used...] {
 			label.isHidden = true
+		}
+		for view in pictureViews[usedPictures...] {
+			view.isHidden = true
+			view.image = nil
 		}
 	}
 

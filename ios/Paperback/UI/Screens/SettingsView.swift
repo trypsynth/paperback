@@ -192,6 +192,16 @@ private struct ReadabilitySettingsSection: View {
 				Text(t("Wide")).tag(2)
 			}
 			.menuPickerTraits()
+			// TRANSLATORS: Label for the picker choosing the typeface of book text
+			Picker(t("Font"), selection: $viewModel.readingFontChoice) {
+				// TRANSLATORS: Font option using the phone's own sans-serif typeface
+				Text(t("System")).tag(0)
+				// TRANSLATORS: Font option using a serif typeface, as printed books do
+				Text(t("Serif")).tag(1)
+			}
+			.menuPickerTraits()
+			// TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+			Toggle(t("Paper Page"), isOn: $viewModel.paperPage)
 			// TRANSLATORS: Label for the picker choosing whether the app follows the system light/dark setting or is pinned to one of them
 			Picker(t("Appearance"), selection: $viewModel.appearanceChoice) {
 				// TRANSLATORS: Appearance option following the phone's own light/dark setting

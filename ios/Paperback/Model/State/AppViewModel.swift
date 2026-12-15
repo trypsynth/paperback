@@ -50,6 +50,14 @@ final class AppViewModel {
 	var textAlignmentChoice: Int = 0 {
 		didSet { configManager.setAppInt(key: "text_alignment", value: Int32(textAlignmentChoice)) }
 	}
+	/// 0 the system font, 1 serif (New York), for book text in Read and Listen.
+	var readingFontChoice: Int = 0 {
+		didSet { configManager.setAppInt(key: "reading_font", value: Int32(readingFontChoice)) }
+	}
+	/// A warm page and softer text, the website's, in place of the system's white and black.
+	var paperPage: Bool = true {
+		didSet { configManager.setAppBool(key: "paper_page", value: paperPage) }
+	}
 	/// Off by default because the swipe actions on the play button that replace these are not discoverable on their own.
 	var hidePrevNextButtons: Bool = false {
 		didSet { configManager.setAppBool(key: "hide_prev_next_buttons", value: hidePrevNextButtons) }
@@ -99,6 +107,8 @@ final class AppViewModel {
 		lineSpacingChoice = Int(configManager.getAppInt(key: "line_spacing", defaultValue: 0))
 		paragraphSpacingChoice = Int(configManager.getAppInt(key: "paragraph_spacing", defaultValue: 0))
 		textAlignmentChoice = Int(configManager.getAppInt(key: "text_alignment", defaultValue: 0))
+		readingFontChoice = Int(configManager.getAppInt(key: "reading_font", defaultValue: 0))
+		paperPage = configManager.getAppBool(key: "paper_page", defaultValue: true)
 		hidePrevNextButtons = configManager.getAppBool(key: "hide_prev_next_buttons", defaultValue: false)
 		appearanceChoice = Int(configManager.getAppInt(key: "appearance", defaultValue: 0))
 		highContrastText = configManager.getAppBool(key: "high_contrast_text", defaultValue: false)

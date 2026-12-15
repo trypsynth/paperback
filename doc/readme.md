@@ -353,7 +353,7 @@ The More Options menu is where everything else lives. Some items work a little d
 * **Help:** opens this readme.
 * **Settings:**
     * **Text to speech:** the voice, speech rate, and pitch, a Play Sample button to hear them, and the pause between paragraphs. Android also lets you pick the speech engine. On iOS, this is also where the speech dictionary is: rules that change how words are spoken, for every voice or just some.
-    * **Readability:** text size, line spacing, paragraph spacing, alignment, and high contrast text. iOS also has light and dark appearance.
+    * **Readability:** text size, line spacing, paragraph spacing, alignment, and high contrast text. iOS also has light and dark appearance, a serif font, and a warm Paper Page, on by default, and draws a book's pictures in Read, where VoiceOver still reads their descriptions.
     * **Behavior:** whether to reopen your documents when the app starts, which way a swipe on the play button moves, and whether to hide the previous and next buttons. Android also has the in-app file browser here.
 
 ### Keyboards and headsets

@@ -9,6 +9,8 @@ struct ReadabilityStyle: ViewModifier {
 	let paragraphSpacingChoice: Int
 	let alignmentChoice: Int
 	let highContrast: Bool
+	var serif = false
+	var paper = false
 
 	@Environment(\.colorScheme) private var colorScheme
 	/// Increase Contrast in iOS Settings counts as asking for high contrast here too.
@@ -52,13 +54,13 @@ struct ReadabilityStyle: ViewModifier {
 	}
 
 	private var textColor: Color? {
-		guard highContrast || systemContrast == .increased else { return nil }
+		guard highContrast || systemContrast == .increased else { return paper ? Color("PaperText") : nil }
 		return colorScheme == .dark ? .white : .black
 	}
 
 	func body(content: Content) -> some View {
 		content
-			.font(.system(size: fontSize))
+			.font(.system(size: fontSize, design: serif ? .serif : .default))
 			.lineSpacing(lineSpacing)
 			.multilineTextAlignment(alignment)
 			.padding(.vertical, paragraphPadding)
@@ -92,7 +94,9 @@ extension View {
 				lineSpacingChoice: viewModel.lineSpacingChoice,
 				paragraphSpacingChoice: viewModel.paragraphSpacingChoice,
 				alignmentChoice: viewModel.textAlignmentChoice,
-				highContrast: viewModel.highContrastText
+				highContrast: viewModel.highContrastText,
+				serif: viewModel.readingFontChoice == 1,
+				paper: viewModel.paperPage
 			)
 		)
 	}

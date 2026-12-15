@@ -2,6 +2,7 @@ import SwiftUI
 
 struct TextModeView: View {
 	@Environment(AppViewModel.self) private var viewModel
+	@Environment(\.colorSchemeContrast) private var systemContrast
 	let tab: DocumentTab
 
 	var body: some View {
@@ -11,10 +12,17 @@ struct TextModeView: View {
 				style: ReadingStyle(
 					scalePercent: viewModel.textScalePercent, lineSpacingChoice: viewModel.lineSpacingChoice,
 					paragraphSpacingChoice: viewModel.paragraphSpacingChoice,
-					alignmentChoice: viewModel.textAlignmentChoice, highContrast: viewModel.highContrastText)
+					alignmentChoice: viewModel.textAlignmentChoice, highContrast: viewModel.highContrastText,
+					serif: viewModel.readingFontChoice == 1, paper: viewModel.paperPage)
 			)
 			// A document read again with a new page layout gets a new model, which needs a new reading screen.
 			.id(ObjectIdentifier(model))
+			// The page's colour carries on under the home indicator rather than stopping at a white strip.
+			.background {
+				if viewModel.paperPage && !viewModel.highContrastText && systemContrast != .increased {
+					Color("PaperPage").ignoresSafeArea()
+				}
+			}
 		} else {
 			Text("No document open.")
 				.padding()
