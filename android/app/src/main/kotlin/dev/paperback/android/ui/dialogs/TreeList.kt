@@ -46,10 +46,7 @@ fun flattenVisibleTreeIndices(itemCount: Int, levelAt: (Int) -> Int, expandedInd
 fun hasTreeChildren(itemCount: Int, levelAt: (Int) -> Int, index: Int): Boolean =
 	index + 1 < itemCount && levelAt(index + 1) > levelAt(index)
 
-/**
- * The title drawn in a tree row. The row's own description already says the title, with its level, and the row
- * merges its children, so the title is kept out of what TalkBack reads; otherwise it is read a second time.
- */
+/** The title drawn in a tree row, kept out of what TalkBack reads: the row merges its children and its description already says the title with its level, so it would be read twice. */
 @Composable
 fun TreeRowTitle(
 	text: String,
