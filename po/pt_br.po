@@ -434,10 +434,11 @@ msgid "Saved as %s."
 msgstr "Salvo como %s."
 
 #. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+#, fuzzy
 msgid "Saved %d image, %s to %s."
 msgid_plural "Saved %d images, %s to %s."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Salva %d imagem, de %s a %s."
+msgstr[1] "Salvas %d imagens, de %s a %s."
 
 #. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
 #, fuzzy
@@ -2112,10 +2113,11 @@ msgid "After 1 day"
 msgstr "Após 1 dia"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Após %d hora"
+msgstr[1] "Após %d horas"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2619,10 +2621,11 @@ msgid "%s already exists. Replace it?"
 msgstr "%s já existe. Deseja substituí-lo?"
 
 #. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+#, fuzzy
 msgid "%d of the image files already exists. Replace it?"
 msgid_plural "%d of the image files already exist. Replace them?"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%d dos arquivos de imagem já existe. Substituí-lo?"
+msgstr[1] "%d dos arquivos de imagem já existem. Substituí-los?"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 #, fuzzy
