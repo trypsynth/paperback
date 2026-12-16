@@ -1,4 +1,4 @@
-# Paperback - wersja 1.2
+# Paperback - wersja 1.3
 
 ## Wprowadzenie
 
