@@ -417,6 +417,43 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 ## Changelog
 
+### Version 1.3
+
+#### Added
+
+##### iOS
+* A Listen and Read switch under the tabs replaces the mode items in the menu. Listen shows the chapter and a larger passage, with a slider through the book, and the reading bar's controls look like buttons.
+* Read draws a book's pictures, with their descriptions as captions.
+* Paperback's own colors, a warm Paper Page, and a choice of serif font for book text. On an iPad, lines keep a comfortable width.
+* With no book open, Paperback says what it does, offers Open a Book, and offers Try a Sample Book, which opens an illustrated Alice's Adventures in Wonderland.
+
+##### Scanning
+* Save Scan As also saves a scan as JPEG images or a PDF. These keep the pictures only, not the recognized text.
+* On Windows, Scan Document works with document cameras, such as Freedom Scientific's PEARL. Each press of Scan Next Page takes one picture, and the picture is brightened for OCR.
+
+##### New Formats
+* Japanese braille files from BES and the editors that write it (`.bes`, `.bet`), back-translated to kana, with the headings the transcriber marked.
+
+##### General
+* On Windows and macOS, pictures are drawn in the text, under the paragraph they belong to.
+* On macOS, VoiceOver says "link" on the links in a document and lists them in its Links rotor, and clicking a link follows it, as `Enter` does.
+* Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they're protected by DRM instead of failing as if they were broken.
+
+#### Changed
+* The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.
+* After you say No to an update, Paperback waits 12 hours before it asks again, instead of asking at every start. Choose 1 hour, 1 day, or the next start in the General tab of Settings. Check for Updates still always checks.
+* iOS: More options is grouped, Recent Documents is in Open Book, Close All is in the tabs, and Word Count is gone from the menu. Document Info still shows the words.
+* iOS: speech rate and pitch in Settings, and the reading bar's speed, are each one adjustable control for VoiceOver, and the progress slider says only its percentage.
+* Linux: setup asks the same questions as the Windows installer, Paperback shows in Open with for every format it reads, and file managers now know braille, Info, OS/2, and Kindle files.
+
+#### Fixed
+* Chinese and Japanese books count each character and kana as a word, so their word counts and reading times are no longer far too low.
+* A zip of audio book parts made on a Mac no longer lists the Mac's hidden files as tracks, and opens much faster.
+* iOS: long paragraphs are read to the end on iOS 27.2, instead of skipping to the next paragraph.
+* iOS: the lock screen shows how far into an audio book you are and how long it runs.
+* iOS: the books reopened at launch show as open in Recent Documents, each book is listed once, and a book in Paperback's own folder is found again after a reinstall.
+* Linux: line and paragraph spacing work.
+
 ### Version 1.2
 
 #### Added
