@@ -128,12 +128,16 @@ fun MainScreen(
 	val paragraphSpacing by settings.paragraphSpacing.state.collectAsStateWithLifecycle()
 	val textAlignment by settings.textAlignment.state.collectAsStateWithLifecycle()
 	val highContrastText by settings.highContrastText.state.collectAsStateWithLifecycle()
+	val paperPage by settings.paperPage.state.collectAsStateWithLifecycle()
+	val readingFont by settings.readingFont.state.collectAsStateWithLifecycle()
 	val readability = rememberReadabilityStyle(
 		textScalePercent,
 		lineSpacing,
 		paragraphSpacing,
 		textAlignment,
-		highContrastText
+		highContrastText,
+		paperPage,
+		serif = readingFont == 1
 	)
 	val bookmarkRevision by viewModel.bookmarks.revision.collectAsStateWithLifecycle()
 	// An audio-only book's bookmarks are times, so whether one is here changes as it plays.

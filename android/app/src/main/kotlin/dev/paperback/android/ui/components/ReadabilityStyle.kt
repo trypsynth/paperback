@@ -8,11 +8,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import dev.paperback.android.theme.PaperDark
+import dev.paperback.android.theme.PaperLight
 
-/** [background] stays [Color.Unspecified] unless high contrast is on, so the theme's surface shows through. */
+/** [background] stays [Color.Unspecified] when neither high contrast nor Paper Page is on, so the theme's surface shows through. */
 @Immutable
 data class ReadabilityStyle(
 	val textStyle: TextStyle,
@@ -21,12 +24,19 @@ data class ReadabilityStyle(
 )
 
 @Immutable
-data class HighContrastColors(val text: Color, val background: Color)
+data class PageColors(val text: Color, val background: Color)
 
-fun highContrastColors(darkTheme: Boolean): HighContrastColors = if (darkTheme) {
-	HighContrastColors(text = Color.White, background = Color.Black)
+fun highContrastColors(darkTheme: Boolean): PageColors = if (darkTheme) {
+	PageColors(text = Color.White, background = Color.Black)
 } else {
-	HighContrastColors(text = Color.Black, background = Color.White)
+	PageColors(text = Color.Black, background = Color.White)
+}
+
+/** The page behind book text and the text on it: high contrast wins over Paper Page, and with neither the theme's own colors stay. */
+fun pageColors(highContrast: Boolean, paperPage: Boolean, darkTheme: Boolean): PageColors? = when {
+	highContrast -> highContrastColors(darkTheme)
+	paperPage -> (if (darkTheme) PaperDark else PaperLight).let { PageColors(text = it.text, background = it.page) }
+	else -> null
 }
 
 /** Size multiplies the sp body style rather than setting points, so a device-wide font scale is kept and scaled further. */
@@ -36,7 +46,9 @@ fun rememberReadabilityStyle(
 	lineSpacingChoice: Int,
 	paragraphSpacingChoice: Int,
 	alignmentChoice: Int,
-	highContrast: Boolean
+	highContrast: Boolean,
+	paperPage: Boolean,
+	serif: Boolean
 ): ReadabilityStyle {
 	val base = MaterialTheme.typography.bodyLarge
 	val density = LocalDensity.current
@@ -49,6 +61,8 @@ fun rememberReadabilityStyle(
 		paragraphSpacingChoice,
 		alignmentChoice,
 		highContrast,
+		paperPage,
+		serif,
 		darkTheme
 	) {
 		val fontSize = base.fontSize * (scalePercent / 100f)
@@ -71,9 +85,10 @@ fun rememberReadabilityStyle(
 			3 -> TextAlign.Justify
 			else -> TextAlign.Start
 		}
-		val contrast = if (highContrast) highContrastColors(darkTheme) else null
+		val contrast = pageColors(highContrast, paperPage, darkTheme)
 		ReadabilityStyle(
 			textStyle = base.copy(
+				fontFamily = if (serif) FontFamily.Serif else base.fontFamily,
 				fontSize = fontSize,
 				lineHeight = fontSize * (base.lineHeight.value / base.fontSize.value + extraLineSpacing),
 				textAlign = alignment,
