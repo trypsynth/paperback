@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - versão 1.2</title>
+<title>Paperback - versão 1.3</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---versão-12">Paperback - versão 1.2</h1>
+<h1 id="paperback---versão-13">Paperback - versão 1.3</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#introdução">Introdução</a></li>
@@ -89,29 +89,35 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#registro-de-mudanças">Registro de Mudanças</a><ul>
-<li><a href="#versão-12">Versão 1.2</a><ul>
+<li><a href="#versão-13">Versão 1.3</a><ul>
 <li><a href="#adicionado">Adicionado</a></li>
-<li><a href="#alterações">Alterações</a></li>
+<li><a href="#alterado">Alterado</a></li>
 <li><a href="#corrigido">Corrigido</a></li>
 </ul>
 </li>
-<li><a href="#versão-11">Versão 1.1</a><ul>
+<li><a href="#versão-12">Versão 1.2</a><ul>
 <li><a href="#adicionado-1">Adicionado</a></li>
-<li><a href="#alterado">Alterado</a></li>
+<li><a href="#alterações">Alterações</a></li>
 <li><a href="#corrigido-1">Corrigido</a></li>
 </ul>
 </li>
-<li><a href="#versão-10">Versão 1.0</a><ul>
+<li><a href="#versão-11">Versão 1.1</a><ul>
 <li><a href="#adicionado-2">Adicionado</a></li>
+<li><a href="#alterado-1">Alterado</a></li>
 <li><a href="#corrigido-2">Corrigido</a></li>
+</ul>
+</li>
+<li><a href="#versão-10">Versão 1.0</a><ul>
+<li><a href="#adicionado-3">Adicionado</a></li>
+<li><a href="#corrigido-3">Corrigido</a></li>
 <li><a href="#ios-e-android-5">iOS e Android</a></li>
 </ul>
 </li>
 <li><a href="#versão-092">Versão 0.9.2</a></li>
 <li><a href="#versão-091">Versão 0.9.1</a></li>
 <li><a href="#versão-090">Versão 0.9.0</a><ul>
-<li><a href="#adicionado-3">Adicionado</a></li>
-<li><a href="#corrigido-3">Corrigido</a></li>
+<li><a href="#adicionado-4">Adicionado</a></li>
+<li><a href="#corrigido-4">Corrigido</a></li>
 </ul>
 </li>
 <li><a href="#versão-085">Versão 0.8.5</a></li>
@@ -386,13 +392,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="abrindo-documentos">Abrindo documentos</h3>
 <ul>
 <li>Use o botão Livro Aberto, ou abra um documento do aplicativo Arquivos ou de outro aplicativo e escolha Paperback.</li>
+<li>No iOS, sem nenhum documento aberto, Try a Sample Book abre o livro ilustrado <em>Alice’s Adventures in Wonderland</em> que acompanha o aplicativo. Ele é salvo na pasta do Paperback no aplicativo Arquivos, então você pode excluí-lo de lá.</li>
 <li>No Android, você pode ativar o navegador de arquivos do aplicativo em Configurações. É necessária a permissão de Acesso a Todos os Arquivos e abre arquivos grandes diretamente em vez de copiá-los primeiro.</li>
-<li>Toque e mantenha pressionado o botão Livro Aberto para importar ou exportar dados do documento (<code>.paperback</code>), os mesmos arquivos que o aplicativo para desktop usa.</li>
+<li>Toque e mantenha pressionado o botão Livro Aberto para importar ou exportar dados do documento (<code>.paperback</code>), os mesmos arquivos que o aplicativo para desktop usa. No iOS, o toque longo e as ações de leitor de tela do botão também abrem Documentos recentes.</li>
 </ul>
 <h3 id="leitura-e-audição">Leitura e audição</h3>
-<p>Cada app tem duas formas de ler um documento. No modo de texto, você lê o texto com seu leitor de tela. No modo de leitura em voz alta, o Paperback lê o texto para você com a voz que você escolhe em Configurações, e continua funcionando em segundo plano e na tela de bloqueio. Alterne entre eles no menu Mais opções.</p>
+<p>Cada aplicativo tem duas formas de ler um documento. No modo de texto, você lê o texto com seu leitor de tela. No modo de leitura em voz alta, o Paperback lê o texto para você com a voz que você escolhe em Configurações, e continua funcionando em segundo plano e na tela de bloqueio. No iOS, a chave Ouvir e Ler abaixo das abas alterna entre eles. No Android, alterne entre eles no menu Mais opções.</p>
 <p>Audiolivros, como DAISY, M4B e livros MP3, reproduzem sua própria gravação.</p>
-<p>No modo de leitura em voz alta, a tela mostra o quanto você avançou no livro. Toque nela para ver o capítulo: seu nome, o quanto você avançou nele e quantas palavras ainda faltam, por exemplo, “Chapter 3, 42%, 1,850 words left” (Capítulo 3, 42%, 1.850 palavras restantes). Em um audiolivro, mostra o tempo, por exemplo, “Chapter 3, 4:10 of 12:00, 7:50 left” (Capítulo 3, 4:10 de 12:00, 7:50 restante). Toque novamente para voltar ao livro todo.</p>
+<p>No modo de leitura em voz alta, a tela mostra o quanto você avançou no livro. No iOS, é um controle deslizante: deslize para cima ou para baixo nele, ou arraste-o, para se mover pelo livro de porcentagem em porcentagem, ou pela gravação em um audiolivro, e o capítulo em que você está é nomeado no topo da tela. No Android, toque nela para ver o capítulo: seu nome, o quanto você avançou nele e quantas palavras ainda faltam, por exemplo, “Chapter 3, 42%, 1,850 words left” (Capítulo 3, 42%, 1.850 palavras restantes). Em um audiolivro, mostra o tempo, por exemplo, “Chapter 3, 4:10 of 12:00, 7:50 left” (Capítulo 3, 4:10 de 12:00, 7:50 restante). Toque novamente para voltar ao livro todo.</p>
 <h3 id="a-barra-de-leitura">A barra de leitura</h3>
 <p>A barra na parte inferior da tela tem, da esquerda para a direita:</p>
 <ul>
@@ -416,15 +423,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="mais-opções">Mais opções</h3>
 <p>O menu Mais opções é onde tudo mais fica. Alguns itens funcionam um pouco diferente em cada app.</p>
 <ul>
-<li><strong>Switch to TTS Mode or Switch to Text Mode:</strong> move entre o modo de leitura em voz alta e o modo de texto, descritos acima. No modo de texto, um item Leitura em voz alta inicia e pausa a leitura em voz alta sem sair do modo de texto.</li>
+<li><strong>Switch to TTS Mode ou Switch to Text Mode (Android):</strong> alterna entre o modo de leitura em voz alta e o modo de texto, descritos acima. No modo de texto, um item Leitura em voz alta inicia e pausa a leitura em voz alta sem sair do modo de texto.</li>
 <li><strong>Índice:</strong> os capítulos do livro, aberto no que você está lendo. Escolha um para ir direto a ele. Entradas com capítulos sob elas podem ser expandidas e recolhidas com as ações do leitor de tela.</li>
 <li><strong>Marcadores:</strong> seus marcadores e anotações neste documento, descritos acima.</li>
 <li><strong>Elements:</strong> uma lista de títulos ou links do documento. Alterne entre os dois com o seletor Type no iOS, ou as abas no Android, e escolha um para ir a ele.</li>
 <li><strong>Localizar:</strong> digite o que procurar, ou escolha uma pesquisa anterior do Histórico de pesquisas, e escolha se quer corresponder maiúsculas e minúsculas, corresponder apenas palavras inteiras ou usar uma expressão regular. Localizar Anterior e Localizar Próxima pulam para uma correspondência e dizem onde ela chegou, e Localizar fica aberto para você continuar. No modo de leitura em voz alta, Localizar também aparece como uma unidade de navegação na barra de leitura, para que você possa avançar pelas correspondências de lá também. <strong>Stop reading after search matches</strong> em Configurações em Síntese de Fala está ativada por padrão e para após ler o parágrafo contendo uma correspondência. Desative para continuar lendo a partir da correspondência enquanto os controles anterior e próximo da barra de leitura ainda navegam por Localizar.</li>
 <li><strong>Ir para:</strong> pule para uma linha, uma página ou uma porcentagem através do documento. Escolha qual com o seletor Mode.</li>
-<li><strong>Documentos Recentes:</strong> todos os documentos que você abriu, cada um marcado como aberto, fechado ou arquivo faltando. Cada um tem duas ações do leitor de tela: Remover o tira da lista, e Localizar deixa você encontrar um documento cujo arquivo se moveu. Limpar Documentos Recentes esvazia a lista sem deletar nenhum documento.</li>
-<li><strong>Fechar todos:</strong> fecha todos os documentos abertos.</li>
-<li><strong>Contagem de Palavras:</strong> o número de palavras no documento.</li>
+<li><strong>Documentos recentes</strong> (no iOS, no toque longo do botão Livro Aberto)<strong>:</strong> todos os documentos que você abriu, cada um marcado como aberto, fechado ou arquivo ausente. Cada um tem duas ações de leitor de tela: Remover o tira da lista, e Localizar permite encontrar um documento cujo arquivo foi movido. Limpar documentos recentes esvazia a lista sem excluir nenhum documento.</li>
+<li><strong>Fechar todos</strong> (no iOS, um toque longo ou ação de leitor de tela em qualquer aba, com mais de um documento aberto)<strong>:</strong> fecha todos os documentos abertos.</li>
+<li><strong>Contagem de palavras (Android):</strong> o número de palavras no documento. No iOS, Informação do documento tem essa informação.</li>
 <li><strong>Informações do Documento:</strong> o título, o autor, o nome do arquivo, quanto você avançou no documento e as contagens de palavras, linhas e caracteres. Para um audiolivro, também mostra quantos arquivos ele tem e, quando o Paperback consegue saber, quanto tempo eles executam no total e em média.</li>
 <li><strong>Exportar:</strong> salva o documento como texto simples, HTML ou Markdown.</li>
 <li><strong>Temporizador de Dormir:</strong> para a leitura após 5, 10, 15, 30, 45 ou 60 minutos, ou um tempo seu. Abra-o novamente enquanto está em execução para ver quanto tempo falta, ou para cancelá-lo.</li>
@@ -432,13 +439,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Configurações:</strong>
 <ul>
 <li><strong>Síntese de Fala:</strong> a voz, a velocidade da fala e o tom, um botão Reproduzir Amostra para ouvi-los, e a pausa entre parágrafos. Android também deixa você escolher o mecanismo de fala. No iOS, é também onde está o dicionário de fala: regras que mudam como as palavras são faladas, para todas as vozes ou apenas algumas.</li>
-<li><strong>Legibilidade:</strong> tamanho do texto, espaçamento entre linhas, espaçamento entre parágrafos, alinhamento e texto de alto contraste. iOS também tem aparência clara e escura.</li>
+</ul>
+</li>
+<li><strong>Legibilidade:</strong> tamanho do texto, espaçamento entre linhas, espaçamento entre parágrafos, alinhamento e texto de alto contraste. O iOS também tem aparência clara e escura, uma fonte com serifa e uma Página de papel quente, ativada por padrão, e desenha as imagens de um livro em Ler, onde o VoiceOver ainda lê suas descrições.
+<ul>
 <li><strong>Comportamento:</strong> se reabre seus documentos quando o app inicia, de qual forma um deslizar no botão de reprodução se move, e se oculta os botões anterior e próximo. Android também tem o navegador de arquivos no app aqui.</li>
 </ul>
 </li>
 </ul>
 <h3 id="teclados-e-headsets">Teclados e headsets</h3>
-<p>Com um teclado, os atalhos da área de trabalho para abrir livros, documentos recentes, Localizar, Ir para, Índice, Contagem de Palavras, Informações do Documento, Exportar e Temporizador de Dormir funcionam, usando <code>Cmd</code> em lugar de <code>Ctrl</code> no iOS. O mesmo vale para as teclas de letra única para mover por título, página, link e o resto, e <code>Space</code> reproduz e pausa. As teclas de marcador correspondem às do desktop também: <code>B</code> e <code>Shift+B</code> movem para o marcador seguinte e anterior, <code>N</code> e <code>Shift+N</code> para a nota seguinte e anterior, <code>Ctrl+Shift+B</code> adiciona ou remove um marcador, <code>Ctrl+Shift+N</code> adiciona ou edita uma nota, e <code>Ctrl+B</code> abre a lista de Marcadores. No iOS, as teclas de letra única apenas atingem o Paperback enquanto a Quick Nav de letra única do VoiceOver está desativada.</p>
+<p>Com um teclado, os atalhos do desktop para abrir livros, documentos recentes, Localizar, Ir para, índice, contagem de palavras (no Android), informação do documento, exportar e o temporizador de desligamento funcionam, usando <code>Cmd</code> em lugar de <code>Ctrl</code> no iOS. O mesmo vale para as teclas de letra única para mover por título, página, link e o resto, e <code>Space</code> reproduz e pausa. As teclas de marcador também correspondem às do desktop: <code>B</code> e <code>Shift+B</code> movem para o próximo marcador e o anterior, <code>N</code> e <code>Shift+N</code> para a próxima nota e a anterior, <code>Ctrl+Shift+B</code> adiciona ou remove um marcador, <code>Ctrl+Shift+N</code> adiciona ou edita uma nota, e <code>Ctrl+B</code> abre a lista de Marcadores. No iOS, as teclas de letra única só chegam ao Paperback enquanto a Navegação Rápida de letra única do VoiceOver está desativada.</p>
 <p>No Android, um botão do headset reproduz e pausa com um pressionamento, avança com dois e volta com três.</p>
 <h2 id="idiomas-compatíveis">Idiomas compatíveis</h2>
 <p>Paperback é traduzido para muitos idiomas diferentes, com mais sendo adicionados o tempo todo. Uma lista completa segue abaixo.</p>
@@ -491,9 +501,50 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="registro-de-mudanças">Registro de Mudanças</h2>
-<h3 id="versão-12">Versão 1.2</h3>
+<h3 id="versão-13">Versão 1.3</h3>
 <h4 id="adicionado">Adicionado</h4>
+<h5 id="ios">iOS</h5>
+<ul>
+<li>Um seletor Ouvir e Ler sob as abas substitui os itens de modo no menu. Ouvir mostra o capítulo e um trecho maior, com um controle deslizante pelo livro, e os controles da barra de leitura parecem botões.</li>
+<li>Ler desenha as imagens de um livro, com suas descrições como legendas.</li>
+<li>Cores próprias do Paperback, uma Página de papel quente e uma escolha de fonte serifada para o texto dos livros. No iPad, as linhas mantêm uma largura confortável.</li>
+<li>Sem nenhum livro aberto, o Paperback diz o que faz, oferece Abrir um livro e oferece Experimentar um livro de exemplo, que abre uma edição ilustrada de Alice no País das Maravilhas.</li>
+</ul>
 <h5 id="digitalização">Digitalização</h5>
+<ul>
+<li>Salvar digitalização como também salva uma digitalização como imagens JPEG ou um PDF. Estes mantêm apenas as imagens, não o texto reconhecido.</li>
+<li>No Windows, Digitalizar documento funciona com câmeras de documentos, como a PEARL da Freedom Scientific. Cada vez que você pressiona Digitalizar próxima página, uma foto é tirada, e a imagem é clareada para o OCR.</li>
+</ul>
+<h5 id="novos-formatos">Novos formatos</h5>
+<ul>
+<li>Arquivos braille japoneses do BES e dos editores que o gravam (<code>.bes</code>, <code>.bet</code>), retrotraduzidos para kana, com os títulos marcados pelo transcritor.</li>
+</ul>
+<h5 id="geral">Geral</h5>
+<ul>
+<li>No Windows e no macOS, as imagens são desenhadas no texto, sob o parágrafo a que pertencem.</li>
+<li>No macOS, o VoiceOver diz “link” nos links de um documento e os lista em seu rotor Links, e selecionar um link o segue, como <code>Enter</code> faz.</li>
+<li>Livros Kindle comprados na Amazon e livros EPUB bloqueados pela Adobe, pela Apple ou pelo Readium LCP informam que são protegidos por DRM, em vez de falhar como se estivessem corrompidos.</li>
+</ul>
+<h4 id="alterado">Alterado</h4>
+<ul>
+<li>A visualização de leitura tem uma nova aparência padrão: quebra automática de linha, fonte maior, títulos em negrito, margens e um espaço entre parágrafos.</li>
+<li>Depois que você diz Não a uma atualização, o Paperback espera 12 horas antes de perguntar novamente, em vez de perguntar a cada inicialização. Escolha 1 hora, 1 dia ou a próxima inicialização na aba Geral das Configurações. Verificar atualizações continua sempre verificando.</li>
+<li>iOS: Mais opções está agrupado, Documentos recentes está em Abrir livro, Fechar todos está nas abas, e Contagem de palavras saiu do menu. Informação do documento continua mostrando as palavras.</li>
+<li>iOS: a velocidade de fala e o tom em Configurações, e a velocidade da barra de leitura, são cada um um controle ajustável para o VoiceOver, e o controle deslizante de progresso diz apenas sua porcentagem.</li>
+<li>Linux: a instalação faz as mesmas perguntas que o instalador do Windows, o Paperback aparece em Abrir com para todos os formatos que lê, e os gerenciadores de arquivos agora reconhecem arquivos braille, Info, OS/2 e Kindle.</li>
+</ul>
+<h4 id="corrigido">Corrigido</h4>
+<ul>
+<li>Livros em chinês e japonês contam cada caractere e kana como uma palavra, então suas contagens de palavras e tempos de leitura não ficam mais muito baixos.</li>
+<li>Um zip de partes de audiolivro feito em um Mac não lista mais os arquivos ocultos do Mac como faixas, e abre muito mais rápido.</li>
+<li>iOS: parágrafos longos são lidos até o fim no iOS 27.2, em vez de pular para o próximo parágrafo.</li>
+<li>iOS: a tela de bloqueio mostra quanto você já avançou em um audiolivro e quanto tempo ele dura.</li>
+<li>iOS: os livros reabertos na inicialização aparecem como abertos em Documentos recentes, cada livro é listado uma só vez, e um livro na pasta do próprio Paperback é encontrado novamente após uma reinstalação.</li>
+<li>Linux: o espaçamento entre linhas e entre parágrafos funciona.</li>
+</ul>
+<h3 id="versão-12">Versão 1.2</h3>
+<h4 id="adicionado-1">Adicionado</h4>
+<h5 id="digitalização-1">Digitalização</h5>
 <ul>
 <li>Arquivo &gt; Digitalizar documento digitaliza papel de um scanner de mesa ou com alimentador de documentos, um lado ou ambos, por meio do suporte de digitalização do próprio sistema, incluindo scanners de rede. O Paperback anuncia cada etapa em voz alta, lê cada página com OCR conforme ela chega, gira páginas que entraram de cabeça para baixo ou de lado e abre a digitalização como um documento que você pode ler, procurar e exportar.</li>
 <li>Redigitalizar substitui uma página que saiu ruim, páginas em branco podem ser deixadas de fora de digitalizações de dois lados, e Salvar Digitalização Como mantém a digitalização, com seu texto, onde você escolher. Uma digitalização interrompida por uma falha é recuperada até sua última página completa.</li>
@@ -519,7 +570,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Faça login no Scribe na aba Scribe de Configurações, onde você também pode ver as páginas que sobraram e definir os padrões de conversão da sua conta.</li>
 <li>Serviços &gt; Scribe &gt; Meus Documentos abre suas conversões anteriores novamente ou as move para a lixeira.</li>
 </ul>
-<h5 id="novos-formatos">Novos Formatos</h5>
+<h5 id="novos-formatos-1">Novos Formatos</h5>
 <ul>
 <li>Documentos XPS e OpenXPS.</li>
 <li>Arquivos RAR e histórias em quadrinhos RAR (<code>.cbr</code>).</li>
@@ -538,7 +589,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ir para Porcentagem reproduz a partir desse ponto, não do início do capítulo em que ele se encontra.</li>
 <li>Os botões de reprodução, pausa e avanço de um fone de ouvido controlam o livro, e a reprodução muda para um novo dispositivo de saída padrão quando ele é alterado.</li>
 </ul>
-<h5 id="geral">Geral</h5>
+<h5 id="geral-1">Geral</h5>
 <ul>
 <li>Relatar um Problema, no menu Ajuda, envia um relatório do que deu errado e é oferecido na próxima inicialização após o Paperback fechar inesperadamente.</li>
 <li><code>Shift+=</code> em um livro de texto diz o quão longe você está no capítulo e quantas palavras restam.</li>
@@ -570,8 +621,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>O instalador do Windows solicita menos: Paperback aparece em Abrir com para todos os formatos que lê, e a instalação oferece apenas torná-lo o aplicativo padrão para livros EPUB e PDFs. O atalho do Menu Iniciar agora está ativado por padrão.</li>
 <li>O instalador do Windows abre no seu idioma de exibição do Windows quando Paperback é traduzido para ele, e pergunta qual idioma usar quando não está.</li>
 </ul>
-<h4 id="corrigido">Corrigido</h4>
-<h5 id="geral-1">Geral</h5>
+<h4 id="corrigido-1">Corrigido</h4>
+<h5 id="geral-2">Geral</h5>
 <ul>
 <li>Atalhos de pontuação funcionam em qualquer disposição de teclado, combinados pela posição da tecla em um teclado americano.</li>
 <li>Paperback não trava mais quando um atalho com <code>Shift</code> e pontuação abre Configurações, quando um arquivo que não consegue ler é aberto pela linha de comando, ou quando resultados de OCR, um arquivo de outra cópia, ou o cronômetro de suspensão chegam enquanto um diálogo está aberto.</li>
@@ -612,8 +663,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Um arquivo enviado para uma cópia em execução é aberto imediatamente.</li>
 </ul>
 <h3 id="versão-11">Versão 1.1</h3>
-<h4 id="adicionado-1">Adicionado</h4>
-<h5 id="geral-2">Geral</h5>
+<h4 id="adicionado-2">Adicionado</h4>
+<h5 id="geral-3">Geral</h5>
 <ul>
 <li>Uma tradução húngara e guia do usuário.</li>
 <li>Abrir um documento a partir de um link, em todas as plataformas. <code>F5</code> o baixa novamente.</li>
@@ -629,7 +680,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Cada item de menu tem sua própria tecla de acesso em todos os idiomas.</li>
 <li>Um zip ilegível abre como uma lista dos documentos dentro dele.</li>
 </ul>
-<h5 id="novos-formatos-1">Novos Formatos</h5>
+<h5 id="novos-formatos-2">Novos Formatos</h5>
 <ul>
 <li>Word for Windows 1 e 2, Word for DOS, Word for Mac 4 e 5, e as edições Unicode do Word 6 e 95.</li>
 <li>PowerPoint 95.</li>
@@ -691,7 +742,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Converter por página, uma pasta inteira, uma lista de arquivos (<code>--files-from</code>), ou um link.</li>
 </ul>
-<h4 id="alterado">Alterado</h4>
+<h4 id="alterado-1">Alterado</h4>
 <ul>
 <li>A barra de menus foi reorganizada em oito menus.</li>
 <li>A barra de status diz “Progresso” em vez de “Leitura”.</li>
@@ -701,8 +752,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A conversão de MOBI, Word e HTML, Localizar Tudo e a pesquisa em Todos os documentos são mais rápidas.</li>
 <li>O executável do Windows é 3 MB menor.</li>
 </ul>
-<h4 id="corrigido-1">Corrigido</h4>
-<h5 id="geral-3">Geral</h5>
+<h4 id="corrigido-2">Corrigido</h4>
+<h5 id="geral-4">Geral</h5>
 <ul>
 <li>Atalhos de pontuação em layouts de teclado que precisam de Shift para eles; Atalhos flags qualquer um que seu layout não consegue digitar.</li>
 <li>O foco retorna ao documento após <code>Win+D</code>.</li>
@@ -748,8 +799,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="versão-10">Versão 1.0</h3>
 <p>1.0 é o primeiro lançamento em todas as cinco plataformas: Windows, macOS, Linux, iOS e Android, com os aplicativos para iOS e Android na App Store e no Google Play.</p>
-<h4 id="adicionado-2">Adicionado</h4>
-<h5 id="geral-4">Geral</h5>
+<h4 id="adicionado-3">Adicionado</h4>
+<h5 id="geral-5">Geral</h5>
 <ul>
 <li>Suporte a Linux, como um AppImage ou tar.gz, com integração de desktop para que documentos sejam abertos pelo seu gerenciador de arquivos.</li>
 <li>Marque o início de uma seleção com <code>Alt+F9</code>, copie tudo dali até onde você chegou com <code>Alt+F10</code>, e volte à marca com <code>Alt+Shift+F9</code>, para copiar um longo trecho de texto sem usar shift+setas. Todos os três estão em Ferramentas &gt; Selecionar e copiar.</li>
@@ -757,7 +808,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A caixa Sobre agora mostra a licença do Paperback e todos os tradutores.</li>
 <li>Uma tradução ucraniana.</li>
 </ul>
-<h5 id="novos-formatos-2">Novos Formatos</h5>
+<h5 id="novos-formatos-3">Novos Formatos</h5>
 <ul>
 <li>Arquivos de histórias em quadrinhos (<code>.cbz</code>).</li>
 <li>Audiolivros M4B, divididos em seus capítulos.</li>
@@ -812,8 +863,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>pb --list-formats</code> lista todos os formatos que pb pode ler.</li>
 <li>pb agora informa qual arquivo não pôde ler e por quê.</li>
 </ul>
-<h4 id="corrigido-2">Corrigido</h4>
-<h5 id="geral-5">Geral</h5>
+<h4 id="corrigido-3">Corrigido</h4>
+<h5 id="geral-6">Geral</h5>
 <ul>
 <li>Um livro reabertu na inicialização agora é lido imediatamente, em vez de permanecer silencioso até que fosse fechado e aberto novamente.</li>
 <li>Um documento cujo arquivo desapareceu agora pode ser removido de Todos os documentos, em vez de permanecer na lista por mais que você confirme.</li>
@@ -922,8 +973,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>O diálogo de atualização agora está traduzido.</li>
 </ul>
 <h3 id="versão-090">Versão 0.9.0</h3>
-<h4 id="adicionado-3">Adicionado</h4>
-<h5 id="geral-6">Geral</h5>
+<h4 id="adicionado-4">Adicionado</h4>
+<h5 id="geral-7">Geral</h5>
 <ul>
 <li>Uma ferramenta CLI, chamada pb, para converter rapidamente qualquer um dos formatos suportados do Paperback para HTML, Markdown ou texto simples.</li>
 <li>Uma opção para recarregar documentos que foram modificados por outros programas no disco.</li>
@@ -1015,8 +1066,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>PowerPoint documents now support tables.</li>
 </ul>
-<h4 id="corrigido-3">Corrigido</h4>
-<h5 id="geral-7">Geral</h5>
+<h4 id="corrigido-4">Corrigido</h4>
+<h5 id="geral-8">Geral</h5>
 <ul>
 <li>Documentos codificados em codificações CJK legadas, como GBK, Big5 e Shift_JIS, agora serão renderizados corretamente em vez de como um monte de mojibake.</li>
 <li>“Reabrir Última Fechada” tentando reabrir o readme agrupado.</li>

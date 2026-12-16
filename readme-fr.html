@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - version 1.2</title>
+<title>Paperback - version 1.3</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---version-12">Paperback - version 1.2</h1>
+<h1 id="paperback---version-13">Paperback - version 1.3</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#introduction">Introduction</a></li>
@@ -89,29 +89,35 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#historique-des-modifications">Historique des modifications</a><ul>
-<li><a href="#version-12">Version 1.2</a><ul>
+<li><a href="#version-13">Version 1.3</a><ul>
 <li><a href="#ajouté">Ajouté</a></li>
-<li><a href="#changed">Changed</a></li>
+<li><a href="#modifié">Modifié</a></li>
 <li><a href="#corrigé">Corrigé</a></li>
 </ul>
 </li>
-<li><a href="#version-11">Version 1.1</a><ul>
+<li><a href="#version-12">Version 1.2</a><ul>
 <li><a href="#ajouté-1">Ajouté</a></li>
-<li><a href="#changed-1">Changed</a></li>
+<li><a href="#changed">Changed</a></li>
 <li><a href="#corrigé-1">Corrigé</a></li>
 </ul>
 </li>
-<li><a href="#version-10">Version 1.0</a><ul>
+<li><a href="#version-11">Version 1.1</a><ul>
 <li><a href="#ajouté-2">Ajouté</a></li>
+<li><a href="#changed-1">Changed</a></li>
 <li><a href="#corrigé-2">Corrigé</a></li>
+</ul>
+</li>
+<li><a href="#version-10">Version 1.0</a><ul>
+<li><a href="#ajouté-3">Ajouté</a></li>
+<li><a href="#corrigé-3">Corrigé</a></li>
 <li><a href="#ios-et-android-5">iOS et Android</a></li>
 </ul>
 </li>
 <li><a href="#version-092">Version 0.9.2</a></li>
 <li><a href="#version-091">Version 0.9.1</a></li>
 <li><a href="#version-090">Version 0.9.0</a><ul>
-<li><a href="#ajouté-3">Ajouté</a></li>
-<li><a href="#corrigé-3">Corrigé</a></li>
+<li><a href="#ajouté-4">Ajouté</a></li>
+<li><a href="#corrigé-4">Corrigé</a></li>
 </ul>
 </li>
 <li><a href="#version-085">Version 0.8.5</a></li>
@@ -386,13 +392,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="ouverture-de-documents">Ouverture de documents</h3>
 <ul>
 <li>Utilisez le bouton Livre ouvert, ou ouvrez un document depuis l’application Fichiers ou une autre application et choisissez Paperback.</li>
+<li>Sur iOS, quand aucun document n’est ouvert, Essayer un livre d’exemple ouvre <em>Alice’s Adventures in Wonderland</em> en version illustrée, fourni avec l’application. Il est enregistré dans le dossier de Paperback de l’application Fichiers, vous pouvez donc l’y supprimer.</li>
 <li>Sur Android, vous pouvez activer le navigateur de fichiers intégré dans Paramètres à la place. Il nécessite la permission d’accès à tous les fichiers et ouvre les fichiers volumineux directement au lieu de les copier d’abord.</li>
-<li>Appuyez longuement sur le bouton Livre ouvert pour importer ou exporter les données d’un document (<code>.paperback</code>), les mêmes fichiers que ceux utilisés par l’application de bureau.</li>
+<li>Appuyez longuement sur le bouton Livre ouvert pour importer ou exporter les données d’un document (<code>.paperback</code>), les mêmes fichiers que ceux utilisés par l’application de bureau. Sur iOS, l’appui long, ainsi que les actions de lecteur d’écran du bouton, ouvrent aussi les Documents récents.</li>
 </ul>
 <h3 id="lecture-et-écoute">Lecture et écoute</h3>
-<p>Chaque application offre deux façons de lire un document. En mode texte, vous lisez le texte avec votre lecteur d’écran. En mode lecture à voix haute, Paperback lit le texte pour vous avec la voix que vous choisissez dans Paramètres, et continue de fonctionner en arrière-plan et depuis l’écran de verrouillage. Basculez entre les deux à partir du menu Plus d’options.</p>
+<p>Chaque application offre deux façons de lire un document. En mode texte, vous lisez le texte avec votre lecteur d’écran. En mode lecture à voix haute, Paperback lit le texte pour vous avec la voix que vous choisissez dans Paramètres, et continue de fonctionner en arrière-plan et depuis l’écran de verrouillage. Sur iOS, le commutateur Écouter et Lire situé sous les onglets permet de passer de l’un à l’autre. Sur Android, basculez entre les deux à partir du menu Plus d’options.</p>
 <p>Les livres audio, comme DAISY, M4B et les livres MP3, lisent leur propre enregistrement à la place.</p>
-<p>En mode lecture à voix haute, l’écran affiche votre progression dans le livre. Appuyez dessus pour voir le chapitre à la place : son nom, votre progression dans le chapitre, et combien de mots il en reste, par exemple « Chapitre 3, 42 %, 1 850 mots restants ». Dans un livre audio, cela affiche l’heure, par exemple « Chapitre 3, 4:10 sur 12:00, 7:50 restants ». Appuyez à nouveau pour revenir au livre entier.</p>
+<p>En mode lecture à voix haute, l’écran affiche votre progression dans le livre. Sur iOS, il s’agit d’un curseur : balayez-le vers le haut ou vers le bas, ou faites-le glisser, pour avancer dans le livre d’un pour cent à la fois, ou dans l’enregistrement pour un livre audio, et le chapitre en cours est indiqué en haut de l’écran. Sur Android, appuyez dessus pour voir le chapitre à la place : son nom, votre progression dans le chapitre, et combien de mots il en reste, par exemple « Chapitre 3, 42 %, 1 850 mots restants ». Dans un livre audio, cela affiche l’heure, par exemple « Chapitre 3, 4:10 sur 12:00, 7:50 restants ». Appuyez à nouveau pour revenir au livre entier.</p>
 <h3 id="la-barre-de-lecture">La barre de lecture</h3>
 <p>La barre en bas de l’écran contient, de gauche à droite :</p>
 <ul>
@@ -416,15 +423,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="plus-doptions">Plus d’options</h3>
 <p>Le menu Plus d’options contient tout le reste. Certains éléments fonctionnent un peu différemment selon l’application.</p>
 <ul>
-<li><strong>Passer en mode TTS ou Passer en mode texte :</strong> bascule entre le mode de lecture à voix haute et le mode texte, décrits ci-dessus. En mode texte, un élément Lecture à voix haute démarre et met en pause la lecture à voix haute sans quitter le mode texte.</li>
+<li><strong>Passer en mode TTS ou Passer en mode texte (Android) :</strong> bascule entre le mode lecture à voix haute et le mode texte, décrits ci-dessus. En mode texte, un élément Lecture à voix haute démarre et met en pause la lecture à voix haute sans quitter le mode texte.</li>
 <li><strong>Table des matières :</strong> les chapitres du livre, ouverts à celui que vous lisez. Sélectionnez-en un pour y accéder directement. Les entrées ayant des chapitres sous elles peuvent être développées et réduites à l’aide des actions du lecteur d’écran.</li>
 <li><strong>Signets :</strong> vos signets et notes dans ce document, décrits ci-dessus.</li>
 <li><strong>Éléments :</strong> une liste des titres ou des liens du document. Basculez entre les deux à l’aide du sélecteur Type sur iOS, ou des onglets sur Android, puis sélectionnez-en un pour y accéder.</li>
 <li><strong>Rechercher :</strong> tapez ce que vous recherchez, ou sélectionnez une recherche antérieure dans l’Historique de recherche, et choisissez si vous voulez respecter la casse, ne chercher que des mots entiers, ou utiliser une expression régulière. Rechercher le précédent et Rechercher le suivant accèdent à une correspondance et indiquent où elle se trouve, et Rechercher reste ouvert pour que vous puissiez continuer. En mode de lecture à voix haute, Rechercher apparaît aussi comme une unité de navigation sur la barre de lecture, vous permettant de parcourir les correspondances à partir de là aussi. <strong>Stop reading after search matches</strong> dans Paramètres sous Synthèse vocale est activée par défaut et s’arrête après la lecture du paragraphe contenant une correspondance. Désactivez-la pour continuer à lire à partir de la correspondance tandis que les contrôles précédent et suivant de la barre de lecture naviguent toujours par Rechercher.</li>
 <li><strong>Aller à :</strong> accédez à une ligne, une page, ou un pourcentage dans le document. Choisissez lequel avec le sélecteur Mode.</li>
-<li><strong>Documents récents :</strong> chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d’écran : Retirer l’enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.</li>
-<li><strong>Fermer tout :</strong> ferme tous les documents ouverts.</li>
-<li><strong>Nombre de mots :</strong> le nombre de mots dans le document.</li>
+<li><strong>Documents récents</strong> (sur iOS, par l’appui long sur le bouton Livre ouvert) <strong>:</strong> chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d’écran : Retirer l’enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.</li>
+<li><strong>Fermer tout</strong> (sur iOS, un appui long ou une action de lecteur d’écran sur n’importe quel onglet, lorsque plusieurs documents sont ouverts) <strong>:</strong> ferme tous les documents ouverts.</li>
+<li><strong>Nombre de mots (Android) :</strong> le nombre de mots dans le document. Sur iOS, Informations sur le document l’indique.</li>
 <li><strong>Informations sur le document :</strong> le titre, l’auteur, le nom du fichier, votre progression dans le document, et le nombre de mots, de lignes et de caractères. Pour un livre audio, il affiche aussi le nombre de fichiers qu’il contient et, quand Paperback peut le déterminer, la durée totale et moyenne de leur lecture.</li>
 <li><strong>Exporter :</strong> enregistre le document en texte brut, HTML, ou Markdown.</li>
 <li><strong>Minuterie de veille :</strong> arrête la lecture après 5, 10, 15, 30, 45, ou 60 minutes, ou un délai de votre choix. Ouvrez-la à nouveau pendant qu’elle s’exécute pour voir le temps restant, ou pour l’annuler.</li>
@@ -432,13 +439,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Paramètres :</strong>
 <ul>
 <li><strong>Synthèse vocale :</strong> la voix, la vitesse de parole et la hauteur, un bouton Lire un échantillon pour les entendre, et la pause entre les paragraphes. Android vous permet aussi de choisir le moteur de synthèse vocale. Sur iOS, c’est aussi ici que se trouve le dictionnaire de parole : des règles qui modifient la façon dont les mots sont prononcés, pour chaque voix ou seulement certaines.</li>
-<li><strong>Lisibilité :</strong> taille du texte, interligne, espacement des paragraphes, alignement, et texte à contraste élevé. iOS a aussi l’apparence claire et sombre.</li>
+</ul>
+</li>
+<li><strong>Lisibilité :</strong> taille du texte, interligne, espacement des paragraphes, alignement, et texte à contraste élevé. iOS propose aussi l’apparence claire et sombre, une police à empattements et une Page papier chaleureuse, activée par défaut, et affiche les images d’un livre dans Lecture, où VoiceOver lit toujours leurs descriptions.
+<ul>
 <li><strong>Comportement :</strong> si vous voulez rouvrir vos documents au démarrage de l’application, dans quelle direction un balayage sur le bouton de lecture se déplace, et si vous voulez masquer les boutons précédent et suivant. Android a aussi le navigateur de fichiers dans l’application ici.</li>
 </ul>
 </li>
 </ul>
 <h3 id="claviers-et-casques-audio">Claviers et casques audio</h3>
-<p>Avec un clavier, les raccourcis de bureau pour ouvrir des livres, les documents récents, Rechercher, Aller à, la Table des matières, le Nombre de mots, les Informations du document, Exporter et la Minuterie de veille fonctionnent tous, en utilisant <code>Cmd</code> à la place de <code>Ctrl</code> sur iOS. Il en va de même pour les touches à une seule lettre permettant de naviguer par titre, page, lien et autres, et <code>Space</code> permet de lire et de mettre en pause. Les touches de signet correspondent également à celles du bureau : <code>B</code> et <code>Shift+B</code> passent au signet suivant et précédent, <code>N</code> et <code>Shift+N</code> à la note suivante et précédente, <code>Ctrl+Shift+B</code> ajoute ou supprime un signet, <code>Ctrl+Shift+N</code> ajoute ou modifie une note, et <code>Ctrl+B</code> ouvre la liste des Signets. Sur iOS, les touches à une seule lettre ne sont accessibles que dans Paperback tant que la navigation rapide à une seule lettre de VoiceOver est désactivée.</p>
+<p>Avec un clavier, les raccourcis de bureau pour ouvrir des livres, les documents récents, Rechercher, Aller à, la table des matières, le nombre de mots (sur Android), les informations sur le document, l’exportation et la minuterie de veille fonctionnent tous, en utilisant <code>Cmd</code> à la place de <code>Ctrl</code> sur iOS. Il en va de même pour les touches à une seule lettre permettant de naviguer par titre, page, lien et autres, et <code>Space</code> permet de lire et de mettre en pause. Les touches de signet correspondent également à celles du bureau : <code>B</code> et <code>Shift+B</code> passent au signet suivant et précédent, <code>N</code> et <code>Shift+N</code> à la note suivante et précédente, <code>Ctrl+Shift+B</code> ajoute ou supprime un signet, <code>Ctrl+Shift+N</code> ajoute ou modifie une note, et <code>Ctrl+B</code> ouvre la liste des Signets. Sur iOS, les touches à une seule lettre ne sont accessibles que dans Paperback tant que la navigation rapide à une seule lettre de VoiceOver est désactivée.</p>
 <p>Sur Android, un bouton de casque audio lit et met en pause avec un appui, avance avec deux appuis et revient en arrière avec trois appuis.</p>
 <h2 id="langues-prises-en-charge">Langues prises en charge</h2>
 <p>Paperback est traduit dans de nombreuses langues différentes, et d’autres sont ajoutées régulièrement. Une liste complète suit ci-dessous.</p>
@@ -491,9 +501,50 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="historique-des-modifications">Historique des modifications</h2>
-<h3 id="version-12">Version 1.2</h3>
+<h3 id="version-13">Version 1.3</h3>
 <h4 id="ajouté">Ajouté</h4>
+<h5 id="ios">iOS</h5>
+<ul>
+<li>Un commutateur Écouter et Lire sous les onglets remplace les éléments de mode du menu. Écouter affiche le chapitre et un passage plus long, avec un curseur parcourant le livre, et les contrôles de la barre de lecture ressemblent à des boutons.</li>
+<li>Lire affiche les images d’un livre, avec leurs descriptions comme légendes.</li>
+<li>Les couleurs propres à Paperback, une Page papier chaleureuse, et le choix d’une police à empattements pour le texte des livres. Sur un iPad, les lignes gardent une largeur confortable.</li>
+<li>Quand aucun livre n’est ouvert, Paperback explique ce qu’il fait, propose Ouvrir un livre, et propose Essayer un livre d’exemple, qui ouvre une édition illustrée d’Alice au pays des merveilles.</li>
+</ul>
 <h5 id="numérisation">Numérisation</h5>
+<ul>
+<li>Enregistrer la numérisation sous enregistre aussi une numérisation sous forme d’images JPEG ou de PDF. Ceux-ci conservent uniquement les images, pas le texte reconnu.</li>
+<li>Sur Windows, Numériser un document fonctionne avec les caméras de documents, comme le PEARL de Freedom Scientific. Chaque appui sur Numériser la page suivante prend une image, et l’image est éclaircie pour l’OCR.</li>
+</ul>
+<h5 id="nouveaux-formats">Nouveaux formats</h5>
+<ul>
+<li>Fichiers braille japonais de BES et des éditeurs qui l’écrivent (<code>.bes</code>, <code>.bet</code>), rétro-traduits en kana, avec les titres marqués par le transcripteur.</li>
+</ul>
+<h5 id="général">Général</h5>
+<ul>
+<li>Sur Windows et macOS, les images sont affichées dans le texte, sous le paragraphe auquel elles appartiennent.</li>
+<li>Sur macOS, VoiceOver dit « lien » sur les liens d’un document et les répertorie dans son rotor Liens, et cliquer sur un lien le suit, tout comme <code>Enter</code> le fait.</li>
+<li>Les livres Kindle achetés sur Amazon, et les livres EPUB verrouillés par Adobe, Apple ou Readium LCP, indiquent qu’ils sont protégés par DRM au lieu d’échouer comme s’ils étaient endommagés.</li>
+</ul>
+<h4 id="modifié">Modifié</h4>
+<ul>
+<li>La vue de lecture a un nouvel aspect par défaut : retour à la ligne automatique, une police plus grande, des titres en gras, des marges et un espace entre les paragraphes.</li>
+<li>Après que vous avez répondu Non à une mise à jour, Paperback attend 12 heures avant de redemander, au lieu de demander à chaque démarrage. Choisissez 1 heure, 1 jour ou le prochain démarrage dans l’onglet Général des Paramètres. Rechercher des mises à jour vérifie toujours.</li>
+<li>iOS : Plus d’options est regroupé, Documents récents se trouve dans Ouvrir un livre, Fermer tout se trouve dans les onglets, et Nombre de mots a disparu du menu. Informations sur le document affiche toujours les mots.</li>
+<li>iOS : la vitesse de parole et la hauteur dans Paramètres, ainsi que la vitesse de la barre de lecture, sont chacune un seul contrôle ajustable pour VoiceOver, et le curseur de progression n’indique que son pourcentage.</li>
+<li>Linux : l’installation pose les mêmes questions que le programme d’installation Windows, Paperback apparaît dans Ouvrir avec pour chaque format qu’il lit, et les gestionnaires de fichiers reconnaissent désormais les fichiers braille, Info, OS/2 et Kindle.</li>
+</ul>
+<h4 id="corrigé">Corrigé</h4>
+<ul>
+<li>Les livres chinois et japonais comptent chaque caractère et kana comme un mot, si bien que leurs nombres de mots et leurs temps de lecture ne sont plus beaucoup trop bas.</li>
+<li>Une archive zip de parties de livre audio créée sur un Mac ne répertorie plus les fichiers cachés du Mac comme des pistes, et s’ouvre beaucoup plus vite.</li>
+<li>iOS : les longs paragraphes sont lus jusqu’au bout sur iOS 27.2, au lieu de passer au paragraphe suivant.</li>
+<li>iOS : l’écran de verrouillage indique votre progression dans un livre audio et sa durée.</li>
+<li>iOS : les livres rouverts au lancement apparaissent comme ouverts dans Documents récents, chaque livre n’est listé qu’une fois, et un livre dans le dossier propre à Paperback est retrouvé après une réinstallation.</li>
+<li>Linux : l’interligne et l’espacement des paragraphes fonctionnent.</li>
+</ul>
+<h3 id="version-12">Version 1.2</h3>
+<h4 id="ajouté-1">Ajouté</h4>
+<h5 id="numérisation-1">Numérisation</h5>
 <ul>
 <li>Fichier &gt; Numériser un document numérise du papier à partir d’un scanner à plat ou à chargeur de documents, d’un côté ou des deux, grâce à la prise en charge de la numérisation du système, scanners réseau compris. Paperback énonce chaque étape à voix haute, lit chaque page avec l’OCR à son arrivée, redresse les pages qui sont entrées à l’envers ou de côté, et ouvre la numérisation comme un document que vous pouvez lire, rechercher et exporter.</li>
 <li>Rescanner remplace une page qui est mal venue, les pages vierges peuvent être omises dans les numérisations recto-verso, et Enregistrer la numérisation sous conserve la numérisation, avec son texte, à l’endroit de votre choix. Une numérisation interrompue par un plantage est récupérée jusqu’à sa dernière page complète.</li>
@@ -519,7 +570,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Connectez-vous à Scribe dans l’onglet Scribe des Paramètres, où vous pouvez également voir les pages qui vous restent et définir les valeurs par défaut de conversion de votre compte.</li>
 <li>Services &gt; Scribe &gt; Mes documents ouvre à nouveau vos conversions antérieures, ou les déplace à la corbeille.</li>
 </ul>
-<h5 id="nouveaux-formats">Nouveaux formats</h5>
+<h5 id="nouveaux-formats-1">Nouveaux formats</h5>
 <ul>
 <li>Documents XPS et OpenXPS.</li>
 <li>Archives RAR et comics RAR (<code>.cbr</code>).</li>
@@ -538,7 +589,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Aller au pourcentage lance la lecture à partir de ce point, non du début du chapitre où il se situe.</li>
 <li>Les boutons de lecture, pause et passage à la piste suivante du casque contrôlent le livre, et la lecture bascule vers un nouveau périphérique de sortie par défaut lors de son changement.</li>
 </ul>
-<h5 id="général">Général</h5>
+<h5 id="général-1">Général</h5>
 <ul>
 <li>Signaler un problème, dans le menu Aide, envoie un rapport de ce qui s’est mal passé, et est proposé au prochain démarrage après la fermeture inattendue de Paperback.</li>
 <li><code>Maj+</code> dans un livre en texte indique votre progression dans le chapitre et combien de mots restent.</li>
@@ -570,8 +621,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The Windows installer asks about less: Paperback shows in Open with for every format it reads, and setup only offers to make it the default app for EPUB books and PDFs. The Start Menu shortcut is now on by default.</li>
 <li>The Windows installer opens in your Windows display language when Paperback is translated into it, and asks which language to use when it isn’t.</li>
 </ul>
-<h4 id="corrigé">Corrigé</h4>
-<h5 id="général-1">Général</h5>
+<h4 id="corrigé-1">Corrigé</h4>
+<h5 id="général-2">Général</h5>
 <ul>
 <li>Les raccourcis de ponctuation fonctionnent sur chaque disposition de clavier, associés à la place de la touche sur un clavier américain.</li>
 <li>Paperback ne se fige plus quand un raccourci avec <code>Shift</code> et une ponctuation ouvre les Paramètres, quand un fichier qu’il ne peut pas lire est ouvert à partir de la ligne de commande, ou quand des résultats OCR, un fichier d’une autre copie ou le minuteur de veille arrivent alors qu’une boîte de dialogue est ouverte.</li>
@@ -612,8 +663,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Un fichier envoyé à une copie en cours d’exécution s’ouvre immédiatement.</li>
 </ul>
 <h3 id="version-11">Version 1.1</h3>
-<h4 id="ajouté-1">Ajouté</h4>
-<h5 id="général-2">Général</h5>
+<h4 id="ajouté-2">Ajouté</h4>
+<h5 id="général-3">Général</h5>
 <ul>
 <li>Une traduction hongroise et un guide utilisateur.</li>
 <li>Ouvrir un document à partir d’un lien, sur toutes les plateformes. <code>F5</code> le télécharge à nouveau.</li>
@@ -629,7 +680,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Chaque élément de menu a sa propre touche d’accès dans chaque langue.</li>
 <li>Une archive zip illisible s’ouvre sous la forme d’une liste des documents qu’elle contient.</li>
 </ul>
-<h5 id="nouveaux-formats-1">Nouveaux Formats</h5>
+<h5 id="nouveaux-formats-2">Nouveaux Formats</h5>
 <ul>
 <li>Word pour Windows 1 et 2, Word pour DOS, Word pour Mac 4 et 5, et les éditions Unicode de Word 6 et 95.</li>
 <li>PowerPoint 95.</li>
@@ -701,8 +752,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MOBI, Word, and HTML conversion, Find All, and All Documents search are faster.</li>
 <li>The Windows executable is 3 MB smaller.</li>
 </ul>
-<h4 id="corrigé-1">Corrigé</h4>
-<h5 id="général-3">Général</h5>
+<h4 id="corrigé-2">Corrigé</h4>
+<h5 id="général-4">Général</h5>
 <ul>
 <li>Raccourcis de ponctuation sur les dispositions de clavier qui nécessitent Maj pour les taper ; Raccourcis clavier signale tous ceux que votre disposition ne peut pas taper.</li>
 <li>Le focus revient au document après <code>Win+D</code>.</li>
@@ -748,8 +799,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="version-10">Version 1.0</h3>
 <p>1.0 est la première version sur les cinq plateformes : Windows, macOS, Linux, iOS et Android, avec les applications iOS et Android dans l’App Store et Google Play.</p>
-<h4 id="ajouté-2">Ajouté</h4>
-<h5 id="général-4">Général</h5>
+<h4 id="ajouté-3">Ajouté</h4>
+<h5 id="général-5">Général</h5>
 <ul>
 <li>Support Linux, en tant que AppImage ou tar.gz, avec intégration au bureau pour que les documents s’ouvrent depuis votre gestionnaire de fichiers.</li>
 <li>Marquez le début d’une sélection avec <code>Alt+F9</code>, copiez tout de là à votre position actuelle avec <code>Alt+F10</code>, et retournez à la marque avec <code>Alt+Shift+F9</code>, pour copier un long passage de texte sans utiliser les flèches Maj. Les trois se trouvent sous Outils &gt; Sélectionner et copier.</li>
@@ -757,7 +808,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>La boîte À propos affiche maintenant la licence de Paperback et chaque traducteur.</li>
 <li>Une traduction ukrainienne.</li>
 </ul>
-<h5 id="nouveaux-formats-2">Nouveaux formats</h5>
+<h5 id="nouveaux-formats-3">Nouveaux formats</h5>
 <ul>
 <li>Archives de bandes dessinées (<code>.cbz</code>).</li>
 <li>Audiobooks M4B, divisés en chapitres.</li>
@@ -812,8 +863,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>pb --list-formats</code> liste tous les formats que pb peut lire.</li>
 <li>pb indique maintenant quel fichier il n’a pas pu lire et pourquoi.</li>
 </ul>
-<h4 id="corrigé-2">Corrigé</h4>
-<h5 id="général-5">Général</h5>
+<h4 id="corrigé-3">Corrigé</h4>
+<h5 id="général-6">Général</h5>
 <ul>
 <li>Un livre réouvert au démarrage se lit maintenant immédiatement, au lieu de rester silencieux jusqu’à ce qu’il soit fermé et réouvert.</li>
 <li>Un document dont le fichier a disparu peut maintenant être supprimé de Tous les documents, au lieu de rester dans la liste quel que soit le nombre de fois où vous confirmez.</li>
@@ -922,8 +973,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>La boîte de dialogue de mise à jour est maintenant traduite.</li>
 </ul>
 <h3 id="version-090">Version 0.9.0</h3>
-<h4 id="ajouté-3">Ajouté</h4>
-<h5 id="général-6">Général</h5>
+<h4 id="ajouté-4">Ajouté</h4>
+<h5 id="général-7">Général</h5>
 <ul>
 <li>Un outil CLI, appelé pb, pour convertir rapidement n’importe quel format supporté par Paperback en HTML, Markdown ou texte brut.</li>
 <li>Une option pour recharger les documents qui ont été modifiés par d’autres programmes sur le disque.</li>
@@ -1015,8 +1066,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Les documents PowerPoint prennent désormais en charge les tableaux.</li>
 </ul>
-<h4 id="corrigé-3">Corrigé</h4>
-<h5 id="général-7">Général</h5>
+<h4 id="corrigé-4">Corrigé</h4>
+<h5 id="général-8">Général</h5>
 <ul>
 <li>Les documents encodés dans les anciens encodages CJK, tels que GBK, Big5 et Shift_JIS, s’affichent maintenant correctement au lieu d’être transformés en charabia.</li>
 <li>« Rouvrir le dernier fermé » tentant de rouvrir le fichier readme fourni.</li>

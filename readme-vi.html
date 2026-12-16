@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback - version 1.2</title>
+<title>Paperback - version 1.3</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback---version-12">Paperback - version 1.2</h1>
+<h1 id="paperback---version-13">Paperback - version 1.3</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#giới-thiệu">Giới thiệu</a></li>
@@ -89,29 +89,35 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#nhật-ký-thay-đổi">Nhật ký thay đổi</a><ul>
-<li><a href="#phiên-bản-12">Phiên bản 1.2</a><ul>
+<li><a href="#phiên-bản-13">Phiên bản 1.3</a><ul>
 <li><a href="#được-thêm">Được thêm</a></li>
-<li><a href="#changed">Changed</a></li>
+<li><a href="#đã-thay-đổi">Đã thay đổi</a></li>
 <li><a href="#đã-sửa">Đã sửa</a></li>
 </ul>
 </li>
-<li><a href="#phiên-bản-11">Phiên bản 1.1</a><ul>
+<li><a href="#phiên-bản-12">Phiên bản 1.2</a><ul>
 <li><a href="#được-thêm-1">Được thêm</a></li>
-<li><a href="#changed-1">Changed</a></li>
+<li><a href="#changed">Changed</a></li>
 <li><a href="#đã-sửa-1">Đã sửa</a></li>
 </ul>
 </li>
-<li><a href="#phiên-bản-10">Phiên bản 1.0</a><ul>
+<li><a href="#phiên-bản-11">Phiên bản 1.1</a><ul>
 <li><a href="#được-thêm-2">Được thêm</a></li>
+<li><a href="#changed-1">Changed</a></li>
 <li><a href="#đã-sửa-2">Đã sửa</a></li>
+</ul>
+</li>
+<li><a href="#phiên-bản-10">Phiên bản 1.0</a><ul>
+<li><a href="#được-thêm-3">Được thêm</a></li>
+<li><a href="#đã-sửa-3">Đã sửa</a></li>
 <li><a href="#ios-và-android-5">iOS và Android</a></li>
 </ul>
 </li>
 <li><a href="#phiên-bản-092">Phiên bản 0.9.2</a></li>
 <li><a href="#version-091">Version 0.9.1</a></li>
 <li><a href="#phiên-bản-090">Phiên bản 0.9.0</a><ul>
-<li><a href="#được-thêm-3">Được thêm</a></li>
-<li><a href="#đã-sửa-3">Đã sửa</a></li>
+<li><a href="#được-thêm-4">Được thêm</a></li>
+<li><a href="#đã-sửa-4">Đã sửa</a></li>
 </ul>
 </li>
 <li><a href="#phiên-bản-085">Phiên bản 0.8.5</a></li>
@@ -386,13 +392,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="mở-tài-liệu">Mở tài liệu</h3>
 <ul>
 <li>Sử dụng nút Open Book, hoặc mở một tài liệu từ ứng dụng Files hoặc ứng dụng khác và chọn Paperback.</li>
+<li>Trên iOS, khi chưa mở tài liệu nào, Try a Sample Book sẽ mở cuốn <em>Alice’s Adventures in Wonderland</em> có minh họa đi kèm với ứng dụng. Cuốn sách được lưu trong thư mục của Paperback trong ứng dụng Files, nên bạn có thể xóa nó ở đó.</li>
 <li>Trên Android, bạn có thể bật trình duyệt tệp trong ứng dụng trong Settings. Nó cần quyền All Files Access và mở các tệp lớn ngay lập tức thay vì sao chép chúng trước.</li>
-<li>Nhấn giữ nút Open Book để nhập hoặc Xuất dữ liệu tài liệu (<code>.paperback</code>), các tệp giống như ứng dụng trên máy tính để bàn sử dụng.</li>
+<li>Nhấn giữ nút Open Book để nhập hoặc xuất dữ liệu tài liệu (<code>.paperback</code>), các tệp giống như ứng dụng trên máy tính để bàn sử dụng. Trên iOS, thao tác nhấn giữ và các hành động trình đọc màn hình của nút cũng mở Tài liệu gần đây.</li>
 </ul>
 <h3 id="đọc-và-nghe">Đọc và nghe</h3>
-<p>Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Chuyển đổi giữa hai chế độ từ menu Các tùy chọn khác.</p>
+<p>Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Trên iOS, công tắc Nghe và Đọc dưới các tab dùng để chuyển giữa hai chế độ. Trên Android, hãy chuyển đổi giữa hai chế độ từ menu Tùy chọn khác.</p>
 <p>Các sách nói, như DAISY, M4B và sách MP3, sẽ phát bản ghi âm của riêng chúng thay thế.</p>
-<p>Ở chế độ Đọc to, màn hình hiển thị bạn đã đọc được bao xa trong cuốn sách. Chạm vào đó để xem chương thay thế: tên của nó, bạn đã đọc được bao xa trong đó và còn lại bao nhiêu từ, ví dụ “Chương 3, 42%, 1.850 từ còn lại”. Trong một sách nói, nó hiển thị thời gian, ví dụ “Chương 3, 4:10 trên 12:00, 7:50 còn lại”. Chạm vào nó lần nữa để quay lại toàn bộ cuốn sách.</p>
+<p>Ở chế độ Đọc to, màn hình hiển thị bạn đã đọc được bao xa trong cuốn sách. Trên iOS, đó là một thanh trượt: vuốt lên hoặc xuống trên đó, hoặc kéo nó, để di chuyển qua cuốn sách từng phần trăm một, hoặc qua bản ghi âm trong sách nói, và tên chương bạn đang đọc được nêu ở đầu màn hình. Trên Android, hãy chạm vào đó để xem chương thay thế: tên của chương, bạn đã đọc được bao xa trong đó và còn lại bao nhiêu từ, ví dụ “Chương 3, 42%, 1.850 từ còn lại”. Trong một sách nói, nó hiển thị thời gian, ví dụ “Chương 3, 4:10 trên 12:00, 7:50 còn lại”. Chạm vào nó lần nữa để quay lại toàn bộ cuốn sách.</p>
 <h3 id="thanh-đọc">Thanh đọc</h3>
 <p>Thanh ở cuối cùng của màn hình có, từ trái sang phải:</p>
 <ul>
@@ -416,15 +423,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="các-tùy-chọn-khác">Các tùy chọn khác</h3>
 <p>Menu Các tùy chọn khác là nơi chứa mọi thứ khác. Một số mục hoạt động hơi khác nhau trên mỗi ứng dụng.</p>
 <ul>
-<li><strong>Switch to TTS Mode or Switch to Text Mode:</strong> chuyển đổi giữa chế độ đọc to và chế độ văn bản, được mô tả ở trên. Ở chế độ văn bản, một mục Đọc to bắt đầu và tạm dừng việc đọc to mà không rời khỏi chế độ văn bản.</li>
+<li><strong>Switch to TTS Mode or Switch to Text Mode (Android):</strong> chuyển đổi giữa chế độ Đọc to và chế độ văn bản, được mô tả ở trên. Ở chế độ văn bản, một mục Đọc to bắt đầu và tạm dừng việc đọc to mà không rời khỏi chế độ văn bản.</li>
 <li><strong>Mục lục:</strong> các chương của sách, được mở tại chương bạn đang đọc. Chọn một chương để chuyển thẳng đến nó. Các mục có chương con có thể được mở rộng và thu gọn bằng các hành động của trình đọc màn hình.</li>
 <li><strong>Dấu trang:</strong> các dấu trang và ghi chú của bạn trong tài liệu này, được mô tả ở trên.</li>
 <li><strong>Thành phần:</strong> danh sách các tiêu đề hoặc liên kết của tài liệu. Chuyển đổi giữa hai loại bằng bộ chọn Loại trên iOS hoặc các tab trên Android, sau đó chọn một để chuyển đến nó.</li>
 <li><strong>Tìm:</strong> nhập những gì bạn muốn tìm, hoặc chọn một tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có khớp chữ hoa chữ thường, khớp toàn bộ từ hoặc sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó hạ cánh ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện như một đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. <strong>Stop reading after search matches</strong> trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng sau khi đọc đoạn chứa một kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng bằng Tìm.</li>
 <li><strong>Chuyển đến:</strong> nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.</li>
-<li><strong>Tài liệu gần đây:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Gỡ bỏ loại bỏ nó khỏi danh sách, và Tìm kiếm cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
-<li><strong>Đóng tất cả:</strong> đóng mọi tài liệu đang mở.</li>
-<li><strong>Số từ:</strong> số từ trong tài liệu.</li>
+<li><strong>Tài liệu gần đây</strong> (trên iOS, khi nhấn giữ nút Open Book)<strong>:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Gỡ bỏ loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
+<li><strong>Đóng tất cả</strong> (trên iOS, nhấn giữ hoặc dùng hành động trình đọc màn hình trên bất kỳ tab nào, khi có nhiều hơn một tài liệu đang mở)<strong>:</strong> đóng mọi tài liệu đang mở.</li>
+<li><strong>Số từ (Android):</strong> số từ trong tài liệu. Trên iOS, Thông tin tài liệu có mục này.</li>
 <li><strong>Thông tin tài liệu:</strong> tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.</li>
 <li><strong>Xuất:</strong> lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
 <li><strong>Hẹn giờ ngủ:</strong> dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.</li>
@@ -432,13 +439,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Cài đặt:</strong>
 <ul>
 <li><strong>Text to speech:</strong> giọng nói, tốc độ nói và cao độ, nút Phát Mẫu để nghe chúng, và khoảng tạm dừng giữa các đoạn. Android cũng cho phép bạn chọn công cụ nói. Trên iOS, đây cũng là nơi từ điển nói: các quy tắc thay đổi cách phát âm các từ, cho mọi giọng hoặc chỉ một số giọng.</li>
-<li><strong>Khả năng đọc:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn, căn chỉnh và văn bản độ tương phản cao. iOS cũng có giao diện sáng và tối.</li>
+</ul>
+</li>
+<li><strong>Khả năng đọc:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn, căn chỉnh và văn bản độ tương phản cao. iOS cũng có giao diện sáng và tối, phông chữ có chân, và Trang giấy màu ấm được bật theo mặc định, đồng thời vẽ các hình ảnh của sách trong Đọc, nơi VoiceOver vẫn đọc phần mô tả của chúng.
+<ul>
 <li><strong>Hành vi:</strong> có hay không mở lại tài liệu của bạn khi ứng dụng khởi động, cách vuốt trên nút phát di chuyển theo hướng nào, và có hay không ẩn các nút trước và tiếp theo. Android cũng có trình duyệt tệp trong ứng dụng ở đây.</li>
 </ul>
 </li>
 </ul>
 <h3 id="bàn-phím-và-tai-nghe">Bàn phím và tai nghe</h3>
-<p>Trên bàn phím, các phím tắt trên máy tính để mở sách, tài liệu gần đây, Tìm, Chuyển đến, Mục lục, Đếm từ, Thông tin tài liệu, Xuất và Hẹn giờ ngủ đều hoạt động, sử dụng <code>Cmd</code> thay cho <code>Ctrl</code> trên iOS. Tương tự như vậy là các phím chữ cái đơn để di chuyển theo tiêu đề, trang, liên kết và các phím khác, và <code>Space</code> chơi và tạm dừng. Các phím dấu trang khớp với máy tính để bàn: <code>B</code> và <code>Shift+B</code> di chuyển đến dấu trang tiếp theo và trước đó, <code>N</code> và <code>Shift+N</code> di chuyển đến ghi chú tiếp theo và trước đó, <code>Ctrl+Shift+B</code> thêm hoặc gỡ bỏ dấu trang, <code>Ctrl+Shift+N</code> thêm hoặc chỉnh sửa ghi chú, và <code>Ctrl+B</code> mở danh sách Dấu trang. Trên iOS, các phím chữ cái đơn chỉ tiếp cận Paperback khi tính năng Quick Nav chữ cái đơn của VoiceOver bị tắt.</p>
+<p>Trên bàn phím, các phím tắt trên máy tính để mở sách, tài liệu gần đây, Tìm, Chuyển đến, mục lục, số từ (trên Android), thông tin tài liệu, xuất và hẹn giờ tắt đều hoạt động, sử dụng <code>Cmd</code> thay cho <code>Ctrl</code> trên iOS. Các phím chữ cái đơn để di chuyển theo tiêu đề, trang, liên kết và các mục khác cũng vậy, và <code>Space</code> phát và tạm dừng. Các phím dấu trang cũng khớp với máy tính để bàn: <code>B</code> và <code>Shift+B</code> di chuyển đến dấu trang tiếp theo và trước đó, <code>N</code> và <code>Shift+N</code> di chuyển đến ghi chú tiếp theo và trước đó, <code>Ctrl+Shift+B</code> thêm hoặc gỡ bỏ dấu trang, <code>Ctrl+Shift+N</code> thêm hoặc chỉnh sửa ghi chú, và <code>Ctrl+B</code> mở danh sách Dấu trang. Trên iOS, các phím chữ cái đơn chỉ tiếp cận Paperback khi tính năng Quick Nav chữ cái đơn của VoiceOver bị tắt.</p>
 <p>Trên Android, nút tai nghe chơi và tạm dừng bằng một lần nhấn, chuyển tiếp với hai lần và quay lại với ba lần.</p>
 <h2 id="các-ngôn-ngữ-được-hỗ-trợ">Các ngôn ngữ được hỗ trợ</h2>
 <p>Paperback được dịch sang nhiều ngôn ngữ khác nhau, và ngày càng có thêm nhiều ngôn ngữ được bổ sung. Danh sách đầy đủ như sau.</p>
@@ -491,9 +501,50 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="nhật-ký-thay-đổi">Nhật ký thay đổi</h2>
-<h3 id="phiên-bản-12">Phiên bản 1.2</h3>
+<h3 id="phiên-bản-13">Phiên bản 1.3</h3>
 <h4 id="được-thêm">Được thêm</h4>
+<h5 id="ios">iOS</h5>
+<ul>
+<li>Một công tắc Nghe và Đọc dưới các tab thay thế các mục chế độ trong menu. Nghe hiển thị chương và một đoạn trích dài hơn, với một thanh trượt xuyên suốt cuốn sách, và các điều khiển của thanh đọc trông giống như các nút.</li>
+<li>Đọc vẽ các hình ảnh của một cuốn sách, với phần mô tả của chúng làm chú thích.</li>
+<li>Màu sắc riêng của Paperback, một Trang giấy ấm áp, và lựa chọn phông chữ có chân cho văn bản sách. Trên iPad, các dòng giữ độ rộng thoải mái.</li>
+<li>Khi không có sách nào đang mở, Paperback cho biết nó làm được gì, đưa ra Mở sách, và đưa ra Dùng thử sách mẫu, mở cuốn Alice’s Adventures in Wonderland có minh họa.</li>
+</ul>
 <h5 id="quét">Quét</h5>
+<ul>
+<li>Lưu bản quét thành cũng lưu một bản quét dưới dạng hình ảnh JPEG hoặc tệp PDF. Các định dạng này chỉ giữ lại hình ảnh, không giữ văn bản đã nhận dạng.</li>
+<li>Trên Windows, Quét tài liệu hoạt động với camera tài liệu, chẳng hạn như PEARL của Freedom Scientific. Mỗi lần nhấn Quét trang tiếp theo chụp một ảnh, và ảnh được làm sáng lên cho OCR.</li>
+</ul>
+<h5 id="các-định-dạng-mới">Các định dạng mới</h5>
+<ul>
+<li>Các tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này (<code>.bes</code>, <code>.bet</code>), được dịch ngược sang kana, cùng với các tiêu đề mà người chuyển soạn đã đánh dấu.</li>
+</ul>
+<h5 id="chung">Chung</h5>
+<ul>
+<li>Trên Windows và macOS, hình ảnh được vẽ trong văn bản, bên dưới đoạn văn mà chúng thuộc về.</li>
+<li>Trên macOS, VoiceOver nói “link” trên các liên kết trong tài liệu và liệt kê chúng trong rotor Liên kết của nó, và nhấp vào một liên kết sẽ đi theo liên kết đó, giống như <code>Enter</code>.</li>
+<li>Sách Kindle mua từ Amazon, và sách EPUB bị khóa bởi Adobe, Apple hoặc Readium LCP, cho biết chúng được bảo vệ bằng DRM thay vì báo lỗi như thể chúng bị hỏng.</li>
+</ul>
+<h4 id="đã-thay-đổi">Đã thay đổi</h4>
+<ul>
+<li>Chế độ xem đọc có giao diện mặc định mới: tự động ngắt dòng, phông chữ lớn hơn, tiêu đề in đậm, lề, và khoảng cách giữa các đoạn văn.</li>
+<li>Sau khi bạn chọn Không cho một bản cập nhật, Paperback chờ 12 giờ trước khi hỏi lại, thay vì hỏi ở mỗi lần khởi động. Chọn 1 giờ, 1 ngày, hoặc lần khởi động tiếp theo trong tab Chung của Cài đặt. Kiểm tra cập nhật vẫn luôn kiểm tra.</li>
+<li>iOS: Tùy chọn khác được nhóm lại, Tài liệu gần đây nằm trong Mở sách, Đóng tất cả nằm trong các tab, và Số từ không còn trong menu. Thông tin tài liệu vẫn hiển thị số từ.</li>
+<li>iOS: tốc độ và cao độ giọng nói trong Cài đặt, cùng tốc độ của thanh đọc, mỗi mục là một điều khiển có thể điều chỉnh đối với VoiceOver, và thanh trượt tiến độ chỉ đọc phần trăm của nó.</li>
+<li>Linux: phần cài đặt hỏi các câu hỏi giống như trình cài đặt Windows, Paperback hiển thị trong Mở bằng cho mọi định dạng mà nó đọc, và các trình quản lý tệp giờ nhận biết các tệp Braille, Info, OS/2 và Kindle.</li>
+</ul>
+<h4 id="đã-sửa">Đã sửa</h4>
+<ul>
+<li>Sách tiếng Trung và tiếng Nhật đếm mỗi ký tự và kana là một từ, vì vậy số từ và thời gian đọc của chúng không còn thấp hơn nhiều so với thực tế.</li>
+<li>Một tệp zip gồm các phần của sách nói được tạo trên máy Mac không còn liệt kê các tệp ẩn của Mac như các rãnh âm thanh, và mở nhanh hơn nhiều.</li>
+<li>iOS: các đoạn văn dài được đọc đến cuối trên iOS 27.2, thay vì nhảy sang đoạn tiếp theo.</li>
+<li>iOS: màn hình khóa hiển thị bạn đã nghe đến đâu trong sách nói và sách chạy bao lâu.</li>
+<li>iOS: các sách được mở lại khi khởi chạy hiển thị là đang mở trong Tài liệu gần đây, mỗi cuốn sách chỉ được liệt kê một lần, và một cuốn sách trong thư mục riêng của Paperback được tìm thấy lại sau khi cài đặt lại.</li>
+<li>Linux: khoảng cách dòng và khoảng cách đoạn văn hoạt động.</li>
+</ul>
+<h3 id="phiên-bản-12">Phiên bản 1.2</h3>
+<h4 id="được-thêm-1">Được thêm</h4>
+<h5 id="quét-1">Quét</h5>
 <ul>
 <li>Tệp &gt; Quét tài liệu quét giấy từ máy quét phẳng hoặc máy quét có khay nạp tài liệu, một mặt hoặc cả hai mặt, thông qua hỗ trợ quét riêng của hệ thống, bao gồm cả máy quét mạng. Paperback thông báo to từng bước, đọc mỗi trang bằng OCR ngay khi trang đến, xoay các trang bị đưa vào ngược hoặc nghiêng, và mở bản quét dưới dạng một tài liệu mà bạn có thể đọc, tìm kiếm và xuất.</li>
 <li>Rescan thay thế một trang bị lỗi, các mặt trống có thể được loại bỏ khỏi các bản quét hai mặt, và Save Scan As giữ lại bản quét, với văn bản của nó, nơi bạn chọn. Một bản quét bị gián đoạn do sự cố được khôi phục lên đến trang hoàn chỉnh cuối cùng của nó.</li>
@@ -519,7 +570,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Đăng nhập vào Scribe trên tab Scribe của Cài đặt, nơi bạn cũng có thể xem số trang còn lại và đặt giá trị mặc định chuyển đổi của tài khoản của bạn.</li>
 <li>Dịch vụ &gt; Scribe &gt; Tài liệu của tôi mở lại các bản chuyển đổi trước đó của bạn, hoặc di chuyển chúng vào thùng rác.</li>
 </ul>
-<h5 id="các-định-dạng-mới">Các định dạng mới</h5>
+<h5 id="các-định-dạng-mới-1">Các định dạng mới</h5>
 <ul>
 <li>Tài liệu XPS và OpenXPS.</li>
 <li>Lưu trữ RAR và truyện tranh RAR (<code>.cbr</code>).</li>
@@ -538,7 +589,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Đi đến Phần Trăm phát từ điểm đó, không phải từ đầu chương mà nó nằm trong đó.</li>
 <li>Các nút phát, tạm dừng và bỏ qua trên tai nghe điều khiển cuốn sách, và phát lại chuyển sang thiết bị đầu ra mặc định mới khi nó thay đổi.</li>
 </ul>
-<h5 id="chung">Chung</h5>
+<h5 id="chung-1">Chung</h5>
 <ul>
 <li>Báo cáo sự cố, trong menu Trợ giúp, gửi một báo cáo về những gì đã xảy ra sai, và được cung cấp vào lần tiếp theo sau khi Paperback đóng bất ngờ.</li>
 <li><code>Shift+=</code> trong một cuốn sách văn bản cho biết bạn đã đi được bao xa trong chương và còn lại bao nhiêu từ.</li>
@@ -570,8 +621,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The Windows installer asks about less: Paperback shows in Open with for every format it reads, and setup only offers to make it the default app for EPUB books and PDFs. The Start Menu shortcut is now on by default.</li>
 <li>The Windows installer opens in your Windows display language when Paperback is translated into it, and asks which language to use when it isn’t.</li>
 </ul>
-<h4 id="đã-sửa">Đã sửa</h4>
-<h5 id="chung-1">Chung</h5>
+<h4 id="đã-sửa-1">Đã sửa</h4>
+<h5 id="chung-2">Chung</h5>
 <ul>
 <li>Các phím tắt dấu câu hoạt động trên mọi bố cục bàn phím, được so khớp theo vị trí của phím trên bàn phím US.</li>
 <li>Paperback không còn treo khi một phím tắt có <code>Shift</code> và dấu câu mở Cài đặt, khi một tệp không thể đọc được mở từ dòng lệnh, hoặc khi kết quả OCR, tệp từ bản sao khác hoặc bộ hẹn giờ chế độ ngủ đến khi một hộp thoại đang mở.</li>
@@ -612,8 +663,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Một tệp được gửi đến bản sao đang chạy sẽ được mở ngay lập tức.</li>
 </ul>
 <h3 id="phiên-bản-11">Phiên bản 1.1</h3>
-<h4 id="được-thêm-1">Được thêm</h4>
-<h5 id="chung-2">Chung</h5>
+<h4 id="được-thêm-2">Được thêm</h4>
+<h5 id="chung-3">Chung</h5>
 <ul>
 <li>Một bản dịch tiếng Hungary và hướng dẫn người dùng.</li>
 <li>Mở một tài liệu từ một liên kết, trên mọi nền tảng. <code>F5</code> tải xuống lại.</li>
@@ -701,8 +752,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>MOBI, Word, and HTML conversion, Tìm Tất cả, and Tất cả tài liệu search are faster.</li>
 <li>The Windows executable is 3 MB smaller.</li>
 </ul>
-<h4 id="đã-sửa-1">Đã sửa</h4>
-<h5 id="chung-3">Chung</h5>
+<h4 id="đã-sửa-2">Đã sửa</h4>
+<h5 id="chung-4">Chung</h5>
 <ul>
 <li>Các phím tắt dấu câu trên bố cục bàn phím cần Shift; Các phím tắt sẽ gắn cờ những cái bố cục của bạn không thể gõ.</li>
 <li>Con trỏ trở lại tài liệu sau <code>Win+D</code>.</li>
@@ -748,8 +799,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="phiên-bản-10">Phiên bản 1.0</h3>
 <p>1.0 là bản phát hành đầu tiên trên cả năm nền tảng: Windows, macOS, Linux, iOS và Android, với các ứng dụng iOS và Android có trên App Store và Google Play.</p>
-<h4 id="được-thêm-2">Được thêm</h4>
-<h5 id="chung-4">Chung</h5>
+<h4 id="được-thêm-3">Được thêm</h4>
+<h5 id="chung-5">Chung</h5>
 <ul>
 <li>Hỗ trợ Linux, như một AppImage hoặc tar.gz, với tích hợp desktop để các tài liệu mở từ trình quản lý tệp của bạn.</li>
 <li>Đánh dấu đầu của một lựa chọn bằng <code>Alt+F9</code>, sao chép mọi thứ từ đó đến nơi bạn đã tới bằng <code>Alt+F10</code>, và quay lại dấu bằng <code>Alt+Shift+F9</code>, để sao chép một khoảng văn bản dài mà không cần phải dùng shift-arrow qua nó. Cả ba đều nằm trong Công Cụ &gt; Chọn và sao chép.</li>
@@ -812,8 +863,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>pb --list-formats</code> liệt kê mọi định dạng mà pb có thể đọc.</li>
 <li>pb bây giờ cho biết tệp nào nó không thể đọc được và tại sao.</li>
 </ul>
-<h4 id="đã-sửa-2">Đã sửa</h4>
-<h5 id="chung-5">Chung</h5>
+<h4 id="đã-sửa-3">Đã sửa</h4>
+<h5 id="chung-6">Chung</h5>
 <ul>
 <li>Một cuốn sách được mở lại khi khởi động hiện nay sẽ đọc ngay lập tức, thay vì im lặng cho đến khi nó được đóng và mở lại.</li>
 <li>Một tài liệu có tệp đã mất có thể bị xóa khỏi Tất cả tài liệu, thay vì ở lại trong danh sách cho dù bạn xác nhận bao nhiêu lần.</li>
@@ -922,8 +973,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>The update dialog is now translated.</li>
 </ul>
 <h3 id="phiên-bản-090">Phiên bản 0.9.0</h3>
-<h4 id="được-thêm-3">Được thêm</h4>
-<h5 id="chung-6">Chung</h5>
+<h4 id="được-thêm-4">Được thêm</h4>
+<h5 id="chung-7">Chung</h5>
 <ul>
 <li>Một công cụ CLI, gọi là pb, để nhanh chóng chuyển đổi bất kỳ định dạng được Paperback hỗ trợ sang HTML, Markdown hoặc văn bản thuần túy.</li>
 <li>Một tùy chọn để tải lại các tài liệu đã được sửa đổi bởi các chương trình khác trên đĩa.</li>
@@ -1015,8 +1066,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Các tài liệu PowerPoint hiện hỗ trợ bảng.</li>
 </ul>
-<h4 id="đã-sửa-3">Đã sửa</h4>
-<h5 id="chung-7">Chung</h5>
+<h4 id="đã-sửa-4">Đã sửa</h4>
+<h5 id="chung-8">Chung</h5>
 <ul>
 <li>Các tài liệu được mã hóa bằng các bảng mã CJK cũ, chẳng hạn như GBK, Big5 và Shift_JIS, sẽ hiển thị đúng cách thay vì dưới dạng các ký tự không rõ.</li>
 <li>“Mở lại cái đóng cuối cùng” đang cố gắng mở lại readme được đóng gói.</li>
