@@ -20,13 +20,16 @@ class PageColorsTest {
 
 	@Test
 	fun `high contrast wins over paper page`() {
-		assertEquals(highContrastColors(darkTheme = false), pageColors(highContrast = true, paperPage = true, darkTheme = false))
+		val colors = pageColors(highContrast = true, paperPage = true, darkTheme = false)
+		assertEquals(highContrastColors(darkTheme = false), colors)
 	}
 
 	@Test
 	fun `paper page follows the theme`() {
-		assertEquals(PageColors(text = PaperLight.text, background = PaperLight.page), pageColors(highContrast = false, paperPage = true, darkTheme = false))
-		assertEquals(PageColors(text = PaperDark.text, background = PaperDark.page), pageColors(highContrast = false, paperPage = true, darkTheme = true))
+		val light = pageColors(highContrast = false, paperPage = true, darkTheme = false)
+		val dark = pageColors(highContrast = false, paperPage = true, darkTheme = true)
+		assertEquals(PageColors(text = PaperLight.text, background = PaperLight.page), light)
+		assertEquals(PageColors(text = PaperDark.text, background = PaperDark.page), dark)
 	}
 
 	@Test

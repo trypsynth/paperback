@@ -190,7 +190,8 @@ fun MainScreenTopBar(
 								// Listen has its own play button; Read has none, so reading aloud from the page you're on lives here.
 								if (isTextMode && !isAudioOnly) {
 									// TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-									add(MenuAction(if (isSpeaking) t("Pause Read Aloud") else t("Read Aloud"), if (isSpeaking) Icons.Filled.Pause else Icons.Filled.PlayArrow, onTogglePlayPause))
+									val label = if (isSpeaking) t("Pause Read Aloud") else t("Read Aloud")
+									add(MenuAction(label, if (isSpeaking) Icons.Filled.Pause else Icons.Filled.PlayArrow, onTogglePlayPause))
 								}
 								// TRANSLATORS: Menu item / accessibility action to open the sleep timer dialog
 								add(MenuAction(t("Sleep Timer"), Icons.Filled.Timer, onSleepTimerOpen))
@@ -273,7 +274,13 @@ private fun OverflowMenu(groups: List<MenuGroup>) {
 /** Tap picks a book; a long press, or TalkBack's actions, reach the other ways in and the document's data. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun OpenBookButton(onOpenBook: () -> Unit, onOpenFromUrl: () -> Unit, onImport: () -> Unit, onExport: () -> Unit, hasDocument: Boolean) {
+private fun OpenBookButton(
+	onOpenBook: () -> Unit,
+	onOpenFromUrl: () -> Unit,
+	onImport: () -> Unit,
+	onExport: () -> Unit,
+	hasDocument: Boolean
+) {
 	var menuExpanded by remember { mutableStateOf(false) }
 	val actions = buildList {
 		// TRANSLATORS: Menu item / accessibility action that downloads a document from a web link and opens it
@@ -376,7 +383,11 @@ private fun ReadingModeSwitch(isTextMode: Boolean, onTextModeChange: (Boolean) -
 				selected = isTextMode == textMode,
 				onClick = { if (isTextMode != textMode) onTextModeChange(textMode) },
 				shape = SegmentedButtonDefaults.itemShape(index = index, count = modes.size),
-				icon = { SegmentedButtonDefaults.Icon(active = isTextMode == textMode) { Icon(icon, contentDescription = null, modifier = Modifier.size(SegmentedButtonDefaults.IconSize)) } }
+				icon = {
+					SegmentedButtonDefaults.Icon(active = isTextMode == textMode) {
+						Icon(icon, contentDescription = null, modifier = Modifier.size(SegmentedButtonDefaults.IconSize))
+					}
+				}
 			) {
 				Text(label)
 			}
