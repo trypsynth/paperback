@@ -61,7 +61,6 @@ extension MagicTapWindow {
 			cmd("g", .command, #selector(kbOpenGoToLine), t("Go to Line...")),
 			cmd("g", [.command, .shift], #selector(kbOpenGoToPercent), t("Go to Percent...")),
 			cmd("j", .command, #selector(kbOpenGoToTime), t("Go to Time...")),
-			cmd("w", .command, #selector(kbWordCount), t("Word Count")),
 			cmd("i", .command, #selector(kbDocumentInfo), t("Document Info")),
 			cmd("e", .command, #selector(kbExport), t("Export Document")),
 			cmd("s", [.command, .shift], #selector(kbSleepTimer), t("Sleep Timer...")),
@@ -150,7 +149,6 @@ extension MagicTapWindow {
 			$0.navigation.showGoTo = true
 		}
 	}
-	@objc private func kbWordCount() { onMain { $0.navigation.showWordCount = true } }
 	@objc private func kbDocumentInfo() { onMain { $0.navigation.showDocumentInfo = true } }
 	@objc private func kbSleepTimer() { onMain { $0.navigation.showSleepTimer = true } }
 }

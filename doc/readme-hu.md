@@ -1,26 +1,29 @@
-<!-- machine-translated from doc/readme.md (source-hash: c88e7f3aca0cd60d; sections: af99ce08,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback – 1.2-es verzió
 
 ## Bevezetés
 
-A Paperback kis erőforrásigényű, gyors és akadálymentes olvasóprogram e-könyvekhez, dokumentumokhoz és hangoskönyvekhez, mindenkinek, az alkalmi olvasóktól a legigényesebb haladó felhasználókig. Tervezésekor a képernyőolvasós akadálymentesség, a sebesség és a fölösleges sallangoktól mentes használat volt a cél.
+A Paperback e-könyvek, dokumentumok és hangoskönyvek olvasóprogramja. Az EPUB-könyvek, PDF-fájlok, Word-fájlok és más dokumentumok egymás mellett, külön lapokon nyílnak meg, és mindegyikben ugyanazokkal a parancsokkal navigálhat, kereshet és helyezhet el könyvjelzőt. Bármelyiket fel is tudja olvasni.
+
+A Paperback teljes mértékben együttműködik a képernyőolvasókkal, de nem csak vak olvasóknak készült: a betűtípust, a betűméretet, a színeket és a térközöket is saját igény szerint választhatja meg.
 
 ## Rendszerkövetelmények
 
-A Paperback a következő rendszereken fut: Windows 10/11, az ARM-alapú macOS összes újabb verziója, Linux, iOS 17 vagy újabb és Android 7 vagy újabb. Az iOS- és az Android-alkalmazás az App Store-ban, illetve a Google Playen érhető el.
+A Paperback fut Windows 10-en és újabb verziókon, macOS 15-ön és újabb verziókon, valamint a legtöbb Linux-rendszeren. iPhone-on és iPaden iOS 17 vagy újabb szükséges hozzá, Androidon pedig Android 7 vagy újabb. A telefonos alkalmazások az App Store-ban és a Google Playen érhetők el.
 
 ## Funkciók
 
-* Teljesen önálló: az olvasás megkezdéséhez semmilyen más szoftvert nem kell telepíteni a számítógépre.
-* Rendkívül gyors, még régi hardveren is.
-* Egyszerű, lapokra osztott felület, amelyben tetszőleges számú dokumentumot nyithat meg egymás mellett.
+* Nem kell mellé semmi mást telepíteni, hogy elkezdhesse az olvasást.
+* A nagy könyvek is egy pillanat alatt megnyílnak, még régi számítógépen is.
+* Tetszőleges számú dokumentumot tarthat megnyitva lapokon.
 * Minden megnyitott dokumentumban pontosan megjegyzi az olvasási pozíciót.
 * Ha kéri, megjegyzi, mely dokumentumok voltak megnyitva a program bezárásakor, és a következő indításkor újra megnyitja őket.
 * Számos képernyőolvasó böngészési módjához hasonló navigációs funkciókat kínál, amelyekkel gyorsan és egyszerűen mozoghat a dokumentumokban.
 * Sokoldalú keresési párbeszédpanel, többek között keresési előzményekkel és a reguláris kifejezések támogatásával.
 * Teljesen hordozható módon is futtatható, de telepíthető is, ekkor a fájltársítások automatikusan beállnak.
-* A gyakori fájlformátumok rendkívül széles körét támogatja.
+* Több mint húsz formátumot nyit meg, ezek a Jelenleg támogatott fájltípusok részben találhatók.
+* Bármely dokumentumot felolvassa a kiválasztott beszédhanggal, tetszés szerinti sebességgel.
 * Hangoskönyveket is lejátszik, állítható sebességgel és olyan könyvjelzőkkel, amelyek a pontos időpontot jegyzik meg.
 * A szkennelt PDF-oldalakat a Windows és a macOS beépített szövegfelismerésével, Linuxon pedig a Tesseract segítségével teszi olvashatóvá.
 * Papírdokumentumokat szkennel síkágyas vagy lapadagolós szkennerről, minden lépést hangosan bejelent, és a szöveget szövegfelismeréssel olvashatóvá teszi.
@@ -52,6 +55,7 @@ A Paperback a következő formátumokat és kiterjesztéseket támogatja:
 
 * BARD braille-könyvek az amerikai National Library Service-től (NLS), az összes kötetük egyetlen könyvként, a csomagjukban megnevezett braille-kóddal visszafordítva (a `.zip` BARD-letöltések, vagy kibontás után a bennük lévő `.bopf` fájl)
 * Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (`.brf`, `.pef`)
+* Japán braille-fájlok BES formátumban és az azt író szerkesztőkből, kanára visszafordítva a [MOMO](https://github.com/ji6czd/momo) japán braille-fordítójával (`.bes`, `.bet`). A kandzsi nem állítható vissza, mert a szöveg braille-írásba átírásakor csak az olvasata marad meg. A átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.
 * Képregényarchívumok (`.cbz`, `.cbr`)
 * CHM-súgófájlok (`.chm`)
 * DAISY-könyvek (`.opf`, `.zip`)
@@ -125,6 +129,13 @@ A Paperback egyszerű szavakkal szól, ha valami nincs rendben egy oldallal:
 ### A szkennelés mentése
 
 Az új szkennelés félkész munka: a mentéséig a Paperback beállítási mappájának `scans` mappájában marad. Ha meg szeretné tartani, válassza a Fájl > Szkennelés mentése másként parancsot, és adja meg, hová kerüljön. A Paperback az oldalak képeiből képregényarchívumot (`.cbz`) készít, amelyet a Paperback és más képregény-olvasók is megnyitnak. A felismert szöveg az archívumban, az egyes oldalak mellett tárolódik, így újbóli megnyitáskor, akár egy másik számítógépen is, nem fut le újra a szövegfelismerés; a többi képregény-olvasó egyszerűen nem veszi figyelembe. Mentés után a mentett példány lesz megnyitva a Paperbackben.
+
+Szkennelés küldéséhez vagy nyomtatásához válasszon másik fájltípust a Szkennelés mentése másként párbeszédpanelen:
+
+* JPEG-képek (`.jpg`): minden oldalt képként ment el. Egy oldalt a megadott néven ment el, több oldalnál pedig a név után az oldal száma áll, például `Receipt 1.jpg` és `Receipt 2.jpg`.
+* PDF-dokumentumok (`.pdf`): az összes oldalt egyetlen fájlban tartja, mindegyiket a papíron mért méretében.
+
+Mindkettő csak az oldalak képét tartalmazza, a Paperback által felismert szöveget nem, ezért a szkennelés nyitva marad, és továbbra is mentetlennek számít. Ha ezek egyikébe menti a szkennelést, amikor egy nem mentett szkennelés bezárásakor rákérdez a Paperback, a fájl mentése után a Paperback bezárja és törli a szkennelést.
 
 Ha olyan szkennelést zár be, amelyet még nem mentett, a Paperback megkérdezi, hogy menti-e előbb. Ha a Ne mentse gombot választja, a szkennelés törlődik.
 
@@ -267,6 +278,10 @@ Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billen
 * `Enter` egy szkennelt PDF-oldalon: Az oldal szövegfelismerése.
 * `Enter` egy olyan képen, amely nem hivatkozás: A képből felismert szöveg megjelenítése egy olyan nézetben, amelyet az `Escape` bezár. A kép maga nem változik, és a dokumentum szövege sem.
 * `Shift+F10` vagy a helyimenü-billentyű a dokumentum szövegében: A helyi menü megnyitása. Ha a kurzor egy PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2-dokumentum vagy képregény képén áll, a kép fájlba menthető, Windowson és macOS-en pedig a képen lévő szöveg is felismerhető. Így olvasható el az olyan kép is, amely egyben hivatkozás.
+
+## Frissítések
+
+A Paperback az indításakor keresi a frissítéseket, hacsak ki nem kapcsolja ezt a Beállítások Általános lapján. Ha nemet mond egy frissítésre, az indításkor 12 óráig nem kérdez rá újra. Ugyanezen a lapon ezt átállíthatja 1 órára vagy 1 napra, illetve beállíthatja, hogy csak a következő indításkor kérdezzen rá. A Súgó menü Frissítések keresése parancsa mindig azonnal keres.
 
 ## Scribe for Documents
 

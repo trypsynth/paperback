@@ -14,8 +14,25 @@ struct ReaderView: View {
 				.safeAreaInset(edge: .bottom) { bottomBar }
 		}
 		.safeAreaInset(edge: .top, spacing: 0) {
-			if !viewModel.tabs.isEmpty {
-				TabStripView().environment(viewModel)
+			VStack(spacing: 0) {
+				if !viewModel.tabs.isEmpty {
+					TabStripView().environment(viewModel)
+				}
+				// Under the tabs, so VoiceOver reaches it after the bar and the open books, just before what it switches.
+				if viewModel.activeTab != nil, !viewModel.reading.isAudioOnly {
+					ReadingModePicker()
+						.environment(viewModel)
+						.frame(maxWidth: 320)
+						.padding(.horizontal, 16)
+						.padding(.top, viewModel.tabs.isEmpty ? 8 : 2)
+						.padding(.bottom, 10)
+						.frame(maxWidth: .infinity)
+				}
+			}
+			// One band for the tabs and the switch, so the top of the screen reads as a single header rather than three bars.
+			.background(.bar)
+			.overlay(alignment: .bottom) {
+				if !viewModel.tabs.isEmpty { Divider() }
 			}
 		}
 		.navigationDestination(isPresented: $navigation.showToc) {
@@ -35,22 +52,6 @@ struct ReaderView: View {
 		}
 		.navigationDestination(isPresented: $navigation.showRecents) {
 			RecentDocumentsView().environment(viewModel)
-		}
-		// TRANSLATORS: Title of the alert dialog showing the current document's word count
-		.alert(t("Word Count"), isPresented: $navigation.showWordCount) {
-			// TRANSLATORS: Button dismissing the word count alert
-			Button(t("OK"), role: .cancel) {}
-		} message: {
-			if let stats = viewModel.activeSession?.getStatsFfi() {
-				// TRANSLATORS: The document's word count; {} is the number. Which of the three forms is used depends on the language's plural rule, and the "many" form's trailing character isn't a typo.
-				let sentence = nt(
-					t("This document contains {} word."),
-					t("This document contains {} words."),
-					t("This document contains {} words.⁣"),
-					Int(stats.wordCount)
-				)
-				Text(sentence.replacingOccurrences(of: "{}", with: stats.wordCount.formatted()))
-			}
 		}
 		.sheet(isPresented: $navigation.showDocumentInfo) {
 			DocumentInfoSheet().environment(viewModel)
@@ -130,7 +131,7 @@ struct ReaderView: View {
 	@ViewBuilder
 	private var mainContent: some View {
 		if let tab = viewModel.activeTab {
-			if viewModel.reading.isTextMode {
+			if viewModel.reading.showsText {
 				TextModeView(tab: tab)
 			} else {
 				TtsModeView()
@@ -142,7 +143,7 @@ struct ReaderView: View {
 
 	@ViewBuilder
 	private var bottomBar: some View {
-		if !viewModel.reading.isTextMode, viewModel.activeTab != nil {
+		if !viewModel.reading.showsText, viewModel.activeTab != nil {
 			if #available(iOS 26, *) {
 				// An inset Liquid Glass pill, to match Safari's bottom toolbar.
 				TtsControlBar()
@@ -164,6 +165,12 @@ struct ReaderView: View {
 
 	@ToolbarContentBuilder
 	private var readerToolbar: some ToolbarContent {
+		// The active tab right under the bar already names the book, to the eye and to VoiceOver, so the title would only say it twice.
+		if !viewModel.tabs.isEmpty {
+			ToolbarItem(placement: .principal) {
+				Color.clear.frame(width: 1, height: 1).accessibilityHidden(true)
+			}
+		}
 		ToolbarItemGroup(placement: .topBarTrailing) {
 			if viewModel.activeTab != nil {
 				BookmarkButton().environment(viewModel)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One adjustable value for a screen reader: a swipe moves it by `speechPercentStep`, a double-tap opens the presets.
+/// Presets for a tap, and one adjustable value for a screen reader, which a swipe moves by `speechPercentStep`. A screen reader is given a plain adjustable element in the menu's place: a menu is always announced as a pop-up button, and a list of a few numbers popping up was only in the way.
 struct SpeechPercentMenu<MenuLabel: View>: View {
 	let accessibilityLabel: String
 	@Binding var percent: Int
@@ -23,15 +23,16 @@ struct SpeechPercentMenu<MenuLabel: View>: View {
 		} label: {
 			label()
 		}
-		.accessibilityLabel(accessibilityLabel)
-		.accessibilityValue("\(percent)%")
-		.accessibilityRemoveTraits(.isButton)
-		.accessibilityAdjustableAction { direction in
-			switch direction {
-			case .increment: percent += speechPercentStep
-			case .decrement: percent -= speechPercentStep
-			@unknown default: break
-			}
+		.accessibilityRepresentation {
+			Text(accessibilityLabel)
+				.accessibilityValue("\(percent)%")
+				.accessibilityAdjustableAction { direction in
+					switch direction {
+					case .increment: percent += speechPercentStep
+					case .decrement: percent -= speechPercentStep
+					@unknown default: break
+					}
+				}
 		}
 	}
 }

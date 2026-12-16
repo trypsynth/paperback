@@ -5,7 +5,10 @@ import UIKit
 @MainActor
 @Observable
 final class AppViewModel {
-	var tabs: [DocumentTab] = []
+	var tabs: [DocumentTab] = [] {
+		// Recent Documents says which are open, and tabs come and go without the list being read again, at launch above all.
+		didSet { markOpenRecents() }
+	}
 	// TTS stops on a tab switch because a paused buffer stays scheduled on the audio node and would bleed into the next book.
 	var activeTabId: UUID? = nil {
 		didSet {
@@ -49,6 +52,14 @@ final class AppViewModel {
 	}
 	var textAlignmentChoice: Int = 0 {
 		didSet { configManager.setAppInt(key: "text_alignment", value: Int32(textAlignmentChoice)) }
+	}
+	/// 0 the system font, 1 serif (New York), for book text in Read and Listen.
+	var readingFontChoice: Int = 0 {
+		didSet { configManager.setAppInt(key: "reading_font", value: Int32(readingFontChoice)) }
+	}
+	/// A warm page and softer text, the website's, in place of the system's white and black.
+	var paperPage: Bool = true {
+		didSet { configManager.setAppBool(key: "paper_page", value: paperPage) }
 	}
 	/// Off by default because the swipe actions on the play button that replace these are not discoverable on their own.
 	var hidePrevNextButtons: Bool = false {
@@ -99,6 +110,8 @@ final class AppViewModel {
 		lineSpacingChoice = Int(configManager.getAppInt(key: "line_spacing", defaultValue: 0))
 		paragraphSpacingChoice = Int(configManager.getAppInt(key: "paragraph_spacing", defaultValue: 0))
 		textAlignmentChoice = Int(configManager.getAppInt(key: "text_alignment", defaultValue: 0))
+		readingFontChoice = Int(configManager.getAppInt(key: "reading_font", defaultValue: 0))
+		paperPage = configManager.getAppBool(key: "paper_page", defaultValue: true)
 		hidePrevNextButtons = configManager.getAppBool(key: "hide_prev_next_buttons", defaultValue: false)
 		appearanceChoice = Int(configManager.getAppInt(key: "appearance", defaultValue: 0))
 		highContrastText = configManager.getAppBool(key: "high_contrast_text", defaultValue: false)
@@ -189,7 +202,7 @@ final class AppViewModel {
 	/// False when the document couldn't be opened, including when it asks for a password.
 	@discardableResult
 	func openDocument(url: URL, password: String? = nil, track: Bool = true) -> Bool {
-		if let existing = tabs.first(where: { $0.url == url }) {
+		if let existing = tabs.first(where: { Self.comparablePath($0.url) == Self.comparablePath(url) }) {
 			activeTabId = existing.id
 			return true
 		}
@@ -348,7 +361,8 @@ final class AppViewModel {
 					if activePath == request.path { activePath = path }
 				}
 				switch result {
-				case .success(let session) where !tabs.contains(where: { $0.url == request.url }):
+				case .success(let session)
+				where !tabs.contains(where: { Self.comparablePath($0.url) == Self.comparablePath(request.url) }):
 					restored.append(addTab(url: request.url, session: session, scopeStarted: request.scopeStarted))
 					// Refreshed in case it went stale.
 					saveBookmark(for: request.url, path: path)
@@ -363,6 +377,21 @@ final class AppViewModel {
 			activeTabId = tabs.first(where: { $0.url.path(percentEncoded: false) == activePath })?.id ?? restored.last
 			reading.updateNowPlaying()
 		}
+	}
+
+	/// The illustrated Alice that comes with the app, copied out to Documents first so it is the reader's own book, which keeps its place across updates and shows in Files.
+	func openSampleBook() {
+		let name = "Alice's Adventures in Wonderland.epub"
+		let copy = URL.documentsDirectory.appending(path: name)
+		if !FileManager.default.fileExists(atPath: copy.path(percentEncoded: false)) {
+			guard let bundled = Bundle.main.url(forResource: name, withExtension: nil),
+				(try? FileManager.default.copyItem(at: bundled, to: copy)) != nil
+			else {
+				debugMessage = t("Failed to load document.")
+				return
+			}
+		}
+		openDocument(url: copy)
 	}
 
 	func openHelpDocument() {
@@ -476,19 +505,41 @@ final class AppViewModel {
 
 	private func loadRecentsFromConfig() {
 		let paths = configManager.getRecentDocuments()
-		let openPaths = Set(tabs.map { $0.url.path(percentEncoded: false) })
-		recentDocuments = paths.map { path in
+		// One file can be in the list under two spellings of its path, from before they were compared alike; the most recent stands for both.
+		var seen = Set<String>()
+		recentDocuments = paths.compactMap { path in
 			// Files picked from outside the app's container aren't readable by bare path once the picker's grant ends, so the bookmark is needed.
 			let resolved = resolvedURL(forPath: path)
+			if let resolved, case let moved = resolved.path(percentEncoded: false),
+				moved == Self.pathInCurrentContainer(path), !paths.contains(moved)
+			{
+				// Found in the app's new folder, so its place and the rest move there with it; a book already kept at the new path keeps its own, and this entry is only left out below.
+				movePathSettings(from: path, to: moved)
+			}
 			let url = resolved ?? URL(fileURLWithPath: path)
 			let title = url.deletingPathExtension().lastPathComponent
-			return RecentDocument(
-				title: title,
-				url: url,
-				isMissing: resolved == nil,
-				isOpen: openPaths.contains(path)
-			)
+			guard seen.insert(Self.comparablePath(url)).inserted else { return nil }
+			return RecentDocument(title: title, url: url, isMissing: resolved == nil)
 		}
+		markOpenRecents()
+	}
+
+	private func markOpenRecents() {
+		let open = Set(tabs.map { Self.comparablePath($0.url) })
+		for index in recentDocuments.indices {
+			let isOpen = open.contains(Self.comparablePath(recentDocuments[index].url))
+			if recentDocuments[index].isOpen != isOpen { recentDocuments[index].isOpen = isOpen }
+		}
+	}
+
+	/// One file can be named with or without /private in front, or with a bookmark's spelling of the path, so they are compared resolved.
+	nonisolated static func comparablePath(_ url: URL) -> String {
+		var path = url.standardizedFileURL.resolvingSymlinksInPath().path(percentEncoded: false)
+		// Only a path that exists is resolved, so the link /var is to /private/var is undone here too.
+		if path.hasPrefix("/private/var/") || path.hasPrefix("/private/tmp/") { path.removeFirst("/private".count) }
+		// A folder that exists comes back with a slash on the end.
+		while path.count > 1, path.hasSuffix("/") { path.removeLast() }
+		return path
 	}
 
 	func addRecentDocument(url: URL, title: String) {
@@ -512,14 +563,21 @@ final class AppViewModel {
 
 	/// An open tab of it is closed first, as on Windows, so it isn't left open or brought back at the next launch, and closing it can't write back the position just removed.
 	func removeRecentDocument(url: URL) {
-		let path = url.path(percentEncoded: false)
-		for tab in tabs where tab.url.path(percentEncoded: false) == path {
+		let file = Self.comparablePath(url)
+		for tab in tabs where Self.comparablePath(tab.url) == file {
 			closeTab(tab)
 		}
-		configManager.removeDocumentHistory(path: path)
+		// Every spelling of the file's path the list holds, as the list shows them as one.
+		let paths = Set(
+			configManager.getRecentDocuments().filter {
+				Self.comparablePath(URL(fileURLWithPath: Self.pathInCurrentContainer($0) ?? $0)) == file
+			})
+		for path in paths.union([url.path(percentEncoded: false)]) {
+			configManager.removeDocumentHistory(path: path)
+			UserDefaults.standard.removeObject(forKey: bookmarkKey(path))
+		}
 		configManager.flush()
-		UserDefaults.standard.removeObject(forKey: bookmarkKey(path))
-		recentDocuments.removeAll { $0.url == url }
+		recentDocuments.removeAll { Self.comparablePath($0.url) == file }
 	}
 
 	private func resolvedURL(forPath path: String) -> URL? {
@@ -529,7 +587,20 @@ final class AppViewModel {
 				return url
 			}
 		}
-		return FileManager.default.fileExists(atPath: path) ? URL(fileURLWithPath: path) : nil
+		if FileManager.default.fileExists(atPath: path) { return URL(fileURLWithPath: path) }
+		if let moved = Self.pathInCurrentContainer(path), FileManager.default.fileExists(atPath: moved) {
+			return URL(fileURLWithPath: moved)
+		}
+		return nil
+	}
+
+	/// A book in the app's own folder is kept under that folder's path, and iOS can give the app a new folder when it is installed again, so the same place in the present folder is where to look. Nil for a path outside an app's folder, or already in this one.
+	nonisolated static func pathInCurrentContainer(_ path: String, home: String = NSHomeDirectory()) -> String? {
+		guard let marker = path.range(of: "/Containers/Data/Application/") else { return nil }
+		let rest = path[marker.upperBound...]
+		guard let slash = rest.firstIndex(of: "/") else { return nil }
+		let moved = home + rest[slash...]
+		return comparablePath(URL(fileURLWithPath: moved)) == comparablePath(URL(fileURLWithPath: path)) ? nil : moved
 	}
 
 	/// A file in the app's own folder, such as one downloaded from a link, is found by its bookmark at a new path once an update moves the app's container, so what was kept under the old path moves to the new one. Otherwise closing it wouldn't clear it from the documents restored at launch.

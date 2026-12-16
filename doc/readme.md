@@ -299,16 +299,17 @@ The iOS and Android apps use the same reading engine as the desktop, so they ope
 ### Opening documents
 
 * Use the Open Book button, or open a document from the Files app or another app and choose Paperback.
+* On iOS, with no document open, Try a Sample Book opens the illustrated *Alice's Adventures in Wonderland* that comes with the app. It's saved in Paperback's folder in the Files app, so you can delete it there.
 * On Android, you can turn on the in-app file browser in Settings instead. It needs the All Files Access permission, and opens large files straight away instead of copying them first.
-* Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses.
+* Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, the long press, and the button's screen reader actions, also open Recent Documents.
 
 ### Reading and listening
 
-Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. Switch between them from the More Options menu.
+Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. On iOS, the Listen and Read switch under the tabs moves between them. On Android, switch between them from the More Options menu.
 
 Audio books, like DAISY, M4B, and MP3 books, play their own recording instead.
 
-In read aloud mode, the screen shows how far through the book you are. Tap that to see the chapter instead: its name, how far through it you are, and how many words of it are left, e.g. "Chapter 3, 42%, 1,850 words left". In an audio book it gives the time, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". Tap it again to go back to the whole book.
+In read aloud mode, the screen shows how far through the book you are. On iOS, it is a slider: swipe up or down on it, or drag it, to move through the book a percent at a time, or through the recording in an audio book, and the chapter you're in is named at the top of the screen. On Android, tap it to see the chapter instead: its name, how far through it you are, and how many words of it are left, e.g. "Chapter 3, 42%, 1,850 words left". In an audio book it gives the time, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". Tap it again to go back to the whole book.
 
 ### The reading bar
 
@@ -338,27 +339,27 @@ Bookmarks and notes are the same ones the desktop uses, so they travel between t
 
 The More Options menu is where everything else lives. Some items work a little differently on each app.
 
-* **Switch to TTS Mode or Switch to Text Mode:** moves between read aloud mode and text mode, described above. In text mode, a Read Aloud item starts and pauses reading aloud without leaving text mode.
+* **Switch to TTS Mode or Switch to Text Mode (Android):** moves between read aloud mode and text mode, described above. In text mode, a Read Aloud item starts and pauses reading aloud without leaving text mode.
 * **Table of Contents:** the book's chapters, opened at the one you're reading. Pick one to go straight to it. Entries with chapters under them can be expanded and collapsed with the screen reader's actions.
 * **Bookmarks:** your bookmarks and notes in this document, described above.
 * **Elements:** a list of the document's headings or links. Switch between the two with the Type picker on iOS, or the tabs on Android, then pick one to go to it.
 * **Find:** type what to look for, or pick an earlier search from Search History, and choose whether to match case, match whole words only, or use a regular expression. Find Previous and Find Next jump to a match and say where it landed, and Find stays open so you can keep going. In read aloud mode, Find also shows up as a navigation unit on the reading bar, so you can step through the matches from there too. **Stop reading after search matches** in Settings under Text to Speech is on by default and stops after reading the paragraph containing a match. Turn it off to keep reading from the match while the reading bar's previous and next controls still navigate by Find.
 * **Go To:** jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.
-* **Recent Documents:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
-* **Close All:** closes every open document.
-* **Word Count:** the number of words in the document.
+* **Recent Documents** (on iOS, on the Open Book button's long press)**:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
+* **Close All** (on iOS, a long press or screen reader action on any tab, with more than one open)**:** closes every open document.
+* **Word Count (Android):** the number of words in the document. On iOS, Document Info has it.
 * **Document Info:** the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.
 * **Export:** saves the document as plain text, HTML, or Markdown.
 * **Sleep Timer:** stops reading after 5, 10, 15, 30, 45, or 60 minutes, or a time of your own. Open it again while it's running to see how long is left, or to cancel it.
 * **Help:** opens this readme.
 * **Settings:**
     * **Text to speech:** the voice, speech rate, and pitch, a Play Sample button to hear them, and the pause between paragraphs. Android also lets you pick the speech engine. On iOS, this is also where the speech dictionary is: rules that change how words are spoken, for every voice or just some.
-    * **Readability:** text size, line spacing, paragraph spacing, alignment, and high contrast text. iOS also has light and dark appearance.
+    * **Readability:** text size, line spacing, paragraph spacing, alignment, and high contrast text. iOS also has light and dark appearance, a serif font, and a warm Paper Page, on by default, and draws a book's pictures in Read, where VoiceOver still reads their descriptions.
     * **Behavior:** whether to reopen your documents when the app starts, which way a swipe on the play button moves, and whether to hide the previous and next buttons. Android also has the in-app file browser here.
 
 ### Keyboards and headsets
 
-With a keyboard, the desktop shortcuts for opening books, recent documents, Find, Go To, the table of contents, word count, document info, export, and the sleep timer all work, using `Cmd` in place of `Ctrl` on iOS. So do the single-letter keys for moving by heading, page, link, and the rest, and `Space` plays and pauses. The bookmark keys match the desktop's too: `B` and `Shift+B` move to the next and previous bookmark, `N` and `Shift+N` to the next and previous note, `Ctrl+Shift+B` adds or removes a bookmark, `Ctrl+Shift+N` adds or edits a note, and `Ctrl+B` opens the Bookmarks list. On iOS, the single-letter keys only reach Paperback while VoiceOver's single-letter Quick Nav is off.
+With a keyboard, the desktop shortcuts for opening books, recent documents, Find, Go To, the table of contents, word count (on Android), document info, export, and the sleep timer all work, using `Cmd` in place of `Ctrl` on iOS. So do the single-letter keys for moving by heading, page, link, and the rest, and `Space` plays and pauses. The bookmark keys match the desktop's too: `B` and `Shift+B` move to the next and previous bookmark, `N` and `Shift+N` to the next and previous note, `Ctrl+Shift+B` adds or removes a bookmark, `Ctrl+Shift+N` adds or edits a note, and `Ctrl+B` opens the Bookmarks list. On iOS, the single-letter keys only reach Paperback while VoiceOver's single-letter Quick Nav is off.
 
 On Android, a headset button plays and pauses with one press, moves forward with two, and goes back with three.
 

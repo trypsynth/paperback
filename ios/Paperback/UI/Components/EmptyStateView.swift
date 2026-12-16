@@ -3,6 +3,7 @@ import UniformTypeIdentifiers
 
 struct EmptyStateView: View {
 	@Environment(AppViewModel.self) private var viewModel
+	@Environment(\.colorSchemeContrast) private var systemContrast
 	let onOpenFile: () -> Void
 	@State private var locateTarget: RecentDocument? = nil
 
@@ -27,13 +28,60 @@ struct EmptyStateView: View {
 		.fileDialogDefaultDirectory(viewModel.pickerFolder)
 	}
 
+	/// A first-time reader has no book on hand yet, so this says what Paperback does and offers one to try.
 	@ViewBuilder private var emptyContent: some View {
-		ContentUnavailableView(
-			// TRANSLATORS: Shown in the main reading area when no document is currently open
-			t("No document open"),
-			systemImage: "book.closed"
-		)
+		VStack(spacing: 20) {
+			Image(systemName: "book.pages")
+				.font(.system(size: 56, weight: .light))
+				.foregroundStyle(.tint)
+				.accessibilityHidden(true)
+			VStack(spacing: 8) {
+				// TRANSLATORS: Heading in the main reading area when no document is open
+				Text(t("Read or listen to any book"))
+					.font(.title2.weight(.semibold))
+					.multilineTextAlignment(.center)
+					.accessibilityAddTraits(.isHeader)
+				// TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+				Text(
+					t(
+						"Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any app that shares them."
+					)
+				)
+				.font(.subheadline)
+				.foregroundStyle(.secondary)
+				.multilineTextAlignment(.center)
+			}
+			VStack(spacing: 12) {
+				Button(action: onOpenFile) {
+					// TRANSLATORS: Main button shown when no document is open, choosing a book to open
+					Text(t("Open a Book"))
+						.frame(maxWidth: .infinity)
+						// White can't be read on the dark appearance's light accent.
+						.foregroundStyle(Color("OnAccent"))
+				}
+				.buttonStyle(.borderedProminent)
+				Button {
+					viewModel.openSampleBook()
+				} label: {
+					// TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+					Text(t("Try a Sample Book"))
+						.frame(maxWidth: .infinity)
+				}
+				.buttonStyle(.bordered)
+				// TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+				.accessibilityHint(t("Opens Alice's Adventures in Wonderland, with its illustrations."))
+			}
+			.controlSize(.large)
+			.frame(maxWidth: 320)
+		}
+		.padding(32)
+		.frame(maxWidth: 520)
 		.frame(maxWidth: .infinity, maxHeight: .infinity)
+		.background {
+			if viewModel.paperPage && !viewModel.highContrastText && systemContrast != .increased {
+				Color("PaperPage").ignoresSafeArea()
+			}
+		}
 	}
 
 	private var recentList: some View {

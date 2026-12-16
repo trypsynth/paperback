@@ -53,9 +53,8 @@ struct TtsControlBar: View {
 				}
 			} label: {
 				Text(viewModel.reading.currentNavUnit.name)
-					.font(.caption)
-					.foregroundStyle(.secondary)
-					.frame(width: 72, alignment: .leading)
+					.barChip()
+					.frame(width: 84, alignment: .leading)
 			}
 			// TRANSLATORS: Accessibility label for the control that picks which unit (sentence, paragraph, etc.) prev/next buttons navigate by
 			.accessibilityLabel(t("Navigation unit"))
@@ -73,7 +72,7 @@ struct TtsControlBar: View {
 				@unknown default: break
 				}
 			}
-			.padding(.leading, 16)
+			.padding(.leading, 12)
 
 			Button {
 				viewModel.reading.playPrevSegment(speak: viewModel.reading.isPlayingNow)
@@ -88,8 +87,14 @@ struct TtsControlBar: View {
 			Button {
 				viewModel.reading.togglePlayPause()
 			} label: {
-				Image(systemName: viewModel.reading.isPlayingNow ? "pause.fill" : "play.fill").font(.title)
+				Image(systemName: viewModel.reading.isPlayingNow ? "pause.fill" : "play.fill")
+					.font(.title2)
+					// White can't be read on the dark appearance's light accent.
+					.foregroundStyle(Color("OnAccent"))
+					.frame(width: 56, height: 56)
+					.background(Circle().fill(.tint))
 			}
+			.buttonStyle(.plain)
 			// TRANSLATORS: Accessibility label for the play/pause button, which toggles between these two states
 			.accessibilityLabel(viewModel.reading.isPlayingNow ? t("Pause") : t("Play"))
 			.accessibilityAdjustableAction { direction in
@@ -138,16 +143,29 @@ struct TtsControlBar: View {
 						percent: $ttsManager.speechRatePercent,
 						presets: speechRatePresets
 					) {
-						Text("\(ttsManager.speechRatePercent)%")
-							.font(.caption)
-							.foregroundStyle(.secondary)
+						Label("\(ttsManager.speechRatePercent)%", systemImage: "gauge.with.dots.needle.33percent")
 							.monospacedDigit()
-							.frame(width: 72, alignment: .trailing)
+							.barChip()
+							.frame(width: 84, alignment: .trailing)
 					}
 				}
 			}
-			.padding(.trailing, 16)
+			.padding(.trailing, 12)
 		}
-		.padding(.vertical, 4)
+		.padding(.vertical, 6)
+	}
+}
+
+extension View {
+	/// The reading bar's side controls, tinted like buttons so they don't look switched off, and fitting a longer unit name by shrinking it.
+	func barChip() -> some View {
+		self
+			.font(.footnote.weight(.semibold))
+			.lineLimit(1)
+			.minimumScaleFactor(0.7)
+			.foregroundStyle(.tint)
+			.padding(.horizontal, 10)
+			.padding(.vertical, 7)
+			.background(Capsule().fill(.tint.opacity(0.14)))
 	}
 }

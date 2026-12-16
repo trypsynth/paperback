@@ -37,6 +37,8 @@ struct RecentDocumentsView: View {
 								// TRANSLATORS: Swipe action to remove a document from the recent documents list
 								Label(t("Remove"), systemImage: "trash")
 							}
+							// The list's row already offers its swipe action to VoiceOver, and this would be a second Remove (#1333).
+							.accessibilityHidden(true)
 						}
 					}
 				}
