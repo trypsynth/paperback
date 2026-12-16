@@ -45,6 +45,9 @@ private const val ACTIVE_DOCUMENT_KEY = "active_document"
 // The session offers no length of its own, but a hundred percent in is the end of the text.
 private const val END_PERCENT = 100
 
+/** Named as on iOS, which bundles the same file. */
+private const val SAMPLE_BOOK = "Alice's Adventures in Wonderland.epub"
+
 private fun DocumentSession.textLength(): Long = positionFromPercent(END_PERCENT)
 
 // Reading, search, bookmarks and links already live in their own classes; what is left is the open tabs, which this is the one owner of.
@@ -703,6 +706,25 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			}
 			withContext(Dispatchers.Main) {
 				emitTabsState()
+			}
+		}
+	}
+
+	/** The illustrated Alice that comes with the app, copied out once so it is the reader's own book, which keeps its place and recent-documents entry across updates. */
+	fun openSampleBook() {
+		viewModelScope.launch(Dispatchers.IO) {
+			val copy = File(context.filesDir, SAMPLE_BOOK)
+			try {
+				if (!copy.exists()) {
+					val partial = File(context.filesDir, "$SAMPLE_BOOK.part")
+					context.assets.open(SAMPLE_BOOK).use { input -> FileOutputStream(partial).use { input.copyTo(it) } }
+					partial.renameTo(copy)
+				}
+				withContext(Dispatchers.Main) { openDocument(Uri.fromFile(copy)) }
+			} catch (_: IOException) {
+				withContext(Dispatchers.Main) {
+					Toast.makeText(context, t("Failed to load document."), Toast.LENGTH_LONG).show()
+				}
 			}
 		}
 	}

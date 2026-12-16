@@ -423,6 +423,8 @@ fun MainScreen(
 						if (docState == null) {
 							NoDocumentPane(
 								recentDocuments = successState.recentDocuments,
+								onOpenBook = openBook,
+								onTrySampleBook = { viewModel.openSampleBook() },
 								onOpenDocument = { viewModel.openDocument(it.toUri()) },
 								onRemoveDocument = { viewModel.removeRecentDocument(it) },
 								onLocateDocument = onLocateRecentDocument,

@@ -5,8 +5,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material3.Button
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -32,54 +38,99 @@ import androidx.compose.foundation.lazy.items as lazyItems
 
 private const val RECENT_DOCUMENTS_PREVIEW_COUNT = 5
 
+/** A first-time reader has no book on hand yet, so this says what Paperback does and offers one to try, above the books read lately. */
 @Composable
 fun NoDocumentPane(
 	recentDocuments: List<RecentDocumentItem>,
+	onOpenBook: () -> Unit,
+	onTrySampleBook: () -> Unit,
 	onOpenDocument: (String) -> Unit,
 	onRemoveDocument: (String) -> Unit,
 	onLocateDocument: (String) -> Unit,
 	onShowAllDocuments: () -> Unit
 ) {
-	Column(
-		modifier = Modifier.fillMaxSize().padding(16.dp),
-		horizontalAlignment = Alignment.CenterHorizontally,
-		verticalArrangement = Arrangement.Center
+	LazyColumn(
+		modifier = Modifier.fillMaxSize(),
+		contentPadding = PaddingValues(vertical = 16.dp),
+		horizontalAlignment = Alignment.CenterHorizontally
 	) {
-		if (recentDocuments.isEmpty()) {
-			Text(
-				// TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-				t("No Documents"),
-				style = MaterialTheme.typography.titleLarge,
-				modifier = Modifier.padding(bottom = 24.dp)
-			)
-			return@Column
-		}
-		Text(
-			// TRANSLATORS: Heading above the list of recently opened documents, shown when no document is currently open
-			t("Recent Documents"),
-			style = MaterialTheme.typography.titleMedium,
-			modifier = Modifier.padding(bottom = 8.dp).semantics { heading() }
-		)
-		LazyColumn(
-			modifier = Modifier.weight(1f).fillMaxWidth(),
-			contentPadding = PaddingValues(vertical = 8.dp)
-		) {
-			lazyItems(recentDocuments.take(RECENT_DOCUMENTS_PREVIEW_COUNT)) { recentDoc ->
-				RecentDocumentItemRow(
-					item = recentDoc,
-					showClosedStatus = false,
-					onOpen = { onOpenDocument(recentDoc.uri) },
-					onRemove = { onRemoveDocument(recentDoc.uri) },
-					onLocate = { onLocateDocument(recentDoc.uri) }
+		item { Welcome(onOpenBook, onTrySampleBook) }
+		if (recentDocuments.isNotEmpty()) {
+			item {
+				HorizontalDivider(modifier = Modifier.padding(top = 24.dp))
+				Text(
+					// TRANSLATORS: Heading above the list of recently opened documents, shown when no document is currently open
+					t("Recent Documents"),
+					style = MaterialTheme.typography.titleMedium,
+					modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).semantics { heading() }
 				)
 			}
+			lazyItems(recentDocuments.take(RECENT_DOCUMENTS_PREVIEW_COUNT)) { recentDoc ->
+				Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+					RecentDocumentItemRow(
+						item = recentDoc,
+						showClosedStatus = false,
+						onOpen = { onOpenDocument(recentDoc.uri) },
+						onRemove = { onRemoveDocument(recentDoc.uri) },
+						onLocate = { onLocateDocument(recentDoc.uri) }
+					)
+				}
+			}
+			item {
+				TextButton(onClick = onShowAllDocuments, modifier = Modifier.padding(top = 8.dp)) {
+					// TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents screen
+					Text(t("Show All"))
+				}
+			}
 		}
-		TextButton(
-			onClick = onShowAllDocuments,
-			modifier = Modifier.padding(top = 8.dp)
-		) {
-			// TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents screen
-			Text(t("Show All"))
+	}
+}
+
+@Composable
+private fun Welcome(onOpenBook: () -> Unit, onTrySampleBook: () -> Unit) {
+	Column(
+		modifier = Modifier.widthIn(max = 520.dp).padding(horizontal = 32.dp, vertical = 16.dp),
+		horizontalAlignment = Alignment.CenterHorizontally,
+		verticalArrangement = Arrangement.spacedBy(16.dp)
+	) {
+		Icon(
+			Icons.AutoMirrored.Filled.MenuBook,
+			contentDescription = null,
+			tint = MaterialTheme.colorScheme.primary,
+			modifier = Modifier.size(56.dp)
+		)
+		Text(
+			// TRANSLATORS: Heading in the main reading area when no document is open
+			t("Read or listen to any book"),
+			style = MaterialTheme.typography.headlineSmall,
+			textAlign = TextAlign.Center,
+			modifier = Modifier.semantics { heading() }
+		)
+		Text(
+			// TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+			t("Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."),
+			style = MaterialTheme.typography.bodyMedium,
+			color = MaterialTheme.colorScheme.onSurfaceVariant,
+			textAlign = TextAlign.Center
+		)
+		Column(modifier = Modifier.widthIn(max = 320.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+			Button(onClick = onOpenBook, modifier = Modifier.fillMaxWidth()) {
+				// TRANSLATORS: Main button shown when no document is open, choosing a book to open
+				Text(t("Open a Book"))
+			}
+			OutlinedButton(onClick = onTrySampleBook, modifier = Modifier.fillMaxWidth()) {
+				// TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+				Text(t("Try a Sample Book"))
+			}
+			// Android has no hints, so what the sample is shows under its button, for everyone.
+			Text(
+				// TRANSLATORS: Shown under the Try a Sample Book button, saying which book it opens
+				t("Opens Alice's Adventures in Wonderland, with its illustrations."),
+				style = MaterialTheme.typography.bodySmall,
+				color = MaterialTheme.colorScheme.onSurfaceVariant,
+				textAlign = TextAlign.Center,
+				modifier = Modifier.fillMaxWidth()
+			)
 		}
 	}
 }
