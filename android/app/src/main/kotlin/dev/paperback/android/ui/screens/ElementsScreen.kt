@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.paperback.android.t
 import dev.paperback.android.ui.dialogs.TreeExpandChevron
+import dev.paperback.android.ui.dialogs.TreeRowTitle
 import dev.paperback.android.ui.dialogs.applyTreeExpandSemantics
 import dev.paperback.android.ui.dialogs.flattenVisibleTreeIndices
 import dev.paperback.android.ui.dialogs.hasTreeChildren
@@ -122,7 +123,7 @@ fun ElementsScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -
 							verticalAlignment = Alignment.CenterVertically
 						) {
 							TreeExpandChevron(hasChildren, isExpanded, toggleExpanded)
-							Text(
+							TreeRowTitle(
 								text = headingLabel,
 								modifier = Modifier.weight(1f).padding(start = 8.dp)
 							)

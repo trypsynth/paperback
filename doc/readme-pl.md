@@ -301,16 +301,17 @@ Aplikacje na iOS i Androida korzystają z tego samego silnika odczytu co wersja 
 ### Otwieranie dokumentów
 
 * Użyj przycisku Otwórz książkę albo otwórz dokument w aplikacji Pliki lub innej aplikacji i wybierz Paperback.
+* W iOS, gdy żaden dokument nie jest otwarty, wybierz Otwórz przykładową książkę. Otworzy się dołączona do aplikacji *Alicja w Krainie Czarów* z ilustracjami. Książka zostaje zapisana w folderze Paperbacka w aplikacji Pliki. Możesz ją stamtąd usunąć.
 * W Androidzie możesz zamiast tego włączyć w Ustawieniach wbudowaną przeglądarkę plików. Wymaga ona uprawnienia do dostępu do wszystkich plików i otwiera duże pliki od razu, bez wcześniejszego kopiowania.
-* Przytrzymaj przycisk Otwórz książkę, aby zaimportować lub wyeksportować dane dokumentu (`.paperback`). Są to te same pliki, których używa wersja komputerowa.
+* Przytrzymaj przycisk Otwórz książkę, aby zaimportować lub wyeksportować dane dokumentu (`.paperback`). Są to te same pliki, których używa wersja komputerowa. W iOS po przytrzymaniu tego przycisku możesz też wybrać Ostatnie dokumenty. To samo polecenie znajdziesz wśród akcji czytnika ekranu dostępnych dla tego przycisku.
 
 ### Czytanie i słuchanie
 
-W obu aplikacjach dokument można czytać na dwa sposoby. W trybie tekstowym czytasz tekst za pomocą czytnika ekranu. W trybie mowy Paperback czyta tekst głosem wybranym w Ustawieniach. Odczyt działa również w tle i z ekranu blokady. Tryby przełącza się w menu Więcej opcji.
+W obu aplikacjach dokument można czytać na dwa sposoby. W trybie tekstowym czytasz tekst za pomocą czytnika ekranu. W trybie mowy Paperback czyta tekst głosem wybranym w Ustawieniach. Odczyt działa również w tle i z ekranu blokady. W iOS pod kartami znajdziesz przełącznik Tryb czytania. Wybierz Słuchaj, aby przejść do trybu mowy, lub Czytaj, aby przejść do trybu tekstowego. W Androidzie zmienisz tryb w menu Więcej opcji.
 
 Audiobooki, na przykład w formatach DAISY, M4B i MP3, zamiast syntezy mowy odtwarzają własne nagranie.
 
-W trybie mowy pod paskiem czytania widać postęp w całej książce. Jeśli Paperback może obliczyć postęp w rozdziale, stuknij ten tekst, aby zamiast tego zobaczyć nazwę rozdziału, procent przeczytanej treści i liczbę słów do końca, na przykład „Rozdział 3, 42%, pozostało 1850 słów”. Gdy Paperback mierzy postęp w rozdziale na podstawie nagrania, pokazuje czas zamiast procentu i liczby słów, na przykład „Rozdział 3, 4:10 z 12:00, pozostało 7:50”. Stuknij ponownie, aby wrócić do postępu w całej książce.
+W trybie mowy na ekranie widać postęp w całej książce. W iOS służy do tego suwak Postęp w książce. Przesuń po nim palcem w górę lub w dół albo przeciągnij go, aby poruszać się po książce co jeden procent. W audiobooku w ten sposób przewijasz nagranie. U góry ekranu widać nazwę bieżącego rozdziału. W Androidzie stuknij informację o postępie w książce, aby zobaczyć postęp w rozdziale. Jeśli Paperback może go obliczyć, zobaczysz nazwę rozdziału, procent przeczytanej treści i liczbę słów do końca, na przykład „Rozdział 3, 42%, pozostało 1850 słów”. Gdy Paperback mierzy postęp w rozdziale na podstawie nagrania, pokazuje czas zamiast procentu i liczby słów, na przykład „Rozdział 3, 4:10 z 12:00, pozostało 7:50”. Stuknij ponownie, aby wrócić do postępu w całej książce.
 
 ### Pasek czytania
 
@@ -340,27 +341,27 @@ Zakładki i notatki możesz przenosić między aplikacjami mobilnymi a wersją k
 
 Menu Więcej opcji zawiera pozostałe funkcje. Niektóre działają nieco inaczej w każdej z aplikacji.
 
-* **Przełącz na tryb mowy lub Przełącz na tryb tekstowy:** przełącza między opisanymi wyżej sposobami czytania. W Androidzie jest też polecenie Czytaj na głos, które uruchamia i wstrzymuje odczyt.
+* **Przełącz na tryb mowy lub Przełącz na tryb tekstowy (Android):** przełącza między opisanymi wyżej sposobami czytania. W trybie tekstowym polecenie Czytaj na głos uruchamia odczyt, a Wstrzymaj czytanie na głos go wstrzymuje. Nie trzeba przy tym zmieniać trybu.
 * **Spis treści:** lista rozdziałów książki, otwierana na aktualnie czytanym rozdziale. Wybierz rozdział, aby od razu do niego przejść. Pozycje z podrozdziałami można rozwijać i zwijać za pomocą akcji czytnika ekranu.
 * **Zakładki:** zakładki i notatki w tym dokumencie, opisane powyżej.
 * **Elementy:** lista nagłówków lub odnośników w dokumencie. W iOS wybierz rodzaj elementów w polu Typ, a w Androidzie przełącz kartę. Następnie wybierz element, aby do niego przejść.
 * **Znajdź:** wpisz szukany tekst albo wybierz wcześniejsze wyszukiwanie z Historii wyszukiwania. Określ, czy uwzględniać wielkość liter, czy szukać tylko całych słów i czy używać wyrażenia regularnego. Przyciski Znajdź poprzednie i Znajdź następne przenoszą do dopasowania i podają jego położenie. Ekran Znajdź pozostaje otwarty, aby można było kontynuować wyszukiwanie. W trybie mowy Znajdź pojawia się też jako jednostka nawigacji na pasku czytania, co pozwala przechodzić między dopasowaniami także z tego paska. Opcja **Zatrzymuj czytanie po akapicie z dopasowaniem**, dostępna w Ustawieniach w sekcji Synteza mowy, jest domyślnie włączona i zatrzymuje odczyt po akapicie zawierającym dopasowanie. Wyłącz ją, aby kontynuować czytanie od znalezionego miejsca. Przyciski Znajdź poprzednie i Znajdź następne na pasku czytania nadal pozwalają przechodzić między dopasowaniami.
 * **Przejdź do:** przenosi do wybranego wiersza, strony lub pozycji wyrażonej procentowo. Rodzaj pozycji wybiera się w polu Tryb.
-* **Ostatnie dokumenty:** lista wszystkich otwieranych dokumentów. Przy każdym podany jest stan: obecnie otwarty, zamknięty lub brak pliku. Każdy dokument ma dwie akcje czytnika ekranu: Usuń usuwa go z listy, a Zlokalizuj pozwala wskazać plik po jego przeniesieniu. Polecenie Wyczyść listę ostatnich dokumentów opróżnia listę, ale nie usuwa samych dokumentów.
-* **Zamknij wszystkie:** zamyka wszystkie otwarte dokumenty.
-* **Liczba słów:** liczba słów w dokumencie.
+* **Ostatnie dokumenty** (w iOS po przytrzymaniu przycisku Otwórz książkę)**:** lista wszystkich otwieranych dokumentów. Przy każdym podany jest stan: obecnie otwarty, zamknięty lub brak pliku. Każdy dokument ma dwie akcje czytnika ekranu: Usuń usuwa go z listy, a Zlokalizuj pozwala wskazać plik po jego przeniesieniu. Polecenie Wyczyść listę ostatnich dokumentów opróżnia listę, ale nie usuwa samych dokumentów.
+* **Zamknij wszystkie** (w iOS przy co najmniej dwóch otwartych kartach przytrzymaj dowolną z nich lub użyj akcji czytnika ekranu na tej karcie)**:** zamyka wszystkie otwarte dokumenty.
+* **Liczba słów (Android):** liczba słów w dokumencie. W iOS znajdziesz ją w oknie Informacje o dokumencie.
 * **Informacje o dokumencie:** tytuł, autor, nazwa pliku, postęp czytania oraz liczba słów, wierszy i znaków. W przypadku audiobooka podawana jest też liczba plików, a jeśli Paperback potrafi to ustalić, również całkowity i średni czas ich trwania.
 * **Eksport (Eksport dokumentu w iOS, Eksportuj jako w Androidzie):** zapisuje dokument jako zwykły tekst, HTML lub Markdown.
 * **Wyłącznik czasowy:** zatrzymuje czytanie po 5, 10, 15, 30, 45 lub 60 minutach albo po podanym przez Ciebie czasie. Otwórz go ponownie, gdy jest włączony, aby sprawdzić pozostały czas lub go anulować.
 * **Pomoc:** otwiera ten dokument.
 * **Ustawienia:**
     * **Synteza mowy:** głos, tempo mowy i wysokość głosu, przycisk Odtwórz próbkę do ich odsłuchania oraz przerwa między akapitami. W Androidzie można też wybrać silnik syntezy mowy. W iOS znajduje się tu również Słownik mowy: reguły zmieniające wymowę słów dla wszystkich lub wybranych głosów.
-    * **Czytelność:** rozmiar tekstu, odstępy między wierszami i akapitami, wyrównanie oraz wysoki kontrast tekstu. W iOS dostępne są także jasny i ciemny wygląd.
+    * **Czytelność:** rozmiar tekstu, odstępy między wierszami i akapitami, wyrównanie oraz wysoki kontrast tekstu. W iOS możesz też wybrać jasny lub ciemny wygląd oraz czcionkę szeryfową. Domyślnie włączona opcja Papierowe tło nadaje stronie ciepły odcień. Po wybraniu opcji Czytaj widać ilustracje z książki. VoiceOver nadal czyta ich opisy.
     * **Zachowanie:** ponowne otwieranie dokumentów przy uruchamianiu aplikacji, kierunek nawigacji po przesunięciu palcem po przycisku odtwarzania oraz ukrywanie przycisków nawigacji przed czytnikiem ekranu. W Androidzie znajduje się tu również ustawienie wbudowanej przeglądarki plików.
 
 ### Klawiatury i zestawy słuchawkowe
 
-Po podłączeniu klawiatury działają skróty z wersji komputerowej do otwierania książek, ostatnich dokumentów, wyszukiwania, przechodzenia do wskazanej pozycji, spisu treści, liczby słów, informacji o dokumencie, eksportu i wyłącznika czasowego. W iOS używa się `Cmd` zamiast `Ctrl`. Działają też pojedyncze litery do przechodzenia między nagłówkami, stronami, odnośnikami i pozostałymi elementami, a `Spacja` uruchamia i wstrzymuje odtwarzanie. Skróty zakładek też odpowiadają wersji komputerowej: `B` i `Shift+B` przenoszą do następnej i poprzedniej zakładki, a `N` i `Shift+N` do następnej i poprzedniej notatki. `Ctrl+Shift+B` dodaje lub usuwa zakładkę, `Ctrl+Shift+N` dodaje lub edytuje notatkę, a `Ctrl+B` otwiera listę Zakładki. W tych trzech skrótach w iOS naciśnij `Cmd` zamiast `Ctrl`. W iOS pojedyncze litery docierają do Paperbacka tylko wtedy, gdy nawigacja pojedynczymi literami VoiceOver (Quick Nav) jest wyłączona.
+Po podłączeniu klawiatury działają skróty z wersji komputerowej do otwierania książek, ostatnich dokumentów, wyszukiwania, przechodzenia do wskazanej pozycji, spisu treści, liczby słów (w Androidzie), informacji o dokumencie, eksportu i wyłącznika czasowego. W iOS używa się `Cmd` zamiast `Ctrl`. Działają też pojedyncze litery do przechodzenia między nagłówkami, stronami, odnośnikami i pozostałymi elementami, a `Spacja` uruchamia i wstrzymuje odtwarzanie. Skróty zakładek też odpowiadają wersji komputerowej: `B` i `Shift+B` przenoszą do następnej i poprzedniej zakładki, a `N` i `Shift+N` do następnej i poprzedniej notatki. `Ctrl+Shift+B` dodaje lub usuwa zakładkę, `Ctrl+Shift+N` dodaje lub edytuje notatkę, a `Ctrl+B` otwiera listę Zakładki. W tych trzech skrótach w iOS naciśnij `Cmd` zamiast `Ctrl`. W iOS pojedyncze litery docierają do Paperbacka tylko wtedy, gdy nawigacja pojedynczymi literami VoiceOver (Quick Nav) jest wyłączona.
 
 W Androidzie jedno naciśnięcie przycisku zestawu słuchawkowego uruchamia lub wstrzymuje odtwarzanie, dwa przenoszą do przodu, a trzy do tyłu.
 
@@ -417,6 +418,43 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * Tyler Rodick
 
 ## Lista zmian
+
+### Wersja 1.3
+
+#### Dodano
+
+##### iOS
+* Zamiast poleceń w menu do zmiany trybu czytania służy teraz przełącznik Słuchaj / Czytaj pod kartami. Po wybraniu opcji Słuchaj widać nazwę rozdziału, większy fragment tekstu i suwak do poruszania się po książce. Elementy sterujące na pasku czytania wyglądają teraz jak przyciski.
+* Po wybraniu opcji Czytaj widać ilustracje z książki, a pod nimi ich opisy.
+* Paperback ma własne kolory. Opcja Papierowe tło nadaje stronie ciepły odcień. Do czytania książek można wybrać czcionkę szeryfową. Na iPadzie wiersze mają wygodną do czytania długość.
+* Gdy żadna książka nie jest otwarta, Paperback wyjaśnia, do czego służy, i wyświetla przyciski Otwórz książkę oraz Otwórz przykładową książkę. Drugi z nich otwiera „Alicję w Krainie Czarów” z ilustracjami.
+
+##### Skanowanie
+* Polecenie Zapisz skan jako... pozwala też zapisać skan w postaci obrazów JPEG lub pliku PDF. W obu przypadkach zapisywane są tylko obrazy, bez rozpoznanego tekstu.
+* W systemie Windows polecenie Skanuj dokument... obsługuje kamery do dokumentów, takie jak PEARL firmy Freedom Scientific. Po każdym naciśnięciu przycisku Skanuj następną stronę kamera robi jedno zdjęcie. Paperback rozjaśnia je przed rozpoznaniem tekstu.
+
+##### Nowe formaty
+* Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (`.bes`, `.bet`). Paperback przekształca tekst na zapis w kanie i zachowuje nagłówki oznaczone przez osobę przygotowującą zapis brajlowski.
+
+##### Ogólne
+* W systemach Windows i macOS obrazy są wyświetlane w tekście pod akapitami, do których należą.
+* W macOS VoiceOver rozpoznaje odnośniki w dokumencie jako łącza i wymienia je na liście łączy na pokrętle. Kliknięcie odnośnika otwiera go tak samo jak naciśnięcie klawisza `Enter`.
+* Przy próbie otwarcia książki Kindle kupionej w sklepie Amazon lub książki EPUB z zabezpieczeniem Adobe, Apple lub Readium LCP Paperback informuje o ochronie DRM. Wcześniej komunikat sugerował uszkodzenie pliku.
+
+#### Zmieniono
+* W widoku czytania domyślnie włączono zawijanie wierszy, powiększono czcionkę, pogrubiono nagłówki oraz dodano marginesy i odstępy między akapitami.
+* Gdy odmówisz zainstalowania aktualizacji, Paperback domyślnie zapyta o nią ponownie po 12 godzinach, a nie przy każdym uruchomieniu. Na karcie Ogólne w oknie Ustawienia możesz wybrać inny termin: po godzinie, po jednym dniu lub przy następnym uruchomieniu. Polecenie Sprawdź aktualizacje zawsze działa od razu.
+* iOS: polecenia w menu Więcej opcji podzielono na grupy. Ostatnie dokumenty są teraz dostępne po przytrzymaniu przycisku Otwórz książkę, a polecenie Zamknij wszystkie przeniesiono na karty. Z menu usunięto polecenie Liczba słów. Liczbę słów nadal można sprawdzić w oknie Informacje o dokumencie.
+* iOS: VoiceOver udostępnia teraz każde z trzech ustawień jako pojedynczy element, którego wartość można zmieniać. Dotyczy to tempa mowy i wysokości głosu w Ustawieniach oraz szybkości odtwarzania na pasku czytania. Suwak postępu podaje sam procent, a w audiobookach także czas, jeśli jest dostępny.
+* Linux: instalator zadaje te same pytania co w systemie Windows. Dla każdego obsługiwanego formatu Paperback pojawia się w menu Otwórz za pomocą. Menedżery plików rozpoznają teraz pliki brajlowskie oraz pliki w formatach Info, OS/2 i Kindle.
+
+#### Naprawiono
+* W książkach po chińsku i japońsku Paperback liczy każdy znak pisma chińskiego i każdy znak kany jako osobne słowo. Dzięki temu nie zaniża już tak bardzo liczby słów ani czasu czytania.
+* Archiwum ZIP z częściami audiobooka utworzone na Macu otwiera się znacznie szybciej. Ukryte pliki systemu macOS nie pojawiają się już na liście ścieżek.
+* iOS: w systemie iOS 27.2 Paperback czyta długie akapity do końca, zamiast przedwcześnie przechodzić do następnego akapitu.
+* iOS: na ekranie blokady widać bieżącą pozycję w audiobooku i całkowity czas nagrania.
+* iOS: na liście Ostatnie dokumenty książki ponownie otwarte przy uruchomieniu aplikacji są oznaczone jako otwarte. Każda książka pojawia się na liście tylko raz. Po ponownej instalacji Paperback odnajduje książki ze swojego folderu.
+* Linux: działają ustawienia odstępów między wierszami i akapitami.
 
 ### Wersja 1.2
 
