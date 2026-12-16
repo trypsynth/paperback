@@ -3204,8 +3204,8 @@ msgstr "Tu pojawią się nagłówki, obrazy i inne elementy."
 
 #. TRANSLATORS: Shown in the main reading area when no document is currently open
 #: swift
-msgid "No document open"
-msgstr "Nie otwarto żadnego dokumentu"
+#~ msgid "No document open"
+#~ msgstr "Nie otwarto żadnego dokumentu"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: swift
@@ -6672,3 +6672,72 @@ msgstr "Zapisywanie skanu..."
 #. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
 msgid "This book is protected by DRM, so Paperback can't open it."
 msgstr "Paperback nie może otworzyć tej książki, ponieważ jest zabezpieczona mechanizmem DRM."
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+msgid "Camera"
+msgstr "Kamera do dokumentów"
+
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: swift
+msgid "Navigate"
+msgstr "Nawigacja"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: swift
+msgid "This Book"
+msgstr "Ta książka"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: swift
+msgid "Read or listen to any book"
+msgstr "Wybierz dowolną książkę i czytaj lub słuchaj"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any app that shares them."
+msgstr "Książki w formatach EPUB, PDF, Word i wielu innych możesz otwierać z aplikacji Pliki, z iCloud Drive lub z dowolnej aplikacji, która je udostępnia."
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: swift
+msgid "Open a Book"
+msgstr "Otwórz książkę"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: swift
+msgid "Try a Sample Book"
+msgstr "Otwórz przykładową książkę"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: swift
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr "Otwiera „Alicję w Krainie Czarów” z ilustracjami."
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+msgid "Reading mode"
+msgstr "Tryb czytania"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: swift
+msgid "Listen"
+msgstr "Słuchaj"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: swift
+msgid "Read"
+msgstr "Czytaj"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: swift
+msgid "Serif"
+msgstr "Szeryfowa"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: swift
+msgid "Paper Page"
+msgstr "Papierowe tło"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: swift
+msgid "Book progress"
+msgstr "Postęp w książce"
