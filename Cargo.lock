@@ -479,6 +479,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "braille-kit"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ab01218703b632d9b58526ed82c4062bc757b34df228c1d71fb5b171c9a7680f"
+dependencies = [
+ "encoding_rs",
+ "flate2",
+ "momors-braille-format",
+ "roxmltree",
+ "thiserror 2.0.21",
+ "zip",
+]
+
+[[package]]
 name = "brotli"
 version = "8.0.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3455,6 +3469,7 @@ dependencies = [
  "anyhow",
  "base64 0.23.1",
  "bitflags 2.13.2",
+ "braille-kit",
  "cfb",
  "chardetng",
  "crc32fast",
