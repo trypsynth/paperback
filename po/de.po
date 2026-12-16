@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-13 18:54-0700\n"
-"PO-Revision-Date: 2026-12-07 10:27+0100\n"
+"PO-Revision-Date: 2026-12-16 09:32+0100\n"
 "Last-Translator: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language-Team: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language: de\n"
@@ -188,7 +188,6 @@ msgid "Downloading %d of %d: %s"
 msgstr "Lade %d von %d herunter: %s"
 
 #. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
-#, fuzzy
 msgid "Create a desktop shortcut"
 msgstr "Desktop-Verknüpfung erstellen"
 
@@ -363,7 +362,6 @@ msgid "Saved as %s."
 msgstr "Gespeichert als %s."
 
 #. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
-#, fuzzy
 msgid "Saved %d image, %s to %s."
 msgid_plural "Saved %d images, %s to %s."
 msgstr[0] "%d Bild gespeichert, %s bis %s."
@@ -1441,7 +1439,6 @@ msgid "Set Up Paperback"
 msgstr "Paperback einrichten"
 
 #. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
-#, fuzzy
 msgid "Choose how to set up Paperback:"
 msgstr "Auswählen, wie Paperback eingerichtet werden soll:"
 
@@ -1781,7 +1778,6 @@ msgid "Check for &updates on startup"
 msgstr "Beim Start auf &Updates prüfen"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-#, fuzzy
 msgid "After I say &no to an update, ask again:"
 msgstr "Nach einem &Nein zu einem Update erneut fragen:"
 
@@ -1794,17 +1790,14 @@ msgid "Customize &Keyboard Shortcuts..."
 msgstr "Tasten&kombinationen anpassen..."
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
-#, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Beim nächsten Start von Paperback"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
-#, fuzzy
 msgid "After 1 day"
 msgstr "Nach 1 Tag"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
-#, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "Nach %d Stunde"
@@ -2202,12 +2195,10 @@ msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Comic-Archive (*.cbz)|*.cbz"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
-#, fuzzy
 msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
 msgstr "JPEG-Bilder (*.jpg)|*.jpg;*.jpeg"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
-#, fuzzy
 msgid "PDF documents (*.pdf)|*.pdf"
 msgstr "PDF-Dokumente (*.pdf)|*.pdf"
 
@@ -2216,7 +2207,6 @@ msgid "%s already exists. Replace it?"
 msgstr "%s existiert bereits. Ersetzen?"
 
 #. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
-#, fuzzy
 msgid "%d of the image files already exists. Replace it?"
 msgid_plural "%d of the image files already exist. Replace them?"
 msgstr[0] "%d der Bilddateien ist bereits vorhanden. Ersetzen?"
@@ -3440,7 +3430,6 @@ msgid "Save Scan As is for scanned documents."
 msgstr "„Scan speichern unter“ ist für gescannte Dokumente gedacht."
 
 #. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
-#, fuzzy
 msgid "Saving the scan..."
 msgstr "Scan wird gespeichert..."
 
@@ -4413,7 +4402,6 @@ msgid "This page has no text."
 msgstr "Diese Seite enthält keinen Text."
 
 #. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
-#, fuzzy
 msgid "This book is protected by DRM, so Paperback can't open it."
 msgstr "Dieses Buch ist durch DRM geschützt, daher kann Paperback es nicht öffnen."
 
