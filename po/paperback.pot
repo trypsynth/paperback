@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:42-0700\n"
+"POT-Creation-Date: 2026-12-15 18:53-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1592,8 +1592,8 @@ msgstr ""
 msgid "Justify"
 msgstr ""
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+#. TRANSLATORS: Title of the system dialog for picking a background color
+msgid "Choose a color"
 msgstr ""
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -2068,7 +2068,7 @@ msgstr ""
 msgid "Audio"
 msgstr ""
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 msgid "Appearance"
 msgstr ""
 
@@ -4797,12 +4797,12 @@ msgstr ""
 msgid "More options"
 msgstr ""
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
 #: kt
 msgid "Switch to TTS Mode"
 msgstr ""
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
 #: kt
 msgid "Switch to Text Mode"
 msgstr ""
@@ -5808,12 +5808,12 @@ msgstr ""
 msgid "System"
 msgstr ""
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 msgid "Light"
 msgstr ""
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 msgid "Dark"
 msgstr ""
@@ -6052,12 +6052,12 @@ msgstr ""
 msgid "{} words left⁣"
 msgstr ""
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
 #: kt
 msgid "Show book progress"
 msgstr ""
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
 #: kt
 msgid "Show chapter progress"
 msgstr ""

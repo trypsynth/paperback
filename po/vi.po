@@ -1897,7 +1897,7 @@ msgstr "Căn đều"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
 #, fuzzy
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Chọn màu"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes

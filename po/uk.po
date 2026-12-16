@@ -1715,7 +1715,7 @@ msgid "Justify"
 msgstr "По ширині"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Виберіть колір"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes

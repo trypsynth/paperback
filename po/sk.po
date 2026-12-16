@@ -1705,7 +1705,7 @@ msgid "Justify"
 msgstr "V bloku"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Vybrať farbu"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes

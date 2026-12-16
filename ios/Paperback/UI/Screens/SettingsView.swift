@@ -206,9 +206,9 @@ private struct ReadabilitySettingsSection: View {
 			Picker(t("Appearance"), selection: $viewModel.appearanceChoice) {
 				// TRANSLATORS: Appearance option following the phone's own light/dark setting
 				Text(t("System")).tag(0)
-				// TRANSLATORS: Appearance option pinning the app to its light colours
+				// TRANSLATORS: Appearance option pinning the app to its light colors
 				Text(t("Light")).tag(1)
-				// TRANSLATORS: Appearance option pinning the app to its dark colours
+				// TRANSLATORS: Appearance option pinning the app to its dark colors
 				Text(t("Dark")).tag(2)
 			}
 			.menuPickerTraits()

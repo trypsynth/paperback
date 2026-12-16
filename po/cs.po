@@ -1253,7 +1253,7 @@ msgid "Readability"
 msgstr "Čitelnost"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Výběr barvy"
 
 #. TRANSLATORS: Log level choice that turns logging off, so Paperback writes no log file at all

@@ -1595,7 +1595,7 @@ msgid "Justify"
 msgstr "Sorkizárt"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Szín kiválasztása"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
