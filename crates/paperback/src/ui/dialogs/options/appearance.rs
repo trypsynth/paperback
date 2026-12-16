@@ -181,8 +181,8 @@ impl AppearanceTab {
 		});
 		let bg_state = Rc::clone(&bg_color);
 		choose_bg.on_click(move |_| {
-			// TRANSLATORS: Title of the system dialog for picking a background colour
-			let mut picker = ColourDialog::builder(&dialog).with_title(&t("Choose a colour"));
+			// TRANSLATORS: Title of the system dialog for picking a background color
+			let mut picker = ColourDialog::builder(&dialog).with_title(&t("Choose a color"));
 			if let Some(colour) = stored_colour(bg_state.get()) {
 				picker = picker.with_initial_colour(colour);
 			}

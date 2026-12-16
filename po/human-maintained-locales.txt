@@ -15,7 +15,7 @@ cs
 fi
 ja
 pl
+ru
 sk
 sr
 zh_CN
-uk

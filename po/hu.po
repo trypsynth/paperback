@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"POT-Creation-Date: 2026-12-13 18:54-0700\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -144,10 +144,12 @@ msgid "Create a &Start Menu shortcut"
 msgstr "Parancsikon létrehozása a &Start menüben"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "A Paperback legyen az alapértelmezett alkalmazás az EPUB-könyvekhez (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "A Paperback legyen az alapértelmezett alkalmazás a PDF-fájlokhoz (*.pdf)"
 
@@ -175,17 +177,16 @@ msgstr "Letöltés: %s"
 msgid "Downloading %d of %d: %s"
 msgstr "Letöltés (%d/%d): %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+#, fuzzy
+msgid "Create a desktop shortcut"
+msgstr "Asztali parancsikon létrehozása"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 msgid "Add the pb command-line tool to PATH"
 msgstr "A pb parancssori eszköz hozzáadása a PATH változóhoz"
-
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-msgid "ZIP Archives (.zip)"
-msgstr "ZIP-archívumok (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 msgid "OCR needs Tesseract. Install it from your package manager."
@@ -346,6 +347,20 @@ msgstr "A szkennelés befejeződik. A Paperback bejelenti, amikor a dokumentum e
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
 msgstr "A szkennelt oldalak szövegfelismerése még tart. Akkor mentse vagy zárja be, amikor a Paperback bejelenti, hogy a dokumentum elkészült."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Mentve: %s."
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Nem sikerült menteni a szkennelést: %s"
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
@@ -1410,15 +1425,16 @@ msgstr "Az időpont a felvétel hosszán kívül esik."
 msgid "Image Text"
 msgstr "Képből felismert szöveg"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 msgid "Set Up Paperback"
 msgstr "A Paperback beállítása"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
-msgid "Choose which file types should open in Paperback:"
-msgstr "Válassza ki, mely fájltípusok nyíljanak meg a Paperbackkel:"
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
+#, fuzzy
+msgid "Choose how to set up Paperback:"
+msgstr "Válassza ki, hogyan szeretné beállítani a Paperbacket:"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Beállítás"
 
@@ -1579,7 +1595,7 @@ msgid "Justify"
 msgstr "Sorkizárt"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Szín kiválasztása"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -1753,6 +1769,11 @@ msgstr "Kis méret a &rendszertálcára"
 msgid "Check for &updates on startup"
 msgstr "&Frissítések keresése indításkor"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+#, fuzzy
+msgid "After I say &no to an update, ask again:"
+msgstr "Ha &nemet mondok egy frissítésre, kérdezzen újra:"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "&Nyelv:"
@@ -1760,6 +1781,22 @@ msgstr "&Nyelv:"
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Billentyű&parancsok testreszabása..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "Next time Paperback starts"
+msgstr "A Paperback következő indításakor"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "After 1 day"
+msgstr "1 nap után"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] ""
+msgstr[1] ""
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2129,6 +2166,7 @@ msgid "&Done"
 msgstr "&Kész"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 msgid "Save Scan"
 msgstr "Szkennelés mentése"
 
@@ -2151,9 +2189,25 @@ msgstr "Szkennelés mentése másként"
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Képregényarchívumok (*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+#, fuzzy
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "JPEG-képek (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+#, fuzzy
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "PDF-dokumentumok (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 msgid "%s already exists. Replace it?"
 msgstr "Már létezik ilyen nevű fájl: %s. Lecseréli?"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] ""
+msgstr[1] ""
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 msgid "Unsaved Scans"
@@ -2317,10 +2371,6 @@ msgstr "Dokumentumadatok importálása"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "A jelszó megadása kötelező."
-
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-msgid "The scan could not be saved: %s"
-msgstr "Nem sikerült menteni a szkennelést: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3376,9 +3426,10 @@ msgstr "Szkennelés"
 msgid "Save Scan As is for scanned documents."
 msgstr "A Szkennelés mentése másként parancs csak szkennelt dokumentumokhoz használható."
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-msgid "Saved as %s."
-msgstr "Mentve: %s."
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+#, fuzzy
+msgid "Saving the scan..."
+msgstr "A szkennelés mentése..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 msgid "Recovering scans that were cut short..."
@@ -4087,6 +4138,10 @@ msgstr "A ZIP-archívum nem tűnik érvényes DAISY 3 vagy DAISY 2.02 könyvnek"
 msgid "rootfile not found in container.xml"
 msgstr "a rootfile nem található a container.xml fájlban"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+msgid "No readable content found in the ZIP archive"
+msgstr "A ZIP-archívumban nem található olvasható tartalom"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 msgid "OPF package element missing"
 msgstr "hiányzik az OPF package eleme"
@@ -4102,10 +4157,6 @@ msgstr "nem sikerült átalakítani a spine-elemeket: {}"
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
 msgstr "Az EPUB-fájlban nincs olvasható tartalom ({})"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-msgid "No readable content found in the ZIP archive"
-msgstr "A ZIP-archívumban nem található olvasható tartalom"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 msgid "Failed to convert FB2 XML to text"
@@ -4347,6 +4398,11 @@ msgstr "Az XPS-fájl nem tartalmaz oldalakat"
 #. TRANSLATORS: Shown in place of an XPS page that has no text, such as a scanned one
 msgid "This page has no text."
 msgstr "Ezen az oldalon nincs szöveg."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+#, fuzzy
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "A könyv DRM-védelemmel van ellátva, ezért a Paperback nem tudja megnyitni."
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 msgid "No file extension found for: {}"
@@ -6104,6 +6160,12 @@ msgstr "szabály szerkesztése"
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "A Szabály hozzáadása gombbal megadhatja, hogyan hangozzon el egy szó vagy minta felolvasáskor."
+
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "ZIP-archívumok (.zip)"
+
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Válassza ki, mely fájltípusok nyíljanak meg a Paperbackkel:"
 
 #, fuzzy
 #~ msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."

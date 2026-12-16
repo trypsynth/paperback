@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"POT-Creation-Date: 2026-12-13 18:54-0700\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -172,11 +172,13 @@ msgid "Create a &Start Menu shortcut"
 msgstr "Tạo lối tắt &Start Menu"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 #, fuzzy
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "Đặt Paperback làm ứng dụng mặc định cho sách EPUB (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 #, fuzzy
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "Đặt Paperback làm ứng dụng mặc định cho tệp PDF (*.pdf)"
@@ -211,19 +213,17 @@ msgstr "Đang tải xuống %s"
 msgid "Downloading %d of %d: %s"
 msgstr "Đang tải xuống %d trên %d: %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+#, fuzzy
+msgid "Create a desktop shortcut"
+msgstr "Tạo lối tắt trên màn hình nền"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 #, fuzzy
 msgid "Add the pb command-line tool to PATH"
 msgstr "Thêm công cụ dòng lệnh pb vào PATH"
-
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-#, fuzzy
-msgid "ZIP Archives (.zip)"
-msgstr "Kho lưu trữ ZIP (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 #, fuzzy
@@ -413,6 +413,22 @@ msgstr "Đang hoàn tất quá trình quét. Paperback sẽ thông báo khi tài
 #, fuzzy
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
 msgstr "Bản quét này vẫn đang được đọc. Hãy lưu hoặc đóng sau khi Paperback thông báo tài liệu đã hoàn tất."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#, fuzzy
+msgid "Saved as %s."
+msgstr "Đã lưu thành %s."
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+#, fuzzy
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "Đã lưu %d hình ảnh, từ %s đến %s."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#, fuzzy
+msgid "The scan could not be saved: %s"
+msgstr "Không thể lưu bản quét: %s"
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 #, fuzzy
@@ -1675,17 +1691,17 @@ msgstr "Thời gian nằm ngoài phạm vi."
 msgid "Image Text"
 msgstr "Văn bản trong hình ảnh"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 #, fuzzy
 msgid "Set Up Paperback"
 msgstr "Thiết lập Paperback"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
 #, fuzzy
-msgid "Choose which file types should open in Paperback:"
-msgstr "Chọn loại tệp sẽ mở trong Paperback:"
+msgid "Choose how to set up Paperback:"
+msgstr "Chọn cách thiết lập Paperback:"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 #, fuzzy
 msgid "Set Up"
 msgstr "Thiết lập"
@@ -1881,7 +1897,7 @@ msgstr "Căn đều"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
 #, fuzzy
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Chọn màu"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -2093,6 +2109,11 @@ msgstr "&Thu nhỏ xuống khay hệ thống"
 msgid "Check for &updates on startup"
 msgstr "&Kiểm tra cập nhật khi khởi động"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+#, fuzzy
+msgid "After I say &no to an update, ask again:"
+msgstr "Sau khi tôi chọn &không cập nhật, hỏi lại:"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "&Ngôn ngữ:"
@@ -2101,6 +2122,22 @@ msgstr "&Ngôn ngữ:"
 #, fuzzy
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Tùy chỉnh &phím tắt..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "Next time Paperback starts"
+msgstr "Lần tiếp theo Paperback khởi động"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "After 1 day"
+msgstr "Sau 1 ngày"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#, fuzzy
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "Sau %d giờ"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2558,6 +2595,7 @@ msgid "&Done"
 msgstr "&Xong"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 #, fuzzy
 msgid "Save Scan"
 msgstr "Lưu bản quét"
@@ -2586,10 +2624,26 @@ msgstr "Lưu bản quét thành"
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Kho lưu trữ truyện tranh (*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+#, fuzzy
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "Hình ảnh JPEG (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+#, fuzzy
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "Tài liệu PDF (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 #, fuzzy
 msgid "%s already exists. Replace it?"
 msgstr "%s đã tồn tại. Thay thế?"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+#, fuzzy
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "%d tệp hình ảnh đã tồn tại. Thay thế?"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 #, fuzzy
@@ -2779,11 +2833,6 @@ msgstr "Nhập dữ liệu tài liệu"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Yêu cầu mật khẩu."
-
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-#, fuzzy
-msgid "The scan could not be saved: %s"
-msgstr "Không thể lưu bản quét: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 #, fuzzy
@@ -4042,10 +4091,10 @@ msgstr "Quét"
 msgid "Save Scan As is for scanned documents."
 msgstr "Lưu bản quét thành chỉ dành cho tài liệu đã quét."
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
 #, fuzzy
-msgid "Saved as %s."
-msgstr "Đã lưu thành %s."
+msgid "Saving the scan..."
+msgstr "Đang lưu bản quét..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 #, fuzzy
@@ -4924,6 +4973,11 @@ msgstr "Kho lưu trữ ZIP có vẻ không phải là sách DAISY 3 hoặc DAISY
 msgid "rootfile not found in container.xml"
 msgstr "Không tìm thấy rootfile trong container.xml"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+#, fuzzy
+msgid "No readable content found in the ZIP archive"
+msgstr "Không tìm thấy nội dung có thể đọc trong kho lưu trữ ZIP"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 #, fuzzy
 msgid "OPF package element missing"
@@ -4943,11 +4997,6 @@ msgstr "không thể chuyển đổi các mục spine: {}"
 #, fuzzy
 msgid "EPUB has no readable content ({})"
 msgstr "EPUB không có nội dung đọc được ({})"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-#, fuzzy
-msgid "No readable content found in the ZIP archive"
-msgstr "Không tìm thấy nội dung có thể đọc trong kho lưu trữ ZIP"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 #, fuzzy
@@ -5248,6 +5297,11 @@ msgstr "Tệp XPS không chứa trang nào"
 #, fuzzy
 msgid "This page has no text."
 msgstr "Trang này không có văn bản."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+#, fuzzy
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "Sách này được bảo vệ bằng DRM nên Paperback không thể mở."
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 #, fuzzy
@@ -7383,6 +7437,14 @@ msgstr "chỉnh sửa quy tắc"
 #, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Dùng Thêm quy tắc để thay đổi cách đọc to một từ hoặc mẫu."
+
+#, fuzzy
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "Kho lưu trữ ZIP (.zip)"
+
+#, fuzzy
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Chọn loại tệp sẽ mở trong Paperback:"
 
 #, fuzzy
 #~ msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."

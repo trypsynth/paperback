@@ -115,7 +115,7 @@ pub fn show_options_dialog(
 		(reading_panel, t("Reading")),
 		// TRANSLATORS: Tab label for the Settings panel about playing audio books and narration
 		(audio_panel, t("Audio")),
-		// TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+		// TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 		(appearance_panel, t("Appearance")),
 		// TRANSLATORS: Tab label for the Settings panel about how a file is read, such as whether tables are shown inline
 		(documents_panel, t("Documents")),

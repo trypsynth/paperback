@@ -51,6 +51,8 @@ final class ReadingController {
 		didSet { if isTextMode != oldValue { onTextModeChanged?(isTextMode) } }
 	}
 	@ObservationIgnored var onTextModeChanged: ((Bool) -> Void)?
+	/// An audiobook has no text to show, so it stays on the listening screen whichever mode was last chosen.
+	var showsText: Bool { isTextMode && !isAudioOnly }
 	/// The reading screen, for places the app chose: VoiceOver follows a jump, but only the page follows reading aloud.
 	@ObservationIgnored var onTextModeJump: ((Int64) -> Void)?
 	@ObservationIgnored var onTextModeFollow: ((Int64) -> Void)?
@@ -452,15 +454,8 @@ final class ReadingController {
 	}
 
 	/// Whether the progress under the reading bar is the chapter's rather than the book's.
-	var showsChapterProgress = false
 	@ObservationIgnored private var countedChapterProgress:
 		(session: ObjectIdentifier, position: Int64, progress: ChapterProgressFfi)?
-
-	/// False only for a book that is all audio whose files' lengths aren't known, which has no chapter to measure.
-	var canShowChapterProgress: Bool {
-		guard let session = activeSession else { return false }
-		return !isAudioOnly || !session.audioTimeAnnouncementFfi(elapsedMs: 0).isEmpty
-	}
 
 	/// The screen asks every second for a recording's sake, so a text book's answer is kept until the reading position moves: counting the words left reads the rest of the chapter.
 	func chapterProgress() -> ChapterProgressFfi? {
@@ -477,14 +472,6 @@ final class ReadingController {
 		return progress
 	}
 
-	/// Announces what it switched to, since VoiceOver doesn't read a focused button again when its text changes.
-	func toggleChapterProgress() {
-		let chapter = showsChapterProgress ? nil : chapterProgress()
-		showsChapterProgress = chapter != nil
-		let text = chapter.map(chapterProgressText) ?? bookProgressText()
-		if !text.isEmpty { announce(text) }
-	}
-
 	/// How far into the recording, such as "1:02:03 of 10:30:00", or nil while a file's length is unknown.
 	func audioTimeText() -> String? {
 		guard let session = activeSession, let elapsed = audioElapsedMs() else { return nil }
@@ -492,9 +479,18 @@ final class ReadingController {
 		return time.isEmpty ? nil : time
 	}
 
-	private func bookProgressText() -> String {
-		let percent = progressPercent().map { t("{}% through").replacingOccurrences(of: "{}", with: "\($0)") }
-		return [percent, audioTimeText()].compactMap { $0 }.joined(separator: ", ")
+	/// For the Listen screen's progress slider: a recording seeks, and speech carries on from the new place if it was reading. Nothing is announced, since the slider's new value is.
+	func scrubToPercent(_ percent: Int) {
+		let percent = Int32(min(max(percent, 0), 100))
+		if seekAudioToPercent(percent) { return }
+		goToPercent(percent)
+		if ttsManager.isSpeaking {
+			ttsManager.speak(currentSegmentText)
+			prefetchAdjacentSegments(around: ttsPosition)
+		} else if ttsManager.isPaused {
+			// A paused buffer holds the old place's speech.
+			ttsManager.stop()
+		}
 	}
 
 	func goToPercent(_ percent: Int32, announce shouldAnnounce: Bool = false) {

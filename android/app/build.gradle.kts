@@ -19,8 +19,8 @@ android {
 		applicationId = "dev.paperback.android"
 		minSdk = 24
 		targetSdk = 36
-		versionCode = 9
-		versionName = "1.2"
+		versionCode = 10
+		versionName = "1.3"
 		if (isBundleBuild) {
 			ndk {
 				// A bundle packages every ABI present in jniLibs and in dependency AARs. JNA and

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.9.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 16:56-0700\n"
+"POT-Creation-Date: 2026-12-13 18:54-0700\n"
 "PO-Revision-Date: 2026-09-22 08:22+0200\n"
 "Last-Translator: Leonard de Ruijter <alderuijter@gmail.com>\n"
 "Language-Team: Leonard de Ruijter <alderuijter@gmail.com>\n"
@@ -145,10 +145,12 @@ msgid "Create a &Start Menu shortcut"
 msgstr "Maak een snelkoppeling in het &startmenu"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "Maak Paperback de standaardapp voor EPUB-boeken (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "Maak Paperback de standaardapp voor PDF-bestanden (*.pdf)"
 
@@ -176,17 +178,16 @@ msgstr "%s downloaden"
 msgid "Downloading %d of %d: %s"
 msgstr "%d van %d downloaden: %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+#, fuzzy
+msgid "Create a desktop shortcut"
+msgstr "Bureaubladsnelkoppeling maken"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 msgid "Add the pb command-line tool to PATH"
 msgstr "Het terminalprogramma pb toevoegen aan PATH"
-
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-msgid "ZIP Archives (.zip)"
-msgstr "ZIP-archieven (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 msgid "OCR needs Tesseract. Install it from your package manager."
@@ -347,6 +348,21 @@ msgstr "De scan wordt afgerond. Paperback meldt wanneer het document compleet is
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
 msgstr "Deze scan wordt nog gelezen. Sla hem op of sluit hem zodra Paperback meldt dat het document compleet is."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Opgeslagen als %s."
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+#, fuzzy
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "%d afbeelding opgeslagen, %s tot %s."
+msgstr[1] "%d afbeeldingen opgeslagen, %s tot %s."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Kan de scan niet opslaan: %s"
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
@@ -1411,15 +1427,16 @@ msgstr "Tijdstip buiten bereik."
 msgid "Image Text"
 msgstr "Afbeeldingstekst"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 msgid "Set Up Paperback"
 msgstr "Paperback instellen"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
-msgid "Choose which file types should open in Paperback:"
-msgstr "Kies welke bestandstypen in Paperback moeten worden geopend:"
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
+#, fuzzy
+msgid "Choose how to set up Paperback:"
+msgstr "Kies hoe je Paperback wilt instellen:"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Instellen"
 
@@ -1580,7 +1597,7 @@ msgid "Justify"
 msgstr "Uitvullen"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Kleur kiezen"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -1754,6 +1771,11 @@ msgstr "&Minimaliseren naar systeemvak"
 msgid "Check for &updates on startup"
 msgstr "Controleren op &updates bij opstarten"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+#, fuzzy
+msgid "After I say &no to an update, ask again:"
+msgstr "Als ik &nee zeg tegen een update, opnieuw vragen:"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "Taa&l:"
@@ -1761,6 +1783,23 @@ msgstr "Taa&l:"
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "&Toetsenbordsneltoetsen aanpassen..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "Next time Paperback starts"
+msgstr "De volgende keer dat Paperback start"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "After 1 day"
+msgstr "Na 1 dag"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#, fuzzy
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "Na %d uur"
+msgstr[1] "Na %d uur"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2130,6 +2169,7 @@ msgid "&Done"
 msgstr "&Gereed"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 msgid "Save Scan"
 msgstr "Scan opslaan"
 
@@ -2152,9 +2192,26 @@ msgstr "Scan opslaan als"
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Comicarchieven (*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+#, fuzzy
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "JPEG-afbeeldingen (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+#, fuzzy
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "PDF-documenten (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 msgid "%s already exists. Replace it?"
 msgstr "%s bestaat al. Vervangen?"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+#, fuzzy
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "%d van de afbeeldingsbestanden bestaat al. Vervangen?"
+msgstr[1] "%d van de afbeeldingsbestanden bestaan al. Vervangen?"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 msgid "Unsaved Scans"
@@ -2318,10 +2375,6 @@ msgstr "Documentgegevens importeren"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Wachtwoord is vereist."
-
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-msgid "The scan could not be saved: %s"
-msgstr "Kan de scan niet opslaan: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3377,9 +3430,10 @@ msgstr "Scan"
 msgid "Save Scan As is for scanned documents."
 msgstr "Scan opslaan als is bedoeld voor gescande documenten."
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-msgid "Saved as %s."
-msgstr "Opgeslagen als %s."
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+#, fuzzy
+msgid "Saving the scan..."
+msgstr "Scan opslaan..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 msgid "Recovering scans that were cut short..."
@@ -4088,6 +4142,10 @@ msgstr "ZIP-archief lijkt geen geldig DAISY 3- of DAISY 2.02-boek te zijn"
 msgid "rootfile not found in container.xml"
 msgstr "rootfile niet gevonden in container.xml"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+msgid "No readable content found in the ZIP archive"
+msgstr "Geen leesbare inhoud gevonden in het ZIP-archief"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 msgid "OPF package element missing"
 msgstr "package-element ontbreekt in OPF"
@@ -4103,10 +4161,6 @@ msgstr "spine-items converteren mislukt: {}"
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
 msgstr "EPUB bevat geen leesbare inhoud ({})"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-msgid "No readable content found in the ZIP archive"
-msgstr "Geen leesbare inhoud gevonden in het ZIP-archief"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 msgid "Failed to convert FB2 XML to text"
@@ -4348,6 +4402,11 @@ msgstr "XPS-bestand bevat geen pagina's"
 #. TRANSLATORS: Shown in place of an XPS page that has no text, such as a scanned one
 msgid "This page has no text."
 msgstr "Deze pagina heeft geen tekst."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+#, fuzzy
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "Dit boek is beveiligd met DRM, dus Paperback kan het niet openen."
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 msgid "No file extension found for: {}"
@@ -6105,6 +6164,12 @@ msgstr "regel bewerken"
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Gebruik Regel toevoegen om te wijzigen hoe een woord of patroon wordt voorgelezen."
+
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "ZIP-archieven (.zip)"
+
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Kies welke bestandstypen in Paperback moeten worden geopend:"
 
 #~ msgid "Play &sounds on bookmarks and notes"
 #~ msgstr "Geluiden afspelen bij bladwijzers en &notities"

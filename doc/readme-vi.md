@@ -1,26 +1,29 @@
-<!-- machine-translated from doc/readme.md (source-hash: c88e7f3aca0cd60d; sections: af99ce08,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
 
 # Paperback - version 1.2
 
 ## Giới thiệu
 
-Paperback là một trình đọc nhẹ, nhanh chóng và dễ tiếp cận cho ebooks, tài liệu và sách nói, dành cho mọi người, từ những độc giả bình thường đến những người dùng nâng cao. Nó được thiết kế với khả năng tiếp cận trình đọc màn hình, tốc độ nhanh và trải nghiệm không có tính năng thừa.
+Paperback là trình đọc dành cho ebooks, tài liệu và sách nói. Sách EPUB, tệp PDF, tệp Word và nhiều định dạng khác mở cạnh nhau trong các tab, và bạn có thể di chuyển, tìm kiếm và đặt dấu trang cho tất cả bằng cùng một bộ lệnh. Paperback cũng có thể đọc to bất kỳ tài liệu nào trong số đó.
+
+Paperback hoạt động đầy đủ với trình đọc màn hình, nhưng không chỉ dành cho người khiếm thị: bạn có thể chọn phông chữ, cỡ chữ, màu sắc và khoảng cách phù hợp với mình.
 
 ## Yêu cầu hệ thống
 
-Paperback chạy trên Windows 10/11, tất cả các phiên bản ARM macOS hiện đại, Linux, iOS 17 trở lên và Android 7 trở lên. Các ứng dụng iOS và Android có sẵn trên App Store và Google Play.
+Paperback chạy trên Windows 10 trở lên, macOS 15 trở lên và hầu hết các hệ thống Linux. Trên iPhone và iPad, ứng dụng cần iOS 17 trở lên, còn trên Android thì cần Android 7 trở lên. Các ứng dụng di động có sẵn trên App Store và Google Play.
 
 ## Các tính năng
 
-* Hoàn toàn độc lập, không yêu cầu cài đặt bất kỳ phần mềm nào trên máy tính của bạn để bắt đầu đọc.
-* Cực kỳ nhanh, ngay cả trên phần cứng cũ.
-* Giao diện tab đơn giản, cho phép bạn mở nhiều tài liệu tùy ý cạnh nhau.
+* Không cần cài đặt thêm gì để bắt đầu đọc.
+* Sách lớn mở trong chốc lát, ngay cả trên máy tính cũ.
+* Giữ bao nhiêu tài liệu mở trong các tab tùy ý bạn.
 * Lưu vị trí đọc chính xác của bạn trên mọi tài liệu bạn mở.
 * Tùy chọn nhớ những tài liệu bạn có mở khi đóng chương trình, và khôi phục chúng khi khởi động tiếp theo.
 * Bao gồm chức năng điều hướng tương tự như chế độ duyệt web của nhiều trình đọc màn hình để nhanh chóng và dễ dàng điều hướng qua các tài liệu.
 * Bao gồm hộp thoại tìm kiếm mạnh mẽ, với các tính năng như lịch sử và hỗ trợ biểu thức chính quy.
 * Có thể chạy hoàn toàn di động, hoặc cài đặt với liên kết tệp được thiết lập tự động.
-* Hỗ trợ một loạt lớn các định dạng tệp phổ biến.
+* Mở hơn hai mươi định dạng, được liệt kê trong phần Các loại tệp được hỗ trợ hiện nay.
+* Đọc to bất kỳ tài liệu nào bằng giọng nói bạn chọn, nhanh hay chậm tùy ý bạn.
 * Phát audiobooks, với tốc độ có thể điều chỉnh và dấu trang nhớ thời gian chính xác.
 * Đọc các trang PDF được quét bằng OCR tích hợp trong Windows và macOS, hoặc với Tesseract trên Linux.
 * Quét các tài liệu giấy từ máy quét giấy phẳng hoặc tự động, đọc từng bước to tiếng, và đọc chúng bằng OCR.
@@ -52,6 +55,7 @@ Paperback hỗ trợ các định dạng và phần mở rộng sau:
 
 * Sách nổi BARD từ Thư viện Quốc gia Dịch vụ, được đọc dưới dạng một cuốn sách của tất cả các tập của chúng, được dịch ngược lại bằng mã nổi được đặt tên trong gói của chúng (tệp `.zip` mà BARD tải xuống, hoặc tệp `.bopf` của nó sau khi giải nén)
 * Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng nổi bạn chọn (`.brf`, `.pef`)
+* Tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này, được dịch ngược thành kana bằng trình dịch Braille tiếng Nhật của [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji không thể khôi phục lại, vì khi chuyển một văn bản sang Braille thì chỉ giữ lại cách đọc của nó. Những dòng mà người chuyển soạn đánh dấu là tiêu đề cũng là tiêu đề trong Paperback, và tạo nên mục lục.
 * Lưu trữ sách truyện tranh (`.cbz`, `.cbr`)
 * Tệp trợ giúp CHM (`.chm`)
 * Sách DAISY (`.opf`, `.zip`)
@@ -125,6 +129,13 @@ Paperback cho bạn biết, bằng lời nói đơn giản, khi có điều gì 
 ### Lưu những gì bạn đã quét
 
 Một quá trình quét mới là công việc đang diễn ra, được giữ trong thư mục `scans` ở thư mục cài đặt của Paperback cho đến khi bạn lưu nó. Để giữ nó, chọn Tệp > Lưu quá trình quét As và chọn nơi nó được lưu. Nó được lưu dưới dạng lưu trữ sách truyện tranh (`.cbz`) của các hình ảnh trang, mà Paperback và các ứng dụng đọc sách truyện tranh khác có thể mở. Văn bản mà Paperback đã đọc được lưu trữ bên trong lưu trữ, bên cạnh mỗi trang, do đó mở lại nó, thậm chí trên một máy tính khác, sẽ không chạy OCR lại; các ứng dụng đọc sách truyện tranh khác sẽ bỏ qua nó. Sau khi lưu, bản sao đã lưu là bản đang mở trong Paperback.
+
+Để gửi hoặc in một bản quét, hãy chọn loại tệp khác trong Lưu bản quét thành:
+
+* Hình ảnh JPEG (`.jpg`) lưu mỗi trang dưới dạng một hình ảnh. Một trang được lưu dưới tên bạn đặt, còn nhiều trang thì số thứ tự được thêm vào sau tên, chẳng hạn `Receipt 1.jpg` và `Receipt 2.jpg`.
+* Tài liệu PDF (`.pdf`) giữ tất cả các trang cùng nhau trong một tệp, mỗi trang có kích thước bằng khổ giấy.
+
+Cả hai chỉ chứa hình ảnh của các trang, không chứa văn bản mà Paperback đã đọc, nên bản quét vẫn mở và vẫn được tính là chưa lưu. Nếu bạn lưu theo một trong hai cách này khi được hỏi về việc đóng bản quét chưa lưu, Paperback sẽ đóng bản quét và xóa nó sau khi tệp được lưu.
 
 Khi bạn đóng một quá trình quét mà bạn chưa lưu, Paperback sẽ hỏi bạn có muốn lưu nó trước không. Nếu bạn chọn Không lưu, quá trình quét sẽ bị xóa.
 
@@ -267,6 +278,10 @@ Các phím tắt dấu câu được đặt tên theo các phím của bàn phí
 * `Enter` trên một trang PDF được quét: Nhận dạng trang bằng OCR.
 * `Enter` trên một hình ảnh không phải là liên kết: Hiển thị văn bản được nhận dạng trong hình ảnh, trong một chế độ xem mà `Escape` đóng. Hình ảnh chính nó được để nguyên, và văn bản của tài liệu không được thay đổi.
 * `Shift+F10` hoặc phím Menu/Application trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc sách truyện tranh, menu này cũng có tùy chọn lưu hình ảnh vào một tệp, và trên Windows và macOS có tùy chọn đọc văn bản trong hình ảnh, đây là cách để đọc một hình ảnh cũng là một liên kết.
+
+## Cập nhật
+
+Paperback kiểm tra cập nhật khi khởi động, trừ khi bạn tắt tùy chọn đó trên tab Chung của Cài đặt. Nếu bạn từ chối một bản cập nhật, Paperback sẽ đợi 12 giờ rồi mới hỏi lại khi khởi động. Trên cùng tab đó, bạn có thể đổi thành 1 giờ hoặc 1 ngày, hoặc để Paperback hỏi vào lần khởi động tiếp theo. Kiểm tra cập nhật trong menu Trợ giúp luôn kiểm tra ngay lập tức.
 
 ## Scribe for Documents
 

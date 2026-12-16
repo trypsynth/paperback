@@ -18,7 +18,7 @@ pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, 
 	let Some(tab) = dm_ref.active_tab() else {
 		return;
 	};
-	let selection = tab.text_ctrl.get_string_selection();
+	let selection = tab.selected_text();
 	let is_selection = !selection.trim().is_empty();
 	let word_count =
 		if is_selection { DocumentStats::from_text(&selection).word_count } else { tab.session.stats().word_count };

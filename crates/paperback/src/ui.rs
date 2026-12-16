@@ -14,6 +14,8 @@ mod icon;
 #[cfg(target_os = "windows")]
 mod link_format;
 #[cfg(target_os = "macos")]
+mod link_format_macos;
+#[cfg(target_os = "macos")]
 mod mac_shortcuts;
 mod main_window;
 mod menu;

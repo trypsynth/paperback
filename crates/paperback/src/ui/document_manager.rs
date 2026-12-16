@@ -72,6 +72,12 @@ pub fn title_or_filename(title: String, path: &Path) -> String {
 }
 
 impl DocumentTab {
+	/// From the document rather than the control, which on Windows holds stand-ins for characters it can't store.
+	pub fn selected_text(&self) -> String {
+		let (from, to) = self.text_ctrl.get_selection();
+		self.session.text_range(self.window.to_doc(from), self.window.to_doc(to))
+	}
+
 	pub fn local_path(&self) -> &Path {
 		reading_path(&self.file_path, self.working_copy.as_ref())
 	}

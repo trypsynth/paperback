@@ -80,12 +80,13 @@ impl DocumentManager {
 			let sizer = BoxSizer::builder(Orientation::Vertical).build();
 			sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
 			tab.panel.set_sizer(sizer, true);
+			// Before the fill, so the text is wrapped once, at its real width.
+			tab.panel.layout();
 			tab.window = TextWindow::of(&slice);
 			style_and_fill(text_ctrl, &tab.session, &slice, &tab.window, &style);
 			tab.look.set(ParagraphLook::of(&style));
 			let max_pos = text_ctrl.get_last_position();
 			let pos = tab.window.to_local(current_doc_pos).min(max_pos);
-			tab.panel.layout();
 			text_ctrl.set_insertion_point(pos);
 			text_ctrl.show_position(pos);
 			pictures::forget(old_ctrl);

@@ -1700,7 +1700,7 @@ msgid "Justify"
 msgstr "Molemmissa reunoissa"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Valitse väri"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes

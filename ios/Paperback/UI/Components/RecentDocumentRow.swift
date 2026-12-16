@@ -40,12 +40,16 @@ struct RecentDocumentRow: View {
 				Button(t("Locate"), action: onLocate)
 					.font(.footnote)
 					.buttonStyle(.borderless)
+					// The row's own Locate action stands in for it; combined into the row, the button would be offered as a second.
+					.accessibilityHidden(true)
 			}
 			if showRemoveButton {
 				// TRANSLATORS: Button to remove a document from the recent documents list
 				Button(t("Remove"), role: .destructive, action: onRemove)
 					.font(.footnote)
 					.buttonStyle(.borderless)
+					// The row's own Remove action stands in for it; combined into the row, the button would be offered as a second (#1333).
+					.accessibilityHidden(true)
 			}
 		}
 		.padding(.vertical, 8)

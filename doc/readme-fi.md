@@ -1,4 +1,4 @@
-# Paperback – versio 1.2
+# Paperback – versio 1.3
 
 ## Johdanto
 

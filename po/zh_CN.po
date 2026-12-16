@@ -1618,7 +1618,7 @@ msgid "Justify"
 msgstr "两端对齐"
 
 #. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "选择颜色"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes

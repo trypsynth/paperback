@@ -2,28 +2,26 @@ import SwiftUI
 
 struct TtsModeView: View {
 	@Environment(AppViewModel.self) private var viewModel
+	@Environment(\.colorSchemeContrast) private var systemContrast
 
 	var body: some View {
 		VStack(spacing: 16) {
-			Spacer()
-			ScrollView {
-				Text(
-					viewModel.reading.currentSegmentText.isEmpty
-						// TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-						? t("Press play to start listening.")
-						: viewModel.reading.currentSegmentText
-				)
-				.readabilityStyle(viewModel)
-				.padding(.horizontal, 24)
+			if let chapter = chapterTitle {
+				Text(chapter)
+					.font(.subheadline.weight(.semibold))
+					.foregroundStyle(.secondary)
+					.lineLimit(1)
+					.padding(.horizontal, 4)
+					.accessibilityAddTraits(.isHeader)
 			}
-			.frame(maxHeight: 400)
-			.readingBackground(viewModel)
+			Spacer(minLength: 0)
+			passage
+			Spacer(minLength: 0)
 			if let lineText = positionLine {
 				Text(lineText)
 					.font(.caption)
 					.foregroundStyle(.secondary)
 					.lineLimit(1)
-					.padding(.horizontal, 24)
 					// The text above is the real content, so VoiceOver reading both would say the same words twice.
 					.accessibilityHidden(true)
 			}
@@ -33,16 +31,8 @@ struct TtsModeView: View {
 			// A recording moves on between the clip changes the view is told about, so its share is read again every second while it plays.
 			TimelineView(.periodic(from: .now, by: 1)) { _ in
 				let reading = viewModel.reading
-				let chapter = reading.showsChapterProgress ? reading.chapterProgress() : nil
-				if let chapter {
-					progressBlock(
-						percent: Int(chapter.percent), lines: [chapterProgressText(chapter)], showsChapter: true)
-				} else if let percent = reading.progressPercent() {
-					// TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
-					let through = t("{}% through").replacingOccurrences(of: "{}", with: "\(percent)")
-					progressBlock(
-						percent: percent, lines: [through, reading.audioTimeText()].compactMap { $0 },
-						showsChapter: false)
+				if let percent = reading.progressPercent() {
+					ProgressScrubber(reading: reading, percent: percent)
 				}
 			}
 			if let remaining = viewModel.reading.sleepTimerRemaining {
@@ -50,8 +40,53 @@ struct TtsModeView: View {
 					.font(.caption)
 					.foregroundStyle(.secondary)
 			}
-			Spacer()
 		}
+		.padding(.horizontal, 20)
+		.padding(.top, 12)
+		.padding(.bottom, 8)
+		.frame(maxWidth: .infinity, maxHeight: .infinity)
+		// The same page as Read's, so switching modes doesn't flash from paper to white.
+		.background {
+			if viewModel.paperPage && !viewModel.highContrastText && systemContrast != .increased {
+				Color("PaperPage").ignoresSafeArea()
+			}
+		}
+	}
+
+	/// The passage being read, in a card as tall as it needs, which scrolls once it is taller than the room there is.
+	private var passage: some View {
+		ViewThatFits(in: .vertical) {
+			passageCard
+			ScrollView { passageCard }
+				.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+		}
+		// On an iPad or a phone on its side, a comfortable line rather than one across the whole screen.
+		.frame(maxWidth: 680)
+	}
+
+	private var passageCard: some View {
+		Group {
+			if viewModel.reading.currentSegmentText.isEmpty {
+				// TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
+				Text(t("Press play to start listening."))
+					.foregroundStyle(.secondary)
+					.frame(maxWidth: .infinity)
+			} else {
+				Text(viewModel.reading.currentSegmentText)
+					// Larger than in Read, since one passage has the screen to itself.
+					.readabilityStyle(viewModel, emphasis: 1.3)
+			}
+		}
+		.padding(20)
+		.readingBackground(viewModel)
+		.background(Color("PassageCard"))
+		.clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+	}
+
+	/// The chapter being read, as the screen's heading.
+	private var chapterTitle: String? {
+		let title = viewModel.reading.chapterProgress()?.title.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+		return title.isEmpty ? nil : title
 	}
 
 	private func noteCard(_ note: String) -> some View {
@@ -66,41 +101,10 @@ struct TtsModeView: View {
 				.background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
 		}
 		.buttonStyle(.plain)
-		.padding(.horizontal, 24)
 		// TRANSLATORS: VoiceOver label for the note shown under the passage being read; {} is the note's text
 		.accessibilityLabel(t("Note: {}").replacingOccurrences(of: "{}", with: note))
 		// TRANSLATORS: VoiceOver hint on the note shown under the passage being read
 		.accessibilityHint(t("Double-tap to edit."))
-	}
-
-	/// The book's progress, or the chapter's once tapped; tapping switches between the two wherever the chapter can be measured.
-	@ViewBuilder
-	private func progressBlock(percent: Int, lines: [String], showsChapter: Bool) -> some View {
-		let block = VStack(spacing: 16) {
-			// The text below says the same number, so the bar is for the eye only.
-			ProgressView(value: Double(percent), total: 100)
-				.accessibilityHidden(true)
-			ForEach(lines, id: \.self) { line in
-				Text(line)
-					.font(.caption)
-					.foregroundStyle(.secondary)
-					.multilineTextAlignment(.center)
-			}
-		}
-		.padding(.horizontal, 24)
-		.contentShape(Rectangle())
-		if viewModel.reading.canShowChapterProgress {
-			Button {
-				viewModel.reading.toggleChapterProgress()
-			} label: {
-				block
-			}
-			.buttonStyle(.plain)
-			// TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-			.accessibilityHint(showsChapter ? t("Show book progress") : t("Show chapter progress"))
-		} else {
-			block
-		}
 	}
 
 	/// Nil when the spoken text already contains it, as in a one-line paragraph, so the same words don't appear twice.
@@ -112,5 +116,59 @@ struct TtsModeView: View {
 			return nil
 		}
 		return line
+	}
+}
+
+/// How far through the book, which a drag or a VoiceOver swipe moves: a swipe goes a percent at a time.
+private struct ProgressScrubber: View {
+	let reading: ReadingController
+	let percent: Int
+	/// Where a drag has got to, applied when the finger lifts so the book isn't sought on every step of it.
+	@State private var dragging: Double?
+
+	/// The slider is labelled Book progress, so the bare percentage says the rest.
+	private var through: String {
+		"\(dragging.map { Int($0) } ?? percent)%"
+	}
+
+	var body: some View {
+		let time = reading.audioTimeText()
+		VStack(spacing: 8) {
+			Slider(
+				value: Binding(get: { dragging ?? Double(percent) }, set: { dragging = $0 }),
+				in: 0...100,
+				step: 1
+			) { editing in
+				guard !editing, let target = dragging else { return }
+				dragging = nil
+				reading.scrubToPercent(Int(target))
+			}
+			// TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+			.accessibilityLabel(t("Book progress"))
+			.accessibilityValue([through, time].compactMap { $0 }.joined(separator: ", "))
+			.accessibilityAdjustableAction { direction in
+				switch direction {
+				case .increment: step(by: 1)
+				case .decrement: step(by: -1)
+				@unknown default: break
+				}
+			}
+			Text([through, time].compactMap { $0 }.joined(separator: " · "))
+				.font(.caption)
+				.foregroundStyle(.secondary)
+				.monospacedDigit()
+				// The slider's value says the same.
+				.accessibilityHidden(true)
+		}
+	}
+
+	/// A percent's place can round back to the percent it came from, so this goes on a little further until the book has moved.
+	private func step(by delta: Int) {
+		for distance in 1...3 {
+			let target = percent + delta * distance
+			guard (0...100).contains(target) else { return }
+			reading.scrubToPercent(target)
+			if let now = reading.progressPercent(), now != percent { return }
+		}
 	}
 }
