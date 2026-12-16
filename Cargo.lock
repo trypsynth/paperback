@@ -2611,11 +2611,13 @@ dependencies = [
 
 [[package]]
 name = "louis-rs"
-version = "0.4.2"
-source = "git+https://github.com/liblouis/louis-rs?rev=ded7d7019063f82416d21f6c7c1cd34913707352#ded7d7019063f82416d21f6c7c1cd34913707352"
+version = "0.4.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a46ab00bcf18a832f97ac0d4232844a5e70911e7bcee20ef1bec87bfd6273b71"
 dependencies = [
  "enumset",
  "log",
+ "rustc-hash",
  "search_path",
  "smallvec",
  "thiserror 2.0.21",
