@@ -22,6 +22,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import dev.paperback.android.t
 import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.dialogs.TreeExpandChevron
+import dev.paperback.android.ui.dialogs.TreeRowTitle
 import dev.paperback.android.ui.dialogs.applyTreeExpandSemantics
 import dev.paperback.android.ui.dialogs.flattenVisibleTreeIndices
 import dev.paperback.android.ui.dialogs.hasTreeChildren
@@ -106,7 +107,7 @@ fun TocScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -> Uni
 						verticalAlignment = Alignment.CenterVertically
 					) {
 						TreeExpandChevron(hasChildren, isExpanded) { viewModel.toc.toggleExpanded(originalIndex) }
-						Text(
+						TreeRowTitle(
 							text = item.title,
 							style = if (isActive) {
 								MaterialTheme.typography.titleMedium
