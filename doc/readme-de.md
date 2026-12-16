@@ -1,6 +1,6 @@
-<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
-# Paperback – Version 1.2
+# Paperback – Version 1.3
 
 ## Einleitung
 
@@ -301,16 +301,17 @@ Die iOS- und Android-Apps verwenden dasselbe Lesemodul wie die Desktop-Version, 
 ### Öffnen von Dokumenten
 
 * Nutze die Schaltfläche „Buch öffnen“, oder öffne ein Dokument aus der Files-App oder einer anderen App und wähle Paperback.
+* Auf iOS öffnet „Beispielbuch ausprobieren“, solange kein Dokument geöffnet ist, das illustrierte Buch *Alice's Adventures in Wonderland*, das mit der App geliefert wird. Es ist im Ordner von Paperback in der Dateien-App gespeichert, sodass du es dort löschen kannst.
 * Auf Android kannst du stattdessen den integrierten Dateimanager in den Einstellungen aktivieren. Er benötigt die Berechtigung „Zugriff auf alle Dateien“ und öffnet große Dateien direkt, statt sie vorher zu kopieren.
-* Halte die Schaltfläche „Buch öffnen“ lange gedrückt, um die Daten eines Dokuments (`.paperback`) zu importieren oder zu exportieren – dieselben Dateien, die die Desktop-App nutzt.
+* Halte die Schaltfläche „Buch öffnen“ lange gedrückt, um die Daten eines Dokuments (`.paperback`) zu importieren oder zu exportieren – dieselben Dateien, die die Desktop-App nutzt. Auf iOS öffnen das lange Drücken und die Bildschirmleser-Aktionen der Schaltfläche außerdem „Zuletzt geöffnete Dokumente“.
 
 ### Lesen und Hören
 
-Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Wechsle zwischen ihnen über das Menü „Weitere Optionen“.
+Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Auf iOS wechselst du zwischen ihnen mit dem Schalter „Hören“ und „Lesen“ unter den Registerkarten. Auf Android wechselst du über das Menü „Weitere Optionen“.
 
 Hörbücher wie DAISY, M4B und MP3-Bücher spielen stattdessen ihre eigene Aufnahme ab.
 
-Im Vorlesen-Modus zeigt der Bildschirm, wie weit du im Buch vorangekommen bist. Tippe darauf, um stattdessen das Kapitel zu sehen: seinen Namen, wie weit du darin vorangekommen bist, und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig“. In einem Hörbuch wird die Zeit angezeigt, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig“. Tippe erneut darauf, um zur Gesamtansicht des Buches zurückzukehren.
+Im Vorlesen-Modus zeigt der Bildschirm, wie weit du im Buch vorangekommen bist. Auf iOS ist das ein Schieberegler: Wische darauf nach oben oder unten, oder ziehe ihn, um dich in Prozentschritten durch das Buch zu bewegen, bei einem Hörbuch durch die Aufnahme, und das Kapitel, in dem du dich befindest, wird oben auf dem Bildschirm genannt. Auf Android tippst du darauf, um stattdessen das Kapitel zu sehen: seinen Namen, wie weit du darin vorangekommen bist, und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig“. In einem Hörbuch wird die Zeit angezeigt, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig“. Tippe erneut darauf, um zur Gesamtansicht des Buches zurückzukehren.
 
 ### Die Leiste zum Lesen
 
@@ -340,27 +341,27 @@ Lesezeichen und Notizen sind dieselben, die der Desktop verwendet, daher wandern
 
 Das Menü „Weitere Optionen“ enthält alles Übrige. Einige Einträge funktionieren auf jeder App etwas anders.
 
-* **In den TTS-Modus wechseln oder In den Textmodus wechseln:** wechselt zwischen dem Vorlesen-Modus und dem Textmodus, die oben beschrieben sind. Im Textmodus startet und pausiert ein Vorlesen-Eintrag das Vorlesen, ohne den Textmodus zu verlassen.
+* **In den TTS-Modus wechseln oder In den Textmodus wechseln (Android):** wechselt zwischen dem Vorlesen-Modus und dem Textmodus, die oben beschrieben sind. Im Textmodus startet und pausiert ein Eintrag „Vorlesen“ das Vorlesen, ohne den Textmodus zu verlassen.
 * **Inhaltsverzeichnis:** die Kapitel des Buches, geöffnet beim aktuellen Kapitel. Wähle eines aus, um direkt dorthin zu gehen. Einträge mit Kapiteln darunter können mit den Aktionen des Bildschirmlesers ein- und ausgeklappt werden.
 * **Lesezeichen:** deine Lesezeichen und Notizen in diesem Dokument, oben beschrieben.
 * **Elemente:** eine Liste der Überschriften oder Links des Dokuments. Wechsle zwischen den beiden mit dem Typ-Picker auf iOS oder den Registerkarten auf Android, wähle dann eines aus, um dorthin zu gehen.
 * **Suchen:** gib ein, was du suchen möchtest, oder wähle eine frühere Suche aus dem Suchverlauf, und entscheide, ob Groß-/Kleinschreibung beachtet werden soll, nur ganze Wörter gefunden werden sollen oder ein regulärer Ausdruck verwendet werden soll. Vorheriges finden und Nächstes finden springen zu einer Übereinstimmung und sagen, wo sie gelandet ist, und Suchen bleibt offen, damit du weitermachen kannst. Im Vorlesen-Modus erscheint Suchen auch als Navigationseinheit in der Leseleiste, damit du die Übereinstimmungen von dort aus durchlaufen kannst. **Nach Suchergebnissen stoppen** in Einstellungen unter Sprachausgabe ist standardmäßig aktiviert und stoppt nach dem Vorlesen des Absatzes, der eine Übereinstimmung enthält. Deaktiviere es, um vom Suchergebnis aus weiterzulesen, während die Steuerelemente der Leseleiste zum Navigieren weiterhin Suchen verwenden.
 * **Gehe zu:** springe zu einer Zeile, einer Seite oder einem Prozentsatz durch das Dokument. Wähle mit dem Modus-Picker, was.
-* **Zuletzt geöffnete Dokumente:** jedes Dokument, das du geöffnet hast, jeweils als aktuell offen, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: Entfernen nimmt es aus der Liste, und Finden lässt dich ein Dokument finden, dessen Datei verschoben wurde. Zuletzt geöffnete Dokumente aufräumen leert die Liste, ohne Dokumente zu löschen.
-* **Alle schließen:** schließt jedes geöffnete Dokument.
-* **Wortanzahl:** die Anzahl der Wörter im Dokument.
+* **Zuletzt geöffnete Dokumente** (auf iOS durch langes Drücken der Schaltfläche „Buch öffnen“)**:** jedes Dokument, das du geöffnet hast, jeweils als aktuell geöffnet, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: „Entfernen“ nimmt es aus der Liste, und „Finden“ lässt dich ein Dokument finden, dessen Datei verschoben wurde. „Zuletzt geöffnete Dokumente aufräumen“ leert die Liste, ohne Dokumente zu löschen.
+* **Alle schließen** (auf iOS durch langes Drücken oder eine Bildschirmleser-Aktion auf einer beliebigen Registerkarte, wenn mehr als ein Dokument geöffnet ist)**:** schließt jedes geöffnete Dokument.
+* **Wortanzahl (Android):** die Anzahl der Wörter im Dokument. Auf iOS enthält „Dokumentinfo“ sie.
 * **Dokumentinfo:** der Titel, der Autor, der Dateiname, wie weit du durch das Dokument gekommen bist, und die Anzahl der Wörter, Zeilen und Zeichen. Für ein Hörbuch zeigt es auch, wie viele Dateien es hat und, wenn Paperback es erkennen kann, wie lange sie insgesamt und im Durchschnitt laufen.
 * **Exportieren:** speichert das Dokument als reinen Text, HTML oder Markdown.
 * **Einschlaftimer:** stoppt das Vorlesen nach 5, 10, 15, 30, 45 oder 60 Minuten oder einer eigenen Zeit. Öffne es erneut, während es läuft, um zu sehen, wie lange noch bleibt, oder um es zu beenden.
 * **Hilfe:** öffnet diese Readme.
 * **Einstellungen:**
     * **Sprachausgabe:** die Stimme, die Sprechgeschwindigkeit und die Tonhöhe, eine Schaltfläche „Beispiel abspielen“, um sie zu hören, und die Pause zwischen Absätzen. Android lässt dich auch die Sprachausgabe-Engine wählen. Auf iOS ist dies auch der Ort, wo das Sprachwörterbuch ist: Regeln, die ändern, wie Wörter gesprochen werden, für jede Stimme oder nur für einige.
-    * **Lesbarkeit:** Textgröße, Zeilenabstand, Absatzabstand, Ausrichtung und hochkontrastiger Text. iOS hat auch eine helle und dunkle Darstellung.
+* **Lesbarkeit:** Textgröße, Zeilenabstand, Absatzabstand, Ausrichtung und hochkontrastiger Text. iOS hat auch eine helle und dunkle Darstellung, eine Serifenschrift und eine warme „Papierseite“, standardmäßig aktiviert, und zeigt die Bilder eines Buches im Modus „Lesen“ an, wo VoiceOver weiterhin ihre Beschreibungen vorliest.
     * **Verhalten:** ob deine Dokumente erneut geöffnet werden sollen, wenn die App startet, in welche Richtung eine Wischgeste auf der Abspielen-Schaltfläche bewegt, und ob die Schaltflächen „Zurück“ und „Weiter“ ausgeblendet werden sollen. Android hat auch den In-App-Dateibrowser hier.
 
 ### Tastaturen und Headsets
 
-Mit einer Tastatur funktionieren die Desktop-Tastenkombinationen zum Öffnen von Büchern, zuletzt geöffneten Dokumenten, Suchen, Gehe zu, dem Inhaltsverzeichnis, Wortanzahl, Dokumentinfo, Exportieren und dem Einschlaftimer, wobei auf iOS `Cmd` anstelle von `Ctrl` verwendet wird. Dasselbe gilt für die Einzelbuchstabentasten zum Navigieren nach Überschrift, Seite, Link und so weiter, und `Space` spielt ab und pausiert. Die Lesezeichen-Tasten entsprechen auch denen des Desktops: `B` und `Shift+B` bewegen zum nächsten und vorherigen Lesezeichen, `N` und `Shift+N` zum nächsten und vorherigen Notiz, `Ctrl+Shift+B` fügt ein Lesezeichen hinzu oder entfernt es, `Ctrl+Shift+N` fügt eine Notiz hinzu oder bearbeitet sie, und `Ctrl+B` öffnet die Liste der Lesezeichen. Auf iOS erreichen die Einzelbuchstabentasten Paperback nur, während VoiceOvers Einzelbuchstaben-Schnellnavigation ausgeschaltet ist.
+Mit einer Tastatur funktionieren die Desktop-Tastenkombinationen zum Öffnen von Büchern, zuletzt geöffneten Dokumenten, Suchen, Gehe zu, dem Inhaltsverzeichnis, Wortanzahl (auf Android), Dokumentinfo, Exportieren und dem Einschlaftimer, wobei auf iOS `Cmd` anstelle von `Ctrl` verwendet wird. Dasselbe gilt für die Einzelbuchstabentasten zum Navigieren nach Überschrift, Seite, Link und so weiter, und `Space` spielt ab und pausiert. Die Lesezeichen-Tasten entsprechen auch denen des Desktops: `B` und `Shift+B` bewegen zum nächsten und vorherigen Lesezeichen, `N` und `Shift+N` zur nächsten und vorherigen Notiz, `Ctrl+Shift+B` fügt ein Lesezeichen hinzu oder entfernt es, `Ctrl+Shift+N` fügt eine Notiz hinzu oder bearbeitet sie, und `Ctrl+B` öffnet die Liste der Lesezeichen. Auf iOS erreichen die Einzelbuchstabentasten Paperback nur, während VoiceOvers Einzelbuchstaben-Schnellnavigation ausgeschaltet ist.
 
 Auf Android spielt ein Headset-Button mit einem Druck ab und pausiert, bewegt mit zwei Drücken vorwärts und geht mit drei Drücken zurück.
 
@@ -418,6 +419,43 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Tyler Rodick
 
 ## Änderungsprotokoll
+
+### Version 1.3
+
+#### Hinzugefügt
+
+##### iOS
+* Ein Schalter „Hören" und „Lesen" unter den Tabs ersetzt die Modus-Einträge im Menü. „Hören" zeigt das Kapitel und eine größere Passage, mit einem Schieberegler durch das Buch, und die Bedienelemente der Leseleiste sehen aus wie Schaltflächen.
+* „Lesen" zeigt die Bilder eines Buchs, mit ihren Beschreibungen als Bildunterschriften.
+* Eigene Farben von Paperback, eine warme Papierseite und eine Auswahl an Serifenschriften für den Buchtext. Auf einem iPad behalten Zeilen eine angenehme Breite.
+* Ist kein Buch geöffnet, sagt Paperback, was es tut, bietet „Buch öffnen" an und bietet „Beispielbuch ausprobieren" an, das ein illustriertes Alice im Wunderland öffnet.
+
+##### Scannen
+* Scan speichern unter speichert einen Scan auch als JPEG-Bilder oder als PDF. Diese behalten nur die Bilder, nicht den erkannten Text.
+* Unter Windows funktioniert Dokument scannen mit Dokumentenkameras, wie dem PEARL von Freedom Scientific. Jedes Drücken von Nächste Seite scannen nimmt ein Bild auf, und das Bild wird für die Texterkennung aufgehellt.
+
+##### Neue Formate
+* Japanische Braille-Dateien von BES und den Editoren, die sie schreiben (`.bes`, `.bet`), zurückübersetzt in Kana, mit den Überschriften, die der Transkribent markiert hat.
+
+##### Allgemein
+* Unter Windows und macOS werden Bilder im Text dargestellt, unter dem Absatz, zu dem sie gehören.
+* Unter macOS sagt VoiceOver „Link" bei Links in einem Dokument und listet sie in seinem Rotor „Links" auf, und das Klicken auf einen Link folgt ihm, wie `Enter` es tut.
+* Bei Kindle-Büchern, die bei Amazon gekauft wurden, und EPUB-Büchern, die durch Adobe, Apple oder Readium LCP gesperrt sind, wird angesagt, dass sie durch DRM geschützt sind, statt als beschädigt zu scheitern.
+
+#### Geändert
+* Die Leseansicht hat ein neues Standardaussehen: Wortumbruch, eine größere Schrift, fette Überschriften, Ränder und einen Abstand zwischen Absätzen.
+* Nachdem du bei einem Update „Nein" gesagt hast, wartet Paperback 12 Stunden, bevor es erneut fragt, statt bei jedem Start zu fragen. Wähle 1 Stunde, 1 Tag oder den nächsten Start im Reiter „Allgemein" der Einstellungen. Auf Updates prüfen prüft weiterhin immer.
+* iOS: Weitere Optionen ist gruppiert, Zuletzt geöffnete Dokumente befindet sich in Buch öffnen, Alle schließen ist in den Tabs, und Wortanzahl ist aus dem Menü verschwunden. Dokumentinfo zeigt die Wörter weiterhin an.
+* iOS: Sprechgeschwindigkeit und Tonhöhe in den Einstellungen sowie die Geschwindigkeit der Leseleiste sind für VoiceOver jeweils ein einstellbares Steuerelement, und der Fortschrittsregler nennt nur seinen Prozentsatz.
+* Linux: Das Setup stellt dieselben Fragen wie das Windows-Installationsprogramm, Paperback erscheint in „Öffnen mit" für jedes Format, das es liest, und Dateimanager kennen jetzt Braille-, Info-, OS/2- und Kindle-Dateien.
+
+#### Behoben
+* Chinesische und japanische Bücher zählen jedes Zeichen und jedes Kana als ein Wort, sodass ihre Wortanzahlen und Lesezeiten nicht mehr viel zu niedrig sind.
+* Eine ZIP-Datei mit Hörbuchteilen, die auf einem Mac erstellt wurde, listet die versteckten Dateien des Mac nicht mehr als Titel auf und öffnet sich viel schneller.
+* iOS: Lange Absätze werden unter iOS 27.2 bis zum Ende gelesen, statt zum nächsten Absatz zu springen.
+* iOS: Der Sperrbildschirm zeigt an, wie weit du in einem Hörbuch bist und wie lange es dauert.
+* iOS: Die beim Start erneut geöffneten Bücher werden in Zuletzt geöffnete Dokumente als geöffnet angezeigt, jedes Buch wird nur einmal aufgelistet, und ein Buch im eigenen Ordner von Paperback wird nach einer Neuinstallation wieder gefunden.
+* Linux: Zeilen- und Absatzabstand funktionieren.
 
 ### Version 1.2
 
