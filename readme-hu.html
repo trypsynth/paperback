@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Paperback – 1.2-es verzió</title>
+<title>Paperback – 1.3-as verzió</title>
 <style>
 :root { color-scheme: light dark; }
 body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
@@ -39,7 +39,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <body>
 <p><a href="/">&larr; paperback.dev</a></p>
 <main>
-<h1 id="paperback--12-es-verzió">Paperback – 1.2-es verzió</h1>
+<h1 id="paperback--13-as-verzió">Paperback – 1.3-as verzió</h1>
 <nav id="TOC">
 <ul>
 <li><a href="#bevezetés">Bevezetés</a></li>
@@ -89,29 +89,35 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 </li>
 <li><a href="#változásnapló">Változásnapló</a><ul>
-<li><a href="#12-es-verzió">1.2-es verzió</a><ul>
+<li><a href="#13-as-verzió">1.3-as verzió</a><ul>
 <li><a href="#újdonságok">Újdonságok</a></li>
 <li><a href="#módosítások">Módosítások</a></li>
 <li><a href="#javítások">Javítások</a></li>
 </ul>
 </li>
-<li><a href="#11-es-verzió">1.1-es verzió</a><ul>
+<li><a href="#12-es-verzió">1.2-es verzió</a><ul>
 <li><a href="#újdonságok-1">Újdonságok</a></li>
 <li><a href="#módosítások-1">Módosítások</a></li>
 <li><a href="#javítások-1">Javítások</a></li>
 </ul>
 </li>
-<li><a href="#10-s-verzió">1.0-s verzió</a><ul>
+<li><a href="#11-es-verzió">1.1-es verzió</a><ul>
 <li><a href="#újdonságok-2">Újdonságok</a></li>
+<li><a href="#módosítások-2">Módosítások</a></li>
 <li><a href="#javítások-2">Javítások</a></li>
+</ul>
+</li>
+<li><a href="#10-s-verzió">1.0-s verzió</a><ul>
+<li><a href="#újdonságok-3">Újdonságok</a></li>
+<li><a href="#javítások-3">Javítások</a></li>
 <li><a href="#ios-és-android-5">iOS és Android</a></li>
 </ul>
 </li>
 <li><a href="#092-es-verzió">0.9.2-es verzió</a></li>
 <li><a href="#091-es-verzió">0.9.1-es verzió</a></li>
 <li><a href="#090-s-verzió">0.9.0-s verzió</a><ul>
-<li><a href="#újdonságok-3">Újdonságok</a></li>
-<li><a href="#javítások-3">Javítások</a></li>
+<li><a href="#újdonságok-4">Újdonságok</a></li>
+<li><a href="#javítások-4">Javítások</a></li>
 </ul>
 </li>
 <li><a href="#085-ös-verzió">0.8.5-ös verzió</a></li>
@@ -136,10 +142,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>A Paperback e-könyvek, dokumentumok és hangoskönyvek olvasóprogramja. Az EPUB-könyvek, PDF-fájlok, Word-fájlok és más dokumentumok egymás mellett, külön lapokon nyílnak meg, és mindegyikben ugyanazokkal a parancsokkal navigálhat, kereshet és helyezhet el könyvjelzőt. Bármelyiket fel is tudja olvasni.</p>
 <p>A Paperback teljes mértékben együttműködik a képernyőolvasókkal, de nem csak vak olvasóknak készült: a betűtípust, a betűméretet, a színeket és a térközöket is saját igény szerint választhatja meg.</p>
 <h2 id="rendszerkövetelmények">Rendszerkövetelmények</h2>
-<p>A Paperback fut Windows 10-en és újabb verziókon, macOS 15-ön és újabb verziókon, valamint a legtöbb Linux-rendszeren. iPhone-on és iPaden iOS 17 vagy újabb szükséges hozzá, Androidon pedig Android 7 vagy újabb. A telefonos alkalmazások az App Store-ban és a Google Playen érhetők el.</p>
+<p>A Paperback Windows 10 vagy újabb, macOS 15 vagy újabb, valamint a legtöbb Linux-rendszeren fut. iPhone-on és iPaden iOS 17 vagy újabb, Androidon pedig Android 7 vagy újabb szükséges hozzá. A telefonos alkalmazások az App Store-ban és a Google Playen érhetők el.</p>
 <h2 id="funkciók">Funkciók</h2>
 <ul>
-<li>Nem kell mellé semmi mást telepíteni, hogy elkezdhesse az olvasást.</li>
+<li>Az olvasás megkezdéséhez semmi mást nem kell telepíteni.</li>
 <li>A nagy könyvek is egy pillanat alatt megnyílnak, még régi számítógépen is.</li>
 <li>Tetszőleges számú dokumentumot tarthat megnyitva lapokon.</li>
 <li>Minden megnyitott dokumentumban pontosan megjegyzi az olvasási pozíciót.</li>
@@ -147,8 +153,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Számos képernyőolvasó böngészési módjához hasonló navigációs funkciókat kínál, amelyekkel gyorsan és egyszerűen mozoghat a dokumentumokban.</li>
 <li>Sokoldalú keresési párbeszédpanel, többek között keresési előzményekkel és a reguláris kifejezések támogatásával.</li>
 <li>Teljesen hordozható módon is futtatható, de telepíthető is, ekkor a fájltársítások automatikusan beállnak.</li>
-<li>Több mint húsz formátumot nyit meg, ezek a Jelenleg támogatott fájltípusok részben találhatók.</li>
-<li>Bármely dokumentumot felolvassa a kiválasztott beszédhanggal, tetszés szerinti sebességgel.</li>
+<li>Több mint húsz formátumot nyit meg; ezeket a Jelenleg támogatott fájltípusok című rész sorolja fel.</li>
+<li>Bármelyik dokumentumot felolvassa a kiválasztott beszédhangon, tetszőleges sebességgel.</li>
 <li>Hangoskönyveket is lejátszik, állítható sebességgel és olyan könyvjelzőkkel, amelyek a pontos időpontot jegyzik meg.</li>
 <li>A szkennelt PDF-oldalakat a Windows és a macOS beépített szövegfelismerésével, Linuxon pedig a Tesseract segítségével teszi olvashatóvá.</li>
 <li>Papírdokumentumokat szkennel síkágyas vagy lapadagolós szkennerről, minden lépést hangosan bejelent, és a szöveget szövegfelismeréssel olvashatóvá teszi.</li>
@@ -171,7 +177,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>BARD braille-könyvek az amerikai National Library Service-től (NLS), az összes kötetük egyetlen könyvként, a csomagjukban megnevezett braille-kóddal visszafordítva (a <code>.zip</code> BARD-letöltések, vagy kibontás után a bennük lévő <code>.bopf</code> fájl)</li>
 <li>Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (<code>.brf</code>, <code>.pef</code>)</li>
-<li>Japán braille-fájlok BES formátumban és az azt író szerkesztőkből, kanára visszafordítva a <a href="https://github.com/ji6czd/momo">MOMO</a> japán braille-fordítójával (<code>.bes</code>, <code>.bet</code>). A kandzsi nem állítható vissza, mert a szöveg braille-írásba átírásakor csak az olvasata marad meg. A átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.</li>
+<li>Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből, kanára visszafordítva a <a href="https://github.com/ji6czd/momo">MOMO</a> japán braille-fordítójával (<code>.bes</code>, <code>.bet</code>). A kandzsi nem állítható vissza, mert a braille-átírás a szövegnek csak az olvasatát őrzi meg. Az átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.</li>
 <li>Képregényarchívumok (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM-súgófájlok (<code>.chm</code>)</li>
 <li>DAISY-könyvek (<code>.opf</code>, <code>.zip</code>)</li>
@@ -232,10 +238,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>Az új szkennelés félkész munka: a mentéséig a Paperback beállítási mappájának <code>scans</code> mappájában marad. Ha meg szeretné tartani, válassza a Fájl &gt; Szkennelés mentése másként parancsot, és adja meg, hová kerüljön. A Paperback az oldalak képeiből képregényarchívumot (<code>.cbz</code>) készít, amelyet a Paperback és más képregény-olvasók is megnyitnak. A felismert szöveg az archívumban, az egyes oldalak mellett tárolódik, így újbóli megnyitáskor, akár egy másik számítógépen is, nem fut le újra a szövegfelismerés; a többi képregény-olvasó egyszerűen nem veszi figyelembe. Mentés után a mentett példány lesz megnyitva a Paperbackben.</p>
 <p>Szkennelés küldéséhez vagy nyomtatásához válasszon másik fájltípust a Szkennelés mentése másként párbeszédpanelen:</p>
 <ul>
-<li>JPEG-képek (<code>.jpg</code>): minden oldalt képként ment el. Egy oldalt a megadott néven ment el, több oldalnál pedig a név után az oldal száma áll, például <code>Receipt 1.jpg</code> és <code>Receipt 2.jpg</code>.</li>
+<li>JPEG-képek (<code>.jpg</code>): minden oldalt külön képként ment. Ha csak egy oldal van, az a megadott nevet kapja, több oldalnál pedig a név után az oldal száma áll, például <code>Receipt 1.jpg</code> és <code>Receipt 2.jpg</code>.</li>
 <li>PDF-dokumentumok (<code>.pdf</code>): az összes oldalt egyetlen fájlban tartja, mindegyiket a papíron mért méretében.</li>
 </ul>
-<p>Mindkettő csak az oldalak képét tartalmazza, a Paperback által felismert szöveget nem, ezért a szkennelés nyitva marad, és továbbra is mentetlennek számít. Ha ezek egyikébe menti a szkennelést, amikor egy nem mentett szkennelés bezárásakor rákérdez a Paperback, a fájl mentése után a Paperback bezárja és törli a szkennelést.</p>
+<p>Mindkettő csak az oldalak képét tartalmazza, a Paperback által felismert szöveget nem, ezért a szkennelés nyitva marad, és továbbra is mentetlennek számít. Ha egy nem mentett szkennelés bezárásakor, a Paperback kérdésére választja valamelyiket, a Paperback a fájl mentése után bezárja és törli a szkennelést.</p>
 <p>Ha olyan szkennelést zár be, amelyet még nem mentett, a Paperback megkérdezi, hogy menti-e előbb. Ha a Ne mentse gombot választja, a szkennelés törlődik.</p>
 <p>A Paperback soha nem töröl olyan szkennelést, amelynek a törlését nem kérte. Ha kilépéskor egy szkennelés még nyitva van, a következő indításkor visszakerül, ha a Paperback úgy van beállítva, hogy újra megnyissa a dokumentumokat. Ha nem így van beállítva, vagy a szkennelés nem nyílt meg újra, a Paperback induláskor bejelenti, hány nem mentett szkennelést talált az előző alkalomról, és felajánlja a megnyitásukat: válassza a Megnyitás, a Törlés (ez megerősítést kér) vagy a Később gombot, ha azt szeretné, hogy legközelebb újra rákérdezzen. Ha a Paperback egy oldal hozzáadása közben váratlanul leállt, a következő indításkor helyreállítja a szkennelést: minden teljes oldal megmarad, és a Paperback ezt jelzi is.</p>
 <p>Ha csak a szöveget szeretné menteni, használja a Fájl &gt; Exportálás menü Exportálás egyszerű szövegként vagy Exportálás Markdownként parancsát. Egy oldal újbóli felismeréséhez használja az Aktuális oldal szövegfelismerése parancsot (<code>Ctrl+Shift+R</code>).</p>
@@ -371,7 +377,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Shift+F10</code> vagy a helyimenü-billentyű a dokumentum szövegében: A helyi menü megnyitása. Ha a kurzor egy PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2-dokumentum vagy képregény képén áll, a kép fájlba menthető, Windowson és macOS-en pedig a képen lévő szöveg is felismerhető. Így olvasható el az olyan kép is, amely egyben hivatkozás.</li>
 </ul>
 <h2 id="frissítések">Frissítések</h2>
-<p>A Paperback az indításakor keresi a frissítéseket, hacsak ki nem kapcsolja ezt a Beállítások Általános lapján. Ha nemet mond egy frissítésre, az indításkor 12 óráig nem kérdez rá újra. Ugyanezen a lapon ezt átállíthatja 1 órára vagy 1 napra, illetve beállíthatja, hogy csak a következő indításkor kérdezzen rá. A Súgó menü Frissítések keresése parancsa mindig azonnal keres.</p>
+<p>A Paperback indításkor frissítést keres, hacsak ki nem kapcsolja ezt a Beállítások Általános lapján. Ha nemet mond egy frissítésre, a Paperback 12 óráig indításkor sem kérdez rá újra. Ugyanezen a lapon ezt 1 órára vagy 1 napra módosíthatja, vagy beállíthatja, hogy már a következő indításkor kérdezzen rá. A Súgó menü Frissítések keresése parancsa mindig azonnal keres.</p>
 <h2 id="scribe-for-documents">Scribe for Documents</h2>
 <p>A Scribe for Documents a Pneuma Solutions online szolgáltatása, amely akadálymentessé teszi a dokumentumokat: felismeri a szkennelt oldalak szövegét, és leírja a képeket. Windowson és macOS-en a Paperback elküldhet neki egy dokumentumot, és megnyitja, amit visszakap. Scribe-fiók szükséges hozzá, és a konvertálás a dokumentum minden oldalához egy Scribe-oldalt használ fel.</p>
 <ul>
@@ -386,13 +392,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="dokumentumok-megnyitása">Dokumentumok megnyitása</h3>
 <ul>
 <li>Használja a Könyv megnyitása gombot, vagy nyisson meg egy dokumentumot a Fájlok alkalmazásból vagy egy másik alkalmazásból, és válassza a Paperbacket.</li>
-<li>Androidon ehelyett a Beállításokban bekapcsolhatja a beépített fájlböngészőt. Ehhez a „Hozzáférés az összes fájlhoz” engedély szükséges, cserébe a nagy fájlokat azonnal megnyitja, és nem másolja át őket előbb.</li>
-<li>Ha hosszan megnyomja a Könyv megnyitása gombot, importálhatja vagy exportálhatja egy dokumentum adatait (<code>.paperback</code>); ezek ugyanazok a fájlok, amelyeket az asztali alkalmazás is használ.</li>
+<li>iOS-en, ha nincs megnyitott dokumentum, a Mintakönyv kipróbálása gomb megnyitja az alkalmazáshoz mellékelt, illusztrált, angol nyelvű <em>Alice Csodaországban</em> című könyvet. A könyv a Fájlok alkalmazásban, a Paperback mappájában található, ott törölheti is.</li>
+<li>Androidon a Beállításokban bekapcsolhatja a beépített fájlböngészőt is. Ehhez a „Hozzáférés az összes fájlhoz” engedély szükséges, cserébe a nagy fájlokat azonnal megnyitja, és nem másolja át őket előbb.</li>
+<li>Ha hosszan megnyomja a Könyv megnyitása gombot, importálhatja vagy exportálhatja egy dokumentum adatait (<code>.paperback</code>); ezek ugyanazok a fájlok, amelyeket az asztali alkalmazás is használ. iOS-en a gomb hosszú megnyomásával és képernyőolvasó-műveleteivel a Legutóbbi dokumentumok is megnyithatók.</li>
 </ul>
 <h3 id="olvasás-és-hallgatás">Olvasás és hallgatás</h3>
-<p>Mindkét alkalmazásban kétféleképpen olvashat egy dokumentumot. Szöveges módban a képernyőolvasóval olvassa a szöveget. Felolvasási módban a Paperback olvassa fel a szöveget a Beállításokban kiválasztott beszédhangon, és a háttérben, illetve a zárolási képernyőn is folytatja. A két mód között a További lehetőségek menüben válthat.</p>
+<p>Mindkét alkalmazásban kétféleképpen olvashat egy dokumentumot. Szöveges módban a képernyőolvasóval olvassa a szöveget. Felolvasási módban a Paperback olvassa fel a szöveget a Beállításokban kiválasztott beszédhangon, és a háttérben, illetve a zárolási képernyőn is folytatja. iOS-en a lapok alatti kapcsolóval válthat a két mód között: a Felolvasás a felolvasási mód, az Olvasás a szöveges mód. Androidon a További lehetőségek menüben válthat.</p>
 <p>A hangoskönyvek, például a DAISY-, M4B- és MP3-könyvek ehelyett a saját hangfelvételüket játsszák le.</p>
-<p>Felolvasási módban a képernyőn látható, hol tart a könyvben. Ha rákoppint, helyette a fejezet adatai jelennek meg: a fejezet neve, hogy hol tart benne, és hány szó van még hátra belőle, például „3. fejezet, 42%, 1850 szó van hátra”. Hangoskönyvben az időt mutatja, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Ha újra rákoppint, ismét a teljes könyv adatai látszanak.</p>
+<p>Felolvasási módban a képernyőn látható, hol tart a könyvben. iOS-en ez egy csúszka: ha felfelé vagy lefelé legyint rajta, vagy húzza, százalékonként lépkedhet a könyvben, hangoskönyvnél pedig a felvételben. Az aktuális fejezet neve a képernyő tetején található. Androidon, ha rákoppint, helyette a fejezet adatai jelennek meg: a fejezet neve, hogy hol tart benne, és hány szó van még hátra belőle, például „3. fejezet, 42%, 1850 szó van hátra”. Hangoskönyvben az időt mutatja, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Ha újra rákoppint, ismét a teljes könyv adatai látszanak.</p>
 <h3 id="az-olvasósáv">Az olvasósáv</h3>
 <p>A képernyő alján lévő sávon balról jobbra a következők találhatók:</p>
 <ul>
@@ -416,15 +423,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="további-lehetőségek">További lehetőségek</h3>
 <p>A További lehetőségek menüben található minden más. Egyes elemek a két alkalmazásban kissé eltérően működnek.</p>
 <ul>
-<li><strong>Váltás felolvasási módra vagy Váltás szöveges módra:</strong> vált a fent leírt felolvasási és szöveges mód között. Szöveges módban a Felolvasás elem elindítja és szünetelteti a felolvasást anélkül, hogy kilépne a szöveges módból.</li>
+<li><strong>Váltás felolvasási módra vagy Váltás szöveges módra (csak Androidon):</strong> vált a fent leírt felolvasási és szöveges mód között. Szöveges módban a Felolvasás elem elindítja és szünetelteti a felolvasást anélkül, hogy kilépne a szöveges módból.</li>
 <li><strong>Tartalomjegyzék:</strong> a könyv fejezetei, az éppen olvasottnál megnyitva. Válasszon ki egyet, és közvetlenül odaugrik. Az alfejezeteket tartalmazó bejegyzések a képernyőolvasó műveleteivel kibonthatók és összecsukhatók.</li>
 <li><strong>Könyvjelzők:</strong> a dokumentum könyvjelzői és jegyzetei, ahogy fent olvasható.</li>
 <li><strong>Elemek:</strong> a dokumentum címsorainak vagy hivatkozásainak listája. iOS-en a Típus választóval, Androidon a lapokkal válthat a kettő között, majd válasszon ki egy elemet, és odaugrik.</li>
 <li><strong>Keresés:</strong> írja be, mit keres, vagy válasszon egy korábbi keresést a Keresési előzmények közül, és adja meg, hogy megkülönböztesse-e a kis- és nagybetűket, csak teljes szavakra keressen-e, illetve reguláris kifejezést használjon-e. Az Előző keresése és a Következő keresése a találatra ugrik, és bejelenti, hová került, a Keresés pedig nyitva marad, így folytathatja. Felolvasási módban a Keresés navigációs egységként is megjelenik az olvasósávon, így onnan is végiglépkedhet a találatokon. A Beállításokban a Szövegfelolvasás alatt található <strong>Felolvasás leállítása a keresési találatok után</strong> beállítás alapértelmezés szerint be van kapcsolva, és a találatot tartalmazó bekezdés felolvasása után leállítja a felolvasást. Kapcsolja ki, ha a találattól folytatni szeretné a felolvasást; az olvasósáv előző és következő gombja ekkor is a keresési találatok között navigál.</li>
 <li><strong>Ugrás:</strong> ugrás egy sorra, egy oldalra vagy a dokumentum adott százalékára. Hogy melyikre, azt a Mód választóval adhatja meg.</li>
-<li><strong>Legutóbbi dokumentumok:</strong> az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.</li>
-<li><strong>Összes bezárása:</strong> az összes megnyitott dokumentum bezárása.</li>
-<li><strong>Szavak száma:</strong> a dokumentumban lévő szavak száma.</li>
+<li><strong>Legutóbbi dokumentumok</strong> (iOS-en a Könyv megnyitása gomb hosszú megnyomásával)<strong>:</strong> az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.</li>
+<li><strong>Összes bezárása</strong> (iOS-en bármelyik lap hosszú megnyomásával vagy képernyőolvasó-műveletével, ha egynél több dokumentum van megnyitva)<strong>:</strong> az összes megnyitott dokumentum bezárása.</li>
+<li><strong>Szavak száma (csak Androidon):</strong> a dokumentumban lévő szavak száma. iOS-en ez nem külön menüpont, ott a Dokumentuminformáció mutatja a szavak számát is.</li>
 <li><strong>Dokumentuminformáció:</strong> a cím, a szerző, a fájlnév, az, hogy hol tart a dokumentumban, valamint a szavak, a sorok és a karakterek száma. Hangoskönyvnél azt is mutatja, hány fájlból áll, és ha a Paperback meg tudja állapítani, a fájlok teljes és átlagos lejátszási idejét.</li>
 <li><strong>Exportálás:</strong> a dokumentum mentése egyszerű szövegként, HTML-ként vagy Markdownként.</li>
 <li><strong>Elalvási időzítő:</strong> 5, 10, 15, 30, 45 vagy 60 perc, illetve egy saját maga által megadott idő elteltével leállítja a felolvasást. Ha futás közben újra megnyitja, láthatja, mennyi idő van hátra, és le is állíthatja.</li>
@@ -432,13 +439,13 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Beállítások:</strong>
 <ul>
 <li><strong>Szövegfelolvasás:</strong> a beszédhang, a beszédsebesség és a hangmagasság, a meghallgatásukhoz egy Minta lejátszása gomb, valamint a bekezdések közötti szünet. Androidon a beszédmotor is kiválasztható. iOS-en itt található a kiejtési szótár is: szabályok, amelyek megváltoztatják bizonyos szavak kiejtését, akár minden beszédhangnál, akár csak egyeseknél.</li>
-<li><strong>Olvashatóság:</strong> szövegméret, sorköz, bekezdésköz, igazítás és nagy kontrasztú szöveg. iOS-en világos és sötét megjelenés is választható.</li>
+<li><strong>Olvashatóság:</strong> szövegméret, sorköz, bekezdésköz, igazítás és nagy kontrasztú szöveg. iOS-en világos és sötét megjelenés, talpas betűtípus és az alapértelmezés szerint bekapcsolt, meleg tónusú Papírszerű oldal is választható, az Olvasás nézetben pedig a könyv képei is megjelennek; a VoiceOver itt is felolvassa a leírásukat.</li>
 <li><strong>Működés:</strong> a dokumentumok újbóli megnyitása az alkalmazás indításakor, a lejátszás gombon végzett legyintés iránya, valamint az előző és a következő gomb elrejtése. Androidon itt kapcsolható be a beépített fájlböngésző is.</li>
 </ul>
 </li>
 </ul>
 <h3 id="billentyűzet-és-headset">Billentyűzet és headset</h3>
-<p>Billentyűzettel az asztali verzió billentyűparancsai is működnek a könyvek megnyitásához, a legutóbbi dokumentumokhoz, a Kereséshez, az Ugráshoz, a tartalomjegyzékhez, a szavak számához, a dokumentuminformációkhoz, az exportáláshoz és az elalvási időzítőhöz; iOS-en a <code>Ctrl</code> helyett a <code>Cmd</code> billentyűvel. Ugyanígy működnek a címsorok, oldalak, hivatkozások és a többi elem közötti navigáció egybetűs billentyűi is, a <code>Space</code> pedig elindítja és szünetelteti a lejátszást. A könyvjelző-billentyűk is megegyeznek az asztali verzióéval: a <code>B</code> és a <code>Shift+B</code> a következő és az előző könyvjelzőre lép, az <code>N</code> és a <code>Shift+N</code> a következő és az előző jegyzetre, a <code>Ctrl+Shift+B</code> hozzáad vagy eltávolít egy könyvjelzőt, a <code>Ctrl+Shift+N</code> hozzáad vagy szerkeszt egy jegyzetet, a <code>Ctrl+B</code> pedig megnyitja a Könyvjelzők listát. iOS-en az egybetűs billentyűk csak akkor jutnak el a Paperbackhez, ha a VoiceOver egybillentyűs gyorsnavigációja ki van kapcsolva.</p>
+<p>Billentyűzettel az asztali verzió billentyűparancsai is működnek a könyvek megnyitásához, a legutóbbi dokumentumokhoz, a Kereséshez, az Ugráshoz, a tartalomjegyzékhez, a szavak számához (Androidon), a dokumentuminformációkhoz, az exportáláshoz és az elalvási időzítőhöz; iOS-en a <code>Ctrl</code> helyett a <code>Cmd</code> billentyűvel. Ugyanígy működnek a címsorok, oldalak, hivatkozások és a többi elem közötti navigáció egybetűs billentyűi is, a <code>Space</code> pedig elindítja és szünetelteti a lejátszást. A könyvjelző-billentyűk is megegyeznek az asztali verzióéval: a <code>B</code> és a <code>Shift+B</code> a következő és az előző könyvjelzőre lép, az <code>N</code> és a <code>Shift+N</code> a következő és az előző jegyzetre, a <code>Ctrl+Shift+B</code> hozzáad vagy eltávolít egy könyvjelzőt, a <code>Ctrl+Shift+N</code> hozzáad vagy szerkeszt egy jegyzetet, a <code>Ctrl+B</code> pedig megnyitja a Könyvjelzők listát. iOS-en az egybetűs billentyűk csak akkor jutnak el a Paperbackhez, ha a VoiceOver egybillentyűs gyorsnavigációja ki van kapcsolva.</p>
 <p>Androidon a headset gombjának egyszeri megnyomása elindítja vagy szünetelteti a lejátszást, a kétszeri előre, a háromszori pedig visszaléptet.</p>
 <h2 id="támogatott-nyelvek">Támogatott nyelvek</h2>
 <p>A Paperback számos nyelvre le van fordítva, és a sor folyamatosan bővül. Az alábbiakban a teljes lista olvasható.</p>
@@ -491,9 +498,50 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tyler Rodick</li>
 </ul>
 <h2 id="változásnapló">Változásnapló</h2>
-<h3 id="12-es-verzió">1.2-es verzió</h3>
+<h3 id="13-as-verzió">1.3-as verzió</h3>
 <h4 id="újdonságok">Újdonságok</h4>
+<h5 id="ios">iOS</h5>
+<ul>
+<li>A lapok alatti Felolvasás és Olvasás kapcsoló váltja fel a menü módváltó elemeit. A Felolvasás a fejezet nevét és egy hosszabb szövegrészt mutat, a könyvben csúszkával lehet haladni, az olvasósáv vezérlői pedig gombnak látszanak.</li>
+<li>Az Olvasás megjeleníti a könyv képeit, képaláírásként a leírásukkal.</li>
+<li>A Paperback saját színeket, meleg tónusú Papírszerű oldalt és a könyvek szövegéhez választható talpas betűtípust kapott. iPaden a sorok kényelmesen olvasható szélességűek maradnak.</li>
+<li>Ha nincs megnyitott könyv, a Paperback elmondja, mire használható, és a Könyv megnyitása mellett felkínálja a Mintakönyv kipróbálása gombot is, amely az illusztrált, angol nyelvű Alice Csodaországban című könyvet nyitja meg.</li>
+</ul>
 <h5 id="szkennelés">Szkennelés</h5>
+<ul>
+<li>A Szkennelés mentése másként JPEG-képekként és PDF-ként is menti a szkennelést. Ezek csak a képeket őrzik meg, a felismert szöveget nem.</li>
+<li>Windowson a Dokumentum szkennelése dokumentumkamerákkal, például a Freedom Scientific PEARL készülékével is működik. A Következő oldal szkennelése minden megnyomásakor egy kép készül, amelyet a Paperback a szövegfelismeréshez világosabbá tesz.</li>
+</ul>
+<h5 id="új-formátumok">Új formátumok</h5>
+<ul>
+<li>Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből (<code>.bes</code>, <code>.bet</code>), kanára visszafordítva, az átíró által megjelölt címsorokkal.</li>
+</ul>
+<h5 id="általános">Általános</h5>
+<ul>
+<li>Windowson és macOS-en a képek a szövegben jelennek meg, az alatt a bekezdés alatt, amelyhez tartoznak.</li>
+<li>macOS-en a VoiceOver bemondja, ha a dokumentumban hivatkozáshoz ér, a hivatkozásokat a saját rotorjában is felsorolja, és egy hivatkozásra kattintva a Paperback követi azt, ugyanúgy, mint az <code>Enter</code> lenyomásakor.</li>
+<li>Az Amazonon vásárolt Kindle-könyveknél, valamint az Adobe, az Apple vagy a Readium LCP védelmével zárolt EPUB-könyveknél a Paperback közli, hogy DRM védi őket, és nem úgy jelez hibát, mintha sérültek lennének.</li>
+</ul>
+<h4 id="módosítások">Módosítások</h4>
+<ul>
+<li>Az olvasónézet új alapértelmezett megjelenést kapott: sortörés, nagyobb betűméret, félkövér címsorok, margók és térköz a bekezdések között.</li>
+<li>Ha nemet mond egy frissítésre, a Paperback 12 órát vár, mielőtt újra rákérdez, és nem minden indításkor kérdez. A Beállítások Általános lapján 1 óra, 1 nap vagy a következő indítás is választható. A Frissítések keresése továbbra is mindig keres.</li>
+<li>iOS: a További lehetőségek menü csoportokra oszlik, a Legutóbbi dokumentumok a Könyv megnyitása gombhoz, az Összes bezárása a lapokhoz került, a Szavak száma pedig kikerült a menüből. A szavak számát a Dokumentuminformáció továbbra is mutatja.</li>
+<li>iOS: a VoiceOver számára a Beállításokban a beszédsebesség és a hangmagasság, az olvasósávon pedig a sebesség egy-egy módosítható vezérlő, a haladás csúszkája pedig csak a százalékot mondja.</li>
+<li>Linux: az első indításkor megjelenő beállítás ugyanazokat kérdezi, mint a Windows-telepítő, a Paperback minden általa olvasott formátumnál megjelenik a Társítás menüben, a fájlkezelők pedig már ismerik a braille-, az Info-, az OS/2- és a Kindle-fájlokat.</li>
+</ul>
+<h4 id="javítások">Javítások</h4>
+<ul>
+<li>A kínai és a japán könyvekben minden írásjegy és kana egy szónak számít, így a szavak száma és az olvasási idő már nem sokkal kisebb a valósnál.</li>
+<li>A Macen készített, egy hangoskönyv részeit tartalmazó zip-fájlnál már nem jelennek meg sávként a Mac rejtett fájljai, és a megnyitás is sokkal gyorsabb.</li>
+<li>iOS: a hosszú bekezdések felolvasása iOS 27.2-n is végigmegy, és nem ugrik a következő bekezdésre.</li>
+<li>iOS: a zárolási képernyő mutatja, hol tart a hangoskönyvben, és milyen hosszú a felvétel.</li>
+<li>iOS: az indításkor újra megnyitott könyvek a Legutóbbi dokumentumokban is megnyitottként szerepelnek, minden könyv csak egyszer van a listában, a Paperback saját mappájában lévő könyvet pedig az alkalmazás újratelepítés után is megtalálja.</li>
+<li>Linux: működik a sorköz és a bekezdésköz.</li>
+</ul>
+<h3 id="12-es-verzió">1.2-es verzió</h3>
+<h4 id="újdonságok-1">Újdonságok</h4>
+<h5 id="szkennelés-1">Szkennelés</h5>
 <ul>
 <li>A Fájl &gt; Dokumentum szkennelése paranccsal papírt szkennelhet síkágyas vagy lapadagolós szkennerről, egy- vagy kétoldalasan, a rendszer saját szkennelési támogatásával, hálózati szkennerekkel is. A Paperback minden lépést hangosan bejelent, minden oldalt már az érkezésekor szövegfelismeréssel elolvas, a fejjel lefelé álló vagy 90 fokkal elfordult oldalakat a helyes állásba forgatja, és a szkennelést olyan dokumentumként nyitja meg, amelyet olvashat, kereshet benne és exportálhat.</li>
 <li>Az Újraszkennelés lecseréli a rosszul sikerült oldalt, a kétoldalas szkennelésből kihagyhatók a lapok üres oldalai, a Szkennelés mentése másként pedig a szöveggel együtt oda menti a szkennelést, ahová szeretné. Az összeomlás miatt megszakadt szkennelés az utolsó teljes oldaláig helyreáll.</li>
@@ -519,7 +567,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Bejelentkezés a Scribe-ba a Beállítások Scribe lapján, ahol azt is láthatja, hány oldala maradt, és beállíthatja a fiók konvertálási alapértelmezéseit.</li>
 <li>A Szolgáltatások &gt; Scribe &gt; Saját dokumentumok paranccsal újra megnyithatja a korábbi konvertálásokat, vagy áthelyezheti őket a kukába.</li>
 </ul>
-<h5 id="új-formátumok">Új formátumok</h5>
+<h5 id="új-formátumok-1">Új formátumok</h5>
 <ul>
 <li>XPS- és OpenXPS-dokumentumok.</li>
 <li>RAR-archívumok és RAR-képregények (<code>.cbr</code>).</li>
@@ -538,7 +586,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Az Ugrás adott százalékra attól a ponttól játssza le a könyvet, nem annak a fejezetnek az elejétől, amelybe a pont esik.</li>
 <li>A fejhallgató lejátszás, szünet és ugrás gombja vezérli a könyvet, és ha megváltozik az alapértelmezett kimeneti eszköz, a lejátszás átvált rá.</li>
 </ul>
-<h5 id="általános">Általános</h5>
+<h5 id="általános-1">Általános</h5>
 <ul>
 <li>Probléma jelentése a Súgó menüben: elküldi a hiba leírását, és ha a Paperback váratlanul leállt, a következő indításkor felajánlja.</li>
 <li>Szöveges könyvben a <code>Shift+=</code> bejelenti, hol tart a fejezetben, és hány szó van még hátra.</li>
@@ -563,15 +611,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A pb a legtöbb szöveges formátumon kétszer-négyszer gyorsabb, és egyszerre annyi dokumentumot konvertál, ahány processzor van, vagy amennyit a <code>--jobs</code> megad.</li>
 <li>A <code>--braille-table</code> megadja a braille-könyv kódját, a <code>--list-braille-tables</code> felsorolja a kódokat, a <code>--version</code> pedig kiírja, melyik pb-verzióról van szó.</li>
 </ul>
-<h4 id="módosítások">Módosítások</h4>
+<h4 id="módosítások-1">Módosítások</h4>
 <ul>
 <li>A Beállítások hat lapra oszlik, a beállítások minden fajtájának egy lap jut.</li>
 <li>A PDF-ek, a nagy CHM-referenciák és a MOBI-könyvek gyorsabban nyílnak meg.</li>
 <li>A Windows-telepítő kevesebbet kérdez: a Paperback minden általa olvasott formátumnál megjelenik a Társítás menüben, a telepítő pedig csak azt ajánlja fel, hogy az EPUB-könyvek és a PDF-ek alapértelmezett alkalmazása legyen. A Start menü parancsikonja mostantól alapértelmezés szerint be van kapcsolva.</li>
 <li>A Windows-telepítő a Windows megjelenítési nyelvén nyílik meg, ha a Paperback le van fordítva erre a nyelvre, ha pedig nincs, megkérdezi, melyik nyelvet használja.</li>
 </ul>
-<h4 id="javítások">Javítások</h4>
-<h5 id="általános-1">Általános</h5>
+<h4 id="javítások-1">Javítások</h4>
+<h5 id="általános-2">Általános</h5>
 <ul>
 <li>Az írásjeles billentyűparancsok minden billentyűzetkiosztáson működnek: a program a billentyű amerikai billentyűzeten elfoglalt helye alapján ismeri fel őket.</li>
 <li>A Paperback már nem fagy le, ha egy <code>Shift</code>-es írásjeles billentyűparancs megnyitja a Beállításokat, ha a parancssorból olyan fájlt nyitnak meg, amelyet nem tud olvasni, vagy ha szövegfelismerési eredmény, egy másik példányból küldött fájl vagy az elalvási időzítő jelzése érkezik, miközben egy párbeszédpanel nyitva van.</li>
@@ -612,8 +660,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A futó példánynak küldött fájl azonnal megnyílik.</li>
 </ul>
 <h3 id="11-es-verzió">1.1-es verzió</h3>
-<h4 id="újdonságok-1">Újdonságok</h4>
-<h5 id="általános-2">Általános</h5>
+<h4 id="újdonságok-2">Újdonságok</h4>
+<h5 id="általános-3">Általános</h5>
 <ul>
 <li>Magyar fordítás és kézikönyv.</li>
 <li>Dokumentum megnyitása webcímről, minden platformon. Az <code>F5</code> újra letölti.</li>
@@ -629,7 +677,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Minden menüpontnak saját gyorsbillentyűje van, minden nyelven.</li>
 <li>A nem olvasható ZIP-fájl a benne lévő dokumentumok listájaként nyílik meg.</li>
 </ul>
-<h5 id="új-formátumok-1">Új formátumok</h5>
+<h5 id="új-formátumok-2">Új formátumok</h5>
 <ul>
 <li>Word for Windows 1 és 2, Word for DOS, Word for Mac 4 és 5, valamint a Word 6 és a Word 95 Unicode-os kiadásai.</li>
 <li>PowerPoint 95.</li>
@@ -691,7 +739,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>Konvertálás oldalanként, teljes mappából, fájllistából (<code>--files-from</code>) vagy webcímről.</li>
 </ul>
-<h4 id="módosítások-1">Módosítások</h4>
+<h4 id="módosítások-2">Módosítások</h4>
 <ul>
 <li>A menüsor átrendezve, most nyolc menüből áll.</li>
 <li>Az állapotsoron az „Olvasás” helyett a „Haladás” szó áll.</li>
@@ -701,8 +749,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Gyorsabb a MOBI-, Word- és HTML-konvertálás, az Összes keresése és a keresés az Összes dokumentum ablakban.</li>
 <li>A Windowsra készült programfájl 3 MB-tal kisebb.</li>
 </ul>
-<h4 id="javítások-1">Javítások</h4>
-<h5 id="általános-3">Általános</h5>
+<h4 id="javítások-2">Javítások</h4>
+<h5 id="általános-4">Általános</h5>
 <ul>
 <li>Az írásjeles billentyűparancsok azokon a billentyűzetkiosztásokon is működnek, amelyeken ezekhez Shift kell; a Billentyűparancsok testreszabása megjelöli azokat, amelyeket az Ön kiosztásán nem lehet begépelni.</li>
 <li>A <code>Win+D</code> után a fókusz visszatér a dokumentumra.</li>
@@ -748,8 +796,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h3 id="10-s-verzió">1.0-s verzió</h3>
 <p>Az 1.0 az első kiadás mind az öt platformon: Windowson, macOS-en, Linuxon, iOS-en és Androidon; az iOS- és az Android-alkalmazás az App Store-ban, illetve a Google Playen érhető el.</p>
-<h4 id="újdonságok-2">Újdonságok</h4>
-<h5 id="általános-4">Általános</h5>
+<h4 id="újdonságok-3">Újdonságok</h4>
+<h5 id="általános-5">Általános</h5>
 <ul>
 <li>Linux-támogatás AppImage- vagy tar.gz-csomagként, asztali integrációval, így a dokumentumok a fájlkezelőből is megnyithatók.</li>
 <li>Az <code>Alt+F9</code> billentyűparanccsal megjelölheti a kijelölés elejét, az <code>Alt+F10</code> billentyűparanccsal mindent kimásolhat onnan addig, ahová eljutott, az <code>Alt+Shift+F9</code> billentyűparanccsal pedig visszaugorhat a jelöléshez; így hosszú szövegrészt is másolhat anélkül, hogy a Shift és a nyílbillentyűk segítségével végig kellene jelölnie. Mindhárom a Szerkesztés menüben található.</li>
@@ -757,7 +805,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A névjegy most már megjeleníti a Paperback licencét és az összes fordítót.</li>
 <li>Ukrán fordítás.</li>
 </ul>
-<h5 id="új-formátumok-2">Új formátumok</h5>
+<h5 id="új-formátumok-3">Új formátumok</h5>
 <ul>
 <li>Képregényarchívumok (<code>.cbz</code>).</li>
 <li>M4B-hangoskönyvek, fejezetekre bontva.</li>
@@ -812,8 +860,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A <code>pb --list-formats</code> kilistázza az összes formátumot, amelyet a pb be tud olvasni.</li>
 <li>A pb most már megmondja, melyik fájlt nem tudta beolvasni, és miért.</li>
 </ul>
-<h4 id="javítások-2">Javítások</h4>
-<h5 id="általános-5">Általános</h5>
+<h4 id="javítások-3">Javítások</h4>
+<h5 id="általános-6">Általános</h5>
 <ul>
 <li>Az indításkor újra megnyitott könyv most már azonnal olvasható, és nem marad néma addig, amíg be nem zárják és újra meg nem nyitják.</li>
 <li>A hiányzó fájlú dokumentum most már eltávolítható az Összes dokumentum listából, és nem marad benne, akárhányszor erősíti is meg az eltávolítást.</li>
@@ -922,8 +970,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A frissítési párbeszédpanel most már le van fordítva.</li>
 </ul>
 <h3 id="090-s-verzió">0.9.0-s verzió</h3>
-<h4 id="újdonságok-3">Újdonságok</h4>
-<h5 id="általános-6">Általános</h5>
+<h4 id="újdonságok-4">Újdonságok</h4>
+<h5 id="általános-7">Általános</h5>
 <ul>
 <li>Egy pb nevű parancssori eszköz, amellyel a Paperback által támogatott bármely formátum gyorsan HTML-, Markdown- vagy egyszerű szöveges formátumba alakítható.</li>
 <li>Beállítás a más programok által a lemezen módosított dokumentumok újratöltéséhez.</li>
@@ -1015,8 +1063,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li>A PowerPoint-dokumentumok most már támogatják a táblázatokat.</li>
 </ul>
-<h4 id="javítások-3">Javítások</h4>
-<h5 id="általános-7">Általános</h5>
+<h4 id="javítások-4">Javítások</h4>
+<h5 id="általános-8">Általános</h5>
 <ul>
 <li>A régi CJK-kódolású (például GBK, Big5 és Shift_JIS kódolású) dokumentumok most már helyesen jelennek meg, nem pedig értelmetlen karakterhalmazként (mojibake).</li>
 <li>A „Legutóbb bezárt dokumentum megnyitása” most már nem próbálja újra megnyitni a mellékelt kézikönyvet.</li>
