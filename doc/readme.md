@@ -453,6 +453,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * iOS: the lock screen shows how far into an audio book you are and how long it runs.
 * iOS: the books reopened at launch show as open in Recent Documents, each book is listed once, and a book in Paperback's own folder is found again after a reinstall.
 * Linux: line and paragraph spacing work.
+* Android: TalkBack reads each entry in Table of Contents and the headings in Elements once, as "II: The Pool of Tears, Level 2", instead of saying the title again after its level.
 
 ### Version 1.2
 
