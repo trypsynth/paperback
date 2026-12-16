@@ -488,45 +488,41 @@ fun MainScreen(
 									.collect { index -> viewModel.reading.savePosition(docState.session, docState.documentUri, index) }
 							}
 							if (!isTextMode) {
-								// Neither an audio-only book's text (a blank line per file) nor its placeholder clip durations give a true share, so it shows none rather than a wrong one.
 								val session = docState.session
-								val progressPercent = remember(session, docState.isAudioOnly, ttsPosition) {
-									if (docState.isAudioOnly) null else session.getStatusInfo(ttsPosition).percentage
-								}
-								// A recording moves on between the clip changes the screen hears of, so its time is read again every second, as on iOS.
+								// A recording moves on between the clip changes the screen hears of, so its time and share are read again every second, as on iOS.
 								val audioTime by produceState<String?>(null, session) {
 									while (true) {
 										value = viewModel.reading.audioElapsedMs()?.let { session.audioTimeAnnouncementFfi(it) }?.ifEmpty { null }
 										delay(1000)
 									}
 								}
+								val progressPercent by produceState(viewModel.reading.progressPercent(), session, ttsPosition) {
+									do {
+										value = viewModel.reading.progressPercent()
+										delay(1000)
+									} while (docState.hasAudio)
+								}
 								val showsChapterProgress by viewModel.reading.showsChapterProgress.collectAsStateWithLifecycle()
 								// Asked once per book: it is false only for an all-audio book whose files' lengths aren't known.
 								val canShowChapterProgress = remember(session) { viewModel.reading.chapterProgress() != null }
-								// Read again every second only for a recording; in a text book the count of words left changes with the reading position alone.
-								val chapterProgress by produceState<ChapterProgressFfi?>(
-									null,
-									session,
-									showsChapterProgress,
-									ttsPosition
-								) {
-									if (!showsChapterProgress) {
-										value = null
-										return@produceState
-									}
+								// Read again every second only for a recording; in a text book the chapter and the words left in it change with the reading position alone.
+								val chapter by produceState<ChapterProgressFfi?>(null, session, ttsPosition) {
 									do {
 										value = viewModel.reading.chapterProgress()
 										delay(1000)
 									} while (docState.hasAudio)
 								}
 								ReadAloudPane(
+									chapterTitle = chapter?.title?.trim()?.ifEmpty { null },
 									segmentText = currentSegmentText,
 									readability = readability,
 									progressPercent = progressPercent,
 									audioTime = audioTime,
+									onSeekPercent = { viewModel.reading.scrubToPercent(it) },
+									onStepPercent = { viewModel.reading.stepPercent(it) },
 									note = bookmarkHere?.note?.ifEmpty { null },
 									onEditNote = { viewModel.bookmarks.openNoteHere() },
-									chapterProgress = chapterProgress,
+									chapterProgress = chapter.takeIf { showsChapterProgress },
 									canShowChapterProgress = canShowChapterProgress,
 									onToggleChapterProgress = { viewModel.reading.toggleChapterProgress() },
 									sleepTimerRemaining = sleepTimerRemaining,
