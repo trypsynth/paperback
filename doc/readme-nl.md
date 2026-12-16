@@ -1,6 +1,6 @@
-<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
-# Paperback - versie 1.2
+# Paperback - versie 1.3
 
 ## Inleiding
 
@@ -301,16 +301,17 @@ De iOS- en Android-apps gebruiken dezelfde leesengine als de desktopversie, dus 
 ### Documenten openen
 
 * Gebruik de knop Boek openen, of open een document vanuit de app Bestanden of een andere app en kies Paperback.
+* Op iOS opent Voorbeeldboek proberen, als er geen document open is, het geïllustreerde *Alice's Adventures in Wonderland* dat bij de app zit. Het wordt opgeslagen in de map van Paperback in de app Bestanden, dus je kunt het daar verwijderen.
 * Op Android kun je in plaats daarvan in Instellingen de bestandsbrowser in de app inschakelen. Die heeft de toestemming "Toegang tot alle bestanden" nodig en opent grote bestanden meteen, in plaats van ze eerst te kopiëren.
-* Houd de knop Boek openen lang ingedrukt om de documentgegevens (`.paperback`) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt.
+* Houd de knop Boek openen lang ingedrukt om de documentgegevens (`.paperback`) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt. Op iOS opent de lange druk, en de schermlezeracties van de knop, ook Recente documenten.
 
 ### Lezen en luisteren
 
-Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. Wisselen doe je via het menu Meer opties.
+Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. Op iOS wissel je met de schakelaar Luisteren en Lezen onder de tabbladen. Op Android wissel je via het menu Meer opties.
 
 Audioboeken, zoals DAISY-, M4B- en MP3-boeken, spelen in plaats daarvan hun eigen opname af.
 
-In de voorleesmodus toont het scherm hoe ver je in het boek bent. Tik erop om in plaats daarvan het hoofdstuk te zien: de naam, hoe ver je erin bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld "Hoofdstuk 3, 42%, 1.850 woorden resterend". Bij een audioboek geeft het de tijd, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". Tik nogmaals om terug te gaan naar het hele boek.
+In de voorleesmodus toont het scherm hoe ver je in het boek bent. Op iOS is het een schuifregelaar: veeg erop omhoog of omlaag, of sleep, om per procent door het boek te gaan, of bij een audioboek door de opname, en bovenaan het scherm staat de naam van het hoofdstuk waarin je bent. Op Android tik je erop om in plaats daarvan het hoofdstuk te zien: de naam, hoe ver je erin bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld "Hoofdstuk 3, 42%, 1.850 woorden resterend". Bij een audioboek geeft het de tijd, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". Tik nogmaals om terug te gaan naar het hele boek.
 
 ### De leesbalk
 
@@ -340,27 +341,27 @@ Het zijn dezelfde bladwijzers en notities als in de desktopversie, dus je kunt z
 
 In het menu Meer opties vind je al het andere. Sommige items werken in elke app een beetje anders.
 
-* **Overschakelen naar TTS-modus of Overschakelen naar tekstmodus:** wisselt tussen de voorleesmodus en de tekstmodus, zoals hierboven beschreven. In de tekstmodus start en pauzeert een item Voorlezen het voorlezen zonder de tekstmodus te verlaten.
+* **Overschakelen naar TTS-modus of Overschakelen naar tekstmodus (Android):** wisselt tussen de voorleesmodus en de tekstmodus, zoals hierboven beschreven. In de tekstmodus start en pauzeert een item Voorlezen het voorlezen zonder de tekstmodus te verlaten.
 * **Inhoudsopgave:** de hoofdstukken van het boek, geopend bij het hoofdstuk dat je aan het lezen bent. Kies er een om er direct naartoe te gaan. Items met hoofdstukken eronder kun je uit- en samenvouwen met de acties van je schermlezer.
 * **Bladwijzers:** je bladwijzers en notities in dit document, hierboven beschreven.
 * **Elementen:** een lijst met de koppen of links van het document. Wissel tussen de twee met de keuzelijst Type op iOS of de tabbladen op Android, en kies er dan een om ernaartoe te gaan.
 * **Zoeken:** typ waarnaar je wilt zoeken, of kies een eerdere zoekopdracht uit Zoekgeschiedenis, en kies of je hoofdlettergevoelig wilt zoeken, alleen hele woorden wilt vinden of een reguliere expressie wilt gebruiken. Vorige zoeken en Volgende zoeken springen naar een overeenkomst en zeggen waar je terecht bent gekomen, en Zoeken blijft open zodat je verder kunt. In de voorleesmodus verschijnt Zoeken ook als navigatie-eenheid op de leesbalk, zodat je ook van daaruit door de overeenkomsten kunt gaan. **Voorlezen stoppen na zoekovereenkomsten** in Instellingen onder Tekst-naar-spraak staat standaard aan en stopt na het voorlezen van de alinea met de overeenkomst. Schakel dit uit om vanaf de overeenkomst door te blijven lezen, terwijl Vorige en Volgende op de leesbalk nog steeds per zoekovereenkomst navigeren.
 * **Ga naar:** spring naar een regel, een pagina of een percentage van het document. Kies welke met de keuzelijst Modus.
-* **Recente documenten:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
-* **Alles sluiten:** sluit elk geopend document.
-* **Woordenaantal:** het aantal woorden in het document.
+* **Recente documenten** (op iOS, via lang indrukken van de knop Boek openen)**:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
+* **Alles sluiten** (op iOS, lang indrukken of een schermlezeractie op een willekeurig tabblad, als er meer dan één document open is)**:** sluit elk geopend document.
+* **Woordenaantal (Android):** het aantal woorden in het document. Op iOS staat het bij Documentinformatie.
 * **Documentinformatie:** de titel, de auteur, de bestandsnaam, hoe ver je in het document bent, en het aantal woorden, regels en tekens. Bij een audioboek zie je ook hoeveel bestanden het bevat en, als Paperback dat kan bepalen, hoe lang ze in totaal en gemiddeld duren.
 * **Exporteren:** slaat het document op als platte tekst, HTML of Markdown.
 * **Slaaptimer:** stopt het lezen na 5, 10, 15, 30, 45 of 60 minuten, of na een tijd die je zelf opgeeft. Open hem opnieuw terwijl hij loopt om te zien hoeveel tijd er nog over is, of om hem te annuleren.
 * **Help:** opent deze handleiding.
 * **Instellingen:**
     * **Tekst-naar-spraak:** de stem, spraaksnelheid en toonhoogte, een knop Voorbeeld afspelen om ze te horen, en de pauze tussen alinea's. Op Android kun je hier ook de spraakengine kiezen. Op iOS vind je hier ook het uitspraakwoordenboek: regels die veranderen hoe woorden worden uitgesproken, voor elke stem of alleen voor sommige.
-    * **Leesbaarheid:** tekstgrootte, regelafstand, alinea-afstand, uitlijning en tekst met hoog contrast. iOS heeft ook een lichte en een donkere weergave.
+* **Leesbaarheid:** tekstgrootte, regelafstand, alinea-afstand, uitlijning en tekst met hoog contrast. iOS heeft ook een licht en donker uiterlijk, een schreeflettertype en een warme Papieren pagina, standaard aan, en tekent de afbeeldingen van een boek in Lezen, waar VoiceOver de beschrijvingen ervan nog steeds voorleest.
     * **Gedrag:** of je documenten opnieuw worden geopend wanneer de app start, welke kant een veeg op de afspeelknop op gaat, en of de knoppen Vorige en Volgende worden verborgen. Op Android staat hier ook de bestandsbrowser in de app.
 
 ### Toetsenborden en headsets
 
-Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal, documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Spatie` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
+Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal (op Android), documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Space` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
 
 Op Android speelt een headsetknop af en pauzeert met één druk, gaat vooruit met twee en terug met drie.
 
@@ -417,6 +418,43 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Tyler Rodick
 
 ## Versiegeschiedenis
+
+### Versie 1.3
+
+#### Toegevoegd
+
+##### iOS
+* Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de modusitems in het menu. Luisteren toont het hoofdstuk en een grotere passage, met een schuifregelaar door het boek, en de bediening van de leesbalk ziet eruit als knoppen.
+* Lezen toont de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.
+* De eigen kleuren van Paperback, een warme Papieren pagina en een keuze uit een schreeflettertype voor boektekst. Op een iPad behouden regels een prettige breedte.
+* Als er geen boek open is, zegt Paperback wat het doet, biedt het Boek openen aan en biedt het Voorbeeldboek proberen aan, waarmee een geïllustreerde Alice's Adventures in Wonderland wordt geopend.
+
+##### Scannen
+* Scan opslaan als bewaart een scan ook als JPEG-afbeeldingen of als PDF. Daarbij blijven alleen de afbeeldingen behouden, niet de herkende tekst.
+* Op Windows werkt Document scannen met documentcamera's, zoals de PEARL van Freedom Scientific. Elke keer dat je op Volgende pagina scannen drukt, wordt één foto gemaakt, en de foto wordt opgehelderd voor OCR.
+
+##### Nieuwe indelingen
+* Japanse braillebestanden van BES en de editors die het schrijven (`.bes`, `.bet`), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.
+
+##### Algemeen
+* Op Windows en macOS worden afbeeldingen in de tekst getoond, onder de alinea waarbij ze horen.
+* Op macOS zegt VoiceOver "link" bij de links in een document en toont het ze in het rotoronderdeel Links, en een klik op een link volgt die, net als `Enter`.
+* Kindle-boeken gekocht bij Amazon, en EPUB-boeken die door Adobe, Apple of Readium LCP zijn vergrendeld, melden dat ze met DRM beveiligd zijn in plaats van te mislukken alsof ze beschadigd zijn.
+
+#### Gewijzigd
+* De leesweergave heeft een nieuw standaarduiterlijk: automatische terugloop, een groter lettertype, vette koppen, marges en ruimte tussen alinea's.
+* Nadat je Nee zegt tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van bij elke start te vragen. Kies 1 uur, 1 dag of de volgende start op het tabblad Algemeen van Instellingen. Controleren op updates controleert nog steeds altijd.
+* iOS: Meer opties is gegroepeerd, Recente documenten staat in Boek openen, Alles sluiten staat bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont de woorden nog steeds.
+* iOS: spraaksnelheid en toonhoogte in Instellingen, en de snelheid van de leesbalk, zijn voor VoiceOver elk één regelbaar besturingselement, en de voortgangsschuifregelaar zegt alleen zijn percentage.
+* Linux: de installatie stelt dezelfde vragen als het Windows-installatieprogramma, Paperback verschijnt in Openen met voor elke indeling die het leest, en bestandsbeheerders kennen nu braille-, Info-, OS/2- en Kindle-bestanden.
+
+#### Opgelost
+* Chinese en Japanse boeken tellen elk teken en elke kana als een woord, zodat hun woordenaantal en leestijden niet langer veel te laag zijn.
+* Een ZIP-bestand met onderdelen van een audioboek dat op een Mac is gemaakt, toont de verborgen bestanden van de Mac niet langer als tracks, en opent veel sneller.
+* iOS: lange alinea's worden op iOS 27.2 tot het einde voorgelezen, in plaats van naar de volgende alinea te springen.
+* iOS: het vergrendelscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.
+* iOS: de boeken die bij het starten worden heropend, staan in Recente documenten als geopend, elk boek staat één keer in de lijst, en een boek in de eigen map van Paperback wordt na een herinstallatie weer gevonden.
+* Linux: regel- en alinea-afstand werken.
 
 ### Versie 1.2
 
