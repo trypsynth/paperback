@@ -480,9 +480,9 @@ dependencies = [
 
 [[package]]
 name = "braille-kit"
-version = "0.1.1"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ce611390bc652e266bece924e06a07b7f6d73900c096ed617d582d963684158"
+checksum = "3d320438693e1f2aa4b13030d2c867a6ee5ce67ea8fac8f62ea7cd4e27b511c5"
 dependencies = [
  "encoding_rs",
  "flate2",
