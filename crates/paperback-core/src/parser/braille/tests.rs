@@ -306,8 +306,8 @@ fn a_reader_who_picked_another_language_keeps_it_for_a_book_in_ebae() {
 #[test]
 fn a_short_note_with_few_signs_of_either_code_keeps_the_reader_s_table() {
 	let pages = vec![vec![cells("6! /ORE \"<P#E\">")]];
-	assert_eq!(english::english_code(&pages), None);
 	assert_eq!(english::table_for(&pages, "en-ueb-g2.ctb"), "en-ueb-g2.ctb");
+	assert_eq!(english::table_for(&pages, "en-us-g2.ctb"), "en-us-g2.ctb");
 }
 
 #[test]
