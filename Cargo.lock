@@ -2490,9 +2490,9 @@ dependencies = [
 
 [[package]]
 name = "libsqlite3-sys"
-version = "0.40.0"
+version = "0.41.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b06e69070b7e12262b0cd90832f0a7396f142a2b330181255562decf9f0c6215"
+checksum = "7afda52a0fe64b054cb7027592478e1121f85e3a81cb767e9920eeb4578572aa"
 dependencies = [
  "cc",
  "pkg-config",
@@ -4078,9 +4078,9 @@ checksum = "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69"
 
 [[package]]
 name = "rars"
-version = "0.13.3"
+version = "0.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e6abaf01589142b54942df270feb7b16de9cfc36ccd0e41c954e1c3bc6ac798e"
+checksum = "463f90a07f4283c4e186dd001ff4b6f93a544538fd52903746a9ac3237624e18"
 dependencies = [
  "aes 0.9.4",
  "aho-corasick",
@@ -4400,9 +4400,9 @@ dependencies = [
 
 [[package]]
 name = "rusqlite"
-version = "0.43.0"
+version = "0.44.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f172c4812a19b26d1c23cdb0070e69db335503dfa378b910eb857386e5b8beba"
+checksum = "18c59678a9392184cbb205d0b162dd5a96950101ed44679c7afbe676dd6e2cb9"
 dependencies = [
  "bitflags 2.13.2",
  "fallible-iterator",
@@ -4593,9 +4593,9 @@ dependencies = [
 
 [[package]]
 name = "scribe-client"
-version = "0.4.1"
+version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36a2a7766b773c3b82556a0fc0a0a0f9f23831e54a633e99a7b49fc4e7421a0d"
+checksum = "537f6bc923a9f84061e4228793df7cbc7c440a0f79e4cebe36689b93072d88f9"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -5843,13 +5843,13 @@ checksum = "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20"
 
 [[package]]
 name = "uiautomation"
-version = "0.25.3"
+version = "0.26.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4915ae07066ba748456eea8551a89b1f8b9bae7abf7de4a4ce26e80e9604aacb"
+checksum = "d00c32636e32e0a0b30f663c60958defd68b5df1622ed3640b4fe2e1aa2734dc"
 dependencies = [
  "uiautomation_derive",
- "windows 0.62.2",
- "windows-core 0.62.2",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
 ]
 
 [[package]]
