@@ -508,7 +508,11 @@ fn a_link_covers_its_words_and_goes_to_its_destination() {
 			("Page 3", page_rtf(r"The second feature is a new utility called KOCRUtil.")),
 		],
 		&[
-			("Num LinkSources", Value::Int(3)),
+			("Num LinkSources", Value::Int(4)),
+			("LinkSource 4 Description", Value::Text("Other".into())),
+			("LinkSource 4 Destination", Value::Text(r"C:\Books\other.kes".into())),
+			("LinkSource 4 Page Num", Value::Int(1)),
+			("LinkSource 4 Position", Value::Int(0)),
 			("Num LinkDests", Value::Int(1)),
 			("LinkSource 1 Description", Value::Text("Phrase corrections".into())),
 			("LinkSource 1 Destination", Value::Text("#1".into())),
@@ -519,7 +523,7 @@ fn a_link_covers_its_words_and_goes_to_its_destination() {
 			("LinkSource 2 Page Num", Value::Int(1)),
 			("LinkSource 2 Position", Value::Int(0)),
 			("LinkSource 3 Description", Value::Text("since edited".into())),
-			("LinkSource 3 Destination", Value::Text("https://example.com/".into())),
+			("LinkSource 3 Destination", Value::Text("www.example.com".into())),
 			("LinkSource 3 Page Num", Value::Int(1)),
 			("LinkSource 3 Position", Value::Int(0)),
 			("LinkDest 1 Description", Value::Text("1".into())),
@@ -539,8 +543,64 @@ fn a_link_covers_its_words_and_goes_to_its_destination() {
 		.collect();
 	assert_eq!(
 		links,
-		[(at("Phrase"), "Phrase corrections", "#link-1", 18), (at("Other"), "Other", "https://example.com/", 5),],
-		"a link to a destination since deleted is left out, and one whose words changed covers the word it starts on"
+		[(at("Phrase"), "Phrase corrections", "#link-1", 18), (at("Other"), "Other", "https://www.example.com", 5)],
+		"a link to a destination since deleted or to another book is left out, one to a site gets its scheme, and one whose words changed covers the word it starts on"
 	);
 	assert_eq!(document.id_positions.get("link-1"), Some(&at("new utility")));
+}
+
+#[test]
+fn a_bookmark_deleted_but_left_past_the_count_stays_deleted() {
+	// As in the version 6 guide, whose bookmark 17 is past its count of 16.
+	let mut values = vec![("Num Bookmarks".to_string(), Value::Int(1))];
+	values.extend(bookmark_values(1, "Kept", 0, 0));
+	values.extend(bookmark_values(2, "Baud Rate: Try 38,400.", 0, 5));
+	let values: HashMap<String, Value> = values.into_iter().collect();
+	let names: Vec<_> = bookmarks(&values).into_iter().map(|bookmark| bookmark.name).collect();
+	assert_eq!(names, ["Kept"]);
+}
+
+#[test]
+fn pages_of_only_a_picture_each_have_a_page_of_their_own() {
+	let file = write_kes(
+		&[("Page 1", page_rtf("")), ("Page 2", page_rtf("")), ("Page 3", page_rtf("Chapter 1"))],
+		&[("Main Page Count", Value::Int(3))],
+	);
+	let document = parse(&file);
+	let pages: Vec<_> = document
+		.buffer
+		.markers
+		.iter()
+		.filter(|marker| marker.mtype == MarkerType::PageBreak)
+		.map(|marker| marker.position.get())
+		.collect();
+	assert_eq!(pages, [0, 1, 2]);
+	assert_eq!(document.buffer.content, "\n\nChapter 1");
+}
+
+#[test]
+fn formatting_left_after_a_pages_last_words_stays_on_that_page() {
+	let file = write_kes(
+		&[("Page 1", page_rtf(r"First page\par {\b \par}")), ("Page 2", page_rtf("Second page"))],
+		&[("Main Page Count", Value::Int(2))],
+	);
+	let document = parse(&file);
+	let second = DocPos::from_raw(document.buffer.content.find("Second").unwrap());
+	assert!(
+		!document.buffer.markers.iter().any(|marker| marker.mtype == MarkerType::Bold && marker.position >= second),
+		"{:?}",
+		document.buffer.markers
+	);
+}
+
+#[test]
+fn a_page_whose_rtf_is_empty_reads_its_plain_text() {
+	let file = write_kes(&[("Page 1", b"\0\0".to_vec())], &[("Main Page Count", Value::Int(1))]);
+	{
+		let handle = fs::OpenOptions::new().read(true).write(true).open(file.path()).unwrap();
+		let mut compound = CompoundFile::open(handle).unwrap();
+		compound.create_stream("/Page 1/ASCII Text").unwrap().write_all(b"\r\nPlain words\r\n").unwrap();
+		compound.flush().unwrap();
+	}
+	assert_eq!(parse(&file).buffer.content, "Plain words");
 }

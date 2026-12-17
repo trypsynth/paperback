@@ -171,8 +171,8 @@ fn bookmarks(values: &HashMap<String, Value>) -> Vec<Bookmark> {
 		Some(Value::Int(value)) => Some(*value),
 		_ => None,
 	};
-	// Numbered from 0, so `Num Bookmarks` can be one short of the last; read one past it, and stop at the first gap after that.
-	let mut bookmarks: Vec<Bookmark> = (0..=count.saturating_add(1).min(100_000))
+	// Numbered from 1, after Kurzweil's own bookmark 0. One deleted can stay in the value stream past the count, as "Baud Rate: Try 38,400." does in the version 6 guide, so the count is where they stop.
+	let mut bookmarks: Vec<Bookmark> = (0..=count.min(100_000))
 		.filter_map(|index| {
 			let Some(Value::Text(description)) = values.get(&format!("Bookmark {index} Description")) else {
 				return None;
@@ -195,14 +195,14 @@ struct TextNote {
 	position: i64,
 }
 
-/// Numbered from 1; read to one past `Num TextNotes` in case a version counts from 0 as bookmarks do. A voice note is a recording, with nothing to read, so only text notes are kept.
+/// Numbered from 1 up to `Num TextNotes`, past which any are deleted ones; 0 is read too, in case a version counts from there. A voice note is a recording, with nothing to read, so only text notes are kept.
 fn text_notes(values: &HashMap<String, Value>) -> Vec<TextNote> {
 	let int = |key: String| match values.get(&key) {
 		Some(Value::Int(value)) => Some(*value),
 		_ => None,
 	};
 	let count = int("Num TextNotes".into()).and_then(|count| usize::try_from(count).ok()).unwrap_or(0);
-	(0..=count.saturating_add(1).min(100_000))
+	(0..=count.min(100_000))
 		.filter_map(|index| {
 			let Some(Value::Text(text)) = values.get(&format!("TextNote {index} Description")) else { return None };
 			let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -246,7 +246,7 @@ fn links(values: &HashMap<String, Value>) -> (Vec<Link>, HashMap<String, Place>)
 	};
 	let numbered = |key: &str| {
 		let count = int(key.into()).and_then(|count| usize::try_from(count).ok()).unwrap_or(0);
-		0..=count.saturating_add(1).min(100_000)
+		0..=count.min(100_000)
 	};
 	let destinations = numbered("Num LinkDests")
 		.filter_map(|index| {
@@ -258,8 +258,7 @@ fn links(values: &HashMap<String, Value>) -> (Vec<Link>, HashMap<String, Place>)
 			let destination = text(format!("LinkSource {index} Destination"))?.trim();
 			let target = match destination.strip_prefix('#') {
 				Some(name) => LinkTarget::Inside(name.to_string()),
-				None if !destination.is_empty() => LinkTarget::Outside(destination.to_string()),
-				None => return None,
+				None => LinkTarget::Outside(web_address(destination)?),
 			};
 			let text = text(format!("LinkSource {index} Description")).unwrap_or_default();
 			Some(Link {
@@ -270,6 +269,21 @@ fn links(values: &HashMap<String, Value>) -> (Vec<Link>, HashMap<String, Place>)
 		})
 		.collect();
 	(sources, destinations)
+}
+
+/// An address outside the book that a link can open: a web or mail address, given its scheme when it starts at `www.`. Anything else, such as a path to another book, has nowhere to go here.
+fn web_address(destination: &str) -> Option<String> {
+	let lower = destination.to_ascii_lowercase();
+	if ["http://", "https://", "mailto:"].iter().any(|scheme| lower.starts_with(scheme)) {
+		Some(destination.to_string())
+	} else if lower.starts_with("www.") {
+		Some(format!("https://{destination}"))
+	} else {
+		if !destination.is_empty() {
+			tracing::debug!(destination, "kes link goes somewhere outside the book that is not a web address");
+		}
+		None
+	}
 }
 
 /// How much of a page a link covers from its start: its words when they are there, which they are unless the page changed after, and otherwise the word it starts on.
@@ -432,7 +446,9 @@ fn page_text<F: Read + Seek>(compound: &mut CompoundFile<F>, page: &str) -> (Doc
 	if let Some(mut rtf) = read_stream(compound, &format!("/{page}/RTF Text")) {
 		lowercase_control_words(&mut rtf);
 		match rtf_to_buffer(&rtf) {
-			Ok(text) => return (text.buffer, text.lead),
+			// An empty or blank RTF stream reads without error and has nothing to say, where the plain text may still have the page.
+			Ok(text) if !text.buffer.content.is_empty() => return (text.buffer, text.lead),
+			Ok(_) => tracing::debug!(page, "kes page rtf has no text, trying its plain text"),
 			Err(error) => tracing::warn!(page, error = %error, "unreadable kes page rtf, trying its plain text"),
 		}
 	}
@@ -495,7 +511,8 @@ impl Parser for KesParser {
 		// Each page's start, text and trimmed lead, by page id, which is what a bookmark names its page by.
 		let mut page_texts: HashMap<u64, (DocPos, String, String)> = HashMap::with_capacity(pages.len());
 		for (index, (id, name)) in pages.iter().enumerate() {
-			if !buffer.is_empty() {
+			// Every page after the first gets its own line, even after a page of only a picture, so each page marker has a place of its own.
+			if index > 0 {
 				buffer.append("\n");
 			}
 			let start = buffer.end();
@@ -503,7 +520,12 @@ impl Parser for KesParser {
 			let (page, lead) = page_text(&mut compound, name);
 			buffer.append(&page.content);
 			let page_end = page.end();
-			for marker in page.markers.into_iter().filter(|marker| marker.mtype != MarkerType::PageBreak) {
+			// A marker the RTF reader left in the whitespace it trimmed off the end would land on the next page.
+			for marker in page
+				.markers
+				.into_iter()
+				.filter(|marker| marker.mtype != MarkerType::PageBreak && marker.position <= page_end)
+			{
 				// A span closed after the page's trailing whitespace, which the RTF reader trims, would run on into the next page.
 				let length = marker.length.min(page_end.since(marker.position.min(page_end)));
 				buffer.add_marker(
