@@ -26,7 +26,7 @@ use crate::{
 		menu, pictures,
 		readability::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
-			build_font_from_readability,
+			build_font_from_readability, set_line_length,
 		},
 		reader_input, scan_session,
 		text_render::load_window_into_ctrl,
@@ -196,6 +196,7 @@ impl DocumentManager {
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
 		let word_wrap = config.get_app_bool("word_wrap", true);
+		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();

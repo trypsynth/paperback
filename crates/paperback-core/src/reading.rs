@@ -3,6 +3,10 @@
 //! Only where each unit sits is kept; its text, kind and links are read from the buffer when asked for, so a book of millions of lines costs one number a line.
 use std::{ops::Range, sync::Arc};
 
+mod ink;
+
+pub use ink::{is_ink_on_transparent, lighten_ink, lightened_for_dark_page};
+
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, MarkerType},
 	parser::{
