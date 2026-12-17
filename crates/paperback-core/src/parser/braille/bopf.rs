@@ -29,7 +29,8 @@ impl Parser for BopfParser {
 				return Err(anyhow::Error::new(error).context(format!("Failed to read '{}'", context.file_path)));
 			}
 		};
-		let table = tables::table_for_code(package.braille_code()).unwrap_or(context.braille_table);
+		let named = if context.braille_table_fixed { None } else { tables::table_for_code(package.braille_code()) };
+		let table = named.unwrap_or(context.braille_table);
 		tracing::debug!(path = %context.file_path, table, volumes = volumes.len(), "parsing BARD braille book");
 		let (translator, braille_ascii) = tables::back_translator(table)?;
 		let context = ParserContext { braille_table: table, ..context.clone() };

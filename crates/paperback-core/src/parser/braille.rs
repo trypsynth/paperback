@@ -15,6 +15,13 @@ use louis::{TranslationOptions, Translator};
 use rayon::prelude::*;
 
 pub(crate) use self::document::{back_translate_document, keep_braille_document};
+
+/// Whether the book at `path` is read with a braille table a reader can choose for it alone: a Braille Ready File, a PEF book, or a BARD book's package.
+#[must_use]
+pub fn reads_with_a_braille_table(path: &str) -> bool {
+	let extension = Path::new(path).extension().and_then(|extension| extension.to_str()).unwrap_or_default();
+	["brf", "pef", "bopf"].iter().any(|known| extension.eq_ignore_ascii_case(known))
+}
 pub use self::{
 	bes::BesParser,
 	bopf::BopfParser,
@@ -43,11 +50,12 @@ impl Parser for BrfParser {
 		let bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BRF file '{}'", context.file_path))?;
 		// One volume of a BARD book, opened on its own, is read with the table its book's package names.
-		let named = bopf::table_beside(Path::new(&context.file_path));
+		let named = if context.braille_table_fixed { None } else { bopf::table_beside(Path::new(&context.file_path)) };
 		let chosen = named.unwrap_or(context.braille_table);
 		let (translator, braille_ascii) = tables::back_translator(chosen)?;
 		let pages = likeliest_pages(&bytes, &braille_ascii, &translator, chosen);
-		let table = if named.is_some() { chosen } else { english::table_for(&pages, chosen) };
+		let table =
+			if named.is_some() || context.braille_table_fixed { chosen } else { english::table_for(&pages, chosen) };
 		let translator = if table == chosen { translator } else { tables::back_translator(table)?.0 };
 		let context = &ParserContext { braille_table: table, ..context.clone() };
 		let buffer = back_translate(&pages, &translator, context);
@@ -83,7 +91,11 @@ impl Parser for PefParser {
 		};
 		let volumes: Vec<Vec<Page>> = pef.volumes.iter().map(|volume| volume.pages().cloned().collect()).collect();
 		let pages: Vec<Page> = volumes.iter().flatten().cloned().collect();
-		let table = english::table_for(&pages, context.braille_table);
+		let table = if context.braille_table_fixed {
+			context.braille_table
+		} else {
+			english::table_for(&pages, context.braille_table)
+		};
 		let context = &ParserContext { braille_table: table, ..context.clone() };
 		let (translator, _) = tables::back_translator(table)?;
 		let buffer = back_translate(&pages, &translator, context);

@@ -309,3 +309,19 @@ fn a_short_note_with_few_signs_of_either_code_keeps_the_reader_s_table() {
 	assert_eq!(english::english_code(&pages), None);
 	assert_eq!(english::table_for(&pages, "en-ueb-g2.ctb"), "en-ueb-g2.ctb");
 }
+
+#[test]
+fn a_table_the_reader_fixed_for_the_book_is_kept_even_for_a_book_in_the_other_code() {
+	let fixed = |context: ParserContext| ParserContext { braille_table_fixed: true, ..context };
+	let document = parse_with(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3), fixed).unwrap();
+	assert!(!document.buffer.content.contains("to the store"), "{}", document.buffer.content);
+}
+
+#[test]
+fn only_brf_pef_and_bard_packages_take_a_braille_table_of_their_own() {
+	assert!(reads_with_a_braille_table("book.BRF"));
+	assert!(reads_with_a_braille_table("book.pef"));
+	assert!(reads_with_a_braille_table("13478.bopf"));
+	assert!(!reads_with_a_braille_table("book.ebrl"));
+	assert!(!reads_with_a_braille_table("book.epub"));
+}
