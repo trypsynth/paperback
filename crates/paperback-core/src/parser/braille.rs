@@ -8,7 +8,7 @@ mod tables;
 
 use std::{fs, path::Path};
 
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, bail};
 use braille_kit::{Page, ascii::BrailleAscii, brf, cell::BLANK, layout::Layout, pef::Pef};
 use louis::{TranslationOptions, Translator};
 use rayon::prelude::*;
@@ -39,8 +39,18 @@ pub struct BrfParser;
 impl Parser for BrfParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
 		tracing::debug!(path = %context.file_path, table = context.braille_table, "parsing BRF file");
-		let bytes =
+		let mut bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BRF file '{}'", context.file_path))?;
+		// DOS programs ended a file with Ctrl+Z, and CP/M ones padded its last record with them.
+		if let Some(end) = bytes.iter().position(|&byte| byte == 0x1a) {
+			bytes.truncate(end);
+		}
+		// Programs other than braille translators have used `.brl` too, so one is read only if it looks like braille ASCII.
+		if !Path::new(&context.file_path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("brf"))
+			&& !looks_like_braille_ascii(&bytes)
+		{
+			bail!("'{}' isn't braille ASCII", context.file_path);
+		}
 		// One volume of a BARD book, opened on its own, is read with the table its book's package names.
 		let table = bopf::table_beside(Path::new(&context.file_path)).unwrap_or(context.braille_table);
 		let context = &ParserContext { braille_table: table, ..context.clone() };
@@ -52,6 +62,13 @@ impl Parser for BrfParser {
 		document.set_buffer(buffer);
 		Ok(document)
 	}
+}
+
+/// Whether `bytes` could be braille ASCII: text, with no control characters but those that end lines and pages, and tabs. Bytes past ASCII are let through, as some countries' braille ASCII uses them.
+fn looks_like_braille_ascii(bytes: &[u8]) -> bool {
+	let controls =
+		bytes.iter().filter(|&&byte| byte < 0x20 && !matches!(byte, b'\t' | b'\n' | b'\x0c' | b'\r')).count();
+	!bytes.is_empty() && !bytes.contains(&0) && controls * 100 <= bytes.len()
 }
 
 /// The file's pages, read in the braille ASCII it was most likely written in: the table's own, or another its language is written in, as DAISY Pipeline writes Norwegian with.
@@ -74,7 +91,7 @@ impl Parser for PefParser {
 			.with_context(|| format!("Failed to open PEF file '{}'", context.file_path))?;
 		let pef = match Pef::parse(&xml) {
 			Ok(pef) => pef,
-			Err(braille_kit::Error::NotPef) => anyhow::bail!("'{}' is not a PEF document", context.file_path),
+			Err(braille_kit::Error::NotPef) => bail!("'{}' is not a PEF document", context.file_path),
 			Err(error) => return Err(anyhow::Error::new(error).context("Invalid PEF document")),
 		};
 		let volumes: Vec<Vec<Page>> = pef.volumes.iter().map(|volume| volume.pages().cloned().collect()).collect();
