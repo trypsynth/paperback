@@ -44,6 +44,12 @@ class ReaderSettings(private val config: ConfigManagerFfi) {
 
 	val highContrastText = boolSetting("high_contrast_text", false)
 
+	// Same keys as iOS, so a reader's choice means the same on both.
+	val paperPage = boolSetting("paper_page", true)
+
+	/** 0 the system font, 1 serif. */
+	val readingFont = intSetting("reading_font", 0) { it.coerceIn(0, 1) }
+
 	val textMode = boolSetting("text_mode", false)
 
 	val pageLayout = Setting<PageLayout>(config.getPageLayout()) {

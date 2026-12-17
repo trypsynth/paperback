@@ -71,6 +71,12 @@ android {
 			}
 		}
 	}
+	sourceSets {
+		getByName("main") {
+			// The sample book iOS bundles too, kept in one place so the two apps offer the same book.
+			assets.directories.add("../../ios/Paperback/App/SampleBook")
+		}
+	}
 	compileOptions {
 		sourceCompatibility = JavaVersion.VERSION_17
 		targetCompatibility = JavaVersion.VERSION_17
