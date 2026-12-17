@@ -491,6 +491,11 @@ impl ReadingLayout {
 			.unwrap_or_default()
 	}
 
+	/// The picture a unit shows, as a dark page draws it: dark ink on a transparent ground comes back with light ink, as PNG, and any other picture empty, since a dark page draws it unchanged.
+	pub fn dark_page_picture(&self, unit: i64) -> Vec<u8> {
+		lightened_for_dark_page(&self.picture(unit)).unwrap_or_default()
+	}
+
 	/// Up to `count` units from `start`, fewer past the end.
 	pub fn units(&self, start: i64, count: i64) -> Vec<ReadingUnitFfi> {
 		let start = to_index(start).min(self.lines.len());
