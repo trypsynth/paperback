@@ -39,15 +39,11 @@ pub struct BrfParser;
 impl Parser for BrfParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
 		tracing::debug!(path = %context.file_path, table = context.braille_table, "parsing BRF file");
-		let mut bytes =
+		let bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BRF file '{}'", context.file_path))?;
-		// DOS programs ended a file with Ctrl+Z, and CP/M ones padded its last record with them.
-		if let Some(end) = bytes.iter().position(|&byte| byte == 0x1a) {
-			bytes.truncate(end);
-		}
 		// Programs other than braille translators have used `.brl` too, so one is read only if it looks like braille ASCII.
 		if !Path::new(&context.file_path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("brf"))
-			&& !looks_like_braille_ascii(&bytes)
+			&& !brf::is_braille_ascii(&bytes)
 		{
 			bail!("'{}' isn't braille ASCII", context.file_path);
 		}
@@ -62,13 +58,6 @@ impl Parser for BrfParser {
 		document.set_buffer(buffer);
 		Ok(document)
 	}
-}
-
-/// Whether `bytes` could be braille ASCII: text, with no control characters but those that end lines and pages, and tabs. Bytes past ASCII are let through, as some countries' braille ASCII uses them.
-fn looks_like_braille_ascii(bytes: &[u8]) -> bool {
-	let controls =
-		bytes.iter().filter(|&&byte| byte < 0x20 && !matches!(byte, b'\t' | b'\n' | b'\x0c' | b'\r')).count();
-	!bytes.is_empty() && !bytes.contains(&0) && controls * 100 <= bytes.len()
 }
 
 /// The file's pages, read in the braille ASCII it was most likely written in: the table's own, or another its language is written in, as DAISY Pipeline writes Norwegian with.
