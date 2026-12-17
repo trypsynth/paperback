@@ -205,7 +205,7 @@ impl Conversion {
 		Ok(match event {
 			ChannelEvent::Status { format: OutputFormat::HtmlStream, stage: Stage::Complete, .. }
 			| ChannelEvent::ConversionComplete { format: OutputFormat::HtmlStream, .. } => Some(Update::Complete),
-			ChannelEvent::Status { format: OutputFormat::HtmlStream, stage, progress } => {
+			ChannelEvent::Status { format: OutputFormat::HtmlStream, stage, progress, .. } => {
 				Some(Update::Stage { stage, progress })
 			}
 			ChannelEvent::Chunk { index, content } => {
@@ -218,7 +218,7 @@ impl Conversion {
 				self.html_ready = true;
 				None
 			}
-			ChannelEvent::Status { format: OutputFormat::Html, stage, progress } if self.html_requested => {
+			ChannelEvent::Status { format: OutputFormat::Html, stage, progress, .. } if self.html_requested => {
 				Some(Update::Stage { stage, progress })
 			}
 			ChannelEvent::PasswordRequired => Some(Update::PasswordRequired),
@@ -312,9 +312,19 @@ mod tests {
 	#[test]
 	fn only_the_streamed_format_reports_progress() {
 		let mut conversion = Conversion::new("id".to_string(), "Book".to_string());
-		let epub = ChannelEvent::Status { format: OutputFormat::Epub, stage: Stage::Convert, progress: 0.5 };
+		let epub = ChannelEvent::Status {
+			format: OutputFormat::Epub,
+			stage: Stage::Convert,
+			progress: 0.5,
+			estimated_time_remaining: None,
+		};
 		assert_eq!(conversion.apply(epub).unwrap(), None);
-		let stream = ChannelEvent::Status { format: OutputFormat::HtmlStream, stage: Stage::Convert, progress: 0.5 };
+		let stream = ChannelEvent::Status {
+			format: OutputFormat::HtmlStream,
+			stage: Stage::Convert,
+			progress: 0.5,
+			estimated_time_remaining: None,
+		};
 		assert_eq!(conversion.apply(stream).unwrap(), Some(Update::Stage { stage: Stage::Convert, progress: 0.5 }));
 		let done = ChannelEvent::ConversionComplete { format: OutputFormat::HtmlStream, output_id: "o".to_string() };
 		assert_eq!(conversion.apply(done).unwrap(), Some(Update::Complete));
