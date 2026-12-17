@@ -39,7 +39,13 @@ fn starts_body(token: &Token) -> bool {
 	}
 }
 
+#[cfg(test)]
 pub(super) fn extract_content_from_tokens(tokens: &[Token]) -> DocumentBuffer {
+	extract_content_and_lead(tokens).0
+}
+
+/// The text, trimmed, and the whitespace trimmed off its start, which a reader counting positions in the untrimmed text needs.
+pub(super) fn extract_content_and_lead(tokens: &[Token]) -> (DocumentBuffer, String) {
 	let mut buffer = DocumentBuffer::new();
 	let mut in_header = true;
 	let mut pending_high_surrogate: Option<u16> = None;
@@ -258,7 +264,8 @@ pub(super) fn extract_content_from_tokens(tokens: &[Token]) -> DocumentBuffer {
 	}
 	let trimmed = buffer.content.trim().to_string();
 	let mut result = DocumentBuffer::with_content(trimmed);
-	let leading_trim = DocLen::of(&buffer.content[..buffer.content.len() - buffer.content.trim_start().len()]);
+	let lead = buffer.content[..buffer.content.len() - buffer.content.trim_start().len()].to_string();
+	let leading_trim = DocLen::of(&lead);
 	for marker in buffer.markers {
 		let adjusted_pos = marker.position.saturating_sub(leading_trim);
 		result.add_marker(
@@ -274,7 +281,7 @@ pub(super) fn extract_content_from_tokens(tokens: &[Token]) -> DocumentBuffer {
 	if has_pages && !has_start_page {
 		result.add_marker(Marker::new(MarkerType::PageBreak, DocPos::ZERO));
 	}
-	result
+	(result, lead)
 }
 
 #[cfg(test)]

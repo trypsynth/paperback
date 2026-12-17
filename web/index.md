@@ -90,6 +90,7 @@ Paperback opens more than twenty formats, including EPUB, PDF (even scanned ones
 <li>EPUB</li>
 <li>FB2</li>
 <li>HTML</li>
+<li>Kurzweil 1000 books (.kes)</li>
 <li>Manual pages (man and mdoc)</li>
 <li>Markdown</li>
 <li>Microsoft Word (.docx, .doc, and Word 6 and 95)</li>
