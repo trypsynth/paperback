@@ -28,7 +28,7 @@ paperback-formats = { workspace = true }
 patois = { workspace = true, features = ["wx"] }
 rodio = { version = "0.22.2", default-features = false, features = ["playback", "tracing", "flac", "mp3", "mp4", "vorbis", "wav", "symphonia-adpcm", "symphonia-aiff", "symphonia-alac", "symphonia-mp2"] }
 rodio-wsola = "0.2.0"
-rubato = "5.1.0"
+rubato = "5.1.1"
 serde_json = { workspace = true }
 ship-shape = "0.6.1"
 tempfile = { workspace = true }
@@ -77,7 +77,7 @@ rstest = { workspace = true }
 objc2-foundation = { version = "0.3.2", default-features = false, features = ["NSDate", "NSRunLoop"] }
 
 [target.'cfg(windows)'.dev-dependencies]
-uiautomation = "0.25.3"
+uiautomation = "0.26.0"
 windows-core = { workspace = true }
 
 [lints]
