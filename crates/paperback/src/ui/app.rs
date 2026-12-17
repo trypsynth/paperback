@@ -16,6 +16,8 @@ use paperback_core::config::ConfigManager;
 use wxdragon::{app, prelude::*};
 
 use super::MainWindow;
+#[cfg(target_os = "windows")]
+use super::link_format;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 use crate::ipc::commands_from_message;
 #[cfg(target_os = "linux")]
@@ -42,6 +44,9 @@ impl PaperbackApp {
 		migrate_if_needed();
 		let mut config = ConfigManager::new();
 		let _ = config.initialize(config_toml_path());
+		// Before the main window, which restores the documents left open.
+		#[cfg(target_os = "windows")]
+		link_format::set_link_marking(!config.get_app_bool("remove_links", false));
 		{
 			let mut translations = TranslationManager::instance().lock().unwrap();
 			translations.initialize();

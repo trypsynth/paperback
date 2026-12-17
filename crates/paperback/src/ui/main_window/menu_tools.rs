@@ -9,6 +9,8 @@ use wxdragon::prelude::*;
 use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::{HotkeyHandle, re_register_hotkey};
+#[cfg(target_os = "windows")]
+use crate::ui::link_format;
 use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
 
 pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
@@ -142,6 +144,9 @@ fn apply_settings(
 	let cfg = config.lock().unwrap();
 	options.save(&cfg, book);
 	logkeeper::set_level(options.advanced.log_level);
+	// Before the documents are read again below, which marks their links or not.
+	#[cfg(target_os = "windows")]
+	link_format::set_link_marking(!options.documents.remove_links);
 	cfg.flush();
 	tracing::info!("settings saved");
 	#[cfg(any(target_os = "windows", target_os = "linux"))]
