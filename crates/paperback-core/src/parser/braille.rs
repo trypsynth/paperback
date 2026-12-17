@@ -4,6 +4,7 @@
 mod bes;
 mod bopf;
 mod document;
+mod english;
 mod tables;
 
 use std::{fs, path::Path};
@@ -42,12 +43,15 @@ impl Parser for BrfParser {
 		let bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BRF file '{}'", context.file_path))?;
 		// One volume of a BARD book, opened on its own, is read with the table its book's package names.
-		let table = bopf::table_beside(Path::new(&context.file_path)).unwrap_or(context.braille_table);
+		let named = bopf::table_beside(Path::new(&context.file_path));
+		let chosen = named.unwrap_or(context.braille_table);
+		let (translator, braille_ascii) = tables::back_translator(chosen)?;
+		let pages = likeliest_pages(&bytes, &braille_ascii, &translator, chosen);
+		let table = if named.is_some() { chosen } else { english::table_for(&pages, chosen) };
+		let translator = if table == chosen { translator } else { tables::back_translator(table)?.0 };
 		let context = &ParserContext { braille_table: table, ..context.clone() };
-		let (translator, braille_ascii) = tables::back_translator(table)?;
-		let pages = likeliest_pages(&bytes, &braille_ascii, &translator, table);
 		let buffer = back_translate(&pages, &translator, context);
-		tracing::debug!(path = %context.file_path, pages = pages.len(), "parsed BRF file");
+		tracing::debug!(path = %context.file_path, table = context.braille_table, pages = pages.len(), "parsed BRF file");
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.set_buffer(buffer);
 		Ok(document)
@@ -79,9 +83,11 @@ impl Parser for PefParser {
 		};
 		let volumes: Vec<Vec<Page>> = pef.volumes.iter().map(|volume| volume.pages().cloned().collect()).collect();
 		let pages: Vec<Page> = volumes.iter().flatten().cloned().collect();
-		let (translator, _) = tables::back_translator(context.braille_table)?;
+		let table = english::table_for(&pages, context.braille_table);
+		let context = &ParserContext { braille_table: table, ..context.clone() };
+		let (translator, _) = tables::back_translator(table)?;
 		let buffer = back_translate(&pages, &translator, context);
-		tracing::debug!(path = %context.file_path, volumes = volumes.len(), pages = pages.len(), "parsed PEF file");
+		tracing::debug!(path = %context.file_path, table = context.braille_table, volumes = volumes.len(), pages = pages.len(), "parsed PEF file");
 		let toc = if volumes.len() > 1 { volume_toc(&volumes, &buffer) } else { Vec::new() };
 		let title = pef.dublin_core("title").map_or_else(|| extract_title_from_path(&context.file_path), str::to_owned);
 		let mut document =
