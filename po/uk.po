@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-15 18:53-0700\n"
-"PO-Revision-Date: 2026-12-14 10:09+0200\n"
+"PO-Revision-Date: 2026-12-17 00:52+0200\n"
 "Last-Translator: Ivan Shtefuriak <ip0877@gmail.com>\n"
 "Language-Team: \n"
 "Language: uk\n"
@@ -222,7 +222,6 @@ msgid "Document feeder, both sides"
 msgstr "Автоподавач документів, двостороннє сканування"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
-#, fuzzy
 msgid "Camera"
 msgstr "Камера"
 
@@ -1669,7 +1668,6 @@ msgstr "Висота &Тону:"
 msgid "Pause after each para&graph (milliseconds):"
 msgstr "&Пауза після кожного параграфа (в мілісекундах):"
 
-#, fuzzy
 msgid "Use this voice, rate and pitch for this &book only"
 msgstr "Використовувати цей голос, швидкість і висоту тону лише для цієї &книги"
 
@@ -2039,7 +2037,7 @@ msgstr "&Заміна:"
 
 #. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
 msgid "&Applies to:"
-msgstr "&Застосувати до:"
+msgstr "&Застосовувати до:"
 
 #. TRANSLATORS: Speech dictionary rule scope: the rule matches words
 msgid "Words"
@@ -6134,15 +6132,13 @@ msgstr "Макет сторінки"
 
 #. TRANSLATORS: Label for the picker choosing how the pages of PDF and XPS documents are put in reading order and paragraphs, for every document not given a page layout of its own in the More options menu
 #: kt swift
-#, fuzzy
 msgid "Page layout of PDF and XPS documents"
-msgstr "Макет сторінок документів PDF і XPS"
+msgstr "Макет сторінки документів PDF і XPS"
 
 #. TRANSLATORS: Label of the choice between a rule matching words and one matching across a whole paragraph
 #: kt
-#, fuzzy
 msgid "Applies to"
-msgstr "Застосовується до"
+msgstr "Застосовувати до"
 
 #. TRANSLATORS: Footer under the Speech Dictionary row in Settings, explaining what its rules do
 #: kt
@@ -6195,81 +6191,68 @@ msgstr "Скористайтеся кнопкою «Додати правило�
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
 #: swift
-#, fuzzy
 msgid "Navigate"
 msgstr "Навігація"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
 #: swift
-#, fuzzy
 msgid "This Book"
 msgstr "Ця книга"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
 #: swift
-#, fuzzy
 msgid "Read or listen to any book"
 msgstr "Читайте або слухайте будь-яку книгу"
 
 #. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
 #: swift
-#, fuzzy
 msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any app that shares them."
 msgstr "Відкривайте EPUB, PDF, Word та багато інших форматів із Файлів, iCloud Drive або будь-якого застосунку, що ними діляться."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
 #: swift
-#, fuzzy
 msgid "Open a Book"
 msgstr "Відкрити книгу"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
 #: swift
-#, fuzzy
 msgid "Try a Sample Book"
-msgstr "Спробувати пробну книгу"
+msgstr "Спробувати зразок книги"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
 #: swift
-#, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Відкриває «Пригоди Аліси в Країні чудес» з ілюстраціями."
 
 #. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
 #: swift
-#, fuzzy
 msgid "Reading mode"
 msgstr "Режим читання"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
 #: swift
-#, fuzzy
 msgid "Listen"
 msgstr "Слухати"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
 #: swift
-#, fuzzy
 msgid "Read"
 msgstr "Читати"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
 #: swift
-#, fuzzy
 msgid "Serif"
 msgstr "Із засічками"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
 #: swift
-#, fuzzy
 msgid "Paper Page"
 msgstr "Паперова сторінка"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
 #: swift
-#, fuzzy
 msgid "Book progress"
-msgstr "Прогрес книги"
+msgstr "Позиція у книзі"
 
 #~ msgid "No document open"
 #~ msgstr "Немає відкритого документа"
