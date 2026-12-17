@@ -13,7 +13,7 @@ use wxdragon::{
 use super::{
 	bookmark_sounds::MoveUnit,
 	document_manager::{DocumentManager, tab_index_for_key},
-	menu, menu_ids,
+	menu, menu_ids, readability,
 	reader_ctrl::ReaderCtrl,
 };
 #[cfg(any(target_os = "windows", target_os = "macos"))]
@@ -42,6 +42,14 @@ pub(super) fn build_text_ctrl(
 		| TextCtrlStyle::Rich2
 		| if word_wrap { TextCtrlStyle::WordWrap } else { TextCtrlStyle::DontWrap };
 	let text_ctrl = ReaderCtrl::new(TextCtrl::builder(&panel).with_style(style).build());
+	// With a line length set, the column of text stays in the middle as the window changes width.
+	let widget = text_ctrl.widget();
+	widget.on_size(move |event| {
+		event.skip(true);
+		if readability::line_length_set() {
+			readability::apply_margins(widget);
+		}
+	});
 	let dm_for_enter = Rc::clone(self_rc);
 	let frame_for_char = frame;
 	activation::bind_activation(text_ctrl.widget(), move |enter| {

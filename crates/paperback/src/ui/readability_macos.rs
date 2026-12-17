@@ -44,9 +44,13 @@ fn paragraph_spacing_points(setting: i32) -> f64 {
 }
 
 /// Cocoa's points are the same size as the device-independent pixels the other systems take.
-pub fn apply_margins(text_ctrl: TextCtrl, points: f64) {
+pub fn apply_margins(text_ctrl: TextCtrl, side: f64, top: f64) {
 	if let Some(view) = text_view(text_ctrl) {
-		view.setTextContainerInset(NSSize::new(points, points * 0.75));
+		let inset = NSSize::new(side, top);
+		// Setting it lays the whole text out again, even unchanged.
+		if view.textContainerInset() != inset {
+			view.setTextContainerInset(inset);
+		}
 	}
 }
 

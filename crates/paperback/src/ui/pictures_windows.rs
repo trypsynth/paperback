@@ -4,7 +4,10 @@
 
 use std::{cell::RefCell, collections::HashMap, ffi::c_void};
 
-use paperback_core::ocr::decode_image;
+use paperback_core::{
+	ocr::decode_image,
+	reading::{is_ink_on_transparent, lighten_ink},
+};
 use windows::{
 	Win32::{
 		Foundation::{HWND, LPARAM, LRESULT, POINTL, RECT, WPARAM},
@@ -32,6 +35,7 @@ use wxdragon::prelude::*;
 use super::{
 	paragraph_format::change_text_document,
 	pictures::{Formatting, Placed, caption_point_size},
+	readability::MARGIN_DIP,
 	reader_ctrl::ReaderCtrl,
 };
 use crate::text_window::CtrlPos;
@@ -39,8 +43,6 @@ use crate::text_window::CtrlPos;
 const SUBCLASS_ID: usize = 0x5049_4354;
 /// The left mouse button, in a mouse message's key flags.
 const MK_LBUTTON: usize = 1;
-/// Matches the margin the text keeps from the window's edges.
-const MARGIN_DIP: f64 = 16.0;
 
 struct Bitmap {
 	width: i32,
@@ -155,7 +157,8 @@ fn paint(hwnd: HWND) {
 		let (scale, background) = (entry.scale, entry.background);
 		let hdc = unsafe { GetDC(Some(hwnd)) };
 		unsafe { SetStretchBltMode(hdc, HALFTONE) };
-		let available = (client.right - pixels(2.0 * MARGIN_DIP, scale)).max(1);
+		// The window's width, not a line length's narrower column: a picture shrunk to fit that would still hold its full height above its paragraph.
+		let available = (client.right - pixels(2.0 * f64::from(MARGIN_DIP), scale)).max(1);
 		for picture in &mut entry.pictures {
 			let Ok(index) = isize::try_from(picture.placed.paragraph.get()) else { continue };
 			let mut point = POINTL::default();
@@ -213,10 +216,13 @@ fn paint(hwnd: HWND) {
 }
 
 /// Decoded at about the size it is drawn, with transparency laid over the background, in the rows of 24-bit pixels, padded to four
-/// bytes, that a device-independent bitmap takes.
+/// bytes, that a device-independent bitmap takes. Dark ink on a transparent ground is drawn light on a dark page, where it would vanish.
 fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<Bitmap> {
 	let longest = u32::try_from(width.max(height)).ok()?;
-	let page = decode_image(bytes, longest).ok()?;
+	let mut page = decode_image(bytes, longest).ok()?;
+	if is_dark(background) && is_ink_on_transparent(&page.rgba) {
+		lighten_ink(&mut page.rgba);
+	}
 	let (w, h) = (usize::try_from(page.width).ok()?, usize::try_from(page.height).ok()?);
 	let stride = (w * 3).next_multiple_of(4);
 	let mut bgr = vec![0; stride * h];
@@ -233,6 +239,11 @@ fn decode(bytes: &[u8], width: i32, height: i32, background: [u8; 3]) -> Option<
 		}
 	}
 	Some(Bitmap { width: i32::try_from(w).ok()?, height: i32::try_from(h).ok()?, bgr })
+}
+
+/// Whether a page of this colour is dark, by its luminance.
+fn is_dark([r, g, b]: [u8; 3]) -> bool {
+	u32::from(r) * 299 + u32::from(g) * 587 + u32::from(b) * 114 < 128_000
 }
 
 /// Sets every paragraph's formatting through the Text Object Model with the document frozen, so `RichEdit` lays the book out once

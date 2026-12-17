@@ -8,7 +8,7 @@ use crate::{
 	ui::{
 		pictures,
 		readability::{
-			ParagraphLook, apply_bg_color_to_ctrl, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl,
+			ParagraphLook, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl, apply_margins,
 			apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl, readability_style,
 		},
 		reader_input,
@@ -17,11 +17,13 @@ use crate::{
 };
 
 impl DocumentManager {
-	pub fn apply_bg_color(&self, color: i32) {
+	/// A new line length moves the text into a wider or narrower column, and the pictures with it.
+	pub fn apply_margins(&self) {
 		for tab in &self.tabs {
-			apply_bg_color_to_ctrl(tab.text_ctrl.widget(), color);
+			apply_margins(tab.text_ctrl.widget());
 			tab.text_ctrl.refresh(true, None);
 		}
+		self.redraw_pictures();
 	}
 
 	pub fn apply_text_alignment(&self, alignment: i32) {
