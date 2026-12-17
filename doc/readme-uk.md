@@ -1,3 +1,5 @@
+<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+
 # Paperback — версія 1.3
 
 ## Вступ
