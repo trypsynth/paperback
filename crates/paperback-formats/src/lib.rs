@@ -126,6 +126,14 @@ formats! {
 		mime_types: ["application/x-qread"],
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_PAGES,
 	},
+	/// Books scanned with Kurzweil 1000, which kept each page's recognised text and the book's nested bookmarks in an OLE compound file.
+	/// `application/x-kurzweil-kes` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
+	KES {
+		name: "Kurzweil 1000 books",
+		extensions: ["kes"],
+		mime_types: ["application/x-kurzweil-kes"],
+		flags: SUPPORTS_TOC | SUPPORTS_PAGES,
+	},
 	/// Declared ahead of [`WORD`] so it gets first crack at the `.zip` both claim.
 	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	DAISY {

@@ -111,6 +111,23 @@ fn normalize_wrapped_space_lines_keeps_a_break_that_carries_no_space() {
 	assert_eq!(normalize_wrapped_space_lines(input), input);
 }
 
+/// Kurzweil 1000 wraps a line between a word and the space before the next word's group; the lexer dropped that space as a blank slice of its own, reading "Modelof".
+#[test]
+fn normalize_wrapped_space_lines_keeps_a_space_wrapped_before_a_group() {
+	let input = "Model\r\n {\\*\\kesr 885,784}of Behavior,\r\n {x}Syracuse";
+	assert_eq!(normalize_wrapped_space_lines(input), "Model {\\*\\kesr 885,784}of Behavior, {x}Syracuse");
+	assert_eq!(normalize_wrapped_space_lines("ab\n \\par"), "ab \\par");
+}
+
+#[test]
+fn normalize_wrapped_space_lines_leaves_a_space_after_a_control_word_or_brace() {
+	for input in ["\\fs20\r\n {x}", "\\'e9\r\n\r\n{x}", "}\r\n {x}", "a \r\n {x}"] {
+		assert_eq!(normalize_wrapped_space_lines(input), input);
+	}
+	assert_eq!(normalize_wrapped_space_lines("\\'e9\r\n {x}"), "\\'e9 {x}", "a hex escape is text");
+	assert_eq!(normalize_wrapped_space_lines("\\\\b0\r\n {x}"), "\\\\b0 {x}", "after an escaped backslash it's text");
+}
+
 #[test]
 fn normalize_wrapped_space_lines_keeps_breaks_around_a_brace() {
 	let input = "was\r\n \r\n{wordless";
