@@ -20,7 +20,10 @@ pub mod rtf;
 pub mod rtf_stream;
 
 #[cfg(target_os = "windows")]
-#[expect(unused_imports, reason = "the included module's unit tests compile here without the test harness that would run them")]
+#[expect(
+	unused_imports,
+	reason = "the included module's unit tests compile here without the test harness that would run them"
+)]
 #[path = "../src/ui/readability.rs"]
 pub mod readability;
 
