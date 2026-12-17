@@ -30,7 +30,8 @@ uniffi = ["dep:uniffi"]
 anyhow = { workspace = true }
 base64 = { workspace = true }
 bitflags = { workspace = true }
-cfb = { git = "https://github.com/trypsynth/rust-cfb", branch = "permissive-repairs" }
+# The fork until mdsteele/rust-cfb#142 is released: Kurzweil 1000 books leave the root's mini stream length unrounded, which cfb 0.17 refuses.
+cfb = { git = "https://github.com/trypsynth/rust-cfb", branch = "round-mini-stream-len" }
 chardetng = "1.0.0"
 # Checks each page of a scan cut short by a crash before it is recovered.
 crc32fast = "1.5.6"

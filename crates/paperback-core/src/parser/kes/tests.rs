@@ -351,7 +351,7 @@ fn a_mini_stream_length_kurzweil_left_unrounded_still_opens() {
 	assert!(length >= 64 && length % 64 == 0);
 	bytes[length_at..length_at + 4].copy_from_slice(&(length - 5).to_le_bytes());
 	fs::write(file.path(), &bytes).unwrap();
-	assert!(CompoundFile::open(Cursor::new(bytes)).is_err(), "cfb refuses it as written");
+	assert!(CompoundFile::open_strict(Cursor::new(bytes)).is_err(), "only Strict refuses it");
 	assert_eq!(parse(&file).buffer.content, "Hello");
 }
 

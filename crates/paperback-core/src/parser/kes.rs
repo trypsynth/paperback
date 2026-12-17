@@ -387,33 +387,9 @@ fn lowercase_control_words(rtf: &mut [u8]) {
 	}
 }
 
-/// Kurzweil 1000 writes the root entry's mini stream length as the bytes in use, where the format wants it rounded up to the 64-byte mini sector, as Windows' own reader takes it. The `cfb` crate refuses such a file, so the length is rounded up; a sector is a whole number of mini sectors, so no read passes what the file allocated.
-fn round_up_mini_stream_length(bytes: &mut [u8]) -> Option<()> {
-	let u32_at = |bytes: &[u8], at: usize| Some(u32::from_le_bytes(bytes.get(at..at + 4)?.try_into().ok()?));
-	let sector_shift = u16::from_le_bytes(bytes.get(0x1E..0x20)?.try_into().ok()?);
-	if !matches!(sector_shift, 9 | 12) {
-		return None;
-	}
-	let sector_len = 1usize << sector_shift;
-	let first_directory_sector = usize::try_from(u32_at(bytes, 0x30)?).ok()?;
-	// The header fills sector -1, and the root is the first directory entry; its length is at 0x78, of which version 3 files use the low 32 bits.
-	let length_at = first_directory_sector.checked_add(1)?.checked_mul(sector_len)?.checked_add(0x78)?;
-	let length = u32_at(bytes, length_at)?;
-	let rounded = length.checked_next_multiple_of(64)?;
-	bytes.get_mut(length_at..length_at + 4)?.copy_from_slice(&rounded.to_le_bytes());
-	Some(())
-}
-
 fn open_book(path: &str) -> Result<CompoundFile<Cursor<Vec<u8>>>> {
-	let mut bytes = fs::read(path).with_context(|| format!("Failed to open KES file '{path}'"))?;
-	match CompoundFile::open(Cursor::new(bytes.clone())) {
-		Ok(compound) => Ok(compound),
-		Err(error) => {
-			tracing::debug!(path, error = %error, "kes compound file refused, retrying with its mini stream length rounded up");
-			round_up_mini_stream_length(&mut bytes).ok_or(error).and_then(|()| CompoundFile::open(Cursor::new(bytes)))
-		}
-	}
-	.with_context(|| format!("Not a Kurzweil 1000 book: '{path}'"))
+	let bytes = fs::read(path).with_context(|| format!("Failed to open KES file '{path}'"))?;
+	CompoundFile::open(Cursor::new(bytes)).with_context(|| format!("Not a Kurzweil 1000 book: '{path}'"))
 }
 
 /// The book's pages in reading order, as page ids and storage names. Each section lists its pages' ids, in the order they are read, which is not their order by id once pages are moved or inserted after scanning; a page no section lists goes after the rest, so no text is lost.
