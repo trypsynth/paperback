@@ -142,6 +142,7 @@ fn convert(error: &PagescanError, cancelled: bool) -> ScanError {
 		PagescanErrorKind::SaneMissing => ErrorKind::SaneMissing,
 		PagescanErrorKind::Cancelled => ErrorKind::Cancelled,
 		_ if cancelled => ErrorKind::Cancelled,
+		PagescanErrorKind::NotFound => ErrorKind::NotFound,
 		// An empty or jammed feeder, among others, is told in pagescan's own message.
 		_ => ErrorKind::Other,
 	};
@@ -209,6 +210,9 @@ mod tests {
 		assert_eq!(convert(&after_stop, false).kind, ErrorKind::Other);
 		let jammed = PagescanError::new("Paper jam.").with_kind(PagescanErrorKind::FeederJam);
 		assert_eq!(convert(&jammed, false).kind, ErrorKind::Other);
+		let moved = PagescanError::new("The scanner was not found.").with_kind(PagescanErrorKind::NotFound);
+		assert_eq!(convert(&moved, false).kind, ErrorKind::NotFound);
+		assert_eq!(convert(&moved, true).kind, ErrorKind::Cancelled);
 	}
 }
 

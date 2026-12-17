@@ -18,6 +18,7 @@ fn main() -> ExitCode {
 		Some("gen-pot") => pot::gen_pot(),
 		Some("translate") => translate::translate(),
 		Some("site-docs") => docs::site_docs(),
+		Some("site-formats") => docs::site_formats(),
 		_ => {
 			print_help();
 			Ok(())
@@ -37,6 +38,7 @@ pub(crate) fn print_help() {
 	println!("	release       Build release binaries and package them");
 	println!("	gen-pot       Regenerate po/paperback.pot from all translatable crates");
 	println!("	site-docs     Build the manual for paperback.dev into web/_site, or the directory given");
+	println!("	site-formats  Write the home page's list of formats from the manual's, before cobalt builds the site");
 	println!("	android       Generate Kotlin bindings and build native Android libraries");
 	println!("	  --release          Build APK using gradlew assembleRelease");
 	println!("	  --debug            Build APK using gradlew assembleDebug");

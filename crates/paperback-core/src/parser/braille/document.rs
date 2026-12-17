@@ -1,10 +1,11 @@
 //! A whole parsed document back-translated from braille to print, such as an eBraille book read by the EPUB parser. Each line is translated on its own, and everything that points into the text, markers, the table of contents and anchors, is moved to where its braille's print now begins.
 use std::mem;
 
+use braille_kit::cell::{BLANK, is_cell};
 use louis::Translator;
 use rayon::prelude::*;
 
-use super::{BLANK, is_cell, translate_paragraph};
+use super::translate_paragraph;
 use crate::{
 	document::{DocPos, Document, DocumentBuffer, MarkerType, TocItem},
 	util::html,
