@@ -6,11 +6,11 @@ mod bopf;
 mod document;
 mod tables;
 
-use std::{fs, path::Path};
+use std::{fs, ops::Range, path::Path};
 
 use anyhow::{Context, Result};
 use braille_kit::{Page, ascii::BrailleAscii, brf, cell::BLANK, layout::Layout, pef::Pef};
-use louis::{TranslationOptions, Translator};
+use louis::{Emphasis, TranslationOptions, Translator};
 use rayon::prelude::*;
 
 pub(crate) use self::document::{back_translate_document, keep_braille_document};
@@ -23,7 +23,7 @@ pub use self::{
 	},
 };
 use crate::{
-	document::{DocLen, Document, DocumentBuffer, Marker, MarkerType, ParserContext, TocItem},
+	document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, TocItem},
 	parser::{
 		Parser,
 		util::{path::extract_title_from_path, xml::read_xml_to_string},
@@ -57,7 +57,7 @@ impl Parser for BrfParser {
 /// The file's pages, read in the braille ASCII it was most likely written in: the table's own, or another its language is written in, as DAISY Pipeline writes Norwegian with.
 fn likeliest_pages(bytes: &[u8], braille_ascii: &BrailleAscii, translator: &Translator, table: &str) -> Vec<Page> {
 	let reading = brf::read_likeliest(bytes, braille_ascii, &tables::table_language(table), |paragraph| {
-		translate_paragraph(translator, paragraph).0
+		translate_paragraph(translator, paragraph).text
 	});
 	if let Some(national) = reading.national {
 		tracing::debug!(braille_ascii = national.name(), "read in another country's braille ASCII");
@@ -120,22 +120,21 @@ fn back_translate(pages: &[Page], translator: &Translator, context: &ParserConte
 	})
 }
 
-/// The layout's paragraphs, each as `translate` gives it, a paragraph to a line, with a marker where each page begins. `translate` returns the paragraph's text and, for each of its cells, where that cell's text begins.
-fn print_buffer(layout: &Layout, translate: impl Fn(&str) -> (String, Vec<usize>) + Sync) -> DocumentBuffer {
-	let translated: Vec<(String, Vec<usize>)> =
-		layout.paragraphs.par_iter().map(|paragraph| translate(paragraph)).collect();
+/// The layout's paragraphs, each as `translate` gives it, a paragraph to a line, with a marker where each page begins and over what the braille emphasizes.
+fn print_buffer(layout: &Layout, translate: impl Fn(&str) -> Print + Sync) -> DocumentBuffer {
+	let translated: Vec<Print> = layout.paragraphs.par_iter().map(|paragraph| translate(paragraph)).collect();
 	let mut buffer = DocumentBuffer::new();
 	let mut paragraph_starts = Vec::with_capacity(translated.len());
-	for (text, _) in &translated {
+	for print in &translated {
 		paragraph_starts.push(buffer.end());
-		buffer.append(text);
+		buffer.append(&print.text);
 		buffer.append("\n");
 	}
 	for (index, start) in layout.page_starts.iter().enumerate() {
 		let position = match *start {
 			Some((paragraph, cell)) => {
-				let (text, positions) = &translated[paragraph];
-				let offset = positions.get(cell).copied().unwrap_or_else(|| text.chars().count());
+				let print = &translated[paragraph];
+				let offset = print.positions.get(cell).copied().unwrap_or_else(|| print.text.chars().count());
 				paragraph_starts[paragraph] + DocLen::from_raw(offset)
 			}
 			None => buffer.end(),
@@ -144,20 +143,66 @@ fn print_buffer(layout: &Layout, translate: impl Fn(&str) -> (String, Vec<usize>
 	}
 	for &heading in &layout.headings {
 		let marker = Marker::new(MarkerType::Heading1, paragraph_starts[heading]);
-		buffer.add_marker(marker.with_level(1).with_text(translated[heading].0.clone()));
+		buffer.add_marker(marker.with_level(1).with_text(translated[heading].text.clone()));
+	}
+	for (print, &start) in translated.iter().zip(&paragraph_starts) {
+		for marker in print.emphasis_markers(start) {
+			buffer.add_marker(marker);
+		}
 	}
 	buffer
 }
 
-/// The paragraph as its cells, with each blank cell a space so the text wraps and moves by word as print does; a braille display shows a space as a blank cell.
-fn as_braille(paragraph: &str) -> (String, Vec<usize>) {
-	let text: String = paragraph.chars().map(|cell| if cell == BLANK { ' ' } else { cell }).collect();
-	let positions = (0..text.chars().count()).collect();
-	(text, positions)
+/// A stretch of braille as print.
+#[derive(Debug, Default)]
+pub(crate) struct Print {
+	/// The print.
+	text: String,
+	/// For each cell of the braille, where its print begins in `text`.
+	positions: Vec<usize>,
+	/// The characters of `text` the braille's indicators make bold, italic, or underlined, as `Bold`, `Italic`, and `Underline` markers mark them.
+	emphasis: Vec<(MarkerType, Range<usize>)>,
 }
 
-/// The paragraph's print, and for each of its cells where that cell's print begins.
-fn translate_paragraph(translator: &Translator, paragraph: &str) -> (String, Vec<usize>) {
+impl Print {
+	/// A marker over each stretch of emphasis, for the print placed at `start` in a document.
+	fn emphasis_markers(&self, start: DocPos) -> impl Iterator<Item = Marker> + '_ {
+		self.emphasis.iter().map(move |(kind, range)| {
+			Marker::new(*kind, start + DocLen::from_raw(range.start)).with_length(DocLen::from_raw(range.len()))
+		})
+	}
+}
+
+/// The paragraph as its cells, with each blank cell a space so the text wraps and moves by word as print does; a braille display shows a space as a blank cell. The emphasis indicators stay in the braille, so nothing is marked.
+fn as_braille(paragraph: &str) -> Print {
+	let text: String = paragraph.chars().map(|cell| if cell == BLANK { ' ' } else { cell }).collect();
+	let positions = (0..text.chars().count()).collect();
+	Print { text, positions, emphasis: Vec::new() }
+}
+
+/// The paragraph's print, where each of its cells' print begins, and what its braille emphasizes.
+fn translate_paragraph(translator: &Translator, paragraph: &str) -> Print {
 	let result = translator.translate_with_options(paragraph, &TranslationOptions::default());
-	(result.output().to_owned(), result.output_positions().to_vec())
+	Print {
+		text: result.output().to_owned(),
+		positions: result.output_positions().to_vec(),
+		emphasis: result.emphasis().map(emphasis).unwrap_or_default(),
+	}
+}
+
+/// The stretches of print a back-translation emphasizes that Paperback can show. Tables name their emphasis classes, and nearly all of them call these three `bold`, `italic`, and `underline`. The rest, such as UEB's script and transcriber-defined typeforms, have no print equivalent, so they are left out.
+fn emphasis(emphasis: &Emphasis) -> Vec<(MarkerType, Range<usize>)> {
+	emphasis
+		.spans()
+		.iter()
+		.filter_map(|span| {
+			let kind = match span.class() {
+				"bold" => MarkerType::Bold,
+				"italic" => MarkerType::Italic,
+				"underline" => MarkerType::Underline,
+				_ => return None,
+			};
+			Some((kind, span.range()))
+		})
+		.collect()
 }
