@@ -17,7 +17,7 @@ use super::{
 };
 use crate::ui::navigation::{announce, announce_for_command};
 
-fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
+pub(crate) fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
 	if !tab.session.handle().document().audio_only {
 		return None;
 	}
@@ -26,7 +26,7 @@ fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
 }
 
 /// Must come after moving the caret, which seeks the audio to the start of the chapter.
-fn seek_to_audio_bookmark(tab: &mut DocumentTab, audio_ms: u64) {
+pub(crate) fn seek_to_audio_bookmark(tab: &mut DocumentTab, audio_ms: u64) {
 	if let Some(player) = tab.audio_player.as_mut() {
 		player.seek_to_ms(audio_ms);
 	}
