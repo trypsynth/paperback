@@ -80,14 +80,13 @@ pub fn android() -> Result<(), Box<dyn Error>> {
 	println!("Android native build complete.");
 	let po_dir = project_root().join("po");
 	let assets_dir = project_root().join("android/app/src/main/assets");
-	if po_dir.is_dir()
-		&& let Err(e) = patois_build::gen_android_strings(&po_dir, &assets_dir)
-	{
-		println!("Warning: could not generate Android translations: {e}");
+	// An error here, not a warning, or CI would pass a build shipping without its translations or Help.
+	if po_dir.is_dir() {
+		patois_build::gen_android_strings(&po_dir, &assets_dir)
+			.map_err(|e| format!("could not generate Android translations: {e}"))?;
 	}
-	if let Err(e) = docs::write_app_readmes(&assets_dir.join("readmes")) {
-		println!("Warning: could not generate the Help documents: {e}");
-	}
+	docs::write_app_readmes(&assets_dir.join("readmes"))
+		.map_err(|e| format!("could not generate the Help documents: {e}"))?;
 	if gradle_tasks.is_empty() && !build_aab {
 		println!("Open android/ in Android Studio to build the APK.");
 	} else {

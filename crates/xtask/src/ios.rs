@@ -173,9 +173,9 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 	let po_dir = root.join("po");
 	let ios_dir = root.join("ios/Paperback");
 	if po_dir.is_dir() {
-		if let Err(e) = patois_build::gen_ios_strings(&po_dir, &ios_dir) {
-			println!("Warning: could not generate Localizable.strings: {e}");
-		}
+		// An error here, not a warning, or CI would pass a build shipping without its translations.
+		patois_build::gen_ios_strings(&po_dir, &ios_dir)
+			.map_err(|e| format!("could not generate Localizable.strings: {e}"))?;
 		// iOS only matches a device's language to BCP-47 folder names, not po stems; keep in sync with knownRegions in project.pbxproj and the Localizable.strings variant group.
 		for (from, to) in [("pt_br", "pt-BR"), ("zh_CN", "zh-Hans")] {
 			let from_dir = ios_dir.join(format!("{from}.lproj"));
