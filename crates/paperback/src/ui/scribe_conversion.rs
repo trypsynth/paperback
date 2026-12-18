@@ -202,8 +202,11 @@ async fn start(
 	};
 	let output = copy.path().to_path_buf();
 	let at = replacing.and_then(|original| dm.lock().unwrap().find_tab_by_path(&original));
-	if let Some(index) = at {
-		dm.lock().unwrap().close_document(index, true);
+	// Closing a scan asks whether to keep it, and Cancel leaves the original open, where opening the conversion too would give the two tabs this was meant to avoid.
+	if let Some(index) = at
+		&& !dm.lock().unwrap().close_document(index, true)
+	{
+		return;
 	}
 	if !dm.lock().unwrap().open_untracked_copy(&dm, copy, &tab_title, at) {
 		return;
