@@ -41,32 +41,32 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 	let range_end = range.end.clamp(range_start, doc_end);
 	let is_partial = range_start > DocPos::ZERO || range_end < doc_end;
 	let content = document.buffer.slice(document.buffer.byte_at(range_start)..document.buffer.byte_at(range_end));
-	let section_break_positions: Vec<DocPos> =
-		document.buffer.markers.iter().filter(|m| m.mtype == MarkerType::SectionBreak).map(|m| m.position).collect();
+	// Each break carries its own file's path; pairing breaks with spine items by index went wrong after a spine item that couldn't be read, which leaves no break.
+	let sections: Vec<(DocPos, &str)> = if document.spine_items.is_empty() {
+		Vec::new()
+	} else {
+		document
+			.buffer
+			.markers
+			.iter()
+			.filter(|m| m.mtype == MarkerType::SectionBreak && !m.reference.is_empty())
+			.map(|m| (m.position, m.reference.as_str()))
+			.collect()
+	};
 	let newline_positions = document.buffer.newline_positions();
 	// The range end is a line boundary of the rendered slice even when it is not one of the document.
 	let newline_from = |start: DocPos| -> DocPos {
 		let idx = newline_positions.partition_point(|&p| p < start);
 		newline_positions.get(idx).copied().filter(|&p| p < range_end).unwrap_or(range_end)
 	};
-	let path_to_bounds: HashMap<&str, (DocPos, DocPos)> = document
-		.spine_items
+	let path_to_bounds: HashMap<&str, (DocPos, DocPos)> = sections
 		.iter()
 		.enumerate()
-		.filter_map(|(i, manifest_id)| {
-			let path = document.manifest_items.get(manifest_id)?;
-			let start = section_break_positions.get(i).copied().unwrap_or_default();
-			let end = section_break_positions.get(i + 1).copied().unwrap_or(doc_end);
-			Some((path.as_str(), (start, end)))
-		})
+		.map(|(i, &(start, path))| (path, (start, sections.get(i + 1).map_or(doc_end, |&(next, _)| next))))
 		.collect();
 	let section_path_at = |pos: DocPos| -> Option<&str> {
-		let count = section_break_positions.partition_point(|&bp| bp <= pos);
-		if count == 0 {
-			return None;
-		}
-		let manifest_id = document.spine_items.get(count - 1)?;
-		document.manifest_items.get(manifest_id).map(String::as_str)
+		let count = sections.partition_point(|&(start, _)| start <= pos);
+		sections.get(count.checked_sub(1)?).map(|&(_, path)| path)
 	};
 	let mut html = format!(
 		"<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>{}</title>\n</head>\n<body>\n",
