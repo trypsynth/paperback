@@ -100,25 +100,31 @@ impl ConfigManager {
 		(saved > DocPos::ZERO && saved <= max_position).then_some(saved)
 	}
 
-	pub fn set_temporary_bookmark(&self, path: &str, position: Option<DocPos>) {
+	pub fn set_temporary_bookmark(&self, path: &str, position: Option<DocPos>, audio_ms: Option<u64>) {
 		if !self.initialized {
 			return;
 		}
 		{
 			let key = self.get_doc_key(path);
 			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).temporary_bookmark = position;
+			let doc = Self::doc_entry_mut(&mut data, key, path);
+			doc.temporary_bookmark = position;
+			doc.temporary_bookmark_audio_ms = position.and(audio_ms);
 		}
 		self.dirty.set(true);
 	}
 
 	#[must_use]
-	pub fn get_temporary_bookmark(&self, path: &str) -> Option<DocPos> {
+	pub fn get_temporary_bookmark(&self, path: &str) -> Option<(DocPos, Option<u64>)> {
 		if !self.initialized {
 			return None;
 		}
 		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.temporary_bookmark)
+		self.data
+			.borrow()
+			.documents
+			.get(&key)
+			.and_then(|d| Some((d.temporary_bookmark?, d.temporary_bookmark_audio_ms)))
 	}
 
 	pub fn set_navigation_history(&self, path: &str, history: &[DocPos], history_index: usize) {
@@ -374,11 +380,11 @@ mod tests {
 		config.initialized = true;
 		let path = "book.epub";
 		assert_eq!(config.get_temporary_bookmark(path), None);
-		config.set_temporary_bookmark(path, Some(42_000.into()));
-		assert_eq!(config.get_temporary_bookmark(path), Some(42_000.into()));
-		config.set_temporary_bookmark(path, Some(43_000.into()));
-		assert_eq!(config.get_temporary_bookmark(path), Some(43_000.into()));
-		config.set_temporary_bookmark(path, None);
+		config.set_temporary_bookmark(path, Some(42_000.into()), None);
+		assert_eq!(config.get_temporary_bookmark(path), Some((42_000.into(), None)));
+		config.set_temporary_bookmark(path, Some(43_000.into()), Some(90_500));
+		assert_eq!(config.get_temporary_bookmark(path), Some((43_000.into(), Some(90_500))));
+		config.set_temporary_bookmark(path, None, Some(1));
 		assert_eq!(config.get_temporary_bookmark(path), None);
 	}
 

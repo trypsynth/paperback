@@ -18,6 +18,8 @@ pub(super) struct SidecarData {
 	bookmarks: Vec<StoredBookmark>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	temporary_bookmark: Option<DocPos>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	temporary_bookmark_audio_ms: Option<u64>,
 	#[serde(default, skip_serializing_if = "DocumentSpeech::is_empty")]
 	speech: DocumentSpeech,
 }
@@ -45,7 +47,7 @@ impl ConfigManager {
 			self.set_document_format(doc_path, &format);
 		}
 		if let Some(position) = sidecar.temporary_bookmark {
-			self.set_temporary_bookmark(doc_path, Some(position));
+			self.set_temporary_bookmark(doc_path, Some(position), sidecar.temporary_bookmark_audio_ms);
 		}
 		if !sidecar.speech.is_empty() {
 			self.set_document_speech(doc_path, &sidecar.speech);
@@ -70,6 +72,7 @@ impl ConfigManager {
 			format: doc.and_then(|d| if d.format.is_empty() { None } else { Some(d.format.clone()) }),
 			bookmarks: doc.map(|d| d.bookmarks.clone()).unwrap_or_default(),
 			temporary_bookmark: doc.and_then(|d| d.temporary_bookmark),
+			temporary_bookmark_audio_ms: doc.and_then(|d| d.temporary_bookmark_audio_ms),
 			speech: doc.map(|d| d.speech.clone()).unwrap_or_default(),
 		};
 		if let Ok(s) = toml::to_string_pretty(&sidecar) {
