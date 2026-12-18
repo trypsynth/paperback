@@ -166,8 +166,6 @@ impl DocumentManager {
 		let style = readability_style(&cfg);
 		drop(cfg);
 		let tab = &mut self.tabs[index];
-		let (positions, history_index) = tab.session.get_history();
-		let positions = positions.to_vec();
 		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, &style) {
 			Ok(()) => true,
 			Err(err) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) => {
@@ -179,7 +177,6 @@ impl DocumentManager {
 		};
 		let tab = &mut self.tabs[index];
 		if reloaded {
-			tab.session.set_history(&positions, history_index);
 			tracing::info!(path = %path_str, forced, "document reloaded");
 		} else {
 			tab.disk_fingerprint = Some(current);
@@ -275,37 +272,40 @@ pub(super) fn install_session(
 	let current_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 	let pos = current_pos.min(tab.session.handle().document().buffer.end());
 	// Uses the full `id_positions` key, not `nearest_fragment_before`, which strips EPUB's "path#" prefix and so fails the lookup after reparsing.
-	let stable_anchor = {
-		let id_positions = &tab.session.handle().document().id_positions;
-		id_positions
-			.iter()
-			.filter(|&(_, &off)| off <= pos)
-			.max_by_key(|&(_, &off)| off)
-			.map(|(key, &anchor_off)| (key.clone(), pos - anchor_off))
-	};
+	let anchors: Vec<(String, DocPos)> =
+		tab.session.handle().document().id_positions.iter().map(|(key, &offset)| (key.clone(), offset)).collect();
 	let old_len = tab.session.document_len().get().max(1);
-	// Text that only changed after the caret, as a document still arriving does, keeps the reader where they were rather than moving them in proportion.
-	let unmoved = unchanged || {
+	// Text that only changed after a position, as a document still arriving does, keeps it where it was rather than moving it in proportion.
+	let unchanged_chars = if unchanged {
+		usize::MAX
+	} else {
 		let (old, new) =
 			(&tab.session.handle().document().buffer.content, &new_session.handle().document().buffer.content);
-		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count() >= pos.get()
+		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count()
+	};
+	let (history, history_index) = {
+		let (history, index) = tab.session.get_history();
+		(history.to_vec(), index)
 	};
 	tab.session = new_session;
 	// Scaled by length rather than through the whole-number percentage, which in a book of millions of characters is tens of thousands off.
 	let doc_len = tab.session.document_len();
-	let proportional = || DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len);
-	let restored_pos = if unmoved {
-		pos
-	} else if let Some((ref key, within)) = stable_anchor {
-		tab.session
-			.handle()
-			.document()
-			.id_positions
-			.get(key)
-			.map_or_else(proportional, |&new_anchor_off| new_anchor_off + within)
-	} else {
-		proportional()
+	let new_anchors = &tab.session.handle().document().id_positions;
+	// The caret and Back's history go through the same mapping, or Back would land on whatever text now sits at the old offsets.
+	let remap = |pos: DocPos| -> DocPos {
+		if pos.get() <= unchanged_chars {
+			return pos;
+		}
+		anchors
+			.iter()
+			.filter(|&&(_, offset)| offset <= pos)
+			.max_by_key(|&&(_, offset)| offset)
+			.and_then(|(key, offset)| new_anchors.get(key).map(|&new_offset| new_offset + (pos - *offset)))
+			.unwrap_or_else(|| DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len))
 	};
+	let restored_pos = remap(pos);
+	let history: Vec<DocPos> = history.into_iter().map(remap).collect();
+	tab.session.set_history(&history, history_index);
 	// A whole-document load through RTF takes minutes on a book of tens of millions of characters, which is what a reload used to do; load the same window navigation would, around the restored position.
 	let slice = if should_use_whole_document(doc_len) {
 		tab.session.get_window(DocPos::ZERO, doc_len.as_pos())
