@@ -6,7 +6,7 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, ensure_parser_ready_for_path, links::open_links_then, rebuild_menu_bar, update_title_from_manager,
 };
-use crate::ui::scan_session;
+use crate::ui::{once, scan_session};
 
 #[derive(Default)]
 struct RestoreState {
@@ -129,22 +129,14 @@ fn select_restored_tab(doc_manager: &Rc<Mutex<DocumentManager>>, pre_restore_act
 const FOCUS_SETTLE_DELAY_MS: i32 = 250;
 
 fn focus_again_once_settled(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>) {
-	let timer_holder: Rc<RefCell<Option<Timer<Frame>>>> = Rc::new(RefCell::new(None));
-	let holder = Rc::clone(&timer_holder);
 	let doc_manager = Rc::clone(doc_manager);
-	let timer = Timer::new(frame);
-	timer.on_tick(move |_event| {
+	once::after(frame, FOCUS_SETTLE_DELAY_MS, move || {
 		let dm = doc_manager.lock().unwrap();
 		dm.restore_focus();
 		// Focus is usually already on the text, and refocusing tells a screen reader nothing, so the retry announces itself.
 		#[cfg(target_os = "windows")]
 		dm.announce_focus();
-		drop(dm);
-		*holder.borrow_mut() = None;
 	});
-	if timer.start(FOCUS_SETTLE_DELAY_MS, true) {
-		*timer_holder.borrow_mut() = Some(timer);
-	}
 }
 
 #[derive(Debug, Default, PartialEq, Eq)]

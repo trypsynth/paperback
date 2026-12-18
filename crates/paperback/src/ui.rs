@@ -21,6 +21,7 @@ mod main_window;
 mod menu;
 mod menu_ids;
 mod navigation;
+mod once;
 #[cfg(target_os = "windows")]
 mod paragraph_format;
 mod pictures;
