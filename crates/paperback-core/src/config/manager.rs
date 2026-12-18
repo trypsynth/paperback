@@ -1,5 +1,4 @@
 use std::{
-	cell::{Cell, RefCell},
 	ffi::OsString,
 	fs, io,
 	path::{Path, PathBuf},
@@ -29,12 +28,12 @@ pub use document_list::{
 };
 
 pub struct ConfigManager {
-	data: RefCell<ConfigData>,
+	data: ConfigData,
 	config_path: PathBuf,
-	dirty: Cell<bool>,
+	dirty: bool,
 	initialized: bool,
 	// Parsed once per change, as every keystroke looks a chord up here.
-	shortcut_chords: RefCell<Vec<(ActionId, KeyChord)>>,
+	shortcut_chords: Vec<(ActionId, KeyChord)>,
 }
 
 impl Default for ConfigManager {
@@ -47,11 +46,11 @@ impl ConfigManager {
 	#[must_use]
 	pub fn new() -> Self {
 		Self {
-			data: RefCell::new(ConfigData::default()),
+			data: ConfigData::default(),
 			config_path: PathBuf::new(),
-			dirty: Cell::new(false),
+			dirty: false,
 			initialized: false,
-			shortcut_chords: RefCell::new(super::ShortcutsConfig::default().chords()),
+			shortcut_chords: super::ShortcutsConfig::default().chords(),
 		}
 	}
 
@@ -81,67 +80,63 @@ impl ConfigManager {
 		};
 		self.config_path = config_path;
 		self.initialized = true;
-		*self.shortcut_chords.borrow_mut() = data.app.shortcuts.chords();
-		*self.data.borrow_mut() = data;
+		self.shortcut_chords = data.app.shortcuts.chords();
+		self.data = data;
 		if needs_save {
-			self.dirty.set(true);
+			self.dirty = true;
 			self.flush();
 		}
 		true
 	}
 
-	pub fn associate_uri_with_local_file(&self, uri: &str, local_path: &str) {
-		let digest = compute_document_hash(local_path);
-		let encoded = URL_SAFE_NO_PAD.encode(digest);
-		let new_key = format!("doc_{encoded}");
-		let mut data = self.data.borrow_mut();
-		data.path_hashes.insert(uri.to_string(), new_key);
-		self.dirty.set(true);
+	pub fn associate_uri_with_local_file(&mut self, uri: &str, local_path: &str) {
+		self.data.path_hashes.insert(uri.to_string(), content_key(local_path));
+		self.dirty = true;
 	}
 
-	pub fn get_doc_key(&self, path: &str) -> String {
-		{
-			let data = self.data.borrow();
-			if let Some(hash) = data.path_hashes.get(path) {
-				return hash.clone();
-			}
+	pub fn get_doc_key(&mut self, path: &str) -> String {
+		if let Some(key) = self.data.path_hashes.get(path) {
+			return key.clone();
 		}
-		let digest = compute_document_hash(path);
-		let encoded = URL_SAFE_NO_PAD.encode(digest);
-		let new_key = format!("doc_{encoded}");
-		let mut data = self.data.borrow_mut();
-		if !data.documents.contains_key(&new_key) {
-			let mut old_hasher = Sha1::new();
-			old_hasher.update(path.as_bytes());
-			let old_encoded = URL_SAFE_NO_PAD.encode(old_hasher.finalize());
-			let old_key = format!("doc_{old_encoded}");
-			if let Some(doc) = data.documents.remove(&old_key) {
-				data.documents.insert(new_key.clone(), doc);
-			}
+		let new_key = content_key(path);
+		let data = &mut self.data;
+		if !data.documents.contains_key(&new_key)
+			&& let Some(doc) = data.documents.remove(&path_key(path))
+		{
+			data.documents.insert(new_key.clone(), doc);
 		}
 		data.path_hashes.insert(path.to_string(), new_key.clone());
-		self.dirty.set(true);
+		self.dirty = true;
 		new_key
 	}
 
-	pub fn flush(&self) {
-		if !self.initialized || !self.dirty.get() || self.config_path.as_os_str().is_empty() {
+	// Reading doesn't remember the key or move a document off its old key, so a getter can take &self; get_doc_key does both on the next write.
+	fn doc(&self, path: &str) -> Option<&DocumentConfig> {
+		let documents = &self.data.documents;
+		match self.data.path_hashes.get(path) {
+			Some(key) => documents.get(key),
+			None => documents.get(&content_key(path)).or_else(|| documents.get(&path_key(path))),
+		}
+	}
+
+	pub fn flush(&mut self) {
+		if !self.initialized || !self.dirty || self.config_path.as_os_str().is_empty() {
 			return;
 		}
-		let data = self.data.borrow();
-		let Ok(s) = toml::to_string_pretty(&*data) else {
+		let Ok(s) = toml::to_string_pretty(&self.data) else {
 			return;
 		};
 		// A crash mid-write would otherwise leave a truncated file, which the next launch can't parse.
 		let tmp = sibling(&self.config_path, ".tmp");
 		match fs::write(&tmp, s).and_then(|()| fs::rename(&tmp, &self.config_path)) {
-			Ok(()) => self.dirty.set(false),
+			Ok(()) => self.dirty = false,
 			Err(e) => tracing::warn!(error = %e, "could not save config"),
 		}
 	}
 
-	fn doc_entry_mut<'a>(data: &'a mut ConfigData, key: String, path: &str) -> &'a mut DocumentConfig {
-		let entry = data.documents.entry(key).or_default();
+	fn doc_mut(&mut self, path: &str) -> &mut DocumentConfig {
+		let key = self.get_doc_key(path);
+		let entry = self.data.documents.entry(key).or_default();
 		if entry.path.is_empty() {
 			entry.path = path.to_string();
 		}
@@ -156,6 +151,15 @@ impl Drop for ConfigManager {
 		}
 		self.flush();
 	}
+}
+
+fn content_key(path: &str) -> String {
+	format!("doc_{}", URL_SAFE_NO_PAD.encode(compute_document_hash(path)))
+}
+
+// Documents were once keyed by their path alone.
+fn path_key(path: &str) -> String {
+	format!("doc_{}", URL_SAFE_NO_PAD.encode(Sha1::digest(path.as_bytes())))
 }
 
 fn sibling(path: &Path, suffix: &str) -> PathBuf {

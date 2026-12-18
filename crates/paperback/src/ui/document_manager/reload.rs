@@ -79,7 +79,7 @@ impl DocumentManager {
 			return;
 		};
 		let (inputs, style) = {
-			let cfg = self.config.lock().unwrap();
+			let mut cfg = self.config.lock().unwrap();
 			let before = cfg.page_layout_for(&path);
 			cfg.set_document_page_layout(&path, layout);
 			cfg.flush();
@@ -107,7 +107,7 @@ impl DocumentManager {
 		if let (Some(copy), Some(size)) = (&tab.working_copy, tab.disk_fingerprint.map(FileFingerprint::len)) {
 			let link = tab.file_path.to_string_lossy();
 			let name = copy.file_name();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			if config.get_document_download_size(&link) != Some(size)
 				|| config.get_document_download_name(&link).as_deref() != Some(name.as_str())
 			{
@@ -195,7 +195,7 @@ impl DocumentManager {
 		settings: ParseSettings,
 		style: &ReadabilityStyle,
 	) -> bool {
-		if let Ok(cfg) = self.config.try_lock() {
+		if let Ok(mut cfg) = self.config.try_lock() {
 			cfg.set_document_password(path_str, "");
 		}
 		// Dismissing keeps the old content without an error, since the reload wasn't the reader's doing.
@@ -206,7 +206,7 @@ impl DocumentManager {
 		match reparse_tab_in_place(tab, &password, forced_extension, settings, style) {
 			Ok(()) => {
 				if !password.is_empty()
-					&& let Ok(cfg) = self.config.try_lock()
+					&& let Ok(mut cfg) = self.config.try_lock()
 				{
 					cfg.set_document_password(path_str, &password);
 				}

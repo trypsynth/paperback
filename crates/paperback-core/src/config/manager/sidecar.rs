@@ -25,7 +25,7 @@ pub(super) struct SidecarData {
 }
 
 impl ConfigManager {
-	pub fn import_document_settings(&self, path: &str) {
+	pub fn import_document_settings(&mut self, path: &str) {
 		let import_path = Path::new(path).with_extension("paperback");
 		if let Some(import_path_str) = import_path.to_str()
 			&& import_path.exists()
@@ -34,7 +34,7 @@ impl ConfigManager {
 		}
 	}
 
-	pub fn import_settings_from_file(&self, doc_path: &str, import_path: &str) {
+	pub fn import_settings_from_file(&mut self, doc_path: &str, import_path: &str) {
 		if !self.initialized || !Path::new(import_path).exists() {
 			return;
 		}
@@ -53,10 +53,8 @@ impl ConfigManager {
 			self.set_document_speech(doc_path, &sidecar.speech);
 		}
 		if !sidecar.bookmarks.is_empty() {
-			let key = self.get_doc_key(doc_path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, doc_path).bookmarks = sidecar.bookmarks;
-			self.dirty.set(true);
+			self.doc_mut(doc_path).bookmarks = sidecar.bookmarks;
+			self.dirty = true;
 		}
 	}
 
@@ -64,9 +62,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
-		let key = self.get_doc_key(doc_path);
-		let data = self.data.borrow();
-		let doc = data.documents.get(&key);
+		let doc = self.doc(doc_path);
 		let sidecar = SidecarData {
 			last_position: doc.map(|d| d.last_position).filter(|&p| p > DocPos::ZERO),
 			format: doc.and_then(|d| if d.format.is_empty() { None } else { Some(d.format.clone()) }),
@@ -97,10 +93,10 @@ mod tests {
 		let dir = TempDir::new("sidecar-speech");
 		let file = dir.join_str("book.paperback");
 		let speech = DocumentSpeech { voice: Some("voice".into()), rate_percent: Some(40), pitch_percent: Some(70) };
-		let from = config();
+		let mut from = config();
 		from.set_document_speech("book.epub", &speech);
 		from.export_document_settings("book.epub", &file);
-		let to = config();
+		let mut to = config();
 		to.import_settings_from_file("book.epub", &file);
 		assert_eq!(to.get_document_speech("book.epub"), speech);
 	}

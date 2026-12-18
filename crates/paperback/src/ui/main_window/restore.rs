@@ -70,7 +70,7 @@ pub(super) fn schedule_restore_documents(
 			doc_manager.lock().unwrap().open_file_restore(&doc_manager, path)
 		});
 		{
-			let config = config.lock().unwrap();
+			let mut config = config.lock().unwrap();
 			// A link too large to download again stays in the recent documents only.
 			for path in failed.iter().chain(&plan.dropped) {
 				config.remove_opened_document(path);

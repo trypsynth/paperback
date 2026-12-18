@@ -62,7 +62,7 @@ impl DocumentManager {
 		};
 		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let path_str = tab.file_path.to_string_lossy().to_string();
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		config.set_temporary_bookmark(&path_str, Some(position), bookmarks::audio_bookmark_time(tab));
 		config.flush();
 		drop(config);
