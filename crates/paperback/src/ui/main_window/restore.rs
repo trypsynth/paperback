@@ -96,6 +96,13 @@ fn offer_unsaved_scans_soon(frame: Frame, doc_manager: Rc<Mutex<DocumentManager>
 	let holder = Rc::clone(&timer_holder);
 	let timer = Timer::new(&frame);
 	timer.on_tick(move |_event| {
+		// The tick can come inside a modal holding the manager, such as the password prompt for a file given on the command line, where locking it hung the app; it tries again later instead.
+		if doc_manager.try_lock().is_err() || config.try_lock().is_err() {
+			if let Some(timer) = holder.borrow().as_ref() {
+				timer.start(OFFER_DELAY_MS, true);
+			}
+			return;
+		}
 		*holder.borrow_mut() = None;
 		scan_session::offer_unsaved_scans(frame, &doc_manager, &config);
 	});
