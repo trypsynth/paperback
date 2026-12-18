@@ -61,11 +61,18 @@ impl ConfigManager {
 		manager
 	}
 
+	/// False when the file is there but this run won't write it, so its bookmarks and positions survive for the next one.
 	pub fn initialize(&mut self, config_path: PathBuf) -> bool {
 		let parsed = match fs::read_to_string(&config_path) {
 			Ok(s) => Some(toml::from_str::<ConfigData>(&s).map_err(|e| e.to_string())),
 			Err(e) if e.kind() == io::ErrorKind::NotFound => None,
-			Err(e) => Some(Err(e.to_string())),
+			Err(e) if e.kind() == io::ErrorKind::InvalidData => Some(Err(e.to_string())),
+			Err(e) => {
+				// Locked by antivirus or a sync client, say: the file may be fine, so it is neither moved aside nor written over with defaults.
+				tracing::warn!(error = %e, path = %config_path.display(), "config could not be read; running on defaults without saving");
+				self.start_without_saving();
+				return false;
+			}
 		};
 		let (data, needs_save) = match parsed {
 			None => (ConfigData::default(), true),
@@ -74,8 +81,12 @@ impl ConfigManager {
 				// Bookmarks and positions for every book live in this file, so it is kept for recovery rather than written over.
 				let aside = sibling(&config_path, ".bad");
 				tracing::warn!(error = %e, aside = %aside.display(), "config could not be read; starting from defaults");
-				let moved = fs::rename(&config_path, &aside).is_ok();
-				(ConfigData::default(), moved)
+				if let Err(error) = fs::rename(&config_path, &aside) {
+					tracing::warn!(%error, "config could not be moved aside; running on defaults without saving");
+					self.start_without_saving();
+					return false;
+				}
+				(ConfigData::default(), true)
 			}
 		};
 		self.config_path = config_path;
@@ -87,6 +98,14 @@ impl ConfigManager {
 			self.flush();
 		}
 		true
+	}
+
+	/// With no path `flush` has nowhere to write, so settings changed in this run stay in memory.
+	fn start_without_saving(&mut self) {
+		self.config_path = PathBuf::new();
+		self.initialized = true;
+		self.data = ConfigData::default();
+		self.shortcut_chords = self.data.app.shortcuts.chords();
 	}
 
 	pub fn associate_uri_with_local_file(&mut self, uri: &str, local_path: &str) {
@@ -185,6 +204,23 @@ mod tests {
 		config.initialize(path.clone());
 		assert_eq!(fs::read_to_string(sibling(&path, ".bad")).unwrap(), "not = [valid");
 		assert!(toml::from_str::<ConfigData>(&fs::read_to_string(&path).unwrap()).is_ok());
+		assert!(!sibling(&path, ".tmp").exists());
+		drop(config);
+		let _ = fs::remove_dir_all(&dir);
+	}
+
+	#[test]
+	fn an_unreadable_config_is_left_alone_and_never_saved() {
+		let dir = env::temp_dir().join(format!("paperback-config-unreadable-{}", process::id()));
+		let _ = fs::remove_dir_all(&dir);
+		let path = dir.join("paperback.toml");
+		fs::create_dir_all(&path).unwrap();
+		let mut config = ConfigManager::new();
+		assert!(!config.initialize(path.clone()));
+		config.set_app_bool("word_wrap", false);
+		config.flush();
+		assert!(path.is_dir());
+		assert!(!sibling(&path, ".bad").exists());
 		assert!(!sibling(&path, ".tmp").exists());
 		drop(config);
 		let _ = fs::remove_dir_all(&dir);
