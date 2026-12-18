@@ -73,7 +73,9 @@ pub fn plain_text(node: Node) -> String {
 }
 
 fn collect(node: Node, text: &mut String) {
-	for child in node.children() {
+	// A stack, not recursion: elements nest as deep as the file says, and a crafted document overflowed the thread's stack.
+	let mut pending: Vec<Node> = node.children().rev().collect();
+	while let Some(child) = pending.pop() {
 		if child.is_text() {
 			text.push_str(child.text().unwrap_or_default());
 		} else if let Some(spaces) = spacing(child) {
@@ -84,7 +86,7 @@ fn collect(node: Node, text: &mut String) {
 		} else if let Some((placeholder, _)) = picture(child) {
 			text.push_str(&placeholder);
 		} else {
-			collect(child, text);
+			pending.extend(child.children().rev());
 		}
 	}
 }
@@ -118,6 +120,12 @@ mod tests {
 		let xml = format!("<text:p {NAMESPACES}>{body}</text:p>");
 		let document = Document::parse(&xml).unwrap();
 		plain_text(document.root_element())
+	}
+
+	#[test]
+	fn text_nested_past_the_stack_is_still_read() {
+		let depth = 100_000;
+		assert_eq!(text_of(&format!("{}Deep{}", "<text:span>".repeat(depth), "</text:span>".repeat(depth))), "Deep");
 	}
 
 	#[test]
