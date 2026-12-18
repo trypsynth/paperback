@@ -5,7 +5,7 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	FindDialogState, FindView, ensure_query,
+	FindDialogState, FindView, SearchedDocument, ensure_query,
 	results_list::{clear_results_list, populate_results_list, results_selected_index, select_results_row},
 };
 use crate::ui::{document_manager::DocumentManager, navigation, navigation::announce};
@@ -52,6 +52,7 @@ pub(super) fn do_find_all(
 		}
 		let (_, origin) = navigation::doc_selected_range(tab);
 		let rows = tab.session.find_all_lines(&query, options);
+		*state.searched.borrow_mut() = Some(SearchedDocument::of(tab));
 		drop(dm);
 		(rows, origin)
 	};
@@ -123,6 +124,13 @@ pub(super) fn handle_result_go(
 		return;
 	};
 	if !tab.text_ctrl.is_valid() {
+		return;
+	}
+	// The dialog is modeless, so another tab, or a reload, can come between Find All and Go; the reader is sent back to search again.
+	if state.searched.borrow().as_ref() != Some(&SearchedDocument::of(tab)) {
+		drop(dm);
+		state.switch_to_query_view();
+		state.focus_find_text();
 		return;
 	}
 	state.reveal_match(tab, start, end, highlight_found_text);
