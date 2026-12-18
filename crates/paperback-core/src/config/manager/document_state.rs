@@ -2,6 +2,7 @@ use super::ConfigManager;
 use crate::{
 	config::settings::{DocumentSpeech, NavigationHistory, NavigationUnit},
 	document::{DocPos, PageLayout, ReplaceOutcome},
+	parser::braille,
 };
 
 impl ConfigManager {
@@ -244,6 +245,29 @@ impl ConfigManager {
 		self.get_document_page_layout(path).unwrap_or_else(|| self.get_page_layout())
 	}
 
+	/// `None` hands the braille book back to the app's table.
+	pub fn set_document_braille_table(&self, path: &str, table: Option<&str>) {
+		if !self.initialized {
+			return;
+		}
+		{
+			let key = self.get_doc_key(path);
+			let mut data = self.data.borrow_mut();
+			Self::doc_entry_mut(&mut data, key, path).braille_table = table.map(str::to_owned);
+		}
+		self.dirty.set(true);
+	}
+
+	/// The braille book's own table, `None` when it has none or the one it had is gone, as after an update drops it.
+	#[must_use]
+	pub fn get_document_braille_table(&self, path: &str) -> Option<&'static str> {
+		if !self.initialized {
+			return None;
+		}
+		let key = self.get_doc_key(path);
+		self.data.borrow().documents.get(&key).and_then(|d| d.braille_table.as_deref().and_then(braille::table_name))
+	}
+
 	pub fn set_document_password(&self, path: &str, password: &str) {
 		if !self.initialized {
 			return;
@@ -362,6 +386,18 @@ mod tests {
 		let document = DocumentConfig { page_layout: Some(PageLayout::Columns), ..Default::default() };
 		let json = serde_json::to_string(&document).expect("serialize");
 		assert!(json.contains(r#""page_layout":"columns""#), "{json}");
+	}
+
+	#[test]
+	fn a_braille_book_keeps_its_own_table_until_cleared() {
+		let config = ConfigManager::in_memory();
+		config.set_document_braille_table("old.brf", Some("en-us-g2.ctb"));
+		assert_eq!(config.get_document_braille_table("old.brf"), Some("en-us-g2.ctb"));
+		assert_eq!(config.get_document_braille_table("new.brf"), None);
+		config.set_document_braille_table("old.brf", None);
+		assert_eq!(config.get_document_braille_table("old.brf"), None);
+		config.set_document_braille_table("old.brf", Some("no-such-table.ctb"));
+		assert_eq!(config.get_document_braille_table("old.brf"), None);
 	}
 
 	#[test]

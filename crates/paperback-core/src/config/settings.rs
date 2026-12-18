@@ -273,6 +273,9 @@ pub struct DocumentConfig {
 	/// Overrides the app's page layout for this document alone.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub page_layout: Option<PageLayout>,
+	/// Overrides the app's braille table for this braille book alone, and whatever the book says or looks to be in.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub braille_table: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]

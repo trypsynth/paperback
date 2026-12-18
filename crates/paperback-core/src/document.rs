@@ -141,6 +141,8 @@ pub struct ParseSettings {
 	pub markdown_dollar_math: bool,
 	/// The liblouis table Braille Ready Files and PEF books are back-translated with, one of [`crate::parser::braille::braille_tables`].
 	pub braille_table: &'static str,
+	/// The reader chose `braille_table` for this book, so neither the book's own word on its code nor how its braille looks changes it.
+	pub braille_table_fixed: bool,
 	/// Braille books keep their braille, as Unicode braille, for a reader on a braille display, whose screen reader would otherwise translate the print back into braille.
 	pub keep_braille: bool,
 }
@@ -153,6 +155,7 @@ impl Default for ParseSettings {
 			strip_running_text: true,
 			markdown_dollar_math: true,
 			braille_table: braille::DEFAULT_TABLE,
+			braille_table_fixed: false,
 			keep_braille: false,
 		}
 	}
@@ -171,6 +174,7 @@ pub struct ParserContext {
 	pub markdown_dollar_math: bool,
 	/// Still read when `keep_braille` is on, since it says which braille ASCII a BRF is written in.
 	pub braille_table: &'static str,
+	pub braille_table_fixed: bool,
 	pub keep_braille: bool,
 }
 
@@ -186,6 +190,7 @@ impl ParserContext {
 			strip_running_text: true,
 			markdown_dollar_math: true,
 			braille_table: braille::DEFAULT_TABLE,
+			braille_table_fixed: false,
 			keep_braille: false,
 		}
 	}
@@ -226,6 +231,13 @@ impl ParserContext {
 		self
 	}
 
+	/// The table given is the reader's choice for this book, so it is kept whatever the book says or looks to be in.
+	#[must_use]
+	pub const fn with_braille_table_fixed(mut self, fixed: bool) -> Self {
+		self.braille_table_fixed = fixed;
+		self
+	}
+
 	#[must_use]
 	pub const fn with_keep_braille(mut self, keep: bool) -> Self {
 		self.keep_braille = keep;
@@ -239,6 +251,7 @@ impl ParserContext {
 		self.strip_running_text = settings.strip_running_text;
 		self.markdown_dollar_math = settings.markdown_dollar_math;
 		self.braille_table = settings.braille_table;
+		self.braille_table_fixed = settings.braille_table_fixed;
 		self.keep_braille = settings.keep_braille;
 		self
 	}

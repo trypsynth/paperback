@@ -254,3 +254,74 @@ fn finds_the_table_an_ebraille_book_names(
 ) {
 	assert_eq!(table_for_code(BrailleCode { language, system, cells }), table);
 }
+
+/// Made-up EBAE: "to", "by" and "into" joined to the next word and "ble" in "table", each a sign UEB doesn't use.
+const EBAE_LINES: &str = ",HE W5T 6! /ORE 0! ROAD & BACK 96! T[N\n,! TA# IS 6! LEFT 0! DOOR\n";
+
+/// Made-up UEB: its round brackets, which EBAE writes differently.
+const UEB_LINES: &str = ",SEE ! MAP \"<P#E\"> & ! LI/ \"<P#F\">\n";
+
+#[test]
+fn a_book_in_ebae_is_read_as_ebae_with_the_default_ueb_table() {
+	let document = parse(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3));
+	let content = &document.buffer.content;
+	assert!(
+		content.starts_with(
+			"He went to the store by the road and back into the town The table is to the left by the door"
+		),
+		"{content}"
+	);
+}
+
+#[test]
+fn a_book_in_ueb_is_read_as_ueb_when_the_reader_picked_ebae() {
+	let document = parse_with(&BrfParser, "ueb.brf", UEB_LINES.repeat(3), |context| ParserContext {
+		braille_table: "en-us-g2.ctb",
+		..context
+	})
+	.unwrap();
+	assert!(document.buffer.content.starts_with("See the map (p5) and the list (p6)\n"), "{}", document.buffer.content);
+}
+
+#[test]
+fn a_pef_in_ebae_is_read_as_ebae() {
+	let rows = EBAE_LINES.repeat(3).lines().map(|line| ["<row>", &cells(line), "</row>"].concat()).collect::<String>();
+	let pef = format!(
+		r#"<?xml version="1.0" encoding="UTF-8"?><pef version="2008-1" xmlns="http://www.daisy.org/ns/2008/pef"><head><meta xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:format>application/x-pef+xml</dc:format><dc:identifier>x</dc:identifier></meta></head><body><volume cols="40" rows="25" rowgap="0" duplex="false"><section><page>{rows}</page></section></volume></body></pef>"#
+	);
+	let document = parse(&PefParser, "ebae.pef", pef);
+	assert!(document.buffer.content.contains("to the store by the road"), "{}", document.buffer.content);
+}
+
+#[test]
+fn a_reader_who_picked_another_language_keeps_it_for_a_book_in_ebae() {
+	let french = parse_with(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3), |context| ParserContext {
+		braille_table: "fr-bfu-g2.ctb",
+		..context
+	})
+	.unwrap();
+	assert!(!french.buffer.content.contains("to the store"), "{}", french.buffer.content);
+}
+
+#[test]
+fn a_short_note_with_few_signs_of_either_code_keeps_the_reader_s_table() {
+	let pages = vec![vec![cells("6! /ORE \"<P#E\">")]];
+	assert_eq!(english::table_for(&pages, "en-ueb-g2.ctb"), "en-ueb-g2.ctb");
+	assert_eq!(english::table_for(&pages, "en-us-g2.ctb"), "en-us-g2.ctb");
+}
+
+#[test]
+fn a_table_the_reader_fixed_for_the_book_is_kept_even_for_a_book_in_the_other_code() {
+	let fixed = |context: ParserContext| ParserContext { braille_table_fixed: true, ..context };
+	let document = parse_with(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3), fixed).unwrap();
+	assert!(!document.buffer.content.contains("to the store"), "{}", document.buffer.content);
+}
+
+#[test]
+fn only_brf_pef_and_bard_packages_take_a_braille_table_of_their_own() {
+	assert!(reads_with_a_braille_table("book.BRF"));
+	assert!(reads_with_a_braille_table("book.pef"));
+	assert!(reads_with_a_braille_table("13478.bopf"));
+	assert!(!reads_with_a_braille_table("book.ebrl"));
+	assert!(!reads_with_a_braille_table("book.epub"));
+}

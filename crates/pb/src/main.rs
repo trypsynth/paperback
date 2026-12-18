@@ -384,6 +384,7 @@ impl<'a> Converter<'a> {
 			.with_render_tables_inline(true)
 			.with_page_layout(cli.page_layout())
 			.with_braille_table(cli.braille_table.as_deref().map_or(braille::DEFAULT_TABLE, braille::chosen_table))
+			.with_braille_table_fixed(cli.braille_table.is_some())
 			.with_keep_braille(cli.keep_braille);
 		// Stripping repeated page-edge lines can cost real sentences (see `ParserContext::strip_running_text`), hence `--keep-repeated`.
 		context = context.with_strip_running_text(!cli.keep_repeated);
