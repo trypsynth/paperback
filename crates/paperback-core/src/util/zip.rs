@@ -98,10 +98,23 @@ pub fn extract_zip_entry_to_file_with_password<R: Read + Seek>(
 	if let Some(parent) = output_path.parent() {
 		fs::create_dir_all(parent).with_context(|| format!("Failed to create directory '{}'", parent.display()))?;
 	}
-	let mut out_file =
-		File::create(output_path).with_context(|| format!("Failed to create file '{}'", output_path.display()))?;
-	io::copy(&mut entry, &mut out_file).with_context(|| format!("Failed to extract entry '{name}'"))?;
-	Ok(())
+	// Written aside and renamed in, so a failed or cut-off copy never leaves a short file that a cache takes as complete.
+	let mut partial = output_path.as_os_str().to_owned();
+	partial.push(".part");
+	let partial = PathBuf::from(partial);
+	let copied = File::create(&partial)
+		.with_context(|| format!("Failed to create file '{}'", partial.display()))
+		.and_then(|mut out_file| {
+			io::copy(&mut entry, &mut out_file).with_context(|| format!("Failed to extract entry '{name}'"))
+		})
+		.and_then(|_| {
+			fs::rename(&partial, output_path)
+				.with_context(|| format!("Failed to move the extracted file to '{}'", output_path.display()))
+		});
+	if copied.is_err() {
+		let _ = fs::remove_file(&partial);
+	}
+	copied
 }
 
 /// Books are often written against a case-insensitive filesystem, so `01.Mp3` must find the zip's `01.mp3`; a miss comes back unchanged so it is still reported missing.
