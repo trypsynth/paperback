@@ -86,6 +86,7 @@ impl DocumentManager {
 		}
 		if let Some(index) = self.find_tab_by_path(path) {
 			self.notebook.set_selection(index);
+			self.finish_page_change(false);
 			return true;
 		}
 		let import_path = path.with_extension("paperback");
@@ -182,6 +183,7 @@ impl DocumentManager {
 	) -> bool {
 		if let Some(index) = self.find_tab_by_path(path) {
 			self.notebook.set_selection(index);
+			self.finish_page_change(false);
 			return true;
 		}
 		let local_path = reading_path(path, working_copy.as_ref()).to_path_buf();
@@ -295,6 +297,9 @@ impl DocumentManager {
 			}
 		}
 		config.flush();
+		drop(config);
+		// On Windows `insert_page` sends page-changed while this holds the manager, so its handler's `try_lock` misses it and the tab left behind would keep playing.
+		self.finish_page_change(false);
 		true
 	}
 
@@ -416,6 +421,7 @@ impl DocumentManager {
 		if count > 0 {
 			let new_index = index.min(count - 1);
 			self.notebook.set_selection(new_index);
+			self.finish_page_change(false);
 		}
 		true
 	}
