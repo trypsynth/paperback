@@ -179,9 +179,9 @@ pub(super) fn bind_teardown(
 		}
 		let mut dm = dm_for_close.lock().unwrap();
 		{
-			let cfg = config_for_close.lock().unwrap();
+			let mut cfg = config_for_close.lock().unwrap();
 			// Geometry has to be read while the window is still on screen.
-			window_geometry::save(&frame, &cfg);
+			window_geometry::save(&frame, &mut cfg);
 			if let Some(tab) = dm.active_tab() {
 				cfg.set_app_string("active_document", &tab.file_path.to_string_lossy());
 			}

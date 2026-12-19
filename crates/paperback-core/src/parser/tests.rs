@@ -471,6 +471,19 @@ fn the_children_of_a_turned_down_entry_are_still_offered() {
 	assert_eq!(positions, vec![6], "the parent is skipped and the child is kept");
 }
 
+#[test]
+fn an_entry_that_never_resolved_heads_nothing() {
+	let mut buffer = DocumentBuffer::new();
+	buffer.append("Alpha\n");
+	let items = vec![with_children(
+		TocItem::new("Folder".to_string(), String::new(), DocPos::from_raw(usize::MAX)),
+		vec![TocItem::new("Alpha".to_string(), String::new(), DocPos::ZERO)],
+	)];
+	add_heading_markers_where(&mut buffer, &items, 1, &|_| true);
+	let positions: Vec<DocPos> = buffer.markers.iter().map(|m| m.position).collect();
+	assert_eq!(positions, vec![0], "only the entry with a page of its own");
+}
+
 fn with_children(mut item: TocItem, children: Vec<TocItem>) -> TocItem {
 	item.children = children;
 	item

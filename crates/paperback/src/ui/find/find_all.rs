@@ -1,14 +1,14 @@
-use std::{cell::RefCell, rc::Rc, sync::Mutex};
+use std::{rc::Rc, sync::Mutex};
 
 use paperback_core::{config::ConfigManager, reader_core};
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	FindDialogState, FindView, ensure_query,
+	FindDialogState, FindView, SearchedDocument, ensure_query,
 	results_list::{clear_results_list, populate_results_list, results_selected_index, select_results_row},
 };
-use crate::ui::{document_manager::DocumentManager, navigation, navigation::announce};
+use crate::ui::{document_manager::DocumentManager, navigation, navigation::announce, once};
 
 /// Populating while NVDA was still deciding how to announce the freshly shown list made it intermittently enumerate all 40k rows, so the list is shown and focused empty first.
 const RESULT_POPULATE_DELAY_MS: i32 = 150;
@@ -52,6 +52,7 @@ pub(super) fn do_find_all(
 		}
 		let (_, origin) = navigation::doc_selected_range(tab);
 		let rows = tab.session.find_all_lines(&query, options);
+		*state.searched.borrow_mut() = Some(SearchedDocument::of(tab));
 		drop(dm);
 		(rows, origin)
 	};
@@ -73,19 +74,8 @@ pub(super) fn do_find_all(
 }
 
 fn schedule_results_population(frame: &Frame, state: &FindDialogState, selected: i32) {
-	let timer_holder: Rc<RefCell<Option<Timer<Frame>>>> = Rc::new(RefCell::new(None));
-	let holder = Rc::clone(&timer_holder);
-	let state_for_tick = state.clone();
-	let timer = Timer::new(frame);
-	timer.on_tick(move |_event| {
-		populate_find_results(&state_for_tick, selected);
-		*holder.borrow_mut() = None;
-	});
-	if !timer.start(RESULT_POPULATE_DELAY_MS, true) {
-		populate_find_results(state, selected);
-		return;
-	}
-	*timer_holder.borrow_mut() = Some(timer);
+	let state = state.clone();
+	once::after(frame, RESULT_POPULATE_DELAY_MS, move || populate_find_results(&state, selected));
 }
 
 fn populate_find_results(state: &FindDialogState, selected: i32) {
@@ -123,6 +113,13 @@ pub(super) fn handle_result_go(
 		return;
 	};
 	if !tab.text_ctrl.is_valid() {
+		return;
+	}
+	// The dialog is modeless, so another tab, or a reload, can come between Find All and Go; the reader is sent back to search again.
+	if state.searched.borrow().as_ref() != Some(&SearchedDocument::of(tab)) {
+		drop(dm);
+		state.switch_to_query_view();
+		state.focus_find_text();
 		return;
 	}
 	state.reveal_match(tab, start, end, highlight_found_text);

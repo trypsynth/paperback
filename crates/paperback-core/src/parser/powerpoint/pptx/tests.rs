@@ -78,6 +78,17 @@ fn extract_slide_text_collects_paragraphs_and_breaks() {
 	assert!(tables.is_empty());
 }
 
+#[test]
+fn extract_slide_text_reads_shapes_nested_past_the_stack() {
+	let depth = 100_000;
+	let xml = format!("<root>{}<p><r><t>Deep</t></r></p>{}</root>", "<grpSp>".repeat(depth), "</grpSp>".repeat(depth));
+	let doc = XmlDocument::parse(&xml).expect("xml parse");
+	let mut links = Vec::new();
+	let mut tables = Vec::new();
+	let rels = HashMap::new();
+	assert_eq!(extract_slide_text(doc.root(), &mut links, &mut tables, 0.into(), &rels, true), "Deep\n");
+}
+
 const TABLE_SLIDE_XML: &str = r"
 	<root>
 		<graphicFrame><graphic><graphicData>

@@ -17,7 +17,7 @@ use super::{
 };
 use crate::ui::navigation::{announce, announce_for_command};
 
-fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
+pub(crate) fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
 	if !tab.session.handle().document().audio_only {
 		return None;
 	}
@@ -26,7 +26,7 @@ fn audio_bookmark_time(tab: &DocumentTab) -> Option<u64> {
 }
 
 /// Must come after moving the caret, which seeks the audio to the start of the chapter.
-fn seek_to_audio_bookmark(tab: &mut DocumentTab, audio_ms: u64) {
+pub(crate) fn seek_to_audio_bookmark(tab: &mut DocumentTab, audio_ms: u64) {
 	if let Some(player) = tab.audio_player.as_mut() {
 		player.seek_to_ms(audio_ms);
 	}
@@ -225,7 +225,7 @@ pub fn handle_toggle_bookmark(
 	let Some((start, end, path_str, audio_ms)) = bookmark_target(doc_manager) else {
 		return;
 	};
-	let cfg = config.lock().unwrap();
+	let mut cfg = config.lock().unwrap();
 	let existed = if let Some(ms) = audio_ms {
 		let here =
 			cfg.audio_bookmark_near(&path_str, ms, reader_core::AUDIO_BOOKMARK_REACH_MS).and_then(|bm| bm.audio_ms);
@@ -277,7 +277,7 @@ pub fn handle_bookmark_with_note(
 	else {
 		return;
 	};
-	let cfg = config.lock().unwrap();
+	let mut cfg = config.lock().unwrap();
 	match (audio_ms, existing.as_ref().and_then(|bm| bm.audio_ms)) {
 		(Some(_), Some(existing_ms)) => cfg.update_audio_bookmark_note(&path_str, existing_ms, &note),
 		(Some(ms), None) => cfg.add_audio_bookmark(&path_str, start, ms, &note),

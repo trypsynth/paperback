@@ -186,7 +186,9 @@ impl Scribe {
 		}
 		if let Some(refresh_token) = client.current_tokens().await.refresh_token {
 			let mut saved = self.saved.lock().unwrap_or_else(PoisonError::into_inner);
-			if saved.as_deref() != Some(&refresh_token) {
+			// A sign-out while the call was out replaced or dropped this client, and saving its token would sign the reader back in on the next launch.
+			let still_signed_in = self.current().is_some_and(|current| Arc::ptr_eq(&current, &client));
+			if still_signed_in && saved.as_deref() != Some(&refresh_token) {
 				self.store.save(&refresh_token);
 				*saved = Some(refresh_token);
 			}

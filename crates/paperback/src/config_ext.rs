@@ -44,7 +44,7 @@ pub fn get_update_channel(config: &ConfigManager) -> UpdateChannel {
 	config.get_app_string("update_channel", "stable").parse().unwrap_or_default()
 }
 
-pub fn set_update_channel(config: &ConfigManager, channel: UpdateChannel) {
+pub fn set_update_channel(config: &mut ConfigManager, channel: UpdateChannel) {
 	if channel != get_update_channel(config) {
 		// What the other channel offers is a different question from the one that got a no.
 		config.remove_app_key(UPDATE_REFUSED_AT);
@@ -65,11 +65,11 @@ pub fn get_update_wait(config: &ConfigManager) -> i32 {
 	if UPDATE_WAITS.contains(&hours) { hours } else { DEFAULT_UPDATE_WAIT }
 }
 
-pub fn set_update_wait(config: &ConfigManager, hours: i32) {
+pub fn set_update_wait(config: &mut ConfigManager, hours: i32) {
 	config.set_app_int("update_wait_hours", hours);
 }
 
-pub fn set_update_refused(config: &ConfigManager, at: SystemTime) {
+pub fn set_update_refused(config: &mut ConfigManager, at: SystemTime) {
 	let seconds = at.duration_since(UNIX_EPOCH).unwrap_or_default().as_secs();
 	config.set_app_string(UPDATE_REFUSED_AT, &seconds.to_string());
 }
@@ -95,7 +95,7 @@ pub fn get_log_level(config: &ConfigManager) -> Level {
 	parse_log_level(&config.get_app_string("log_level", DEFAULT_LOG_LEVEL.as_str()))
 }
 
-pub fn set_log_level(config: &ConfigManager, level: Level) {
+pub fn set_log_level(config: &mut ConfigManager, level: Level) {
 	config.set_app_string("log_level", &level.to_string());
 }
 
@@ -136,32 +136,33 @@ mod tests {
 
 	#[test]
 	fn a_refused_update_is_not_offered_again_until_the_wait_is_over() {
-		let (_dir, config) = config();
+		let (_dir, mut config) = config();
 		let refused = UNIX_EPOCH + Duration::from_hours(500_000);
-		let after = |minutes| is_waiting_after_refusal(&config, refused + Duration::from_mins(minutes));
-		assert!(!after(0), "nothing was refused");
-		set_update_refused(&config, refused);
-		assert!(after(0));
-		assert!(after(12 * 60 - 1));
-		assert!(!after(12 * 60));
-		set_update_wait(&config, 1);
-		assert!(after(59));
-		assert!(!after(60));
-		set_update_wait(&config, 0);
-		assert!(!after(0));
-		set_update_wait(&config, 5);
-		assert!(after(11 * 60), "a wait that isn't offered is the default");
+		let after =
+			|config: &ConfigManager, minutes| is_waiting_after_refusal(config, refused + Duration::from_mins(minutes));
+		assert!(!after(&config, 0), "nothing was refused");
+		set_update_refused(&mut config, refused);
+		assert!(after(&config, 0));
+		assert!(after(&config, 12 * 60 - 1));
+		assert!(!after(&config, 12 * 60));
+		set_update_wait(&mut config, 1);
+		assert!(after(&config, 59));
+		assert!(!after(&config, 60));
+		set_update_wait(&mut config, 0);
+		assert!(!after(&config, 0));
+		set_update_wait(&mut config, 5);
+		assert!(after(&config, 11 * 60), "a wait that isn't offered is the default");
 		assert!(!is_waiting_after_refusal(&config, refused - Duration::from_secs(1)), "the clock was set back");
 	}
 
 	#[test]
 	fn changing_the_update_channel_ends_the_wait() {
-		let (_dir, config) = config();
+		let (_dir, mut config) = config();
 		let now = SystemTime::now();
-		set_update_refused(&config, now);
-		set_update_channel(&config, UpdateChannel::Stable);
+		set_update_refused(&mut config, now);
+		set_update_channel(&mut config, UpdateChannel::Stable);
 		assert!(is_waiting_after_refusal(&config, now));
-		set_update_channel(&config, UpdateChannel::Dev);
+		set_update_channel(&mut config, UpdateChannel::Dev);
 		assert!(!is_waiting_after_refusal(&config, now));
 	}
 

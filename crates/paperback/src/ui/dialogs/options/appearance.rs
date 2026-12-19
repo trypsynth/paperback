@@ -41,7 +41,7 @@ impl AppearanceSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("word_wrap", self.word_wrap);
 		config.set_readability_font(&self.readability_font);
 		config.set_bg_color(self.bg_color);

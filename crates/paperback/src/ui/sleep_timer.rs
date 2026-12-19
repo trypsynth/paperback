@@ -98,7 +98,7 @@ impl SleepTimer {
 		let initial_duration = config.lock().unwrap().get_app_int("sleep_timer_duration", 30);
 		if let Some(duration) = dialogs::show_sleep_timer_dialog(frame, initial_duration) {
 			{
-				let cfg = config.lock().unwrap();
+				let mut cfg = config.lock().unwrap();
 				cfg.set_app_int("sleep_timer_duration", duration);
 				cfg.flush();
 			}

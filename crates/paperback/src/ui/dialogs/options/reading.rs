@@ -26,7 +26,7 @@ impl ReadingSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("compact_go_menu", self.compact_go_menu);
 		config.set_app_bool("navigation_wrap", self.navigation_wrap);
 		config.set_app_bool("line_start_navigation", self.line_start_navigation);

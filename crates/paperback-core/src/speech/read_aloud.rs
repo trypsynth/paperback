@@ -72,8 +72,8 @@ struct Shared {
 	ready: Mutex<VecDeque<(u64, SpokenParagraph)>>,
 	/// Paragraphs handed to the worker in this generation.
 	queued: AtomicUsize,
-	/// Paragraphs played, or skipped because the engine failed, in this generation, so read aloud knows how far ahead it is.
-	played: AtomicUsize,
+	/// Paragraphs played, or skipped because the engine failed, so read aloud knows how far ahead it is. Kept with its generation, under one lock, so a paragraph of a reading cut off between the feed's generation check and its count isn't counted into the next.
+	played: Mutex<Played>,
 	/// No more paragraphs will come in this generation.
 	last_queued: AtomicBool,
 	playing_paragraph: AtomicUsize,
@@ -82,6 +82,12 @@ struct Shared {
 	has_position: AtomicBool,
 	finished: AtomicBool,
 	errors: Mutex<Vec<String>>,
+}
+
+#[derive(Default)]
+struct Played {
+	generation: u64,
+	count: usize,
 }
 
 /// Words as their start and end in the document.
@@ -100,6 +106,17 @@ impl Shared {
 
 	fn words(&self) -> MutexGuard<'_, Words> {
 		self.words.lock().unwrap_or_else(PoisonError::into_inner)
+	}
+
+	fn played(&self) -> MutexGuard<'_, Played> {
+		self.played.lock().unwrap_or_else(PoisonError::into_inner)
+	}
+
+	fn count_played(&self, generation: u64) {
+		let mut played = self.played();
+		if played.generation == generation {
+			played.count += 1;
+		}
 	}
 
 	fn start_word(&self, word: (DocPos, DocPos)) {
@@ -185,9 +202,7 @@ impl ReadAloud {
 
 	/// Prepares paragraphs until [`AHEAD`] are waiting beyond the one playing. Call it often, such as on the timer that moves the caret.
 	pub fn refill(&mut self, session: &DocumentSession) {
-		while self.shared.queued.load(Ordering::SeqCst).saturating_sub(self.shared.played.load(Ordering::SeqCst))
-			<= AHEAD
-		{
+		while self.shared.queued.load(Ordering::SeqCst).saturating_sub(self.shared.played().count) <= AHEAD {
 			let Some(after) = self.queued_up_to else { return };
 			let Some(next) =
 				session.speech_paragraph(after, SegmentDirectionFfi::Next).filter(|next| next.start > after)
@@ -247,10 +262,10 @@ impl ReadAloud {
 	}
 
 	fn reset(&mut self) {
-		self.shared.generation.fetch_add(1, Ordering::SeqCst);
+		let generation = self.shared.generation.fetch_add(1, Ordering::SeqCst) + 1;
 		self.shared.ready().clear();
 		self.shared.queued.store(0, Ordering::SeqCst);
-		self.shared.played.store(0, Ordering::SeqCst);
+		*self.shared.played() = Played { generation, count: 0 };
 		self.shared.last_queued.store(false, Ordering::SeqCst);
 		self.shared.has_position.store(false, Ordering::SeqCst);
 		self.shared.words().started.clear();
@@ -329,7 +344,7 @@ impl AudioFeed {
 					return FeedSample::Sample(sample);
 				}
 				self.playing = None;
-				self.shared.played.fetch_add(1, Ordering::SeqCst);
+				self.shared.count_played(self.generation);
 			}
 			let next = self.shared.ready().pop_front();
 			match next {
@@ -346,7 +361,7 @@ impl AudioFeed {
 				// Left over from an earlier reading.
 				Some(_) => {}
 				None if self.shared.last_queued.load(Ordering::SeqCst)
-					&& self.shared.played.load(Ordering::SeqCst) >= self.shared.queued.load(Ordering::SeqCst) =>
+					&& self.shared.played().count >= self.shared.queued.load(Ordering::SeqCst) =>
 				{
 					self.shared.finished.store(true, Ordering::SeqCst);
 					return FeedSample::Done;
@@ -388,7 +403,7 @@ fn synthesize_jobs(engine: &dyn SpeechEngine, jobs: &Receiver<Job>, shared: &Sha
 			Err(error) => {
 				shared.errors.lock().unwrap_or_else(PoisonError::into_inner).push(format!("{error:#}"));
 				// Counted as played, so reading moves on past it.
-				shared.played.fetch_add(1, Ordering::SeqCst);
+				shared.count_played(job.generation);
 			}
 		}
 	}
