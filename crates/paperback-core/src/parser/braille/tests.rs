@@ -269,3 +269,59 @@ fn finds_the_table_an_ebraille_book_names(
 ) {
 	assert_eq!(table_for_code(BrailleCode { language, system, cells }), table);
 }
+
+/// The bold, italic, and underlined stretches of a document, in order, with the text each covers.
+fn emphasis(document: &Document) -> Vec<(MarkerType, String)> {
+	let characters: Vec<char> = document.buffer.content.chars().collect();
+	let mut markers: Vec<_> = document
+		.buffer
+		.markers
+		.iter()
+		.filter(|marker| matches!(marker.mtype, MarkerType::Bold | MarkerType::Italic | MarkerType::Underline))
+		.collect();
+	markers.sort_by_key(|marker| marker.position);
+	markers
+		.into_iter()
+		.map(|marker| {
+			let start = marker.position.get();
+			(marker.mtype, characters[start..start + marker.length.get()].iter().collect())
+		})
+		.collect()
+}
+
+#[test]
+fn marks_what_a_brfs_indicators_make_bold_italic_or_underlined() {
+	let document = parse(&BrfParser, "type.brf", "SEE .1BOOK ^1NOW _1HERE\n");
+	assert_eq!(document.buffer.content, "see book now here\n");
+	assert_eq!(
+		emphasis(&document),
+		[
+			(MarkerType::Italic, "book".to_owned()),
+			(MarkerType::Bold, "now".to_owned()),
+			(MarkerType::Underline, "here".to_owned())
+		]
+	);
+}
+
+#[test]
+fn marks_an_italic_passage_in_a_later_paragraph() {
+	let document = parse(&BrfParser, "passage.brf", "  ,F/ P>AGRAPH4\n  .7,! CAT SAT.' ON ! MAT4\n");
+	let italic = emphasis(&document);
+	assert_eq!(italic, [(MarkerType::Italic, "The cat sat".to_owned())], "{:?}", document.buffer.content);
+}
+
+#[test]
+fn keeps_the_indicators_and_marks_nothing_when_braille_is_kept() {
+	let document = parse_with(&BrfParser, "type.brf", "SEE .1BOOK\n", keeping_braille).unwrap();
+	assert!(emphasis(&document).is_empty());
+}
+
+#[test]
+fn marks_emphasis_in_braille_beside_print_in_a_line() {
+	let mut document = Document::new();
+	document.set_buffer(DocumentBuffer::with_content(format!("[Figure: {}] and {}", cells("A .1CAT"), cells("^1DOG"))));
+	let (translator, _) = tables::back_translator(DEFAULT_TABLE).unwrap();
+	back_translate_document(&mut document, &translator);
+	assert_eq!(document.buffer.content, "[Figure: a cat] and dog");
+	assert_eq!(emphasis(&document), [(MarkerType::Italic, "cat".to_owned()), (MarkerType::Bold, "dog".to_owned())]);
+}
