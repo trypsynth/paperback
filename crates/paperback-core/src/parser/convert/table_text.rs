@@ -302,57 +302,59 @@ fn is_element(node: ego_tree::NodeRef<'_, Node>, name: &str) -> bool {
 	matches!(node.value(), Node::Element(element) if element.name() == name)
 }
 
+// These walks use a stack rather than recursion, as `collect_dom_text` does: a table's markup nests as deep as the file says.
 fn collect_row_nodes<'a>(
 	node: ego_tree::NodeRef<'a, Node>,
 	in_head: bool,
 	rows: &mut Vec<(ego_tree::NodeRef<'a, Node>, bool)>,
 ) {
-	for child in node.children() {
+	let mut pending: Vec<_> = node.children().rev().map(|child| (child, in_head)).collect();
+	while let Some((child, in_head)) = pending.pop() {
 		if let Node::Element(element) = child.value() {
 			match element.name() {
 				"tr" => rows.push((child, in_head)),
 				"table" => {}
-				"thead" => collect_row_nodes(child, true, rows),
-				_ => collect_row_nodes(child, in_head, rows),
+				name => pending.extend(child.children().rev().map(|inner| (inner, in_head || name == "thead"))),
 			}
 		}
 	}
 }
 
 fn collect_cell_nodes<'a>(node: ego_tree::NodeRef<'a, Node>, cells: &mut Vec<ego_tree::NodeRef<'a, Node>>) {
-	for child in node.children() {
+	let mut pending: Vec<_> = node.children().rev().collect();
+	while let Some(child) = pending.pop() {
 		if let Node::Element(element) = child.value() {
 			match element.name() {
 				"td" | "th" => cells.push(child),
 				"table" => {}
-				_ => collect_cell_nodes(child, cells),
+				_ => pending.extend(child.children().rev()),
 			}
 		}
 	}
 }
 
 fn find_first_table(node: ego_tree::NodeRef<'_, Node>) -> Option<ego_tree::NodeRef<'_, Node>> {
-	for child in node.children() {
+	let mut pending: Vec<_> = node.children().rev().collect();
+	while let Some(child) = pending.pop() {
 		if let Node::Element(element) = child.value() {
 			if element.name() == "table" {
 				return Some(child);
 			}
-			if let Some(found) = find_first_table(child) {
-				return Some(found);
-			}
+			pending.extend(child.children().rev());
 		}
 	}
 	None
 }
 
 fn collect_rows(node: ego_tree::NodeRef<'_, Node>, rows: &mut Vec<String>) {
-	for child in node.children() {
+	let mut pending: Vec<_> = node.children().rev().collect();
+	while let Some(child) = pending.pop() {
 		if let Node::Element(element) = child.value() {
 			match element.name() {
 				"tr" => rows.push(collect_row(child)),
 				// A nested table's rows belong to a cell, not this grid: skip them here.
 				"table" => {}
-				_ => collect_rows(child, rows),
+				_ => pending.extend(child.children().rev()),
 			}
 		}
 	}
@@ -365,13 +367,14 @@ fn collect_row(row: ego_tree::NodeRef<'_, Node>) -> String {
 }
 
 fn collect_cells(node: ego_tree::NodeRef<'_, Node>, cells: &mut Vec<String>) {
-	for child in node.children() {
+	let mut pending: Vec<_> = node.children().rev().collect();
+	while let Some(child) = pending.pop() {
 		if let Node::Element(element) = child.value() {
 			match element.name() {
 				"td" | "th" => cells.push(cell_text(child)),
 				// A nested table inside a row (but outside a cell) is not part of this grid.
 				"table" => {}
-				_ => collect_cells(child, cells),
+				_ => pending.extend(child.children().rev()),
 			}
 		}
 	}

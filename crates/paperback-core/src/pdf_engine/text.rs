@@ -41,6 +41,7 @@ use super::{
 pub(super) const INVALID_CODE: u32 = u32::MAX;
 const DEFAULT_FONT_SIZE: f32 = 1.0;
 const SIZE_EPSILON: f32 = 0.01;
+const MAX_MASK_UNITS: i32 = 65_536;
 
 /// An area of a page, in page space, where y grows upward.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -839,8 +840,9 @@ impl<'p> Builder<'p> {
 	}
 
 	fn find_textline_flow_orientation(&self) -> Orientation {
-		let width = self.page_width as i32;
-		let height = self.page_height as i32;
+		// A mask cell per unit, so a page box from the file like 2e9 units across would ask for gigabytes; the spec's pages stop at 14,400.
+		let width = (self.page_width as i32).min(MAX_MASK_UNITS);
+		let height = (self.page_height as i32).min(MAX_MASK_UNITS);
 		if width <= 0 || height <= 0 {
 			return Orientation::Unknown;
 		}

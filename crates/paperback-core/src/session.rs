@@ -419,7 +419,17 @@ impl DocumentSession {
 	/// Returns how many positions longer the document got, negative when shorter.
 	pub fn replace_range(&mut self, start: DocPos, end: DocPos, text: &str) -> i64 {
 		let doc_end = self.handle.document().buffer.end();
-		self.handle.replace_range(start.min(doc_end)..end.min(doc_end), text)
+		self.replace_ranges(vec![Edit { start: start.min(doc_end), end: end.min(doc_end), text: text.to_string() }])
+			.total_delta
+	}
+
+	/// Back and Forward would otherwise land where the text used to be.
+	fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
+		let outcome = self.handle.replace_ranges(edits);
+		for position in &mut self.history {
+			*position = outcome.shift(*position);
+		}
+		outcome
 	}
 
 	/// Pages are 1-based; [`Self::replace_image_only_pages`] consumes the markers, so a recognized page never comes back.
@@ -459,7 +469,7 @@ impl DocumentSession {
 				Some(Edit { start, end, text: text.clone() })
 			})
 			.collect();
-		self.handle.replace_ranges(edits)
+		self.replace_ranges(edits)
 	}
 
 	/// Unlike [`Self::line_bounds_at`] the span includes the trailing newline, so a replacement must put one back or the next page's `PageBreak` no longer starts a line.
@@ -491,7 +501,7 @@ impl DocumentSession {
 				Some(Edit { start: start.min(doc_end), end: end.min(doc_end), text })
 			})
 			.collect();
-		self.handle.replace_ranges(edits)
+		self.replace_ranges(edits)
 	}
 
 	#[must_use]

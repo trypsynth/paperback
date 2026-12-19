@@ -29,7 +29,7 @@ fn is_inside(path: &Path, dir: &Path) -> bool {
 }
 
 /// The archive, its recognized text, and its place in Recent Documents. The text is found by the archive's contents, so it's looked up before the archive goes.
-pub fn discard(path: &Path, config: &ConfigManager) {
+pub fn discard(path: &Path, config: &mut ConfigManager) {
 	let text = saved_pages_file(&saved_pages_dir(), path);
 	if let Err(error) = fs::remove_file(path) {
 		tracing::warn!(path = %path.display(), %error, "could not delete a scan in progress");
@@ -100,7 +100,7 @@ pub fn recover(path: &Path) -> Recovery {
 
 /// The scans in progress in `dir` no tab has open, repaired where need be, as the start-up offer gathers them ([`scans_left`], [`recover`] off the UI thread, then [`clear_empty`]). Only a file with not one complete page in it is deleted, and stray temporary files from an interrupted write. One that couldn't be read or repaired just now is kept and listed as [`Recovery::Unreadable`].
 #[cfg(test)]
-fn unsaved_in(dir: &Path, open: &[PathBuf], config: &ConfigManager) -> Vec<Unsaved> {
+fn unsaved_in(dir: &Path, open: &[PathBuf], config: &mut ConfigManager) -> Vec<Unsaved> {
 	let checked = left_in(dir, open)
 		.into_iter()
 		.map(|(path, opens)| {
@@ -139,7 +139,7 @@ fn left_in(dir: &Path, open: &[PathBuf]) -> Vec<(PathBuf, bool)> {
 }
 
 /// Deletes the scans with not one complete page in them, and returns the rest.
-pub fn clear_empty(checked: Vec<Unsaved>, config: &ConfigManager) -> Vec<Unsaved> {
+pub fn clear_empty(checked: Vec<Unsaved>, config: &mut ConfigManager) -> Vec<Unsaved> {
 	checked
 		.into_iter()
 		.filter(|scan| {
@@ -186,8 +186,8 @@ mod tests {
 		fs::write(&empty, b"nothing recoverable").unwrap();
 		let leftover = dir.path().join(".scan-123.tmp");
 		fs::write(&leftover, b"half written").unwrap();
-		let config = ConfigManager::new();
-		let found = unsaved_in(dir.path(), slice::from_ref(&open), &config);
+		let mut config = ConfigManager::new();
+		let found = unsaved_in(dir.path(), slice::from_ref(&open), &mut config);
 		assert_eq!(
 			found,
 			vec![
@@ -208,7 +208,7 @@ mod tests {
 		let locked = dir.path().join("Locked.cbz");
 		fs::create_dir(&locked).unwrap();
 		assert_eq!(recover(&locked), Recovery::Unreadable);
-		let found = unsaved_in(dir.path(), &[], &ConfigManager::new());
+		let found = unsaved_in(dir.path(), &[], &mut ConfigManager::new());
 		assert_eq!(found, vec![Unsaved { path: locked.clone(), state: Recovery::Unreadable }]);
 		assert!(locked.exists());
 	}
