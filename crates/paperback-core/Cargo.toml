@@ -31,7 +31,7 @@ anyhow = { workspace = true }
 base64 = { workspace = true }
 bitflags = { workspace = true }
 # Paperback's braille reading and the liblouis tables, packed into the binary.
-braille-kit = { version = "0.1.0", features = ["bard", "bes"] }
+braille-kit = { version = "0.1.2", features = ["bard", "bes"] }
 cfb = { git = "https://github.com/trypsynth/rust-cfb", branch = "permissive-repairs" }
 chardetng = "1.0.0"
 # Checks each page of a scan cut short by a crash before it is recovered.
