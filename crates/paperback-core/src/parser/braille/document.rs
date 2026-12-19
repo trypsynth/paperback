@@ -5,7 +5,7 @@ use braille_kit::cell::{BLANK, is_cell};
 use louis::Translator;
 use rayon::prelude::*;
 
-use super::translate_paragraph;
+use super::{Print, translate_paragraph};
 use crate::{
 	document::{DocPos, Document, DocumentBuffer, MarkerType, TocItem},
 	util::html,
@@ -27,11 +27,11 @@ pub(crate) fn keep_braille_document(document: &mut Document) {
 
 pub(crate) fn back_translate_document(document: &mut Document, translator: &Translator) {
 	let lines: Vec<&str> = document.buffer.content.split('\n').collect();
-	let translated: Vec<(String, Vec<usize>)> = lines.par_iter().map(|line| translate_line(translator, line)).collect();
+	let translated: Vec<Print> = lines.par_iter().map(|line| translate_line(translator, line)).collect();
 	let mut content = String::with_capacity(document.buffer.content.len());
 	let (mut old_starts, mut new_starts) = (Vec::with_capacity(lines.len()), Vec::with_capacity(lines.len()));
 	let (mut old_at, mut new_at) = (0, 0);
-	for (index, (line, (text, _))) in lines.iter().zip(&translated).enumerate() {
+	for (index, (line, Print { text, .. })) in lines.iter().zip(&translated).enumerate() {
 		if index > 0 {
 			content.push('\n');
 			old_at += 1;
@@ -45,7 +45,7 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 	}
 	let map = |position: usize| {
 		let line = old_starts.partition_point(|start| *start <= position).saturating_sub(1);
-		let (text, positions) = &translated[line];
+		let Print { text, positions, .. } = &translated[line];
 		new_starts[line] + positions.get(position - old_starts[line]).copied().unwrap_or_else(|| text.chars().count())
 	};
 	// The translator's positions are counts of characters, as positions in the buffer are.
@@ -63,6 +63,9 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 			marker.reference = translate_markup(translator, &marker.reference);
 		}
 	}
+	for (print, &start) in translated.iter().zip(&new_starts) {
+		markers.extend(print.emphasis_markers(DocPos::from_raw(start)));
+	}
 	document.buffer = DocumentBuffer::with_content(content);
 	document.buffer.markers = markers;
 	for position in document.id_positions.values_mut() {
@@ -73,7 +76,7 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 
 /// Back-translates braille, such as a heading's text or a page's number, and leaves alone what holds none.
 pub(crate) fn translate_text(translator: &Translator, text: &str) -> String {
-	if text.chars().any(is_cell) { translate_line(translator, text).0.trim().to_owned() } else { text.to_owned() }
+	if text.chars().any(is_cell) { translate_line(translator, text).text.trim().to_owned() } else { text.to_owned() }
 }
 
 fn move_toc(items: &mut [TocItem], translator: &Translator, moved: &impl Fn(DocPos) -> DocPos) {
@@ -84,25 +87,27 @@ fn move_toc(items: &mut [TocItem], translator: &Translator, moved: &impl Fn(DocP
 	}
 }
 
-/// A stretch of a line, with its print and where each of its characters went if it was braille.
-type Run = (Vec<char>, Option<(String, Vec<usize>)>);
+/// A stretch of a line, with its print if it was braille.
+type Run = (Vec<char>, Option<Print>);
 
-fn translate_line(translator: &Translator, line: &str) -> (String, Vec<usize>) {
-	let mut output = String::with_capacity(line.len());
-	let mut positions = Vec::with_capacity(line.len());
+fn translate_line(translator: &Translator, line: &str) -> Print {
+	let mut line_print = Print { text: String::with_capacity(line.len()), ..Print::default() };
 	let mut written = 0;
 	for (run, translation) in translate_runs(translator, line) {
-		if let Some((text, run_positions)) = translation {
-			positions.extend(run_positions.iter().map(|position| written + position));
-			written += text.chars().count();
-			output.push_str(&text);
+		if let Some(print) = translation {
+			line_print.positions.extend(print.positions.iter().map(|position| written + position));
+			line_print.emphasis.extend(
+				print.emphasis.into_iter().map(|(kind, range)| (kind, written + range.start..written + range.end)),
+			);
+			written += print.text.chars().count();
+			line_print.text.push_str(&print.text);
 		} else {
-			positions.extend(written..written + run.len());
+			line_print.positions.extend(written..written + run.len());
 			written += run.len();
-			output.extend(run);
+			line_print.text.extend(run);
 		}
 	}
-	(output, positions)
+	line_print
 }
 
 /// The print is escaped, or a "<" or a quote the braille stands for would break the HTML around it.
@@ -110,7 +115,7 @@ fn translate_markup(translator: &Translator, markup: &str) -> String {
 	translate_runs(translator, markup)
 		.into_iter()
 		.map(|(run, translation)| match translation {
-			Some((text, _)) => html::escape(&text).replace('"', "&quot;"),
+			Some(print) => html::escape(&print.text).replace('"', "&quot;"),
 			None => run.into_iter().collect(),
 		})
 		.collect()

@@ -28,7 +28,7 @@ impl DocumentSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("render_tables_inline", self.render_tables_inline);
 		config.set_page_layout(self.page_layout);
 		config.set_app_bool("strip_running_text", self.strip_running_text);

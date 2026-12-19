@@ -37,7 +37,7 @@ impl Parser for BopfParser {
 		let volumes: Vec<Vec<Page>> =
 			volumes.iter().map(|bytes| likeliest_pages(bytes, &braille_ascii, &translator, table)).collect();
 		let pages: Vec<Page> = volumes.iter().flatten().cloned().collect();
-		let buffer = back_translate(&pages, &translator, &context);
+		let buffer = back_translate(&pages, None, &translator, &context);
 		let toc = if volumes.len() > 1 { volume_toc(&volumes, &buffer) } else { Vec::new() };
 		let title = Some(package.title)
 			.filter(|title| !title.is_empty())

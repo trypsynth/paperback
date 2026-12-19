@@ -103,7 +103,7 @@ impl MainWindow {
 				}
 				menu_ids::TOGGLE_WORD_WRAP => {
 					let new_state = {
-						let cfg = config.lock().unwrap();
+						let mut cfg = config.lock().unwrap();
 						let v = !cfg.get_app_bool("word_wrap", false);
 						cfg.set_app_bool("word_wrap", v);
 						cfg.flush();

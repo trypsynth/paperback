@@ -108,8 +108,33 @@ pub(super) fn build_fragment_offsets(data: &[u8], records: &[usize], mobi_header
 	frag_offsets
 }
 
+/// How many characters apart the checkpoints of [`TextPositions`] are, trading memory against the walk from one to a position.
+const CHECKPOINT_CHARS: usize = 1024;
+
+/// Where a position in the book's raw bytes, as `filepos` counts, lands in its decoded text. A single-byte code page's accented letters and curly quotes take two or three bytes each in UTF-8, so every link and contents entry after one landed that much early.
+pub(super) struct TextPositions {
+	/// The byte offset of every [`CHECKPOINT_CHARS`]th character; none when each raw byte is a byte of the text already.
+	checkpoints: Option<Vec<usize>>,
+}
+
+impl TextPositions {
+	pub(super) fn new(text: &str, raw_len: usize) -> Self {
+		if text.len() == raw_len || text.chars().count() != raw_len {
+			return Self { checkpoints: None };
+		}
+		Self { checkpoints: Some(text.char_indices().step_by(CHECKPOINT_CHARS).map(|(at, _)| at).collect()) }
+	}
+
+	fn in_text(&self, text: &str, raw: usize) -> usize {
+		let Some(checkpoints) = &self.checkpoints else { return raw };
+		let Some(&from) = checkpoints.get(raw / CHECKPOINT_CHARS) else { return text.len() };
+		text[from..].char_indices().nth(raw % CHECKPOINT_CHARS).map_or(text.len(), |(at, _)| from + at)
+	}
+}
+
 pub(super) fn rewrite_internal_links(
 	html: &str,
+	positions: &TextPositions,
 	frag_offsets: &HashMap<usize, usize>,
 	extra_targets: &BTreeSet<usize>,
 ) -> String {
@@ -135,7 +160,7 @@ pub(super) fn rewrite_internal_links(
 			}
 		}
 		if let Some(filepos) = filepos
-			&& filepos < html.len()
+			&& positions.in_text(html, filepos) < html.len()
 		{
 			links.push((m.start(), m.end(), filepos));
 			targets.insert(filepos);
@@ -147,7 +172,7 @@ pub(super) fn rewrite_internal_links(
 	// Inserts (kind 0) at targets and replaces (kind 1) at links; at equal positions inserts sort first so the anchor lands before the link tag.
 	let mut events: Vec<(usize, u8, usize, usize)> = Vec::new();
 	for &target in &targets {
-		events.push((target, 0, target, target));
+		events.push((positions.in_text(html, target), 0, 0, target));
 	}
 	for (start, end, filepos) in &links {
 		events.push((*start, 1, *end, *filepos));
@@ -213,5 +238,16 @@ mod tests {
 		let data = vec![0u8; 60];
 		assert!(build_fragment_offsets(&data, &[0, 100, 120], &mobi_header).is_empty());
 		assert!(build_fragment_offsets(&data, &[0, 50, 10], &mobi_header).is_empty());
+	}
+
+	#[test]
+	fn a_filepos_counts_bytes_of_the_raw_text_not_the_decoded_one() {
+		let before = [b"<a filepos=0000000045>go</a><p>".as_slice(), &[0xE9; 10], b"</p>"].concat();
+		assert_eq!(before.len(), 45);
+		let raw = [before, b"<p>Two</p>".to_vec()].concat();
+		let html = encoding_rs::WINDOWS_1252.decode(&raw).0.into_owned();
+		let rewritten =
+			rewrite_internal_links(&html, &TextPositions::new(&html, raw.len()), &HashMap::new(), &BTreeSet::new());
+		assert!(rewritten.ends_with("</p><a id=\"fp0000000045\"></a><p>Two</p>"), "{rewritten}");
 	}
 }

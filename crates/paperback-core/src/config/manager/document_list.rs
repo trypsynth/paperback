@@ -141,7 +141,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_open_or_closed_and_never_missing() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/a.epub");
 		config.add_recent_document("https://example.org/b.pdf");
 		let open_paths = vec!["https://example.org/b.pdf".to_string()];
@@ -158,7 +158,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_named_and_found_by_its_file_name() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/books/Moby%20Dick.epub?from=aardvark");
 		let all = get_sorted_document_list(&config, &[]);
 		let found = filter_document_list(&all, "moby", None);
@@ -168,7 +168,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_named_and_found_by_the_name_it_was_downloaded_under() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/download?id=7");
 		config.set_document_download("https://example.org/download?id=7", "Moby Dick.epub", 10);
 		let all = get_sorted_document_list(&config, &[]);
@@ -184,7 +184,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_sorted_by_its_file_name() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.set_document_position("b.epub-notes.txt", 1.into());
 		config.set_document_position("https://example.org/b.epub?ref=zzz", 1.into());
 		let order: Vec<_> = get_sorted_document_list(&config, &[]).into_iter().map(|item| item.filename).collect();

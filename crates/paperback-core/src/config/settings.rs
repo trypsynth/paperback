@@ -248,6 +248,9 @@ pub struct DocumentConfig {
 	pub bookmarks: Vec<StoredBookmark>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub temporary_bookmark: Option<DocPos>,
+	/// An audiobook chapter is one blank line of text, so without the playback time the temporary bookmark could only return to the chapter's start.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub temporary_bookmark_audio_ms: Option<u64>,
 	#[serde(default, skip_serializing_if = "String::is_empty")]
 	pub format: String,
 	#[serde(default, skip_serializing_if = "String::is_empty")]

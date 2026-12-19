@@ -67,7 +67,7 @@ pub fn show_export_annotations_dialog(
 		_ => BookmarkFilterType::All,
 	};
 	{
-		let cfg = config.lock().unwrap();
+		let mut cfg = config.lock().unwrap();
 		cfg.set_app_int(FILTER_KEY, i32::try_from(index).unwrap_or(0));
 		cfg.set_app_bool(PASSAGE_KEY, passage_check.is_checked());
 		cfg.set_app_bool(NUMBERED_KEY, number_check.is_checked());

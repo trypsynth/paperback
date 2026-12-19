@@ -4,6 +4,7 @@
 		<comment>Braille Ready File</comment>
 		<sub-class-of type="text/plain"/>
 		<glob pattern="*.brf"/>
+		<glob pattern="*.brl"/>
 	</mime-type>
 	<mime-type type="application/x-pef+xml">
 		<comment>Portable Embosser Format braille</comment>

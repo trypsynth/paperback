@@ -338,7 +338,12 @@ impl ReplaceOutcome {
 
 fn shifted(position: DocPos, delta: i64) -> DocPos {
 	let distance = DocLen::from_raw(usize::try_from(delta.unsigned_abs()).unwrap_or(usize::MAX));
-	if delta < 0 { position.saturating_sub(distance) } else { position + distance }
+	// Saturating, since a table-of-contents entry that never resolved sits at the very end.
+	if delta < 0 {
+		position.saturating_sub(distance)
+	} else {
+		DocPos::from_raw(position.get().saturating_add(distance.get()))
+	}
 }
 
 fn shift_marker(marker: &mut Marker, edits: &[Edit], deltas: &[i64]) -> bool {

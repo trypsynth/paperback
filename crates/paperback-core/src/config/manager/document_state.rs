@@ -7,54 +7,45 @@ use crate::{
 
 impl ConfigManager {
 	/// Inserting OCR text on page 40 moves every stored position after it, so they would all drift without this.
-	pub fn shift_document_positions(&self, path: &str, outcome: &ReplaceOutcome) {
+	pub fn shift_document_positions(&mut self, path: &str, outcome: &ReplaceOutcome) {
 		if !self.initialized || outcome.is_empty() {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			doc.last_position = outcome.shift(doc.last_position);
-			for position in &mut doc.navigation_history {
-				*position = outcome.shift(*position);
-			}
-			if let Some(position) = doc.temporary_bookmark.as_mut() {
-				*position = outcome.shift(*position);
-			}
-			for bookmark in &mut doc.bookmarks {
-				bookmark.start = outcome.shift(bookmark.start);
-				bookmark.end = outcome.shift(bookmark.end);
-			}
-			doc.bookmarks.sort_by_key(|bookmark| bookmark.start);
+		let doc = self.doc_mut(path);
+		doc.last_position = outcome.shift(doc.last_position);
+		for position in &mut doc.navigation_history {
+			*position = outcome.shift(*position);
 		}
-		self.dirty.set(true);
+		if let Some(position) = doc.temporary_bookmark.as_mut() {
+			*position = outcome.shift(*position);
+		}
+		for bookmark in &mut doc.bookmarks {
+			bookmark.start = outcome.shift(bookmark.start);
+			bookmark.end = outcome.shift(bookmark.end);
+		}
+		doc.bookmarks.sort_by_key(|bookmark| bookmark.start);
+
+		self.dirty = true;
 	}
 
-	pub fn set_document_position(&self, path: &str, position: DocPos) {
+	pub fn set_document_position(&mut self, path: &str, position: DocPos) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).last_position = position;
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).last_position = position;
+
+		self.dirty = true;
 	}
 
 	/// `None` leaves the stored value alone, so a document that hasn't started playing can't wipe it.
-	pub fn set_document_audio_time(&self, path: &str, time_ms: Option<u64>) {
+	pub fn set_document_audio_time(&mut self, path: &str, time_ms: Option<u64>) {
 		if !self.initialized {
 			return;
 		}
 		let Some(time_ms) = time_ms else { return };
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).audio_time_ms = Some(time_ms);
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).audio_time_ms = Some(time_ms);
+
+		self.dirty = true;
 	}
 
 	#[must_use]
@@ -62,8 +53,8 @@ impl ConfigManager {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.audio_time_ms)
+		let doc = self.doc(path);
+		doc.and_then(|d| d.audio_time_ms)
 	}
 
 	#[must_use]
@@ -71,28 +62,25 @@ impl ConfigManager {
 		if !self.initialized {
 			return DocPos::ZERO;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).map_or(DocPos::ZERO, |d| d.last_position)
+		let doc = self.doc(path);
+		doc.map_or(DocPos::ZERO, |d| d.last_position)
 	}
 
 	/// The file's own idea of where reading left off, taken the first time only and only if Paperback hasn't moved from the start, so Paperback's position wins after that.
-	pub fn seed_document_position(&self, path: &str, position: DocPos) {
+	pub fn seed_document_position(&mut self, path: &str, position: DocPos) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let entry = Self::doc_entry_mut(&mut data, key, path);
-			if entry.start_position_used {
-				return;
-			}
-			entry.start_position_used = true;
-			if entry.last_position == DocPos::ZERO {
-				entry.last_position = position;
-			}
+		let entry = self.doc_mut(path);
+		if entry.start_position_used {
+			return;
 		}
-		self.dirty.set(true);
+		entry.start_position_used = true;
+		if entry.last_position == DocPos::ZERO {
+			entry.last_position = position;
+		}
+
+		self.dirty = true;
 	}
 
 	#[must_use]
@@ -101,39 +89,35 @@ impl ConfigManager {
 		(saved > DocPos::ZERO && saved <= max_position).then_some(saved)
 	}
 
-	pub fn set_temporary_bookmark(&self, path: &str, position: Option<DocPos>) {
+	pub fn set_temporary_bookmark(&mut self, path: &str, position: Option<DocPos>, audio_ms: Option<u64>) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).temporary_bookmark = position;
-		}
-		self.dirty.set(true);
+		let doc = self.doc_mut(path);
+		doc.temporary_bookmark = position;
+		doc.temporary_bookmark_audio_ms = position.and(audio_ms);
+
+		self.dirty = true;
 	}
 
 	#[must_use]
-	pub fn get_temporary_bookmark(&self, path: &str) -> Option<DocPos> {
+	pub fn get_temporary_bookmark(&self, path: &str) -> Option<(DocPos, Option<u64>)> {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.temporary_bookmark)
+		let doc = self.doc(path);
+		doc.and_then(|d| Some((d.temporary_bookmark?, d.temporary_bookmark_audio_ms)))
 	}
 
-	pub fn set_navigation_history(&self, path: &str, history: &[DocPos], history_index: usize) {
+	pub fn set_navigation_history(&mut self, path: &str, history: &[DocPos], history_index: usize) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			doc.navigation_history = history.to_vec();
-			doc.navigation_history_index = history_index;
-		}
-		self.dirty.set(true);
+		let doc = self.doc_mut(path);
+		doc.navigation_history = history.to_vec();
+		doc.navigation_history_index = history_index;
+
+		self.dirty = true;
 	}
 
 	pub fn get_navigation_history(&self, path: &str) -> NavigationHistory {
@@ -141,44 +125,38 @@ impl ConfigManager {
 		if !self.initialized {
 			return nav;
 		}
-		let key = self.get_doc_key(path);
-		if let Some(doc) = self.data.borrow().documents.get(&key) {
+		let doc = self.doc(path);
+		if let Some(doc) = doc {
 			nav.positions.clone_from(&doc.navigation_history);
 			nav.index = doc.navigation_history_index;
 		}
 		nav
 	}
 
-	pub fn set_document_format(&self, path: &str, format: &str) {
+	pub fn set_document_format(&mut self, path: &str, format: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).format = format.to_string();
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).format = format.to_string();
+
+		self.dirty = true;
 	}
 
 	pub fn get_document_format(&self, path: &str) -> String {
 		if !self.initialized {
 			return String::new();
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).map(|d| d.format.clone()).unwrap_or_default()
+		let doc = self.doc(path);
+		doc.map(|d| d.format.clone()).unwrap_or_default()
 	}
 
-	pub fn set_document_speech(&self, path: &str, speech: &DocumentSpeech) {
+	pub fn set_document_speech(&mut self, path: &str, speech: &DocumentSpeech) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).speech = speech.clone();
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).speech = speech.clone();
+
+		self.dirty = true;
 	}
 
 	#[must_use]
@@ -186,20 +164,17 @@ impl ConfigManager {
 		if !self.initialized {
 			return DocumentSpeech::default();
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).map(|d| d.speech.clone()).unwrap_or_default()
+		let doc = self.doc(path);
+		doc.map(|d| d.speech.clone()).unwrap_or_default()
 	}
 
-	pub fn set_document_navigation_unit(&self, path: &str, unit: Option<NavigationUnit>) {
+	pub fn set_document_navigation_unit(&mut self, path: &str, unit: Option<NavigationUnit>) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).navigation_unit = unit;
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).navigation_unit = unit;
+
+		self.dirty = true;
 	}
 
 	#[must_use]
@@ -207,21 +182,18 @@ impl ConfigManager {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.navigation_unit)
+		let doc = self.doc(path);
+		doc.and_then(|d| d.navigation_unit)
 	}
 
 	/// `None` hands the document back to the app's page layout.
-	pub fn set_document_page_layout(&self, path: &str, layout: Option<PageLayout>) {
+	pub fn set_document_page_layout(&mut self, path: &str, layout: Option<PageLayout>) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).page_layout = layout;
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).page_layout = layout;
+
+		self.dirty = true;
 	}
 
 	#[must_use]
@@ -229,8 +201,8 @@ impl ConfigManager {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.page_layout)
+		let doc = self.doc(path);
+		doc.and_then(|d| d.page_layout)
 	}
 
 	/// The document's own page layout, or the app's where it has none.
@@ -240,16 +212,12 @@ impl ConfigManager {
 	}
 
 	/// `None` hands the braille book back to the app's table.
-	pub fn set_document_braille_table(&self, path: &str, table: Option<&str>) {
+	pub fn set_document_braille_table(&mut self, path: &str, table: Option<&str>) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).braille_table = table.map(str::to_owned);
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).braille_table = table.map(str::to_owned);
+		self.dirty = true;
 	}
 
 	/// The braille book's own table, `None` when it has none or the one it had is gone, as after an update drops it.
@@ -258,58 +226,51 @@ impl ConfigManager {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.braille_table.as_deref().and_then(braille::table_name))
+		self.doc(path).and_then(|d| d.braille_table.as_deref().and_then(braille::table_name))
 	}
 
-	pub fn set_document_password(&self, path: &str, password: &str) {
+	pub fn set_document_password(&mut self, path: &str, password: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			Self::doc_entry_mut(&mut data, key, path).password = password.to_string();
-		}
-		self.dirty.set(true);
+		self.doc_mut(path).password = password.to_string();
+
+		self.dirty = true;
 	}
 
 	pub fn get_document_password(&self, path: &str) -> String {
 		if !self.initialized {
 			return String::new();
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).map(|d| d.password.clone()).unwrap_or_default()
+		let doc = self.doc(path);
+		doc.map(|d| d.password.clone()).unwrap_or_default()
 	}
 
-	pub fn set_document_download(&self, path: &str, name: &str, size: u64) {
+	pub fn set_document_download(&mut self, path: &str, name: &str, size: u64) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let entry = Self::doc_entry_mut(&mut data, key, path);
-			entry.download_size = Some(size);
-			entry.download_name = Some(name.to_string());
-		}
-		self.dirty.set(true);
+		let entry = self.doc_mut(path);
+		entry.download_size = Some(size);
+		entry.download_name = Some(name.to_string());
+
+		self.dirty = true;
 	}
 
 	pub fn get_document_download_name(&self, path: &str) -> Option<String> {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.download_name.clone())
+		let doc = self.doc(path);
+		doc.and_then(|d| d.download_name.clone())
 	}
 
 	pub fn get_document_download_size(&self, path: &str) -> Option<u64> {
 		if !self.initialized {
 			return None;
 		}
-		let key = self.get_doc_key(path);
-		self.data.borrow().documents.get(&key).and_then(|d| d.download_size)
+		let doc = self.doc(path);
+		doc.and_then(|d| d.download_size)
 	}
 }
 
@@ -320,7 +281,7 @@ mod tests {
 
 	#[test]
 	fn a_documents_own_start_position_is_taken_once_and_never_over_paperbacks() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("new.qrd");
 		config.seed_document_position("new.qrd", 40.into());
 		assert_eq!(config.get_document_position("new.qrd"), 40);
@@ -334,7 +295,7 @@ mod tests {
 
 	#[test]
 	fn the_download_size_is_kept_for_each_link() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		assert_eq!(config.get_document_download_size("https://example.org/a.epub"), None);
 		config.set_document_download("https://example.org/a.epub", "a.epub", 1_500_000);
 		config.set_document_download("https://example.org/a.epub", "a.epub", 1_600_000);
@@ -344,7 +305,7 @@ mod tests {
 
 	#[test]
 	fn the_download_name_is_kept_for_each_link() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		assert_eq!(config.get_document_download_name("https://example.org/get?id=1"), None);
 		config.set_document_download("https://example.org/get?id=1", "Old.epub", 10);
 		config.set_document_download("https://example.org/get?id=1", "Moby Dick.epub", 10);
@@ -357,7 +318,7 @@ mod tests {
 
 	#[test]
 	fn each_document_keeps_its_own_navigation_unit() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		let heading = NavigationUnit::Segment { segment_type: SegmentTypeFfi::Heading };
 		assert_eq!(config.get_document_navigation_unit("a.epub"), None);
 		config.set_document_navigation_unit("a.epub", Some(heading));
@@ -370,7 +331,7 @@ mod tests {
 
 	#[test]
 	fn a_document_page_layout_overrides_the_app_one_until_cleared() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.set_page_layout(PageLayout::Lines);
 		config.set_document_page_layout("pattern.pdf", Some(PageLayout::Columns));
 		assert_eq!(config.page_layout_for("pattern.pdf"), PageLayout::Columns);
@@ -384,7 +345,7 @@ mod tests {
 
 	#[test]
 	fn a_braille_book_keeps_its_own_table_until_cleared() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.set_document_braille_table("old.brf", Some("en-us-g2.ctb"));
 		assert_eq!(config.get_document_braille_table("old.brf"), Some("en-us-g2.ctb"));
 		assert_eq!(config.get_document_braille_table("new.brf"), None);
@@ -410,11 +371,11 @@ mod tests {
 		config.initialized = true;
 		let path = "book.epub";
 		assert_eq!(config.get_temporary_bookmark(path), None);
-		config.set_temporary_bookmark(path, Some(42_000.into()));
-		assert_eq!(config.get_temporary_bookmark(path), Some(42_000.into()));
-		config.set_temporary_bookmark(path, Some(43_000.into()));
-		assert_eq!(config.get_temporary_bookmark(path), Some(43_000.into()));
-		config.set_temporary_bookmark(path, None);
+		config.set_temporary_bookmark(path, Some(42_000.into()), None);
+		assert_eq!(config.get_temporary_bookmark(path), Some((42_000.into(), None)));
+		config.set_temporary_bookmark(path, Some(43_000.into()), Some(90_500));
+		assert_eq!(config.get_temporary_bookmark(path), Some((43_000.into(), Some(90_500))));
+		config.set_temporary_bookmark(path, None, Some(1));
 		assert_eq!(config.get_temporary_bookmark(path), None);
 	}
 

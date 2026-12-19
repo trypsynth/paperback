@@ -57,7 +57,7 @@ pub(super) fn parse_ncx(
 		let (Some(title_offset), Some(position)) = (value(entry, TAG_TITLE), position) else { continue };
 		let Some(title) = index.string_at(title_offset) else { continue };
 		// The position is measured from inside the fragment, so its start is added back.
-		let filepos = frag_offsets.get(&fragment.unwrap_or(0)).copied().unwrap_or(0) + position;
+		let filepos = frag_offsets.get(&fragment.unwrap_or(0)).copied().unwrap_or(0).saturating_add(position);
 		let level = match value(entry, TAG_LEVEL) {
 			Some(0) | None => 1,
 			Some(level) => u32::try_from(level).unwrap_or(1),

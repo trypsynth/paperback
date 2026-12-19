@@ -176,7 +176,7 @@ fn announce_reloaded(frame: &Frame, dm: &DocumentManager, live_region_label: Sta
 
 pub fn clear_recent_documents(ctx: &Ctx) {
 	{
-		let cfg = ctx.config.lock().unwrap();
+		let mut cfg = ctx.config.lock().unwrap();
 		if !cfg.has_recent_documents() {
 			// TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 			announce_for_command(ctx.live_region_label, ctx.from_keyboard, t("No recent documents."));
