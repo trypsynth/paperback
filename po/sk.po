@@ -469,9 +469,9 @@ msgstr "Stranu %d nie je možné uložiť: %s."
 
 msgid "Scanning stopped. The %d page before it is safe."
 msgid_plural "Scanning stopped. The %d pages before it are safe."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Skenovanie bolo zastavené. %d predchádzajúca strana je v poriadku."
+msgstr[1] "Skenovanie bolo zastavené. %d predchádzajúce strany sú v poriadku."
+msgstr[2] "Skenovanie bolo zastavené. %d predchádzajúcich strán je v poriadku."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 msgid "A scanned page could not be read and was left out."
@@ -2341,7 +2341,6 @@ msgid "%s already exists. Replace it?"
 msgstr "Súbor %s už existuje. Chcete ho nahradiť?"
 
 #. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
-#, fuzzy
 msgid "%d of the image files already exists. Replace it?"
 msgid_plural "%d of the image files already exist. Replace them?"
 msgstr[0] "%d súbor obrázka už existuje. Želáte si ho nahradiť?"
@@ -4620,7 +4619,6 @@ msgid "This page has no text."
 msgstr "Táto strana neobsahuje žiadny text."
 
 #. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
-#, fuzzy
 msgid "This book is protected by DRM, so Paperback can't open it."
 msgstr "Táto kniha je chránená systémom DRM, aplikácia Paperback ju nedokáže otvoriť."
 
