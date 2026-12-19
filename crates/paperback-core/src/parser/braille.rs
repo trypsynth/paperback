@@ -8,8 +8,15 @@ mod tables;
 
 use std::{fs, path::Path};
 
-use anyhow::{Context, Result};
-use braille_kit::{Page, ascii::BrailleAscii, brf, cell::BLANK, layout::Layout, pef::Pef};
+use anyhow::{Context, Result, bail};
+use braille_kit::{
+	Page,
+	ascii::BrailleAscii,
+	brf,
+	cell::BLANK,
+	layout::{self, Layout},
+	pef::Pef,
+};
 use louis::{TranslationOptions, Translator};
 use rayon::prelude::*;
 
@@ -41,12 +48,18 @@ impl Parser for BrfParser {
 		tracing::debug!(path = %context.file_path, table = context.braille_table, "parsing BRF file");
 		let bytes =
 			fs::read(&context.file_path).with_context(|| format!("Failed to open BRF file '{}'", context.file_path))?;
+		// Programs other than braille translators have used `.brl` too, so one is read only if it looks like braille ASCII.
+		if !Path::new(&context.file_path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("brf"))
+			&& !brf::is_braille_ascii(&bytes)
+		{
+			bail!("'{}' isn't braille ASCII", context.file_path);
+		}
 		// One volume of a BARD book, opened on its own, is read with the table its book's package names.
 		let table = bopf::table_beside(Path::new(&context.file_path)).unwrap_or(context.braille_table);
 		let context = &ParserContext { braille_table: table, ..context.clone() };
 		let (translator, braille_ascii) = tables::back_translator(table)?;
 		let pages = likeliest_pages(&bytes, &braille_ascii, &translator, table);
-		let buffer = back_translate(&pages, &translator, context);
+		let buffer = back_translate(&pages, None, &translator, context);
 		tracing::debug!(path = %context.file_path, pages = pages.len(), "parsed BRF file");
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.set_buffer(buffer);
@@ -74,13 +87,13 @@ impl Parser for PefParser {
 			.with_context(|| format!("Failed to open PEF file '{}'", context.file_path))?;
 		let pef = match Pef::parse(&xml) {
 			Ok(pef) => pef,
-			Err(braille_kit::Error::NotPef) => anyhow::bail!("'{}' is not a PEF document", context.file_path),
+			Err(braille_kit::Error::NotPef) => bail!("'{}' is not a PEF document", context.file_path),
 			Err(error) => return Err(anyhow::Error::new(error).context("Invalid PEF document")),
 		};
 		let volumes: Vec<Vec<Page>> = pef.volumes.iter().map(|volume| volume.pages().cloned().collect()).collect();
 		let pages: Vec<Page> = volumes.iter().flatten().cloned().collect();
 		let (translator, _) = tables::back_translator(context.braille_table)?;
-		let buffer = back_translate(&pages, &translator, context);
+		let buffer = back_translate(&pages, pef.line_width(), &translator, context);
 		tracing::debug!(path = %context.file_path, volumes = volumes.len(), pages = pages.len(), "parsed PEF file");
 		let toc = if volumes.len() > 1 { volume_toc(&volumes, &buffer) } else { Vec::new() };
 		let title = pef.dublin_core("title").map_or_else(|| extract_title_from_path(&context.file_path), str::to_owned);
@@ -112,9 +125,15 @@ fn volume_toc(volumes: &[Vec<Page>], buffer: &DocumentBuffer) -> Vec<TocItem> {
 	toc
 }
 
-/// The pages as print, a paragraph to a line, with a marker where each page begins.
-fn back_translate(pages: &[Page], translator: &Translator, context: &ParserContext) -> DocumentBuffer {
-	let layout = Layout::of(pages, context.strip_running_text);
+/// The pages as print, a paragraph to a line, with a marker where each page begins. `line_width` is the cells a line holds when the file says, as a PEF does, and is otherwise measured from the lines.
+fn back_translate(
+	pages: &[Page],
+	line_width: Option<usize>,
+	translator: &Translator,
+	context: &ParserContext,
+) -> DocumentBuffer {
+	let options = layout::Options::new().strip_running_heads(context.strip_running_text);
+	let layout = Layout::with(pages, line_width.map_or(options, |width| options.line_width(width)));
 	print_buffer(&layout, |paragraph| {
 		if context.keep_braille { as_braille(paragraph) } else { translate_paragraph(translator, paragraph) }
 	})

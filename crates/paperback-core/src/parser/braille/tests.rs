@@ -3,7 +3,7 @@ use std::path::Path;
 use braille_kit::cell::{is_cell, north_american_cell};
 
 use super::*;
-use crate::util::test_support::TempDir;
+use crate::{parser::parser_supports_extension, util::test_support::TempDir};
 
 fn parse_with(
 	parser: &dyn Parser,
@@ -69,6 +69,21 @@ fn joins_a_paragraph_across_a_page_and_marks_where_the_page_begins() {
 
 fn keeping_braille(context: ParserContext) -> ParserContext {
 	context.with_keep_braille(true)
+}
+
+#[test]
+fn reads_a_brl_from_duxbury_as_a_braille_ready_file() {
+	assert!(parser_supports_extension("BRL"));
+	let document = parse(&BrfParser, "orbit.brl", ",! ,ORBIT ,R1D] #BJ IS ! _W'S MO/\r\n\x0c\x1a");
+	assert_eq!(document.buffer.content, "The Orbit Reader 20 is the world's most\n");
+}
+
+#[test]
+fn refuses_a_brl_that_isnt_braille_ascii() {
+	let error =
+		parse_with(&BrfParser, "drawing.brl", b"BRL\0\x01\x02\x03 v4 \x05\x06\x07\x08\x0e\x0f", |context| context)
+			.unwrap_err();
+	assert!(error.to_string().contains("isn't braille ASCII"), "{error}");
 }
 
 /// The paragraphs and pages are found as for print, and only the translation is left out.
