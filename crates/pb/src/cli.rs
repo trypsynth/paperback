@@ -18,7 +18,7 @@ pub struct Cli {
 	/// List the braille tables Braille Ready Files and PEF books can be read with, for --braille-table
 	#[arg(long)]
 	pub list_braille_tables: bool,
-	/// The braille table to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb (default: en-ueb-g2.ctb, Unified English Braille grade 2)
+	/// The braille table to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb, used even for a book that names or looks to be in another code (default: en-ueb-g2.ctb, Unified English Braille grade 2, or EBAE for an English book in EBAE)
 	#[arg(long, value_name = "TABLE")]
 	pub braille_table: Option<String>,
 	/// Keep braille books in braille, as Unicode braille, instead of back-translating them to print. --braille-table still says which braille a BRF is written in

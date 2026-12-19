@@ -93,6 +93,33 @@ impl DocumentManager {
 		}
 	}
 
+	/// The open book's key in the config, when it is a braille book read with a table a reader can choose for it alone.
+	pub fn active_braille_document(&self) -> Option<String> {
+		let tab = self.active_tab()?;
+		braille::reads_with_a_braille_table(&tab.local_path().to_string_lossy())
+			.then(|| tab.file_path.to_string_lossy().into_owned())
+	}
+
+	/// `None` hands the open braille book back to the app's table, telling EBAE from UEB again.
+	pub fn set_active_braille_table(&mut self, table: Option<&str>) {
+		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_braille_document()) else {
+			return;
+		};
+		let (inputs, style) = {
+			let mut cfg = self.config.lock().unwrap();
+			if cfg.get_document_braille_table(&path) == table {
+				return;
+			}
+			cfg.set_document_braille_table(&path, table);
+			cfg.flush();
+			let inputs =
+				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path));
+			(inputs, readability_style(&cfg))
+		};
+		let (password, forced_extension, settings) = inputs;
+		let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, &style);
+	}
+
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy) -> bool {
 		let Some(tab) = self.tabs.get_mut(index) else {
 			return false;
@@ -221,12 +248,15 @@ impl DocumentManager {
 
 /// `path` is the document's key in the config, which for a link is the link.
 pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
+	let own_braille_table = cfg.get_document_braille_table(path);
 	ParseSettings {
 		render_tables_inline: cfg.get_app_bool("render_tables_inline", true),
 		page_layout: cfg.page_layout_for(path),
 		strip_running_text: cfg.get_app_bool("strip_running_text", true),
 		markdown_dollar_math: cfg.get_app_bool("markdown_dollar_math", true),
-		braille_table: braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE)),
+		braille_table: own_braille_table
+			.unwrap_or_else(|| braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE))),
+		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 	}
 }
