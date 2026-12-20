@@ -49,7 +49,7 @@ impl BookmarkSoundMode {
 		if cfg!(target_os = "windows") || mode != Self::InUnit { mode } else { Self::OnBookmark }
 	}
 
-	pub fn save(self, config: &ConfigManager) {
+	pub fn save(self, config: &mut ConfigManager) {
 		config.set_app_int(MODE_KEY, self.to_config());
 		config.remove_app_key(OLD_KEY);
 	}

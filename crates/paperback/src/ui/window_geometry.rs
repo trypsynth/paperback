@@ -46,7 +46,7 @@ pub fn restore(frame: &Frame, config: &ConfigManager) {
 	}
 }
 
-pub fn save(frame: &Frame, config: &ConfigManager) {
+pub fn save(frame: &Frame, config: &mut ConfigManager) {
 	let maximized = frame.is_maximized();
 	config.set_app_bool(KEY_MAXIMIZED, maximized);
 	// A maximized rect is the whole display and a minimized one is parked off-screen; saving either would lose the size to un-maximize to.
@@ -112,7 +112,7 @@ mod tests {
 
 	#[test]
 	fn a_half_written_rect_is_rejected_rather_than_half_used() {
-		let config = scratch_config("partial");
+		let mut config = scratch_config("partial");
 		config.set_app_int(KEY_X, 100);
 		config.set_app_int(KEY_Y, 100);
 		config.set_app_int(KEY_WIDTH, 900);
@@ -121,7 +121,7 @@ mod tests {
 
 	#[test]
 	fn negative_coordinates_are_a_real_position_not_an_absent_one() {
-		let config = scratch_config("negative");
+		let mut config = scratch_config("negative");
 		config.set_app_int(KEY_X, -1920);
 		config.set_app_int(KEY_Y, -8);
 		config.set_app_int(KEY_WIDTH, 900);
@@ -131,7 +131,7 @@ mod tests {
 
 	#[test]
 	fn a_collapsed_size_is_rejected() {
-		let config = scratch_config("collapsed");
+		let mut config = scratch_config("collapsed");
 		config.set_app_int(KEY_X, 10);
 		config.set_app_int(KEY_Y, 10);
 		config.set_app_int(KEY_WIDTH, 0);

@@ -8,14 +8,14 @@ impl ConfigManager {
 		if !self.initialized {
 			return Vec::new();
 		}
-		self.data.borrow().speech_rules.clone()
+		self.data.speech_rules.clone()
 	}
 
-	pub fn set_speech_rules(&self, rules: Vec<SpeechRule>) {
+	pub fn set_speech_rules(&mut self, rules: Vec<SpeechRule>) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().speech_rules = rules;
-		self.dirty.set(true);
+		self.data.speech_rules = rules;
+		self.dirty = true;
 	}
 }

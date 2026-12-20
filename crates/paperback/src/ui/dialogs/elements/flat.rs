@@ -8,6 +8,7 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{FLAT_POPULATE_DELAY_MS, VIEW_LINKS, VIEW_LISTS, VIEW_PAGES, VIEW_TABLES};
+use crate::ui::once;
 
 struct PageEntry {
 	offset: DocPos,
@@ -226,22 +227,13 @@ pub(super) fn schedule_flat_fill(
 	view_choice: Choice,
 	selection: u32,
 ) {
-	let timer_holder: Rc<RefCell<Option<Timer<Frame>>>> = Rc::new(RefCell::new(None));
-	let holder = Rc::clone(&timer_holder);
-	let labels_for_tick = Rc::clone(flat_labels);
-	let views_for_tick = Rc::clone(views);
-	let timer = Timer::new(&frame);
-	timer.on_tick(move |_event| {
+	let labels = Rc::clone(flat_labels);
+	let views = Rc::clone(views);
+	once::after(&frame, FLAT_POPULATE_DELAY_MS, move || {
 		if view_choice.get_selection() == Some(selection) {
-			fill_flat_view(list, &labels_for_tick, &views_for_tick, view_choice, selection);
+			fill_flat_view(list, &labels, &views, view_choice, selection);
 		}
-		*holder.borrow_mut() = None;
 	});
-	if !timer.start(FLAT_POPULATE_DELAY_MS, true) {
-		fill_flat_view(list, flat_labels, views, view_choice, selection);
-		return;
-	}
-	*timer_holder.borrow_mut() = Some(timer);
 }
 
 fn fill_flat_view(

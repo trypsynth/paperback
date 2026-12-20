@@ -50,7 +50,7 @@ impl AppearanceSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("word_wrap", self.word_wrap);
 		config.set_app_int("max_line_length", self.line_length);
 		config.set_readability_font(&self.readability_font);

@@ -29,6 +29,11 @@ impl ConfigManagerFfi {
 	pub(crate) fn with<R>(&self, f: impl FnOnce(&ConfigManager) -> R) -> R {
 		f(&self.inner.lock().unwrap())
 	}
+
+	#[cfg(test)]
+	pub(crate) fn with_mut<R>(&self, f: impl FnOnce(&mut ConfigManager) -> R) -> R {
+		f(&mut self.inner.lock().unwrap())
+	}
 }
 
 /// A negative time means none, as `set_document_audio_time_ffi` treats it.
@@ -202,7 +207,7 @@ impl ConfigManagerFfi {
 	}
 
 	pub fn clear_recent_documents(&self) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		inner.clear_recent_documents();
 		inner.flush();
 	}
@@ -280,7 +285,7 @@ impl ConfigManagerFfi {
 
 	/// A point bookmark at `position`, or at the playback time for an audio-only book. Saved straight away, as desktop does.
 	pub fn add_bookmark(&self, path: String, position: DocPos, audio_ms: Option<i64>, note: String) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.add_audio_bookmark(&path, position, ms, &note),
 			None => inner.add_bookmark(&path, position, position, &note),
@@ -290,7 +295,7 @@ impl ConfigManagerFfi {
 
 	/// Takes the bookmark as [`Self::bookmark_at`] or a row gave it, so a range bookmark made on desktop is removed whole.
 	pub fn remove_bookmark(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.remove_audio_bookmark(&path, ms),
 			None => inner.remove_bookmark(&path, start, end),
@@ -299,7 +304,7 @@ impl ConfigManagerFfi {
 	}
 
 	pub fn set_bookmark_note(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>, note: String) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.update_audio_bookmark_note(&path, ms, &note),
 			None => inner.update_bookmark_note(&path, start, end, &note),

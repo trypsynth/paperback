@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"POT-Creation-Date: 2026-12-15 18:53-0700\n"
 "PO-Revision-Date: 2026-09-23 13:11+0200\n"
 "Last-Translator: Peter Vágner <pvagner@pvagner.sk>\n"
 "Language-Team: slovak\n"
@@ -161,12 +161,14 @@ msgid "Create a &Start Menu shortcut"
 msgstr "Vytvoriť odkaz v &ponuke štart"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr ""
 "Nastaviť Paperback ako predvolenú aplikáciu pre knihy vo formáte EPUB "
 "(*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "Nastaviť Paperback ako predvolenú aplikáciu pre PDF súbory (*.pdf)"
 
@@ -196,17 +198,15 @@ msgstr "Preberanie %s"
 msgid "Downloading %d of %d: %s"
 msgstr "Preberanie %d z %d: %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+msgid "Create a desktop shortcut"
+msgstr "Vytvoriť odkaz na pracovnej ploche"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 msgid "Add the pb command-line tool to PATH"
 msgstr "Pridať nástroj pb ovládaný z príkazového riadku do premennej PATH"
-
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-msgid "ZIP Archives (.zip)"
-msgstr "Archívy ZIP (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 msgid "OCR needs Tesseract. Install it from your package manager."
@@ -248,6 +248,10 @@ msgstr "Podávač dokumentov, jednostranný"
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 msgid "Document feeder, both sides"
 msgstr "Podávač dokumentov, obojstranný"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+msgid "Camera"
+msgstr "Kamera alebo fotoaparát"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 msgid "Page %d: no text found."
@@ -296,8 +300,8 @@ msgid ""
 "Page %d looks blank. If it is the wrong side up, turn it over and choose "
 "Rescan. Otherwise choose Skip to leave it out."
 msgstr ""
-"Strana %d vyzerá byť prázdna. Ak nie je otočená správne, prevráťte "
-"ju a potvrďte tlačidlo „Skenovať znovu“. V opačnom prípade stranu vynechajte "
+"Strana %d vyzerá byť prázdna. Ak nie je otočená správne, prevráťte ju a "
+"potvrďte tlačidlo „Skenovať znovu“. V opačnom prípade stranu vynechajte "
 "tlačidlom „Preskočiť“."
 
 #. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
@@ -309,8 +313,8 @@ msgid ""
 "Every page was blank. The pages might be the wrong side up. Turn the stack "
 "over and scan again."
 msgstr ""
-"Všetky strany vyzerajú byť prázdne. Možno nie sú otočené správne. "
-"Otočte papiere v podávači a skenujte znova."
+"Všetky strany vyzerajú byť prázdne. Možno nie sú otočené správne. Otočte "
+"papiere v podávači a skenujte znova."
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
 msgid ""
@@ -335,15 +339,14 @@ msgid_plural ""
 "%d blank pages left out. They might have been the wrong side up; turn them "
 "over and choose Scan More to scan them again."
 msgstr[0] ""
-"%d prázdna strana bola vynechaná. Možno nebola otočená správne; "
-"otočte ju, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ju znova."
+"%d prázdna strana bola vynechaná. Možno nebola otočená správne; otočte ju, "
+"potvrďte tlačidlo „Naskenovať viac“ a naskenujte ju znova."
 msgstr[1] ""
-"%d prázdne strany boli vynechané. Možno neboli otočené správne; "
-"otočte ich, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich znova."
+"%d prázdne strany boli vynechané. Možno neboli otočené správne; otočte ich, "
+"potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich znova."
 msgstr[2] ""
-"%d prázdnych strán bolo vynechaných. Možno neboli otočené správne; "
-"otočte ich, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich "
-"znova."
+"%d prázdnych strán bolo vynechaných. Možno neboli otočené správne; otočte "
+"ich, potvrďte tlačidlo „Naskenovať viac“ a naskenujte ich znova."
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 msgid "%d sheet"
@@ -433,6 +436,21 @@ msgstr ""
 "Stále prebieha rozpoznávanie naskenovaných strán. Uložiť alebo zavrieť "
 "budete môcť, keď vás PaperBack upozorní, že je dokument pripravený."
 
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "Uložené do súboru %s."
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "%d obrázok uložený, %s až %s."
+msgstr[1] "%d obrázky uložené, %s až %s."
+msgstr[2] "%d obrázkov uložených, %s až %s."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "Nie je možné uložiť naskenovaný dokument: %s"
+
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 msgid ""
 "A scan is still being read. Quit anyway? Pages already added are kept; pages "
@@ -451,9 +469,9 @@ msgstr "Stranu %d nie je možné uložiť: %s."
 
 msgid "Scanning stopped. The %d page before it is safe."
 msgid_plural "Scanning stopped. The %d pages before it are safe."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "Skenovanie bolo zastavené. %d predchádzajúca strana je v poriadku."
+msgstr[1] "Skenovanie bolo zastavené. %d predchádzajúce strany sú v poriadku."
+msgstr[2] "Skenovanie bolo zastavené. %d predchádzajúcich strán je v poriadku."
 
 #. TRANSLATORS: Said when a page came from the scanner but its image couldn't be read, so it was left out
 msgid "A scanned page could not be read and was left out."
@@ -486,7 +504,7 @@ msgid ""
 "that folder is where Paperback keeps scans in progress. Choose another "
 "folder."
 msgstr ""
-"PaperBack v tomto priečinku ukladá rozpracované skeny. Vyberte prosím iný "
+"PaperBack v tomto priečinku ukladá rozpracované skenované dokumenty. Vyberte prosím iný "
 "priečinok."
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
@@ -1536,15 +1554,15 @@ msgstr "Zadaný čas je mimo povolený rozsah."
 msgid "Image Text"
 msgstr "Text obrázka"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 msgid "Set Up Paperback"
 msgstr "Inštalácia Paperback"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
-msgid "Choose which file types should open in Paperback:"
-msgstr "Vyberte, ktoré typy súborov sa majú otvárať v programe Paperback:"
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
+msgid "Choose how to set up Paperback:"
+msgstr "Vyberte, ako nastaviť Paperback:"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Nastaviť"
 
@@ -1704,7 +1722,7 @@ msgstr "Vpravo"
 msgid "Justify"
 msgstr "V bloku"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
+#. TRANSLATORS: Title of the system dialog for picking a background color
 msgid "Choose a color"
 msgstr "Vybrať farbu"
 
@@ -1885,6 +1903,10 @@ msgstr "&Minimalizovať do systémovej oblasti"
 msgid "Check for &updates on startup"
 msgstr "Skontrolovať akt&ualizácie po spustení"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+msgid "After I say &no to an update, ask again:"
+msgstr "Po zamietnutí výzvy na aktualizáciu sa znovu opýtať:"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "&Jazyk:"
@@ -1892,6 +1914,21 @@ msgstr "&Jazyk:"
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Prispôsobiť &klávesové skratky..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "Next time Paperback starts"
+msgstr "Pri ďalšom spustení aplikácie Paperback"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "After 1 day"
+msgstr "Nasledujúci deň"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "O %d hodinu"
+msgstr[1] "O %d hodiny"
+msgstr[2] "O %d hodín"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2171,7 +2208,7 @@ msgstr "Čítanie"
 msgid "Audio"
 msgstr "Zvuk"
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 msgid "Appearance"
 msgstr "Vzhľad"
 
@@ -2264,14 +2301,15 @@ msgid "&Done"
 msgstr "&Hotovo"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 msgid "Save Scan"
-msgstr "Uložiť sken"
+msgstr "Uložiť naskenovaný dokument"
 
 msgid ""
 "%s hasn't been saved. Save it before closing? If you don't, the scan is "
 "deleted."
 msgstr ""
-"Dokument %s nebol uložený. Uložiť pred zatvorením? Ak sken neuložíte, bude "
+"Dokument %s nebol uložený. Uložiť pred zatvorením? Ak ho neuložíte, bude "
 "vymazaný."
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
@@ -2284,19 +2322,34 @@ msgstr "&Neuložiť"
 
 #. TRANSLATORS: Title of the file picker for saving a scanned document
 msgid "Save Scan As"
-msgstr "Uložiť sken ako"
+msgstr "Uložiť naskenovaný dokument ako"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.cbz) and the |*.cbz after it as they are
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Archív komixov (*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "Obrázky JPEG (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "Dokumenty PDF (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 msgid "%s already exists. Replace it?"
 msgstr "Súbor %s už existuje. Chcete ho nahradiť?"
 
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "%d súbor obrázka už existuje. Želáte si ho nahradiť?"
+msgstr[1] "%d súbory obrázka už existujú. Želáte si ich nahradiť?"
+msgstr[2] "%d súborov obrázka už existuje. Želáte si ich nahradiť?"
+
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 msgid "Unsaved Scans"
-msgstr "Neuložené skeny"
+msgstr "Neuložené naskenované dokumenty"
 
 msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
@@ -2484,10 +2537,6 @@ msgstr "Importovať údaje dokumentu"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "Heslo je povinné."
-
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-msgid "The scan could not be saved: %s"
-msgstr "Nie je možné uložiť naskenovaný dokument: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -3557,11 +3606,11 @@ msgstr "Sken"
 #. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
 msgid "Save Scan As is for scanned documents."
 msgstr ""
-"Uložiť naskenovaný dokument ako je určený len pre naskenované dokumenty."
+"Príkaz Uložiť naskenovaný dokument ako je určený len pre naskenované dokumenty."
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-msgid "Saved as %s."
-msgstr "Uložené do súboru %s."
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+msgid "Saving the scan..."
+msgstr "Ukladanie naskenovaného dokumentu..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 msgid "Recovering scans that were cut short..."
@@ -4304,6 +4353,10 @@ msgstr ""
 msgid "rootfile not found in container.xml"
 msgstr "Prvok rootfile nenájdený v súbore container.xml"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+msgid "No readable content found in the ZIP archive"
+msgstr "V zip archíve nebol nájdený žiadny čitateľný obsah"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 msgid "OPF package element missing"
 msgstr "Chýba prvok package v dokumente OPF"
@@ -4319,10 +4372,6 @@ msgstr "Nie je možné skonvertovať prvky spine: {}"
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
 msgstr "Dokument EPUB neobsahuje žiadny čitateľný obsah ({})"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-msgid "No readable content found in the ZIP archive"
-msgstr "V zip archíve nebol nájdený žiadny čitateľný obsah"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 msgid "Failed to convert FB2 XML to text"
@@ -4568,6 +4617,10 @@ msgstr "Súbor XPS neobsahuje žiadne strany"
 #. TRANSLATORS: Shown in place of an XPS page that has no text, such as a scanned one
 msgid "This page has no text."
 msgstr "Táto strana neobsahuje žiadny text."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "Táto kniha je chránená systémom DRM, aplikácia Paperback ju nedokáže otvoriť."
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 msgid "No file extension found for: {}"
@@ -4996,7 +5049,7 @@ msgstr "Nastavenia importované"
 msgid "Failed to import settings"
 msgstr "Nie je možné importovať nastavenia"
 
-#. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
+#. TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 #: swift
 msgid "Document Data"
 msgstr "Údaje dokumentu"
@@ -5006,13 +5059,13 @@ msgstr "Údaje dokumentu"
 msgid "More options"
 msgstr "Ďalšie možnosti"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to TTS Mode"
 msgstr "Prepnúť do režimu TTS"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to Text Mode"
 msgstr "Prepnúť do textového režimu"
 
@@ -5039,11 +5092,6 @@ msgstr "Žiadne prvky"
 #: swift
 msgid "Headings, images, and other elements will appear here."
 msgstr "V zozname sa tu zobrazia nadpisy, grafika a ďalšie prvky."
-
-#. TRANSLATORS: Shown in the main reading area when no document is currently open
-#: swift
-msgid "No document open"
-msgstr "Nie je otvorený žiadny dokument"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
@@ -5113,7 +5161,7 @@ msgstr "Prevod textu na reč"
 msgid "Voice"
 msgstr "Hlas"
 
-#. TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech rate slider
 #: swift
 msgid "Rate"
 msgstr "Tempo"
@@ -5123,7 +5171,7 @@ msgstr "Tempo"
 msgid "Speech Rate"
 msgstr "Tempo reči"
 
-#. TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech pitch slider
 #: kt swift
 msgid "Pitch"
 msgstr "Výška"
@@ -5590,7 +5638,7 @@ msgstr "Zbaliť"
 msgid "Expand"
 msgstr "Rozbaliť"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words."
 msgstr "Tento dokument obsahuje {} slov."
 
@@ -5639,7 +5687,7 @@ msgid "More Options"
 msgstr "Ďalšie možnosti"
 
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
+#: kt
 msgid "Pause Read Aloud"
 msgstr "Pozastaviť čítanie hlasom"
 
@@ -5827,7 +5875,7 @@ msgstr "Vlastné: {} minúty"
 #. replaced with the number. Which of the three forms is used depends on the target language's
 #. own plural rule, read from its catalogue (see nt() in Translations.kt). The "many" form's
 #. trailing character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: swift kt
+#: kt
 msgid "This document contains {} word."
 msgstr "Tento dokument obsahuje {} slovo."
 
@@ -5857,7 +5905,7 @@ msgstr "{} sekundu"
 msgid "{} seconds⁣"
 msgstr "{} sekúnd"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words.⁣"
 msgstr "Tento dokument obsahuje {} slov."
 
@@ -5914,7 +5962,7 @@ msgstr "Správca súborov"
 msgid "{}% through"
 msgstr "{}% hotovo"
 
-#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
+#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
 #: swift
 msgid ""
 "With VoiceOver, swipe up on the play button to move forward, or down to move "
@@ -6000,17 +6048,17 @@ msgstr "Vzorec"
 msgid "No matches."
 msgstr "Žiadne výsledky."
 
-#. TRANSLATORS: Appearance option following the phone's own light/dark setting
+#. TRANSLATORS: Font option using the phone's own sans-serif typeface
 #: swift
 msgid "System"
 msgstr "Podľa systému"
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 msgid "Light"
 msgstr "Svetlý"
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 msgid "Dark"
 msgstr "Tmavý"
@@ -6060,7 +6108,7 @@ msgstr "Nastavenia exportované"
 msgid "Language"
 msgstr "Jazyk:"
 
-#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
+#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
 #: kt swift
 msgid "Opens Paperback in the Settings app, where its language can be changed."
 msgstr ""
@@ -6178,7 +6226,6 @@ msgstr "Vlastné tempo"
 msgid "Own Pitch"
 msgstr "Vlastná výška"
 
-#. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 msgid "Whatever is switched off follows Settings."
 msgstr "Pre neaktivované položky sa použije parameter z nastavení"
@@ -6231,13 +6278,13 @@ msgstr "Zostáva {} slov"
 msgid "{} words left⁣"
 msgstr "Zostáva {} slov"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
+#: kt
 msgid "Show book progress"
 msgstr "Zobraziť priebeh knihy"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
+#: kt
 msgid "Show chapter progress"
 msgstr "Zobraziť priebeh kapitoly"
 
@@ -6416,6 +6463,84 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr ""
 "Klepnite na tlačidlo Pridať pravidlo, ak chcete zmeniť, ako sa vyslovujú "
 "niektoré slová alebo ich časti."
+
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: swift
+msgid "Navigate"
+msgstr "Navigácia"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: swift
+msgid "This Book"
+msgstr "Kniha"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: swift
+msgid "Read or listen to any book"
+msgstr "Čítať alebo počúvať knihy"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+msgid ""
+"Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any "
+"app that shares them."
+msgstr ""
+"Otvoriť môžete EPUB, PDF, Word a mnohé ďalšie formáty zo súborov, úložiska iCloud, alebo zdieľať "
+"z ktorejkoľvek inej aplikácie."
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: swift
+msgid "Open a Book"
+msgstr "Otvoriť knihu"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: swift
+msgid "Try a Sample Book"
+msgstr "Vyskúšať ukážku knihy"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: swift
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr "Otvorí ilustrovanú verziu knihy Alica v krajne zázrakov (anglicky)."
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+msgid "Reading mode"
+msgstr "Režim čítania"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: swift
+msgid "Listen"
+msgstr "Počúvanie"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: swift
+msgid "Read"
+msgstr "Čítanie"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: swift
+msgid "Serif"
+msgstr "Pätkové písmo"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: swift
+msgid "Paper Page"
+msgstr "Papierové strany"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: swift
+msgid "Book progress"
+msgstr "Priebeh knihy"
+
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "Archívy ZIP (.zip)"
+
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Vyberte, ktoré typy súborov sa majú otvárať v programe Paperback:"
+
+#~ msgid "No document open"
+#~ msgstr "Nie je otvorený žiadny dokument"
 
 #~ msgid "Play &sounds on bookmarks and notes"
 #~ msgstr "Prehrávať &zvuky pre záložky a poznámky"

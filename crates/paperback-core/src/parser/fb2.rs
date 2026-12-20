@@ -123,86 +123,97 @@ struct Place {
 	in_verse: bool,
 }
 
-fn serialize_without_binary(node: Node, output: &mut String, place: Place) {
-	match node.node_type() {
-		NodeType::Root => {
-			for child in node.children() {
-				serialize_without_binary(child, output, place);
-			}
-		}
-		NodeType::Element => {
-			let tag_name = node.tag_name().name();
-			if tag_name == "binary" {
-				return;
-			}
-			let mut place = place;
-			let tag_name = match tag_name {
-				"body" => {
-					place.in_body = true;
-					place.in_notes = node.attribute("name").is_some();
-					tag_name
-				}
-				"section" => {
-					place.sections += 1;
-					tag_name
-				}
-				"title" if place.in_body && !place.in_verse => {
-					let text = escape_xml(&title_text(node));
-					if place.in_notes && place.sections > 0 {
-						let _ = write!(output, "<p>{text}</p>");
-					} else {
-						let level = (place.sections + 1).min(6);
-						let _ = write!(output, "<h{level}>{text}</h{level}>");
-					}
-					return;
-				}
-				"poem" | "stanza" | "epigraph" | "cite" => {
-					place.in_verse = true;
-					"div"
-				}
-				"title" | "annotation" => "div",
-				"v" | "subtitle" | "text-author" => "p",
-				"empty-line" => "br",
-				_ => tag_name,
-			};
-			output.push('<');
-			output.push_str(tag_name);
-			for attr in node.attributes() {
-				output.push(' ');
-				output.push_str(attr.name());
-				output.push_str("=\"");
-				output.push_str(&escape_xml(attr.value()));
-				output.push('"');
-			}
-			if node.children().count() == 0 {
-				output.push_str("/>");
-			} else {
-				output.push('>');
-				for child in node.children() {
-					serialize_without_binary(child, output, place);
-				}
+/// What's left to write for a node: the node itself, or an element's end tag once its children are written.
+enum Step<'a, 'input> {
+	Visit(Node<'a, 'input>, Place),
+	Close(&'a str),
+}
+
+fn serialize_without_binary(root: Node, output: &mut String, place: Place) {
+	// A stack, not recursion: elements nest as deep as the file says, and a crafted book overflowed the thread's stack.
+	let mut steps = vec![Step::Visit(root, place)];
+	while let Some(step) = steps.pop() {
+		let (node, place) = match step {
+			Step::Visit(node, place) => (node, place),
+			Step::Close(tag_name) => {
 				output.push_str("</");
 				output.push_str(tag_name);
 				output.push('>');
+				continue;
 			}
-		}
-		NodeType::Text => {
-			if let Some(text) = node.text() {
-				output.push_str(&escape_xml(text));
+		};
+		match node.node_type() {
+			NodeType::Root => steps.extend(node.children().rev().map(|child| Step::Visit(child, place))),
+			NodeType::Element => {
+				let tag_name = node.tag_name().name();
+				if tag_name == "binary" {
+					continue;
+				}
+				let mut place = place;
+				let tag_name = match tag_name {
+					"body" => {
+						place.in_body = true;
+						place.in_notes = node.attribute("name").is_some();
+						tag_name
+					}
+					"section" => {
+						place.sections += 1;
+						tag_name
+					}
+					"title" if place.in_body && !place.in_verse => {
+						let text = escape_xml(&title_text(node));
+						if place.in_notes && place.sections > 0 {
+							let _ = write!(output, "<p>{text}</p>");
+						} else {
+							let level = (place.sections + 1).min(6);
+							let _ = write!(output, "<h{level}>{text}</h{level}>");
+						}
+						continue;
+					}
+					"poem" | "stanza" | "epigraph" | "cite" => {
+						place.in_verse = true;
+						"div"
+					}
+					"title" | "annotation" => "div",
+					"v" | "subtitle" | "text-author" => "p",
+					"empty-line" => "br",
+					_ => tag_name,
+				};
+				output.push('<');
+				output.push_str(tag_name);
+				for attr in node.attributes() {
+					output.push(' ');
+					output.push_str(attr.name());
+					output.push_str("=\"");
+					output.push_str(&escape_xml(attr.value()));
+					output.push('"');
+				}
+				if node.children().count() == 0 {
+					output.push_str("/>");
+				} else {
+					output.push('>');
+					steps.push(Step::Close(tag_name));
+					steps.extend(node.children().rev().map(|child| Step::Visit(child, place)));
+				}
 			}
-		}
-		NodeType::Comment => {
-			if let Some(text) = node.text() {
-				output.push_str("<!--");
-				output.push_str(text);
-				output.push_str("-->");
+			NodeType::Text => {
+				if let Some(text) = node.text() {
+					output.push_str(&escape_xml(text));
+				}
 			}
-		}
-		NodeType::PI => {
-			if let Some(text) = node.text() {
-				output.push_str("<?");
-				output.push_str(text);
-				output.push_str("?>");
+			NodeType::Comment => {
+				if let Some(text) = node.text() {
+					output.push_str("<!--");
+					output.push_str(text);
+					output.push_str("-->");
+				}
+			}
+			NodeType::PI => {
+				if let Some(text) = node.text() {
+					output.push_str("<?");
+					output.push_str(text);
+					output.push_str("?>");
+				}
 			}
 		}
 	}
@@ -457,6 +468,14 @@ mod tests {
 		let dir = TempDir::new("fb2-parser");
 		let path = dir.write_str("book.fb2", contents);
 		Fb2Parser.parse(&ParserContext::new(path))
+	}
+
+	#[test]
+	fn a_book_nested_past_the_stack_is_still_read() {
+		let depth = 100_000;
+		let body = format!("<body>{}<p>Deep</p>{}</body>", "<section>".repeat(depth), "</section>".repeat(depth));
+		let document = parse_fb2(&fb2_document("", &body)).expect("parsed");
+		assert_eq!(document.buffer.content.trim(), "Deep");
 	}
 
 	#[test]
