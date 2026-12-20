@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 20:12-0700\n"
+"POT-Creation-Date: 2026-12-19 20:52-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -6367,4 +6367,9 @@ msgstr ""
 #. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
 #: kt
 msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr ""
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+msgid "Chapter: {}"
 msgstr ""

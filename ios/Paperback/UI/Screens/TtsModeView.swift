@@ -107,12 +107,12 @@ struct TtsModeView: View {
 		.accessibilityHint(t("Double-tap to edit."))
 	}
 
-	/// Nil when the spoken text already contains it, as in a one-line paragraph, so the same words don't appear twice.
+	/// Nil when the spoken text or the heading already has it, as in a one-line paragraph or a chapter's title line, so the same words don't appear twice (#1504).
 	private var positionLine: String? {
 		guard let session = viewModel.activeSession else { return nil }
 		let line = session.getLineText(position: viewModel.reading.ttsPosition)
 			.trimmingCharacters(in: .whitespacesAndNewlines)
-		if line.isEmpty || viewModel.reading.currentSegmentText.contains(line) {
+		if line.isEmpty || line == chapterTitle || viewModel.reading.currentSegmentText.contains(line) {
 			return nil
 		}
 		return line
@@ -133,6 +133,7 @@ private struct ProgressScrubber: View {
 
 	var body: some View {
 		let time = reading.audioTimeText()
+		let chapter = reading.chapterProgress().map(chapterLineText)
 		VStack(spacing: 8) {
 			Slider(
 				value: Binding(get: { dragging ?? Double(percent) }, set: { dragging = $0 }),
@@ -145,7 +146,8 @@ private struct ProgressScrubber: View {
 			}
 			// TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
 			.accessibilityLabel(t("Book progress"))
-			.accessibilityValue([through, time].compactMap { $0 }.joined(separator: ", "))
+			// The chapter's line is in the value rather than a stop of its own, so it costs VoiceOver no extra swipe.
+			.accessibilityValue([through, time, chapter].compactMap { $0 }.joined(separator: ", "))
 			.accessibilityAdjustableAction { direction in
 				switch direction {
 				case .increment: step(by: 1)
@@ -159,6 +161,15 @@ private struct ProgressScrubber: View {
 				.monospacedDigit()
 				// The slider's value says the same.
 				.accessibilityHidden(true)
+			if let chapter {
+				Text(chapter)
+					.font(.caption)
+					.foregroundStyle(.secondary)
+					.monospacedDigit()
+					.lineLimit(1)
+					// The slider's value says the same.
+					.accessibilityHidden(true)
+			}
 		}
 	}
 

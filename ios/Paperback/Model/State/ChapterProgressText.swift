@@ -28,3 +28,11 @@ func chapterProgressText(_ progress: ChapterProgressFfi) -> String {
 	}
 	return parts.joined(separator: ", ")
 }
+
+/// The Listen screen's line under the book's progress, without the chapter's title, which the screen's heading already shows (#1504).
+func chapterLineText(_ progress: ChapterProgressFfi) -> String {
+	var untitled = progress
+	untitled.title = ""
+	// TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+	return t("Chapter: {}").replacingOccurrences(of: "{}", with: chapterProgressText(untitled))
+}

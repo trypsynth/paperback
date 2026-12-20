@@ -25,4 +25,12 @@ final class ChapterProgressTextTests: XCTestCase {
 			found: true, title: "Chapter 3", percent: 34, wordsLeft: -1, elapsedMs: 250_000, totalMs: 720_000)
 		XCTAssertEqual("Chapter 3, 4:10 of 12:00, 7:50 left", chapterProgressText(progress))
 	}
+
+	/// The Listen screen's heading already gives the title (#1504).
+	func testTheListenLineLeavesOutTheTitle() {
+		XCTAssertEqual("Chapter: 42%, 850 words left", chapterLineText(byWords("Chapter 3", 42, 850)))
+		let recorded = ChapterProgressFfi(
+			found: true, title: "Chapter 3", percent: 34, wordsLeft: -1, elapsedMs: 250_000, totalMs: 720_000)
+		XCTAssertEqual("Chapter: 4:10 of 12:00, 7:50 left", chapterLineText(recorded))
+	}
 }
