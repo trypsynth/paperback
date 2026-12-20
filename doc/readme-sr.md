@@ -2,23 +2,26 @@
 
 ## Uvod
 
-Paperback je lagan, brz i pristupačan čitač digitalnih knjiga, dokumenata i zvučnih knjiga za svakoga, od povremenih čitalaca do naprednih korisnika. Dizajniran je da bude pristupačan uz čitače ekrana, da bude brz i da pruži iskustvo bez bespotrebnog zatrpavanja.
+Paperback je čitač digitalnih knjiga, dokumenata i zvučnih knjiga. EPUB, PDF, Word i mnoge druge datoteke otvaraju se jedne pored drugih na karticama, a kroz sve njih se krećete, pretražujete ih i dodajete im knjižne oznake istim komandama. Može i da vam pročita bilo koju od njih naglas.
+
+Paperback u potpunosti radi sa čitačima ekrana, ali nije namenjen isključivo slepim čitaocima: možete da izaberete font, veličinu, boje i razmake koji vam odgovaraju.
 
 ## Sistemski zahtevi
 
-Paperback radi na Windowsu 10 i 11, svim modernim verzijama ARM macOS-a, Linuxu, iOS-u 17 ili novijem i Androidu 7 ili novijem. iOS i Android aplikacije su na App Storeu i Google Playu.
+Paperback radi na Windowsu 10 i novijim verzijama, macOS-u 15 i novijim verzijama i na većini Linux sistema. Na iPhoneu i iPadu zahteva iOS 17 ili noviji, a na Androidu Android 7 ili noviji. Aplikacije za telefone su na App Storeu i Google Playu.
 
 ## Funkcije
 
-* U potpunosti je samostalan i ne zahteva da bilo koji program bude instaliran na vašem računaru kako biste započeli čitanje.
-* Neverovatno brz, čak i na starijem hardveru.
-* Jednostavan interfejs sa karticama, koji vam dozvoljava da otvorite koliko god dokumenata želite jedan pored drugog.
+* Ne zahteva da ništa drugo bude instalirano kako biste počeli da čitate.
+* Velike knjige se otvaraju za tren, čak i na starom računaru.
+* Na karticama drži otvoreno onoliko dokumenata koliko želite.
 * Čuva vašu tačnu poziciju čitanja u svakom dokumentu koji otvorite.
 * Opciono pamti koje ste dokumente imali otvorene kada ste zatvorili program i vraća ih pri sledećem pokretanju.
 * Uključuje funkcije navigacije slične onima u režimu pregledanja web stranica mnogih čitača ekrana, koje vam omogućavaju da se lako i brzo krećete kroz dokumente.
 * Uključuje obiman dijalog pretrage, sa funkcijama kao što su istorija i podrška za regularne izraze.
 * Može se pokretati kao potpuno prenosni program, ili se instalirati uz automatsko pridruživanje vrsta datoteka.
-* Podržava ogromnu listu čestih formata datoteka.
+* Otvara više od dvadeset formata, navedenih u odeljku „Trenutno podržane vrste datoteka“.
+* Čita bilo koji dokument naglas glasom koji izaberete, onoliko brzo ili sporo koliko želite.
 * Reprodukuje zvučne knjige, uz promenljivu brzinu i knjižne oznake koje pamte tačno vreme.
 * Čita skenirane PDF stranice uz optičko prepoznavanje znakova ugrađeno u Windows i macOS, ili uz Tesseract na Linuxu.
 * Skenira papirne dokumente sa skenera sa ravnom platformom ili ulagačem dokumenata, naglas izgovarajući svaki korak, i čita ih uz optičko prepoznavanje znakova.
@@ -50,6 +53,7 @@ Paperback podržava sledeće formate i ekstenzije:
 
 * BARD Brajeve knjige Nacionalne bibliotečke službe (NLS), koje se čitaju kao jedna knjiga od svih svojih tomova, obrnuto prevedene u običan tekst Brajevim kodom koji navodi njihov paket (`.zip` koji BARD preuzima, ili njegov `.bopf` nakon raspakivanja)
 * Braille Ready Files i Portable Embosser Format knjige, obrnuto prevedene u običan tekst Brajevom tabelom koju izaberete (`.brf`, `.pef`)
+* Japanske Brajeve datoteke programa BES i uređivača koji pišu taj format, obrnuto prevedene u kana pismo japanskim Brajevim prevodiocem projekta [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kandži znaci se ne mogu vratiti, jer se pri prevođenju teksta na Brajevo pismo čuva samo njegov izgovor. Redovi koje je prepisivač označio kao naslove su takođe naslovi u Paperbacku i čine sadržaj.
 * Arhive stripova (`.cbz`, `.cbr`)
 * CHM datoteke pomoći (`.chm`)
 * DAISY knjige (`.opf`, `.zip`)
@@ -123,6 +127,13 @@ Paperback vam jednostavnim rečima govori kada nešto na stranici izgleda pogre�
 ### Čuvanje skena
 
 Nov sken je nedovršen posao, koji se čuva u folderu `scans` u folderu sa Paperbackovim podešavanjima dok ga ne sačuvate. Da biste ga zadržali, izaberite „Datoteka > Sačuvaj sken kao...“ i izaberite gde će biti sačuvan. Čuva se kao arhiva stripa (`.cbz`) sa slikama stranica, koju otvaraju Paperback i drugi čitači stripova. Tekst koji je Paperback pročitao čuva se u arhivi, pored svake stranice, tako da ponovno otvaranje, čak i na drugom računaru, ne pokreće ponovo optičko prepoznavanje znakova; drugi čitači stripova ga jednostavno zanemaruju. Nakon čuvanja, u Paperbacku je otvorena sačuvana kopija.
+
+Da biste poslali ili odštampali sken, izaberite drugu vrstu datoteke u dijalogu „Sačuvaj sken kao“:
+
+* „JPEG slike“ (`.jpg`) čuva svaku stranicu kao zasebnu sliku. Jedna stranica se čuva pod imenom koje upišete, a kada ih ima više, svaka dobija svoj broj iza imena, na primer `Račun 1.jpg` i `Račun 2.jpg`.
+* „PDF dokumenti“ (`.pdf`) čuva sve stranice zajedno u jednoj datoteci, svaku u veličini koju ima na papiru.
+
+Oba formata sadrže samo slike stranica, a ne tekst koji je Paperback pročitao, tako da sken ostaje otvoren i i dalje se vodi kao nesačuvan. Ako sken sačuvate u jednom od ovih formata kada vas Paperback, pri zatvaranju skena koji nije sačuvan, pita da li želite da ga sačuvate, Paperback zatvara sken i briše ga čim se datoteka sačuva.
 
 Kada zatvorite sken koji niste sačuvali, Paperback pita da li želite prvo da ga sačuvate. Ako izaberete „Ne čuvaj“, sken se briše.
 
@@ -266,6 +277,10 @@ Prečice sa interpunkcijskim znakovima nose imena tastera na američkoj tastatur
 * `Enter` na slici koja nije link: prikazuje tekst koji je prepoznat na slici, u prikazu koji `Escape` zatvara. Slika ostaje onakva kakva je bila, a tekst dokumenta se ne menja.
 * `Shift+F10` ili taster za meni (aplikacioni taster) u tekstu dokumenta: otvara kontekstni meni. Na slici u PDF-u, EPUB-u, HTML-u, Markdownu, CHM-u, FB2-u ili stripu, takođe nudi čuvanje slike u datoteku, a na Windowsu i macOS-u i čitanje teksta na njoj, što je način da pročitate sliku koja je ujedno i link.
 
+## Ažuriranja
+
+Paperback pri pokretanju proverava da li postoje ažuriranja, osim ako to ne isključite na kartici „Opšta“ u podešavanjima. Ako odbijete ažuriranje, Paperback vas pri pokretanju ponovo pita tek kada prođe 12 sati. Na istoj kartici to možete da promenite na 1 sat ili 1 dan, ili da podesite da vas pita već pri narednom pokretanju. Stavka „Proveri da li postoje ažuriranja“ u meniju „Pomoć“ uvek odmah proverava.
+
 ## Scribe for Documents
 
 Scribe for Documents je onlajn usluga kompanije Pneuma Solutions za pravljenje pristupačnih dokumenata: čita skenirane stranice i opisuje slike. Na Windowsu i macOS-u, Paperback može da joj pošalje dokument i pročita ono što se vrati. Potreban vam je Scribe nalog, a pretvaranje koristi jednu od vaših Scribe stranica za svaku stranicu dokumenta.
@@ -284,16 +299,17 @@ iOS i Android aplikacije koriste isti obrađivač za čitanje kao i desktop, tak
 ### Otvaranje dokumenata
 
 * Koristite dugme „Otvori knjigu“, ili otvorite dokument iz aplikacije Datoteke ili neke druge aplikacije i izaberite Paperback.
+* Na iOS-u, kada nijedan dokument nije otvoren, dugme „Isprobaj primer knjige“ otvara ilustrovanu knjigu *Alice's Adventures in Wonderland* (na engleskom) koja dolazi uz aplikaciju. Čuva se u Paperbackovom folderu u aplikaciji Datoteke, pa je odatle možete obrisati.
 * Na Androidu, umesto toga možete da uključite istraživač datoteka u aplikaciji u podešavanjima. Potrebna mu je dozvola za pristup svim datotekama, a velike datoteke otvara odmah umesto da ih prvo kopira.
-* Dugo pritisnite dugme „Otvori knjigu“ da uvezete ili izvezete podatke o dokumentu (`.paperback`), iste datoteke koje koristi desktop aplikacija.
+* Dugo pritisnite dugme „Otvori knjigu“ da biste uvezli ili izvezli podatke o dokumentu (`.paperback`), iste datoteke koje koristi desktop aplikacija. Na iOS-u, dugi pritisak i radnje čitača ekrana na tom dugmetu otvaraju i „Nedavne dokumente“.
 
 ### Čitanje i slušanje
 
-Obe aplikacije imaju dva načina za čitanje dokumenta. U tekstualnom režimu, tekst čitate svojim čitačem ekrana. U režimu čitanja naglas, Paperback vam čita tekst glasom koji izaberete u podešavanjima i nastavlja čitanje u pozadini i sa zaključanog ekrana. Prebacujte se između režima iz menija „Još opcija“.
+Obe aplikacije imaju dva načina za čitanje dokumenta. U tekstualnom režimu, tekst čitate svojim čitačem ekrana. U režimu čitanja naglas, Paperback vam čita tekst glasom koji izaberete u podešavanjima i nastavlja čitanje u pozadini i sa zaključanog ekrana. Na iOS-u se između njih prebacujete prekidačem „Slušaj“ / „Čitaj“ ispod kartica. Na Androidu se prebacujete iz menija „Još opcija“.
 
 Zvučne knjige, kao što su DAISY, M4B i MP3 knjige, umesto toga reprodukuju svoje snimke.
 
-U režimu čitanja naglas, ekran prikazuje koliko ste odmakli kroz knjigu. Dodirnite to da biste umesto toga videli poglavlje: njegovo ime, koliko ste odmakli kroz njega i koliko je reči u njemu preostalo, na primer „Poglavlje 3, 42%, 1.850 reči preostalo“. U zvučnoj knjizi prikazuje vreme, na primer „Poglavlje 3, 4:10 od 12:00, 7:50 preostalo“. Dodirnite ponovo da se vratite na celu knjigu.
+U režimu čitanja naglas, ekran prikazuje koliko ste odmakli kroz knjigu. Na iOS-u je to klizač: prevlačite nagore ili nadole po njemu, ili ga povucite, da biste se kretali kroz knjigu za po jedan procenat, odnosno kroz snimak u zvučnoj knjizi, a ime poglavlja u kojem se nalazite prikazano je na vrhu ekrana. Na Androidu ga dodirnite da biste umesto toga videli poglavlje: njegovo ime, koliko ste odmakli kroz njega i koliko je reči u njemu preostalo, na primer „Poglavlje 3, 42%, 1.850 reči preostalo“. U zvučnoj knjizi prikazuje vreme, na primer „Poglavlje 3, 4:10 od 12:00, 7:50 preostalo“. Dodirnite ga ponovo da se vratite na celu knjigu.
 
 ### Traka čitanja
 
@@ -323,27 +339,27 @@ Knjižne oznake i napomene su iste one koje koristi desktop, tako da se između 
 
 Meni „Još opcija“ je mesto gde se nalazi sve ostalo. Neke stavke rade malo drugačije u svakoj od aplikacija.
 
-* **Pređi u TTS režim ili Pređi u tekstualni režim:** prebacuje se između režima čitanja naglas i tekstualnog režima, opisanih iznad. U tekstualnom režimu, stavka „Čitanje naglas“ pokreće i pauzira čitanje naglas bez napuštanja tekstualnog režima.
+* **Pređi u TTS režim ili Pređi u tekstualni režim (Android):** prebacuje se između režima čitanja naglas i tekstualnog režima, opisanih iznad. U tekstualnom režimu, stavka „Čitanje naglas“ pokreće i pauzira čitanje naglas bez napuštanja tekstualnog režima.
 * **Sadržaj:** poglavlja knjige, otvorena na poglavlju koje čitate. Izaberite neko da odmah pređete na njega. Stavke koje imaju potpoglavlja se mogu proširiti i skupiti radnjama čitača ekrana.
 * **Knjižne oznake:** vaše knjižne oznake i napomene u ovom dokumentu, opisane iznad.
 * **Elementi:** lista naslova ili linkova dokumenta. Prebacujte se između njih biračem „Vrsta“ na iOS-u ili karticama na Androidu, a zatim izaberite element da pređete na njega.
 * **Pronađi:** upišite ono što tražite, ili izaberite raniju pretragu iz istorije pretrage, i izaberite da li želite da se razlikuju velika i mala slova, da se pronalaze samo cele reči ili da se koristi regularni izraz. „Pronađi prethodno“ i „Pronađi naredno“ skaču na podudaranje i izgovaraju gde ste stigli, a pretraga ostaje otvorena kako biste mogli da nastavite. U režimu čitanja naglas, pretraga se takođe prikazuje kao jedinica navigacije na traci čitanja, tako da odatle takođe možete da se krećete kroz podudaranja. Opcija **Zaustavi čitanje nakon rezultata pretrage** u podešavanjima, u odeljku „Tekst u govor“, podrazumevano je uključena i zaustavlja čitanje nakon pasusa koji sadrži podudaranje. Isključite je da biste nastavili čitanje od podudaranja, dok se kontrole za prethodno i naredno na traci čitanja i dalje kreću po rezultatima pretrage.
 * **Pređi na:** pređi u red, na stranicu ili na procenat dokumenta. Izaberite šta od toga želite biračem „Režim“.
-* **Nedavni dokumenti:** svaki dokument koji ste otvorili, označen kao trenutno otvoren, zatvoren ili kao da datoteka nedostaje. Svaki od njih ima dve radnje čitača ekrana: „Ukloni“ ga uklanja iz liste, a „Lociraj“ vam omogućava da pronađete dokument čija je datoteka premeštena. „Očisti nedavne dokumente“ prazni listu bez brisanja ijednog dokumenta.
-* **Zatvori sve:** zatvara sve otvorene dokumente.
-* **Broj reči:** broj reči u dokumentu.
+* **Nedavni dokumenti** (na iOS-u, dugim pritiskom na dugme „Otvori knjigu“)**:** svaki dokument koji ste otvorili, označen kao trenutno otvoren, zatvoren ili kao da datoteka nedostaje. Svaki od njih ima dve radnje čitača ekrana: „Ukloni“ ga uklanja iz liste, a „Lociraj“ vam omogućava da pronađete dokument čija je datoteka premeštena. „Očisti nedavne dokumente“ prazni listu bez brisanja ijednog dokumenta.
+* **Zatvori sve** (na iOS-u, dugim pritiskom ili radnjom čitača ekrana na bilo kojoj kartici, kada je otvoreno više kartica)**:** zatvara sve otvorene dokumente.
+* **Broj reči (Android):** broj reči u dokumentu. Na iOS-u ga prikazuju „Informacije o dokumentu“.
 * **Informacije o dokumentu:** naslov, autor, ime datoteke, koliko ste odmakli kroz dokument i broj reči, redova i znakova. Za zvučnu knjigu, takođe prikazuje koliko datoteka ima i, kada Paperback to može da utvrdi, koliko ukupno i u proseku traju.
 * **Izvezi:** čuva dokument kao običan tekst, HTML ili Markdown.
 * **Tajmer pre spavanja:** zaustavlja čitanje nakon 5, 10, 15, 30, 45 ili 60 minuta, ili nakon vremena koje sami izaberete. Ponovo ga otvorite dok radi da biste videli koliko je vremena preostalo, ili da ga otkažete.
 * **Pomoć:** otvara ovo uputstvo.
 * **Podešavanja:**
     * **Tekst u govor:** glas, brzina govora i visina, dugme „Reprodukuj primer“ da ih čujete i pauza između pasusa. Android takođe omogućava izbor sintetizatora govora. Na iOS-u se ovde nalazi i govorni rečnik: pravila koja menjaju način na koji se reči izgovaraju, za sve glasove ili samo za neke.
-    * **Čitljivost:** veličina teksta, prored, razmak između pasusa, poravnanje i tekst visokog kontrasta. iOS takođe ima svetli i tamni izgled.
+    * **Čitljivost:** veličina teksta, prored, razmak između pasusa, poravnanje i tekst visokog kontrasta. iOS takođe ima svetli i tamni izgled, serif font i toplu „Papirnu stranicu“, koja je podrazumevano uključena, a u režimu „Čitaj“ prikazuje slike iz knjige, čije opise VoiceOver i dalje čita.
     * **Ponašanje:** da li će se vaši dokumenti ponovo otvarati kada se aplikacija pokrene, u kom smeru pomera prevlačenje po dugmetu za reprodukciju i da li će dugmad za prethodno i naredno biti skrivena. Android ovde takođe ima istraživač datoteka u aplikaciji.
 
 ### Tastature i slušalice
 
-Uz tastaturu rade desktop prečice za otvaranje knjiga, nedavne dokumente, pretragu, prelazak na, sadržaj, broj reči, informacije o dokumentu, izvoz i tajmer pre spavanja, uz taster `Cmd` umesto `Ctrl` na iOS-u. Rade i tasteri sa jednim slovom za kretanje po naslovima, stranicama, linkovima i ostalom, a `razmak` reprodukuje i pauzira. Tasteri za knjižne oznake se takođe podudaraju sa desktopom: `B` i `Shift+B` prelaze na narednu i prethodnu knjižnu oznaku, `N` i `Shift+N` na narednu i prethodnu napomenu, `Ctrl+Shift+B` dodaje ili uklanja knjižnu oznaku, `Ctrl+Shift+N` dodaje ili uređuje napomenu, a `Ctrl+B` otvara listu knjižnih oznaka. Na iOS-u, tasteri sa jednim slovom dolaze do Paperbacka samo dok je VoiceOverova brza navigacija jednim slovom isključena.
+Uz tastaturu rade desktop prečice za otvaranje knjiga, nedavne dokumente, pretragu, prelazak na, sadržaj, broj reči (na Androidu), informacije o dokumentu, izvoz i tajmer pre spavanja, uz taster `Cmd` umesto `Ctrl` na iOS-u. Rade i tasteri sa jednim slovom za kretanje po naslovima, stranicama, linkovima i ostalom, a `razmak` reprodukuje i pauzira. Tasteri za knjižne oznake se takođe podudaraju sa desktopom: `B` i `Shift+B` prelaze na narednu i prethodnu knjižnu oznaku, `N` i `Shift+N` na narednu i prethodnu napomenu, `Ctrl+Shift+B` dodaje ili uklanja knjižnu oznaku, `Ctrl+Shift+N` dodaje ili uređuje napomenu, a `Ctrl+B` otvara listu knjižnih oznaka. Na iOS-u, tasteri sa jednim slovom dolaze do Paperbacka samo dok je VoiceOverova brza navigacija jednim slovom isključena.
 
 Na Androidu, taster na slušalicama reprodukuje i pauzira jednim pritiskom, kreće se napred sa dva pritiska i vraća se nazad sa tri.
 
@@ -400,6 +416,43 @@ Napomena: javno GitHub sponzorstvo smatram osnovom za automatsko dodavanje u ovu
 * Tyler Rodick
 
 ## Dnevnik promena
+
+### Verzija 1.3
+
+#### Dodato
+
+##### iOS
+* Prekidač „Slušaj“ / „Čitaj“ ispod kartica zamenjuje stavke za promenu režima u meniju. „Slušaj“ prikazuje poglavlje i veći odlomak teksta, uz klizač za kretanje kroz knjigu, a kontrole trake čitanja izgledaju kao dugmad.
+* „Čitaj“ prikazuje slike iz knjige, sa njihovim opisima kao potpisima.
+* Paperbackove sopstvene boje, topla „Papirna stranica“ i izbor serif fonta za tekst knjige. Na iPadu redovi zadržavaju udobnu širinu.
+* Kada nijedna knjiga nije otvorena, Paperback objašnjava šta radi i nudi „Otvori knjigu“ i „Isprobaj primer knjige“, koje otvara ilustrovanu knjigu Alice's Adventures in Wonderland (na engleskom).
+
+##### Skeniranje
+* „Sačuvaj sken kao...“ sada čuva sken i kao JPEG slike ili PDF. Ti formati sadrže samo slike, bez prepoznatog teksta.
+* Na Windowsu, „Skeniraj dokument“ takođe radi sa kamerama za dokumente, poput kamere PEARL kompanije Freedom Scientific. Svaki pritisak na „Skeniraj narednu stranicu“ snima jednu sliku, koja se posvetljuje radi optičkog prepoznavanja znakova.
+
+##### Novi formati
+* Japanske Brajeve datoteke programa BES i uređivača koji pišu taj format (`.bes`, `.bet`), obrnuto prevedene u kana pismo, sa naslovima koje je prepisivač označio.
+
+##### Opšte
+* Na Windowsu i macOS-u, slike se prikazuju u tekstu, ispod pasusa kojem pripadaju.
+* Na macOS-u, VoiceOver izgovara „link“ na linkovima u dokumentu i navodi ih u svom rotoru za linkove, a klik na link ga otvara, kao i taster `Enter`.
+* Za Kindle knjige kupljene na Amazonu i EPUB knjige zaključane Adobeovom, Appleovom ili Readium LCP zaštitom, Paperback sada kaže da su zaštićene DRM-om, umesto da ih prijavi kao neispravne.
+
+#### Promenjeno
+* Prikaz čitanja ima novi podrazumevani izgled: prelamanje reči, veći font, podebljani naslovi, margine i razmak između pasusa.
+* Nakon što odbijete ažuriranje, Paperback čeka 12 sati pre nego što vas ponovo pita, umesto da vas pita nakon svakog pokretanja. Izaberite 1 sat, 1 dan ili naredno pokretanje na kartici „Opšta“ u podešavanjima. „Proveri da li postoje ažuriranja“ i dalje uvek proverava.
+* iOS: meni „Još opcija“ je podeljen u grupe, „Nedavni dokumenti“ su na dugmetu „Otvori knjigu“, „Zatvori sve“ je na karticama, a „Broj reči“ više nije u meniju. „Informacije o dokumentu“ i dalje prikazuju broj reči.
+* iOS: brzina i visina govora u podešavanjima, kao i brzina na traci čitanja, za VoiceOver su sada svaka po jedna podesiva kontrola, a klizač napretka izgovara samo procenat.
+* Linux: podešavanje postavlja ista pitanja kao Windows instalacija, Paperback se prikazuje u meniju „Otvori pomoću“ za svaki format koji čita, a upravljači datoteka sada prepoznaju Brajeve, Info, OS/2 i Kindle datoteke.
+
+#### Popravljeno
+* U kineskim i japanskim knjigama svaki znak i svaka kana računaju se kao reč, pa broj reči i vreme čitanja više nisu daleko manji od stvarnih.
+* Zip arhiva sa delovima zvučne knjige napravljena na Macu više ne prikazuje skrivene datoteke Maca kao numere i otvara se mnogo brže.
+* iOS: dugi pasusi se čitaju do kraja na iOS-u 27.2, umesto da čitanje preskoči na naredni pasus.
+* iOS: zaključani ekran prikazuje koliko ste odmakli kroz zvučnu knjigu i koliko ona traje.
+* iOS: knjige ponovo otvorene pri pokretanju prikazuju se kao otvorene u „Nedavnim dokumentima“, svaka knjiga je navedena samo jednom, a knjiga u Paperbackovom sopstvenom folderu ponovo se pronalazi nakon ponovne instalacije.
+* Linux: prored i razmak između pasusa sada rade.
 
 ### Verzija 1.2
 

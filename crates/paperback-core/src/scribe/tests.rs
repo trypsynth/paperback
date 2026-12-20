@@ -5,7 +5,7 @@ use std::{
 	thread::{self, JoinHandle},
 };
 
-use rustls::ClientConfig;
+use rustls::crypto::CryptoProvider;
 
 use super::*;
 
@@ -113,7 +113,7 @@ fn the_calls_can_run_on_another_thread() {
 #[test]
 fn a_tls_connection_can_be_configured_without_naming_a_provider() {
 	let _scribe = offline(&MemoryStore::default());
-	let _config = ClientConfig::builder();
+	assert!(CryptoProvider::get_default().is_some(), "no TLS provider is installed");
 }
 
 /// Sends `target` to `uri`'s port as the browser would, and gives back the response.

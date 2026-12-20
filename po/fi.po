@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 18:54-0700\n"
-"PO-Revision-Date: 2026-12-14 19:52+0200\n"
+"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"PO-Revision-Date: 2026-12-16 21:59+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -246,6 +246,10 @@ msgstr "Yksipuolinen arkinsyöttölaite"
 msgid "Document feeder, both sides"
 msgstr "Kaksipuolinen arkinsyöttölaite"
 
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+msgid "Camera"
+msgstr "Kamera"
+
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 msgid "Page %d: no text found."
 msgstr "Sivu %d: tekstiä ei löydy."
@@ -424,7 +428,6 @@ msgid "Saved as %s."
 msgstr "Tallennettu nimellä %s."
 
 #. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
-#| msgid "Saved as %s."
 msgid "Saved %d image, %s to %s."
 msgid_plural "Saved %d images, %s to %s."
 msgstr[0] "%d kuva tallennettu (%s–%s)."
@@ -1535,7 +1538,6 @@ msgid "Set Up Paperback"
 msgstr "Paperbackin asetusten määritys"
 
 #. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
-#| msgid "Show or Hide Paperback"
 msgid "Choose how to set up Paperback:"
 msgstr "Valitse, miten haluat määrittää Paperbackin:"
 
@@ -1699,7 +1701,7 @@ msgstr "Oikealla"
 msgid "Justify"
 msgstr "Molemmissa reunoissa"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
+#. TRANSLATORS: Title of the system dialog for picking a background color
 msgid "Choose a color"
 msgstr "Valitse väri"
 
@@ -1895,7 +1897,6 @@ msgid "Customize &Keyboard Shortcuts..."
 msgstr "Muokkaa &pikanäppäimiä..."
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
-#| msgid "Set Up Paperback"
 msgid "Next time Paperback starts"
 msgstr "Paperbackin seuraavan käynnistyksen yhteydessä"
 
@@ -1904,8 +1905,6 @@ msgid "After 1 day"
 msgstr "Päivän kuluttua"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
-#| msgid "%d hour"
-#| msgid_plural "%d hours"
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "%d tunnin kuluttua"
@@ -2186,7 +2185,7 @@ msgstr "Lukeminen"
 msgid "Audio"
 msgstr "Ääni"
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 msgid "Appearance"
 msgstr "Ulkoasu"
 
@@ -2319,7 +2318,6 @@ msgid "%s already exists. Replace it?"
 msgstr "Tiedosto %s on jo olemassa. Korvataanko se?"
 
 #. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
-#| msgid "%s already exists. Replace it?"
 msgid "%d of the image files already exists. Replace it?"
 msgid_plural "%d of the image files already exist. Replace them?"
 msgstr[0] "%d kuvatiedosto on jo olemassa. Korvataanko se?"
@@ -3572,7 +3570,6 @@ msgstr ""
 "asiakirjoille."
 
 #. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
-#| msgid "Sending the report..."
 msgid "Saving the scan..."
 msgstr "Skannausta tallennetaan..."
 
@@ -4574,7 +4571,6 @@ msgid "This page has no text."
 msgstr "Sivulla ei ole tekstiä."
 
 #. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
-#| msgid "This document is encrypted in a way Paperback cannot open: {}"
 msgid "This book is protected by DRM, so Paperback can't open it."
 msgstr "Tämä kirja on DRM-suojattu, eikä Paperback voi avata sitä."
 
@@ -5003,7 +4999,7 @@ msgstr "Asetukset tuotu"
 msgid "Failed to import settings"
 msgstr "Asetusten tuonti epäonnistui"
 
-#. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
+#. TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 #: swift
 msgid "Document Data"
 msgstr "Asiakirjan tiedot"
@@ -5013,13 +5009,13 @@ msgstr "Asiakirjan tiedot"
 msgid "More options"
 msgstr "Lisää vaihtoehtoja"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to TTS Mode"
 msgstr "Vaihda tekstistä puheeksi -tilaan"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to Text Mode"
 msgstr "Vaihda tekstitilaan"
 
@@ -5046,11 +5042,6 @@ msgstr "Ei elementtejä"
 #: swift
 msgid "Headings, images, and other elements will appear here."
 msgstr "Otsikot, kuvat ja muut elementit näytetään tässä."
-
-#. TRANSLATORS: Shown in the main reading area when no document is currently open
-#: swift
-msgid "No document open"
-msgstr "Ei avointa asiakirjaa"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
@@ -5120,17 +5111,17 @@ msgstr "Tekstistä puheeksi"
 msgid "Voice"
 msgstr "Ääni"
 
-#. TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech rate slider
 #: swift
 msgid "Rate"
-msgstr "Nopeus"
+msgstr "Puhenopeus"
 
 #. TRANSLATORS: VoiceOver accessibility label for the read-aloud bar's speech rate control
 #: kt swift
 msgid "Speech Rate"
 msgstr "Puhenopeus"
 
-#. TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech pitch slider
 #: kt swift
 msgid "Pitch"
 msgstr "Äänenkorkeus"
@@ -5389,7 +5380,7 @@ msgstr "Asiakirjassa ei ole sisällysluetteloa."
 #. TRANSLATORS: Accessibility label for the control that picks which unit (sentence, paragraph, etc.) prev/next buttons navigate by
 #: kt swift
 msgid "Navigation unit"
-msgstr "Navigoinnin tarkkuus"
+msgstr "Navigointitapa"
 
 #. TRANSLATORS: Accessibility label for the "previous" button when navigating audio by time; {} is an amount like "30 seconds"
 #: swift
@@ -5596,7 +5587,7 @@ msgstr "Kutista"
 msgid "Expand"
 msgstr "Laajenna"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words."
 msgstr "Asiakirjassa on {} sanaa."
 
@@ -5645,7 +5636,7 @@ msgid "More Options"
 msgstr "Lisää vaihtoehtoja"
 
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
+#: kt
 msgid "Pause Read Aloud"
 msgstr "Pysäytä tekstistä puheeksi -toiminto"
 
@@ -5831,7 +5822,7 @@ msgstr "Oma: {} minuuttia⁣"
 #. replaced with the number. Which of the three forms is used depends on the target language's
 #. own plural rule, read from its catalogue (see nt() in Translations.kt). The "many" form's
 #. trailing character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: swift kt
+#: kt
 msgid "This document contains {} word."
 msgstr "Asiakirjassa on {} sana."
 
@@ -5861,7 +5852,7 @@ msgstr "{} sekunti"
 msgid "{} seconds⁣"
 msgstr "{} sekuntia⁣"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words.⁣"
 msgstr "Asiakirjassa on {} sanaa.⁣"
 
@@ -5918,7 +5909,7 @@ msgstr "Tiedostoselain"
 msgid "{}% through"
 msgstr "{} % luettu"
 
-#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
+#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
 #: swift
 msgid ""
 "With VoiceOver, swipe up on the play button to move forward, or down to move "
@@ -6004,17 +5995,17 @@ msgstr "Kaava"
 msgid "No matches."
 msgstr "Hakutuloksia ei löydy."
 
-#. TRANSLATORS: Appearance option following the phone's own light/dark setting
+#. TRANSLATORS: Font option using the phone's own sans-serif typeface
 #: swift
 msgid "System"
 msgstr "Järjestelmän asetus"
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 msgid "Light"
 msgstr "Vaalea"
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 msgid "Dark"
 msgstr "Tumma"
@@ -6022,7 +6013,7 @@ msgstr "Tumma"
 #. TRANSLATORS: Toggle that renders document text in pure black on white, or white on black
 #: kt swift
 msgid "High Contrast Text"
-msgstr "Suuren kontrastin teksti"
+msgstr "Suurikontrastinen teksti"
 
 #. TRANSLATORS: Toggle that removes the reading bar's previous/next buttons from the screen reader's swipe order, since the play button's swipe up/down does the same thing
 #: kt swift
@@ -6064,7 +6055,7 @@ msgstr "Asetukset viety"
 msgid "Language"
 msgstr "Kieli"
 
-#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
+#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
 #: kt swift
 msgid "Opens Paperback in the Settings app, where its language can be changed."
 msgstr ""
@@ -6182,7 +6173,6 @@ msgstr "Kirjakohtainen puhenopeus"
 msgid "Own Pitch"
 msgstr "Kirjakohtainen äänenkorkeus"
 
-#. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 msgid "Whatever is switched off follows Settings."
 msgstr ""
@@ -6236,13 +6226,13 @@ msgstr "jäljellä {} sanaa"
 msgid "{} words left⁣"
 msgstr "jäljellä {} sanaa⁣"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
+#: kt
 msgid "Show book progress"
 msgstr "Näytä kirjan edistyminen"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
+#: kt
 msgid "Show chapter progress"
 msgstr "Näytä luvun edistyminen"
 
@@ -6421,3 +6411,83 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr ""
 "Lisää sääntö -painikkeella voit lisätä säännön, joka määrittää, miten sana "
 "tai muu korvattava teksti puhutaan."
+
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: swift
+#| msgid "Navigate by pages"
+msgid "Navigate"
+msgstr "Siirtyminen"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: swift
+#| msgid "Speech for This Book"
+msgid "This Book"
+msgstr "Kirjan toiminnot"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: swift
+#| msgid "Restore last open book"
+msgid "Read or listen to any book"
+msgstr "Lue tai kuuntele kirjaa"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+msgid ""
+"Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any "
+"app that shares them."
+msgstr ""
+"Voit avata EPUB-, PDF- ja Word-tiedostoja sekä monia muita tiedostomuotoja "
+"Tiedostot-sovelluksesta, iCloud Drivesta tai muista tiedostojen jakamista "
+"tukevista apeista."
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: swift
+#| msgid "Open Book"
+msgid "Open a Book"
+msgstr "Avaa kirja"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: swift
+msgid "Try a Sample Book"
+msgstr "Kokeile esimerkkikirjaa"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: swift
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr ""
+"Avaa englanninkielisen Liisan seikkailut ihmemaassa -kirjan kuvituksineen."
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+#| msgid "Reading"
+msgid "Reading mode"
+msgstr "Lukutila"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: swift
+#| msgid "List"
+msgid "Listen"
+msgstr "Kuuntele"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: swift
+#| msgid "Ready"
+msgid "Read"
+msgstr "Lue"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: swift
+msgid "Serif"
+msgstr "Päätteellinen"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: swift
+#| msgid "Paperback"
+msgid "Paper Page"
+msgstr "Paperinsävyinen sivu"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: swift
+#| msgid "Show book progress"
+msgid "Book progress"
+msgstr "Kirjan edistyminen"

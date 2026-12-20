@@ -139,8 +139,8 @@ fn apply_settings(
 ) -> bool {
 	let current_language = TranslationManager::instance().lock().unwrap().current_language();
 	let old = dialogs::OptionsDialogResult::load(&config.lock().unwrap(), book);
-	let cfg = config.lock().unwrap();
-	options.save(&cfg, book);
+	let mut cfg = config.lock().unwrap();
+	options.save(&mut cfg, book);
 	logkeeper::set_level(options.advanced.log_level);
 	cfg.flush();
 	tracing::info!("settings saved");
@@ -222,7 +222,7 @@ pub(super) fn handle_customize_shortcuts(
 	};
 	if let Some(updated) = dialogs::prompt_for_shortcuts(frame, &initial) {
 		{
-			let cfg = config.lock().unwrap();
+			let mut cfg = config.lock().unwrap();
 			cfg.set_shortcuts(&updated.shortcuts);
 			cfg.set_hotkey(updated.window_hotkey.as_ref());
 			cfg.flush();

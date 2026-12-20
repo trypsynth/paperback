@@ -58,7 +58,7 @@ pub fn reword_placeholders(doc: &mut Document, image_pages_read: bool) {
 		})
 		.collect();
 	if !edits.is_empty() {
-		doc.buffer.replace_ranges(edits);
+		doc.replace_ranges(edits);
 	}
 }
 
@@ -120,7 +120,7 @@ pub fn pages(
 	let pages_wanted = edits.len();
 	let edits: Vec<Edit> =
 		edits.into_iter().map(|edit| Edit { start: edit.start, end: edit.end, text: edit.text }).collect();
-	doc.buffer.replace_ranges(edits);
+	doc.replace_ranges(edits);
 	// After the text is in place, so a run that recognised most of a book still produces it.
 	for (page, error) in &failures {
 		eprintln!("pb: page {page} could not be read: {error}");
@@ -296,7 +296,7 @@ mod tests {
 		let edits = page_edits(pages, selection);
 		let edits: Vec<Edit> =
 			edits.into_iter().map(|edit| Edit { start: edit.start, end: edit.end, text: edit.text }).collect();
-		pages.buffer.replace_ranges(edits);
+		pages.replace_ranges(edits);
 		pages.buffer.content.clone()
 	}
 
@@ -389,7 +389,7 @@ mod tests {
 		edits[0].text = "read from the first page".to_string();
 		let edits: Vec<Edit> =
 			edits.into_iter().map(|edit| Edit { start: edit.start, end: edit.end, text: edit.text }).collect();
-		doc.buffer.replace_ranges(edits);
+		doc.replace_ranges(edits);
 		assert_eq!(doc.buffer.content, format!("read from the first page\n{}\n", image_only_placeholder()));
 	}
 
@@ -414,7 +414,7 @@ mod tests {
 		edits[0].text = "balloon one".to_string();
 		let edits: Vec<Edit> =
 			edits.into_iter().map(|edit| Edit { start: edit.start, end: edit.end, text: edit.text }).collect();
-		doc.buffer.replace_ranges(edits);
+		doc.replace_ranges(edits);
 		assert_eq!(
 			doc.buffer.content,
 			format!("balloon one\n{placeholder}\n"),
@@ -449,7 +449,7 @@ mod tests {
 			.into_iter()
 			.map(|edit| Edit { start: edit.start, end: edit.end, text: format!("{}\n", edit.text) })
 			.collect();
-		doc.buffer.replace_ranges(edits);
+		doc.replace_ranges(edits);
 		assert_eq!(
 			doc.buffer.content, "words for page 1\nwords for page 2\nwords for page 3\n",
 			"each page on its own line"
@@ -477,7 +477,7 @@ mod tests {
 			.drain(..1)
 			.map(|edit| Edit { start: edit.start, end: edit.end, text: format!("{}\n", edit.text) })
 			.collect();
-		doc.buffer.replace_ranges(edits);
+		doc.replace_ranges(edits);
 		assert!(
 			doc.buffer.markers.iter().all(|marker| marker.mtype != MarkerType::Heading1),
 			"a heading from the text the page gave up survived"

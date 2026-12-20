@@ -391,3 +391,16 @@ fn a_table_cell_reads_links_content_controls_and_nested_tables() {
 	);
 	assert!(buffer.content.starts_with("[Table]: Linked Filled Inner"), "{:?}", buffer.content);
 }
+
+#[test]
+fn content_nested_past_the_stack_is_still_read() {
+	let depth = 100_000;
+	let xml = format!(
+		"<document><body>{}<p><r><t>Deep</t></r></p>{}</body></document>",
+		"<sdt>".repeat(depth),
+		"</sdt>".repeat(depth)
+	);
+	let xml_doc = XmlDocument::parse(&xml).expect("valid xml");
+	let buffer = walk(&xml_doc, false, Numbering::default());
+	assert_eq!(buffer.content.trim(), "Deep");
+}

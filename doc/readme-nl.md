@@ -1,29 +1,29 @@
-<!-- machine-translated from doc/readme.md (source-hash: 25148c4110946c94; sections: af99ce08,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
-# Paperback - versie 1.2
+# Paperback - versie 1.3
 
 ## Inleiding
 
-Paperback is een lezer voor e-books, documenten en audioboeken. EPUB's, PDF's, Word-bestanden en meer openen naast elkaar in tabbladen, en je navigeert door ze allemaal, doorzoekt ze en plaatst bladwijzers met dezelfde opdrachten. Paperback kan ze ook allemaal voorlezen.
+Paperback is een lezer voor e-books, documenten en audioboeken. EPUB's, PDF's, Word-bestanden en meer open je naast elkaar in tabbladen. In al die documenten gebruik je dezelfde opdrachten om te navigeren, te zoeken en bladwijzers te plaatsen. Paperback kan ze ook allemaal voorlezen.
 
-Paperback werkt volledig met schermlezers, maar is niet alleen voor blinde lezers: je kunt het lettertype, de grootte, de kleuren en de regelafstand kiezen die bij jou passen.
+Paperback werkt volledig met schermlezers, maar is niet alleen bedoeld voor blinde lezers: je kiest zelf het lettertype, de grootte, de kleuren en de regelafstand die bij jou passen.
 
 ## Systeemvereisten
 
-Paperback draait op Windows 10 en nieuwer, macOS 15 en nieuwer en de meeste Linux-systemen. Op iPhone en iPad heeft het iOS 17 of nieuwer nodig, en op Android heeft het Android 7 of nieuwer nodig. De apps voor telefoons staan in de App Store en op Google Play.
+Paperback draait op Windows 10 en nieuwer, macOS 15 en nieuwer en de meeste Linux-systemen. Op iPhone en iPad heeft het iOS 17 of nieuwer nodig, op Android versie 7 of nieuwer. De apps staan in de App Store en op Google Play.
 
 ## Functies
 
-* Heeft niets anders nodig om te beginnen met lezen.
-* Grote boeken openen in een oogwenk, zelfs op een oude computer.
-* Houdt zoveel documenten in tabbladen open als je wilt.
+* Heeft geen andere software nodig om te beginnen met lezen.
+* Opent grote boeken in een oogwenk, zelfs op een oude computer.
+* Houdt zoveel documenten in tabbladen open als je maar wilt.
 * Bewaart je exacte leespositie in elk document dat je opent.
 * Onthoudt desgewenst welke documenten je open had toen je het programma afsloot en heropent ze bij de volgende start.
 * Bevat navigatiefunctionaliteit die lijkt op de bladermodus van veel schermlezers, om snel en eenvoudig door documenten te navigeren.
 * Bevat een robuust zoekvenster, met functies zoals geschiedenis en ondersteuning voor reguliere expressies.
 * Kan volledig portable worden uitgevoerd of worden geïnstalleerd met automatisch ingestelde bestandstoewijzingen.
-* Opent meer dan twintig indelingen, vermeld onder Momenteel ondersteunde bestandstypen.
-* Leest elk document hardop voor in de stem die je kiest, zo snel of langzaam als je wilt.
+* Opent meer dan twintig formaten (zie Momenteel ondersteunde bestandstypen).
+* Leest elk document voor met de stem die je kiest, zo snel of langzaam als je wilt.
 * Speelt audioboeken af, met instelbare snelheid en bladwijzers die het exacte tijdstip onthouden.
 * Leest gescande PDF-pagina's met de OCR die in Windows en macOS is ingebouwd, of met Tesseract op Linux.
 * Scant papieren documenten met een flatbedscanner of een scanner met documentinvoer, zegt elke stap hardop en leest ze met OCR.
@@ -51,11 +51,11 @@ Als JAWS niets zegt wanneer je op een toets drukt die iets zou moeten melden, op
 
 ## Momenteel ondersteunde bestandstypen
 
-Paperback ondersteunt de volgende indelingen en extensies:
+Paperback ondersteunt de volgende formaten en extensies:
 
 * BARD-brailleboeken van de National Library Service, gelezen als één boek met al hun banden, terugvertaald met de braillecode die in hun pakket staat (de `.zip` die je van BARD downloadt, of de `.bopf` ervan na het uitpakken)
 * Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (`.brf`, `.pef`)
-* Japanse braillebestanden van BES en de editors die het schrijven, terugvertaald naar kana met de Japanse braillevertaler van [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.
+* Japanse braillebestanden van BES en andere editors die dit formaat schrijven, terugvertaald naar kana met de Japanse braillevertaler van [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.
 * Comicarchieven (`.cbz`, `.cbr`)
 * CHM-helpbestanden (`.chm`)
 * DAISY-boeken (`.opf`, `.zip`)
@@ -130,12 +130,12 @@ Paperback vertelt je in duidelijke bewoordingen wanneer er iets met een pagina n
 
 Een nieuwe scan is werk in uitvoering en blijft in de map `scans` in de instellingenmap van Paperback tot je hem opslaat. Om hem te bewaren, kies je Bestand > Scan opslaan als en kies je waar hij komt. Hij wordt opgeslagen als comicarchief (`.cbz`) met de afbeeldingen van de pagina's, dat Paperback en andere comiclezers kunnen openen. De tekst die Paperback heeft gelezen, wordt bij elke pagina in het archief bewaard, zodat de OCR bij heropenen, zelfs op een andere computer, niet nog eens hoeft te draaien; andere comiclezers negeren hem gewoon. Na het opslaan heb je in Paperback de opgeslagen kopie open.
 
-Om een scan te versturen of af te drukken, kies je in Scan opslaan als een ander bestandstype:
+Wil je een scan versturen of afdrukken, kies dan een ander bestandstype in Scan opslaan als:
 
-* JPEG-afbeeldingen (`.jpg`) slaat elke pagina op als afbeelding. Eén pagina wordt opgeslagen onder de naam die je opgeeft, en bij meerdere pagina's komt het nummer erachter, zoals `Receipt 1.jpg` en `Receipt 2.jpg`.
-* PDF-documenten (`.pdf`) bewaart alle pagina's samen in één bestand, elk op zijn grootte op papier.
+* JPEG-afbeeldingen (`.jpg`) slaat elke pagina op als afbeelding. Eén pagina krijgt de naam die je opgeeft, en bij meerdere pagina's komt het paginanummer erachter, zoals `Bon 1.jpg` en `Bon 2.jpg`.
+* PDF-documenten (`.pdf`) zet alle pagina's samen in één bestand, elk op zijn eigen papierformaat.
 
-Beide bevatten alleen afbeeldingen van de pagina's, niet de tekst die Paperback heeft gelezen, dus de scan blijft open en telt nog steeds als niet opgeslagen. Als je een van deze opslaat wanneer je gevraagd wordt over het sluiten van een niet-opgeslagen scan, sluit Paperback de scan en verwijdert hem zodra het bestand is opgeslagen.
+Beide bevatten alleen afbeeldingen van de pagina's, niet de tekst die Paperback heeft gelezen. Daarom blijft de scan open en geldt hij nog steeds als niet opgeslagen. Kies je een van deze bestandstypen wanneer Paperback bij het sluiten van een niet-opgeslagen scan vraagt of je hem wilt opslaan, dan sluit Paperback de scan en verwijdert het hem zodra het bestand is opgeslagen.
 
 Wanneer je een scan sluit die je niet hebt opgeslagen, vraagt Paperback of je deze eerst wilt opslaan. Als je Niet opslaan kiest, wordt de scan verwijderd.
 
@@ -281,7 +281,7 @@ Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toets
 
 ## Updates
 
-Paperback controleert op updates wanneer het start, tenzij je dat uitschakelt op het tabblad Algemeen van Instellingen. Als je een update weigert, wacht Paperback 12 uur voordat het bij het starten opnieuw vraagt. Op hetzelfde tabblad kun je dat wijzigen naar 1 uur of 1 dag, of Paperback laten vragen bij de volgende keer dat het start. Controleren op updates in het menu Help controleert altijd direct.
+Paperback controleert bij het starten op updates, tenzij je dat uitschakelt op het tabblad Algemeen van Instellingen. Nadat je nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het bij het starten opnieuw vraagt. Op hetzelfde tabblad kun je die wachttijd wijzigen in 1 uur of 1 dag, of kiezen voor de volgende keer dat Paperback start. Met Controleren op updates in het menu Help zoek je altijd meteen naar updates.
 
 ## Scribe for Documents
 
@@ -296,21 +296,22 @@ Paperback bewaart geen kopie van een conversie: deze blijft in je Scribe-account
 
 ## iOS en Android
 
-De iOS- en Android-apps gebruiken dezelfde leesengine als de desktopversie, dus ze openen dezelfde indelingen en onthouden op dezelfde manier waar je gebleven bent. Ze zijn gemaakt om te worden gebruikt met VoiceOver op iOS en TalkBack op Android.
+De iOS- en Android-apps gebruiken dezelfde leesengine als de desktopversie, dus ze openen dezelfde formaten en onthouden op dezelfde manier waar je gebleven bent. Ze zijn gemaakt om te worden gebruikt met VoiceOver op iOS en TalkBack op Android.
 
 ### Documenten openen
 
 * Gebruik de knop Boek openen, of open een document vanuit de app Bestanden of een andere app en kies Paperback.
+* Als er op iOS geen document open is, opent Voorbeeldboek proberen het geïllustreerde *Alice's Adventures in Wonderland* (Engels) dat met de app wordt meegeleverd. Het boek wordt opgeslagen in de map van Paperback in de app Bestanden, dus je kunt het daar verwijderen.
 * Op Android kun je in plaats daarvan in Instellingen de bestandsbrowser in de app inschakelen. Die heeft de toestemming "Toegang tot alle bestanden" nodig en opent grote bestanden meteen, in plaats van ze eerst te kopiëren.
-* Houd de knop Boek openen lang ingedrukt om de documentgegevens (`.paperback`) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt.
+* Houd de knop Boek openen lang ingedrukt om de documentgegevens (`.paperback`) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt. Op iOS open je met lang indrukken, of met de schermlezeracties van de knop, ook Recente documenten.
 
 ### Lezen en luisteren
 
-Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. Wisselen doe je via het menu Meer opties.
+Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. Op iOS wissel je met de schakelaar Luisteren en Lezen onder de tabbladen. Op Android wissel je via het menu Meer opties.
 
 Audioboeken, zoals DAISY-, M4B- en MP3-boeken, spelen in plaats daarvan hun eigen opname af.
 
-In de voorleesmodus toont het scherm hoe ver je in het boek bent. Tik erop om in plaats daarvan het hoofdstuk te zien: de naam, hoe ver je erin bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld "Hoofdstuk 3, 42%, 1.850 woorden resterend". Bij een audioboek geeft het de tijd, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". Tik nogmaals om terug te gaan naar het hele boek.
+In de voorleesmodus toont het scherm hoe ver je in het boek bent. Op iOS is dat een schuifregelaar: veeg erop omhoog of omlaag, of versleep hem, om per procent door het boek te gaan, of bij een audioboek door de opname. Bovenaan het scherm staat de naam van het hoofdstuk waarin je bent. Op Android tik je erop om in plaats daarvan het hoofdstuk te zien: de naam, hoe ver je erin bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld "Hoofdstuk 3, 42%, 1.850 woorden resterend". Bij een audioboek geeft het de tijd, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". Tik nogmaals om terug te gaan naar het hele boek.
 
 ### De leesbalk
 
@@ -340,27 +341,27 @@ Het zijn dezelfde bladwijzers en notities als in de desktopversie, dus je kunt z
 
 In het menu Meer opties vind je al het andere. Sommige items werken in elke app een beetje anders.
 
-* **Overschakelen naar TTS-modus of Overschakelen naar tekstmodus:** wisselt tussen de voorleesmodus en de tekstmodus, zoals hierboven beschreven. In de tekstmodus start en pauzeert een item Voorlezen het voorlezen zonder de tekstmodus te verlaten.
+* **Overschakelen naar TTS-modus of Overschakelen naar tekstmodus (Android):** wisselt tussen de voorleesmodus en de tekstmodus, zoals hierboven beschreven. In de tekstmodus start en pauzeert een item Voorlezen het voorlezen zonder de tekstmodus te verlaten.
 * **Inhoudsopgave:** de hoofdstukken van het boek, geopend bij het hoofdstuk dat je aan het lezen bent. Kies er een om er direct naartoe te gaan. Items met hoofdstukken eronder kun je uit- en samenvouwen met de acties van je schermlezer.
 * **Bladwijzers:** je bladwijzers en notities in dit document, hierboven beschreven.
 * **Elementen:** een lijst met de koppen of links van het document. Wissel tussen de twee met de keuzelijst Type op iOS of de tabbladen op Android, en kies er dan een om ernaartoe te gaan.
 * **Zoeken:** typ waarnaar je wilt zoeken, of kies een eerdere zoekopdracht uit Zoekgeschiedenis, en kies of je hoofdlettergevoelig wilt zoeken, alleen hele woorden wilt vinden of een reguliere expressie wilt gebruiken. Vorige zoeken en Volgende zoeken springen naar een overeenkomst en zeggen waar je terecht bent gekomen, en Zoeken blijft open zodat je verder kunt. In de voorleesmodus verschijnt Zoeken ook als navigatie-eenheid op de leesbalk, zodat je ook van daaruit door de overeenkomsten kunt gaan. **Voorlezen stoppen na zoekovereenkomsten** in Instellingen onder Tekst-naar-spraak staat standaard aan en stopt na het voorlezen van de alinea met de overeenkomst. Schakel dit uit om vanaf de overeenkomst door te blijven lezen, terwijl Vorige en Volgende op de leesbalk nog steeds per zoekovereenkomst navigeren.
 * **Ga naar:** spring naar een regel, een pagina of een percentage van het document. Kies welke met de keuzelijst Modus.
-* **Recente documenten:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
-* **Alles sluiten:** sluit elk geopend document.
-* **Woordenaantal:** het aantal woorden in het document.
+* **Recente documenten** (op iOS: houd de knop Boek openen lang ingedrukt)**:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
+* **Alles sluiten** (op iOS: houd een tabblad lang ingedrukt of gebruik de schermlezeractie ervan, als er meer dan één document open is)**:** sluit elk geopend document.
+* **Woordenaantal (Android):** het aantal woorden in het document. Op iOS staat het bij Documentinformatie.
 * **Documentinformatie:** de titel, de auteur, de bestandsnaam, hoe ver je in het document bent, en het aantal woorden, regels en tekens. Bij een audioboek zie je ook hoeveel bestanden het bevat en, als Paperback dat kan bepalen, hoe lang ze in totaal en gemiddeld duren.
 * **Exporteren:** slaat het document op als platte tekst, HTML of Markdown.
 * **Slaaptimer:** stopt het lezen na 5, 10, 15, 30, 45 of 60 minuten, of na een tijd die je zelf opgeeft. Open hem opnieuw terwijl hij loopt om te zien hoeveel tijd er nog over is, of om hem te annuleren.
 * **Help:** opent deze handleiding.
 * **Instellingen:**
     * **Tekst-naar-spraak:** de stem, spraaksnelheid en toonhoogte, een knop Voorbeeld afspelen om ze te horen, en de pauze tussen alinea's. Op Android kun je hier ook de spraakengine kiezen. Op iOS vind je hier ook het uitspraakwoordenboek: regels die veranderen hoe woorden worden uitgesproken, voor elke stem of alleen voor sommige.
-    * **Leesbaarheid:** tekstgrootte, regelafstand, alinea-afstand, uitlijning en tekst met hoog contrast. iOS heeft ook een lichte en een donkere weergave.
+    * **Leesbaarheid:** tekstgrootte, regelafstand, alinea-afstand, uitlijning en tekst met hoog contrast. iOS heeft ook een licht en donker uiterlijk, het lettertype Serif en de schakelaar Papierkleuren, die de pagina en de tekst een warme tint geeft en standaard aan staat. In Lezen toont iOS de afbeeldingen van een boek, en VoiceOver leest de beschrijvingen ervan nog steeds voor.
     * **Gedrag:** of je documenten opnieuw worden geopend wanneer de app start, welke kant een veeg op de afspeelknop op gaat, en of de knoppen Vorige en Volgende worden verborgen. Op Android staat hier ook de bestandsbrowser in de app.
 
 ### Toetsenborden en headsets
 
-Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal, documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Spatie` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
+Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal (op Android), documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Spatie` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
 
 Op Android speelt een headsetknop af en pauzeert met één druk, gaat vooruit met twee en terug met drie.
 
@@ -418,6 +419,43 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 
 ## Versiegeschiedenis
 
+### Versie 1.3
+
+#### Toegevoegd
+
+##### iOS
+* Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de menu-items om van modus te wisselen. Luisteren toont het hoofdstuk en een groter stuk tekst, met een schuifregelaar om door het boek te gaan, en de bedieningselementen van de leesbalk zien eruit als knoppen.
+* Lezen toont de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.
+* De eigen kleuren van Paperback, de schakelaar Papierkleuren voor een warme pagina en het lettertype Serif als optie voor boektekst. Op een iPad worden regels niet te lang.
+* Als er geen boek open is, vertelt Paperback wat het doet en biedt het Boek openen en Voorbeeldboek proberen aan. Dat laatste opent het geïllustreerde boek Alice's Adventures in Wonderland (Engels).
+
+##### Scannen
+* Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Die bevatten alleen de afbeeldingen, niet de herkende tekst.
+* Op Windows werkt Document scannen met documentcamera's, zoals de PEARL van Freedom Scientific. Elke druk op Volgende pagina scannen maakt één foto, die voor OCR lichter wordt gemaakt.
+
+##### Nieuwe formaten
+* Japanse braillebestanden van BES en andere editors die dit formaat schrijven (`.bes`, `.bet`), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.
+
+##### Algemeen
+* Op Windows en macOS worden afbeeldingen in de tekst getoond, onder de alinea waarbij ze horen.
+* Op macOS zegt VoiceOver "link" bij de links in een document en staan ze in het rotoronderdeel Links. Met een klik volg je een link, net als met `Enter`.
+* Bij Kindle-boeken die bij Amazon zijn gekocht en EPUB-boeken die met Adobe, Apple of Readium LCP zijn vergrendeld, meldt Paperback dat ze met DRM beveiligd zijn, in plaats van een foutmelding te geven alsof ze beschadigd zijn.
+
+#### Gewijzigd
+* De leesweergave heeft een nieuw standaarduiterlijk: automatische terugloop, een groter lettertype, vette koppen, marges en ruimte tussen alinea's.
+* Nadat je Nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van het bij elke start te vragen. Op het tabblad Algemeen van Instellingen kies je 1 uur, 1 dag of de volgende start. Controleren op updates werkt nog steeds altijd.
+* iOS: het menu Meer opties is in groepen ingedeeld, Recente documenten zit onder Boek openen, Alles sluiten zit bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds het aantal woorden.
+* iOS: spraaksnelheid en toonhoogte in Instellingen, en de snelheid van de leesbalk, zijn voor VoiceOver elk één regelbaar besturingselement, en de voortgangsschuifregelaar meldt alleen zijn percentage.
+* Linux: de installatie stelt dezelfde vragen als het Windows-installatieprogramma, Paperback staat in Openen met bij elk formaat dat het leest, en bestandsbeheerders herkennen nu braille-, Info-, OS/2- en Kindle-bestanden.
+
+#### Opgelost
+* In Chinese en Japanse boeken telt elk teken en elke kana als een woord, zodat het woordenaantal en de leestijden niet langer veel te laag zijn.
+* Een op een Mac gemaakt ZIP-bestand met delen van een audioboek toont de verborgen bestanden van de Mac niet langer als tracks, en opent veel sneller.
+* iOS: op iOS 27.2 worden lange alinea's tot het einde voorgelezen, in plaats van dat Paperback naar de volgende alinea springt.
+* iOS: het vergrendelscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.
+* iOS: boeken die bij het starten worden heropend, staan als geopend in Recente documenten, elk boek staat er maar één keer in, en Paperback vindt een boek in zijn eigen map na een herinstallatie weer terug.
+* Linux: regel- en alinea-afstand werken.
+
 ### Versie 1.2
 
 #### Toegevoegd
@@ -444,7 +482,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Meld je aan bij Scribe op het tabblad Scribe van Instellingen, waar je ook ziet hoeveel pagina's je nog hebt en de standaardinstellingen voor conversie van je account kiest.
 * Diensten > Scribe > Mijn documenten opent je eerdere conversies opnieuw of verplaatst ze naar de prullenbak.
 
-##### Nieuwe indelingen
+##### Nieuwe formaten
 * XPS- en OpenXPS-documenten.
 * RAR-archieven en RAR-comics (`.cbr`).
 * GNU Info-handleidingen, gecomprimeerd of opgesplitst, met hun menu's, kruisverwijzingen en index.
@@ -480,13 +518,13 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Android heeft een uitspraakwoordenboek in Instellingen, en beide apps lezen hun regels nu precies zoals de desktopversie. Regels die op iOS zijn opgeslagen, worden overgenomen de eerste keer dat de app opent.
 
 ##### pb
-* pb is twee tot vier keer sneller bij de meeste tekstindelingen en converteert net zoveel documenten tegelijk als processoren aanwezig zijn, of zoveel als `--jobs` zegt.
+* pb is twee tot vier keer sneller bij de meeste tekstformaten en converteert net zoveel documenten tegelijk als processoren aanwezig zijn, of zoveel als `--jobs` zegt.
 * `--braille-table` kiest de code van een brailleboek, `--list-braille-tables` somt de codes op, en `--version` zegt welke pb het is.
 
 #### Gewijzigd
 * Instellingen is opgesplitst in zes tabbladen, één voor elk soort instelling.
 * PDF's, grote CHM-helpbestanden en MOBI-boeken openen sneller.
-* Het Windows-installatieprogramma vraagt minder: Paperback verschijnt in Openen met voor elke indeling die het leest, en het installatieprogramma biedt alleen aan het als standaardapp voor EPUB-boeken en PDF's in te stellen. De snelkoppeling in het startmenu staat nu standaard aan.
+* Het Windows-installatieprogramma vraagt minder: Paperback verschijnt in Openen met voor elk formaat dat het leest, en het installatieprogramma biedt alleen aan het als standaardapp voor EPUB-boeken en PDF's in te stellen. De snelkoppeling in het startmenu staat nu standaard aan.
 * Het Windows-installatieprogramma opent in de weergavetaal van Windows als Paperback in die taal is vertaald, en vraagt welke taal je wilt gebruiken als dat niet zo is.
 
 #### Opgelost
@@ -503,7 +541,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Het hoofdstuknummer van een inhoudsopgave-item wordt samen met de titel gemeld.
 * Op macOS en Linux loopt een document dat te lang is om in één keer te laden niet langer door tot het einde, en wordt dat niet langer als leespositie opgeslagen.
 * Op macOS gaat het afspelen over naar het nieuwe standaarduitvoerapparaat, bijvoorbeeld als je een koptelefoon loskoppelt, in plaats van stil te blijven tot Paperback opnieuw start.
-* Op macOS leest VoiceOver de besturingselementen van elke groep in Instellingen binnen die groep voor, benoemt het getalvelden zoals Leessnelheid naar hun labels, en leest het de naam van een keuzelijst niet langer twee keer voor.
+* Op macOS leest VoiceOver de besturingselementen van elke groep in Instellingen binnen die groep voor, geeft het getalvelden zoals Leessnelheid de naam van hun label, en leest het de naam van een keuzelijst niet langer twee keer voor.
 
 ##### Documenten
 * Pagina's die een tabel voor hun indeling gebruiken, worden als tekst gelezen, zodat Zoeken, `Enter` en koppen erin werken.
@@ -546,7 +584,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Elk menu-item heeft in elke taal zijn eigen letter, die je in het menu kunt gebruiken om het item te activeren.
 * Een onleesbaar ZIP-bestand wordt geopend als een lijst met de documenten erin.
 
-##### Nieuwe indelingen
+##### Nieuwe formaten
 * Word voor Windows 1 en 2, Word voor DOS, Word voor Mac 4 en 5, en de Unicode-edities van Word 6 en 95.
 * PowerPoint 95.
 * Gecomprimeerde FictionBook-bestanden (`.fb2.zip`).
@@ -664,7 +702,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Het venster Over toont nu de licentie van Paperback en alle vertalers.
 * Een Oekraïense vertaling.
 
-##### Nieuwe indelingen
+##### Nieuwe formaten
 * Comicarchieven (`.cbz`).
 * M4B-audioboeken, opgesplitst in hun hoofdstukken.
 * Manual pages, zowel `man` als BSD `mdoc`, al dan niet met gzip gecomprimeerd.
@@ -707,7 +745,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Koppen worden nu weergegeven in een grootte die past bij hun niveau, en afbeeldingen en tabellen staan los van de tekst eromheen.
 
 ##### pb
-* `pb --list-formats` toont elke indeling die pb kan lezen.
+* `pb --list-formats` toont elk formaat dat pb kan lezen.
 * pb meldt nu welk bestand het niet kon lezen, en waarom.
 
 #### Opgelost
@@ -721,7 +759,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Meldingen na het kiezen van een menu-item, zoals "Dit document heeft geen audio", worden niet langer door de schermlezer afgebroken voordat je ze hoort.
 * Na het openen van een document blijft 'Laatst gesloten heropenen' niet langer ingeschakeld wanneer er niets te heropenen valt.
 * Paperback blijft niet langer documenten uit je lijst met recente documenten proberen die verdwenen zijn, en beperkt hoeveel recente documenten het opslaat.
-* Het oude INI-instellingenbestand wordt nu verwijderd zodra het naar de nieuwe indeling is overgezet.
+* Het oude INI-instellingenbestand wordt nu verwijderd zodra het naar het nieuwe formaat is overgezet.
 * De titels van de vensters voor lettertype en kleur, en het menu Exporteren als in het Vietnamees, zijn nu vertaald.
 * Na het bijwerken komt het opnieuw gestarte venster nu naar voren, in plaats van achter alle andere vensters in Alt+Tab te blijven staan.
 * Automatische terugloop wordt nu direct toegepast op grote documenten, in plaats van het hele document opnieuw te laden.
@@ -759,7 +797,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * De webweergave laadt een enorm boek niet langer in één keer helemaal.
 * De webweergave toont documenten nu in hun geheel wanneer de lezer ze in hun geheel toont, in plaats van slechts een deel ervan.
 
-##### Overige indelingen
+##### Overige formaten
 * FictionBook-boeken (.fb2) in windows-1251, en dat zijn de meeste, worden nu geopend in plaats van helemaal niet gelezen te kunnen worden.
 * FictionBook-boeken die een namespace of een HTML-entiteit gebruiken die ze nooit hebben gedeclareerd, worden nu geopend in plaats van als beschadigd te worden geweigerd.
 * Boeken in verouderde tekstcoderingen worden nu veel sneller geopend.
@@ -771,12 +809,12 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 
 #### iOS en Android
 
-De iOS- en Android-apps openen elke indeling die de desktopversie ondersteunt, en bevatten:
+De iOS- en Android-apps openen elk formaat dat de desktopversie ondersteunt, en bevatten:
 
 * Voorlezen, met je eigen keuze van stem, snelheid en toonhoogte; een regelaar voor de spraaksnelheid direct op de leesbalk; en een optionele pauze tussen alinea's.
 * Afspelen van DAISY-, M4B- en MP3-audioboeken, dat doorgaat op de achtergrond en vanaf het vergrendelscherm.
 * Navigatie per kop, pagina, link, tabel, lijst en meer vanaf de leesbalk, plus de inhoudsopgave en Zoeken.
-* Een slaaptimer, woordenaantal en documentexport, plus een uitspraakwoordenboek op iOS. Op iOS loopt exporteren via het deelmenu, zodat een boek naar een andere app of naar Bestanden kan, in een andere indeling of precies zoals het is.
+* Een slaaptimer, woordenaantal en documentexport, plus een uitspraakwoordenboek op iOS. Op iOS loopt exporteren via het deelmenu, zodat een boek naar een andere app of naar Bestanden kan, in een ander formaat of precies zoals het is.
 * Opties voor tekstgrootte, afstand en tekst met hoog contrast.
 * Sneltoetsen die overeenkomen met de desktopversie.
 
@@ -817,7 +855,7 @@ De iOS- en Android-apps openen elke indeling die de desktopversie ondersteunt, e
 #### Toegevoegd
 
 ##### Algemeen
-* Een terminalprogramma, pb genaamd, om snel elke door Paperback ondersteunde indeling om te zetten naar HTML, Markdown of platte tekst.
+* Een terminalprogramma, pb genaamd, om snel elk door Paperback ondersteund formaat om te zetten naar HTML, Markdown of platte tekst.
 * Een optie om documenten opnieuw te laden die door andere programma's op de schijf zijn gewijzigd.
 * Een optie Bron weergeven om de bron van een document in een nieuw tabblad te openen, bijvoorbeeld handig voor het bewerken van Markdown.
 * Documenttekst wordt nu gepagineerd, wat betekent dat je boeken met tientallen miljoenen woorden nu in slechts een paar seconden kunt laden. Meld het als je hierbij iets vreemds tegenkomt.
@@ -1033,7 +1071,7 @@ De iOS- en Android-apps openen elke indeling die de desktopversie ondersteunt, e
 * Opgelost dat sommige boeken volgwitruimte op hun regels hadden.
 * Diverse verwerkingsproblemen opgelost.
 * Bladwijzergerelateerde menu-items en de elementenlijst worden nu correct uitgeschakeld wanneer er geen document open is.
-* De verwerking van lijsten in diverse documentindelingen verbeterd.
+* De verwerking van lijsten in diverse documentformaten verbeterd.
 * De vertaalworkflow voor bijdragers verbeterd.
 * Veel interne refactors, waarbij het grootste deel van de bedrijfslogica van de applicatie van C++ naar Rust is verplaatst voor betere prestaties en onderhoudbaarheid.
 

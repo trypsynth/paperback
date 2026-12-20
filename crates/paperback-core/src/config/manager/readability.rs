@@ -8,7 +8,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return ReadabilityFont::default();
 		}
-		let data = self.data.borrow();
+		let data = &self.data;
 		ReadabilityFont {
 			face_name: data.app.font_face_name.clone(),
 			point_size: data.app.font_point_size.try_into().unwrap_or(0),
@@ -27,96 +27,94 @@ impl ConfigManager {
 		}
 	}
 
-	pub fn set_readability_font(&self, font: &ReadabilityFont) {
+	pub fn set_readability_font(&mut self, font: &ReadabilityFont) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let mut data = self.data.borrow_mut();
-			data.app.font_face_name.clone_from(&font.face_name);
-			data.app.font_point_size = i64::from(font.point_size);
-			data.app.font_style = i64::from(font.style);
-			data.app.font_weight = i64::from(font.weight);
-			data.app.font_underlined = font.underlined;
-			data.app.font_strikethrough = font.strikethrough;
-			data.app.font_color = i64::from(font.color);
-			data.app.extra.insert("font_encoding".to_string(), Value::Integer(i64::from(font.encoding)));
-		}
-		self.dirty.set(true);
+		let data = &mut self.data;
+		data.app.font_face_name.clone_from(&font.face_name);
+		data.app.font_point_size = i64::from(font.point_size);
+		data.app.font_style = i64::from(font.style);
+		data.app.font_weight = i64::from(font.weight);
+		data.app.font_underlined = font.underlined;
+		data.app.font_strikethrough = font.strikethrough;
+		data.app.font_color = i64::from(font.color);
+		data.app.extra.insert("font_encoding".to_string(), Value::Integer(i64::from(font.encoding)));
+		self.dirty = true;
 	}
 
 	pub fn get_line_spacing(&self) -> i32 {
 		if !self.initialized {
 			return 0;
 		}
-		self.data.borrow().app.line_spacing.try_into().unwrap_or(0)
+		self.data.app.line_spacing.try_into().unwrap_or(0)
 	}
 
-	pub fn set_line_spacing(&self, value: i32) {
+	pub fn set_line_spacing(&mut self, value: i32) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.line_spacing = i64::from(value);
-		self.dirty.set(true);
+		self.data.app.line_spacing = i64::from(value);
+		self.dirty = true;
 	}
 
 	pub fn get_bg_color(&self) -> i32 {
 		if !self.initialized {
 			return -1;
 		}
-		self.data.borrow().app.bg_color.try_into().unwrap_or(-1)
+		self.data.app.bg_color.try_into().unwrap_or(-1)
 	}
 
-	pub fn set_bg_color(&self, color: i32) {
+	pub fn set_bg_color(&mut self, color: i32) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.bg_color = i64::from(color);
-		self.dirty.set(true);
+		self.data.app.bg_color = i64::from(color);
+		self.dirty = true;
 	}
 
 	pub fn get_text_alignment(&self) -> i32 {
 		if !self.initialized {
 			return 0;
 		}
-		self.data.borrow().app.text_alignment.try_into().unwrap_or(0)
+		self.data.app.text_alignment.try_into().unwrap_or(0)
 	}
 
-	pub fn set_text_alignment(&self, value: i32) {
+	pub fn set_text_alignment(&mut self, value: i32) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.text_alignment = i64::from(value);
-		self.dirty.set(true);
+		self.data.app.text_alignment = i64::from(value);
+		self.dirty = true;
 	}
 
 	pub fn get_letter_spacing(&self) -> i32 {
 		if !self.initialized {
 			return 0;
 		}
-		self.data.borrow().app.letter_spacing.clamp(0, 2).try_into().unwrap_or(0)
+		self.data.app.letter_spacing.clamp(0, 2).try_into().unwrap_or(0)
 	}
 
-	pub fn set_letter_spacing(&self, value: i32) {
+	pub fn set_letter_spacing(&mut self, value: i32) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.letter_spacing = i64::from(value);
-		self.dirty.set(true);
+		self.data.app.letter_spacing = i64::from(value);
+		self.dirty = true;
 	}
 
 	pub fn get_paragraph_spacing(&self) -> i32 {
 		if !self.initialized {
 			return 0;
 		}
-		self.data.borrow().app.paragraph_spacing.clamp(0, 2).try_into().unwrap_or(0)
+		self.data.app.paragraph_spacing.clamp(0, 2).try_into().unwrap_or(0)
 	}
 
-	pub fn set_paragraph_spacing(&self, value: i32) {
+	pub fn set_paragraph_spacing(&mut self, value: i32) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.paragraph_spacing = i64::from(value);
-		self.dirty.set(true);
+		self.data.app.paragraph_spacing = i64::from(value);
+		self.dirty = true;
 	}
 }

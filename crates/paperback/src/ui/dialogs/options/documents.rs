@@ -28,7 +28,7 @@ impl DocumentSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("render_tables_inline", self.render_tables_inline);
 		config.set_page_layout(self.page_layout);
 		config.set_app_bool("strip_running_text", self.strip_running_text);
@@ -115,7 +115,7 @@ impl DocumentsTab {
 		markdown_dollar_math.set_value(settings.markdown_dollar_math);
 		let table_index = braille::braille_tables()
 			.iter()
-			.position(|table| table.file_name == settings.braille_table)
+			.position(|table| table.file_name() == settings.braille_table)
 			.unwrap_or_default();
 		braille_table.set_selection(u32::try_from(table_index).unwrap_or_default());
 		keep_braille.set_value(settings.keep_braille);
@@ -143,7 +143,7 @@ impl DocumentsTab {
 				.braille_table
 				.get_selection()
 				.and_then(|index| braille::braille_tables().get(index as usize))
-				.map_or(braille::DEFAULT_TABLE, |table| table.file_name),
+				.map_or(braille::DEFAULT_TABLE, |table| table.file_name()),
 			keep_braille: self.keep_braille.is_checked(),
 		}
 	}

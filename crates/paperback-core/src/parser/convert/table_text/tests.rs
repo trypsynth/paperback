@@ -204,3 +204,12 @@ fn table_grid_clamps_a_row_span_past_the_last_row_and_has_none_without_rows() {
 	assert!(html_table_grid("<table></table>").is_none());
 	assert_eq!(grid.row_text(0), "a");
 }
+
+#[test]
+fn a_table_nested_past_the_stack_is_still_found() {
+	let depth = 30_000;
+	let html =
+		format!("{}<table><tr><td>a</td><td>b</td></tr></table>{}", "<div>".repeat(depth), "</div>".repeat(depth));
+	assert_eq!(html_table_to_tsv(&html), "a\tb");
+	assert_eq!(html_table_grid(&html).map(|grid| grid.row_text(0)), Some("a b".to_string()));
+}

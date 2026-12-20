@@ -33,16 +33,7 @@ impl DocumentHandle {
 
 	/// Markers are re-sorted afterwards to keep the order [`Self::new`] establishes.
 	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
-		let outcome = self.doc.buffer.replace_ranges(edits);
-		if outcome.is_empty() {
-			return outcome;
-		}
-		for position in self.doc.id_positions.values_mut() {
-			*position = outcome.shift(*position);
-		}
-		self.doc.buffer.markers.sort_by_key(|m| m.position);
-		self.doc.stats.take();
-		outcome
+		self.doc.replace_ranges(edits)
 	}
 
 	fn markers_by_type(&self, marker_type: MarkerType) -> impl DoubleEndedIterator<Item = (usize, &Marker)> {

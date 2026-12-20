@@ -54,9 +54,9 @@ fn main() -> Result<()> {
 	if cli.list_braille_tables {
 		let mut listing = String::new();
 		for table in braille::braille_tables() {
-			listing.push_str(table.file_name);
+			listing.push_str(table.file_name());
 			listing.push('\t');
-			listing.push_str(table.display_name);
+			listing.push_str(table.display_name());
 			listing.push('\n');
 		}
 		return write_stdout(&listing);

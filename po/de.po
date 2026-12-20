@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 18:54-0700\n"
-"PO-Revision-Date: 2026-12-07 10:27+0100\n"
+"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"PO-Revision-Date: 2026-12-16 09:32+0100\n"
 "Last-Translator: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language-Team: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language: de\n"
@@ -188,7 +188,6 @@ msgid "Downloading %d of %d: %s"
 msgstr "Lade %d von %d herunter: %s"
 
 #. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
-#, fuzzy
 msgid "Create a desktop shortcut"
 msgstr "Desktop-Verknüpfung erstellen"
 
@@ -229,6 +228,11 @@ msgstr "Dokumenteneinzug, einseitig"
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 msgid "Document feeder, both sides"
 msgstr "Dokumenteneinzug, beidseitig"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+#, fuzzy
+msgid "Camera"
+msgstr "Kamera"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 msgid "Page %d: no text found."
@@ -363,7 +367,6 @@ msgid "Saved as %s."
 msgstr "Gespeichert als %s."
 
 #. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
-#, fuzzy
 msgid "Saved %d image, %s to %s."
 msgid_plural "Saved %d images, %s to %s."
 msgstr[0] "%d Bild gespeichert, %s bis %s."
@@ -1441,7 +1444,6 @@ msgid "Set Up Paperback"
 msgstr "Paperback einrichten"
 
 #. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
-#, fuzzy
 msgid "Choose how to set up Paperback:"
 msgstr "Auswählen, wie Paperback eingerichtet werden soll:"
 
@@ -1605,7 +1607,7 @@ msgstr "Rechtsbündig"
 msgid "Justify"
 msgstr "Blocksatz"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
+#. TRANSLATORS: Title of the system dialog for picking a background color
 msgid "Choose a color"
 msgstr "Farbe wählen"
 
@@ -1781,7 +1783,6 @@ msgid "Check for &updates on startup"
 msgstr "Beim Start auf &Updates prüfen"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-#, fuzzy
 msgid "After I say &no to an update, ask again:"
 msgstr "Nach einem &Nein zu einem Update erneut fragen:"
 
@@ -1794,17 +1795,14 @@ msgid "Customize &Keyboard Shortcuts..."
 msgstr "Tasten&kombinationen anpassen..."
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
-#, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Beim nächsten Start von Paperback"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
-#, fuzzy
 msgid "After 1 day"
 msgstr "Nach 1 Tag"
 
 #. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
-#, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "Nach %d Stunde"
@@ -2085,7 +2083,7 @@ msgstr "Lesen"
 msgid "Audio"
 msgstr "Audio"
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 msgid "Appearance"
 msgstr "Darstellung"
 
@@ -2202,12 +2200,10 @@ msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Comic-Archive (*.cbz)|*.cbz"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
-#, fuzzy
 msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
 msgstr "JPEG-Bilder (*.jpg)|*.jpg;*.jpeg"
 
 #. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
-#, fuzzy
 msgid "PDF documents (*.pdf)|*.pdf"
 msgstr "PDF-Dokumente (*.pdf)|*.pdf"
 
@@ -2216,7 +2212,6 @@ msgid "%s already exists. Replace it?"
 msgstr "%s existiert bereits. Ersetzen?"
 
 #. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
-#, fuzzy
 msgid "%d of the image files already exists. Replace it?"
 msgid_plural "%d of the image files already exist. Replace them?"
 msgstr[0] "%d der Bilddateien ist bereits vorhanden. Ersetzen?"
@@ -3440,7 +3435,6 @@ msgid "Save Scan As is for scanned documents."
 msgstr "„Scan speichern unter“ ist für gescannte Dokumente gedacht."
 
 #. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
-#, fuzzy
 msgid "Saving the scan..."
 msgstr "Scan wird gespeichert..."
 
@@ -4413,7 +4407,6 @@ msgid "This page has no text."
 msgstr "Diese Seite enthält keinen Text."
 
 #. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
-#, fuzzy
 msgid "This book is protected by DRM, so Paperback can't open it."
 msgstr "Dieses Buch ist durch DRM geschützt, daher kann Paperback es nicht öffnen."
 
@@ -4806,7 +4799,7 @@ msgstr "Einstellungen importiert"
 msgid "Failed to import settings"
 msgstr "Die Einstellungen konnten nicht importiert werden"
 
-#. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
+#. TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 #: swift
 msgid "Document Data"
 msgstr "Dokumentdaten"
@@ -4816,13 +4809,13 @@ msgstr "Dokumentdaten"
 msgid "More options"
 msgstr "Weitere Optionen"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to TTS Mode"
 msgstr "In den TTS-Modus wechseln"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to Text Mode"
 msgstr "In den Textmodus wechseln"
 
@@ -4849,11 +4842,6 @@ msgstr "Keine Elemente"
 #: swift
 msgid "Headings, images, and other elements will appear here."
 msgstr "Überschriften, Bilder und andere Elemente erscheinen hier."
-
-#. TRANSLATORS: Shown in the main reading area when no document is currently open
-#: swift
-msgid "No document open"
-msgstr "Kein Dokument geöffnet"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
@@ -4923,7 +4911,7 @@ msgstr "Sprachausgabe"
 msgid "Voice"
 msgstr "Stimme"
 
-#. TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech rate slider
 #: swift
 msgid "Rate"
 msgstr "Geschwindigkeit"
@@ -4933,7 +4921,7 @@ msgstr "Geschwindigkeit"
 msgid "Speech Rate"
 msgstr "Sprechgeschwindigkeit"
 
-#. TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech pitch slider
 #: kt swift
 msgid "Pitch"
 msgstr "Tonhöhe"
@@ -5387,7 +5375,7 @@ msgstr "Einklappen"
 msgid "Expand"
 msgstr "Ausklappen"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words."
 msgstr "Dieses Dokument enthält {} Worte."
 
@@ -5436,7 +5424,7 @@ msgid "More Options"
 msgstr "Weitere Optionen"
 
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
+#: kt
 msgid "Pause Read Aloud"
 msgstr "Vorlesen pausieren"
 
@@ -5618,7 +5606,7 @@ msgstr "Benutzerdefiniert: {} Minuten⁣"
 #. replaced with the number. Which of the three forms is used depends on the target language's
 #. own plural rule, read from its catalogue (see nt() in Translations.kt). The "many" form's
 #. trailing character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: swift kt
+#: kt
 msgid "This document contains {} word."
 msgstr "Dieses Dokument enthält {} Wort."
 
@@ -5648,7 +5636,7 @@ msgstr "{} Sekunde"
 msgid "{} seconds⁣"
 msgstr "{} Sekunden⁣"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words.⁣"
 msgstr "Dieses Dokument enthält {} Worte.⁣"
 
@@ -5685,7 +5673,7 @@ msgstr "Dateimanager"
 msgid "{}% through"
 msgstr "{}% durchgelesen"
 
-#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
+#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
 #: swift
 msgid "With VoiceOver, swipe up on the play button to move forward, or down to move back."
 msgstr "Wische mit VoiceOver auf der Abspielen-Schaltfläche nach oben zum Vorspulen, und nach unten zum Zurückspulen."
@@ -5763,17 +5751,17 @@ msgstr "Formel"
 msgid "No matches."
 msgstr "Keine Übereinstimmungen."
 
-#. TRANSLATORS: Appearance option following the phone's own light/dark setting
+#. TRANSLATORS: Font option using the phone's own sans-serif typeface
 #: swift
 msgid "System"
 msgstr "System"
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 msgid "Light"
 msgstr "Hell"
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 msgid "Dark"
 msgstr "Dunkel"
@@ -5823,7 +5811,7 @@ msgstr "Einstellungen exportiert"
 msgid "Language"
 msgstr "Sprache"
 
-#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
+#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
 #: kt swift
 msgid "Opens Paperback in the Settings app, where its language can be changed."
 msgstr "Öffnet Paperback in der Einstellungs-App, wo die Sprache geändert werden kann."
@@ -5937,7 +5925,6 @@ msgstr "Eigenes Tempo"
 msgid "Own Pitch"
 msgstr "Eigene Tonhöhe"
 
-#. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 msgid "Whatever is switched off follows Settings."
 msgstr "Nicht aktivierte Optionen folgen den Einstellungen."
@@ -5990,13 +5977,13 @@ msgstr "{} Wörter übrig"
 msgid "{} words left⁣"
 msgstr "{} Wörter übrig⁣"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
+#: kt
 msgid "Show book progress"
 msgstr "Buchfortschritt anzeigen"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
+#: kt
 msgid "Show chapter progress"
 msgstr "Kapitelfortschritt anzeigen"
 
@@ -6173,6 +6160,87 @@ msgstr "Regel bearbeiten"
 #: kt
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Mit „Regel hinzufügen“ lässt sich ändern, wie ein Wort oder Muster vorgelesen wird."
+
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: swift
+#, fuzzy
+msgid "Navigate"
+msgstr "Navigieren"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: swift
+#, fuzzy
+msgid "This Book"
+msgstr "Dieses Buch"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: swift
+#, fuzzy
+msgid "Read or listen to any book"
+msgstr "Bücher lesen oder anhören"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any app that shares them."
+msgstr "Öffne EPUB, PDF, Word und viele weitere Formate aus Dateien, iCloud Drive oder jeder App, die sie teilt."
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: swift
+#, fuzzy
+msgid "Open a Book"
+msgstr "Buch öffnen"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: swift
+#, fuzzy
+msgid "Try a Sample Book"
+msgstr "Beispielbuch ausprobieren"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: swift
+#, fuzzy
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr "Öffnet Alice im Wunderland mit Illustrationen."
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+#, fuzzy
+msgid "Reading mode"
+msgstr "Lesemodus"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: swift
+#, fuzzy
+msgid "Listen"
+msgstr "Hören"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: swift
+#, fuzzy
+msgid "Read"
+msgstr "Lesen"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: swift
+#, fuzzy
+msgid "Serif"
+msgstr "Serif"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: swift
+#, fuzzy
+msgid "Paper Page"
+msgstr "Papierseite"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: swift
+#, fuzzy
+msgid "Book progress"
+msgstr "Buchfortschritt"
+
+#~ msgid "No document open"
+#~ msgstr "Kein Dokument geöffnet"
 
 #~ msgid "ZIP Archives (.zip)"
 #~ msgstr "ZIP-Archive (.zip)"

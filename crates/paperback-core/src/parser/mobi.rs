@@ -42,7 +42,7 @@ use chunk::split_html_chunks;
 use decompress::decode_content;
 use header::{parse_exth, parse_header};
 use html::rewrite_font_size_headings;
-use links::{build_fragment_offsets, resolve_ncx_offsets, rewrite_internal_links};
+use links::{TextPositions, build_fragment_offsets, resolve_ncx_offsets, rewrite_internal_links};
 use toc::parse_ncx;
 
 /// The start of a KFX book locked with DRM.
@@ -84,6 +84,7 @@ impl Parser for MobiParser {
 			tracing::debug!(path = %context.file_path, compression = header.compression, "parsed plain palmdoc file");
 			return Ok(document);
 		}
+		let raw_len = content.len();
 		let raw = {
 			// PalmDOC names no encoding, and Russian books in Windows-1251 came out garbled when every one was taken as Western.
 			if header.is_palmdoc {
@@ -126,7 +127,7 @@ impl Parser for MobiParser {
 		extract_targets(&ncx_toc, &mut extra_targets);
 		// Anchoring section starts as link targets is the only way to learn where a raw-text position ends up after rewriting and cleaning move everything.
 		extra_targets.extend(section_starts.iter().copied());
-		let mut text = rewrite_internal_links(&raw, &frag_offsets, &extra_targets);
+		let mut text = rewrite_internal_links(&raw, &TextPositions::new(&raw, raw_len), &frag_offsets, &extra_targets);
 		if header.is_palmdoc {
 			// These books describe themselves in a Dublin Core block before the text, which would otherwise be read out as the book's first line.
 			let (stripped, creator) = take_palmdoc_metadata(text);

@@ -79,35 +79,12 @@ The [manual](/readme.html) lists every feature and keyboard shortcut.
 
 ## Formats
 
-Paperback opens more than twenty formats, including EPUB, PDF (even scanned ones), Word, PowerPoint, web pages, DAISY books, and MP3 and M4B audiobooks.
+Paperback opens more than thirty formats, including EPUB, PDF (even scanned ones), Word, PowerPoint, web pages, DAISY books, and MP3 and M4B audiobooks.
 
 <details>
 <summary>See all the formats Paperback opens</summary>
 <ul class="columns">
-<li>Comic book archives (.cbz)</li>
-<li>CHM help files</li>
-<li>DAISY books</li>
-<li>EPUB</li>
-<li>FB2</li>
-<li>HTML</li>
-<li>Kurzweil 1000 books (.kes)</li>
-<li>Manual pages (man and mdoc)</li>
-<li>Markdown</li>
-<li>Microsoft Word (.docx, .doc, and Word 6 and 95)</li>
-<li>M4B audio books</li>
-<li>MOBI, AZW, and AZW3, without DRM</li>
-<li>MP3 audio books</li>
-<li>OpenDocument text and presentations</li>
-<li>PDF, including scanned PDFs through OCR</li>
-<li>PowerPoint (.pptx, .ppt)</li>
-<li>Qt help files (.qch)</li>
-<li>QRead books (.qrd)</li>
-<li>reStructuredText</li>
-<li>RTF</li>
-<li>Windows Write (.wri)</li>
-<li>WinHelp (.hlp)</li>
-<li>XPS and OpenXPS</li>
-<li>Plain text and log files</li>
+{% include "formats.liquid" %}
 </ul>
 </details>
 

@@ -72,7 +72,7 @@ pub(super) fn parse_hhc_file(
 		return Ok(Vec::new());
 	};
 	let mut toc_items = Vec::new();
-	parse_hhc_node(body, &mut toc_items);
+	parse_hhc_node(body, &mut toc_items, 0);
 	if let Some(encoding) = encoding {
 		reinterpret_latin1_names(&mut toc_items, encoding);
 	}
@@ -88,7 +88,13 @@ fn reinterpret_latin1_names(items: &mut [TocItem], encoding: &'static Encoding) 
 	}
 }
 
-fn parse_hhc_node(node: ElementRef, items: &mut Vec<TocItem>) {
+/// Real contents go a handful of levels deep; a crafted file going thousands deep overflowed the stack here, and again wherever a contents tree is walked or dropped.
+const MAX_HHC_DEPTH: usize = 64;
+
+fn parse_hhc_node(node: ElementRef, items: &mut Vec<TocItem>, depth: usize) {
+	if depth > MAX_HHC_DEPTH {
+		return;
+	}
 	let param_selector = Selector::parse("param").unwrap();
 	let children: Vec<_> = node.children().collect();
 	let mut consumed_indices = HashSet::new();
@@ -104,7 +110,7 @@ fn parse_hhc_node(node: ElementRef, items: &mut Vec<TocItem>) {
 		};
 		match child_element.name() {
 			"ul" => {
-				parse_hhc_node(child_ref, items);
+				parse_hhc_node(child_ref, items, depth + 1);
 			}
 			"li" => {
 				let mut name = String::new();
@@ -133,7 +139,7 @@ fn parse_hhc_node(node: ElementRef, items: &mut Vec<TocItem>) {
 							&& nested_element.name() == "ul"
 							&& let Some(nested_ref) = ElementRef::wrap(nested_child)
 						{
-							parse_hhc_node(nested_ref, &mut item.children);
+							parse_hhc_node(nested_ref, &mut item.children, depth + 1);
 							found_child_ul = true;
 						}
 					}
@@ -153,7 +159,7 @@ fn parse_hhc_node(node: ElementRef, items: &mut Vec<TocItem>) {
 						if let Some((ul_index, sibling_node)) = next_element
 							&& let Some(sibling_ref) = ElementRef::wrap(sibling_node)
 						{
-							parse_hhc_node(sibling_ref, &mut item.children);
+							parse_hhc_node(sibling_ref, &mut item.children, depth + 1);
 							consumed_indices.insert(ul_index); // Mark as consumed
 						}
 					}
@@ -234,4 +240,34 @@ fn calculate_offset_from_reference(
 		}
 	}
 	file_positions.get(&normalized_path).copied().unwrap_or(UNRESOLVED)
+}
+
+#[cfg(test)]
+mod tests {
+	use scraper::{Html, Selector};
+
+	use super::{MAX_HHC_DEPTH, parse_hhc_node};
+
+	fn entry(name: &str) -> String {
+		format!(
+			r#"<li><object type="text/sitemap"><param name="Name" value="{name}"><param name="Local" value="{name}.htm"></object>"#
+		)
+	}
+
+	#[test]
+	fn contents_nested_past_the_limit_stop_there() {
+		let depth = 10_000;
+		let html = format!("<html><body>{}</body></html>", format!("<ul>{}", entry("Level")).repeat(depth));
+		let document = Html::parse_document(&html);
+		let body = document.select(&Selector::parse("body").unwrap()).next().unwrap();
+		let mut items = Vec::new();
+		parse_hhc_node(body, &mut items, 0);
+		let mut levels = 0;
+		let mut level = &items;
+		while let Some(item) = level.first() {
+			levels += 1;
+			level = &item.children;
+		}
+		assert!(levels > 0 && levels <= MAX_HHC_DEPTH + 1, "{levels} levels");
+	}
 }

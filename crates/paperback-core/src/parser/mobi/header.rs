@@ -124,7 +124,10 @@ pub(super) fn parse_header(data: &[u8], title_bytes: &[u8]) -> Result<MobiHeader
 		// TRANSLATORS: Error shown when a MOBI file's content record range is invalid
 		anyhow::bail!(t("Invalid content record range"));
 	}
-	let mut document_title = if name_offset > 0 && name_length > 0 && name_offset + name_length <= rec0.len() {
+	let mut document_title = if name_offset > 0
+		&& name_length > 0
+		&& name_offset.checked_add(name_length).is_some_and(|end| end <= rec0.len())
+	{
 		tracing::debug!("using exth name offset for document title");
 		String::from_utf8_lossy(&rec0[name_offset..name_offset + name_length]).into_owned()
 	} else {
@@ -228,8 +231,9 @@ pub(super) fn parse_exth(header: &MobiHeader) -> (HashMap<u32, Vec<u8>>, Option<
 	let mut author = None;
 	let mut title = None;
 	let rec0 = &header.rec0;
-	let exth_offset = header.header_offset + header.header_length;
-	if exth_offset + 12 <= rec0.len() && &rec0[exth_offset..exth_offset + 4] == b"EXTH" {
+	// Lengths come from the file, and on 32-bit Android a sum of them can wrap past a bounds check.
+	let exth_offset = header.header_offset.saturating_add(header.header_length);
+	if rec0.len() >= 12 && exth_offset <= rec0.len() - 12 && &rec0[exth_offset..exth_offset + 4] == b"EXTH" {
 		let exth_num_records = u32::from_be_bytes([
 			rec0[exth_offset + 8],
 			rec0[exth_offset + 9],
@@ -243,7 +247,8 @@ pub(super) fn parse_exth(header: &MobiHeader) -> (HashMap<u32, Vec<u8>>, Option<
 			}
 			let rec_type = u32::from_be_bytes([rec0[p], rec0[p + 1], rec0[p + 2], rec0[p + 3]]);
 			let rec_len = u32::from_be_bytes([rec0[p + 4], rec0[p + 5], rec0[p + 6], rec0[p + 7]]) as usize;
-			if p + rec_len > rec0.len() {
+			// The length counts the 8-byte record header, so a smaller one would slice backwards.
+			if rec_len < 8 || rec_len > rec0.len() - p {
 				break;
 			}
 			exth_map.insert(rec_type, rec0[p + 8..p + rec_len].to_vec());
@@ -262,4 +267,36 @@ pub(super) fn parse_exth(header: &MobiHeader) -> (HashMap<u32, Vec<u8>>, Option<
 		}
 	}
 	(exth_map, author, title)
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn an_exth_record_shorter_than_its_header_ends_the_list() {
+		let mut rec0 = vec![0u8; 16 + 104];
+		rec0.extend_from_slice(b"EXTH");
+		rec0.extend_from_slice(&[0, 0, 0, 40, 0, 0, 0, 2]);
+		rec0.extend_from_slice(&[0, 0, 0, 100, 0, 0, 0, 3]);
+		rec0.extend_from_slice(&[0; 16]);
+		let header = MobiHeader {
+			rec0,
+			record_offsets: vec![0],
+			header_offset: 16,
+			header_length: 104,
+			text_encoding: 65001,
+			compression: 1,
+			first_content_record: 1,
+			last_content_record: 1,
+			extra_data_flags: 0,
+			fdst_html_end: None,
+			document_title: String::new(),
+			is_kf8: false,
+			is_palmdoc: false,
+		};
+		let (exth, author, _) = parse_exth(&header);
+		assert!(exth.is_empty());
+		assert_eq!(author, None);
+	}
 }

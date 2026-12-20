@@ -67,6 +67,26 @@ impl Document {
 		self
 	}
 
+	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents and the link targets as well as the markers, which are sorted again afterwards.
+	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
+		let outcome = self.buffer.replace_ranges(edits);
+		if outcome.is_empty() {
+			return outcome;
+		}
+		for position in self.id_positions.values_mut() {
+			*position = outcome.shift(*position);
+		}
+		// Left behind, every entry after a recognized page pointed into the text before it.
+		let mut toc: Vec<&mut TocItem> = self.toc_items.iter_mut().collect();
+		while let Some(item) = toc.pop() {
+			item.offset = outcome.shift(item.offset);
+			toc.extend(item.children.iter_mut());
+		}
+		self.buffer.markers.sort_by_key(|m| m.position);
+		self.stats.take();
+		outcome
+	}
+
 	pub fn set_buffer(&mut self, buffer: DocumentBuffer) {
 		self.buffer = buffer;
 		self.stats.take();

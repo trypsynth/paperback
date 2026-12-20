@@ -203,10 +203,10 @@ formats! {
 		mime_types: ["application/x-info"],
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
 	},
-	/// Back-translated to print with the reader's braille table.
+	/// Back-translated to print with the reader's braille table. Duxbury and `MicroBraille` write the same braille ASCII as `.brl`.
 	BRF {
 		name: "Braille Ready Files",
-		extensions: ["brf"],
+		extensions: ["brf", "brl"],
 		mime_types: ["application/x-brf"],
 		flags: SUPPORTS_PAGES,
 	},

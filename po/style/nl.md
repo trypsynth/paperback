@@ -47,6 +47,8 @@ English → Dutch. Use these consistently.
 - braille display → brailleleesregel
 - braille code → braillecode; braille table → brailletabel; back-translate → terugvertalen; print (as opposed to braille) → zwartschrift
 - volume (of a braille book) → band
+- brighten (a picture) → lichter maken, never ophelderen
+- change (a setting) to (a value) → wijzigen in, never wijzigen naar
 - command line, command-line tool → terminal, terminalprogramma; the pb command → het commando pb
 - comic archive → comicarchief; comic book page → comicpagina; front cover → voorkaft; inside cover → binnenkant kaft; back cover → achterkaft
 - comment (in a document) → opmerking; speaker notes → sprekersnotities
@@ -62,6 +64,7 @@ English → Dutch. Use these consistently.
 - example → voorbeeld
 - executable → uitvoerbaar bestand; exe path → exe-pad
 - face down (a scanned page) → verkeerd om
+- file format → formaat (plural formaten), never indeling; indeling is for a layout: page layout → pagina-indeling, keyboard layout → toetsenbordindeling
 - file manager → bestandsbeheerder; in-app file browser → bestandsbrowser in de app; file picker → bestandskiezer
 - flatbed (a scanner source) → Flatbed; flatbed scanner → flatbedscanner
 - front matter (Markdown) → frontmatter
@@ -77,6 +80,7 @@ English → Dutch. Use these consistently.
 - heading → kop (plural koppen); heading level 2 → kop niveau 2
 - help file → helpbestand
 - Image Capture (macOS) → Fotolader
+- key names: Space → Spatie; Left, Right → Links, Rechts; Page Up, Page Down, Home and End stay English
 - keyboard shortcut → toetsenbordsneltoets; shortcut (on its own) → sneltoets; customize keyboard shortcuts → toetsenbordsneltoetsen aanpassen; window hotkey → venstersneltoets
 - Keychain (macOS) → sleutelhanger
 - large print → grootletter
