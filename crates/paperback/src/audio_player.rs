@@ -23,6 +23,8 @@ use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 use rodio_wsola::WsolaSourceExt;
 use zip::ZipArchive;
 
+use crate::audio_file::AudioFile;
+
 /// Leaves enough of the file to play out, so a seek past the end moves on to the next source instead of replaying this one.
 const END_MARGIN_MS: u64 = 100;
 
@@ -45,7 +47,7 @@ const VOLUME_STEP: f32 = 0.1;
 
 const SPEED_POLL_PERIOD: Duration = Duration::from_millis(20);
 
-type FileDecoder = Decoder<BufReader<fs::File>>;
+type FileDecoder = Decoder<BufReader<AudioFile>>;
 
 thread_local! {
 	static AUDIO_DEVICE: RefCell<Weak<MixerDeviceSink>> = const { RefCell::new(Weak::new()) };
@@ -420,6 +422,7 @@ fn open_decoder(path: &Path) -> Result<FileDecoder> {
 	let file = fs::File::open(path).with_context(|| format!("failed to open '{}'", path.display()))?;
 	// So a constant-bitrate MP3 with no duration header still reports `total_duration()`.
 	let byte_len = file.metadata().with_context(|| format!("failed to measure '{}'", path.display()))?.len();
+	let file = AudioFile::new(file).with_context(|| format!("failed to read '{}'", path.display()))?;
 	let mut builder = Decoder::builder().with_data(BufReader::new(file)).with_byte_len(byte_len).with_seekable(true);
 	if let Some(extension) = path.extension().and_then(|extension| extension.to_str()) {
 		builder = builder.with_hint(extension);
@@ -750,6 +753,13 @@ mod tests {
 		player.set_volume(MIN_VOLUME + 0.05);
 		assert!((player.decrease_volume() - MIN_VOLUME).abs() < f32::EPSILON, "clamps at the minimum");
 		assert!((player.decrease_volume() - MIN_VOLUME).abs() < f32::EPSILON, "stays at the minimum");
+	}
+
+	#[test]
+	fn decodes_an_m4b_whose_aac_config_sets_the_core_coder_flag() {
+		let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/core_coder_flag.m4b");
+		let decoder = open_decoder(&path).unwrap();
+		assert!(decoder.take(4000).any(|sample| sample.abs() > 0.01), "decodes to sound rather than silence");
 	}
 
 	#[test]
