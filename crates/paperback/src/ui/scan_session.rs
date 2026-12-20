@@ -1352,9 +1352,11 @@ pub(crate) fn save_to(
 	} else {
 		store::discard(source, &mut manager.config.lock().unwrap());
 	}
-	if manager.open_file(dm, destination) {
-		manager.place_caret(position);
-	}
+	manager.open_file_then(dm, destination, move |dm, opened| {
+		if opened {
+			dm.lock().unwrap().place_caret(position);
+		}
+	});
 	Ok(())
 }
 
@@ -1413,12 +1415,6 @@ fn ask_about(
 			for scan in unsaved.iter().filter(|scan| scan.state != Recovery::Unreadable) {
 				manager.open_file(dm, &scan.path);
 			}
-			update_title_from_manager(&frame, &manager);
-			manager.focus_document_text();
-			drop(manager);
-			let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
-			frame.set_menu_bar(menu_bar);
-			menu::update_menu_item_states(&frame, true);
 		}
 		UnsavedChoice::Delete => {
 			let mut config = config.lock().unwrap();
