@@ -80,6 +80,7 @@
                 <data android:pathPattern=".*\\.fodt" />
                 <data android:pathPattern=".*\\.htm" />
                 <data android:pathPattern=".*\\.html" />
+                <data android:pathPattern=".*\\.kes" />
                 <data android:pathPattern=".*\\.log" />
                 <data android:pathPattern=".*\\.markdown" />
                 <data android:pathPattern=".*\\.md" />

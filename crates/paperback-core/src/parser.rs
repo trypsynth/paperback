@@ -33,6 +33,7 @@ pub mod hlp;
 pub mod html;
 pub mod info;
 pub mod ipf;
+pub mod kes;
 pub(crate) mod layout;
 pub mod m4b;
 pub mod man;
@@ -168,6 +169,7 @@ impl ParserRegistry {
 				OS2_HELP => ipf::IpfParser,
 				QCH => qch::QchParser,
 				QRD => qrd::QrdParser,
+				KES => kes::KesParser,
 				DAISY => daisy::DaisyParser,
 				BARD_BRAILLE => braille::BopfParser,
 				WORD => word::WordParser,

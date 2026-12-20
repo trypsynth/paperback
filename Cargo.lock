@@ -637,8 +637,8 @@ dependencies = [
 
 [[package]]
 name = "cfb"
-version = "0.16.0"
-source = "git+https://github.com/trypsynth/rust-cfb?branch=permissive-repairs#89a0a221a3a1b4ff5818e7ebaadd916624b200c5"
+version = "0.17.0"
+source = "git+https://github.com/trypsynth/rust-cfb?branch=round-mini-stream-len#e08afaa333fbc3d6e967ffe422115984bca9edef"
 dependencies = [
  "fnv",
  "uuid",
