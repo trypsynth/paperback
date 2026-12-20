@@ -1,8 +1,10 @@
 use paperback_core::document::DocPos;
 use patois::t;
+use wx_utils::format_duration_ms;
 
 use super::{DocumentManager, DocumentTab};
 use crate::ui::{
+	bookmarks,
 	navigation::{self, announce_for_command, move_to_offset_and_record_history, persist_navigation_history},
 	status,
 };
@@ -60,8 +62,8 @@ impl DocumentManager {
 		};
 		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let path_str = tab.file_path.to_string_lossy().to_string();
-		let config = self.config.lock().unwrap();
-		config.set_temporary_bookmark(&path_str, Some(position));
+		let mut config = self.config.lock().unwrap();
+		config.set_temporary_bookmark(&path_str, Some(position), bookmarks::audio_bookmark_time(tab));
 		config.flush();
 		drop(config);
 		// TRANSLATORS: Announced after setting a temporary bookmark at the current position
@@ -79,7 +81,7 @@ impl DocumentManager {
 			let config = self.config.lock().unwrap();
 			config.get_temporary_bookmark(&path_str)
 		};
-		let Some(position) = position else {
+		let Some((position, audio_ms)) = position else {
 			// TRANSLATORS: Announced when jumping to a temporary bookmark but none has been set
 			announce_for_command(self.live_region_label, from_keyboard, t("No temporary bookmark."));
 			return;
@@ -95,6 +97,13 @@ impl DocumentManager {
 				line_text
 			};
 			let update = move_to_offset_and_record_history(tab, position);
+			let message = match audio_ms {
+				Some(ms) => {
+					bookmarks::seek_to_audio_bookmark(tab, ms);
+					format_duration_ms(ms)
+				}
+				None => message,
+			};
 			(message, tab.track, update)
 		};
 		announce_for_command(self.live_region_label, from_keyboard, message);

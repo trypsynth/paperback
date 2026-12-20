@@ -79,7 +79,7 @@ impl DocumentManager {
 			return;
 		};
 		let (inputs, style) = {
-			let cfg = self.config.lock().unwrap();
+			let mut cfg = self.config.lock().unwrap();
 			let before = cfg.page_layout_for(&path);
 			cfg.set_document_page_layout(&path, layout);
 			cfg.flush();
@@ -91,6 +91,33 @@ impl DocumentManager {
 		if let Some((password, forced_extension, settings)) = inputs {
 			let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, &style);
 		}
+	}
+
+	/// The open book's key in the config, when it is a braille book read with a table a reader can choose for it alone.
+	pub fn active_braille_document(&self) -> Option<String> {
+		let tab = self.active_tab()?;
+		braille::reads_with_a_braille_table(&tab.local_path().to_string_lossy())
+			.then(|| tab.file_path.to_string_lossy().into_owned())
+	}
+
+	/// `None` hands the open braille book back to the app's table, telling EBAE from UEB again.
+	pub fn set_active_braille_table(&mut self, table: Option<&str>) {
+		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_braille_document()) else {
+			return;
+		};
+		let (inputs, style) = {
+			let mut cfg = self.config.lock().unwrap();
+			if cfg.get_document_braille_table(&path) == table {
+				return;
+			}
+			cfg.set_document_braille_table(&path, table);
+			cfg.flush();
+			let inputs =
+				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path));
+			(inputs, readability_style(&cfg))
+		};
+		let (password, forced_extension, settings) = inputs;
+		let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, &style);
 	}
 
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy) -> bool {
@@ -107,7 +134,7 @@ impl DocumentManager {
 		if let (Some(copy), Some(size)) = (&tab.working_copy, tab.disk_fingerprint.map(FileFingerprint::len)) {
 			let link = tab.file_path.to_string_lossy();
 			let name = copy.file_name();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			if config.get_document_download_size(&link) != Some(size)
 				|| config.get_document_download_name(&link).as_deref() != Some(name.as_str())
 			{
@@ -166,8 +193,6 @@ impl DocumentManager {
 		let style = readability_style(&cfg);
 		drop(cfg);
 		let tab = &mut self.tabs[index];
-		let (positions, history_index) = tab.session.get_history();
-		let positions = positions.to_vec();
 		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, &style) {
 			Ok(()) => true,
 			Err(err) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) => {
@@ -179,7 +204,6 @@ impl DocumentManager {
 		};
 		let tab = &mut self.tabs[index];
 		if reloaded {
-			tab.session.set_history(&positions, history_index);
 			tracing::info!(path = %path_str, forced, "document reloaded");
 		} else {
 			tab.disk_fingerprint = Some(current);
@@ -195,7 +219,7 @@ impl DocumentManager {
 		settings: ParseSettings,
 		style: &ReadabilityStyle,
 	) -> bool {
-		if let Ok(cfg) = self.config.try_lock() {
+		if let Ok(mut cfg) = self.config.try_lock() {
 			cfg.set_document_password(path_str, "");
 		}
 		// Dismissing keeps the old content without an error, since the reload wasn't the reader's doing.
@@ -206,7 +230,7 @@ impl DocumentManager {
 		match reparse_tab_in_place(tab, &password, forced_extension, settings, style) {
 			Ok(()) => {
 				if !password.is_empty()
-					&& let Ok(cfg) = self.config.try_lock()
+					&& let Ok(mut cfg) = self.config.try_lock()
 				{
 					cfg.set_document_password(path_str, &password);
 				}
@@ -224,12 +248,15 @@ impl DocumentManager {
 
 /// `path` is the document's key in the config, which for a link is the link.
 pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
+	let own_braille_table = cfg.get_document_braille_table(path);
 	ParseSettings {
 		render_tables_inline: cfg.get_app_bool("render_tables_inline", true),
 		page_layout: cfg.page_layout_for(path),
 		strip_running_text: cfg.get_app_bool("strip_running_text", true),
 		markdown_dollar_math: cfg.get_app_bool("markdown_dollar_math", true),
-		braille_table: braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE)),
+		braille_table: own_braille_table
+			.unwrap_or_else(|| braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE))),
+		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 	}
 }
@@ -275,37 +302,40 @@ pub(super) fn install_session(
 	let current_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 	let pos = current_pos.min(tab.session.handle().document().buffer.end());
 	// Uses the full `id_positions` key, not `nearest_fragment_before`, which strips EPUB's "path#" prefix and so fails the lookup after reparsing.
-	let stable_anchor = {
-		let id_positions = &tab.session.handle().document().id_positions;
-		id_positions
-			.iter()
-			.filter(|&(_, &off)| off <= pos)
-			.max_by_key(|&(_, &off)| off)
-			.map(|(key, &anchor_off)| (key.clone(), pos - anchor_off))
-	};
+	let anchors: Vec<(String, DocPos)> =
+		tab.session.handle().document().id_positions.iter().map(|(key, &offset)| (key.clone(), offset)).collect();
 	let old_len = tab.session.document_len().get().max(1);
-	// Text that only changed after the caret, as a document still arriving does, keeps the reader where they were rather than moving them in proportion.
-	let unmoved = unchanged || {
+	// Text that only changed after a position, as a document still arriving does, keeps it where it was rather than moving it in proportion.
+	let unchanged_chars = if unchanged {
+		usize::MAX
+	} else {
 		let (old, new) =
 			(&tab.session.handle().document().buffer.content, &new_session.handle().document().buffer.content);
-		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count() >= pos.get()
+		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count()
+	};
+	let (history, history_index) = {
+		let (history, index) = tab.session.get_history();
+		(history.to_vec(), index)
 	};
 	tab.session = new_session;
 	// Scaled by length rather than through the whole-number percentage, which in a book of millions of characters is tens of thousands off.
 	let doc_len = tab.session.document_len();
-	let proportional = || DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len);
-	let restored_pos = if unmoved {
-		pos
-	} else if let Some((ref key, within)) = stable_anchor {
-		tab.session
-			.handle()
-			.document()
-			.id_positions
-			.get(key)
-			.map_or_else(proportional, |&new_anchor_off| new_anchor_off + within)
-	} else {
-		proportional()
+	let new_anchors = &tab.session.handle().document().id_positions;
+	// The caret and Back's history go through the same mapping, or Back would land on whatever text now sits at the old offsets.
+	let remap = |pos: DocPos| -> DocPos {
+		if pos.get() <= unchanged_chars {
+			return pos;
+		}
+		anchors
+			.iter()
+			.filter(|&&(_, offset)| offset <= pos)
+			.max_by_key(|&&(_, offset)| offset)
+			.and_then(|(key, offset)| new_anchors.get(key).map(|&new_offset| new_offset + (pos - *offset)))
+			.unwrap_or_else(|| DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len))
 	};
+	let restored_pos = remap(pos);
+	let history: Vec<DocPos> = history.into_iter().map(remap).collect();
+	tab.session.set_history(&history, history_index);
 	// A whole-document load through RTF takes minutes on a book of tens of millions of characters, which is what a reload used to do; load the same window navigation would, around the restored position.
 	let slice = if should_use_whole_document(doc_len) {
 		tab.session.get_window(DocPos::ZERO, doc_len.as_pos())

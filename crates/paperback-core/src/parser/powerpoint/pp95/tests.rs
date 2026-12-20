@@ -32,3 +32,19 @@ fn slides_are_read_without_their_notes_or_the_masters() {
 fn a_powerpoint_97_stream_is_not_taken_for_95() {
 	assert!(!is_pp95(&[0x0F, 0x00, 0xE8, 0x03, 0x10, 0x00, 0x00, 0x00]));
 }
+
+#[test]
+fn text_nested_past_the_stack_is_still_read() {
+	let depth: usize = 100_000;
+	let inner = text("Deep");
+	let mut stream = Vec::new();
+	for level in 0..depth {
+		let len = (depth - level - 1) * 16 + inner.len();
+		let record_type = if level == 0 { SLIDE } else { 0xBB8 };
+		for field in [record_type, CONTAINER_MARK, u32::try_from(len).unwrap(), 0] {
+			stream.extend_from_slice(&field.to_le_bytes());
+		}
+	}
+	stream.extend_from_slice(&inner);
+	assert_eq!(slide_texts(&stream), ["Deep"]);
+}

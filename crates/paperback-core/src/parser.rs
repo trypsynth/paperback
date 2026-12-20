@@ -33,6 +33,7 @@ pub mod hlp;
 pub mod html;
 pub mod info;
 pub mod ipf;
+pub mod kes;
 pub(crate) mod layout;
 pub mod m4b;
 pub mod man;
@@ -168,6 +169,7 @@ impl ParserRegistry {
 				OS2_HELP => ipf::IpfParser,
 				QCH => qch::QchParser,
 				QRD => qrd::QrdParser,
+				KES => kes::KesParser,
 				DAISY => daisy::DaisyParser,
 				BARD_BRAILLE => braille::BopfParser,
 				WORD => word::WordParser,
@@ -519,7 +521,8 @@ pub fn add_heading_markers_where(
 	wanted: &dyn Fn(DocPos) -> bool,
 ) {
 	for item in items {
-		if wanted(item.offset) {
+		// An entry whose topic never turned up, as a CHM folder with no page of its own, sits past the end, where it headed the end of the book.
+		if item.offset <= buffer.end() && wanted(item.offset) {
 			let marker_type = match level {
 				1 => MarkerType::Heading1,
 				2 => MarkerType::Heading2,

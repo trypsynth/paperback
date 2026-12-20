@@ -8,7 +8,7 @@ use anyhow::{Context, Result};
 use braille_kit::bes::{layout, read};
 use momors_braille::{BackTransUnknownCharPolicy, BrailleBackTranslator};
 
-use super::{as_braille, print_buffer};
+use super::{Print, as_braille, print_buffer};
 use crate::{
 	document::{Document, ParserContext},
 	parser::{
@@ -53,7 +53,7 @@ fn translator() -> Result<&'static BrailleBackTranslator> {
 }
 
 /// The paragraph's kana, and for each of its cells where that cell's kana begins.
-fn back_translate(translator: &BrailleBackTranslator, paragraph: &str) -> (String, Vec<usize>) {
+fn back_translate(translator: &BrailleBackTranslator, paragraph: &str) -> Print {
 	let result = translator.back_translate_aligned(paragraph);
 	let cells = paragraph.chars().count();
 	let mut positions = vec![None; cells];
@@ -77,7 +77,8 @@ fn back_translate(translator: &BrailleBackTranslator, paragraph: &str) -> (Strin
 		.into_iter()
 		.rev()
 		.collect();
-	(result.text, positions)
+	// The Japanese translator gives no emphasis.
+	Print { text: result.text, positions, emphasis: Vec::new() }
 }
 
 #[cfg(test)]

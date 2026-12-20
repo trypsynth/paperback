@@ -353,7 +353,7 @@ fn make_all_documents_remove_action(
 		let paths_to_remove: Vec<String> =
 			indices.iter().filter_map(|&i| get_path_for_index(widgets.list, i)).collect();
 		{
-			let cfg = config.lock().unwrap();
+			let mut cfg = config.lock().unwrap();
 			for path in &paths_to_remove {
 				cfg.remove_document_history(path);
 			}
@@ -405,7 +405,7 @@ fn bind_all_documents_clear(
 			return;
 		}
 		{
-			let cfg = config.lock().unwrap();
+			let mut cfg = config.lock().unwrap();
 			let all_docs = cfg.get_all_documents();
 			{
 				let mut to_close = paths_to_close.lock().unwrap();
@@ -710,7 +710,7 @@ fn bind_all_documents_locate(
 		}
 		let Some(new_path) = file_dialog.get_path() else { return };
 		{
-			let cfg = config.lock().unwrap();
+			let mut cfg = config.lock().unwrap();
 			cfg.rename_document_path(&old_path, &new_path);
 			cfg.flush();
 		}

@@ -438,8 +438,8 @@ fn bind_bookmark_delete(
 			return;
 		};
 		{
-			let cfg = config.lock().unwrap();
-			remove_bookmark(&cfg, &file_path, start, end, selected_audio.get());
+			let mut cfg = config.lock().unwrap();
+			remove_bookmark(&mut cfg, &file_path, start, end, selected_audio.get());
 			cfg.flush();
 		}
 		repopulate(current_pos);
@@ -494,7 +494,7 @@ fn bind_bookmark_edit(params: BookmarkEditParams) {
 			return;
 		};
 		{
-			let cfg = config.lock().unwrap();
+			let mut cfg = config.lock().unwrap();
 			match selected_audio.get() {
 				Some(ms) => cfg.update_audio_bookmark_note(&file_path, ms, &note),
 				None => cfg.update_bookmark_note(&file_path, start, end, &note),
@@ -520,8 +520,8 @@ fn bind_bookmark_key_actions(
 		if key == WXK_DELETE || key == WXK_NUMPAD_DELETE {
 			if let (Some(start), Some(end)) = (selected_start.get(), selected_end.get()) {
 				{
-					let cfg = config.lock().unwrap();
-					remove_bookmark(&cfg, &file_path, start, end, selected_audio.get());
+					let mut cfg = config.lock().unwrap();
+					remove_bookmark(&mut cfg, &file_path, start, end, selected_audio.get());
 					cfg.flush();
 				}
 				repopulate(current_pos);
@@ -580,7 +580,7 @@ fn finalize_bookmark_dialog_layout(
 }
 
 /// An audio bookmark goes by playback time, since its range is shared with everything else in its chapter.
-fn remove_bookmark(config: &ConfigManager, path: &str, start: DocPos, end: DocPos, audio_ms: Option<u64>) {
+fn remove_bookmark(config: &mut ConfigManager, path: &str, start: DocPos, end: DocPos, audio_ms: Option<u64>) {
 	match audio_ms {
 		Some(ms) => config.remove_audio_bookmark(path, ms),
 		None => config.remove_bookmark(path, start, end),

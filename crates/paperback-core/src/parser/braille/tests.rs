@@ -3,7 +3,7 @@ use std::path::Path;
 use braille_kit::cell::{is_cell, north_american_cell};
 
 use super::*;
-use crate::util::test_support::TempDir;
+use crate::{parser::parser_supports_extension, util::test_support::TempDir};
 
 fn parse_with(
 	parser: &dyn Parser,
@@ -69,6 +69,21 @@ fn joins_a_paragraph_across_a_page_and_marks_where_the_page_begins() {
 
 fn keeping_braille(context: ParserContext) -> ParserContext {
 	context.with_keep_braille(true)
+}
+
+#[test]
+fn reads_a_brl_from_duxbury_as_a_braille_ready_file() {
+	assert!(parser_supports_extension("BRL"));
+	let document = parse(&BrfParser, "orbit.brl", ",! ,ORBIT ,R1D] #BJ IS ! _W'S MO/\r\n\x0c\x1a");
+	assert_eq!(document.buffer.content, "The Orbit Reader 20 is the world's most\n");
+}
+
+#[test]
+fn refuses_a_brl_that_isnt_braille_ascii() {
+	let error =
+		parse_with(&BrfParser, "drawing.brl", b"BRL\0\x01\x02\x03 v4 \x05\x06\x07\x08\x0e\x0f", |context| context)
+			.unwrap_err();
+	assert!(error.to_string().contains("isn't braille ASCII"), "{error}");
 }
 
 /// The paragraphs and pages are found as for print, and only the translation is left out.
@@ -253,4 +268,131 @@ fn finds_the_table_an_ebraille_book_names(
 	#[case] table: Option<&str>,
 ) {
 	assert_eq!(table_for_code(BrailleCode { language, system, cells }), table);
+}
+
+/// Made-up EBAE: "to", "by" and "into" joined to the next word and "ble" in "table", each a sign UEB doesn't use.
+const EBAE_LINES: &str = ",HE W5T 6! /ORE 0! ROAD & BACK 96! T[N\n,! TA# IS 6! LEFT 0! DOOR\n";
+
+/// Made-up UEB: its round brackets, which EBAE writes differently.
+const UEB_LINES: &str = ",SEE ! MAP \"<P#E\"> & ! LI/ \"<P#F\">\n";
+
+#[test]
+fn a_book_in_ebae_is_read_as_ebae_with_the_default_ueb_table() {
+	let document = parse(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3));
+	let content = &document.buffer.content;
+	assert!(
+		content.starts_with(
+			"He went to the store by the road and back into the town The table is to the left by the door"
+		),
+		"{content}"
+	);
+}
+
+/// The bold, italic, and underlined stretches of a document, in order, with the text each covers.
+fn emphasis(document: &Document) -> Vec<(MarkerType, String)> {
+	let characters: Vec<char> = document.buffer.content.chars().collect();
+	let mut markers: Vec<_> = document
+		.buffer
+		.markers
+		.iter()
+		.filter(|marker| matches!(marker.mtype, MarkerType::Bold | MarkerType::Italic | MarkerType::Underline))
+		.collect();
+	markers.sort_by_key(|marker| marker.position);
+	markers
+		.into_iter()
+		.map(|marker| {
+			let start = marker.position.get();
+			(marker.mtype, characters[start..start + marker.length.get()].iter().collect())
+		})
+		.collect()
+}
+
+#[test]
+fn marks_what_a_brfs_indicators_make_bold_italic_or_underlined() {
+	let document = parse(&BrfParser, "type.brf", "SEE .1BOOK ^1NOW _1HERE\n");
+	assert_eq!(document.buffer.content, "see book now here\n");
+	assert_eq!(
+		emphasis(&document),
+		[
+			(MarkerType::Italic, "book".to_owned()),
+			(MarkerType::Bold, "now".to_owned()),
+			(MarkerType::Underline, "here".to_owned())
+		]
+	);
+}
+
+#[test]
+fn a_book_in_ueb_is_read_as_ueb_when_the_reader_picked_ebae() {
+	let document = parse_with(&BrfParser, "ueb.brf", UEB_LINES.repeat(3), |context| ParserContext {
+		braille_table: "en-us-g2.ctb",
+		..context
+	})
+	.unwrap();
+	assert!(document.buffer.content.starts_with("See the map (p5) and the list (p6)\n"), "{}", document.buffer.content);
+}
+
+#[test]
+fn a_pef_in_ebae_is_read_as_ebae() {
+	let rows = EBAE_LINES.repeat(3).lines().map(|line| ["<row>", &cells(line), "</row>"].concat()).collect::<String>();
+	let pef = format!(
+		r#"<?xml version="1.0" encoding="UTF-8"?><pef version="2008-1" xmlns="http://www.daisy.org/ns/2008/pef"><head><meta xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:format>application/x-pef+xml</dc:format><dc:identifier>x</dc:identifier></meta></head><body><volume cols="40" rows="25" rowgap="0" duplex="false"><section><page>{rows}</page></section></volume></body></pef>"#
+	);
+	let document = parse(&PefParser, "ebae.pef", pef);
+	assert!(document.buffer.content.contains("to the store by the road"), "{}", document.buffer.content);
+}
+
+#[test]
+fn a_reader_who_picked_another_language_keeps_it_for_a_book_in_ebae() {
+	let french = parse_with(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3), |context| ParserContext {
+		braille_table: "fr-bfu-g2.ctb",
+		..context
+	})
+	.unwrap();
+	assert!(!french.buffer.content.contains("to the store"), "{}", french.buffer.content);
+}
+
+#[test]
+fn a_short_note_with_few_signs_of_either_code_keeps_the_reader_s_table() {
+	let pages = vec![vec![cells("6! /ORE \"<P#E\">")]];
+	assert_eq!(english::table_for(&pages, "en-ueb-g2.ctb"), "en-ueb-g2.ctb");
+	assert_eq!(english::table_for(&pages, "en-us-g2.ctb"), "en-us-g2.ctb");
+}
+
+#[test]
+fn a_table_the_reader_fixed_for_the_book_is_kept_even_for_a_book_in_the_other_code() {
+	let fixed = |context: ParserContext| ParserContext { braille_table_fixed: true, ..context };
+	let document = parse_with(&BrfParser, "ebae.brf", EBAE_LINES.repeat(3), fixed).unwrap();
+	assert!(!document.buffer.content.contains("to the store"), "{}", document.buffer.content);
+}
+
+#[test]
+fn only_brf_pef_and_bard_packages_take_a_braille_table_of_their_own() {
+	assert!(reads_with_a_braille_table("book.BRF"));
+	assert!(reads_with_a_braille_table("book.pef"));
+	assert!(reads_with_a_braille_table("13478.bopf"));
+	assert!(!reads_with_a_braille_table("book.ebrl"));
+	assert!(!reads_with_a_braille_table("book.epub"));
+}
+
+#[test]
+fn marks_an_italic_passage_in_a_later_paragraph() {
+	let document = parse(&BrfParser, "passage.brf", "  ,F/ P>AGRAPH4\n  .7,! CAT SAT.' ON ! MAT4\n");
+	let italic = emphasis(&document);
+	assert_eq!(italic, [(MarkerType::Italic, "The cat sat".to_owned())], "{:?}", document.buffer.content);
+}
+
+#[test]
+fn keeps_the_indicators_and_marks_nothing_when_braille_is_kept() {
+	let document = parse_with(&BrfParser, "type.brf", "SEE .1BOOK\n", keeping_braille).unwrap();
+	assert!(emphasis(&document).is_empty());
+}
+
+#[test]
+fn marks_emphasis_in_braille_beside_print_in_a_line() {
+	let mut document = Document::new();
+	document.set_buffer(DocumentBuffer::with_content(format!("[Figure: {}] and {}", cells("A .1CAT"), cells("^1DOG"))));
+	let (translator, _) = tables::back_translator(DEFAULT_TABLE).unwrap();
+	back_translate_document(&mut document, &translator);
+	assert_eq!(document.buffer.content, "[Figure: a cat] and dog");
+	assert_eq!(emphasis(&document), [(MarkerType::Italic, "cat".to_owned()), (MarkerType::Bold, "dog".to_owned())]);
 }

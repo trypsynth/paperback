@@ -130,7 +130,7 @@ impl DocumentManager {
 		let path = self.tabs[index].file_path.to_string_lossy().to_string();
 		let step = if increase { RATE_STEP } else { -RATE_STEP };
 		let (before, after) = {
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			let book = config.get_document_speech(&path);
 			let before = book.rate_percent.unwrap_or_else(|| config.get_app_int(&rate_key, 50));
 			let after = (before + step).clamp(0, 100);

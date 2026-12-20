@@ -22,6 +22,40 @@ pub fn write_app_readmes(out_dir: &Path) -> Result<(), Box<dyn Error>> {
 	Ok(())
 }
 
+/// The manual's list of the file types Paperback opens, as the home page's list, so the two can't disagree.
+pub fn site_formats() -> Result<(), Box<dyn Error>> {
+	let readme = fs::read_to_string(project_root().join("doc/readme.md"))?;
+	let items = format_items(&readme);
+	if items.is_empty() {
+		return Err("the manual has no list under \"Currently supported file types\"".into());
+	}
+	let path = project_root().join("web/_includes/formats.liquid");
+	let html = items.iter().fold(String::new(), |mut html, item| {
+		let _ = writeln!(html, "<li>{item}</li>");
+		html
+	});
+	fs::write(&path, html)?;
+	println!("wrote {} formats to {}", items.len(), path.display());
+	Ok(())
+}
+
+/// Each format's name from the manual's list, without the extensions and the details after it, in alphabetical order.
+fn format_items(readme: &str) -> Vec<String> {
+	let mut items: Vec<String> = readme
+		.lines()
+		.skip_while(|line| line.trim() != "## Currently supported file types")
+		.skip(1)
+		.take_while(|line| !line.starts_with("## "))
+		.filter_map(|line| line.strip_prefix("* "))
+		.map(|item| {
+			let end = [item.find(" ("), item.find(", ")].into_iter().flatten().min().unwrap_or(item.len());
+			item[..end].replace('`', "").replace('&', "&amp;").replace('<', "&lt;")
+		})
+		.collect();
+	items.sort_by_key(|item| item.to_lowercase());
+	items
+}
+
 /// Runs after cobalt has built the rest of the site, writing into it.
 pub fn site_docs() -> Result<(), Box<dyn Error>> {
 	let out_dir = env::args().nth(2).map_or_else(|| project_root().join("web/_site"), Into::into);
@@ -123,7 +157,13 @@ fn word_for_language(code: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-	use super::without_unreleased;
+	use super::{format_items, without_unreleased};
+
+	#[test]
+	fn takes_each_formats_name_from_the_manuals_list() {
+		let readme = "## Features\n\n* Tabs.\n\n## Currently supported file types\n\nParagraph.\n\n* PDF documents (`.pdf`)\n* Manual pages, both `man` and BSD `mdoc` (`.1`)\n* eBraille books, read in print (`.ebrl`)\n\n## Scanning\n\n* Not a format.\n";
+		assert_eq!(format_items(readme), ["eBraille books", "Manual pages", "PDF documents"]);
+	}
 
 	const README: &str = "# Paperback\n\n## Changelog\n\n### Version 1.2\n\n#### Added\n* Read aloud.\n\n### Version 1.1\n\n* OCR on Linux.\n";
 

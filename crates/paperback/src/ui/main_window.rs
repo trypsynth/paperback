@@ -206,8 +206,8 @@ impl MainWindow {
 	}
 
 	pub(super) fn note_update_refused(&self, at: SystemTime) {
-		let config = self.config.lock().unwrap();
-		set_update_refused(&config, at);
+		let mut config = self.config.lock().unwrap();
+		set_update_refused(&mut config, at);
 		// Paperback may be killed, or its computer shut down, before it would next save.
 		config.flush();
 	}
