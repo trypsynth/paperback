@@ -431,6 +431,16 @@ mod tests {
 		assert_eq!(read.split_whitespace().collect::<Vec<_>>(), vec!["41"; 100]);
 	}
 
+	/// Justified text from `ps2pdf` leaves the space glyph out and carries the word gap in `Tc`, so "sleepy and" reads joined (paperback issue 1505). The operators are the ones Ghostscript 9.55 writes for that line.
+	#[test]
+	fn character_spacing_between_words_is_read_as_a_space() {
+		let content = "BT /F1 12 Tf 1 0 0 1 72 700 Tm 2.373 Tw (The sleep)Tj 5.373 Tc 48.573 0 Td (ya)Tj 0 Tc 16.7012 0 Td (nd stupid cat be)Tj ET";
+		let document = Document::from_bytes(pdf_with_content(content), None).unwrap();
+		let page = document.page(0).unwrap();
+		let text = page.text();
+		assert_eq!(text.text(0..text.char_count()).trim(), "The sleepy and stupid cat be");
+	}
+
 	#[test]
 	fn a_text_string_with_a_byte_order_mark_is_utf16() {
 		assert_eq!(decode_text_string(&[0xFE, 0xFF, 0x00, 0x48, 0x00, 0x69]), "Hi");

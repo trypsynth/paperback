@@ -689,7 +689,7 @@ fn normalize_threshold(threshold: f32, t1: i32, t2: i32, t3: i32) -> f32 {
 
 fn calculate_base_space(object: &TextObject, matrix: &Matrix) -> f32 {
 	let char_space = object.char_space;
-	if char_space == 0.0 || object.items.len() < 2 {
+	if char_space == 0.0 || object.items.len() < 3 {
 		return 0.0;
 	}
 	let mut has_kerning = false;
