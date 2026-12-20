@@ -46,18 +46,7 @@ pub(super) fn handle_fallback(
 			if !ensure_parser_ready_for_path(frame, path, config) {
 				return;
 			}
-			if dm.lock().unwrap().open_file(dm, path) {
-				{
-					let dm_ref = dm.lock().unwrap();
-					update_title_from_manager(frame, &dm_ref);
-					dm_ref.focus_document_text();
-				}
-				let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
-				frame.set_menu_bar(menu_bar);
-				menu::update_menu_item_states(frame, true);
-				let has_reopen = dm.lock().unwrap().has_recently_closed();
-				menu::update_reopen_state(frame, has_reopen);
-			}
+			dm.lock().unwrap().open_file(dm, path);
 		}
 	} else if id == menu_ids::SHOW_ALL_DOCUMENTS {
 		handle_show_all_documents(frame, dm, config, live_region_label, from_keyboard);
@@ -97,20 +86,14 @@ fn handle_show_all_documents(
 		}
 	}
 	let (links, files): (Vec<String>, Vec<String>) = result.open.into_iter().partition(|path| is_remote_url(path));
-	let mut opened_any = false;
 	for path in &files {
 		let Some(path) = resolve_zip_path(frame, Path::new(path), config, false) else {
 			continue;
 		};
 		// One book that cannot be opened, or whose unknown type the reader declines to pick a reader for, does not stop the rest.
-		if ensure_parser_ready_for_path(frame, &path, config) && dm.lock().unwrap().open_file(dm, &path) {
-			opened_any = true;
+		if ensure_parser_ready_for_path(frame, &path, config) {
+			dm.lock().unwrap().open_file(dm, &path);
 		}
-	}
-	if opened_any {
-		let dm_ref = dm.lock().unwrap();
-		update_title_from_manager(frame, &dm_ref);
-		dm_ref.focus_document_text();
 	}
 	let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
 	frame.set_menu_bar(menu_bar);

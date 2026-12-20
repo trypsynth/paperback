@@ -27,6 +27,7 @@ use crate::{
 
 mod appearance;
 mod audio;
+mod background;
 mod image_ocr;
 mod lifecycle;
 pub(crate) use lifecycle::prompt_for_password;
@@ -126,6 +127,8 @@ pub struct DocumentManager {
 	last_audio_seek_position: Cell<Option<i64>>,
 	last_focus_in_text: Cell<bool>,
 	recently_closed: Vec<PathBuf>,
+	/// Documents being parsed in the background, so asking for one again doesn't parse it twice.
+	opening: Vec<PathBuf>,
 	/// Set by the frame's char hook; `menu_events::bind_key_source` explains why the book's own key handler can't.
 	pub(super) from_keyboard: Rc<Cell<bool>>,
 	/// So a worker whose tab has been closed is recognisable as stale rather than mistaken for one on a reopened tab.
@@ -162,6 +165,7 @@ impl DocumentManager {
 			last_audio_seek_position: Cell::new(None),
 			last_focus_in_text: Cell::new(true),
 			recently_closed: Vec::new(),
+			opening: Vec::new(),
 			from_keyboard,
 			next_job_id: Cell::new(0),
 			image_ocr_job: None,
