@@ -21,6 +21,7 @@ Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux syste
 * Includes a robust find dialog, including features such as history and regular expression support.
 * Can be run entirely portably, or installed with file associations automatically set up.
 * Opens more than twenty formats, listed under Currently supported file types.
+* Lays a book out to read comfortably by sight: pictures in place, space around headings, an optional paper-colored page, and, under Settings > Appearance, lines limited to about as many characters as you choose, which a screen reader then reads line by line too.
 * Reads any document out loud in the voice you choose, as fast or slow as you like.
 * Plays audio books, with adjustable speed and bookmarks that remember the exact time.
 * Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.

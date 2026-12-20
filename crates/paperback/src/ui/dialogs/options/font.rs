@@ -4,10 +4,13 @@ use paperback_core::config::ReadabilityFont;
 use patois::t;
 use wxdragon::prelude::*;
 
-use crate::ui::readability::stored_colour;
+use crate::ui::readability::{PAPER, stored_colour};
 
 pub(super) fn color_description(color: i32) -> String {
-	if color < 0 {
+	if color == PAPER {
+		// TRANSLATORS: Description text shown when the background color is set to the color of paper
+		t("Background: Paper")
+	} else if color < 0 {
 		// TRANSLATORS: Description text shown when the background color is set to default
 		t("Background: Default")
 	} else {

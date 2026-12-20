@@ -9,7 +9,10 @@ use wxdragon::prelude::*;
 use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use super::{HotkeyHandle, re_register_hotkey};
-use crate::{translation_manager::TranslationManager, ui::navigation::announce_for_command};
+use crate::{
+	translation_manager::TranslationManager,
+	ui::{navigation::announce_for_command, readability},
+};
 
 pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
 	let Ok(dm_ref) = dm.try_lock() else {
@@ -152,7 +155,9 @@ fn apply_settings(
 	let bg_color_changed = was.bg_color != look.bg_color;
 	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
 	// headings, bold, and links lose their formatting.
-	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || (bg_color_changed && look.bg_color < 0);
+	// A new background is set by refilling too: a picture's hidden placeholder is drawn in the background's colour, and whether a line drawing is drawn light depends on it.
+	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed;
+	readability::set_line_length(look.line_length, look.word_wrap);
 	if needs_rebuild {
 		let dm_for_wrap = Rc::clone(dm);
 		let mut dm_ref = dm.lock().unwrap();
@@ -160,8 +165,8 @@ fn apply_settings(
 		dm_ref.restore_focus();
 	} else {
 		let dm_ref = dm.lock().unwrap();
-		if bg_color_changed {
-			dm_ref.apply_bg_color(look.bg_color);
+		if was.line_length != look.line_length {
+			dm_ref.apply_margins();
 		}
 		if was.line_spacing != look.line_spacing {
 			dm_ref.apply_line_spacing(look.line_spacing);
