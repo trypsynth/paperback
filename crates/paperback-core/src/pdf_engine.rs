@@ -355,6 +355,31 @@ mod tests {
 		pdf.into_bytes()
 	}
 
+	/// Ghostscript's `ps2pdf` left the spaces out of short words on a justified line and spread the letters apart by character spacing instead, and they read joined: "sleepyand stupid", "likeatunnel" (#1505).
+	#[test]
+	fn character_spacing_a_space_wide_separates_words() {
+		let content = "BT /F1 12 Tf 1 0 0 1 72 700 Tm (sleep) Tj 3.741 Tc 24.54 0 Td (ya) Tj 0 Tc 15.07 0 Td (nd stupid) Tj 1 0 0 1 72 680 Tm (lik) Tj 3.545 Tc 12.67 0 Td (eat) Tj 0 Tc 21.08 0 Td (unnel) Tj ET";
+		let document = Document::from_bytes(pdf_with_content(content), None).unwrap();
+		let page = document.page(0).unwrap();
+		let text = page.text();
+		let read = text.text(0..text.char_count());
+		assert_eq!(read.split_whitespace().collect::<Vec<_>>(), ["sleepy", "and", "stupid", "like", "a", "tunnel"]);
+	}
+
+	/// Tracking keeps a heading's words whole, however wide, and leaves letter-spaced words, leaders, and numbers alone.
+	#[test]
+	fn tracked_text_keeps_its_words() {
+		let content = "BT /F1 12 Tf 3 Tc 1 0 0 1 72 700 Tm (Tracked by a full space) Tj 1.2 Tc 1 0 0 1 72 680 Tm (Heading) Tj 6 Tc 1 0 0 1 72 660 Tm (CANADA) Tj 1 0 0 1 72 640 Tm (......) Tj 1 0 0 1 72 620 Tm (123) Tj 1 0 0 1 72 600 Tm (MO) Tj ET";
+		let document = Document::from_bytes(pdf_with_content(content), None).unwrap();
+		let page = document.page(0).unwrap();
+		let text = page.text();
+		let read = text.text(0..text.char_count());
+		assert_eq!(
+			read.split_whitespace().collect::<Vec<_>>(),
+			["Tracked", "by", "a", "full", "space", "Heading", "CANADA", "......", "123", "MO"]
+		);
+	}
+
 	/// A page squeezed by `Tz` once lost its doubled letters as fake bold and read "Gren" (the NBER working papers).
 	#[test]
 	fn horizontal_scaling_keeps_doubled_letters_and_spaces() {

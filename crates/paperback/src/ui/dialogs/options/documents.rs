@@ -14,9 +14,15 @@ pub struct DocumentSettings {
 	pub markdown_dollar_math: bool,
 	pub braille_table: &'static str,
 	pub keep_braille: bool,
+	pub hide_images: bool,
 }
 
 impl DocumentSettings {
+	/// Whether going from `self` to `other` needs open documents read again, rather than only shown again, as hiding images does.
+	pub fn reads_differently(&self, other: &Self) -> bool {
+		Self { hide_images: other.hide_images, ..self.clone() } != *other
+	}
+
 	pub fn load(config: &ConfigManager) -> Self {
 		Self {
 			render_tables_inline: config.get_app_bool("render_tables_inline", true),
@@ -25,16 +31,18 @@ impl DocumentSettings {
 			markdown_dollar_math: config.get_app_bool("markdown_dollar_math", true),
 			braille_table: braille::chosen_table(&config.get_app_string("braille_table", braille::DEFAULT_TABLE)),
 			keep_braille: config.get_app_bool("keep_braille", false),
+			hide_images: config.get_app_bool("hide_images", false),
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("render_tables_inline", self.render_tables_inline);
 		config.set_page_layout(self.page_layout);
 		config.set_app_bool("strip_running_text", self.strip_running_text);
 		config.set_app_bool("markdown_dollar_math", self.markdown_dollar_math);
 		config.set_app_string("braille_table", self.braille_table);
 		config.set_app_bool("keep_braille", self.keep_braille);
+		config.set_app_bool("hide_images", self.hide_images);
 	}
 }
 
@@ -56,6 +64,7 @@ pub(super) struct DocumentsTab {
 	markdown_dollar_math: CheckBox,
 	braille_table: Choice,
 	keep_braille: CheckBox,
+	hide_images: CheckBox,
 }
 
 impl DocumentsTab {
@@ -97,6 +106,10 @@ impl DocumentsTab {
 			// TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 			.with_label(&t("&Keep braille books in braille, for reading on a braille display"))
 			.build();
+		let hide_images = CheckBox::builder(&panel)
+			// TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+			.with_label(&t("Hide im&ages and figures"))
+			.build();
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&note, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&render_tables_inline, 0, SizerFlag::All, OPTION_PADDING);
@@ -106,6 +119,7 @@ impl DocumentsTab {
 		}
 		sizer.add_sizer(&labeled_row(braille_table_label, &braille_table, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&keep_braille, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add(&hide_images, 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
 		render_tables_inline.set_value(settings.render_tables_inline);
 		let layout_index =
@@ -119,6 +133,7 @@ impl DocumentsTab {
 			.unwrap_or_default();
 		braille_table.set_selection(u32::try_from(table_index).unwrap_or_default());
 		keep_braille.set_value(settings.keep_braille);
+		hide_images.set_value(settings.hide_images);
 		Self {
 			render_tables_inline,
 			page_layout,
@@ -126,6 +141,7 @@ impl DocumentsTab {
 			markdown_dollar_math,
 			braille_table,
 			keep_braille,
+			hide_images,
 		}
 	}
 
@@ -145,6 +161,7 @@ impl DocumentsTab {
 				.and_then(|index| braille::braille_tables().get(index as usize))
 				.map_or(braille::DEFAULT_TABLE, |table| table.file_name()),
 			keep_braille: self.keep_braille.is_checked(),
+			hide_images: self.hide_images.is_checked(),
 		}
 	}
 }

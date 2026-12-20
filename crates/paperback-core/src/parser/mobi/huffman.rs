@@ -66,7 +66,7 @@ impl HuffmanDecoder {
 		}
 		let cache_offset = u32::from_be_bytes([huff[8], huff[9], huff[10], huff[11]]) as usize;
 		let base_offset = u32::from_be_bytes([huff[12], huff[13], huff[14], huff[15]]) as usize;
-		if cache_offset + 256 * 4 > huff.len() {
+		if cache_offset.checked_add(256 * 4).is_none_or(|end| end > huff.len()) {
 			// TRANSLATORS: Error shown when a MOBI file's Huffman cache table offset is out of bounds
 			anyhow::bail!(t("Invalid HUFF cache offset"));
 		}
@@ -88,7 +88,7 @@ impl HuffmanDecoder {
 			*entry = (code_len, term, max_code as u32);
 		}
 		// Base table has 64 interleaved entries: [min1, max1, min2, max2, ... min32, max32]
-		if base_offset + 64 * 4 > huff.len() {
+		if base_offset.checked_add(64 * 4).is_none_or(|end| end > huff.len()) {
 			// TRANSLATORS: Error shown when a MOBI file's Huffman base table offset is out of bounds
 			anyhow::bail!(t("Invalid HUFF base offset"));
 		}
@@ -122,7 +122,10 @@ impl HuffmanDecoder {
 			}
 			let num_phrases = u32::from_be_bytes([cdic[8], cdic[9], cdic[10], cdic[11]]);
 			let bits = u32::from_be_bytes([cdic[12], cdic[13], cdic[14], cdic[15]]);
-			let n = (1u32 << bits).min(num_phrases.saturating_sub(self.dictionary.len() as u32));
+			let n = 1u32
+				.checked_shl(bits)
+				.unwrap_or(u32::MAX)
+				.min(num_phrases.saturating_sub(self.dictionary.len() as u32));
 			let mut offsets = Vec::with_capacity(n as usize);
 			for i in 0..n as usize {
 				let off = 16 + i * 2;

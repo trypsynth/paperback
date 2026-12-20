@@ -29,14 +29,15 @@ impl Parser for BopfParser {
 				return Err(anyhow::Error::new(error).context(format!("Failed to read '{}'", context.file_path)));
 			}
 		};
-		let table = tables::table_for_code(package.braille_code()).unwrap_or(context.braille_table);
+		let named = if context.braille_table_fixed { None } else { tables::table_for_code(package.braille_code()) };
+		let table = named.unwrap_or(context.braille_table);
 		tracing::debug!(path = %context.file_path, table, volumes = volumes.len(), "parsing BARD braille book");
 		let (translator, braille_ascii) = tables::back_translator(table)?;
 		let context = ParserContext { braille_table: table, ..context.clone() };
 		let volumes: Vec<Vec<Page>> =
 			volumes.iter().map(|bytes| likeliest_pages(bytes, &braille_ascii, &translator, table)).collect();
 		let pages: Vec<Page> = volumes.iter().flatten().cloned().collect();
-		let buffer = back_translate(&pages, &translator, &context);
+		let buffer = back_translate(&pages, None, &translator, &context);
 		let toc = if volumes.len() > 1 { volume_toc(&volumes, &buffer) } else { Vec::new() };
 		let title = Some(package.title)
 			.filter(|title| !title.is_empty())

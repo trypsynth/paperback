@@ -187,7 +187,8 @@ pub fn quit_for_update() {
 	// macOS posts live-region announcements on the next run-loop iteration, so the window stays alive briefly without blocking the UI thread.
 	thread::spawn(|| {
 		thread::sleep(Duration::from_secs(2));
-		wx_utils::post_to_ui(finish_quit_for_update);
+		// The close handler locks the document manager, so closing inside a modal that holds it, like a password prompt the update offer opened over, hung for good.
+		when_unlocked(|_| finish_quit_for_update());
 	});
 }
 

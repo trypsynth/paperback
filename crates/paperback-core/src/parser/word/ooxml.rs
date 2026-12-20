@@ -349,41 +349,43 @@ fn build_style_heading_map<R: Read + Seek>(archive: &mut ZipArchive<R>) -> HashM
 	map
 }
 
-fn traverse(node: Node, walk: &mut Walk) {
-	if node.node_type() == NodeType::Element {
-		let tag_name = node.tag_name().name();
-		if let Some(id) = node.attribute("id") {
-			walk.id_positions.insert(id.to_string(), walk.buffer.end());
-		}
-		if tag_name == "p" {
-			let start = walk.buffer.end();
-			let is_list_item = process_paragraph(
-				node,
-				walk.buffer,
-				walk.id_positions,
-				walk.rels,
-				walk.style_heading_map,
-				&mut walk.numbering,
-				walk.page_source,
-				&mut walk.annotations,
-			);
-			if is_list_item {
-				let end = walk.buffer.end();
-				let run = walk.list.get_or_insert(ListRun { start, items: 0, end });
-				run.items += 1;
-				run.end = end;
-			} else {
-				walk.end_list();
+fn traverse(root: Node, walk: &mut Walk) {
+	// A stack, not recursion: elements nest as deep as the file says, and a crafted document overflowed the thread's stack.
+	let mut pending = vec![root];
+	while let Some(node) = pending.pop() {
+		if node.node_type() == NodeType::Element {
+			let tag_name = node.tag_name().name();
+			if let Some(id) = node.attribute("id") {
+				walk.id_positions.insert(id.to_string(), walk.buffer.end());
 			}
-			return;
-		} else if tag_name == "tbl" {
-			walk.end_list();
-			process_table(node, walk.buffer, walk.rels, walk.render_tables_inline, walk.page_source);
-			return;
+			if tag_name == "p" {
+				let start = walk.buffer.end();
+				let is_list_item = process_paragraph(
+					node,
+					walk.buffer,
+					walk.id_positions,
+					walk.rels,
+					walk.style_heading_map,
+					&mut walk.numbering,
+					walk.page_source,
+					&mut walk.annotations,
+				);
+				if is_list_item {
+					let end = walk.buffer.end();
+					let run = walk.list.get_or_insert(ListRun { start, items: 0, end });
+					run.items += 1;
+					run.end = end;
+				} else {
+					walk.end_list();
+				}
+				continue;
+			} else if tag_name == "tbl" {
+				walk.end_list();
+				process_table(node, walk.buffer, walk.rels, walk.render_tables_inline, walk.page_source);
+				continue;
+			}
 		}
-	}
-	for child in node.children() {
-		traverse(child, walk);
+		pending.extend(node.children().rev());
 	}
 }
 

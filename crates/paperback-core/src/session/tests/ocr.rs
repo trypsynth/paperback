@@ -1,6 +1,6 @@
 use super::*;
 use crate::{
-	document::{DocLen, DocPos},
+	document::{DocLen, DocPos, TocItem},
 	ocr::image_only_placeholder,
 };
 
@@ -56,7 +56,7 @@ fn replace_image_only_pages_swaps_the_line_and_clears_the_marker() {
 	assert_eq!(session.line_text_at(9.into()), "recognized text");
 	assert!(session.image_only_pages().is_empty());
 	assert_eq!(session.image_only_page_at(9.into()), None);
-	assert_eq!(outcome.total_delta, 25 - i64::try_from(page_three_offset).unwrap());
+	assert_eq!(outcome.shown.total_delta, 25 - i64::try_from(page_three_offset).unwrap());
 	assert_eq!(session.page_position(3).unwrap(), 25);
 	assert_eq!(session.line_text_at(session.page_position(3).unwrap()), "page three");
 }
@@ -65,7 +65,7 @@ fn replace_image_only_pages_swaps_the_line_and_clears_the_marker() {
 fn replace_image_only_pages_ignores_offsets_that_are_not_placeholders() {
 	let mut session = session_with_image_only_page();
 	let outcome = session.replace_image_only_pages(&[(0.into(), "not a placeholder".to_string())]);
-	assert_eq!(outcome.total_delta, 0);
+	assert_eq!(outcome.shown.total_delta, 0);
 	assert_eq!(session.line_text_at(0.into()), "page one");
 	assert_eq!(session.image_only_pages(), vec![(2, 9.into())]);
 }
@@ -127,11 +127,11 @@ fn replace_ocr_pages_swaps_a_text_page_and_leaves_the_pagination_alone() {
 	let mut session = session_with_paged_lines(&["page one", "page two", "page three"]);
 	let before = session.page_position(3).unwrap();
 	let outcome = session.replace_ocr_pages(&[(2, "NEW".to_string())]);
-	assert_eq!(outcome.total_delta, expected_delta("NEW\n", "page two\n"));
+	assert_eq!(outcome.shown.total_delta, expected_delta("NEW\n", "page two\n"));
 	assert_eq!(session.page_count(), 3);
 	assert_eq!(
 		i64::try_from(session.page_position(3).unwrap()).unwrap(),
-		i64::try_from(before).unwrap() + outcome.total_delta
+		i64::try_from(before).unwrap() + outcome.shown.total_delta
 	);
 	assert_eq!(session.current_page(session.page_position(3).unwrap()), 3);
 }
@@ -169,7 +169,7 @@ fn replace_ocr_pages_still_takes_the_placeholder_path_for_an_image_only_page() {
 	let placeholder_len = i64::try_from(DocLen::of(&image_only_placeholder())).unwrap();
 	let outcome = session.replace_ocr_pages(&[(2, "recognized".to_string())]);
 	assert_eq!(session.line_text_at(9.into()), "recognized");
-	assert_eq!(outcome.total_delta, 10 - placeholder_len);
+	assert_eq!(outcome.shown.total_delta, 10 - placeholder_len);
 	assert_eq!(session.line_text_at(session.page_position(3).unwrap() - DocLen::ONE), "recognized");
 	assert_eq!(session.line_text_at(session.page_position(3).unwrap()), "page three");
 	assert_eq!(session.image_only_pages(), vec![]);
@@ -179,7 +179,7 @@ fn replace_ocr_pages_still_takes_the_placeholder_path_for_an_image_only_page() {
 fn replace_ocr_pages_ignores_pages_the_document_does_not_have() {
 	let mut session = session_with_paged_lines(&["page one", "page two"]);
 	let outcome = session.replace_ocr_pages(&[(9, "out of range".to_string())]);
-	assert_eq!(outcome.total_delta, 0);
+	assert_eq!(outcome.shown.total_delta, 0);
 	assert_eq!(session.line_text_at(0.into()), "page one");
 	assert_eq!(session.page_count(), 2);
 }
@@ -190,10 +190,10 @@ fn replace_ocr_pages_measures_spans_in_positions() {
 	let third = session.page_position(3).unwrap();
 	assert_eq!(session.line_text_at(third), "page three");
 	let outcome = session.replace_ocr_pages(&[(2, "NEW".to_string())]);
-	assert_eq!(outcome.total_delta, expected_delta("NEW\n", "page two\n"));
+	assert_eq!(outcome.shown.total_delta, expected_delta("NEW\n", "page two\n"));
 	assert_eq!(
 		i64::try_from(session.page_position(3).unwrap()).unwrap(),
-		i64::try_from(third).unwrap() + outcome.total_delta
+		i64::try_from(third).unwrap() + outcome.shown.total_delta
 	);
 	assert_eq!(session.line_text_at(session.page_position(3).unwrap()), "page three");
 }
@@ -215,4 +215,27 @@ fn a_comic_page_stays_page_aligned_after_being_recognized() {
 	assert_eq!(session.page_count(), 2);
 	assert_eq!(session.line_text_at(0.into()), "better balloon");
 	assert_eq!(session.line_text_at(session.page_position(2).unwrap()), image_only_placeholder());
+}
+
+#[test]
+fn replace_ocr_pages_moves_the_toc_and_history_after_the_page() {
+	let mut buffer = DocumentBuffer::new();
+	for line in ["a", "b", "c"] {
+		buffer.add_marker(Marker::new(MarkerType::PageBreak, buffer.end()));
+		buffer.append(line);
+		buffer.append("\n");
+	}
+	let mut doc = Document::new();
+	doc.set_buffer(buffer);
+	let mut part = TocItem::new("Part".to_string(), String::new(), 0.into());
+	part.children.push(TocItem::new("Three".to_string(), String::new(), 4.into()));
+	doc.toc_items = vec![part];
+	let mut session = session_from_buffer(DocumentBuffer::new());
+	session.handle = DocumentHandle::new(doc);
+	session.set_history(&[4.into()], 0);
+	session.replace_ocr_pages(&[(2, "NEW".to_string())]);
+	let toc = &session.handle().document().toc_items;
+	assert_eq!(toc[0].offset, DocPos::from(0));
+	assert_eq!(toc[0].children[0].offset, DocPos::from(6));
+	assert_eq!(session.get_history().0, [DocPos::from(6)]);
 }

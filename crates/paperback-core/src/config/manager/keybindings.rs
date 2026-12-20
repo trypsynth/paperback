@@ -7,36 +7,36 @@ impl ConfigManager {
 		if !self.initialized {
 			return Some(default_window_hotkey());
 		}
-		stored_hotkey(&self.data.borrow().app.hotkey)
+		stored_hotkey(&self.data.app.hotkey)
 	}
 
-	pub fn set_hotkey(&self, hotkey: Option<&KeyChord>) {
+	pub fn set_hotkey(&mut self, hotkey: Option<&KeyChord>) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.hotkey = hotkey.cloned().unwrap_or_else(|| KeyChord::new(false, false, false, ""));
-		self.dirty.set(true);
+		self.data.app.hotkey = hotkey.cloned().unwrap_or_else(|| KeyChord::new(false, false, false, ""));
+		self.dirty = true;
 	}
 
 	pub fn get_shortcuts(&self) -> ShortcutsConfig {
 		if !self.initialized {
 			return ShortcutsConfig::default();
 		}
-		self.data.borrow().app.shortcuts.clone()
+		self.data.app.shortcuts.clone()
 	}
 
-	pub fn set_shortcuts(&self, shortcuts: &ShortcutsConfig) {
+	pub fn set_shortcuts(&mut self, shortcuts: &ShortcutsConfig) {
 		if !self.initialized {
 			return;
 		}
-		self.data.borrow_mut().app.shortcuts = shortcuts.clone();
-		*self.shortcut_chords.borrow_mut() = shortcuts.chords();
-		self.dirty.set(true);
+		self.data.app.shortcuts = shortcuts.clone();
+		self.shortcut_chords = shortcuts.chords();
+		self.dirty = true;
 	}
 
 	/// The first action, in `ActionId::all()` order, whose chord passes `matches`.
 	pub fn find_shortcut(&self, matches: impl Fn(&KeyChord) -> bool) -> Option<ActionId> {
-		self.shortcut_chords.borrow().iter().find(|(_, chord)| matches(chord)).map(|&(action, _)| action)
+		self.shortcut_chords.iter().find(|(_, chord)| matches(chord)).map(|&(action, _)| action)
 	}
 
 	pub fn find_shortcut_action(&self, key_code: i32, ctrl: bool, alt: bool, shift: bool) -> Option<ActionId> {
@@ -44,7 +44,7 @@ impl ConfigManager {
 	}
 
 	pub fn get_shortcut_chord(&self, action: ActionId) -> Option<KeyChord> {
-		self.shortcut_chords.borrow().iter().find(|&&(a, _)| a == action).map(|(_, chord)| chord.clone())
+		self.shortcut_chords.iter().find(|&&(a, _)| a == action).map(|(_, chord)| chord.clone())
 	}
 
 	pub fn get_shortcut_menu_str(&self, action: ActionId) -> String {
@@ -92,7 +92,7 @@ mod tests {
 
 	#[test]
 	fn a_cleared_hotkey_stays_cleared_and_a_missing_one_is_the_default() {
-		let config = config();
+		let mut config = config();
 		config.set_hotkey(None);
 		assert_eq!(config.get_hotkey(), None);
 		config.set_hotkey(Some(&KeyChord::new(true, false, true, "F5").with_win(true)));
@@ -106,7 +106,7 @@ mod tests {
 
 	#[test]
 	fn a_shortcut_change_reaches_the_keystroke_lookup_and_the_menu() {
-		let config = config();
+		let mut config = config();
 		let next_heading = ActionId::NextHeading.default_chord().unwrap();
 		assert_eq!(config.find_shortcut(|chord| *chord == next_heading), Some(ActionId::NextHeading));
 		let mut shortcuts = config.get_shortcuts();

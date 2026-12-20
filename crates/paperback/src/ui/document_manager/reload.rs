@@ -2,6 +2,7 @@ use std::{fs, path::Path, time::SystemTime};
 
 use paperback_core::{
 	config::ConfigManager,
+	display::DisplaySettings,
 	document::{DocPos, PageLayout, ParseSettings},
 	parser::{PASSWORD_REQUIRED_ERROR_PREFIX, braille},
 	session::DocumentSession,
@@ -45,7 +46,7 @@ impl DocumentManager {
 	/// Re-parses rather than transforming in place so every format's table rendering stays identical via the shared parse-time helper.
 	/// Each document is read with its own settings, since it can keep a page layout of its own.
 	pub fn apply_parse_settings(&mut self) {
-		let (style, parse_inputs) = {
+		let (style, display, parse_inputs) = {
 			let cfg = self.config.lock().unwrap();
 			let parse_inputs: Vec<(String, String, ParseSettings)> = self
 				.tabs
@@ -59,10 +60,42 @@ impl DocumentManager {
 					)
 				})
 				.collect();
-			(readability_style(&cfg), parse_inputs)
+			(readability_style(&cfg), display_settings(&cfg), parse_inputs)
 		};
 		for (tab, (password, forced_extension, settings)) in self.tabs.iter_mut().zip(parse_inputs) {
-			let _ = reparse_tab_in_place(tab, &password, &forced_extension, settings, &style);
+			let _ = reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style);
+		}
+		self.remember_display_maps();
+	}
+
+	/// Shows every open document again under the display settings, without reading any of them again, keeping each caret on the text it was on.
+	pub fn apply_display_settings(&mut self) {
+		let (style, display) = {
+			let cfg = self.config.lock().unwrap();
+			(readability_style(&cfg), display_settings(&cfg))
+		};
+		for tab in &mut self.tabs {
+			if tab.session.display_settings() == display {
+				continue;
+			}
+			let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let caret = tab.session.to_parsed(caret.min(tab.session.handle().document().buffer.end()));
+			tab.session.set_display_settings(display);
+			show_at(tab, tab.session.to_shown(caret), &style);
+			// The mark was in the text as it was shown, which no longer is.
+			tab.selection_mark.set(None);
+		}
+		self.remember_display_maps();
+	}
+
+	/// The config keeps positions in each document's parsed text, so it has to know how each open one is shown; a stale map would save a position on the wrong words.
+	pub(super) fn remember_display_maps(&self) {
+		// `try_lock` for the same reason as in `reparse`: a nested modal loop's opener may hold it, and the next reload or toggle brings the map up to date.
+		let Ok(mut cfg) = self.config.try_lock() else {
+			return;
+		};
+		for tab in &self.tabs {
+			cfg.set_display_map(&tab.file_path.to_string_lossy(), tab.session.display_map());
 		}
 	}
 
@@ -78,19 +111,49 @@ impl DocumentManager {
 		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_paged_document()) else {
 			return;
 		};
-		let (inputs, style) = {
-			let cfg = self.config.lock().unwrap();
+		let (inputs, display, style) = {
+			let mut cfg = self.config.lock().unwrap();
 			let before = cfg.page_layout_for(&path);
 			cfg.set_document_page_layout(&path, layout);
 			cfg.flush();
 			let inputs = (cfg.page_layout_for(&path) != before).then(|| {
 				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path))
 			});
-			(inputs, readability_style(&cfg))
+			(inputs, display_settings(&cfg), readability_style(&cfg))
 		};
 		if let Some((password, forced_extension, settings)) = inputs {
-			let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, &style);
+			let _ =
+				reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
+			self.remember_display_maps();
 		}
+	}
+
+	/// The open book's key in the config, when it is a braille book read with a table a reader can choose for it alone.
+	pub fn active_braille_document(&self) -> Option<String> {
+		let tab = self.active_tab()?;
+		braille::reads_with_a_braille_table(&tab.local_path().to_string_lossy())
+			.then(|| tab.file_path.to_string_lossy().into_owned())
+	}
+
+	/// `None` hands the open braille book back to the app's table, telling EBAE from UEB again.
+	pub fn set_active_braille_table(&mut self, table: Option<&str>) {
+		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_braille_document()) else {
+			return;
+		};
+		let (inputs, display, style) = {
+			let mut cfg = self.config.lock().unwrap();
+			if cfg.get_document_braille_table(&path) == table {
+				return;
+			}
+			cfg.set_document_braille_table(&path, table);
+			cfg.flush();
+			let inputs =
+				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path));
+			(inputs, display_settings(&cfg), readability_style(&cfg))
+		};
+		let (password, forced_extension, settings) = inputs;
+		let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
+		self.remember_display_maps();
 	}
 
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy) -> bool {
@@ -107,7 +170,7 @@ impl DocumentManager {
 		if let (Some(copy), Some(size)) = (&tab.working_copy, tab.disk_fingerprint.map(FileFingerprint::len)) {
 			let link = tab.file_path.to_string_lossy();
 			let name = copy.file_name();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			if config.get_document_download_size(&link) != Some(size)
 				|| config.get_document_download_name(&link).as_deref() != Some(name.as_str())
 			{
@@ -163,26 +226,24 @@ impl DocumentManager {
 		let password = cfg.get_document_password(&path_str);
 		let forced_extension = cfg.get_document_format(&path_str);
 		let settings = parse_settings(&cfg, &path_str);
+		let display = display_settings(&cfg);
 		let style = readability_style(&cfg);
 		drop(cfg);
 		let tab = &mut self.tabs[index];
-		let (positions, history_index) = tab.session.get_history();
-		let positions = positions.to_vec();
-		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, &style) {
+		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style) {
 			Ok(()) => true,
 			Err(err) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) => {
 				// Recorded before the prompt so a re-entrant call during its modal loop sees the file as unchanged and skips a second prompt.
 				tab.disk_fingerprint = Some(current);
-				self.reprompt_password_and_reparse(index, &path_str, &forced_extension, settings, &style)
+				self.reprompt_password_and_reparse(index, &path_str, &forced_extension, settings, display, &style)
 			}
 			Err(_) => false,
 		};
-		let tab = &mut self.tabs[index];
 		if reloaded {
-			tab.session.set_history(&positions, history_index);
+			self.remember_display_maps();
 			tracing::info!(path = %path_str, forced, "document reloaded");
 		} else {
-			tab.disk_fingerprint = Some(current);
+			self.tabs[index].disk_fingerprint = Some(current);
 		}
 		reloaded
 	}
@@ -193,9 +254,10 @@ impl DocumentManager {
 		path_str: &str,
 		forced_extension: &str,
 		settings: ParseSettings,
+		display: DisplaySettings,
 		style: &ReadabilityStyle,
 	) -> bool {
-		if let Ok(cfg) = self.config.try_lock() {
+		if let Ok(mut cfg) = self.config.try_lock() {
 			cfg.set_document_password(path_str, "");
 		}
 		// Dismissing keeps the old content without an error, since the reload wasn't the reader's doing.
@@ -203,10 +265,10 @@ impl DocumentManager {
 			return false;
 		};
 		let tab = &mut self.tabs[index];
-		match reparse_tab_in_place(tab, &password, forced_extension, settings, style) {
+		match reparse_tab_in_place(tab, &password, forced_extension, settings, display, style) {
 			Ok(()) => {
 				if !password.is_empty()
-					&& let Ok(cfg) = self.config.try_lock()
+					&& let Ok(mut cfg) = self.config.try_lock()
 				{
 					cfg.set_document_password(path_str, &password);
 				}
@@ -222,14 +284,21 @@ impl DocumentManager {
 	}
 }
 
+pub(super) fn display_settings(cfg: &ConfigManager) -> DisplaySettings {
+	DisplaySettings { hide_images: cfg.get_app_bool("hide_images", false) }
+}
+
 /// `path` is the document's key in the config, which for a link is the link.
 pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
+	let own_braille_table = cfg.get_document_braille_table(path);
 	ParseSettings {
 		render_tables_inline: cfg.get_app_bool("render_tables_inline", true),
 		page_layout: cfg.page_layout_for(path),
 		strip_running_text: cfg.get_app_bool("strip_running_text", true),
 		markdown_dollar_math: cfg.get_app_bool("markdown_dollar_math", true),
-		braille_table: braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE)),
+		braille_table: own_braille_table
+			.unwrap_or_else(|| braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE))),
+		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 	}
 }
@@ -239,6 +308,7 @@ pub(super) fn reparse_tab_in_place(
 	password: &str,
 	forced_extension: &str,
 	settings: ParseSettings,
+	display: DisplaySettings,
 	style: &ReadabilityStyle,
 ) -> Result<(), String> {
 	let parse_path = tab.local_path().to_string_lossy().into_owned();
@@ -249,6 +319,7 @@ pub(super) fn reparse_tab_in_place(
 			return Err(err);
 		}
 	};
+	new_session.set_display_settings(display);
 	let unchanged = new_session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 	let local_path = tab.local_path().to_path_buf();
 	restore_recognized(&mut new_session, &local_path, joins_lines(&local_path) && settings.page_layout.joins_lines());
@@ -257,9 +328,14 @@ pub(super) fn reparse_tab_in_place(
 }
 
 /// A scan that grows is parsed off the UI thread, with its text put back, then installed with [`install_session`].
-pub(super) fn parse_with_text(path: &Path, settings: ParseSettings) -> Result<DocumentSession, String> {
+pub(super) fn parse_with_text(
+	path: &Path,
+	settings: ParseSettings,
+	display: DisplaySettings,
+) -> Result<DocumentSession, String> {
 	let parse_path = path.to_string_lossy().into_owned();
 	let mut session = DocumentSession::new(&parse_path, "", "", settings)?;
+	session.set_display_settings(display);
 	restore_recognized(&mut session, path, joins_lines(path) && settings.page_layout.joins_lines());
 	Ok(session)
 }
@@ -275,37 +351,49 @@ pub(super) fn install_session(
 	let current_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 	let pos = current_pos.min(tab.session.handle().document().buffer.end());
 	// Uses the full `id_positions` key, not `nearest_fragment_before`, which strips EPUB's "path#" prefix and so fails the lookup after reparsing.
-	let stable_anchor = {
-		let id_positions = &tab.session.handle().document().id_positions;
-		id_positions
-			.iter()
-			.filter(|&(_, &off)| off <= pos)
-			.max_by_key(|&(_, &off)| off)
-			.map(|(key, &anchor_off)| (key.clone(), pos - anchor_off))
-	};
+	let anchors: Vec<(String, DocPos)> =
+		tab.session.handle().document().id_positions.iter().map(|(key, &offset)| (key.clone(), offset)).collect();
 	let old_len = tab.session.document_len().get().max(1);
-	// Text that only changed after the caret, as a document still arriving does, keeps the reader where they were rather than moving them in proportion.
-	let unmoved = unchanged || {
+	// Text that only changed after a position, as a document still arriving does, keeps it where it was rather than moving it in proportion.
+	let unchanged_chars = if unchanged {
+		usize::MAX
+	} else {
 		let (old, new) =
 			(&tab.session.handle().document().buffer.content, &new_session.handle().document().buffer.content);
-		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count() >= pos.get()
+		old.chars().zip(new.chars()).take_while(|(old, new)| old == new).count()
+	};
+	let (history, history_index) = {
+		let (history, index) = tab.session.get_history();
+		(history.to_vec(), index)
 	};
 	tab.session = new_session;
 	// Scaled by length rather than through the whole-number percentage, which in a book of millions of characters is tens of thousands off.
 	let doc_len = tab.session.document_len();
-	let proportional = || DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len);
-	let restored_pos = if unmoved {
-		pos
-	} else if let Some((ref key, within)) = stable_anchor {
-		tab.session
-			.handle()
-			.document()
-			.id_positions
-			.get(key)
-			.map_or_else(proportional, |&new_anchor_off| new_anchor_off + within)
-	} else {
-		proportional()
+	let new_anchors = &tab.session.handle().document().id_positions;
+	// The caret and Back's history go through the same mapping, or Back would land on whatever text now sits at the old offsets.
+	let remap = |pos: DocPos| -> DocPos {
+		if pos.get() <= unchanged_chars {
+			return pos;
+		}
+		anchors
+			.iter()
+			.filter(|&&(_, offset)| offset <= pos)
+			.max_by_key(|&&(_, offset)| offset)
+			.and_then(|(key, offset)| new_anchors.get(key).map(|&new_offset| new_offset + (pos - *offset)))
+			.unwrap_or_else(|| DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len))
 	};
+	let restored_pos = remap(pos);
+	let history: Vec<DocPos> = history.into_iter().map(remap).collect();
+	tab.session.set_history(&history, history_index);
+	show_at(tab, restored_pos, style);
+	tab.disk_fingerprint = new_fingerprint;
+	// The caret was re-derived rather than carried over, so there's nothing honest to map the old mark onto.
+	tab.selection_mark.set(None);
+}
+
+/// Fills the tab's text control from its session around `position`, with the caret there.
+fn show_at(tab: &mut DocumentTab, restored_pos: DocPos, style: &ReadabilityStyle) {
+	let doc_len = tab.session.document_len();
 	// A whole-document load through RTF takes minutes on a book of tens of millions of characters, which is what a reload used to do; load the same window navigation would, around the restored position.
 	let slice = if should_use_whole_document(doc_len) {
 		tab.session.get_window(DocPos::ZERO, doc_len.as_pos())
@@ -320,7 +408,4 @@ pub(super) fn install_session(
 	let restored = tab.window.to_local(restored_pos);
 	tab.text_ctrl.set_insertion_point(restored);
 	tab.text_ctrl.show_position(restored);
-	tab.disk_fingerprint = new_fingerprint;
-	// The caret was re-derived rather than carried over, so there's nothing honest to map the old mark onto.
-	tab.selection_mark.set(None);
 }

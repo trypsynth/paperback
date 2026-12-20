@@ -9,7 +9,7 @@ use super::{
 	toc::TocItem,
 };
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct DocumentHandle {
 	doc: Document,
 }
@@ -26,6 +26,11 @@ impl DocumentHandle {
 		&self.doc
 	}
 
+	#[must_use]
+	pub fn into_document(self) -> Document {
+		self.doc
+	}
+
 	pub fn replace_range(&mut self, range: Range<DocPos>, replacement: &str) -> i64 {
 		self.replace_ranges(vec![Edit { start: range.start, end: range.end, text: replacement.to_string() }])
 			.total_delta
@@ -33,16 +38,7 @@ impl DocumentHandle {
 
 	/// Markers are re-sorted afterwards to keep the order [`Self::new`] establishes.
 	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
-		let outcome = self.doc.buffer.replace_ranges(edits);
-		if outcome.is_empty() {
-			return outcome;
-		}
-		for position in self.doc.id_positions.values_mut() {
-			*position = outcome.shift(*position);
-		}
-		self.doc.buffer.markers.sort_by_key(|m| m.position);
-		self.doc.stats.take();
-		outcome
+		self.doc.replace_ranges(edits)
 	}
 
 	fn markers_by_type(&self, marker_type: MarkerType) -> impl DoubleEndedIterator<Item = (usize, &Marker)> {

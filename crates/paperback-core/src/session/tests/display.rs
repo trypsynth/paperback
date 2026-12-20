@@ -1,0 +1,78 @@
+use super::*;
+use crate::{
+	display::DisplaySettings,
+	document::{DocLen, DocPos},
+};
+
+const HIDE: DisplaySettings = DisplaySettings { hide_images: true };
+const PICTURE: &str = "[Image: a cat]";
+
+/// Three pages, the second with a picture on a line of its own between two of text.
+fn session_with_picture() -> DocumentSession {
+	let content = format!("page one\nbefore\n{PICTURE}\nafter\npage three\n");
+	let mut buffer = DocumentBuffer::with_content(content.clone());
+	for page_start in ["page one", "before", "page three"] {
+		buffer.add_marker(Marker::new(MarkerType::PageBreak, position_in(&content, page_start)));
+	}
+	buffer.add_marker(Marker::new(MarkerType::Image, position_in(&content, PICTURE)).with_length(DocLen::of(PICTURE)));
+	session_from_buffer(buffer)
+}
+
+fn position_in(content: &str, text: &str) -> DocPos {
+	DocLen::of(&content[..content.find(text).unwrap()]).as_pos()
+}
+
+fn position_of(session: &DocumentSession, text: &str) -> DocPos {
+	position_in(&session.content(), text)
+}
+
+#[test]
+fn hiding_pictures_takes_them_out_and_showing_them_puts_them_back() {
+	let mut session = session_with_picture();
+	session.set_display_settings(HIDE);
+	assert_eq!(session.content(), "page one\nbefore\nafter\npage three\n");
+	assert!(session.handle().document().buffer.markers.iter().all(|marker| marker.mtype != MarkerType::Image));
+	session.set_display_settings(DisplaySettings::default());
+	assert_eq!(session.content(), format!("page one\nbefore\n{PICTURE}\nafter\npage three\n"));
+	assert!(session.display_map().is_identity());
+}
+
+#[test]
+fn back_keeps_its_places_across_a_toggle() {
+	let mut session = session_with_picture();
+	let after = position_of(&session, "after");
+	session.set_history(&[after], 0);
+	session.set_display_settings(HIDE);
+	assert_eq!(session.get_history().0, [position_of(&session, "after")]);
+	session.set_display_settings(DisplaySettings::default());
+	assert_eq!(session.get_history().0, [after]);
+}
+
+#[test]
+fn a_page_recognized_with_its_picture_hidden_replaces_the_picture_too() {
+	let mut session = session_with_picture();
+	session.set_display_settings(HIDE);
+	let edit = session.replace_ocr_pages(&[(2, "recognized".to_string())]);
+	assert_eq!(session.content(), "page one\nrecognized\npage three\n");
+	assert_eq!(edit.shown.total_delta, i64::try_from(DocLen::of("recognized\n").get()).unwrap() - 13);
+	assert_eq!(edit.parsed.total_delta, edit.shown.total_delta - i64::try_from(DocLen::of(PICTURE).get()).unwrap() - 1);
+	session.set_display_settings(DisplaySettings::default());
+	assert_eq!(session.content(), "page one\nrecognized\npage three\n");
+}
+
+#[test]
+fn a_page_after_a_hidden_picture_is_recognized_in_its_place() {
+	let mut session = session_with_picture();
+	session.set_display_settings(HIDE);
+	session.replace_ocr_pages(&[(3, "THREE".to_string())]);
+	assert_eq!(session.content(), "page one\nbefore\nafter\nTHREE\n");
+	session.set_display_settings(DisplaySettings::default());
+	assert_eq!(session.content(), format!("page one\nbefore\n{PICTURE}\nafter\nTHREE\n"));
+}
+
+#[test]
+fn g_finds_no_picture_while_they_are_hidden() {
+	let mut session = session_with_picture();
+	session.set_display_settings(HIDE);
+	assert_eq!(session.handle().first_marker_index(MarkerType::Image), None);
+}

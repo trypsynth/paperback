@@ -172,15 +172,15 @@ impl DocumentBuffer {
 			self.content.replace_range(start_byte..end_byte, &edit.text);
 		}
 		self.rebuild_indexes();
-		self.markers.retain_mut(|marker| shift_marker(marker, &edits, &deltas));
-		let total_delta = deltas.iter().sum();
 		let mut shifts = Vec::with_capacity(edits.len());
 		let mut running = 0i64;
 		for (edit, delta) in edits.iter().zip(&deltas) {
+			shifts.push(Shift { start: edit.start, end: edit.end, before: running, new_len: DocLen::of(&edit.text) });
 			running += delta;
-			shifts.push((edit.end, running));
 		}
-		ReplaceOutcome { total_delta, shifts }
+		let outcome = ReplaceOutcome { total_delta: deltas.iter().sum(), shifts };
+		self.markers.retain_mut(|marker| shift_marker(marker, &edits, &outcome));
+		outcome
 	}
 
 	pub fn add_marker(&mut self, marker: Marker) {
@@ -316,18 +316,39 @@ pub struct Edit {
 #[derive(Debug, Clone)]
 pub struct ReplaceOutcome {
 	pub total_delta: i64,
-	shifts: Vec<(DocPos, i64)>,
+	shifts: Vec<Shift>,
+}
+
+/// One edit, with how far the edits before it had moved the text.
+#[derive(Debug, Clone, Copy)]
+struct Shift {
+	start: DocPos,
+	end: DocPos,
+	before: i64,
+	new_len: DocLen,
+}
+
+impl Shift {
+	#[expect(clippy::cast_possible_wrap, reason = "a document's length is far inside an i64")]
+	fn after(self) -> i64 {
+		self.before + self.new_len.get() as i64 - (self.end - self.start).get() as i64
+	}
 }
 
 impl ReplaceOutcome {
-	/// Positions inside a replaced span have no exact answer, so they collapse to the shifted end of that span.
+	/// A position inside a replaced span has no exact answer, so it keeps its distance into the span, up to the end of the text that replaced it; a deleted span's positions all land where it was.
 	#[must_use]
 	pub fn shift(&self, position: DocPos) -> DocPos {
-		let applied = self.shifts.partition_point(|(end, _)| *end <= position);
-		if applied == 0 {
-			return position;
+		let applied = self.shifts.partition_point(|shift| shift.end <= position);
+		if let Some(inside) = self.shifts.get(applied)
+			&& inside.start < position
+		{
+			return shifted(inside.start, inside.before) + (position - inside.start).min(inside.new_len);
 		}
-		shifted(position, self.shifts[applied - 1].1)
+		let Some(last) = applied.checked_sub(1).map(|index| self.shifts[index]) else {
+			return position;
+		};
+		shifted(position, last.after())
 	}
 
 	#[must_use]
@@ -338,14 +359,18 @@ impl ReplaceOutcome {
 
 fn shifted(position: DocPos, delta: i64) -> DocPos {
 	let distance = DocLen::from_raw(usize::try_from(delta.unsigned_abs()).unwrap_or(usize::MAX));
-	if delta < 0 { position.saturating_sub(distance) } else { position + distance }
+	// Saturating, since a table-of-contents entry that never resolved sits at the very end.
+	if delta < 0 {
+		position.saturating_sub(distance)
+	} else {
+		DocPos::from_raw(position.get().saturating_add(distance.get()))
+	}
 }
 
-fn shift_marker(marker: &mut Marker, edits: &[Edit], deltas: &[i64]) -> bool {
-	let mut shift = 0i64;
-	for (edit, delta) in edits.iter().zip(deltas) {
+/// A marker's end moves the way any position does, so one that an edit cuts into or out of, such as a table ending in a picture taken out, ends where its text now does.
+fn shift_marker(marker: &mut Marker, edits: &[Edit], outcome: &ReplaceOutcome) -> bool {
+	for edit in edits {
 		if edit.end <= marker.position {
-			shift += delta;
 			continue;
 		}
 		if marker.position > edit.start {
@@ -356,7 +381,11 @@ fn shift_marker(marker: &mut Marker, edits: &[Edit], deltas: &[i64]) -> bool {
 		}
 		break; // edits are sorted, so nothing later can affect this marker
 	}
-	marker.position = shifted(marker.position, shift);
+	let start = outcome.shift(marker.position);
+	if marker.length > DocLen::ZERO {
+		marker.length = outcome.shift(marker.position + marker.length) - start;
+	}
+	marker.position = start;
 	true
 }
 
@@ -572,6 +601,18 @@ mod tests {
 		assert_eq!(outcome.shift(pos(0)), 0);
 		assert_eq!(outcome.shift(pos(8)), 6);
 		assert_eq!(outcome.shift(pos(15)), 14);
+	}
+
+	#[test]
+	fn a_position_inside_a_replaced_span_stays_within_its_new_text() {
+		let mut buffer = DocumentBuffer::with_content("aaa\nbbbbbbbb\nccc".to_string());
+		let outcome = buffer.replace_ranges(vec![
+			Edit { start: pos(4), end: pos(13), text: String::new() },
+			Edit { start: pos(14), end: pos(17), text: "C".to_string() },
+		]);
+		assert_eq!(outcome.shift(pos(10)), 4);
+		assert_eq!(outcome.shift(pos(16)), 6);
+		assert_eq!(outcome.shift(pos(15)), 6);
 	}
 
 	#[test]

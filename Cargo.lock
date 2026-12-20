@@ -294,6 +294,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2dbbdc8722ddc7f6da71858a981715a41419aec33c97fee383567cece1b67ba8"
 dependencies = [
  "aws-lc-sys",
+ "untrusted 0.7.1",
  "zeroize",
 ]
 
@@ -479,9 +480,9 @@ dependencies = [
 
 [[package]]
 name = "braille-kit"
-version = "0.1.0"
+version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ab01218703b632d9b58526ed82c4062bc757b34df228c1d71fb5b171c9a7680f"
+checksum = "3d320438693e1f2aa4b13030d2c867a6ee5ce67ea8fac8f62ea7cd4e27b511c5"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -636,8 +637,8 @@ dependencies = [
 
 [[package]]
 name = "cfb"
-version = "0.16.0"
-source = "git+https://github.com/trypsynth/rust-cfb?branch=permissive-repairs#89a0a221a3a1b4ff5818e7ebaadd916624b200c5"
+version = "0.17.0"
+source = "git+https://github.com/trypsynth/rust-cfb?branch=round-mini-stream-len#e08afaa333fbc3d6e967ffe422115984bca9edef"
 dependencies = [
  "fnv",
  "uuid",
@@ -4273,7 +4274,7 @@ dependencies = [
  "cfg-if",
  "getrandom 0.2.17",
  "libc",
- "untrusted",
+ "untrusted 0.9.0",
  "windows-sys 0.52.0",
 ]
 
@@ -4531,7 +4532,7 @@ dependencies = [
  "aws-lc-rs",
  "ring",
  "rustls-pki-types",
- "untrusted",
+ "untrusted 0.9.0",
 ]
 
 [[package]]
@@ -6065,6 +6066,12 @@ dependencies = [
 
 [[package]]
 name = "untrusted"
+version = "0.7.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a156c684c91ea7d62626509bce3cb4e1d9ed5c4d978f7b4352658f96a4c26b4a"
+
+[[package]]
+name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
@@ -6940,13 +6947,17 @@ dependencies = [
 name = "xtask"
 version = "0.1.0"
 dependencies = [
+ "aws-lc-rs",
+ "base64 0.23.1",
  "clap",
+ "md-5",
  "patois",
  "patois-build",
  "patois-translate",
  "serde",
  "serde_json",
  "shipfitter",
+ "ureq",
 ]
 
 [[package]]

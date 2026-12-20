@@ -6,12 +6,14 @@ use std::{
 	time::Instant,
 };
 
-use paperback_core::{document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession};
+use paperback_core::{
+	display::DisplayMap, document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession,
+};
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
+	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS, display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path, title_or_filename,
 };
@@ -26,7 +28,7 @@ use crate::{
 		menu, pictures,
 		readability::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
-			build_font_from_readability,
+			build_font_from_readability, set_line_length,
 		},
 		reader_input, scan_session,
 		text_render::load_window_into_ctrl,
@@ -86,6 +88,7 @@ impl DocumentManager {
 		}
 		if let Some(index) = self.find_tab_by_path(path) {
 			self.notebook.set_selection(index);
+			self.finish_page_change(false);
 			return true;
 		}
 		let import_path = path.with_extension("paperback");
@@ -95,7 +98,7 @@ impl DocumentManager {
 			// TRANSLATORS: Title of the dialog prompting to import a document's saved settings and bookmarks
 			let title = t("Import document data");
 			if wx_utils::confirm(&self.notebook, &message, &title) {
-				let config = self.config.lock().unwrap();
+				let mut config = self.config.lock().unwrap();
 				config.import_settings_from_file(&path.to_string_lossy(), import_path.to_str().unwrap());
 			}
 		}
@@ -130,7 +133,7 @@ impl DocumentManager {
 			}
 			Err(err) => {
 				if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) {
-					let config = self.config.lock().unwrap();
+					let mut config = self.config.lock().unwrap();
 					config.set_document_password(&path_str, "");
 					drop(config);
 					let password = prompt_for_password(&self.notebook);
@@ -182,12 +185,13 @@ impl DocumentManager {
 	) -> bool {
 		if let Some(index) = self.find_tab_by_path(path) {
 			self.notebook.set_selection(index);
+			self.finish_page_change(false);
 			return true;
 		}
 		let local_path = reading_path(path, working_copy.as_ref()).to_path_buf();
 		let title = title_override.map_or_else(|| title_or_filename(session.title(), &local_path), ToString::to_string);
 		let panel = Panel::builder(&self.notebook).build();
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		let mut session = session;
 		// Before the position is read, since it was saved against the text OCR put in.
 		restore_recognized(
@@ -195,7 +199,11 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
+		session.set_display_settings(display_settings(&config));
+		// Before any position is read or saved, since the config keeps them in the parsed text and converts through this.
+		config.set_display_map(&path.to_string_lossy(), session.display_map());
 		let word_wrap = config.get_app_bool("word_wrap", true);
+		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();
@@ -229,7 +237,7 @@ impl DocumentManager {
 		drop(config);
 		let tab_index = at.filter(|&at| at < self.tabs.len()).unwrap_or(self.tabs.len());
 		self.notebook.insert_page(tab_index, &panel, &title, true, None);
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		let nav_history = config.get_navigation_history(&path_str);
 		session.set_history(&nav_history.positions, nav_history.index);
 		let audio_player = session.audio().cloned().and_then(|timeline| match AudioPlayer::new(timeline) {
@@ -295,6 +303,9 @@ impl DocumentManager {
 			}
 		}
 		config.flush();
+		drop(config);
+		// On Windows `insert_page` sends page-changed while this holds the manager, so its handler's `try_lock` misses it and the tab left behind would keep playing.
+		self.finish_page_change(false);
 		true
 	}
 
@@ -366,7 +377,7 @@ impl DocumentManager {
 		if self.recently_closed.last().is_some_and(|last| last == path) {
 			self.recently_closed.pop();
 		}
-		store::discard(path, &self.config.lock().unwrap());
+		store::discard(path, &mut self.config.lock().unwrap());
 		closed
 	}
 
@@ -384,7 +395,7 @@ impl DocumentManager {
 				self.recently_closed.push(tab.file_path.clone());
 			}
 			let path_str = tab.file_path.to_string_lossy();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			if save_state && tab.track {
 				let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 				config.set_document_position(&path_str, position);
@@ -397,6 +408,7 @@ impl DocumentManager {
 				config.set_document_opened(&path_str, false);
 			}
 			config.remove_opened_document(&path_str);
+			config.set_display_map(&path_str, &DisplayMap::default());
 			config.flush();
 		}
 		if let Some(tab) = self.tabs.get_mut(index)
@@ -416,6 +428,7 @@ impl DocumentManager {
 		if count > 0 {
 			let new_index = index.min(count - 1);
 			self.notebook.set_selection(new_index);
+			self.finish_page_change(false);
 		}
 		true
 	}
@@ -436,7 +449,7 @@ impl DocumentManager {
 				return;
 			}
 		}
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		config.clear_opened_documents();
 		config.flush();
 	}
@@ -452,7 +465,7 @@ impl DocumentManager {
 	}
 
 	pub fn save_all_positions(&self) {
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		for tab in &self.tabs {
 			if !tab.track {
 				continue;
@@ -486,7 +499,7 @@ impl DocumentManager {
 		{
 			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 			let path_str = tab.file_path.to_string_lossy();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
 			config.flush();

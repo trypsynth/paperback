@@ -311,6 +311,15 @@ fn html_converter_keeps_a_picture_in_its_place_inside_a_link() {
 }
 
 #[test]
+fn html_converter_places_a_linked_picture_after_a_leading_space_it_drops() {
+	let html = "<html><body><p><a href=\"/home\">\n<img alt=\"Cover\"></a></p></body></html>";
+	let mut converter = HtmlToText::new();
+	converter.convert(html, HtmlSourceMode::NativeHtml);
+	assert_eq!(converter.get_text(), "[Image: Cover]");
+	assert_eq!(converter.get_images()[0].offset, DocPos::ZERO);
+}
+
+#[test]
 fn html_converter_shows_an_undescribed_picture_and_skips_decoration() {
 	let html = "<html><body><p>A <img src=\"chart.png\"> B <img src=\"rule.png\" alt=\"\"> C <img src=\"x.gif\" width=\"1\" height=\"1\"></p></body></html>";
 	let mut converter = HtmlToText::new();

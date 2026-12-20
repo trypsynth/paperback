@@ -339,14 +339,6 @@ impl HtmlToText {
 			self.flags.remove(ProcessingFlags::IN_LINK);
 			if !self.current_link_text.is_empty() {
 				let collapsed_text = collapse_whitespace(&self.current_link_text);
-				let mut searched = 0;
-				for (image_text, mut info, is_figure) in mem::take(&mut self.current_link_images) {
-					let Some(found) = collapsed_text[searched..].find(&image_text) else { continue };
-					let start = searched + found;
-					info.offset = self.link_start_pos + DocLen::of(&collapsed_text[..start]);
-					searched = start + image_text.len();
-					self.push_image(info, is_figure);
-				}
 				self.links.push(LinkInfo {
 					offset: self.link_start_pos,
 					text: collapsed_text.clone(),
@@ -354,10 +346,18 @@ impl HtmlToText {
 				});
 				let written_from = self.text.get_current_text_position();
 				self.text.push_str(&collapsed_text);
-				// Leading spaces the text before already ends with aren't written again, so a formula is that much earlier than its place in `collapsed_text`.
+				// Leading spaces the text before already ends with aren't written again, so a formula or picture is that much earlier than its place in `collapsed_text`.
 				let written = self.text.get_current_text_position().since(written_from);
 				let leading = DocLen::of(&collapsed_text[..collapsed_text.len() - collapsed_text.trim_start().len()]);
 				let dropped = DocLen::of(&collapsed_text).saturating_sub(written).min(leading);
+				let mut searched = 0;
+				for (image_text, mut info, is_figure) in mem::take(&mut self.current_link_images) {
+					let Some(found) = collapsed_text[searched..].find(&image_text) else { continue };
+					let start = searched + found;
+					info.offset = (written_from + DocLen::of(&collapsed_text[..start])).saturating_sub(dropped);
+					searched = start + image_text.len();
+					self.push_image(info, is_figure);
+				}
 				for formula in mem::take(&mut self.current_link_formulas) {
 					let Some(start) =
 						place_in_collapsed(&self.current_link_text, formula.raw_start, &collapsed_text, &formula.text)

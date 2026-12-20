@@ -65,8 +65,11 @@ impl MainWindow {
 		#[cfg(target_os = "linux")]
 		hotkey::bring_app_forward();
 		self.frame.request_user_attention(UserAttentionFlag::Info);
-		if !self.visibility.has_dialog() {
-			self.doc_manager.lock().unwrap().restore_focus();
+		// Off Windows `has_dialog` can't see a modal, and the hotkey can come inside one holding the manager, where locking it hung the app; the dialog keeps the focus then anyway.
+		if !self.visibility.has_dialog()
+			&& let Ok(dm) = self.doc_manager.try_lock()
+		{
+			dm.restore_focus();
 		}
 		// Back from the tray, the icon goes until Paperback is minimized there again.
 		#[cfg(target_os = "windows")]

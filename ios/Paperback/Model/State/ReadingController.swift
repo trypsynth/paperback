@@ -453,6 +453,18 @@ final class ReadingController {
 		return Int(session.getStatusInfo(position: ttsPosition).percentage)
 	}
 
+	/// How far through the book `position` is, counted as the Listen screen's slider counts it, so a contents entry and the slider agree (#1480).
+	func percent(at position: Int64) -> Int? {
+		guard let session = activeSession else { return nil }
+		if isAudioOnly {
+			let point = session.audioPointForPositionFfi(position: position)
+			guard point.found else { return nil }
+			let percent = session.audioProgressPercentFfi(elapsedMs: point.timeMs)
+			return percent >= 0 ? Int(percent) : nil
+		}
+		return Int(session.getStatusInfo(position: position).percentage)
+	}
+
 	/// Whether the progress under the reading bar is the chapter's rather than the book's.
 	@ObservationIgnored private var countedChapterProgress:
 		(session: ObjectIdentifier, position: Int64, progress: ChapterProgressFfi)?

@@ -32,6 +32,15 @@ func qualityLabel(_ voice: AVSpeechSynthesisVoice) -> String {
 	}
 }
 
+/// Quality tells Apple's own voices of one family apart, but an app such as Classic Voices adds voices of one quality named with a bracket ("Samantha (iOS 3)"), which `voiceBaseName` takes for a quality, so a family with two voices of one quality shows their full names (#1508).
+func familyLabels(baseName: String, names: [String], qualities: [String]) -> [String] {
+	if names.count == 1 { return [baseName] }
+	if Set(qualities).count == qualities.count { return qualities.map { "\(baseName) — \($0)" } }
+	return zip(names, qualities).map { name, quality in
+		names.filter { $0 == name }.count > 1 ? "\(name) — \(quality)" : name
+	}
+}
+
 func languageLabel(_ code: String) -> String {
 	Locale.current.localizedString(forIdentifier: code) ?? code
 }
@@ -65,13 +74,11 @@ func buildSections(from voices: [AVSpeechSynthesisVoice]) -> [VoiceSection] {
 			families
 			.sorted { $0.key < $1.key }
 			.flatMap { baseName, voices -> [VoiceItem] in
-				let sorted = voices.sorted { $0.quality.rawValue < $1.quality.rawValue }
-				if sorted.count == 1 {
-					let v = sorted[0]
-					return [VoiceItem(id: v.identifier, label: baseName, identifier: v.identifier)]
-				}
-				return sorted.map { v in
-					VoiceItem(id: v.identifier, label: "\(baseName) — \(qualityLabel(v))", identifier: v.identifier)
+				let sorted = voices.sorted { ($0.quality.rawValue, $0.name) < ($1.quality.rawValue, $1.name) }
+				let labels = familyLabels(
+					baseName: baseName, names: sorted.map(\.name), qualities: sorted.map(qualityLabel))
+				return zip(sorted, labels).map { v, label in
+					VoiceItem(id: v.identifier, label: label, identifier: v.identifier)
 				}
 			}
 		return VoiceSection(language: lang, items: items)

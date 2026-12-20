@@ -15,8 +15,10 @@ use objc2_app_kit::{
 	NSViewFrameDidChangeNotification,
 };
 use objc2_foundation::{NSData, NSNotification, NSNotificationCenter, NSObjectProtocol, NSPoint, NSRect, NSSize};
+use paperback_core::reading::lightened_for_dark_page;
+use wxdragon::prelude::*;
 
-use super::{pictures::Placed, readability_macos::reading_view, reader_ctrl::ReaderCtrl};
+use super::{pictures::Placed, readability::MARGIN_DIP, readability_macos::reading_view, reader_ctrl::ReaderCtrl};
 
 struct Picture {
 	placed: Placed,
@@ -26,6 +28,8 @@ struct Picture {
 struct Shown {
 	text_view: Retained<NSTextView>,
 	pictures: Vec<Picture>,
+	/// The page is dark, so dark ink on a transparent ground is drawn light.
+	dark: bool,
 	_observers: Vec<Retained<ProtocolObject<dyn NSObjectProtocol>>>,
 }
 
@@ -45,12 +49,16 @@ fn key(text_view: &NSTextView) -> usize {
 pub fn register(text_ctrl: ReaderCtrl, placed: Vec<Placed>, appended: bool) {
 	let Some(text_view) = reading_view(text_ctrl.widget()) else { return };
 	let key = key(&text_view);
+	let page = text_ctrl.get_background_color();
+	let dark = u32::from(page.r) * 299 + u32::from(page.g) * 587 + u32::from(page.b) * 114 < 128_000;
 	SHOWN.with_borrow_mut(|shown| {
 		let entry = shown.entry(key).or_insert_with(|| Shown {
 			_observers: observe(&text_view, key),
 			text_view: text_view.clone(),
 			pictures: Vec::new(),
+			dark,
 		});
+		entry.dark = dark;
 		if !appended {
 			for picture in entry.pictures.drain(..) {
 				if let Some(view) = picture.view {
@@ -91,8 +99,9 @@ fn observe(text_view: &NSTextView, key: usize) -> Vec<Retained<ProtocolObject<dy
 	observers
 }
 
-fn image_view(bytes: &[u8], mtm: MainThreadMarker) -> Option<Retained<NSImageView>> {
-	let data = NSData::with_bytes(bytes);
+fn image_view(bytes: &[u8], dark: bool, mtm: MainThreadMarker) -> Option<Retained<NSImageView>> {
+	let lightened = dark.then(|| lightened_for_dark_page(bytes)).flatten();
+	let data = NSData::with_bytes(lightened.as_deref().unwrap_or(bytes));
 	let image = NSImage::initWithData(NSImage::alloc(), &data)?;
 	let view = NSImageView::imageViewWithImage(&image, mtm);
 	view.setImageScaling(NSImageScaling::ScaleProportionallyUpOrDown);
@@ -134,6 +143,7 @@ fn place(key: usize) {
 fn place_now(shown: &mut HashMap<usize, Shown>, key: usize, mtm: MainThreadMarker) {
 	let Some(entry) = shown.get_mut(&key) else { return };
 	let text_view = &entry.text_view;
+	let dark = entry.dark;
 	let (Some(layout), Some(container)) = (unsafe { text_view.layoutManager() }, unsafe { text_view.textContainer() })
 	else {
 		return;
@@ -147,7 +157,8 @@ fn place_now(shown: &mut HashMap<usize, Shown>, key: usize, mtm: MainThreadMarke
 	let glyphs = layout.glyphRangeForBoundingRect_inTextContainer(near, &container);
 	let chars = unsafe { layout.characterRangeForGlyphRange_actualGlyphRange(glyphs, ptr::null_mut()) };
 	let width = text_view.bounds().size.width;
-	let available = 2.0f64.mul_add(-inset.width, width).max(1.0);
+	// The view's width, not a line length's narrower column: a picture shrunk to fit that would still hold its full height above its paragraph.
+	let available = 2.0f64.mul_add(-f64::from(MARGIN_DIP), width).max(1.0);
 	for picture in &mut entry.pictures {
 		let Ok(index) = usize::try_from(picture.placed.paragraph.get()) else { continue };
 		if index < chars.location || index >= chars.location + chars.length.max(1) {
@@ -157,7 +168,7 @@ fn place_now(shown: &mut HashMap<usize, Shown>, key: usize, mtm: MainThreadMarke
 			continue;
 		}
 		if picture.view.is_none() {
-			picture.view = image_view(&picture.placed.bytes, mtm);
+			picture.view = image_view(&picture.placed.bytes, dark, mtm);
 			if let Some(view) = &picture.view {
 				text_view.addSubview(view);
 			}

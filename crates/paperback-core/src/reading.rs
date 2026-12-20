@@ -3,6 +3,10 @@
 //! Only where each unit sits is kept; its text, kind and links are read from the buffer when asked for, so a book of millions of lines costs one number a line.
 use std::{ops::Range, sync::Arc};
 
+mod ink;
+
+pub use ink::{is_ink_on_transparent, lighten_ink, lightened_for_dark_page};
+
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, MarkerType},
 	parser::{
@@ -485,6 +489,11 @@ impl ReadingLayout {
 		self.picture_source(to_index(unit))
 			.and_then(|source| self.session.picture_bytes(&source).ok())
 			.unwrap_or_default()
+	}
+
+	/// The picture a unit shows, as a dark page draws it: dark ink on a transparent ground comes back with light ink, as PNG, and any other picture empty, since a dark page draws it unchanged.
+	pub fn dark_page_picture(&self, unit: i64) -> Vec<u8> {
+		lightened_for_dark_page(&self.picture(unit)).unwrap_or_default()
 	}
 
 	/// Up to `count` units from `start`, fewer past the end.

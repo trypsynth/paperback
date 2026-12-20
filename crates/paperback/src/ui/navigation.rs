@@ -127,7 +127,7 @@ fn seek_audio_to_position(tab: &mut DocumentTab, offset: DocPos) {
 
 pub fn persist_navigation_history(config: &Rc<Mutex<ConfigManager>>, update: Option<&HistoryUpdate>) {
 	if let Some((path_str, history, history_index)) = update {
-		let cfg = config.lock().unwrap();
+		let mut cfg = config.lock().unwrap();
 		cfg.set_navigation_history(path_str, history, *history_index);
 	}
 }
