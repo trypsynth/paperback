@@ -186,6 +186,7 @@ impl ParserRegistry {
 				MARKDOWN => markdown::MarkdownParser,
 				M4B => m4b::M4bParser,
 				MP3 => mp3::Mp3Parser,
+				AUDIO => mp3::AudioParser,
 				MOBI => mobi::MobiParser,
 				FODP => odp::FodpParser,
 				ODP => odp::OdpParser,

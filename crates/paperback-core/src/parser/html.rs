@@ -29,7 +29,11 @@ pub struct HtmlParser;
 
 impl Parser for HtmlParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
-		if Path::new(&context.file_path).extension().is_some_and(|extension| extension.eq_ignore_ascii_case("zip")) {
+		// Calibre's `.htmlz` is a zip of the book's HTML and pictures.
+		if Path::new(&context.file_path)
+			.extension()
+			.is_some_and(|extension| extension.eq_ignore_ascii_case("zip") || extension.eq_ignore_ascii_case("htmlz"))
+		{
 			return super::epub::parse_html_zip(context);
 		}
 		tracing::debug!(path = %context.file_path, "parsing html file");
