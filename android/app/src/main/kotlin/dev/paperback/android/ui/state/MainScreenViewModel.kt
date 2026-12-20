@@ -30,6 +30,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import uniffi.paperback.ConfigManagerFfi
+import uniffi.paperback.DisplaySettings
 import uniffi.paperback.DocumentSession
 import uniffi.paperback.ExportFormat
 import uniffi.paperback.HeadingTreeFfi
@@ -352,6 +353,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 	private fun forgetClosedTabIO(closedTab: DocumentTabState) {
 		config.removeOpenedDocument(closedTab.documentUri)
 		config.setDocumentOpened(closedTab.documentUri, false)
+		config.forgetDisplayMap(closedTab.documentUri)
 		documentCache.directoryFor(closedTab.documentUri).deleteRecursively()
 	}
 
@@ -445,7 +447,10 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			}
 			val docKey = config.getDocKey(uriString)
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
-			val session = DocumentSession.newFfi(absolutePath, password, "", false, config.pageLayoutFor(uriString))
+			val layout = config.pageLayoutFor(uriString)
+			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, displaySettings())
+			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
+			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
 			val savedPosition = config.getDocumentPosition(uriString)
 			if (providedPassword != null) {
@@ -539,6 +544,14 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		rereadTabs(currentTabs.filter { it.hasPageLayout && it.ownPageLayout == null })
 	}
 
+	private fun displaySettings() = DisplaySettings(hideImages = settings.hideImages.state.value)
+
+	fun setHideImages(hide: Boolean) {
+		if (hide == settings.hideImages.state.value) return
+		settings.hideImages.set(hide)
+		rereadTabs(currentTabs.toList(), sameText = true)
+	}
+
 	fun setDocumentPageLayout(layout: PageLayout?) {
 		val tab = currentTabs.getOrNull(currentActiveIndex) ?: return
 		if (!tab.hasPageLayout) return
@@ -551,26 +564,38 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		if (config.pageLayoutFor(tab.documentUri) != before) rereadTabs(listOf(updated))
 	}
 
-	// Read again from the copy already parsed, so each tab stays where it is and keeps its reader's place.
-	private fun rereadTabs(tabs: List<DocumentTabState>) {
+	/**
+	 * Read again from the copy already parsed, so each tab stays where it is and keeps its reader's place.
+	 * [sameText] is for a display setting, which leaves the parsed text alone, so the place carries over exactly rather than in proportion.
+	 */
+	private fun rereadTabs(tabs: List<DocumentTabState>, sameText: Boolean = false) {
 		if (tabs.isEmpty()) return
 		viewModelScope.launch(Dispatchers.IO) {
 			for (tab in tabs) {
 				val uri = tab.documentUri
 				val layout = config.pageLayoutFor(uri)
+				val display = displaySettings()
 				val session = try {
-					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout)
+					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout, display)
 				} catch (_: Exception) {
 					continue
 				}
 				withContext(Dispatchers.Main) {
 					val index = currentTabs.indexOfFirst { it.docKey == tab.docKey }
 					// Closed meanwhile, or changed again and so read by a later pass.
-					if (index == -1 || config.pageLayoutFor(uri) != layout) return@withContext
+					if (index == -1 || config.pageLayoutFor(uri) != layout || displaySettings() != display) {
+						return@withContext
+					}
 					val current = currentTabs[index]
 					val isActive = index == currentActiveIndex
 					val oldPosition = if (isActive) reading.ttsPosition.value else config.getDocumentPosition(uri)
-					val position = positionAfterReread(oldPosition, current.session.textLength(), session.textLength())
+					val position = if (sameText) {
+						session.toShown(current.session.toParsed(oldPosition))
+					} else {
+						positionAfterReread(oldPosition, current.session.textLength(), session.textLength())
+					}
+					// Before the position is saved, so it's saved through the new session's map.
+					config.setDisplayMap(uri, session)
 					currentTabs[index] = current.copy(
 						session = session,
 						title = session.title().ifBlank { current.fileName },

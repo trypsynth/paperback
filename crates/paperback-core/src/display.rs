@@ -4,6 +4,7 @@ use std::{collections::HashSet, ops::Range};
 
 use crate::document::{DocLen, DocPos, Document, Edit, MarkerType};
 
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct DisplaySettings {
 	/// Pictures and figures leave the text with their descriptions, so reading and G don't stop at them (#1357). Scanned and comic pages keep theirs, since there the picture is the page and OCR reads it.
