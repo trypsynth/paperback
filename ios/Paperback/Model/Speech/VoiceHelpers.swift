@@ -75,7 +75,8 @@ func buildSections(from voices: [AVSpeechSynthesisVoice]) -> [VoiceSection] {
 			.sorted { $0.key < $1.key }
 			.flatMap { baseName, voices -> [VoiceItem] in
 				let sorted = voices.sorted { ($0.quality.rawValue, $0.name) < ($1.quality.rawValue, $1.name) }
-				let labels = familyLabels(baseName: baseName, names: sorted.map(\.name), qualities: sorted.map(qualityLabel))
+				let labels = familyLabels(
+					baseName: baseName, names: sorted.map(\.name), qualities: sorted.map(qualityLabel))
 				return zip(sorted, labels).map { v, label in
 					VoiceItem(id: v.identifier, label: label, identifier: v.identifier)
 				}
