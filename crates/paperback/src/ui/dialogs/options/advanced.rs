@@ -21,7 +21,7 @@ impl AdvancedSettings {
 		Self { update_channel: get_update_channel(config), log_level: get_log_level(config) }
 	}
 
-	pub fn save(self, config: &ConfigManager) {
+	pub fn save(self, config: &mut ConfigManager) {
 		set_update_channel(config, self.update_channel);
 		set_log_level(config, self.log_level);
 	}

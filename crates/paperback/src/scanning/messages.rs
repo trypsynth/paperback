@@ -176,7 +176,7 @@ pub fn scan_failed(error: &ScanError) -> String {
 		ErrorKind::SaneMissing => sane_missing(),
 		ErrorKind::Cancelled => stopped(),
 		// TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
-		ErrorKind::Other => t("The scan stopped: %s").replacen("%s", &error.message, 1),
+		ErrorKind::NotFound | ErrorKind::Other => t("The scan stopped: %s").replacen("%s", &error.message, 1),
 	}
 }
 

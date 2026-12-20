@@ -67,6 +67,8 @@ final class BookModel {
 	private var tables: [Int: ParsedTable] = [:]
 	/// Pictures by unit, nil for one that shows none or is too small to be more than a rule or spacer.
 	private var pictures: [Int: UIImage?] = [:]
+	/// Line drawings lightened for a dark page by unit, nil for a picture a dark page draws unchanged.
+	private var darkPictures: [Int: UIImage?] = [:]
 	private static let chunk = 64
 	private static let kept = 4096
 
@@ -108,6 +110,17 @@ final class BookModel {
 		}
 		pictures[index] = picture
 		return picture
+	}
+
+	/// The picture as a dark page draws it, when it is dark ink on a transparent ground, which a dark page would swallow: the core gives it light ink, as Standard Ebooks' own reader does. Nil for any other picture.
+	func darkPagePicture(_ index: Int) -> UIImage? {
+		if let known = darkPictures[index] { return known }
+		let lightened = picture(index) == nil ? nil : UIImage(data: layout.darkPagePicture(unit: Int64(index)))
+		if darkPictures.count > 256 {
+			darkPictures = darkPictures.filter { abs($0.key - index) < 128 }
+		}
+		darkPictures[index] = lightened
+		return lightened
 	}
 
 	func block(_ index: Int) -> ReadingBlockFfi {

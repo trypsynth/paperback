@@ -348,10 +348,12 @@ final class BookView: UIScrollView {
 				}
 			} else if let picture = model.picture(index) {
 				let view = nextPictureView()
-				view.image = picture
-				// Line art is often black ink on nothing, which a dark page would swallow, so it gets a sheet of light paper.
-				let onDark = traitCollection.userInterfaceStyle == .dark && picture.hasTransparency
-				view.backgroundColor = onDark ? UIColor(red: 0.984, green: 0.973, blue: 0.953, alpha: 1) : nil
+				let darkPage = traitCollection.userInterfaceStyle == .dark
+				let lightened = darkPage ? model.darkPagePicture(index) : nil
+				view.image = lightened ?? picture
+				// Any other picture with transparency, such as a colored drawing, would still lose its dark parts on a dark page, so it gets a sheet of light paper.
+				let onSheet = darkPage && lightened == nil && picture.hasTransparency
+				view.backgroundColor = onSheet ? UIColor(red: 0.984, green: 0.973, blue: 0.953, alpha: 1) : nil
 				let size = pictureSize(picture, width: frame.width)
 				view.frame = CGRect(
 					x: frame.midX - size.width / 2, y: frame.minY, width: size.width, height: size.height)

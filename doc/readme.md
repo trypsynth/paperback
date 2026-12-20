@@ -21,6 +21,7 @@ Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux syste
 * Includes a robust find dialog, including features such as history and regular expression support.
 * Can be run entirely portably, or installed with file associations automatically set up.
 * Opens more than twenty formats, listed under Currently supported file types.
+* Lays a book out to read comfortably by sight: pictures in place, space around headings, an optional paper-colored page, and, under Settings > Appearance, lines limited to about as many characters as you choose, which a screen reader then reads line by line too.
 * Reads any document out loud in the voice you choose, as fast or slow as you like.
 * Plays audio books, with adjustable speed and bookmarks that remember the exact time.
 * Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.
@@ -52,7 +53,7 @@ If JAWS says nothing when you press a key that should report something, open Set
 Paperback supports the following formats and extensions:
 
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
-* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, `.pef`)
+* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, and `.brl` from Duxbury and MicroBraille, `.pef`). An English book is read in the code it's in, EBAE or UEB, even when your table is the other one, since the file doesn't say which. View > Braille Code sets the code for one book by hand.
 * Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
 * Comic book archives (`.cbz`, `.cbr`)
 * CHM help files (`.chm`)
@@ -62,6 +63,7 @@ Paperback supports the following formats and extensions:
 * FB2 ebooks (`.fb2`)
 * GNU Info manuals (`.info`, gzipped or not, and split manuals opened from any of their parts)
 * HTML documents (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Kurzweil 1000 books, with their bookmarks as a table of contents, their links and their text notes (`.kes`)
 * Manual pages, both `man` and BSD `mdoc` (`.1` to `.9`, `.man`, `.roff`, and the gzipped forms of each)
 * Markdown documents (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Microsoft Word documents (`.docx`, `.docm`, `.doc`)

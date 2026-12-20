@@ -13,8 +13,11 @@ use clap::{Args, Parser, Subcommand};
 use serde::Deserialize;
 
 use crate::{
-	docs,
-	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
+	app_store, docs,
+	workspace::{
+		MOBILE_CORE_FEATURES, MOBILE_UNWIND, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root,
+		quick_build,
+	},
 };
 
 #[derive(Parser)]
@@ -36,6 +39,21 @@ struct IosArgs {
 enum IosCommand {
 	/// Build and run Paperback on a simulator or device
 	Run(RunArgs),
+	/// Upload the App Store screenshots in `ios/store_assets/screenshots`, replacing the listing's
+	Screenshots(ScreenshotArgs),
+}
+
+#[derive(Args)]
+struct ScreenshotArgs {
+	/// The App Store version whose listing gets them (default: the Xcode project's)
+	#[arg(long)]
+	version: Option<String>,
+	/// Only this App Store locale, such as en-US or de-DE; repeatable (default: every locale with screenshots)
+	#[arg(long = "lang", value_name = "LOCALE")]
+	locales: Vec<String>,
+	/// Say what would be uploaded and replaced, changing nothing
+	#[arg(long)]
+	dry_run: bool,
 }
 
 #[derive(Args)]
@@ -64,8 +82,16 @@ struct RunArgs {
 
 pub fn ios() -> Result<(), Box<dyn Error>> {
 	let args = IosArgs::parse_from(env::args_os().skip(1));
-	if let Some(IosCommand::Run(args)) = args.command {
-		return run(args);
+	match args.command {
+		Some(IosCommand::Run(args)) => return run(args),
+		Some(IosCommand::Screenshots(args)) => {
+			return app_store::upload_screenshots(&app_store::ScreenshotOptions {
+				version: args.version,
+				locales: args.locales,
+				dry_run: args.dry_run,
+			});
+		}
+		None => {}
 	}
 	prepare(args.release)?;
 	println!("iOS build complete.");
@@ -127,6 +153,7 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		vec!["rustc", "-p", "paperback-core", "--features", MOBILE_CORE_FEATURES, "--lib", "--crate-type", "staticlib"];
 	if release {
 		build_args.push("--release");
+		build_args.extend(MOBILE_UNWIND);
 	}
 	let quick = release && quick_build();
 	if quick {
@@ -173,9 +200,9 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 	let po_dir = root.join("po");
 	let ios_dir = root.join("ios/Paperback");
 	if po_dir.is_dir() {
-		if let Err(e) = patois_build::gen_ios_strings(&po_dir, &ios_dir) {
-			println!("Warning: could not generate Localizable.strings: {e}");
-		}
+		// An error here, not a warning, or CI would pass a build shipping without its translations.
+		patois_build::gen_ios_strings(&po_dir, &ios_dir)
+			.map_err(|e| format!("could not generate Localizable.strings: {e}"))?;
 		// iOS only matches a device's language to BCP-47 folder names, not po stems; keep in sync with knownRegions in project.pbxproj and the Localizable.strings variant group.
 		for (from, to) in [("pt_br", "pt-BR"), ("zh_CN", "zh-Hans")] {
 			let from_dir = ios_dir.join(format!("{from}.lproj"));
@@ -664,25 +691,8 @@ pub fn ios_release() -> Result<(), Box<dyn Error>> {
 }
 
 /// Uses the macOS notarization step's API key and variables, so there's one set of credentials to keep.
-/// A missing key is reported here because altool's own message for it is easy to miss.
 fn upload_ipa(ipa: &Path) -> Result<(), Box<dyn Error>> {
-	let key_id = env::var("APPSTORE_API_KEY_ID").unwrap_or_default().trim().to_string();
-	let issuer_id = env::var("APPSTORE_API_ISSUER_ID").unwrap_or_default().trim().to_string();
-	if key_id.is_empty() || issuer_id.is_empty() {
-		return Err("APPSTORE_API_KEY_ID and APPSTORE_API_ISSUER_ID must both be set to upload. 			They are the same values the macOS notarization step uses."
-			.into());
-	}
-	let key_name = format!("AuthKey_{key_id}.p8");
-	let searched = [
-		PathBuf::from("private_keys"),
-		home_dir().join("private_keys"),
-		home_dir().join(".private_keys"),
-		home_dir().join(".appstoreconnect/private_keys"),
-	];
-	if !searched.iter().any(|dir| dir.join(&key_name).exists()) {
-		let places = searched.iter().map(|d| d.display().to_string()).collect::<Vec<_>>().join(", ");
-		return Err(format!("{key_name} not found. altool looks for it in: {places}").into());
-	}
+	let (key_id, issuer_id, _) = api_credentials()?;
 	println!("Uploading to App Store Connect...");
 	let status = Command::new("xcrun")
 		.args([
@@ -707,6 +717,27 @@ fn upload_ipa(ipa: &Path) -> Result<(), Box<dyn Error>> {
 	}
 	println!("Upload complete. The build appears in TestFlight once Apple finishes processing it.");
 	Ok(())
+}
+
+/// The App Store Connect API key's id, its issuer's, and the key file, where altool looks for it. A missing key is reported here because altool's own message for it is easy to miss.
+pub fn api_credentials() -> Result<(String, String, PathBuf), Box<dyn Error>> {
+	let key_id = env::var("APPSTORE_API_KEY_ID").unwrap_or_default().trim().to_string();
+	let issuer_id = env::var("APPSTORE_API_ISSUER_ID").unwrap_or_default().trim().to_string();
+	if key_id.is_empty() || issuer_id.is_empty() {
+		return Err("APPSTORE_API_KEY_ID and APPSTORE_API_ISSUER_ID must both be set. They are the same values the macOS notarization step uses.".into());
+	}
+	let key_name = format!("AuthKey_{key_id}.p8");
+	let searched = [
+		PathBuf::from("private_keys"),
+		home_dir().join("private_keys"),
+		home_dir().join(".private_keys"),
+		home_dir().join(".appstoreconnect/private_keys"),
+	];
+	let Some(path) = searched.iter().map(|dir| dir.join(&key_name)).find(|path| path.exists()) else {
+		let places = searched.iter().map(|d| d.display().to_string()).collect::<Vec<_>>().join(", ");
+		return Err(format!("{key_name} not found. altool looks for it in: {places}").into());
+	};
+	Ok((key_id, issuer_id, path))
 }
 
 fn home_dir() -> PathBuf {

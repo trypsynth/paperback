@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-19 19:04-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1516,6 +1516,14 @@ msgstr ""
 msgid "&Word wrap"
 msgstr ""
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+msgid "Li&mit line length"
+msgstr ""
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+msgid "C&haracters per line:"
+msgstr ""
+
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
 msgstr ""
@@ -1538,6 +1546,10 @@ msgstr ""
 
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
+msgstr ""
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+msgid "&Use Paper Color"
 msgstr ""
 
 msgid "&Line spacing:"
@@ -1701,6 +1713,10 @@ msgstr ""
 
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 msgid "&Keep braille books in braille, for reading on a braille display"
+msgstr ""
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+msgid "Background: Paper"
 msgstr ""
 
 #. TRANSLATORS: Description text shown when the background color is set to default
@@ -3121,11 +3137,42 @@ msgstr ""
 msgid "Find the columns of each page and keep every line separate"
 msgstr ""
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+msgid "&Same as Other Books"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr ""
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+msgid "&EBAE"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+msgid "Read this book as English Braille, American Edition"
+msgstr ""
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+msgid "&UEB"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+msgid "Read this book as Unified English Braille"
+msgstr ""
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
 msgstr ""
 
 msgid "How this document's pages are read"
+msgstr ""
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+msgid "&Braille Code"
+msgstr ""
+
+msgid "Which braille code this book is read in"
 msgstr ""
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents

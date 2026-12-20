@@ -1,6 +1,6 @@
 use super::*;
 use crate::{
-	document::{DocLen, DocPos},
+	document::{DocLen, DocPos, TocItem},
 	ocr::image_only_placeholder,
 };
 
@@ -215,4 +215,27 @@ fn a_comic_page_stays_page_aligned_after_being_recognized() {
 	assert_eq!(session.page_count(), 2);
 	assert_eq!(session.line_text_at(0.into()), "better balloon");
 	assert_eq!(session.line_text_at(session.page_position(2).unwrap()), image_only_placeholder());
+}
+
+#[test]
+fn replace_ocr_pages_moves_the_toc_and_history_after_the_page() {
+	let mut buffer = DocumentBuffer::new();
+	for line in ["a", "b", "c"] {
+		buffer.add_marker(Marker::new(MarkerType::PageBreak, buffer.end()));
+		buffer.append(line);
+		buffer.append("\n");
+	}
+	let mut doc = Document::new();
+	doc.set_buffer(buffer);
+	let mut part = TocItem::new("Part".to_string(), String::new(), 0.into());
+	part.children.push(TocItem::new("Three".to_string(), String::new(), 4.into()));
+	doc.toc_items = vec![part];
+	let mut session = session_from_buffer(DocumentBuffer::new());
+	session.handle = DocumentHandle::new(doc);
+	session.set_history(&[4.into()], 0);
+	session.replace_ocr_pages(&[(2, "NEW".to_string())]);
+	let toc = &session.handle().document().toc_items;
+	assert_eq!(toc[0].offset, DocPos::from(0));
+	assert_eq!(toc[0].children[0].offset, DocPos::from(6));
+	assert_eq!(session.get_history().0, [DocPos::from(6)]);
 }

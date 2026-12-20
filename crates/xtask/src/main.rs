@@ -1,6 +1,7 @@
 use std::{env, process::ExitCode};
 
 mod android;
+mod app_store;
 mod docs;
 mod ios;
 mod pot;
@@ -18,6 +19,7 @@ fn main() -> ExitCode {
 		Some("gen-pot") => pot::gen_pot(),
 		Some("translate") => translate::translate(),
 		Some("site-docs") => docs::site_docs(),
+		Some("site-formats") => docs::site_formats(),
 		_ => {
 			print_help();
 			Ok(())
@@ -37,6 +39,7 @@ pub(crate) fn print_help() {
 	println!("	release       Build release binaries and package them");
 	println!("	gen-pot       Regenerate po/paperback.pot from all translatable crates");
 	println!("	site-docs     Build the manual for paperback.dev into web/_site, or the directory given");
+	println!("	site-formats  Write the home page's list of formats from the manual's, before cobalt builds the site");
 	println!("	android       Generate Kotlin bindings and build native Android libraries");
 	println!("	  --release          Build APK using gradlew assembleRelease");
 	println!("	  --debug            Build APK using gradlew assembleDebug");
@@ -51,6 +54,10 @@ pub(crate) fn print_help() {
 	println!("	  --team ID          With --device, sign with this team instead of the one signed in to Xcode");
 	println!("	  --console          Stay attached and print the app's output until it exits");
 	println!("	  --release          Build in release mode");
+	println!("	ios screenshots  Upload ios/store_assets/screenshots to the App Store listing, replacing its sets");
+	println!("	  --version V        The App Store version to change (default: the Xcode project's)");
+	println!("	  --lang LOCALE      Only this locale; repeatable (default: every locale with screenshots)");
+	println!("	  --dry-run          Say what would be uploaded and replaced");
 	println!("	ios-release   Archive and export a release IPA for App Store Connect");
 	println!("	  --upload           Upload directly to App Store Connect via altool");
 	println!("	translate     Regenerate the pot, sync po/*.po via msgmerge, and fill blank/fuzzy");

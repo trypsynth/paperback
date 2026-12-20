@@ -10,7 +10,7 @@ impl ConfigManager {
 		}
 	}
 
-	pub fn set_find_settings(&self, settings: FindSettings) {
+	pub fn set_find_settings(&mut self, settings: FindSettings) {
 		self.set_app_bool("find_match_case", settings.match_case);
 		self.set_app_bool("find_whole_word", settings.whole_word);
 		self.set_app_bool("find_use_regex", settings.use_regex);
@@ -20,10 +20,10 @@ impl ConfigManager {
 		if !self.initialized {
 			return Vec::new();
 		}
-		self.data.borrow().find_history.clone()
+		self.data.find_history.clone()
 	}
 
-	pub fn add_find_history(&self, text: &str, max_len: usize) {
+	pub fn add_find_history(&mut self, text: &str, max_len: usize) {
 		if !self.initialized {
 			return;
 		}
@@ -31,16 +31,14 @@ impl ConfigManager {
 		if trimmed.is_empty() {
 			return;
 		}
-		{
-			let mut data = self.data.borrow_mut();
-			if let Some(idx) = data.find_history.iter().position(|e| e == &trimmed) {
-				data.find_history.remove(idx);
-			}
-			data.find_history.insert(0, trimmed);
-			while data.find_history.len() > max_len {
-				data.find_history.pop();
-			}
+		let data = &mut self.data;
+		if let Some(idx) = data.find_history.iter().position(|e| e == &trimmed) {
+			data.find_history.remove(idx);
 		}
-		self.dirty.set(true);
+		data.find_history.insert(0, trimmed);
+		while data.find_history.len() > max_len {
+			data.find_history.pop();
+		}
+		self.dirty = true;
 	}
 }

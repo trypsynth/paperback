@@ -14,11 +14,19 @@ use super::{
 	font::{color_description, font_description, show_font_picker},
 	labeled_choice, labeled_row,
 };
-use crate::ui::readability::stored_colour;
+use crate::ui::{
+	dialogs::link_spin_label,
+	readability::{LINE_LENGTH_RANGE, PAPER, stored_colour},
+};
+
+/// What a line length starts at when it is first turned on: about what a printed book's line holds.
+const DEFAULT_LINE_LENGTH: i32 = 70;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AppearanceSettings {
 	pub word_wrap: bool,
+	/// About how many characters a wrapped line may hold, or 0 for lines as wide as the window.
+	pub line_length: i32,
 	pub readability_font: ReadabilityFont,
 	/// A packed RGB colour, or negative for the system's.
 	pub bg_color: i32,
@@ -32,6 +40,7 @@ impl AppearanceSettings {
 	pub fn load(config: &ConfigManager) -> Self {
 		Self {
 			word_wrap: config.get_app_bool("word_wrap", false),
+			line_length: config.get_app_int("max_line_length", 0),
 			readability_font: config.get_readability_font(),
 			bg_color: config.get_bg_color(),
 			line_spacing: config.get_line_spacing(),
@@ -41,8 +50,9 @@ impl AppearanceSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("word_wrap", self.word_wrap);
+		config.set_app_int("max_line_length", self.line_length);
 		config.set_readability_font(&self.readability_font);
 		config.set_bg_color(self.bg_color);
 		config.set_line_spacing(self.line_spacing);
@@ -54,6 +64,8 @@ impl AppearanceSettings {
 
 pub(super) struct AppearanceTab {
 	word_wrap: CheckBox,
+	limit_line_length: CheckBox,
+	line_length: SpinCtrl,
 	font: Rc<RefCell<ReadabilityFont>>,
 	bg_color: Rc<Cell<i32>>,
 	line_spacing: Choice,
@@ -67,6 +79,15 @@ impl AppearanceTab {
 	pub(super) fn new(panel: Panel, dialog: Dialog, settings: &AppearanceSettings, padding: i32) -> Self {
 		// TRANSLATORS: Option to toggle word wrapping of text
 		let word_wrap = CheckBox::builder(&panel).with_label(&t("&Word wrap")).build();
+		let limit_line_length =
+			// TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+			CheckBox::builder(&panel).with_label(&t("Li&mit line length")).build();
+		let line_length_label =
+			// TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+			StaticText::builder(&panel).with_label(&t("C&haracters per line:")).build();
+		let (shortest, longest) = LINE_LENGTH_RANGE;
+		let line_length = SpinCtrl::builder(&panel).with_range(shortest, longest).build();
+		link_spin_label(line_length, line_length_label);
 		// TRANSLATORS: Label/header for the Font options section
 		let font_box = StaticBox::builder(&panel).with_label(&t("Font")).build();
 		let font_sizer = StaticBoxSizerBuilder::new_with_box(&font_box, Orientation::Vertical).build();
@@ -86,9 +107,12 @@ impl AppearanceTab {
 		let choose_bg = Button::builder(&bg_box).with_label(&t("Choose &Background Color...")).build();
 		// TRANSLATORS: Button label to restore background color to default values
 		let reset_bg = Button::builder(&bg_box).with_label(&t("Reset to &Default Background")).build();
+		// TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+		let paper_bg = Button::builder(&bg_box).with_label(&t("&Use Paper Color")).build();
 		bg_sizer.add(&bg_preview, 0, SizerFlag::All, OPTION_PADDING);
 		bg_sizer.add(&choose_bg, 0, SizerFlag::All, OPTION_PADDING);
 		bg_sizer.add(&reset_bg, 0, SizerFlag::All, OPTION_PADDING);
+		bg_sizer.add(&paper_bg, 0, SizerFlag::All, OPTION_PADDING);
 		// TRANSLATORS: Label for the line spacing dropdown
 		let (line_spacing_label, line_spacing) = labeled_choice(
 			panel,
@@ -145,6 +169,8 @@ impl AppearanceTab {
 		);
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&word_wrap, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add(&limit_line_length, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add_sizer(&labeled_row(line_length_label, &line_length, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&font_sizer, 0, SizerFlag::Expand | SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&bg_sizer, 0, SizerFlag::Expand | SizerFlag::All, OPTION_PADDING);
 		for (label, choice) in [
@@ -157,6 +183,17 @@ impl AppearanceTab {
 		}
 		panel.set_sizer(sizer, true);
 		word_wrap.set_value(settings.word_wrap);
+		limit_line_length.set_value(settings.line_length > 0);
+		line_length.set_value(if settings.line_length > 0 { settings.line_length } else { DEFAULT_LINE_LENGTH });
+		// Lines only wrap short with word wrap on, and the number only counts with the limit on.
+		let enable_line_length = move || {
+			limit_line_length.enable(word_wrap.is_checked());
+			line_length.enable(word_wrap.is_checked() && limit_line_length.is_checked());
+			line_length_label.enable(word_wrap.is_checked() && limit_line_length.is_checked());
+		};
+		enable_line_length();
+		word_wrap.on_toggled(move |_| enable_line_length());
+		limit_line_length.on_toggled(move |_| enable_line_length());
 		line_spacing.set_selection(settings.line_spacing.clamp(0, 2).unsigned_abs());
 		paragraph_spacing.set_selection(settings.paragraph_spacing.clamp(0, 2).unsigned_abs());
 		letter_spacing.set_selection(settings.letter_spacing.clamp(0, 2).unsigned_abs());
@@ -200,13 +237,29 @@ impl AppearanceTab {
 			bg_state.set(-1);
 			bg_preview.set_label(&color_description(-1));
 		});
-		Self { word_wrap, font, bg_color, line_spacing, paragraph_spacing, letter_spacing, text_alignment }
+		let bg_state = Rc::clone(&bg_color);
+		paper_bg.on_click(move |_| {
+			bg_state.set(PAPER);
+			bg_preview.set_label(&color_description(PAPER));
+		});
+		Self {
+			word_wrap,
+			limit_line_length,
+			line_length,
+			font,
+			bg_color,
+			line_spacing,
+			paragraph_spacing,
+			letter_spacing,
+			text_alignment,
+		}
 	}
 
 	pub(super) fn values(&self) -> AppearanceSettings {
 		let selection = |choice: &Choice| choice.get_selection().and_then(|i| i32::try_from(i).ok()).unwrap_or(0);
 		AppearanceSettings {
 			word_wrap: self.word_wrap.is_checked(),
+			line_length: if self.limit_line_length.is_checked() { self.line_length.value() } else { 0 },
 			readability_font: self.font.borrow().clone(),
 			bg_color: self.bg_color.get(),
 			line_spacing: selection(&self.line_spacing),

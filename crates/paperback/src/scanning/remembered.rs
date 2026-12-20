@@ -31,7 +31,7 @@ impl Remembered {
 		Self::from_json(&config.get_app_string(KEY, ""))
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_string(KEY, &self.to_json());
 		config.flush();
 	}

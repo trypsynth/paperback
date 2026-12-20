@@ -68,7 +68,7 @@ impl OptionsDialogResult {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager, book: Option<&str>) {
+	pub fn save(&self, config: &mut ConfigManager, book: Option<&str>) {
 		self.general.save(config);
 		self.reading.save(config);
 		self.audio.save(config, book);

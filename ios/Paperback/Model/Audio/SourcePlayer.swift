@@ -21,6 +21,9 @@ final class SourcePlayer {
 	init(url: URL) throws {
 		file = try AVAudioFile(forReading: url)
 		sampleRate = file.processingFormat.sampleRate
+		// The time-pitch unit smears a recording even at 1x, so it's bypassed there and given its smoothest overlap when it does stretch.
+		timePitch.overlap = 32
+		timePitch.bypass = true
 		engine.attach(node)
 		engine.attach(timePitch)
 		engine.connect(node, to: timePitch, format: file.processingFormat)
@@ -32,7 +35,10 @@ final class SourcePlayer {
 
 	var rate: Float {
 		get { timePitch.rate }
-		set { timePitch.rate = newValue }
+		set {
+			timePitch.rate = newValue
+			timePitch.bypass = newValue == 1
+		}
 	}
 
 	var currentTime: TimeInterval {

@@ -1,5 +1,6 @@
 #[cfg(target_os = "windows")]
 use std::ptr::addr_of_mut;
+use std::sync::atomic::{AtomicI32, Ordering};
 
 use paperback_core::config::{ConfigManager, ReadabilityFont};
 use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
@@ -184,6 +185,21 @@ pub fn stored_colour(color: i32) -> Option<Colour> {
 	(color >= 0).then(|| Colour::rgb(r, g, b))
 }
 
+/// The background setting for a page the colour of paper, as the iOS and Android apps offer: warm off-white under dark text, and a warm near-black under light text, as a dark system draws it.
+pub const PAPER: i32 = -2;
+const PAPER_LIGHT: (u8, u8, u8) = (0xFB, 0xF8, 0xF3);
+const PAPER_DARK: (u8, u8, u8) = (0x17, 0x15, 0x13);
+
+/// The colour a page of this background setting is drawn under text of `text`'s colour, or `None` for the system's. Paper goes by the text rather than by whether the system is dark, so the text always reads on it, whether or not the control follows the system.
+fn page_colour(color: i32, text: Colour) -> Option<Colour> {
+	if color == PAPER {
+		let light_text = u32::from(text.r) * 299 + u32::from(text.g) * 587 + u32::from(text.b) * 114 >= 128_000;
+		let (r, g, b) = if light_text { PAPER_DARK } else { PAPER_LIGHT };
+		return Some(Colour::rgb(r, g, b));
+	}
+	stored_colour(color)
+}
+
 pub fn apply_foreground_color_to_ctrl(text_ctrl: TextCtrl, color: i32) {
 	if let Some(colour) = stored_colour(color) {
 		text_ctrl.set_foreground_color(colour);
@@ -191,7 +207,7 @@ pub fn apply_foreground_color_to_ctrl(text_ctrl: TextCtrl, color: i32) {
 }
 
 pub fn apply_bg_color_to_ctrl(text_ctrl: TextCtrl, color: i32) {
-	if let Some(colour) = stored_colour(color) {
+	if let Some(colour) = page_colour(color, text_ctrl.get_foreground_color()) {
 		text_ctrl.set_background_color(colour);
 	}
 }
@@ -262,10 +278,43 @@ pub const fn paragraph_spacing_tenths_mm(setting: i32) -> i32 {
 }
 
 /// Space between the text and the edges of the window, in device-independent pixels.
-const MARGIN_DIP: i32 = 16;
+pub const MARGIN_DIP: i32 = 24;
 
-/// Keeps the text off the window's edges. A new font can reset the margins on Windows, so this goes on after every change of font.
+/// About how many characters a line may hold, or 0 for lines as wide as the window. Lines are only that short with word wrap on, so this is 0 without it.
+static LINE_LENGTH: AtomicI32 = AtomicI32::new(0);
+
+/// The longest line the Appearance settings allow, and the shortest.
+pub const LINE_LENGTH_RANGE: (i32, i32) = (20, 200);
+
+pub fn set_line_length(characters: i32, word_wrap: bool) {
+	LINE_LENGTH.store(if word_wrap { characters.max(0) } else { 0 }, Ordering::Relaxed);
+}
+
+/// Whether lines are kept shorter than the window, so the margins follow its width.
+pub fn line_length_set() -> bool {
+	LINE_LENGTH.load(Ordering::Relaxed) > 0
+}
+
+/// Ordinary English text, letters and spaces in about the proportions a book has them.
+const SAMPLE_LINE: &str = "The quick brown fox jumps over the lazy dog, and then it went on its way home again.";
+
+/// The space on each side of the text, in pixels: the margin, or with a line length set, as much more as leaves a column that many average characters wide in the middle of the window (#1478).
+fn side_margin(text_ctrl: TextCtrl) -> i32 {
+	let margin = text_ctrl.from_dip(Size::new(MARGIN_DIP, MARGIN_DIP)).width;
+	let characters = LINE_LENGTH.load(Ordering::Relaxed);
+	if characters <= 0 {
+		return margin;
+	}
+	// The system's average character width is closer to a capital's, and made lines nearly half as long again as asked; a sentence of ordinary text measures what a reader counts.
+	let sample = text_ctrl.get_text_extent(SAMPLE_LINE).width.max(1);
+	let column = i64::from(characters) * i64::from(sample) / i64::try_from(SAMPLE_LINE.chars().count()).unwrap_or(1);
+	let width = i64::from(text_ctrl.get_client_size().width);
+	margin.max(i32::try_from((width - column) / 2).unwrap_or(0))
+}
+
+/// Keeps the text off the window's edges, and with a line length set, in a column in the middle. A new font can reset the margins on Windows, so this goes on after every change of font, and on every resize while a line length is set.
 pub fn apply_margins(text_ctrl: TextCtrl) {
+	let side = side_margin(text_ctrl);
 	#[cfg(target_os = "windows")]
 	{
 		use windows::Win32::{
@@ -273,27 +322,31 @@ pub fn apply_margins(text_ctrl: TextCtrl) {
 			UI::WindowsAndMessaging::SendMessageW,
 		};
 		const EM_SETMARGINS: u32 = 0xD3;
+		const EM_GETMARGINS: u32 = 0xD4;
 		const EC_LEFTMARGIN: usize = 1;
 		const EC_RIGHTMARGIN: usize = 2;
 		let hwnd_ptr = text_ctrl.get_handle();
 		if hwnd_ptr.is_null() {
 			return;
 		}
-		let pixels = text_ctrl.from_dip(Size::new(MARGIN_DIP, MARGIN_DIP)).width.clamp(0, 0x7FFF) as isize;
-		// The left margin is a paragraph indent, set with the text, since `RichEdit` will draw no line into a control margin.
+		let margin = text_ctrl.from_dip(Size::new(MARGIN_DIP, MARGIN_DIP)).width;
+		let right = side.clamp(0, 0x7FFF) as isize;
+		// The margin itself on the left is a paragraph indent, set with the text, since `RichEdit` will draw no line into a control margin; only the space that centres the column is a control margin there.
+		let left = (side - margin).clamp(0, 0x7FFF) as isize;
+		let margins = (right << 16) | left;
+		let hwnd = HWND(hwnd_ptr);
+		// Setting them lays the whole text out again, even unchanged.
+		if unsafe { SendMessageW(hwnd, EM_GETMARGINS, None, None) }.0 == margins {
+			return;
+		}
 		unsafe {
-			SendMessageW(
-				HWND(hwnd_ptr),
-				EM_SETMARGINS,
-				Some(WPARAM(EC_LEFTMARGIN | EC_RIGHTMARGIN)),
-				Some(LPARAM(pixels << 16)),
-			);
+			SendMessageW(hwnd, EM_SETMARGINS, Some(WPARAM(EC_LEFTMARGIN | EC_RIGHTMARGIN)), Some(LPARAM(margins)));
 		}
 	}
 	#[cfg(target_os = "macos")]
-	macos::apply_margins(text_ctrl, f64::from(MARGIN_DIP));
+	macos::apply_margins(text_ctrl, f64::from(side), f64::from(MARGIN_DIP) * 0.75);
 	#[cfg(target_os = "linux")]
-	linux::apply_margins(text_ctrl, MARGIN_DIP);
+	linux::apply_margins(text_ctrl, side, MARGIN_DIP);
 }
 
 /// The space GTK adds between lines for a line spacing setting, as a share of the font's line height.
@@ -315,7 +368,7 @@ const fn paragraph_spacing_pixels(setting: i32) -> i32 {
 
 /// [`MARGIN_DIP`], at about 2.65 tenths of a millimetre to a device-independent pixel.
 #[cfg(target_os = "windows")]
-const MARGIN_TENTHS_MM: i32 = 42;
+const MARGIN_TENTHS_MM: i32 = 64;
 
 pub fn apply_paragraph_spacing_to_ctrl(text_ctrl: TextCtrl, spacing: i32) {
 	let mut attr = TextAttr::new();
@@ -433,5 +486,19 @@ pub fn apply_readability_format_to_ctrl(
 			SendMessageW(hwnd, WM_SETREDRAW, Some(WPARAM(1)), None);
 			let _ = InvalidateRect(Some(hwnd), None::<*const RECT>, true);
 		}
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn paper_is_light_under_dark_text_and_dark_under_light_text() {
+		let colour = |color, text| page_colour(color, text).map(|c: Colour| (c.r, c.g, c.b));
+		assert_eq!(colour(PAPER, Colour::rgb(0, 0, 0)), Some(PAPER_LIGHT));
+		assert_eq!(colour(PAPER, Colour::rgb(0xF0, 0xF0, 0xF0)), Some(PAPER_DARK));
+		assert_eq!(colour(-1, Colour::rgb(0, 0, 0)), None);
+		assert_eq!(colour(0x20_30_40, Colour::rgb(0, 0, 0)), Some((0x20, 0x30, 0x40)));
 	}
 }

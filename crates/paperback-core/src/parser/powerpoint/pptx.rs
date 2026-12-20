@@ -156,8 +156,15 @@ fn extract_slide_text(
 	text
 }
 
+/// What's left to do for a node: read it, or finish a paragraph or run once its children are read.
+enum Step<'a, 'input> {
+	Visit(Node<'a, 'input>),
+	EndParagraph,
+	EndRun { start: usize, target: Option<String> },
+}
+
 fn traverse_for_text(
-	node: Node,
+	root: Node,
 	text: &mut String,
 	links: &mut Vec<LinkInfo>,
 	tables: &mut Vec<TableData>,
@@ -165,67 +172,64 @@ fn traverse_for_text(
 	rels: &HashMap<String, String>,
 	render_tables_inline: bool,
 ) {
-	match node.node_type() {
-		NodeType::Element => {
-			let tag_name = node.tag_name().name();
-			match tag_name {
+	// A stack, not recursion: elements nest as deep as the file says, and a crafted deck overflowed the thread's stack.
+	let mut steps = vec![Step::Visit(root)];
+	while let Some(step) = steps.pop() {
+		let node = match step {
+			Step::Visit(node) => node,
+			Step::EndParagraph => {
+				if !text.ends_with('\n') {
+					text.push('\n');
+				}
+				continue;
+			}
+			Step::EndRun { start, target } => {
+				if let Some(target) = target {
+					let link_text = text[start..].to_string();
+					let offset = slide_start + DocLen::of(&text[..start]);
+					// PowerPoint splits one link across runs wherever the formatting changes, each carrying the same link.
+					match links.last_mut() {
+						Some(last) if last.reference == target && last.offset + DocLen::of(&last.text) == offset => {
+							last.text.push_str(&link_text);
+						}
+						_ if !link_text.is_empty() => {
+							links.push(LinkInfo { offset, text: link_text, reference: target });
+						}
+						_ => {}
+					}
+				}
+				continue;
+			}
+		};
+		match node.node_type() {
+			NodeType::Element => match node.tag_name().name() {
 				"t" => {
 					if let Some(t) = node.text() {
 						text.push_str(t);
 					}
-					return;
+					continue;
 				}
 				"br" => {
 					text.push('\n');
-					return;
+					continue;
 				}
 				"tbl" => {
 					// Generic recursion would re-emit every cell's `<a:t>` text as flat lines, duplicating the table.
 					process_pptx_table(node, text, tables, slide_start, render_tables_inline);
-					return;
+					continue;
 				}
-				"p" => {
-					for child in node.children() {
-						traverse_for_text(child, text, links, tables, slide_start, rels, render_tables_inline);
-					}
-					if !text.ends_with('\n') {
-						text.push('\n');
-					}
-					return;
-				}
+				"p" => steps.push(Step::EndParagraph),
 				"r" => {
-					let link_target = run_link(node).and_then(|id| rels.get(id));
-					let start = text.len();
-					for child in node.children() {
-						traverse_for_text(child, text, links, tables, slide_start, rels, render_tables_inline);
-					}
-					if let Some(target) = link_target {
-						let link_text = text[start..].to_string();
-						let offset = slide_start + DocLen::of(&text[..start]);
-						// PowerPoint splits one link across runs wherever the formatting changes, each carrying the same link.
-						match links.last_mut() {
-							Some(last)
-								if last.reference == *target && last.offset + DocLen::of(&last.text) == offset =>
-							{
-								last.text.push_str(&link_text);
-							}
-							_ if !link_text.is_empty() => {
-								links.push(LinkInfo { offset, text: link_text, reference: target.clone() });
-							}
-							_ => {}
-						}
-					}
-					return;
+					let target = run_link(node).and_then(|id| rels.get(id)).cloned();
+					steps.push(Step::EndRun { start: text.len(), target });
 				}
-				"hlinkClick" => return,
+				"hlinkClick" => continue,
 				_ => {}
-			}
+			},
+			NodeType::Text => continue,
+			_ => {}
 		}
-		NodeType::Text => return,
-		_ => {}
-	}
-	for child in node.children() {
-		traverse_for_text(child, text, links, tables, slide_start, rels, render_tables_inline);
+		steps.extend(node.children().rev().map(Step::Visit));
 	}
 }
 

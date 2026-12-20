@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
+import android.speech.tts.Voice
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -146,6 +147,9 @@ private fun LanguageRow() {
 		)
 	}
 }
+
+/** The engine's name for a voice rarely says its language in words, and with every language listed the reader needs it; the system names the language in the reader's own. */
+private fun voiceLabel(voice: Voice): String = "${voice.locale.displayName}: ${voice.name}"
 
 @Composable
 private fun SpeechDictionaryRow(modifier: Modifier, onOpen: () -> Unit) {
@@ -509,7 +513,7 @@ fun SettingsScreen(
 					expanded = voiceExpanded,
 					onExpandedChange = { if (canChooseVoice) voiceExpanded = it }
 				) {
-					val voiceName = currentVoice?.name ?: availableVoices.singleOrNull()?.name ?: t("Default")
+					val voiceName = (currentVoice ?: availableVoices.singleOrNull())?.let(::voiceLabel) ?: t("Default")
 					OutlinedButton(
 						onClick = { if (canChooseVoice) voiceExpanded = true },
 						colors = pickerAnchorColors(),
@@ -542,7 +546,7 @@ fun SettingsScreen(
 						onDismissRequest = { voiceExpanded = false }
 					) {
 						availableVoices.forEach { voice ->
-							PickerMenuItem(label = voice.name, selected = voice.name == currentVoice?.name) {
+							PickerMenuItem(label = voiceLabel(voice), selected = voice.name == currentVoice?.name) {
 								viewModel.ttsManager.setVoice(voice)
 								voiceExpanded = false
 							}

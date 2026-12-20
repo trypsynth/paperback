@@ -22,6 +22,7 @@ use wx_utils::{
 use wxdragon::prelude::*;
 
 use super::{
+	app,
 	dialogs::show_scribe_documents,
 	document_manager::{DocumentManager, prompt_for_password},
 	main_window::update_title_from_manager,
@@ -202,8 +203,11 @@ async fn start(
 	};
 	let output = copy.path().to_path_buf();
 	let at = replacing.and_then(|original| dm.lock().unwrap().find_tab_by_path(&original));
-	if let Some(index) = at {
-		dm.lock().unwrap().close_document(index, true);
+	// Closing a scan asks whether to keep it, and Cancel leaves the original open, where opening the conversion too would give the two tabs this was meant to avoid.
+	if let Some(index) = at
+		&& !dm.lock().unwrap().close_document(index, true)
+	{
+		return;
 	}
 	if !dm.lock().unwrap().open_untracked_copy(&dm, copy, &tab_title, at) {
 		return;
@@ -332,16 +336,23 @@ fn stage_message(stage: Stage, progress: f64) -> String {
 	}
 }
 
-/// A reload skipped while a modal dialog holds the lock is caught up by the next.
 fn write_and_reload(dm: &Rc<Mutex<DocumentManager>>, output: &Path, html: &str) {
 	if let Err(error) = fs::write(output, html) {
 		tracing::warn!(%error, path = %output.display(), "couldn't write the Scribe conversion");
 		return;
 	}
-	// `try_lock` because a modal dialog's opener may hold the lock.
-	if let Ok(mut dm) = dm.try_lock()
-		&& let Some(index) = dm.find_tab_by_path(output)
-	{
+	// A modal dialog's opener may hold the lock; the reload then waits for it, since after the last update nothing else would catch the tab up.
+	let Ok(mut dm) = dm.try_lock() else {
+		let output = output.to_path_buf();
+		app::when_unlocked(move |window| {
+			let mut dm = window.document_manager().lock().unwrap();
+			if let Some(index) = dm.find_tab_by_path(&output) {
+				dm.refresh_tab(index);
+			}
+		});
+		return;
+	};
+	if let Some(index) = dm.find_tab_by_path(output) {
 		dm.refresh_tab(index);
 	}
 }

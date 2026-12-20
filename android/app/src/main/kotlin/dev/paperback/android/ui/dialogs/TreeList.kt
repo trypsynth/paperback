@@ -10,15 +10,18 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.SemanticsPropertyReceiver
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import dev.paperback.android.t
 
@@ -42,6 +45,17 @@ fun flattenVisibleTreeIndices(itemCount: Int, levelAt: (Int) -> Int, expandedInd
 
 fun hasTreeChildren(itemCount: Int, levelAt: (Int) -> Int, index: Int): Boolean =
 	index + 1 < itemCount && levelAt(index + 1) > levelAt(index)
+
+/** The title drawn in a tree row, kept out of what TalkBack reads: the row merges its children and its description already says the title with its level, so it would be read twice. */
+@Composable
+fun TreeRowTitle(
+	text: String,
+	modifier: Modifier = Modifier,
+	style: TextStyle = MaterialTheme.typography.bodyLarge,
+	color: Color = Color.Unspecified
+) {
+	Text(text = text, style = style, color = color, modifier = modifier.clearAndSetSemantics { })
+}
 
 @Composable
 fun TreeExpandChevron(hasChildren: Boolean, isExpanded: Boolean, onToggle: () -> Unit) {

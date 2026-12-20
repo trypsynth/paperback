@@ -475,6 +475,11 @@ fn cache_file_name(archive: &str, entry: &str) -> String {
 	let mut hasher = DefaultHasher::new();
 	archive.hash(&mut hasher);
 	entry.hash(&mut hasher);
+	// Another book saved over the same path would otherwise play this one's cached audio.
+	if let Ok(metadata) = fs::metadata(archive) {
+		metadata.len().hash(&mut hasher);
+		metadata.modified().ok().hash(&mut hasher);
+	}
 	let ext = Path::new(entry).extension().and_then(|e| e.to_str()).unwrap_or("mp3");
 	format!("{:016x}.{ext}", hasher.finish())
 }

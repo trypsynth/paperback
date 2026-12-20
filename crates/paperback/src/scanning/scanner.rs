@@ -90,6 +90,8 @@ pub enum ErrorKind {
 	/// Linux only: SANE is not installed, which is not the same as having no scanner.
 	SaneMissing,
 	Cancelled,
+	/// No scanner has the ID asked for. A USB scanner without a serial number gets an ID that names its port, so it changes when the scanner is plugged in elsewhere.
+	NotFound,
 	Other,
 }
 
