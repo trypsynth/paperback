@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-20 07:59-0700\n"
 "PO-Revision-Date: 2026-04-19 15:24-0300\n"
 "Last-Translator: Marco Paulinelli <mpaulinelli@gmail.com>\n"
 "Language-Team: \n"
@@ -1778,6 +1778,16 @@ msgstr "Rastreamento"
 msgid "&Word wrap"
 msgstr "&Quebra de palavras"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "L&imitar comprimento da linha"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Caracteres por linha:"
+
 #. TRANSLATORS: Label/header for the Font options section
 #, fuzzy
 msgid "Font"
@@ -1807,6 +1817,11 @@ msgstr "Escolher cor de &fundo..."
 #, fuzzy
 msgid "Reset to &Default Background"
 msgstr "Redefinir para &fundo padrão"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "&Usar cor de papel"
 
 #, fuzzy
 msgid "&Line spacing:"
@@ -2012,6 +2027,16 @@ msgstr "Código &braille de livros BRF e PEF:"
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Manter livros braille em braille, para leitura em display braille"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Ocultar &imagens e figuras"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Plano de fundo: papel"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 #, fuzzy
@@ -2822,9 +2847,20 @@ msgstr "Importar dados do documento"
 msgid "Password is required."
 msgstr "A senha é requerida."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Abrindo documento"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Abrindo {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Senha:"
+#, fuzzy
+msgid "Password:"
+msgstr "Senha:"
 
 msgid "Document Password"
 msgstr "Senha do Documento"
@@ -3694,6 +3730,36 @@ msgstr "Por colunas, &cada linha separada"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Encontrar as colunas de cada página e manter cada linha separada"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Igual aos outros livros"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Ler este livro com o código braille definido nas Configurações, ou o código inglês em que ele está"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Ler este livro como Braille Inglês, Edição Americana"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Ler este livro como Braille Inglês Unificado"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3702,6 +3768,15 @@ msgstr "&Layout de página"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Como as páginas deste documento são lidas"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "Código &braille"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Código braille em que este livro é lido"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -5737,18 +5812,6 @@ msgstr "Dados do documento"
 msgid "More options"
 msgstr "Mais opções"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to TTS Mode"
-msgstr "Alternar para modo TTS"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to Text Mode"
-msgstr "Alternar para modo de texto"
-
 #: kt swift
 #, fuzzy
 msgid "Recent Documents"
@@ -6216,7 +6279,7 @@ msgid "Next {}"
 msgstr "Próximos {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Press play to start listening."
 msgstr "Pressione reproduzir para começar a ouvir."
@@ -6285,12 +6348,6 @@ msgstr "Termo de pesquisa"
 #, fuzzy
 msgid "Search History"
 msgstr "Histórico de pesquisa"
-
-#. TRANSLATORS: Label for the password input field
-#: kt
-#, fuzzy
-msgid "Password:"
-msgstr "Senha:"
 
 #: kt
 #, fuzzy
@@ -6444,12 +6501,6 @@ msgstr "Falha ao exportar documento"
 #, fuzzy
 msgid "No document open. Please open a book."
 msgstr "Nenhum documento aberto. Abra um livro."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-#, fuzzy
-msgid "No Documents"
-msgstr "Sem documentos"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -6766,7 +6817,7 @@ msgstr "Habilita o navegador de arquivos opcional do aplicativo, para você abri
 msgid "File Manager"
 msgstr "Gerenciador de arquivos"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 #, fuzzy
 msgid "{}% through"
@@ -6867,7 +6918,7 @@ msgid "No matches."
 msgstr "Sem correspondências."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 #, fuzzy
 msgid "System"
 msgstr "Sistema"
@@ -7360,19 +7411,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Use Adicionar regra para alterar como uma palavra ou padrão é lido em voz alta."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Navigate"
 msgstr "Navegar"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 #, fuzzy
 msgid "This Book"
 msgstr "Este livro"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read or listen to any book"
 msgstr "Leia ou ouça qualquer livro"
@@ -7384,19 +7435,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "Abra EPUB, PDF, Word e muitos outros formatos de Arquivos, iCloud Drive ou de qualquer aplicativo que os compartilhe."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Open a Book"
 msgstr "Abrir um livro"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Try a Sample Book"
 msgstr "Experimentar um livro de exemplo"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Abre Alice no País das Maravilhas, com suas ilustrações."
@@ -7408,34 +7459,67 @@ msgid "Reading mode"
 msgstr "Modo de leitura"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Listen"
 msgstr "Ouvir"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read"
 msgstr "Ler"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Serif"
 msgstr "Serifada"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Paper Page"
 msgstr "Página de papel"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Book progress"
 msgstr "Progresso do livro"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Abra EPUB, PDF, Word e muitos outros formatos do seu celular, do Google Drive ou de qualquer aplicativo que os compartilhe."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Capítulo: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Ocultar imagens e figuras"
+
+#~ msgid "&Password:"
+#~ msgstr "&Senha:"
+
+#, fuzzy
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Alternar para modo TTS"
+
+#, fuzzy
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Alternar para modo de texto"
+
+#, fuzzy
+#~ msgid "No Documents"
+#~ msgstr "Sem documentos"
 
 #, fuzzy
 #~ msgid "No document open"
