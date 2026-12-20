@@ -542,7 +542,7 @@
 				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Paperback/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Paperback;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PAPERBACK_DISPLAY_NAME)";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_NSPrincipalClass = UIApplication;
@@ -574,7 +574,7 @@
 				CURRENT_PROJECT_VERSION = 8;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = Paperback/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Paperback;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PAPERBACK_DISPLAY_NAME)";
 				INFOPLIST_KEY_CFBundleIconName = AppIcon;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.books";
 				INFOPLIST_KEY_NSPrincipalClass = UIApplication;
