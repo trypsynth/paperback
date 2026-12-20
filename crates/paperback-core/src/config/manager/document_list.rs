@@ -23,7 +23,7 @@ const DRIVE_TIMEOUT: Duration = Duration::from_secs(1);
 #[must_use]
 pub fn get_sorted_document_list(config: &ConfigManager, open_paths: &[String]) -> Vec<DocumentListItem> {
 	let paths = config.get_all_documents().into_iter().chain(config.get_recent_documents());
-	let answering = answering_drives(paths, |drive| drive.exists());
+	let answering = answering_drives(paths, Path::exists);
 	let item = |path: String| {
 		let on_silent_drive = drive_of(&path).is_some_and(|drive| !answering.contains(&drive));
 		let status = if (on_silent_drive && !is_remote_url(&path)) || document_missing(&path) {
