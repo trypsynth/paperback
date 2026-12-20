@@ -6,7 +6,7 @@ use crate::{
 };
 
 impl ConfigManager {
-	/// Inserting OCR text on page 40 moves every stored position after it, so they would all drift without this.
+	/// Inserting OCR text on page 40 moves every stored position after it, so they would all drift without this. `outcome` is in the parsed text, where the positions are kept.
 	pub fn shift_document_positions(&mut self, path: &str, outcome: &ReplaceOutcome) {
 		if !self.initialized || outcome.is_empty() {
 			return;
@@ -32,7 +32,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
-		self.doc_mut(path).last_position = position;
+		self.doc_mut(path).last_position = self.to_parsed(path, position);
 
 		self.dirty = true;
 	}
@@ -63,7 +63,7 @@ impl ConfigManager {
 			return DocPos::ZERO;
 		}
 		let doc = self.doc(path);
-		doc.map_or(DocPos::ZERO, |d| d.last_position)
+		self.to_shown(path, doc.map_or(DocPos::ZERO, |d| d.last_position))
 	}
 
 	/// The file's own idea of where reading left off, taken the first time only and only if Paperback hasn't moved from the start, so Paperback's position wins after that.
@@ -71,6 +71,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
+		let position = self.to_parsed(path, position);
 		let entry = self.doc_mut(path);
 		if entry.start_position_used {
 			return;
@@ -93,6 +94,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
+		let position = position.map(|position| self.to_parsed(path, position));
 		let doc = self.doc_mut(path);
 		doc.temporary_bookmark = position;
 		doc.temporary_bookmark_audio_ms = position.and(audio_ms);
@@ -106,15 +108,16 @@ impl ConfigManager {
 			return None;
 		}
 		let doc = self.doc(path);
-		doc.and_then(|d| Some((d.temporary_bookmark?, d.temporary_bookmark_audio_ms)))
+		doc.and_then(|d| Some((self.to_shown(path, d.temporary_bookmark?), d.temporary_bookmark_audio_ms)))
 	}
 
 	pub fn set_navigation_history(&mut self, path: &str, history: &[DocPos], history_index: usize) {
 		if !self.initialized {
 			return;
 		}
+		let history = history.iter().map(|position| self.to_parsed(path, *position)).collect();
 		let doc = self.doc_mut(path);
-		doc.navigation_history = history.to_vec();
+		doc.navigation_history = history;
 		doc.navigation_history_index = history_index;
 
 		self.dirty = true;
@@ -127,7 +130,7 @@ impl ConfigManager {
 		}
 		let doc = self.doc(path);
 		if let Some(doc) = doc {
-			nav.positions.clone_from(&doc.navigation_history);
+			nav.positions = doc.navigation_history.iter().map(|position| self.to_shown(path, *position)).collect();
 			nav.index = doc.navigation_history_index;
 		}
 		nav

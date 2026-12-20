@@ -64,6 +64,14 @@ pub struct AudioTimeline {
 }
 
 impl AudioTimeline {
+	/// Clips anchor the text they narrate, so an edit to the text moves them as it moves everything else.
+	pub(crate) fn shift_positions(&mut self, shift: impl Fn(DocPos) -> DocPos) {
+		for clip in &mut self.clips {
+			clip.start = shift(clip.start);
+			clip.end = shift(clip.end);
+		}
+	}
+
 	#[must_use]
 	pub fn sources(&self) -> &[AudioSource] {
 		&self.sources

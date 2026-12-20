@@ -67,7 +67,7 @@ impl Document {
 		self
 	}
 
-	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents and the link targets as well as the markers, which are sorted again afterwards.
+	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position as well as the markers, which are sorted again afterwards.
 	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
 		let outcome = self.buffer.replace_ranges(edits);
 		if outcome.is_empty() {
@@ -76,6 +76,10 @@ impl Document {
 		for position in self.id_positions.values_mut() {
 			*position = outcome.shift(*position);
 		}
+		if let Some(audio) = self.audio.as_mut() {
+			audio.shift_positions(|position| outcome.shift(position));
+		}
+		self.start_position = self.start_position.map(|position| outcome.shift(position));
 		// Left behind, every entry after a recognized page pointed into the text before it.
 		let mut toc: Vec<&mut TocItem> = self.toc_items.iter_mut().collect();
 		while let Some(item) = toc.pop() {

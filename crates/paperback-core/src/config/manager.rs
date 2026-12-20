@@ -1,4 +1,5 @@
 use std::{
+	collections::HashMap,
 	ffi::OsString,
 	fs, io,
 	path::{Path, PathBuf},
@@ -11,6 +12,7 @@ use super::{
 	ActionId, KeyChord,
 	settings::{ConfigData, DocumentConfig},
 };
+use crate::{display::DisplayMap, document::DocPos};
 
 mod app_settings;
 mod bookmarks;
@@ -34,6 +36,8 @@ pub struct ConfigManager {
 	initialized: bool,
 	// Parsed once per change, as every keystroke looks a chord up here.
 	shortcut_chords: Vec<(ActionId, KeyChord)>,
+	/// Positions are kept in a document's parsed text, so a display setting such as hiding images never moves them; an open document shown differently converts through its map here, and nowhere else (#1425).
+	display_maps: HashMap<String, DisplayMap>,
 }
 
 impl Default for ConfigManager {
@@ -51,6 +55,7 @@ impl ConfigManager {
 			dirty: false,
 			initialized: false,
 			shortcut_chords: super::ShortcutsConfig::default().chords(),
+			display_maps: HashMap::new(),
 		}
 	}
 
@@ -151,6 +156,27 @@ impl ConfigManager {
 			Ok(()) => self.dirty = false,
 			Err(e) => tracing::warn!(error = %e, "could not save config"),
 		}
+	}
+
+	/// Every position the config hands out or takes for `path` goes through `map` while the document is open as shown with it; an empty map, as a closed document's, stops that.
+	pub fn set_display_map(&mut self, path: &str, map: &DisplayMap) {
+		if map.is_identity() {
+			self.display_maps.remove(path);
+		} else {
+			self.display_maps.insert(path.to_string(), map.clone());
+		}
+	}
+
+	fn display_map(&self, path: &str) -> DisplayMap {
+		self.display_maps.get(path).cloned().unwrap_or_default()
+	}
+
+	fn to_shown(&self, path: &str, parsed: DocPos) -> DocPos {
+		self.display_maps.get(path).map_or(parsed, |map| map.to_shown(parsed))
+	}
+
+	fn to_parsed(&self, path: &str, shown: DocPos) -> DocPos {
+		self.display_maps.get(path).map_or(shown, |map| map.to_parsed(shown))
 	}
 
 	fn doc_mut(&mut self, path: &str) -> &mut DocumentConfig {

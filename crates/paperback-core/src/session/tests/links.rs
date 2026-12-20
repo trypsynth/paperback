@@ -113,6 +113,7 @@ fn activate_link_returns_not_found_when_reference_missing() {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	let result = session.activate_link(7.into());
 	assert!(!result.found);

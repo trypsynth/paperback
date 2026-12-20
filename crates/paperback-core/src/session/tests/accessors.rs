@@ -109,6 +109,7 @@ fn get_formatting_markers_returns_only_bold_italic_underline_markers() {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	let markers = session.get_formatting_markers();
 	assert_eq!(markers.len(), 3);
@@ -156,6 +157,7 @@ fn heading_tree_builds_parent_links_and_closest_index() {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	let tree = session.heading_tree(3.into());
 	assert_eq!(tree.items.len(), 3);
@@ -179,6 +181,7 @@ fn get_current_section_path_returns_none_when_reference_empty() {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	assert!(session.get_current_section_path(0.into()).is_none());
 }
@@ -202,6 +205,7 @@ fn table_session() -> DocumentSession {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 
@@ -240,6 +244,7 @@ fn get_table_at_position_handles_multibyte_extent() {
 		parser_flags: ParserFlags::NONE,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	assert_eq!(session.get_table_at_position(2.into()).as_deref(), Some("<table/>"));
 	assert!(session.get_table_at_position(3.into()).is_none());
