@@ -8,6 +8,7 @@ use paperback_core::tls;
 patois::embed_domain!();
 patois::embed_wx_translations!();
 
+mod audio_file;
 mod audio_player;
 mod config_ext;
 mod ipc;
