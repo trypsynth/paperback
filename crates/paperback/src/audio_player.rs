@@ -336,14 +336,14 @@ impl AudioPlayer {
 		let path = match resolve_source_path(&location, &self.cache_dir) {
 			Ok(path) => path,
 			Err(err) => {
-				tracing::warn!(source_index, ?location, error = %err, "failed to prepare audio source");
+				tracing::warn!(source_index, ?location, error = %format!("{err:#}"), "failed to prepare audio source");
 				return false;
 			}
 		};
 		let mut decoder = match open_decoder(&path) {
 			Ok(decoder) => decoder,
 			Err(err) => {
-				tracing::warn!(source_index, path = %path.display(), error = %err, "failed to decode audio source");
+				tracing::warn!(source_index, path = %path.display(), error = %format!("{err:#}"), "failed to decode audio source");
 				return false;
 			}
 		};
