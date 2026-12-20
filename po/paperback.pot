@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 19:04-0700\n"
+"POT-Creation-Date: 2026-12-19 20:12-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -4844,16 +4844,6 @@ msgstr ""
 msgid "More options"
 msgstr ""
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to TTS Mode"
-msgstr ""
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to Text Mode"
-msgstr ""
-
 #: kt
 #: swift
 msgid "Recent Documents"
@@ -5282,6 +5272,7 @@ msgid "Next {}"
 msgstr ""
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
+#: kt
 #: swift
 msgid "Press play to start listening."
 msgstr ""
@@ -5481,11 +5472,6 @@ msgstr ""
 #. TRANSLATORS: Shown on the main screen before the app has finished loading any document state
 #: kt
 msgid "No document open. Please open a book."
-msgstr ""
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-msgid "No Documents"
 msgstr ""
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
@@ -5762,7 +5748,7 @@ msgstr ""
 msgid "File Manager"
 msgstr ""
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift
 #: kt
 msgid "{}% through"
@@ -5851,6 +5837,7 @@ msgid "No matches."
 msgstr ""
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
+#: kt
 #: swift
 msgid "System"
 msgstr ""
@@ -6302,16 +6289,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr ""
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: kt
 #: swift
 msgid "Navigate"
 msgstr ""
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: kt
 #: swift
 msgid "This Book"
 msgstr ""
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
+#: kt
 #: swift
 msgid "Read or listen to any book"
 msgstr ""
@@ -6322,16 +6312,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr ""
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: kt
 #: swift
 msgid "Open a Book"
 msgstr ""
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: kt
 #: swift
 msgid "Try a Sample Book"
 msgstr ""
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: kt
 #: swift
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr ""
@@ -6342,26 +6335,36 @@ msgid "Reading mode"
 msgstr ""
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: kt
 #: swift
 msgid "Listen"
 msgstr ""
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: kt
 #: swift
 msgid "Read"
 msgstr ""
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: kt
 #: swift
 msgid "Serif"
 msgstr ""
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: kt
 #: swift
 msgid "Paper Page"
 msgstr ""
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: kt
 #: swift
 msgid "Book progress"
+msgstr ""
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
 msgstr ""
