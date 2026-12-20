@@ -9,7 +9,7 @@ use super::{
 	toc::TocItem,
 };
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct DocumentHandle {
 	doc: Document,
 }
@@ -24,6 +24,11 @@ impl DocumentHandle {
 	#[must_use]
 	pub const fn document(&self) -> &Document {
 		&self.doc
+	}
+
+	#[must_use]
+	pub fn into_document(self) -> Document {
+		self.doc
 	}
 
 	pub fn replace_range(&mut self, range: Range<DocPos>, replacement: &str) -> i64 {

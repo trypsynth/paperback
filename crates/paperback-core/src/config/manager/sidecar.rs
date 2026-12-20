@@ -40,14 +40,19 @@ impl ConfigManager {
 		}
 		let Ok(content) = fs::read_to_string(import_path) else { return };
 		let Ok(sidecar) = toml::from_str::<SidecarData>(&content) else { return };
+		// A sidecar's positions are in the parsed text, as the config keeps them, so they go in as they are rather than through an open document's display map.
 		if let Some(pos) = sidecar.last_position {
-			self.set_document_position(doc_path, pos);
+			self.doc_mut(doc_path).last_position = pos;
+			self.dirty = true;
 		}
 		if let Some(format) = sidecar.format {
 			self.set_document_format(doc_path, &format);
 		}
 		if let Some(position) = sidecar.temporary_bookmark {
-			self.set_temporary_bookmark(doc_path, Some(position), sidecar.temporary_bookmark_audio_ms);
+			let doc = self.doc_mut(doc_path);
+			doc.temporary_bookmark = Some(position);
+			doc.temporary_bookmark_audio_ms = sidecar.temporary_bookmark_audio_ms;
+			self.dirty = true;
 		}
 		if !sidecar.speech.is_empty() {
 			self.set_document_speech(doc_path, &sidecar.speech);

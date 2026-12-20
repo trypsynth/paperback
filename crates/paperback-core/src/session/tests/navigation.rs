@@ -231,6 +231,7 @@ fn navigate_section_in_an_audio_only_book_announces_the_file_name() {
 		parser_flags: ParserFlags::SUPPORTS_SECTIONS,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	let second = session.navigate_section(0.into(), false, true);
 	assert!(second.found);

@@ -3,6 +3,7 @@
 use super::ConfigManager;
 use crate::{
 	config::settings::{Bookmark, StoredBookmark},
+	display::DisplayMap,
 	document::DocPos,
 };
 
@@ -11,6 +12,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
+		let (start, end) = (self.to_parsed(path, start), self.to_parsed(path, end));
 		let doc = self.doc_mut(path);
 		if doc.bookmarks.iter().any(|bm| is_text_bookmark_at(bm, start, end)) {
 			return;
@@ -21,12 +23,14 @@ impl ConfigManager {
 		self.dirty = true;
 	}
 
+	/// Matched in the shown text, where `start` and `end` came from, since a bookmark on a hidden picture is shown where the picture was and so can't be found by converting them back.
 	pub fn remove_bookmark(&mut self, path: &str, start: DocPos, end: DocPos) {
 		if !self.initialized {
 			return;
 		}
+		let map = self.display_map(path);
 		let doc = self.doc_mut(path);
-		if let Some(idx) = doc.bookmarks.iter().position(|bm| is_text_bookmark_at(bm, start, end)) {
+		if let Some(idx) = doc.bookmarks.iter().position(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
 			doc.bookmarks.remove(idx);
 		}
 
@@ -45,8 +49,9 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
+		let map = self.display_map(path);
 		let doc = self.doc_mut(path);
-		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_text_bookmark_at(bm, start, end)) {
+		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
 			bm.note = note.to_string();
 		}
 
@@ -61,7 +66,12 @@ impl ConfigManager {
 		doc.map(|d| {
 			d.bookmarks
 				.iter()
-				.map(|bm| Bookmark { start: bm.start, end: bm.end, note: bm.note.clone(), audio_ms: bm.audio_ms })
+				.map(|bm| Bookmark {
+					start: self.to_shown(path, bm.start),
+					end: self.to_shown(path, bm.end),
+					note: bm.note.clone(),
+					audio_ms: bm.audio_ms,
+				})
 				.collect()
 		})
 		.unwrap_or_default()
@@ -71,6 +81,7 @@ impl ConfigManager {
 		if !self.initialized {
 			return;
 		}
+		let position = self.to_parsed(path, position);
 		let doc = self.doc_mut(path);
 		if doc.bookmarks.iter().any(|bm| bm.audio_ms == Some(audio_ms)) {
 			return;
@@ -130,6 +141,10 @@ fn is_text_bookmark_at(bookmark: &StoredBookmark, start: DocPos, end: DocPos) ->
 	bookmark.audio_ms.is_none() && bookmark.start == start && bookmark.end == end
 }
 
+fn is_shown_bookmark_at(bookmark: &StoredBookmark, map: &DisplayMap, start: DocPos, end: DocPos) -> bool {
+	bookmark.audio_ms.is_none() && map.to_shown(bookmark.start) == start && map.to_shown(bookmark.end) == end
+}
+
 fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
 	bookmarks.sort_by_key(|bm| (bm.start, bm.audio_ms));
 }
@@ -142,6 +157,55 @@ mod tests {
 		let mut config = ConfigManager::new();
 		config.initialized = true;
 		config
+	}
+
+	/// "One.\n[Image: a cat]\nTwo.\n" shown with its picture hidden as "One.\nTwo.\n".
+	fn hidden_picture() -> DisplayMap {
+		use crate::{
+			display::{self, DisplaySettings},
+			document::{Document, DocumentBuffer, Marker, MarkerType},
+		};
+		let mut buffer = DocumentBuffer::with_content("One.\n[Image: a cat]\nTwo.\n".to_string());
+		buffer.add_marker(Marker::new(MarkerType::Image, 5.into()).with_length(14.into()));
+		let mut doc = Document::new();
+		doc.set_buffer(buffer);
+		display::build(&doc, DisplaySettings { hide_images: true }).unwrap().1
+	}
+
+	/// Amir's case on #1357: turning pictures off and on again must leave every bookmark on the words it was made on.
+	#[test]
+	fn a_bookmark_stays_on_its_words_whether_pictures_are_shown_or_not() {
+		let mut config = config();
+		config.add_bookmark("book", 20.into(), 24.into(), "two");
+		config.set_display_map("book", &hidden_picture());
+		let shown = &config.get_bookmarks("book")[0];
+		assert_eq!((shown.start, shown.end), (5.into(), 9.into()));
+		config.add_bookmark("book", 0.into(), 4.into(), "one");
+		config.set_display_map("book", &DisplayMap::default());
+		let starts: Vec<DocPos> = config.get_bookmarks("book").iter().map(|bm| bm.start).collect();
+		assert_eq!(starts, [DocPos::from(0), DocPos::from(20)]);
+	}
+
+	#[test]
+	fn a_bookmark_on_a_hidden_picture_can_still_be_removed() {
+		let mut config = config();
+		config.add_bookmark("book", 7.into(), 7.into(), "");
+		config.set_display_map("book", &hidden_picture());
+		let shown = config.get_bookmarks("book")[0].clone();
+		assert_eq!(shown.start, DocPos::from(5));
+		config.remove_bookmark("book", shown.start, shown.end);
+		assert!(config.get_bookmarks("book").is_empty());
+	}
+
+	#[test]
+	fn the_reading_position_and_history_are_kept_in_the_parsed_text() {
+		let mut config = config();
+		config.set_display_map("book", &hidden_picture());
+		config.set_document_position("book", 5.into());
+		config.set_navigation_history("book", &[7.into()], 0);
+		config.set_display_map("book", &DisplayMap::default());
+		assert_eq!(config.get_document_position("book"), DocPos::from(20));
+		assert_eq!(config.get_navigation_history("book").positions, [DocPos::from(22)]);
 	}
 
 	/// The reported case: every bookmark in a chapterless MP3 is at position 0, so the second removed the first.

@@ -226,7 +226,10 @@ pub(super) fn snap_end_to_paragraph_boundary(buffer: &DocumentBuffer, byte_idx: 
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::document::{Document, DocumentBuffer, DocumentHandle, Marker, MarkerType, ParseSettings, ParserFlags};
+	use crate::{
+		document::{Document, DocumentBuffer, DocumentHandle, Marker, MarkerType, ParseSettings, ParserFlags},
+		session::Display,
+	};
 
 	fn session_with(content: &str, markers: &[Marker]) -> DocumentSession {
 		let mut buffer = DocumentBuffer::with_content(content.to_string());
@@ -243,6 +246,7 @@ mod tests {
 			parser_flags: ParserFlags::empty(),
 			parse_settings: ParseSettings::default(),
 			password: String::new(),
+			display: Display::default(),
 		}
 	}
 

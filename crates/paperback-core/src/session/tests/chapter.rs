@@ -23,6 +23,7 @@ fn session_with(toc_items: Vec<TocItem>, audio: Option<AudioTimeline>, audio_onl
 		parser_flags: ParserFlags::empty(),
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 

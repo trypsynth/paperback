@@ -1,5 +1,6 @@
 pub mod audio;
 pub mod config;
+pub mod display;
 pub mod document;
 pub mod export;
 pub mod fetch;

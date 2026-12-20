@@ -1,9 +1,12 @@
+use std::mem;
+
 #[cfg(feature = "uniffi")]
 use crate::document::PageLayout;
 use crate::{
 	audio::AudioTimeline,
+	display::{self, DisplayMap, DisplaySettings},
 	document::{
-		self, DocLen, DocPos, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
+		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
 		ReplaceOutcome,
 	},
 	parser,
@@ -274,6 +277,22 @@ pub struct DocumentSession {
 	parse_settings: ParseSettings,
 	/// Kept so a second read of the file (the picture behind an image line) gets past the same lock.
 	password: String,
+	/// `handle` holds the text as shown; this keeps the parsed text behind it while a display setting makes them differ.
+	display: Display,
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct Display {
+	settings: DisplaySettings,
+	parsed: Option<Document>,
+	map: DisplayMap,
+}
+
+/// An edit's effect on the shown text, for the caret and anything else on screen, and on the parsed text, for saved positions.
+#[derive(Debug, Clone)]
+pub struct TextEdit {
+	pub shown: ReplaceOutcome,
+	pub parsed: ReplaceOutcome,
 }
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
@@ -403,7 +422,55 @@ impl DocumentSession {
 			parser_flags,
 			parse_settings: settings,
 			password: password.to_string(),
+			display: Display::default(),
 		})
+	}
+
+	/// Shows the parsed text again under `settings` without reading the file; Back's history moves with it. Positions held elsewhere go through [`Self::to_parsed`] before and [`Self::to_shown`] after.
+	pub fn set_display_settings(&mut self, settings: DisplaySettings) {
+		if settings == self.display.settings {
+			return;
+		}
+		let history: Vec<DocPos> = self.history.iter().map(|position| self.to_parsed(*position)).collect();
+		let parsed = match self.display.parsed.take() {
+			Some(parsed) => parsed,
+			None => mem::take(&mut self.handle).into_document(),
+		};
+		self.display.settings = settings;
+		self.show(parsed);
+		self.history = history.into_iter().map(|position| self.to_shown(position)).collect();
+	}
+
+	fn show(&mut self, parsed: Document) {
+		if let Some((shown, map)) = display::build(&parsed, self.display.settings) {
+			self.handle = DocumentHandle::new(shown);
+			self.display.parsed = Some(parsed);
+			self.display.map = map;
+		} else {
+			self.handle = DocumentHandle::new(parsed);
+			self.display.map = DisplayMap::default();
+		}
+	}
+
+	#[must_use]
+	pub const fn display_settings(&self) -> DisplaySettings {
+		self.display.settings
+	}
+
+	/// What saved positions convert through; [`crate::config::ConfigManager::set_display_map`] takes it.
+	#[must_use]
+	pub const fn display_map(&self) -> &DisplayMap {
+		&self.display.map
+	}
+
+	#[must_use]
+	pub fn to_parsed(&self, shown: DocPos) -> DocPos {
+		self.display.map.to_parsed(shown)
+	}
+
+	#[must_use]
+	pub fn to_shown(&self, parsed: DocPos) -> DocPos {
+		self.display.map.to_shown(parsed)
 	}
 
 	#[must_use]
@@ -416,20 +483,37 @@ impl DocumentSession {
 		self.handle.document().buffer.nearest_pos(raw)
 	}
 
-	/// Returns how many positions longer the document got, negative when shorter.
+	/// Returns how many positions longer the shown document got, negative when shorter.
 	pub fn replace_range(&mut self, start: DocPos, end: DocPos, text: &str) -> i64 {
 		let doc_end = self.handle.document().buffer.end();
 		self.replace_ranges(vec![Edit { start: start.min(doc_end), end: end.min(doc_end), text: text.to_string() }])
+			.shown
 			.total_delta
 	}
 
-	/// Back and Forward would otherwise land where the text used to be.
-	fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
-		let outcome = self.handle.replace_ranges(edits);
-		for position in &mut self.history {
-			*position = outcome.shift(*position);
-		}
-		outcome
+	/// `edits` are in the shown text. The parsed text behind it takes them too, with the shown text built from it again, so the two can't drift. Back and Forward would otherwise land where the text used to be.
+	fn replace_ranges(&mut self, edits: Vec<Edit>) -> TextEdit {
+		let Some(mut parsed) = self.display.parsed.take() else {
+			let outcome = self.handle.replace_ranges(edits);
+			for position in &mut self.history {
+				*position = outcome.shift(*position);
+			}
+			return TextEdit { shown: outcome.clone(), parsed: outcome };
+		};
+		let history: Vec<DocPos> = self.history.iter().map(|position| self.to_parsed(*position)).collect();
+		let parsed_edits: Vec<Edit> = edits
+			.iter()
+			.map(|edit| Edit {
+				start: self.display.map.to_parsed_start(edit.start),
+				end: self.display.map.to_parsed(edit.end),
+				text: edit.text.clone(),
+			})
+			.collect();
+		let shown = self.handle.replace_ranges(edits);
+		let outcome = parsed.replace_ranges(parsed_edits);
+		self.show(parsed);
+		self.history = history.into_iter().map(|position| self.to_shown(outcome.shift(position))).collect();
+		TextEdit { shown, parsed: outcome }
 	}
 
 	/// Pages are 1-based; [`Self::replace_image_only_pages`] consumes the markers, so a recognized page never comes back.
@@ -460,7 +544,7 @@ impl DocumentSession {
 			.map(|marker| marker.position)
 	}
 
-	pub fn replace_image_only_pages(&mut self, pages: &[(DocPos, String)]) -> ReplaceOutcome {
+	pub fn replace_image_only_pages(&mut self, pages: &[(DocPos, String)]) -> TextEdit {
 		let edits: Vec<Edit> = pages
 			.iter()
 			.filter(|(offset, _)| self.image_only_page_at(*offset).is_some())
@@ -485,7 +569,7 @@ impl DocumentSession {
 
 	/// Keyed by 1-based page, not offset, because each applied page moves every offset after it; spans are re-resolved from live markers.
 	/// Re-OCR of a text page drops the markers inside it, since markers pointing into replaced text would be worse than none.
-	pub fn replace_ocr_pages(&mut self, pages: &[(i32, String)]) -> ReplaceOutcome {
+	pub fn replace_ocr_pages(&mut self, pages: &[(i32, String)]) -> TextEdit {
 		let edits: Vec<Edit> = pages
 			.iter()
 			.filter_map(|(page, text)| {

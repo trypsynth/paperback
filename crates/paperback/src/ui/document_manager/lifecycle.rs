@@ -6,12 +6,14 @@ use std::{
 	time::Instant,
 };
 
-use paperback_core::{document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession};
+use paperback_core::{
+	display::DisplayMap, document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession,
+};
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
+	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS, display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path, title_or_filename,
 };
@@ -197,6 +199,9 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
+		session.set_display_settings(display_settings(&config));
+		// Before any position is read or saved, since the config keeps them in the parsed text and converts through this.
+		config.set_display_map(&path.to_string_lossy(), session.display_map());
 		let word_wrap = config.get_app_bool("word_wrap", true);
 		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
 		let text_ctrl =
@@ -403,6 +408,7 @@ impl DocumentManager {
 				config.set_document_opened(&path_str, false);
 			}
 			config.remove_opened_document(&path_str);
+			config.set_display_map(&path_str, &DisplayMap::default());
 			config.flush();
 		}
 		if let Some(tab) = self.tabs.get_mut(index)
