@@ -367,10 +367,15 @@ impl DocumentSession {
 		forced_extension: String,
 		render_tables_inline: bool,
 		page_layout: PageLayout,
+		display: DisplaySettings,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
 		let settings = ParseSettings { render_tables_inline, page_layout, ..ParseSettings::default() };
-		Self::new(&file_path, &password, &forced_extension, settings).map_err(DocumentError::ParseError)
+		let mut session =
+			Self::new(&file_path, &password, &forced_extension, settings).map_err(DocumentError::ParseError)?;
+		// A session can't be changed once the apps hold it, so a new display setting reads the book again, and a place carries over through `to_parsed` on the old session and `to_shown` on the new.
+		session.set_display_settings(display);
+		Ok(session)
 	}
 }
 
@@ -394,6 +399,17 @@ impl DocumentSession {
 	#[must_use]
 	pub fn content(&self) -> String {
 		self.handle.document().buffer.content.clone()
+	}
+
+	/// Where a position in the text as shown is in the text as parsed, which display settings never change.
+	#[must_use]
+	pub fn to_parsed(&self, shown: DocPos) -> DocPos {
+		self.display.map.to_parsed(shown)
+	}
+
+	#[must_use]
+	pub fn to_shown(&self, parsed: DocPos) -> DocPos {
+		self.display.map.to_shown(parsed)
 	}
 }
 
@@ -461,16 +477,6 @@ impl DocumentSession {
 	#[must_use]
 	pub const fn display_map(&self) -> &DisplayMap {
 		&self.display.map
-	}
-
-	#[must_use]
-	pub fn to_parsed(&self, shown: DocPos) -> DocPos {
-		self.display.map.to_parsed(shown)
-	}
-
-	#[must_use]
-	pub fn to_shown(&self, parsed: DocPos) -> DocPos {
-		self.display.map.to_shown(parsed)
 	}
 
 	#[must_use]

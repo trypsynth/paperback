@@ -1,10 +1,15 @@
-use std::{collections::HashSet, sync::Mutex};
+use std::{
+	collections::HashSet,
+	sync::{Arc, Mutex},
+};
 
 use crate::{
 	config::{Bookmark, ConfigManager, DocumentSpeech, NavigationUnit},
+	display::DisplayMap,
 	document::{DocPos, PageLayout},
 	parser::ParserRegistry,
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
+	session::DocumentSession,
 	speech::{RuleProblem, SpeechRule, Voice, apply_rules},
 	types::{BookmarkFfi, BookmarkStepFfi},
 };
@@ -102,6 +107,16 @@ impl ConfigManagerFfi {
 
 	pub fn associate_uri_with_local_file(&self, uri: String, local_path: String) {
 		self.inner.lock().unwrap().associate_uri_with_local_file(&uri, &local_path);
+	}
+
+	/// Before any position of the document's is read or saved, and again whenever a new session replaces its old one, since the config keeps positions in the parsed text.
+	pub fn set_display_map(&self, path: String, session: Arc<DocumentSession>) {
+		self.inner.lock().unwrap().set_display_map(&path, session.display_map());
+	}
+
+	/// When the document closes, so its positions are no longer converted for a session that's gone.
+	pub fn forget_display_map(&self, path: String) {
+		self.inner.lock().unwrap().set_display_map(&path, &DisplayMap::default());
 	}
 
 	pub fn set_document_position(&self, path: String, position: DocPos) {

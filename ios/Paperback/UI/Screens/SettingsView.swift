@@ -298,6 +298,10 @@ struct SettingsView: View {
 					Text(t("By columns, keeping every line apart")).tag(PageLayout.lines)
 				}
 				.menuPickerTraits()
+				// TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+				Toggle(
+					t("Hide images and figures"),
+					isOn: Binding(get: { viewModel.hideImages }, set: { viewModel.hideImages = $0 }))
 			}
 			TtsSettingsSection(
 				ttsManager: viewModel.reading.ttsManager,

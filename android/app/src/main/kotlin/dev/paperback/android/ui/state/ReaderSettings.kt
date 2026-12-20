@@ -52,6 +52,9 @@ class ReaderSettings(private val config: ConfigManagerFfi) {
 
 	val textMode = boolSetting("text_mode", false)
 
+	// The same key as desktop's Documents setting.
+	val hideImages = boolSetting("hide_images", false)
+
 	val pageLayout = Setting<PageLayout>(config.getPageLayout()) {
 		config.setPageLayout(it)
 		config.saveSoon()

@@ -186,6 +186,7 @@ fun SettingsScreen(
 	val paperPage by settings.paperPage.state.collectAsStateWithLifecycle()
 	val readingFont by settings.readingFont.state.collectAsStateWithLifecycle()
 	val pageLayout by settings.pageLayout.state.collectAsStateWithLifecycle()
+	val hideImages by settings.hideImages.state.collectAsStateWithLifecycle()
 	val currentSpeechRate by viewModel.ttsManager.currentSpeechRate.collectAsStateWithLifecycle()
 	val currentPitch by viewModel.ttsManager.currentPitch.collectAsStateWithLifecycle()
 	val paragraphPauseMs by viewModel.ttsManager.paragraphPauseMs.collectAsStateWithLifecycle()
@@ -332,6 +333,24 @@ fun SettingsScreen(
 					selectedIndex = PageLayout.entries.indexOf(pageLayout),
 					onSelect = { viewModel.setPageLayout(PageLayout.entries[it]) }
 				)
+				Row(
+					modifier = Modifier
+						.fillMaxWidth()
+						.toggleable(
+							value = hideImages,
+							onValueChange = { viewModel.setHideImages(it) },
+							role = Role.Switch
+						).padding(vertical = 8.dp),
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.SpaceBetween
+				) {
+					// TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+					Text(t("Hide images and figures"), modifier = Modifier.weight(1f))
+					Switch(
+						checked = hideImages,
+						onCheckedChange = null
+					)
+				}
 				// Per-app languages only exist from Android 13; before that the only language is the phone's.
 				if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
 					LanguageRow()
