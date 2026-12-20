@@ -531,7 +531,28 @@ class ReadingController(
 		return narration.seekToMs(targetMs)
 	}
 
+	/** The Listen screen's Book progress slider: a recording seeks by its time, anything else moves to that share of the text, and speech carries on from there. */
+	fun scrubToPercent(percent: Int) {
+		val target = percent.coerceIn(0, MAX_PERCENT)
+		if (seekAudioToPercent(target)) return
+		val tab = activeTab() ?: return
+		jumpToFoundPosition(tab.session.positionFromPercent(target), resume = ttsManager.isSpeaking.value)
+	}
+
+	/** A percent's place can round back to the percent it came from, so a TalkBack swipe goes on a little further until the book has moved. */
+	fun stepPercent(delta: Int) {
+		val start = progressPercent() ?: return
+		for (distance in 1..MAX_STEP_TRIES) {
+			val target = start + delta * distance
+			if (target !in 0..MAX_PERCENT) return
+			scrubToPercent(target)
+			if (progressPercent() != start) return
+		}
+	}
+
 	private companion object {
+		const val MAX_PERCENT = 100
+		const val MAX_STEP_TRIES = 3
 		val WHITESPACE_REGEX = "\\s+".toRegex()
 	}
 }
