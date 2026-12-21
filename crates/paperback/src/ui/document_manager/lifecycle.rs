@@ -296,6 +296,7 @@ impl DocumentManager {
 		if let Some(start) = session.start_position() {
 			config.seed_document_position(&path_str, start);
 		}
+		config.seed_document_notes(&path_str, session.document_notes());
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
 		let look = ParagraphLook {

@@ -35,6 +35,8 @@ pub struct Document {
 	pub audio_only: bool,
 	/// Where the file says reading left off, as QRead's books keep it; used only until Paperback has a position of its own for the document.
 	pub start_position: Option<DocPos>,
+	/// Notes the reader made in the program the file comes from, as Kurzweil 1000's books keep them, each on the place it was made; taken into Paperback's own notes the first time the document is opened.
+	pub notes: Vec<(DocPos, String)>,
 }
 
 impl Document {
@@ -52,6 +54,7 @@ impl Document {
 			audio: None,
 			audio_only: false,
 			start_position: None,
+			notes: Vec::new(),
 		}
 	}
 
@@ -67,7 +70,7 @@ impl Document {
 		self
 	}
 
-	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position as well as the markers, which are sorted again afterwards.
+	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position and notes as well as the markers, which are sorted again afterwards.
 	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
 		let outcome = self.buffer.replace_ranges(edits);
 		if outcome.is_empty() {
@@ -80,6 +83,9 @@ impl Document {
 			audio.shift_positions(|position| outcome.shift(position));
 		}
 		self.start_position = self.start_position.map(|position| outcome.shift(position));
+		for (position, _) in &mut self.notes {
+			*position = outcome.shift(*position);
+		}
 		// Left behind, every entry after a recognized page pointed into the text before it.
 		let mut toc: Vec<&mut TocItem> = self.toc_items.iter_mut().collect();
 		while let Some(item) = toc.pop() {

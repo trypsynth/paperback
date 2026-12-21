@@ -1,6 +1,6 @@
 use super::ConfigManager;
 use crate::{
-	config::settings::{DocumentSpeech, NavigationHistory, NavigationUnit},
+	config::settings::{DocumentSpeech, NavigationHistory, NavigationUnit, StoredBookmark},
 	document::{DocPos, PageLayout, ReplaceOutcome},
 	parser::braille,
 };
@@ -80,6 +80,41 @@ impl ConfigManager {
 		if entry.last_position == DocPos::ZERO {
 			entry.last_position = position;
 		}
+
+		self.dirty = true;
+	}
+
+	/// The file's own notes, as bookmarks with notes, taken the first time only, so one the reader deletes isn't brought back. They are positions in the text as parsed, as the document gives them, which is how bookmarks are kept.
+	pub fn seed_document_notes(&mut self, path: &str, notes: &[(DocPos, String)]) {
+		if !self.initialized || notes.is_empty() {
+			return;
+		}
+		let entry = self.doc_mut(path);
+		if entry.notes_used {
+			return;
+		}
+		entry.notes_used = true;
+		for (position, note) in notes {
+			if let Some(bookmark) = entry
+				.bookmarks
+				.iter_mut()
+				.find(|bm| bm.audio_ms.is_none() && bm.start == *position && bm.end == *position)
+			{
+				// The reader's own note there stays first.
+				if !bookmark.note.contains(note.as_str()) {
+					bookmark.note =
+						if bookmark.note.is_empty() { note.clone() } else { format!("{}\n{note}", bookmark.note) };
+				}
+				continue;
+			}
+			entry.bookmarks.push(StoredBookmark {
+				start: *position,
+				end: *position,
+				note: note.clone(),
+				audio_ms: None,
+			});
+		}
+		entry.bookmarks.sort_by_key(|bm| (bm.start, bm.audio_ms));
 
 		self.dirty = true;
 	}
@@ -294,6 +329,20 @@ mod tests {
 		config.set_document_position("read.qrd", 7.into());
 		config.seed_document_position("read.qrd", 40.into());
 		assert_eq!(config.get_document_position("read.qrd"), 7);
+	}
+
+	#[test]
+	fn a_documents_own_notes_become_notes_once_and_stay_deleted() {
+		let mut config = ConfigManager::in_memory();
+		config.add_bookmark("book.kes", 5.into(), 5.into(), "mine");
+		let notes = [(30.into(), "second".to_string()), (5.into(), "first".to_string())];
+		config.seed_document_notes("book.kes", &notes);
+		let kept: Vec<(DocPos, String)> =
+			config.get_bookmarks("book.kes").into_iter().map(|bm| (bm.start, bm.note)).collect();
+		assert_eq!(kept, [(5.into(), "mine\nfirst".to_string()), (30.into(), "second".to_string())]);
+		config.remove_bookmark("book.kes", 30.into(), 30.into());
+		config.seed_document_notes("book.kes", &notes);
+		assert_eq!(config.get_bookmarks("book.kes").len(), 1, "a deleted note stays deleted");
 	}
 
 	#[test]
