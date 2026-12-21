@@ -1,6 +1,7 @@
 // Signing for every target. These are the maintainer's values, which App Store builds use.
 //
-// Everyone else signs with their own team and bundle ID, from one file per Mac:
+// Everyone else signs with their own team and bundle ID, and gets a name that tells their build
+// apart from an App Store copy on the same device. These come from one file per Mac:
 // ~/.config/paperback-dev/ios-signing.xcconfig, which `cargo ios run --device` writes.
 // An include path can't start at the home folder, so `cargo ios` gives each checkout a
 // gitignored Local.xcconfig that includes that file by its full path.
@@ -11,5 +12,6 @@
 CODE_SIGN_STYLE = Automatic
 DEVELOPMENT_TEAM = 63Z3C555W6
 PAPERBACK_BUNDLE_ID = dev.paperback.ios
+PAPERBACK_DISPLAY_NAME = Paperback
 
 #include? "Local.xcconfig"
