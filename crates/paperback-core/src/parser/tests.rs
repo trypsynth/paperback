@@ -203,7 +203,7 @@ fn url_extension_reads_the_last_segment(#[case] url: &str, #[case] expected: Opt
 #[case("log", true)]
 #[case("m4b", true)]
 #[case(".M4B", true)]
-#[case("m4a", false)]
+#[case("m4a", true)]
 #[case("mp3", true)]
 #[case("", false)]
 #[case(".", false)]

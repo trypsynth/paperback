@@ -42,7 +42,7 @@ impl Parser for WordParser {
 			tracing::debug!(path = %context.file_path, "treating file as a batch zip of embedded docx documents");
 			return ooxml::parse_word_zip(context, render_tables_inline);
 		}
-		if extension == "doc" {
+		if extension == "doc" || extension == "dot" {
 			// A file that can't be read here fails properly in the OLE path below.
 			let mut head = Vec::with_capacity(64);
 			if let Ok(file) = File::open(&context.file_path) {

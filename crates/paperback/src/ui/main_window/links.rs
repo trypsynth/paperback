@@ -203,7 +203,7 @@ fn open_download(
 			None => return false,
 			Some(extracted) if extracted != copy.path() => {
 				return ensure_parser_ready_for_path(frame, &extracted, config)
-					&& dm.lock().unwrap().open_file(dm, &extracted);
+					&& dm.lock().unwrap().open_file_now(dm, &extracted);
 			}
 			Some(_) => {}
 		}

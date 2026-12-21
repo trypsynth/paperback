@@ -7,6 +7,7 @@ use lofty::{
 	id3::v2::{ChapterFrame, Frame},
 	mpeg::MpegFile,
 	prelude::*,
+	probe::Probe,
 };
 
 use crate::{
@@ -25,17 +26,33 @@ pub struct Mp3Parser;
 
 impl Parser for Mp3Parser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
-		let tagged_file = lofty::read_from_path(&context.file_path)
-			.with_context(|| format!("failed to read audio metadata from {}", context.file_path))?;
-		let duration_ms =
-			u64::try_from(tagged_file.properties().duration().as_millis()).context("audio duration is too large")?;
-		if duration_ms == 0 {
-			bail!("audio file has no positive duration");
-		}
-		let (title, author) = document_metadata(&tagged_file, &context.file_path);
-		let chapters = normalize_chapters(&read_id3v2_chapters(&context.file_path), duration_ms, &title);
-		Ok(build_document(&context.file_path, title, author, duration_ms, &chapters))
+		parse_audio_file(context, read_id3v2_chapters)
 	}
+}
+
+/// A lone audio file of another kind, such as FLAC or Ogg Vorbis, read as an MP3 is but without chapters, which those keep in tags nothing agrees on.
+pub struct AudioParser;
+
+impl Parser for AudioParser {
+	fn parse(&self, context: &ParserContext) -> Result<Document> {
+		parse_audio_file(context, |_| Vec::new())
+	}
+}
+
+fn parse_audio_file(context: &ParserContext, chapters: impl FnOnce(&str) -> Vec<RawChapter>) -> Result<Document> {
+	// By content, since `lofty` goes by the extension and doesn't know some, such as `.oga`.
+	let tagged_file = Probe::open(&context.file_path)
+		.and_then(|probe| probe.guess_file_type().map_err(Into::into))
+		.and_then(Probe::read)
+		.with_context(|| format!("failed to read audio metadata from {}", context.file_path))?;
+	let duration_ms =
+		u64::try_from(tagged_file.properties().duration().as_millis()).context("audio duration is too large")?;
+	if duration_ms == 0 {
+		bail!("audio file has no positive duration");
+	}
+	let (title, author) = document_metadata(&tagged_file, &context.file_path);
+	let chapters = normalize_chapters(&chapters(&context.file_path), duration_ms, &title);
+	Ok(build_document(&context.file_path, title, author, duration_ms, &chapters))
 }
 
 fn document_metadata(tagged_file: &TaggedFile, file_path: &str) -> (String, String) {

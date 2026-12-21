@@ -31,7 +31,7 @@ impl DocumentManager {
 	pub fn open_scan(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path) -> bool {
 		match self.find_tab_by_path(path) {
 			Some(_) => true,
-			None => self.open_file(self_rc, path),
+			None => self.open_file_now(self_rc, path),
 		}
 	}
 
