@@ -23,6 +23,8 @@ pub fn show_view_note_dialog(parent: &dyn WxWidget, note_text: &str) {
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
 	content_sizer.add(&note_ctrl, 1, SizerFlag::Expand | SizerFlag::All, padding);
 	add_single_button_footer(content_sizer, close_button);
+	#[cfg(target_os = "macos")]
+	super::hide_close_button(dialog, close_button);
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();
 	note_ctrl.set_focus();

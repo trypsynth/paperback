@@ -586,8 +586,8 @@ fn bind_elements_ok_action(
 }
 
 fn build_elements_buttons(dialog: Dialog) -> (Button, Button) {
-	// TRANSLATORS: Label for the confirmation button
-	super::build_ok_cancel_buttons(&dialog, &t("OK"))
+	// TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+	super::build_ok_cancel_buttons(&dialog, &t("Go"))
 }
 
 fn finalize_elements_layout(dialog: Dialog, content_sizer: BoxSizer, ok_button: Button, cancel_button: Button) {

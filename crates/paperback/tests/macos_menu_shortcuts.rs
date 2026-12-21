@@ -347,6 +347,40 @@ fn main() {
 		send_key(element_dialog, "\u{3}", 0, 76);
 		assert_eq!(activated_rows.get(), 4, "keypad Enter must confirm the list through the default OK button");
 		element_dialog.destroy();
+		// A buttonless dialog, like the Table of Contents: Return goes only where there is something to go to, and Escape cancels.
+		let toc_dialog = Dialog::builder(&other, "Buttonless dialog checks").build();
+		let toc_tree = DataViewTreeCtrl::builder(&toc_dialog).build();
+		toc_tree.append_item(&DataViewItem::default(), "Chapter", -1);
+		let can_go = Rc::new(Cell::new(false));
+		let gone = Rc::new(Cell::new(0));
+		let can_go_for_enter = Rc::clone(&can_go);
+		let gone_for_enter = Rc::clone(&gone);
+		dialog_activation::bind_enter(toc_dialog, move || {
+			if can_go_for_enter.get() {
+				gone_for_enter.set(gone_for_enter.get() + 1);
+			}
+			can_go_for_enter.get()
+		});
+		dialog_activation::bind_escape_closes(toc_dialog);
+		// The keys go in once the modal loop runs; `call_after` would need the counters to be `Send`.
+		let key_timer = Timer::new(&toc_dialog);
+		let can_go_for_keys = Rc::clone(&can_go);
+		key_timer.on_tick(move |_| {
+			toc_tree.set_focus();
+			send_key(toc_dialog, "\r", 0, 36);
+			can_go_for_keys.set(true);
+			send_key(toc_dialog, "\r", 0, 36);
+			send_key(toc_dialog, "\u{3}", 0, 76);
+			send_key(toc_dialog, "\u{1b}", 0, 53);
+			// Without this, a broken Escape would hang the test instead of failing it.
+			if toc_dialog.is_shown() {
+				toc_dialog.end_modal(ID_OK);
+			}
+		});
+		key_timer.start(10, true);
+		assert_eq!(toc_dialog.show_modal(), ID_CANCEL, "Escape must cancel a dialog with no Cancel button");
+		assert_eq!(gone.get(), 2, "Return and keypad Enter must go only once there is somewhere to go");
+		toc_dialog.destroy();
 		received.borrow_mut().clear();
 		other.raise();
 		other_text.set_focus();

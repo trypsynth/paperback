@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 07:59-0700\n"
+"POT-Creation-Date: 2026-12-22 00:45+0800\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1087,6 +1087,7 @@ msgid "Missing"
 msgstr ""
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr ""
@@ -1317,15 +1318,11 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Go"
 msgstr ""
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
@@ -1360,11 +1357,6 @@ msgstr ""
 
 #. TRANSLATORS: Label for the button that continues to the save dialog
 msgid "Export"
-msgstr ""
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Go"
 msgstr ""
 
 #. TRANSLATORS: Title of the Go to Line dialog
@@ -1436,6 +1428,10 @@ msgstr ""
 
 #. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
+msgstr ""
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+msgid "Save"
 msgstr ""
 
 #. TRANSLATORS: Title of the Open As dialog
@@ -1717,6 +1713,10 @@ msgstr ""
 
 #. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 msgid "Hide im&ages and figures"
+msgstr ""
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+msgid "Mark li&nks in the text"
 msgstr ""
 
 #. TRANSLATORS: Description text shown when the background color is set to the color of paper
@@ -2103,6 +2103,12 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr ""
+
 #. TRANSLATORS: Title of the dialog that sets up a scan
 #. TRANSLATORS: Title of error and information messages from scanning
 msgid "Scan Document"
@@ -2301,6 +2307,10 @@ msgstr ""
 
 #. TRANSLATORS: Label for the input field where users enter the number of minutes for the sleep timer.
 msgid "&Minutes:"
+msgstr ""
+
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+msgid "Start"
 msgstr ""
 
 #. TRANSLATORS: Title of the Table of Contents dialog
@@ -5169,12 +5179,6 @@ msgstr ""
 msgid "New Rule"
 msgstr ""
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt
-#: swift
-msgid "Save"
-msgstr ""
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 msgid "Apply To"
@@ -5396,11 +5400,6 @@ msgstr ""
 #. TRANSLATORS: Button to return from the custom-minutes entry view to the main sleep timer view
 #: kt
 msgid "Back"
-msgstr ""
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-msgid "Start"
 msgstr ""
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"

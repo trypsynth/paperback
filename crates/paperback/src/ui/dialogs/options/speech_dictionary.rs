@@ -35,7 +35,8 @@ pub(super) fn show_speech_dictionary(
 	buttons.add(&edit, 0, SizerFlag::Right, padding);
 	buttons.add(&remove, 0, SizerFlag::empty(), 0);
 	form.sizer().add_sizer(&buttons, 0, SizerFlag::Left | SizerFlag::Right | SizerFlag::Top, padding);
-	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("OK"));
+	// TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("Save"));
 	add_ok_cancel_footer(form.sizer(), ok, cancel);
 	let current = move || list.get_selection().map(|index| index as usize);
 	let show = {
@@ -244,7 +245,8 @@ fn edit_rule(parent: Dialog, rule: &SpeechRule, voices: &[Voice], adding: bool) 
 	// TRANSLATORS: Check box: a paragraph rule's pattern is a regular expression, whose groups the replacement can use as \1
 	let regex = form.check_box(&t("Regular e&xpression"));
 	regex.set_value(rule.match_type == MatchType::Regex);
-	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("OK"));
+	// TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("Save"));
 	add_ok_cancel_footer(form.sizer(), ok, cancel);
 	let match_scope = move || {
 		let words = scope.get_selection() != Some(1);
