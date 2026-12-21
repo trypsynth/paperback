@@ -88,14 +88,14 @@ fn find_with_a_single_match_has_nowhere_else_to_go() {
 #[test]
 fn reading_ahead_prepares_the_paragraphs_around_a_line_step() {
 	let session = session_with_content("One.\nTwo.\nThree.\nFour.");
-	let ahead = session.reading_ahead(5.into());
+	let ahead = session.reading_ahead(5.into(), String::new());
 	assert_eq!(
 		ahead,
 		ReadingAheadFfi { next: "Three.".to_string(), after_next: "Four.".to_string(), previous: "One.".to_string() }
 	);
-	assert_eq!(session.reading_ahead(0.into()).previous, "");
+	assert_eq!(session.reading_ahead(0.into(), String::new()).previous, "");
 	assert_eq!(
-		session.reading_ahead(17.into()),
+		session.reading_ahead(17.into(), String::new()),
 		ReadingAheadFfi { previous: "Three.".to_string(), ..ReadingAheadFfi::default() }
 	);
 }

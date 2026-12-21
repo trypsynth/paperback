@@ -42,7 +42,7 @@ pub use scan::{parse_scan, scan_parse_settings};
 mod tabs;
 mod window;
 
-use reload::{FileFingerprint, display_settings, parse_settings, read_fingerprint};
+use reload::{FileFingerprint, parse_settings, read_fingerprint};
 
 pub struct DocumentTab {
 	pub panel: Panel,

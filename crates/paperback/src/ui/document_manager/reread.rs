@@ -17,7 +17,7 @@ use super::{
 	background::{Parsed, parse_off_ui, when_free},
 	lifecycle::{build_document_load_error_message, prompt_for_password, show_error_dialog},
 	ocr::{joins_lines, restore_recognized},
-	reload::{FileFingerprint, display_settings, install_session, parse_settings, parse_with_text, read_fingerprint},
+	reload::{FileFingerprint, install_session, parse_settings, parse_with_text, read_fingerprint},
 };
 use crate::{
 	ui::{
@@ -158,7 +158,7 @@ impl DocumentManager {
 				config.get_document_password(&path),
 				config.get_document_format(&path),
 				parse_settings(&config, &path),
-				display_settings(&config),
+				config.display_settings(),
 			)
 		};
 		let id = self.next_job_id.get();
@@ -196,7 +196,7 @@ impl DocumentManager {
 		let path = self.tabs[index].file_path.to_string_lossy().into_owned();
 		let (settings, display, style) = {
 			let config = self.config.lock().unwrap();
-			(parse_settings(&config, &path), display_settings(&config), readability_style(&config))
+			(parse_settings(&config, &path), config.display_settings(), readability_style(&config))
 		};
 		if reading.outdated || settings != started.settings {
 			tracing::debug!(%path, "what was read is out of date; reading it again");

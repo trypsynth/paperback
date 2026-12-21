@@ -12,7 +12,7 @@ pub use dictionary::{MatchType, RuleProblem, RuleScope, SpeechRule, VoiceFilter,
 pub use engine::{
 	AudioChunk, SpeechEngine, SpeechRequest, Synthesis, Voice, WholeSynthesis, WordBoundary, utf16_to_char_offset,
 };
-pub(crate) use read_aloud::SpeechParagraph;
 pub use read_aloud::{AudioFeed, FeedSample, ReadAloud, ReadAloudProgress, ReadAloudSettings};
+pub(crate) use read_aloud::{SpeechParagraph, spoken_formulas};
 pub use text_map::TextMap;
 pub use voice::choose_voice;

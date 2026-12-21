@@ -298,6 +298,21 @@ struct SettingsView: View {
 					Text(t("By columns, keeping every line apart")).tag(PageLayout.lines)
 				}
 				.menuPickerTraits()
+				// TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+				Picker(
+					t("Show math as"),
+					selection: Binding(get: { viewModel.mathForm }, set: { viewModel.mathForm = $0 })
+				) {
+					// TRANSLATORS: Choice for "Show math as": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+					Text(t("AsciiMath")).tag(MathForm.asciiMath)
+					// TRANSLATORS: Choice for "Show math as": formulas are written out in words, such as "x squared plus one half"
+					Text(t("Plain words")).tag(MathForm.words)
+					// TRANSLATORS: Choice for "Show math as": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+					Text(t("Nemeth braille")).tag(MathForm.nemeth)
+					// TRANSLATORS: Choice for "Show math as": formulas are written in Unified English Braille, in Unicode braille
+					Text(t("Unified English Braille")).tag(MathForm.ueb)
+				}
+				.menuPickerTraits()
 				// TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 				Toggle(
 					t("Hide images and figures"),

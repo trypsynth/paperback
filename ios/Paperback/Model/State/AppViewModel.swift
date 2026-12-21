@@ -95,6 +95,14 @@ final class AppViewModel {
 		}
 	}
 
+	var mathForm: MathForm = .asciiMath {
+		didSet {
+			guard mathForm != oldValue else { return }
+			configManager.setMathForm(form: mathForm)
+			readAgain(tabs, sameText: true)
+		}
+	}
+
 	var recentDocuments: [RecentDocument] = []
 
 	/// Every file picker opens in the folder the last picked file came from, as the system open dialogs do on Windows and macOS. iOS on its own reopens the last folder browsed, which cancelling or locating a book elsewhere moves.
@@ -126,6 +134,7 @@ final class AppViewModel {
 		highContrastText = configManager.getAppBool(key: "high_contrast_text", defaultValue: false)
 		pageLayout = configManager.getPageLayout()
 		hideImages = configManager.getAppBool(key: "hide_images", defaultValue: false)
+		mathForm = configManager.getMathForm()
 
 		reading.context = self
 		reading.onRequestBookmarkNote = { [weak self] target in
@@ -221,7 +230,7 @@ final class AppViewModel {
 		do {
 			let session = try Self.openSession(
 				path: path, password: password ?? configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path), hideImages: hideImages)
+				pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings())
 			activeTabId = addTab(url: url, session: session, scopeStarted: scopeStarted)
 			if track {
 				configManager.addRecentDocument(path: path)
@@ -240,11 +249,11 @@ final class AppViewModel {
 	}
 
 	nonisolated private static func openSession(
-		path: String, password: String, pageLayout: PageLayout, hideImages: Bool
+		path: String, password: String, pageLayout: PageLayout, display: DisplaySettings
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			display: DisplaySettings(hideImages: hideImages, mathForm: .asciiMath, mathLanguage: ""))
+			display: display)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.
@@ -279,7 +288,7 @@ final class AppViewModel {
 			let path = tab.url.path(percentEncoded: false)
 			return ReadAgainRequest(
 				id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path), hideImages: hideImages)
+				pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings())
 		}
 		guard !requests.isEmpty else { return }
 		let previous = readAgainTask
@@ -289,12 +298,12 @@ final class AppViewModel {
 				requests.map { request in
 					try? Self.openSession(
 						path: request.path, password: request.password, pageLayout: request.pageLayout,
-						hideImages: request.hideImages)
+						display: request.display)
 				}
 			}.value
 			for (request, session) in zip(requests, sessions) {
 				guard let session, configManager.pageLayoutFor(path: request.path) == request.pageLayout,
-					hideImages == request.hideImages
+					configManager.displaySettings() == request.display
 				else {
 					continue
 				}
@@ -363,7 +372,8 @@ final class AppViewModel {
 			let password = configManager.getDocumentPassword(path: url.path(percentEncoded: false))
 			let pageLayout = configManager.pageLayoutFor(path: url.path(percentEncoded: false))
 			return RestoreRequest(
-				path: path, url: url, password: password, pageLayout: pageLayout, hideImages: hideImages,
+				path: path, url: url, password: password, pageLayout: pageLayout,
+				display: configManager.displaySettings(),
 				scopeStarted: url.startAccessingSecurityScopedResource())
 		}
 		restoreTask = Task {
@@ -372,7 +382,7 @@ final class AppViewModel {
 					Result {
 						try Self.openSession(
 							path: request.url.path(percentEncoded: false), password: request.password,
-							pageLayout: request.pageLayout, hideImages: request.hideImages)
+							pageLayout: request.pageLayout, display: request.display)
 					}
 				}
 			}.value
@@ -861,7 +871,7 @@ private struct RestoreRequest: Sendable {
 	let url: URL
 	let password: String
 	let pageLayout: PageLayout
-	let hideImages: Bool
+	let display: DisplaySettings
 	let scopeStarted: Bool
 }
 
@@ -870,7 +880,7 @@ private struct ReadAgainRequest: Sendable {
 	let path: String
 	let password: String
 	let pageLayout: PageLayout
-	let hideImages: Bool
+	let display: DisplaySettings
 }
 
 /// Kept on the same page and as far into it, since a page holds the same words whatever its layout, though not in the same order or lines.

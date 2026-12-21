@@ -4,7 +4,6 @@ use paperback_core::{
 	config::ConfigManager,
 	display::DisplaySettings,
 	document::{DocPos, PageLayout, ParseSettings},
-	math::MathForm,
 	parser::braille,
 	session::DocumentSession,
 };
@@ -56,7 +55,7 @@ impl DocumentManager {
 	pub fn apply_display_settings(&mut self) {
 		let (style, display) = {
 			let cfg = self.config.lock().unwrap();
-			(readability_style(&cfg), display_settings(&cfg))
+			(readability_style(&cfg), cfg.display_settings())
 		};
 		for tab in &mut self.tabs {
 			if *tab.session.display_settings() == display {
@@ -199,7 +198,7 @@ impl DocumentManager {
 			(
 				cfg.get_document_format(&path),
 				parse_settings(&cfg, &path),
-				display_settings(&cfg),
+				cfg.display_settings(),
 				readability_style(&cfg),
 			)
 		};
@@ -216,15 +215,6 @@ impl DocumentManager {
 			}
 			Err(error) => tracing::error!(path = %path.display(), %error, "failed to re-parse document"),
 		}
-	}
-}
-
-pub(super) fn display_settings(cfg: &ConfigManager) -> DisplaySettings {
-	let math_form = MathForm::from_key(&cfg.get_app_string("math_form", ""));
-	DisplaySettings {
-		hide_images: cfg.get_app_bool("hide_images", false),
-		math_form,
-		math_language: if math_form == MathForm::Words { patois::locale() } else { String::new() },
 	}
 }
 

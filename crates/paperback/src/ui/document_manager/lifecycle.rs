@@ -18,7 +18,6 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
 	background::{Parsed, Window, parse_off_ui, when_free},
-	display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path,
 	reread::Request,
@@ -274,7 +273,7 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
-		session.set_display_settings(display_settings(&config));
+		session.set_display_settings(config.display_settings());
 		// Before any position is read or saved, since the config keeps them in the parsed text, and moves them if that has changed since. A source view of a text file has the file's own entry, as they have the same content, but not its text.
 		if track {
 			config.follow_text(&path.to_string_lossy(), &session);

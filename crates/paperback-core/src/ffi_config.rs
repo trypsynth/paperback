@@ -5,8 +5,9 @@ use std::{
 
 use crate::{
 	config::{Bookmark, ConfigManager, DocumentSpeech, NavigationUnit},
-	display::DisplayMap,
+	display::{DisplayMap, DisplaySettings},
 	document::{DocPos, PageLayout},
+	math::MathForm,
 	parser::ParserRegistry,
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
 	session::DocumentSession,
@@ -201,6 +202,19 @@ impl ConfigManagerFfi {
 	/// Only PDF and XPS documents have a page layout to choose, so the choice is offered for nothing else.
 	pub fn page_layout_applies_to(&self, path: String) -> bool {
 		PageLayout::applies_to(&path)
+	}
+
+	pub fn get_math_form(&self) -> MathForm {
+		self.inner.lock().unwrap().get_math_form()
+	}
+
+	pub fn set_math_form(&self, form: MathForm) {
+		self.inner.lock().unwrap().set_math_form(form);
+	}
+
+	/// What to open every document with.
+	pub fn display_settings(&self) -> DisplaySettings {
+		self.inner.lock().unwrap().display_settings()
 	}
 
 	pub fn get_speech_rules(&self) -> Vec<SpeechRule> {

@@ -422,19 +422,18 @@ fn synthesize_jobs(engine: &dyn SpeechEngine, jobs: &Receiver<Job>, shared: &Sha
 	}
 }
 
-/// `paragraph`'s text with its formulas in words, whatever they are shown as, since a voice says symbols poorly and braille not at all. In a language `MathCAT` has no words in they are `AsciiMath`.
-fn with_spoken_formulas(paragraph: &SpeechParagraph, voice: Option<&Voice>) -> (String, TextMap) {
+/// `text` with `formulas`, the bytes each takes up and its `MathML`, in words, whatever they are shown as, since a voice says symbols poorly and braille not at all. In a language `MathCAT` has no words in they are `AsciiMath`. An empty language is the app's.
+pub(crate) fn spoken_formulas(text: &str, formulas: &[(Range<usize>, String)], language: &str) -> (String, TextMap) {
 	let mut map = TextMap::default();
-	if paragraph.formulas.is_empty() {
-		return (paragraph.text.clone(), map);
+	if formulas.is_empty() {
+		return (text.to_string(), map);
 	}
-	let language =
-		voice.map(|voice| voice.language.clone()).filter(|tag| !tag.is_empty()).unwrap_or_else(patois::locale);
-	let said = paragraph.formulas.iter().filter_map(|(range, mathml)| {
+	let language = if language.is_empty() { patois::locale() } else { language.to_string() };
+	let said = formulas.iter().filter_map(|(range, mathml)| {
 		Some((range.clone(), math::spoken(mathml, &language).or_else(|| math::ascii_math(mathml))?))
 	});
-	let text = replace(&paragraph.text, said, |words, out| out.push_str(words), &mut map);
-	(text.unwrap_or_else(|| paragraph.text.clone()), map)
+	let spoken = replace(text, said, |words, out| out.push_str(words), &mut map);
+	(spoken.unwrap_or_else(|| text.to_string()), map)
 }
 
 fn speak(
@@ -442,7 +441,8 @@ fn speak(
 	paragraph: &SpeechParagraph,
 	settings: &ReadAloudSettings,
 ) -> anyhow::Result<SpokenParagraph> {
-	let (text, formulas) = with_spoken_formulas(paragraph, settings.voice.as_ref());
+	let language = settings.voice.as_ref().map_or("", |voice| voice.language.as_str());
+	let (text, formulas) = spoken_formulas(&paragraph.text, &paragraph.formulas, language);
 	let (text, map) = apply_rules(&settings.rules, &text, settings.voice.as_ref());
 	let request = SpeechRequest {
 		text,

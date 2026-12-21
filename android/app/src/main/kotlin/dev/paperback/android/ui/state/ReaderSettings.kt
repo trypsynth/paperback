@@ -5,6 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import uniffi.paperback.ConfigManagerFfi
+import uniffi.paperback.MathForm
 import uniffi.paperback.PageLayout
 
 /** Persisted on every write because Android can kill the process without a callback; [sanitize] also applies to the stored value so a bad config file can't reach the UI. */
@@ -54,6 +55,11 @@ class ReaderSettings(private val config: ConfigManagerFfi) {
 
 	// The same key as desktop's Documents setting.
 	val hideImages = boolSetting("hide_images", false)
+
+	val mathForm = Setting<MathForm>(config.getMathForm()) {
+		config.setMathForm(it)
+		config.saveSoon()
+	}
 
 	val pageLayout = Setting<PageLayout>(config.getPageLayout()) {
 		config.setPageLayout(it)

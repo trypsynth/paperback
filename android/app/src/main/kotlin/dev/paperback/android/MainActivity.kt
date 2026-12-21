@@ -30,6 +30,7 @@ class MainActivity : ComponentActivity() {
 		Translations.load(this)
 		// The core's own strings, such as a page's "[Image only…]" line, in the app's language too.
 		setCoreLanguage(Translations.language)
+		vm.followLanguage()
 		enableEdgeToEdge()
 		setContent {
 			val view = LocalView.current

@@ -150,3 +150,29 @@ fn a_place_survives_math_being_shown_another_way(mut markdown: MarkdownSession) 
 	markdown.session.set_display_settings(DisplaySettings::default());
 	assert_eq!(after(&markdown.session), parsed);
 }
+
+#[rstest]
+#[case(MathForm::AsciiMath)]
+#[case(MathForm::Nemeth)]
+fn a_formula_is_spoken_in_words_whatever_it_is_shown_as(mut markdown: MarkdownSession, #[case] form: MathForm) {
+	markdown.session.set_display_settings(DisplaySettings { math_form: form, ..DisplaySettings::default() });
+	let session = &markdown.session;
+	let spoken = |step: ReadingStepFfi| session.spoken_text(step.position, step.text, "en-US".to_string());
+	let step = |unit, direction| session.reading_step(0.into(), unit, direction);
+	let by = |segment_type| StepUnitFfi::Segment { segment_type };
+	let paragraph = step(by(SegmentTypeFfi::Paragraph), SegmentDirectionFfi::Current);
+	assert!(!paragraph.text.contains("squared"), "{}", paragraph.text);
+	assert_eq!(spoken(paragraph), "Before x squared.");
+	assert_eq!(spoken(step(by(SegmentTypeFfi::Formula), SegmentDirectionFfi::Next)), "x squared");
+	// A match past the paragraph's start is read with the whole paragraph.
+	let find = StepUnitFfi::Find {
+		query: "fore".to_string(),
+		options: SearchOptionsFfi { forward: true, match_case: false, whole_word: false, regex: false },
+	};
+	let found = step(find, SegmentDirectionFfi::Current);
+	assert_eq!(found.position, 2);
+	assert_eq!(spoken(found), "Before x squared.");
+	let after = session.reading_step(0.into(), by(SegmentTypeFfi::Paragraph), SegmentDirectionFfi::Next);
+	assert_eq!(session.reading_ahead(after.position, "en".to_string()).previous, "Before x squared.");
+	assert_eq!(session.spoken_text(0.into(), "Not here.".to_string(), "en".to_string()), "Not here.");
+}

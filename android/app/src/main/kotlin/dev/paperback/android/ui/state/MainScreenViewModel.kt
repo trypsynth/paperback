@@ -10,6 +10,7 @@ import android.widget.Toast
 import androidx.core.net.toUri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import dev.paperback.android.Translations
 import dev.paperback.android.assetLocaleTags
 import dev.paperback.android.bestLocaleMatch
 import dev.paperback.android.saveNow
@@ -30,7 +31,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import uniffi.paperback.ConfigManagerFfi
-import uniffi.paperback.DisplaySettings
 import uniffi.paperback.DocumentSession
 import uniffi.paperback.ExportFormat
 import uniffi.paperback.HeadingTreeFfi
@@ -449,7 +449,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			val docKey = config.getDocKey(uriString)
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
 			val layout = config.pageLayoutFor(uriString)
-			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, displaySettings())
+			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, config.displaySettings())
 			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
@@ -546,16 +546,25 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		rereadTabs(currentTabs.filter { it.hasPageLayout && it.ownPageLayout == null })
 	}
 
-	private fun displaySettings() = DisplaySettings(
-		hideImages = settings.hideImages.state.value,
-		mathForm = MathForm.ASCII_MATH,
-		mathLanguage = "",
-	)
-
 	fun setHideImages(hide: Boolean) {
 		if (hide == settings.hideImages.state.value) return
 		settings.hideImages.set(hide)
 		rereadTabs(currentTabs.toList(), sameText = true)
+	}
+
+	fun setMathForm(form: MathForm) {
+		if (form == settings.mathForm.state.value) return
+		settings.mathForm.set(form)
+		rereadTabs(currentTabs.toList(), sameText = true)
+	}
+
+	private var language = Translations.language
+
+	/** The books outlive the activity Android restarts for a new language, and formulas shown in words follow the app's. */
+	fun followLanguage() {
+		if (language == Translations.language) return
+		language = Translations.language
+		if (settings.mathForm.state.value == MathForm.WORDS) rereadTabs(currentTabs.toList(), sameText = true)
 	}
 
 	fun setDocumentPageLayout(layout: PageLayout?) {
@@ -580,7 +589,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			for (tab in tabs) {
 				val uri = tab.documentUri
 				val layout = config.pageLayoutFor(uri)
-				val display = displaySettings()
+				val display = config.displaySettings()
 				val session = try {
 					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout, display)
 				} catch (_: Exception) {
@@ -589,7 +598,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 				withContext(Dispatchers.Main) {
 					val index = currentTabs.indexOfFirst { it.docKey == tab.docKey }
 					// Closed meanwhile, or changed again and so read by a later pass.
-					if (index == -1 || config.pageLayoutFor(uri) != layout || displaySettings() != display) {
+					if (index == -1 || config.pageLayoutFor(uri) != layout || config.displaySettings() != display) {
 						return@withContext
 					}
 					val current = currentTabs[index]

@@ -144,6 +144,12 @@ final class TtsManager: NSObject {
 		invalidatePrefetch()
 	}
 
+	/// The language what is spoken should be in: the chosen voice's, or that of the voice iOS picks when none is.
+	var voiceLanguage: String {
+		selectedVoiceIdentifier.flatMap { AVSpeechSynthesisVoice(identifier: $0)?.language }
+			?? AVSpeechSynthesisVoice.currentLanguageCode()
+	}
+
 	func preprocessText(_ text: String) -> String {
 		guard let config else { return text }
 		let language = selectedVoiceIdentifier.flatMap { AVSpeechSynthesisVoice(identifier: $0)?.language }

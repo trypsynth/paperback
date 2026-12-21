@@ -5,6 +5,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import uniffi.paperback.ConfigManagerFfi
+import uniffi.paperback.MathForm
 import uniffi.paperback.NoHandle
 import uniffi.paperback.PageLayout
 
@@ -16,6 +17,8 @@ private class FindPlaybackConfig : ConfigManagerFfi(NoHandle) {
 	override fun getAppInt(key: String, defaultValue: Int): Int = defaultValue
 
 	override fun getPageLayout(): PageLayout = PageLayout.AUTOMATIC
+
+	override fun getMathForm(): MathForm = MathForm.ASCII_MATH
 
 	override fun setAppBool(key: String, value: Boolean) {
 		booleans[key] = value

@@ -39,7 +39,7 @@ impl DocumentSettings {
 			markdown_dollar_math: config.get_app_bool("markdown_dollar_math", true),
 			braille_table: braille::chosen_table(&config.get_app_string("braille_table", braille::DEFAULT_TABLE)),
 			keep_braille: config.get_app_bool("keep_braille", false),
-			math_form: MathForm::from_key(&config.get_app_string("math_form", "")),
+			math_form: config.get_math_form(),
 			hide_images: config.get_app_bool("hide_images", false),
 			mark_links: config.get_app_bool("mark_links", true),
 		}
@@ -52,7 +52,7 @@ impl DocumentSettings {
 		config.set_app_bool("markdown_dollar_math", self.markdown_dollar_math);
 		config.set_app_string("braille_table", self.braille_table);
 		config.set_app_bool("keep_braille", self.keep_braille);
-		config.set_app_string("math_form", self.math_form.key());
+		config.set_math_form(self.math_form);
 		config.set_app_bool("hide_images", self.hide_images);
 		config.set_app_bool("mark_links", self.mark_links);
 	}

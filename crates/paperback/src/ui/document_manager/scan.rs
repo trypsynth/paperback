@@ -8,14 +8,14 @@ use paperback_core::{
 
 use super::{
 	DocumentManager,
-	reload::{display_settings, install_session, parse_settings, parse_with_text},
+	reload::{install_session, parse_settings, parse_with_text},
 };
 use crate::ui::readability::readability_style;
 
 /// The settings a scan is parsed and shown with, read on the UI thread. A scan's page layout is kept under its own path, as any document's is.
 #[must_use]
 pub fn scan_parse_settings(config: &ConfigManager, path: &Path) -> (ParseSettings, DisplaySettings) {
-	(parse_settings(config, &path.to_string_lossy()), display_settings(config))
+	(parse_settings(config, &path.to_string_lossy()), config.display_settings())
 }
 
 /// Safe on any thread: the scan's pages and the text stored with them.

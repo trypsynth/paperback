@@ -35,6 +35,7 @@ import dev.paperback.android.ui.components.pickerAnchorColors
 import dev.paperback.android.ui.components.requestFocusIfPlaced
 import dev.paperback.android.ui.state.MainScreenViewModel
 import dev.paperback.android.ui.state.ReaderSettings
+import uniffi.paperback.MathForm
 import uniffi.paperback.PageLayout
 import kotlin.math.roundToInt
 
@@ -187,6 +188,7 @@ fun SettingsScreen(
 	val readingFont by settings.readingFont.state.collectAsStateWithLifecycle()
 	val pageLayout by settings.pageLayout.state.collectAsStateWithLifecycle()
 	val hideImages by settings.hideImages.state.collectAsStateWithLifecycle()
+	val mathForm by settings.mathForm.state.collectAsStateWithLifecycle()
 	val currentSpeechRate by viewModel.ttsManager.currentSpeechRate.collectAsStateWithLifecycle()
 	val currentPitch by viewModel.ttsManager.currentPitch.collectAsStateWithLifecycle()
 	val paragraphPauseMs by viewModel.ttsManager.paragraphPauseMs.collectAsStateWithLifecycle()
@@ -332,6 +334,27 @@ fun SettingsScreen(
 					),
 					selectedIndex = PageLayout.entries.indexOf(pageLayout),
 					onSelect = { viewModel.setPageLayout(PageLayout.entries[it]) }
+				)
+				ChoiceSetting(
+					// TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+					label = t("Show math as"),
+					options = MathForm.entries.map {
+						when (it) {
+							// TRANSLATORS: Choice for "Show math as": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+							MathForm.ASCII_MATH -> t("AsciiMath")
+
+							// TRANSLATORS: Choice for "Show math as": formulas are written out in words, such as "x squared plus one half"
+							MathForm.WORDS -> t("Plain words")
+
+							// TRANSLATORS: Choice for "Show math as": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+							MathForm.NEMETH -> t("Nemeth braille")
+
+							// TRANSLATORS: Choice for "Show math as": formulas are written in Unified English Braille, in Unicode braille
+							MathForm.UEB -> t("Unified English Braille")
+						}
+					},
+					selectedIndex = MathForm.entries.indexOf(mathForm),
+					onSelect = { viewModel.setMathForm(MathForm.entries[it]) }
 				)
 				Row(
 					modifier = Modifier
