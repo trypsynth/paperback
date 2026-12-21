@@ -219,10 +219,13 @@ mod tests {
 /// These run only with `PAPERBACK_SANE_TEST=1` on Linux, with SANE installed and `SANE_CONFIG_DIR` pointing at a `dll.conf` that lists `test`, as the Linux CI job sets up. SANE's test scanner has a flatbed and a 10-sheet feeder.
 #[cfg(all(test, target_os = "linux"))]
 mod sane_test_backend {
-	use std::env;
+	use std::{env, sync::PoisonError};
 
 	use super::*;
 	use crate::scanning::scanner::{DynamicImage, scan_blocking};
+
+	/// Held by each test that scans, since pagescan refuses a scan while another one runs.
+	static SCANNING: Mutex<()> = Mutex::new(());
 
 	fn enabled() -> bool {
 		env::var_os("PAPERBACK_SANE_TEST").is_some()
@@ -247,6 +250,7 @@ mod sane_test_backend {
 		if !enabled() {
 			return;
 		}
+		let _turn = SCANNING.lock().unwrap_or_else(PoisonError::into_inner);
 		let scanner = SystemScanner::new();
 		let mut widths = Vec::new();
 		let summary =
@@ -268,6 +272,7 @@ mod sane_test_backend {
 		if !enabled() {
 			return;
 		}
+		let _turn = SCANNING.lock().unwrap_or_else(PoisonError::into_inner);
 		let scanner = SystemScanner::new();
 		scanner.prepare();
 		scanner.cancel();
