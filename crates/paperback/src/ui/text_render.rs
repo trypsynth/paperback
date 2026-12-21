@@ -1,4 +1,7 @@
-use std::time::Instant;
+use std::{
+	sync::atomic::{AtomicBool, Ordering},
+	time::Instant,
+};
 
 use paperback_core::{
 	document::{DocLen, DocPos},
@@ -147,8 +150,18 @@ fn rtf_base(text_ctrl: ReaderCtrl, look: ParagraphLook) -> Option<RtfBase> {
 	Some(RtfBase { face_name: font.get_face_name(), point_size: font.get_point_size(), look: look.rtf() })
 }
 
+/// Whether links in the text are marked, which is what makes a screen reader say "link" on them. Unmarked ones are still found, listed and followed.
+static MARK_LINKS: AtomicBool = AtomicBool::new(true);
+
+pub fn set_link_marking(on: bool) {
+	MARK_LINKS.store(on, Ordering::Relaxed);
+}
+
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 fn mark_links(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {
+	if !MARK_LINKS.load(Ordering::Relaxed) {
+		return;
+	}
 	let started = Instant::now();
 	apply_link_marks(text_ctrl, |offset: DocPos| window.to_local(slice.start + offset.from_start()), &slice.markers);
 	tracing::debug!(links_ms = started.elapsed().as_millis(), "marked links in the reading control");

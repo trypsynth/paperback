@@ -15,12 +15,13 @@ pub struct DocumentSettings {
 	pub braille_table: &'static str,
 	pub keep_braille: bool,
 	pub hide_images: bool,
+	pub mark_links: bool,
 }
 
 impl DocumentSettings {
-	/// Whether going from `self` to `other` needs open documents read again, rather than only shown again, as hiding images does.
+	/// Whether going from `self` to `other` needs open documents read again, rather than only shown again, as hiding images and marking links do.
 	pub fn reads_differently(&self, other: &Self) -> bool {
-		Self { hide_images: other.hide_images, ..self.clone() } != *other
+		Self { hide_images: other.hide_images, mark_links: other.mark_links, ..self.clone() } != *other
 	}
 
 	pub fn load(config: &ConfigManager) -> Self {
@@ -32,6 +33,7 @@ impl DocumentSettings {
 			braille_table: braille::chosen_table(&config.get_app_string("braille_table", braille::DEFAULT_TABLE)),
 			keep_braille: config.get_app_bool("keep_braille", false),
 			hide_images: config.get_app_bool("hide_images", false),
+			mark_links: config.get_app_bool("mark_links", true),
 		}
 	}
 
@@ -43,6 +45,7 @@ impl DocumentSettings {
 		config.set_app_string("braille_table", self.braille_table);
 		config.set_app_bool("keep_braille", self.keep_braille);
 		config.set_app_bool("hide_images", self.hide_images);
+		config.set_app_bool("mark_links", self.mark_links);
 	}
 }
 
@@ -65,6 +68,7 @@ pub(super) struct DocumentsTab {
 	braille_table: Choice,
 	keep_braille: CheckBox,
 	hide_images: CheckBox,
+	mark_links: CheckBox,
 }
 
 impl DocumentsTab {
@@ -110,6 +114,10 @@ impl DocumentsTab {
 			// TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 			.with_label(&t("Hide im&ages and figures"))
 			.build();
+		let mark_links = CheckBox::builder(&panel)
+			// TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+			.with_label(&t("Mark li&nks in the text"))
+			.build();
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&note, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&render_tables_inline, 0, SizerFlag::All, OPTION_PADDING);
@@ -120,6 +128,12 @@ impl DocumentsTab {
 		sizer.add_sizer(&labeled_row(braille_table_label, &braille_table, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&keep_braille, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&hide_images, 0, SizerFlag::All, OPTION_PADDING);
+		// Linux's reading control has no link marking.
+		if cfg!(any(target_os = "windows", target_os = "macos")) {
+			sizer.add(&mark_links, 0, SizerFlag::All, OPTION_PADDING);
+		} else {
+			mark_links.show(false);
+		}
 		panel.set_sizer(sizer, true);
 		render_tables_inline.set_value(settings.render_tables_inline);
 		let layout_index =
@@ -134,6 +148,7 @@ impl DocumentsTab {
 		braille_table.set_selection(u32::try_from(table_index).unwrap_or_default());
 		keep_braille.set_value(settings.keep_braille);
 		hide_images.set_value(settings.hide_images);
+		mark_links.set_value(settings.mark_links);
 		Self {
 			render_tables_inline,
 			page_layout,
@@ -142,6 +157,7 @@ impl DocumentsTab {
 			braille_table,
 			keep_braille,
 			hide_images,
+			mark_links,
 		}
 	}
 
@@ -162,6 +178,7 @@ impl DocumentsTab {
 				.map_or(braille::DEFAULT_TABLE, |table| table.file_name()),
 			keep_braille: self.keep_braille.is_checked(),
 			hide_images: self.hide_images.is_checked(),
+			mark_links: self.mark_links.is_checked(),
 		}
 	}
 }

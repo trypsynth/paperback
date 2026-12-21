@@ -36,7 +36,7 @@ use crate::{
 			build_font_from_readability, set_line_length,
 		},
 		reader_input, scan_session,
-		text_render::load_window_into_ctrl,
+		text_render::{load_window_into_ctrl, set_link_marking},
 	},
 	working_copy::WorkingCopy,
 };
@@ -277,6 +277,7 @@ impl DocumentManager {
 		config.set_display_map(&path.to_string_lossy(), session.display_map());
 		let word_wrap = config.get_app_bool("word_wrap", true);
 		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
+		set_link_marking(config.get_app_bool("mark_links", true));
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();

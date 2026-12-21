@@ -11,7 +11,7 @@ use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{
 	translation_manager::TranslationManager,
-	ui::{navigation::announce_for_command, readability},
+	ui::{navigation::announce_for_command, readability, text_render},
 };
 
 pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
@@ -156,8 +156,11 @@ fn apply_settings(
 	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
 	// headings, bold, and links lose their formatting.
 	// A new background is set by refilling too: a picture's hidden placeholder is drawn in the background's colour, and whether a line drawing is drawn light depends on it.
-	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed;
+	// Link marks are put on as the text is filled in, so turning them on or off refills it too.
+	let link_marks_changed = old.documents.mark_links != options.documents.mark_links;
+	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed || link_marks_changed;
 	readability::set_line_length(look.line_length, look.word_wrap);
+	text_render::set_link_marking(options.documents.mark_links);
 	if needs_rebuild {
 		let dm_for_wrap = Rc::clone(dm);
 		let mut dm_ref = dm.lock().unwrap();
