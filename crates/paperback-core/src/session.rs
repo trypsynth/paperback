@@ -492,6 +492,11 @@ impl DocumentSession {
 		&self.parsed().notes
 	}
 
+	#[must_use]
+	pub const fn parse_settings(&self) -> ParseSettings {
+		self.parse_settings
+	}
+
 	/// The document as read, before any display setting.
 	#[must_use]
 	pub fn parsed(&self) -> &Document {

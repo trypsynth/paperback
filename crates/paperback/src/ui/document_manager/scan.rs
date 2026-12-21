@@ -23,7 +23,7 @@ pub fn parse_scan(
 	path: &Path,
 	(settings, display): (ParseSettings, DisplaySettings),
 ) -> Result<DocumentSession, String> {
-	parse_with_text(path, settings, display)
+	parse_with_text(path, "", "", settings, display)
 }
 
 impl DocumentManager {
@@ -44,6 +44,9 @@ impl DocumentManager {
 		if !unchanged {
 			self.anchor_places(index);
 			install_session(&mut self.tabs[index], session, false, &style);
+			if let Some(reading) = self.tabs[index].reading.as_mut() {
+				reading.outdated = true;
+			}
 			self.follow_text(index);
 		}
 		true

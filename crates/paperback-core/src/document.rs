@@ -163,7 +163,7 @@ impl PageLayout {
 	}
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParseSettings {
 	pub render_tables_inline: bool,
 	pub page_layout: PageLayout,

@@ -76,12 +76,7 @@ pub fn open_links_then(
 	);
 }
 
-pub fn download_again(
-	frame: &Frame,
-	dm: &Rc<Mutex<DocumentManager>>,
-	link: String,
-	reloaded: impl FnOnce(&DocumentManager) + 'static,
-) {
+pub fn download_again(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, link: String, from_keyboard: bool) {
 	let (frame, dm) = (*frame, Rc::clone(dm));
 	run_with_progress(
 		&frame,
@@ -100,9 +95,7 @@ pub fn download_again(
 					let Some(index) = dm_ref.find_tab_by_path(Path::new(&link)) else {
 						return;
 					};
-					if dm_ref.reload_link(index, copy) {
-						reloaded(&dm_ref);
-					}
+					dm_ref.reload_link(index, copy, from_keyboard);
 				}
 				Outcome::Failed { .. } => {
 					show_error(&frame, links::report(slice::from_ref(&outcome)).join("\n"), &t("Reload"));

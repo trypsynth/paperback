@@ -4,16 +4,15 @@ use paperback_core::{
 	config::ConfigManager,
 	display::DisplaySettings,
 	document::{DocPos, PageLayout, ParseSettings},
-	parser::{PASSWORD_REQUIRED_ERROR_PREFIX, braille},
+	parser::braille,
 	session::DocumentSession,
 };
-use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
 	DocumentManager, DocumentTab,
-	lifecycle::{build_document_load_error_message, prompt_for_password, show_error_dialog},
 	ocr::{joins_lines, restore_recognized},
+	reread::{Request, Tell},
 };
 use crate::{
 	text_window::{TextWindow, should_use_whole_document, target_window_bounds},
@@ -46,31 +45,10 @@ impl DocumentManager {
 	/// Re-parses rather than transforming in place so every format's table rendering stays identical via the shared parse-time helper.
 	/// Each document is read with its own settings, since it can keep a page layout of its own.
 	pub fn apply_parse_settings(&mut self) {
-		let (style, display, parse_inputs) = {
-			let cfg = self.config.lock().unwrap();
-			let parse_inputs: Vec<(String, String, ParseSettings)> = self
-				.tabs
-				.iter()
-				.map(|tab| {
-					let path_str = tab.file_path.to_string_lossy();
-					(
-						cfg.get_document_password(&path_str),
-						cfg.get_document_format(&path_str),
-						parse_settings(&cfg, &path_str),
-					)
-				})
-				.collect();
-			(readability_style(&cfg), display_settings(&cfg), parse_inputs)
-		};
-		for index in 0..self.tabs.len() {
-			self.anchor_places(index);
+		for tab in &mut self.tabs {
+			tab.read_next = Some(tab.read_next.take().unwrap_or_else(Request::settings));
 		}
-		for (tab, (password, forced_extension, settings)) in self.tabs.iter_mut().zip(parse_inputs) {
-			let _ = reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style);
-		}
-		for index in 0..self.tabs.len() {
-			self.follow_text(index);
-		}
+		self.start_waiting_reads();
 	}
 
 	/// Shows every open document again under the display settings, without reading any of them again, keeping each caret on the text it was on.
@@ -113,7 +91,7 @@ impl DocumentManager {
 
 	/// The config keeps positions in each document's parsed text, so it has to know how each open one is shown; a stale map would save a position on the wrong words.
 	fn remember_display_maps(&self) {
-		// `try_lock` for the same reason as in `reparse`: a nested modal loop's opener may hold it, and the next reload or toggle brings the map up to date.
+		// `try_lock` for the same reason as in `reload_tab_if_changed`: a nested modal loop's opener may hold it, and the next reload or toggle brings the map up to date.
 		let Ok(mut cfg) = self.config.try_lock() else {
 			return;
 		};
@@ -134,22 +112,12 @@ impl DocumentManager {
 		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_paged_document()) else {
 			return;
 		};
-		let (inputs, display, style) = {
+		{
 			let mut cfg = self.config.lock().unwrap();
-			let before = cfg.page_layout_for(&path);
 			cfg.set_document_page_layout(&path, layout);
 			cfg.flush();
-			let inputs = (cfg.page_layout_for(&path) != before).then(|| {
-				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path))
-			});
-			(inputs, display_settings(&cfg), readability_style(&cfg))
-		};
-		if let Some((password, forced_extension, settings)) = inputs {
-			self.anchor_places(index);
-			let _ =
-				reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
-			self.follow_text(index);
 		}
+		self.read_again(index, Request::settings());
 	}
 
 	/// The open book's key in the config, when it is a braille book read with a table a reader can choose for it alone.
@@ -164,33 +132,24 @@ impl DocumentManager {
 		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_braille_document()) else {
 			return;
 		};
-		let (inputs, display, style) = {
+		{
 			let mut cfg = self.config.lock().unwrap();
 			if cfg.get_document_braille_table(&path) == table {
 				return;
 			}
 			cfg.set_document_braille_table(&path, table);
 			cfg.flush();
-			let inputs =
-				(cfg.get_document_password(&path), cfg.get_document_format(&path), parse_settings(&cfg, &path));
-			(inputs, display_settings(&cfg), readability_style(&cfg))
-		};
-		let (password, forced_extension, settings) = inputs;
-		self.anchor_places(index);
-		let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
-		self.follow_text(index);
+		}
+		self.read_again(index, Request::settings());
 	}
 
-	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy) -> bool {
-		let Some(tab) = self.tabs.get_mut(index) else {
-			return false;
-		};
-		let previous = (tab.working_copy.replace(copy), tab.disk_fingerprint);
-		if !self.reload_tab(index, true) {
-			let tab = &mut self.tabs[index];
-			(tab.working_copy, tab.disk_fingerprint) = previous;
-			return false;
-		}
+	/// Reads a link's document again from a new download. The old one stays if the new one can't be read.
+	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy, from_keyboard: bool) {
+		self.stop_ocr_at(index, true);
+		self.read_again(index, Request::download(copy, from_keyboard));
+	}
+
+	pub(super) fn record_download(&self, index: usize) {
 		let tab = &self.tabs[index];
 		if let (Some(copy), Some(size)) = (&tab.working_copy, tab.disk_fingerprint.map(FileFingerprint::len)) {
 			let link = tab.file_path.to_string_lossy();
@@ -203,109 +162,58 @@ impl DocumentManager {
 				config.flush();
 			}
 		}
-		true
 	}
 
-	pub fn reload_tab_if_changed(&mut self, index: usize) -> bool {
-		self.reload_tab(index, false)
-	}
-
-	/// `forced` (F5) skips the changed-file and auto-reload checks, since turning that setting off asks not to be reloaded unasked and F5 is asking.
-	pub fn reload_tab(&mut self, index: usize, forced: bool) -> bool {
-		let Some(tab) = self.tabs.get(index) else {
-			return false;
-		};
-		// A source view's title is applied once at open, so a re-parse would leave "Source: ..." over an ordinary reading.
-		if !tab.track {
-			return false;
-		}
-		self.reparse(index, forced)
-	}
-
-	/// For an untracked document Paperback writes itself, such as a Scribe conversion still arriving.
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
-	pub fn refresh_tab(&mut self, index: usize) -> bool {
-		index < self.tabs.len() && self.reparse(index, true)
-	}
-
-	fn reparse(&mut self, index: usize, forced: bool) -> bool {
-		let tab = &self.tabs[index];
-		let Some(current) = read_fingerprint(tab.local_path()) else {
-			return false;
-		};
-		if !forced && tab.disk_fingerprint == Some(current) {
-			return false;
-		}
-		let path_str = tab.file_path.to_string_lossy().to_string();
-		if forced {
-			// Or its pages would land in the new text; quietly, because its page count would describe the replaced text.
-			self.stop_ocr_at(index, true);
+	/// Reads the document again if its file has changed, unless the reader turned that off.
+	pub fn reload_tab_if_changed(&mut self, index: usize) {
+		let Some(tab) = self.tabs.get(index).filter(|tab| tab.track) else { return };
+		let current = read_fingerprint(tab.local_path());
+		if current.is_none() || tab.disk_fingerprint == current {
+			return;
 		}
 		// `try_lock` because a frame-activation caller may be inside a nested modal loop whose opener holds the lock.
-		let Ok(cfg) = self.config.try_lock() else {
-			return false;
-		};
-		if !forced && !cfg.get_app_bool("auto_reload_documents", true) {
-			return false;
+		if self.config.try_lock().is_ok_and(|cfg| cfg.get_app_bool("auto_reload_documents", true)) {
+			self.read_again(index, Request::file(Tell::Politely));
 		}
-		let password = cfg.get_document_password(&path_str);
-		let forced_extension = cfg.get_document_format(&path_str);
-		let settings = parse_settings(&cfg, &path_str);
-		let display = display_settings(&cfg);
-		let style = readability_style(&cfg);
-		drop(cfg);
-		self.anchor_places(index);
-		let tab = &mut self.tabs[index];
-		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style) {
-			Ok(()) => true,
-			Err(err) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) => {
-				// Recorded before the prompt so a re-entrant call during its modal loop sees the file as unchanged and skips a second prompt.
-				tab.disk_fingerprint = Some(current);
-				self.reprompt_password_and_reparse(index, &path_str, &forced_extension, settings, display, &style)
-			}
-			Err(_) => false,
-		};
-		if reloaded {
-			self.follow_text(index);
-			tracing::info!(path = %path_str, forced, "document reloaded");
-		} else {
-			self.tabs[index].disk_fingerprint = Some(current);
-		}
-		reloaded
 	}
 
-	fn reprompt_password_and_reparse(
-		&mut self,
-		index: usize,
-		path_str: &str,
-		forced_extension: &str,
-		settings: ParseSettings,
-		display: DisplaySettings,
-		style: &ReadabilityStyle,
-	) -> bool {
-		if let Ok(mut cfg) = self.config.try_lock() {
-			cfg.set_document_password(path_str, "");
+	/// Reads the document again because the reader asked, whether or not its file has changed.
+	pub fn reload_tab(&mut self, index: usize, from_keyboard: bool) {
+		// A source view's title is applied once at open, so a re-parse would leave "Source: ..." over an ordinary reading.
+		if self.tabs.get(index).is_none_or(|tab| !tab.track || read_fingerprint(tab.local_path()).is_none()) {
+			return;
 		}
-		// Dismissing keeps the old content without an error, since the reload wasn't the reader's doing.
-		let Some(password) = prompt_for_password(&self.notebook) else {
-			return false;
+		// Or its pages would land in the new text; quietly, because its page count would describe the replaced text.
+		self.stop_ocr_at(index, true);
+		self.read_again(index, Request::file(Tell::Asked { from_keyboard }));
+	}
+
+	/// For an untracked document Paperback writes itself, a Scribe conversion still arriving. Read before returning, as its writer goes on to say it can be read, and may write the next part at any time.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	pub fn refresh_tab(&mut self, index: usize) {
+		let Some(tab) = self.tabs.get_mut(index) else { return };
+		let (forced_extension, settings, display, style) = {
+			let Ok(cfg) = self.config.try_lock() else { return };
+			let path = tab.file_path.to_string_lossy();
+			(
+				cfg.get_document_format(&path),
+				parse_settings(&cfg, &path),
+				display_settings(&cfg),
+				readability_style(&cfg),
+			)
 		};
-		let tab = &mut self.tabs[index];
-		match reparse_tab_in_place(tab, &password, forced_extension, settings, display, style) {
-			Ok(()) => {
-				if !password.is_empty()
-					&& let Ok(mut cfg) = self.config.try_lock()
-				{
-					cfg.set_document_password(path_str, &password);
+		let path = tab.local_path().to_path_buf();
+		match parse_with_text(&path, "", &forced_extension, settings, display) {
+			Ok(session) => {
+				let unchanged =
+					session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
+				install_session(tab, session, unchanged, &style);
+				if let Some(reading) = tab.reading.as_mut() {
+					reading.outdated = true;
 				}
-				true
+				self.follow_text(index);
 			}
-			Err(err) => {
-				let message = build_document_load_error_message(&self.tabs[index].file_path, &err);
-				// TRANSLATORS: Generic error dialog title
-				show_error_dialog(&self.notebook, &message, &t("Error"));
-				false
-			}
+			Err(error) => tracing::error!(path = %path.display(), %error, "failed to re-parse document"),
 		}
 	}
 }
@@ -329,38 +237,15 @@ pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 	}
 }
 
-pub(super) fn reparse_tab_in_place(
-	tab: &mut DocumentTab,
+/// Reads a document and puts back the text OCR found in it. Safe on any thread; its result goes in a tab with [`install_session`].
+pub(super) fn parse_with_text(
+	path: &Path,
 	password: &str,
 	forced_extension: &str,
 	settings: ParseSettings,
 	display: DisplaySettings,
-	style: &ReadabilityStyle,
-) -> Result<(), String> {
-	let parse_path = tab.local_path().to_string_lossy().into_owned();
-	let mut new_session = match DocumentSession::new(&parse_path, password, forced_extension, settings) {
-		Ok(session) => session,
-		Err(err) => {
-			tracing::error!(path = %parse_path, error = %err, "failed to re-parse document");
-			return Err(err);
-		}
-	};
-	new_session.set_display_settings(display);
-	let unchanged = new_session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
-	let local_path = tab.local_path().to_path_buf();
-	restore_recognized(&mut new_session, &local_path, joins_lines(&local_path) && settings.page_layout.joins_lines());
-	install_session(tab, new_session, unchanged, style);
-	Ok(())
-}
-
-/// A scan that grows is parsed off the UI thread, with its text put back, then installed with [`install_session`].
-pub(super) fn parse_with_text(
-	path: &Path,
-	settings: ParseSettings,
-	display: DisplaySettings,
 ) -> Result<DocumentSession, String> {
-	let parse_path = path.to_string_lossy().into_owned();
-	let mut session = DocumentSession::new(&parse_path, "", "", settings)?;
+	let mut session = DocumentSession::new(&path.to_string_lossy(), password, forced_extension, settings)?;
 	session.set_display_settings(display);
 	restore_recognized(&mut session, path, joins_lines(path) && settings.page_layout.joins_lines());
 	Ok(session)

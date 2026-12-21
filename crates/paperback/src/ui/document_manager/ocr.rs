@@ -297,6 +297,9 @@ impl DocumentManager {
 		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let loaded_end = tab.window.end();
 		let outcome = tab.session.replace_ocr_pages(&pages);
+		if let Some(reading) = tab.reading.as_mut() {
+			reading.recognized = true;
+		}
 		if let Some(job) = tab.ocr_job.as_mut() {
 			job.recognized += pages.len();
 			if let Err(error) = save_pages(&job.saved_as, &read) {

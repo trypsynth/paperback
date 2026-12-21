@@ -20,7 +20,9 @@ use super::{
 	background::{Parsed, Window, parse_off_ui, when_free},
 	display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
-	parse_settings, read_fingerprint, reading_path, title_or_filename,
+	parse_settings, read_fingerprint, reading_path,
+	reread::Request,
+	title_or_filename,
 };
 use crate::{
 	audio_player,
@@ -345,6 +347,8 @@ impl DocumentManager {
 				window,
 				look: Cell::new(look),
 				ocr_job: None,
+				reading: None,
+				read_next: None,
 			},
 		);
 		if !password.is_empty() {
@@ -661,7 +665,13 @@ fn finish_open(dm: &Rc<Mutex<DocumentManager>>, mut request: OpenRequest, parsed
 			let mut manager = dm.lock().unwrap();
 			manager.opening.retain(|opening| *opening != request.path);
 			let OpenRequest { path, password, track, then, .. } = &request;
-			manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select)
+			let opened =
+				manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select);
+			// A setting changed while it was opening.
+			if let Some(index) = manager.find_tab_by_path(path) {
+				manager.read_again(index, Request::settings());
+			}
+			opened
 		}
 		Parsed::Ready(Err(err)) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) && !request.retried => {
 			let config = Rc::clone(&dm.lock().unwrap().config);

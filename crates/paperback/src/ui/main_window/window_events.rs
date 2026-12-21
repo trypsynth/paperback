@@ -1,10 +1,8 @@
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
-use std::{cell::Cell, rc::Rc, sync::Mutex};
+use std::{rc::Rc, sync::Mutex};
 
-use live_region::Priority;
 use paperback_core::config::ConfigManager;
-use patois::t;
 #[cfg(target_os = "macos")]
 use wxdragon::utils;
 use wxdragon::{prelude::*, timer::Timer};
@@ -39,22 +37,14 @@ pub(super) fn bind_document_events(
 			announce(live_region_label, display_title(tab));
 		}
 	});
-	let reload_guard = Rc::new(Cell::new(false));
 	let dm = Rc::clone(doc_manager);
-	let page_reload_guard = Rc::clone(&reload_guard);
 	notebook.on_page_changed(move |_event| {
 		let Ok(mut dm_ref) = dm.try_lock() else {
 			return;
 		};
-		let check_disk = !page_reload_guard.replace(true);
-		dm_ref.finish_page_change(check_disk);
-		if check_disk {
-			page_reload_guard.set(false);
-		}
+		dm_ref.finish_page_change(true);
 	});
 	let dm_for_activate = Rc::clone(doc_manager);
-	let activate_reload_guard = Rc::clone(&reload_guard);
-	let frame_for_activate = frame;
 	frame.on_activate(move |event| {
 		event.skip(true);
 		if let WindowEventData::Activate(activate) = &event {
@@ -75,19 +65,10 @@ pub(super) fn bind_document_events(
 		}
 		if let WindowEventData::Activate(activate) = &event
 			&& activate.is_active()
-			&& !activate_reload_guard.get()
 			&& let Ok(mut dm_ref) = dm_for_activate.try_lock()
 			&& let Some(index) = dm_ref.active_tab_index()
 		{
-			activate_reload_guard.set(true);
-			if dm_ref.reload_tab_if_changed(index) {
-				update_title_from_manager(&frame_for_activate, &dm_ref);
-				dm_ref.update_status_bar();
-				// Medium rather than the default high, for the same reason as the reload announcement on the page change path.
-				// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-				live_region::announce_with_priority(live_region_label, &t("Document reloaded."), Priority::Medium);
-			}
-			activate_reload_guard.set(false);
+			dm_ref.reload_tab_if_changed(index);
 		}
 	});
 	// Coming back from Win+D can restore the window in front with focus on nothing and no activation event to put it back, so screen readers hear only the title.

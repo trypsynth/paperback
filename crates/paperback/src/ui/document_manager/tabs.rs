@@ -1,5 +1,3 @@
-use live_region::Priority;
-use patois::t;
 #[cfg(target_os = "windows")]
 use windows::Win32::{Foundation::HWND, UI::Accessibility::NotifyWinEvent};
 use wxdragon::prelude::*;
@@ -97,13 +95,8 @@ impl DocumentManager {
 
 	/// Running twice for one switch, where the notebook delivers page-changed after the lock is released, is harmless.
 	pub fn finish_page_change(&mut self, check_disk: bool) {
-		if check_disk
-			&& let Some(index) = self.active_tab_index()
-			&& self.reload_tab_if_changed(index)
-		{
-			// Medium so an unrequested reload waits for the current utterance instead of cutting the reader off.
-			// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-			live_region::announce_with_priority(self.live_region_label, &t("Document reloaded."), Priority::Medium);
+		if check_disk && let Some(index) = self.active_tab_index() {
+			self.reload_tab_if_changed(index);
 		}
 		update_title_from_manager(&self.frame, self);
 		self.reset_sound_line();

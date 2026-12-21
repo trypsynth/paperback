@@ -35,6 +35,8 @@ mod ocr;
 mod position;
 mod read_aloud;
 mod reload;
+mod reread;
+pub use reread::TextHold;
 mod scan;
 pub use scan::{parse_scan, scan_parse_settings};
 mod tabs;
@@ -61,6 +63,9 @@ pub struct DocumentTab {
 	/// The spacing and alignment last applied, which `text_render` applies again to each part of a large book it loads.
 	pub look: Cell<ParagraphLook>,
 	ocr_job: Option<ocr::OcrJob>,
+	reading: Option<reread::Reading>,
+	/// Asked for, and waiting for its turn.
+	read_next: Option<reread::Request>,
 }
 
 pub fn title_or_filename(title: String, path: &Path) -> String {

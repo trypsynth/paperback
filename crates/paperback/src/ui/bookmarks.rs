@@ -10,7 +10,7 @@ use wxdragon::prelude::*;
 use super::{
 	bookmark_sounds::BookmarkSoundMode,
 	dialogs,
-	document_manager::{DocumentManager, DocumentTab},
+	document_manager::{DocumentManager, DocumentTab, TextHold},
 	navigation::{
 		HistoryUpdate, doc_caret, doc_selected_range, move_to_offset_and_record_history, persist_navigation_history,
 	},
@@ -160,6 +160,7 @@ pub fn handle_bookmark_dialog(
 	live_region_label: StaticText,
 	filter: BookmarkFilterType,
 ) {
+	let _hold = TextHold::new();
 	let Some((path, path_str, current_pos, snippets)) = doc_manager.lock().unwrap().active_tab().map(|tab| {
 		let path_str = tab.file_path.to_string_lossy().to_string();
 		let snippets = dialogs::text_snippets(&tab.session, &config.lock().unwrap().get_bookmarks(&path_str));
@@ -254,6 +255,7 @@ pub fn handle_bookmark_with_note(
 	live_region_label: StaticText,
 	from_keyboard: bool,
 ) {
+	let _hold = TextHold::new();
 	let Some((start, end, path_str, audio_ms)) = bookmark_target(doc_manager) else {
 		return;
 	};
