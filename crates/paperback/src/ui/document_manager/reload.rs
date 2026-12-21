@@ -4,6 +4,7 @@ use paperback_core::{
 	config::ConfigManager,
 	display::DisplaySettings,
 	document::{DocPos, PageLayout, ParseSettings},
+	math::MathForm,
 	parser::braille,
 	session::DocumentSession,
 };
@@ -58,12 +59,12 @@ impl DocumentManager {
 			(readability_style(&cfg), display_settings(&cfg))
 		};
 		for tab in &mut self.tabs {
-			if tab.session.display_settings() == display {
+			if *tab.session.display_settings() == display {
 				continue;
 			}
 			let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 			let caret = tab.session.to_parsed(caret.min(tab.session.handle().document().buffer.end()));
-			tab.session.set_display_settings(display);
+			tab.session.set_display_settings(display.clone());
 			show_at(tab, tab.session.to_shown(caret), &style);
 			// The mark was in the text as it was shown, which no longer is.
 			tab.selection_mark.set(None);
@@ -219,7 +220,12 @@ impl DocumentManager {
 }
 
 pub(super) fn display_settings(cfg: &ConfigManager) -> DisplaySettings {
-	DisplaySettings { hide_images: cfg.get_app_bool("hide_images", false) }
+	let math_form = MathForm::from_key(&cfg.get_app_string("math_form", ""));
+	DisplaySettings {
+		hide_images: cfg.get_app_bool("hide_images", false),
+		math_form,
+		math_language: if math_form == MathForm::Words { patois::locale() } else { String::new() },
+	}
 }
 
 /// `path` is the document's key in the config, which for a link is the link.

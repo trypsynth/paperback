@@ -1,16 +1,14 @@
 //! Documents are parsed on a worker thread, since a large one takes seconds or minutes and the window has to keep answering meanwhile (#885).
 
 use std::{
-	any::Any,
 	cell::{Cell, RefCell},
 	collections::HashMap,
-	panic::{self, AssertUnwindSafe},
 	sync::{Arc, Mutex, PoisonError},
 	thread,
 	time::Duration,
 };
 
-use paperback_core::session::DocumentSession;
+use paperback_core::{panics, session::DocumentSession};
 use wx_utils::progress::{Ended, run_without_estimate};
 use wxdragon::prelude::*;
 
@@ -77,8 +75,7 @@ pub(crate) fn parse_off_ui(
 	let worker_slot = Arc::clone(&slot);
 	let spawned = thread::Builder::new().name("paperback-parse".into()).spawn(move || {
 		// A parser that panics would otherwise leave the job, and any progress window, waiting for good.
-		let result =
-			panic::catch_unwind(AssertUnwindSafe(parse)).unwrap_or_else(|payload| Err(panic_message(&*payload)));
+		let result = panics::catch(parse).unwrap_or_else(Err);
 		*worker_slot.lock().unwrap_or_else(PoisonError::into_inner) = Some(result);
 		when_unlocked(move |_| finish(id));
 	});
@@ -91,14 +88,6 @@ pub(crate) fn parse_off_ui(
 	if let Some(window) = window {
 		once::after(&frame, WINDOW_DELAY_MS, move || show_window(frame, id, &window));
 	}
-}
-
-fn panic_message(payload: &(dyn Any + Send)) -> String {
-	payload
-		.downcast_ref::<&str>()
-		.map(ToString::to_string)
-		.or_else(|| payload.downcast_ref::<String>().cloned())
-		.unwrap_or_else(|| "the reader stopped unexpectedly".to_owned())
 }
 
 /// Once a progress window has come up, it delivers the result instead, after it has closed.

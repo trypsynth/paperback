@@ -35,6 +35,7 @@ import uniffi.paperback.DocumentSession
 import uniffi.paperback.ExportFormat
 import uniffi.paperback.HeadingTreeFfi
 import uniffi.paperback.LinkListFfi
+import uniffi.paperback.MathForm
 import uniffi.paperback.PageLayout
 import java.io.File
 import java.io.FileOutputStream
@@ -545,7 +546,11 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		rereadTabs(currentTabs.filter { it.hasPageLayout && it.ownPageLayout == null })
 	}
 
-	private fun displaySettings() = DisplaySettings(hideImages = settings.hideImages.state.value)
+	private fun displaySettings() = DisplaySettings(
+		hideImages = settings.hideImages.state.value,
+		mathForm = MathForm.ASCII_MATH,
+		mathLanguage = "",
+	)
 
 	fun setHideImages(hide: Boolean) {
 		if (hide == settings.hideImages.state.value) return

@@ -1,20 +1,15 @@
-//! `MathCAT`'s state is per thread, so it is initialized lazily, including on EPUB's rayon workers.
-use std::{
-	cell::OnceCell,
-	collections::HashMap,
-	sync::{LazyLock, Mutex},
-};
-
 use roxmltree::Node;
 use scraper::node::Element;
 
-use crate::util::{
-	html::{escape, escape_attr},
-	text::collapse_whitespace,
+use crate::{
+	math::{ascii_math, normalized_text},
+	util::{
+		html::{escape, escape_attr},
+		text::collapse_whitespace,
+	},
 };
 
 const MATHML_NAMESPACE: &str = "http://www.w3.org/1998/Math/MathML";
-const MAX_CACHE_BYTES: usize = 8 * 1024 * 1024;
 
 pub(super) fn is_xml_formula(node: Node<'_, '_>) -> bool {
 	node.is_element()
@@ -25,35 +20,6 @@ pub(super) fn is_xml_formula(node: Node<'_, '_>) -> bool {
 pub(super) fn is_dom_formula(element: &Element) -> bool {
 	// HTML parsing gives bare <math> the MathML namespace even without xmlns, and checking it excludes same-named elements in other contexts such as SVG.
 	element.name() == "math" && &*element.name.ns == MATHML_NAMESPACE
-}
-
-#[derive(Default)]
-struct FormulaCache {
-	entries: HashMap<String, Option<String>>,
-	bytes: usize,
-}
-
-// Share repeated expressions across sections without retaining an unbounded history of books.
-static CACHE: LazyLock<Mutex<FormulaCache>> = LazyLock::new(|| Mutex::new(FormulaCache::default()));
-
-thread_local! {
-	static MATHCAT_INIT: OnceCell<bool> = const { OnceCell::new() };
-}
-
-fn init() -> bool {
-	// TODO: make the output code configurable when math preferences are implemented.
-	// The rules live in the binary's embedded zip vfs, not on disk, but MathCAT still requires a rules dir.
-	let result = libmathcat::set_rules_dir("Rules")
-		// Otherwise MathCAT re-reads its preference files on every get_braille call, resetting BrailleCode to Nemeth and discarding the ASCIIMath set below.
-		.and_then(|()| libmathcat::set_preference("CheckRuleFiles", "None"))
-		.and_then(|()| libmathcat::set_preference("Language", "en"))
-		// ASCIIMath is a text notation, despite being exposed through MathCAT's braille API.
-		.and_then(|()| libmathcat::set_preference("BrailleCode", "ASCIIMath"));
-	if let Err(error) = result {
-		tracing::warn!(%error, "failed to initialize embedded MathCAT rules");
-		return false;
-	}
-	true
 }
 
 /// A formula inside a link, whose place in the text isn't known until the link's text is finished.
@@ -83,45 +49,7 @@ pub(super) fn formula_text(
 	alttext: Option<&str>,
 	text_content: impl FnOnce() -> String,
 ) -> Option<String> {
-	asciimath(mathml).or_else(|| alttext.and_then(normalized_text)).or_else(|| normalized_text(&text_content()))
-}
-
-fn normalized_text(text: &str) -> Option<String> {
-	let text = collapse_whitespace(text).trim().to_string();
-	(!text.is_empty()).then_some(text)
-}
-
-fn asciimath(mathml: &str) -> Option<String> {
-	if !MATHCAT_INIT.with(|cell| *cell.get_or_init(init)) {
-		return None;
-	}
-	// Whitespace isn't collapsed in the key because it can be significant inside mtext and attribute values.
-	if let Some(hit) = CACHE.lock().unwrap().entries.get(mathml) {
-		return hit.clone();
-	}
-	// Convert outside the lock so independent EPUB sections remain parallel.
-	let result = libmathcat::set_mathml(mathml).and_then(|_| libmathcat::get_braille(""));
-	let rendered = match result {
-		Ok(text) => normalized_text(&text),
-		Err(error) => {
-			tracing::debug!(%error, "MathCAT rejected an expression; using alternative text");
-			None
-		}
-	};
-	let bytes = mathml.len() + rendered.as_ref().map_or(0, String::len);
-	if bytes <= MAX_CACHE_BYTES {
-		let mut cache = CACHE.lock().unwrap();
-		if !cache.entries.contains_key(mathml) {
-			if cache.bytes + bytes > MAX_CACHE_BYTES {
-				// TODO: move to an LRU cache instead of wiping completely.
-				cache.entries.clear();
-				cache.bytes = 0;
-			}
-			cache.bytes += bytes;
-			cache.entries.insert(mathml.to_string(), rendered.clone());
-		}
-	}
-	rendered
+	ascii_math(mathml).or_else(|| alttext.and_then(normalized_text)).or_else(|| normalized_text(&text_content()))
 }
 
 /// Re-serializes MathML without namespace prefixes: MathCAT's prefix handling is incomplete, formula view needs them gone, and roxmltree has no serializer.

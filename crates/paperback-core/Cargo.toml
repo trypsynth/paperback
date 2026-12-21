@@ -60,7 +60,8 @@ momors-braille-format = "0.15.2"
 louis-rs = "0.4.3"
 lofty = "0.26.0"
 math-core = "0.9.1"
-mathcat = { version = "0.7.7", features = ["include-zip"] }
+# 0.7.9 isn't on crates.io yet; this is its release candidate, which no longer reloads the full symbol table for each symbol or panics doing so.
+mathcat = { git = "https://github.com/daisy/MathCAT", rev = "2f298a8c484698db6f290681c0e17c8ab4faa660", features = ["include-zip"] }
 memchr = "2.8.4"
 mp4ameta = "0.13.0"
 odf-crypto = { version = "0.1.2", features = ["crypto-ops"] }

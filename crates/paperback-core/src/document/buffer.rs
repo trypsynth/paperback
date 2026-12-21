@@ -168,9 +168,17 @@ impl DocumentBuffer {
 		// Every edit's span is looked up before any is applied, since the checkpoints describe the content as it was.
 		let spans: Vec<(usize, usize)> =
 			edits.iter().map(|edit| (self.byte_at(edit.start).get(), self.byte_at(edit.end).get())).collect();
-		for (edit, (start_byte, end_byte)) in edits.iter().zip(spans).rev() {
-			self.content.replace_range(start_byte..end_byte, &edit.text);
+		// In one pass, since replacing each in place moves all the text after it, which took seconds for a book's thousands of formulas.
+		let added: usize = edits.iter().map(|edit| edit.text.len()).sum();
+		let mut content = String::with_capacity(self.content.len() + added);
+		let mut copied_to = 0;
+		for (edit, (start_byte, end_byte)) in edits.iter().zip(spans) {
+			content.push_str(&self.content[copied_to..start_byte]);
+			content.push_str(&edit.text);
+			copied_to = end_byte;
 		}
+		content.push_str(&self.content[copied_to..]);
+		self.content = content;
 		self.rebuild_indexes();
 		let mut shifts = Vec::with_capacity(edits.len());
 		let mut running = 0i64;
@@ -369,17 +377,14 @@ fn shifted(position: DocPos, delta: i64) -> DocPos {
 
 /// A marker's end moves the way any position does, so one that an edit cuts into or out of, such as a table ending in a picture taken out, ends where its text now does.
 fn shift_marker(marker: &mut Marker, edits: &[Edit], outcome: &ReplaceOutcome) -> bool {
-	for edit in edits {
-		if edit.end <= marker.position {
-			continue;
-		}
+	// Edits are sorted, so nothing after the first one that ends past this marker can affect it.
+	if let Some(edit) = edits.get(edits.partition_point(|edit| edit.end <= marker.position)) {
 		if marker.position > edit.start {
 			return false;
 		}
 		if marker.position == edit.start && marker.mtype == MarkerType::ImageOnlyPage {
 			return false; // the placeholder this marker tags is what the edit consumes
 		}
-		break; // edits are sorted, so nothing later can affect this marker
 	}
 	let start = outcome.shift(marker.position);
 	if marker.length > DocLen::ZERO {

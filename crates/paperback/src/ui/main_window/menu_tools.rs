@@ -184,11 +184,8 @@ fn apply_settings(
 			dm_ref.apply_paragraph_spacing(look.paragraph_spacing);
 		}
 	}
-	// A re-read shows the documents with the new display settings too, so only a change to those alone takes the quicker path.
 	if old.documents.reads_differently(&options.documents) {
 		dm.lock().unwrap().apply_parse_settings();
-	} else if old.documents != options.documents {
-		dm.lock().unwrap().apply_display_settings();
 	}
 	let language_changed = current_language != options.general.language;
 	if language_changed || old.reading.compact_go_menu != options.reading.compact_go_menu {
@@ -197,6 +194,10 @@ fn apply_settings(
 		}
 		let dm_ref = dm.lock().unwrap();
 		update_title_from_manager(frame, &dm_ref);
+	}
+	// After the language, which formulas in words follow. Those being read again are included, as reading can fail or turn out not to be needed.
+	if language_changed || old.documents != options.documents {
+		dm.lock().unwrap().apply_display_settings();
 	}
 	let mut engine_changed = false;
 	if let (Some(was), Some(now)) = (&old.audio.speech, &options.audio.speech)

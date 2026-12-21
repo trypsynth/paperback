@@ -6,6 +6,7 @@ use rayon::prelude::*;
 use crate::{
 	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, PageLayout, ParserContext},
 	ocr::image_only_placeholder,
+	panics,
 	parser::{
 		Parser,
 		layout::{
@@ -254,26 +255,28 @@ fn read_pages(
 		let handles: Vec<_> = (0..threads)
 			.map(|thread| {
 				scope.spawn(move || {
-					let cache = document.page_cache();
-					let mut words = WordPages::default();
-					let mut pages = Vec::new();
-					for run in (thread..runs).step_by(threads) {
-						let start = run * RUN_LENGTH;
-						for index in start..(start + RUN_LENGTH).min(page_count) {
-							let mut evidence = PageEvidence::new(index, slice::from_ref(&words));
-							let content = read_page(
-								document.page_with(index, &cache),
-								index,
-								render_tables_inline,
-								layout,
-								&mut evidence,
-							);
-							let (own, judgements) = evidence.finish();
-							words.add(index, own);
-							pages.push((index, content, judgements));
+					panics::passed_on(|| {
+						let cache = document.page_cache();
+						let mut words = WordPages::default();
+						let mut pages = Vec::new();
+						for run in (thread..runs).step_by(threads) {
+							let start = run * RUN_LENGTH;
+							for index in start..(start + RUN_LENGTH).min(page_count) {
+								let mut evidence = PageEvidence::new(index, slice::from_ref(&words));
+								let content = read_page(
+									document.page_with(index, &cache),
+									index,
+									render_tables_inline,
+									layout,
+									&mut evidence,
+								);
+								let (own, judgements) = evidence.finish();
+								words.add(index, own);
+								pages.push((index, content, judgements));
+							}
 						}
-					}
-					(pages, words)
+						(pages, words)
+					})
 				})
 			})
 			.collect();
