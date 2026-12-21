@@ -36,6 +36,24 @@ pub fn apply_paragraph_formats(
 	});
 }
 
+/// Holds the space given, in points, above each paragraph from the first position to the second.
+#[expect(clippy::cast_possible_truncation, reason = "spacing in points fits an f32")]
+pub fn space_above(text_ctrl: ReaderCtrl, paragraphs: &[(CtrlPos, CtrlPos, f64)]) {
+	change_text_document(text_ctrl, |document| {
+		for &(start, end, points) in paragraphs {
+			let spaced = unsafe {
+				document
+					.Range(i32::try_from(start.get()).unwrap_or(i32::MAX), i32::try_from(end.get()).unwrap_or(i32::MAX))
+					.and_then(|range| range.GetPara())
+					.and_then(|para| para.SetSpaceBefore(points as f32))
+			};
+			if let Err(error) = spaced {
+				tracing::warn!(%error, "could not hold space above a heading");
+			}
+		}
+	});
+}
+
 /// Runs `change` on the control's text document with the control made writable.
 pub(super) fn change_text_document(text_ctrl: ReaderCtrl, change: impl FnOnce(&ITextDocument)) {
 	let Some(document) = text_document(text_ctrl.widget()) else {

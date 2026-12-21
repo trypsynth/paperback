@@ -231,6 +231,7 @@ fn navigate_section_in_an_audio_only_book_announces_the_file_name() {
 		parser_flags: ParserFlags::SUPPORTS_SECTIONS,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	};
 	let second = session.navigate_section(0.into(), false, true);
 	assert!(second.found);
@@ -252,7 +253,7 @@ fn navigate_bookmark_and_note_return_not_found_with_empty_config() {
 #[test]
 fn navigate_bookmark_reads_the_bookmarks_of_the_path_given() {
 	let session = sample_session(ParserFlags::NONE);
-	let config = ConfigManager::in_memory();
+	let mut config = ConfigManager::in_memory();
 	config.add_bookmark("https://example.org/book.epub", 6.into(), 6.into(), "");
 	config.add_bookmark("book.epub", 12.into(), 12.into(), "");
 	let first = session.navigate_bookmark(&config, "https://example.org/book.epub", 0.into(), false, true);
@@ -263,7 +264,7 @@ fn navigate_bookmark_reads_the_bookmarks_of_the_path_given() {
 #[test]
 fn bookmark_display_at_position_reads_the_bookmarks_of_the_path_given() {
 	let session = sample_session(ParserFlags::NONE);
-	let config = ConfigManager::in_memory();
+	let mut config = ConfigManager::in_memory();
 	config.add_bookmark("https://example.org/book.epub", 6.into(), 6.into(), "saved under the link");
 	config.add_bookmark("book.epub", 12.into(), 12.into(), "saved under the copy");
 	let display = session.bookmark_display_at_position(&config, "https://example.org/book.epub", 6.into());
@@ -286,7 +287,7 @@ fn bookmark_display_at_position_reads_snippet_in_positions() {
 	let content = "\u{1F600} intro\nfirst line\nsecond \u{1F600} line\nthird";
 	let session = session_with_content(content);
 	let pos = |needle: &str| DocLen::of(&content[..content.find(needle).unwrap()]).as_pos();
-	let config = ConfigManager::in_memory();
+	let mut config = ConfigManager::in_memory();
 	let range_start = pos("line\nsecond");
 	let range_end = pos("\nsecond");
 	config.add_bookmark("book.epub", range_start, range_end, "");
@@ -306,7 +307,7 @@ fn bookmark_rows_carry_their_text_and_start_nearest_the_reader() {
 	let session = session_with_content(content);
 	let pos = |needle: &str| DocLen::of(&content[..content.find(needle).unwrap()]).as_pos();
 	let config = ConfigManagerFfi::in_memory();
-	config.with(|c| {
+	config.with_mut(|c| {
 		c.add_bookmark("book.epub", pos("second"), pos("second"), "a note");
 		c.add_bookmark("book.epub", pos("line\nsecond"), pos("\nsecond"), "");
 	});

@@ -257,8 +257,12 @@ fn slide_list_with_text(document: &[u8]) -> Option<&[u8]> {
 }
 
 fn walk_ppt_records(data: &[u8], visit: &mut impl FnMut(u16, u16, &[u8])) {
-	let mut offset = 0usize;
-	while offset + PPT_RECORD_HEADER_SIZE <= data.len() {
+	// A stack of where each level is up to, not recursion: containers nest as deep as the file says, and a crafted one overflowed the thread's stack.
+	let mut levels = vec![(data, 0usize)];
+	while let Some((data, offset)) = levels.pop() {
+		if offset + PPT_RECORD_HEADER_SIZE > data.len() {
+			continue;
+		}
 		let header_flags = u16::from_le_bytes([data[offset], data[offset + 1]]);
 		let record_type = u16::from_le_bytes([data[offset + 2], data[offset + 3]]);
 		let record_len = usize::try_from(u32::from_le_bytes([
@@ -274,14 +278,10 @@ fn walk_ppt_records(data: &[u8], visit: &mut impl FnMut(u16, u16, &[u8])) {
 		let payload_end = payload_start + payload_len;
 		let payload = &data[payload_start..payload_end];
 		visit(record_type, header_flags, payload);
+		levels.push((data, payload_end));
 		if is_ppt_container_record(header_flags, record_type) && !payload.is_empty() {
-			walk_ppt_records(payload, visit);
+			levels.push((payload, 0));
 		}
-		let consumed = PPT_RECORD_HEADER_SIZE + payload_len;
-		if consumed == 0 {
-			break;
-		}
-		offset += consumed;
 	}
 }
 
@@ -573,5 +573,16 @@ mod tests {
 		bytes.extend_from_slice(&[0x00, 0x00, 0xA8, 0x0F, 0x05, 0x00, 0x00, 0x00]);
 		bytes.extend_from_slice(b"Hello");
 		assert_eq!(extract_legacy_text(&bytes), "Hello");
+	}
+
+	#[test]
+	fn extract_legacy_text_reads_through_containers_nested_past_the_stack() {
+		let mut bytes = Vec::new();
+		for _ in 0..200_000 {
+			bytes.extend_from_slice(&[0x0F, 0x00, 0xE8, 0x03, 0xFF, 0xFF, 0xFF, 0xFF]);
+		}
+		bytes.extend_from_slice(&[0x00, 0x00, 0xA8, 0x0F, 0x05, 0x00, 0x00, 0x00]);
+		bytes.extend_from_slice(b"Deep!");
+		assert_eq!(extract_legacy_text(&bytes), "Deep!");
 	}
 }

@@ -14,6 +14,7 @@ private val EXTRA_MIME_TYPES = mapOf(
 	"fodp" to setOf("application/vnd.oasis.opendocument.presentation"),
 	"fodt" to setOf("application/vnd.oasis.opendocument.text"),
 	"html" to setOf("text/html"),
+	"kes" to setOf("application/x-kurzweil-kes", "application/x-ole-storage"),
 	"md" to setOf("text/markdown"),
 	"mobi" to setOf("application/x-mobipocket-ebook"),
 	"odp" to setOf("application/vnd.oasis.opendocument.presentation"),

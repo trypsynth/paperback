@@ -37,32 +37,15 @@ pub fn open(ctx: &Ctx) {
 	// Windows hands back a multiple selection in no useful order, often the last file clicked first, so the tabs follow the folder instead.
 	let mut paths = dialog.get_paths();
 	paths.sort();
-	let mut opened_any = false;
 	for path in &paths {
 		let Some(path) = resolve_zip_path(ctx.frame, Path::new(path), ctx.config, false) else {
 			continue;
 		};
 		// One book that cannot be opened, or whose unknown type the reader declines to pick a reader for, does not stop the rest.
-		if ensure_parser_ready_for_path(ctx.frame, &path, ctx.config) && ctx.dm.lock().unwrap().open_file(ctx.dm, &path)
-		{
-			opened_any = true;
+		if ensure_parser_ready_for_path(ctx.frame, &path, ctx.config) {
+			ctx.dm.lock().unwrap().open_file(ctx.dm, &path);
 		}
 	}
-	if !opened_any {
-		return;
-	}
-	let Ok(dm_ref) = ctx.dm.try_lock() else {
-		return;
-	};
-	update_title_from_manager(ctx.frame, &dm_ref);
-	dm_ref.focus_document_text();
-	drop(dm_ref);
-	let menu_bar = menu::create_menu_bar(&ctx.config.lock().unwrap());
-	ctx.frame.set_menu_bar(menu_bar);
-	menu::update_menu_item_states(ctx.frame, true);
-	// A rebuilt menu bar has every item enabled; skipping this left Reopen Last Closed enabled and inert after a fresh-start open.
-	let has_reopen = ctx.dm.lock().unwrap().has_recently_closed();
-	menu::update_reopen_state(ctx.frame, has_reopen);
 }
 
 pub fn open_from_url(ctx: &Ctx) {
@@ -127,14 +110,8 @@ pub fn reopen_last_closed(ctx: &Ctx) {
 			// Put it back: the document was never reopened, so it is still the last closed one.
 			ctx.dm.lock().unwrap().push_recently_closed(path);
 			return;
-		} else if ctx.dm.lock().unwrap().open_file(ctx.dm, &path) {
-			let dm_ref = ctx.dm.lock().unwrap();
-			update_title_from_manager(ctx.frame, &dm_ref);
-			dm_ref.focus_document_text_announced();
-			drop(dm_ref);
-			let menu_bar = menu::create_menu_bar(&ctx.config.lock().unwrap());
-			ctx.frame.set_menu_bar(menu_bar);
-			menu::update_menu_item_states(ctx.frame, true);
+		} else {
+			ctx.dm.lock().unwrap().open_file(ctx.dm, &path);
 		}
 		let has_reopen = ctx.dm.lock().unwrap().has_recently_closed();
 		menu::update_reopen_state(ctx.frame, has_reopen);
@@ -176,7 +153,7 @@ fn announce_reloaded(frame: &Frame, dm: &DocumentManager, live_region_label: Sta
 
 pub fn clear_recent_documents(ctx: &Ctx) {
 	{
-		let cfg = ctx.config.lock().unwrap();
+		let mut cfg = ctx.config.lock().unwrap();
 		if !cfg.has_recent_documents() {
 			// TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 			announce_for_command(ctx.live_region_label, ctx.from_keyboard, t("No recent documents."));

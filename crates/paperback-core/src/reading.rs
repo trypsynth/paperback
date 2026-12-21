@@ -3,9 +3,16 @@
 //! Only where each unit sits is kept; its text, kind and links are read from the buffer when asked for, so a book of millions of lines costs one number a line.
 use std::{ops::Range, sync::Arc};
 
+mod ink;
+
+pub use ink::{is_ink_on_transparent, lighten_ink, lightened_for_dark_page};
+
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, MarkerType},
-	parser::convert::table_text::{TableGrid, html_table_grid},
+	parser::{
+		convert::table_text::{TableGrid, html_table_grid},
+		is_external_url,
+	},
 	session::DocumentSession,
 };
 
@@ -432,6 +439,20 @@ impl ReadingLayout {
 			.find(|&index| buf.markers[index].position == content_start && buf.markers[index].length >= text_len)
 	}
 
+	/// The source of the picture filling a unit, unless it's on the web, which reading never fetches.
+	fn picture_source(&self, unit: usize) -> Option<String> {
+		if unit >= self.lines.len() || self.table_of_unit(unit).is_some() {
+			return None;
+		}
+		let buf = self.buffer();
+		let (start, end) = line_bounds(buf, self.lines[unit]);
+		let raw = buf.text(start..end);
+		let text = raw.trim();
+		let content_start = start + DocLen::of(&raw[..raw.len() - raw.trim_start().len()]);
+		let marker = &buf.markers[self.image_filling(content_start, end, DocLen::of(text))?];
+		(!marker.reference.is_empty() && !is_external_url(&marker.reference)).then(|| marker.reference.clone())
+	}
+
 	fn links_of_unit(&self, unit: usize) -> Range<usize> {
 		let buf = self.buffer();
 		if self.table_of_unit(unit).is_some() {
@@ -461,6 +482,18 @@ impl ReadingLayout {
 
 	pub fn block_count(&self) -> i64 {
 		to_i64(self.block_count)
+	}
+
+	/// The picture a unit shows, as its file's bytes, empty when it shows none or the picture can't be read.
+	pub fn picture(&self, unit: i64) -> Vec<u8> {
+		self.picture_source(to_index(unit))
+			.and_then(|source| self.session.picture_bytes(&source).ok())
+			.unwrap_or_default()
+	}
+
+	/// The picture a unit shows, as a dark page draws it: dark ink on a transparent ground comes back with light ink, as PNG, and any other picture empty, since a dark page draws it unchanged.
+	pub fn dark_page_picture(&self, unit: i64) -> Vec<u8> {
+		lightened_for_dark_page(&self.picture(unit)).unwrap_or_default()
 	}
 
 	/// Up to `count` units from `start`, fewer past the end.

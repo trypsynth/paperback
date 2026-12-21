@@ -206,8 +206,8 @@ impl MainWindow {
 	}
 
 	pub(super) fn note_update_refused(&self, at: SystemTime) {
-		let config = self.config.lock().unwrap();
-		set_update_refused(&config, at);
+		let mut config = self.config.lock().unwrap();
+		set_update_refused(&mut config, at);
 		// Paperback may be killed, or its computer shut down, before it would next save.
 		config.flush();
 	}
@@ -223,13 +223,7 @@ impl MainWindow {
 		if !self.ensure_parser_ready(&path) {
 			return false;
 		}
-		let result = self.doc_manager.lock().unwrap().open_file(&self.doc_manager, &path);
-		if result {
-			self.update_title();
-			self.update_recent_documents_menu();
-			self.doc_manager.lock().unwrap().focus_document_text();
-		}
-		result
+		self.doc_manager.lock().unwrap().open_file(&self.doc_manager, &path)
 	}
 
 	pub fn open_target(&self, target: Target, quit_if_picker_closed: bool) {
@@ -238,12 +232,6 @@ impl MainWindow {
 				self.open_file(&path, quit_if_picker_closed);
 			}
 			Target::Link(link) => open_links(&self.frame, &self.doc_manager, &self.config, vec![link]),
-		}
-	}
-
-	fn update_title(&self) {
-		if let Ok(dm) = self.doc_manager.try_lock() {
-			update_title_from_manager(&self.frame, &dm);
 		}
 	}
 
@@ -257,10 +245,6 @@ impl MainWindow {
 
 	fn ensure_parser_ready(&self, path: &Path) -> bool {
 		ensure_parser_ready_for_path(&self.frame, path, &self.config)
-	}
-
-	fn update_recent_documents_menu(&self) {
-		rebuild_menu_bar(&self.frame, &self.doc_manager, &self.config);
 	}
 }
 

@@ -1,27 +1,30 @@
-# Paperback – versio 1.2
+# Paperback – versio 1.3
 
 ## Johdanto
 
-Paperback on kevyt ja saavutettava e- ja asiakirjojen luku- ja äänikirjojen kuuntelusovellus kaikille satunnaisista lukijoista vaativiin tehokäyttäjiin. Se on suunniteltu ruudunlukijaystävällisyyttä, suorituskykyä ja turhista ominaisuuksista riisuttua käyttökokemusta ajatellen.
+Paperback on kevyt ja saavutettava e- ja asiakirjojen luku- ja äänikirjojen kuuntelusovellus kaikille satunnaisista lukijoista vaativiin tehokäyttäjiin. Se on suunniteltu ruudunlukijaystävällisyyttä, suorituskykyä ja turhista ominaisuuksista riisuttua käyttökokemusta ajatellen. EPUB-kirjat, PDF- ja Word-asiakirjat sekä monet muut tiedostomuodot voi avata samanaikaisesti omille välilehdilleen. Niissä on mahdollista liikkua, etsiä tekstiä ja lisätä kirjanmerkkejä samoilla komennoilla. Tekstiä voi myös lukea tekstistä puheeksi -toiminnolla.
+
+Paperback on täysin yhteensopiva ruudunlukijoiden kanssa, mutta sopii myös näkeville käyttäjille. Voit mukauttaa fontin, fonttikoon, värit ja tekstin välitykset mieleisiksesi.
 
 ## Järjestelmävaatimukset
 
-Paperback toimii Windows 10:ssä ja 11:ssä, kaikissa uusissa ARM-pohjaisissa macOSin versioissa, Linuxissa, iOS 17:ssä ja sitä uudemmissa sekä Android 7:ssä ja sitä uudemmissa versioissa. iOS- ja Android-sovellukset ovat saatavilla App Storesta ja Google Playsta.
+Paperback toimii Windows 10:ssä ja sitä uudemmissa, macOS 15:ssä ja uudemmissa ja useimmissa Linux-jakeluissa. iPhonessa ja iPadissa sovellus edellyttää iOS 17:ää tai uudempaa ja Android-laitteissa Android 7:ää tai uudempaa versiota. Mobiilisovellukset ovat saatavilla App Storesta ja Google Playsta.
 
 ## Ominaisuudet
 
-* Toimii täysin itsenäisesti ilman kolmannen osapuolen ohjelmistojen asentamista.
-* Toimii erittäin nopeasti myös vanhalla laitteistolla.
-* Yksinkertainen välilehtikäyttöliittymä, jonka avulla voit avata rajattoman määrän asiakirjoja.
+* Lukemisen aloittaminen ei edellytä muiden sovellusten asentamista.
+* Suuretkin kirjat avautuvat nopeasti myös vanhalla tietokoneella.
+* Voit pitää eri välilehdillä avoinna rajattoman määrän asiakirjoja.
 * Tallentaa avaamiesi asiakirjojen tarkan lukukohdan.
 * Muistaa valinnaisesti, mitkä asiakirjat olivat avoinna ohjelmaa suljettaessa, ja avaa ne seuraavalla käynnistyskerralla.
 * Ruudunlukijoista tuttu verkkoselaustilaa muistuttava navigointitoiminto, jonka avulla voit liikkua asiakirjoissa nopeasti ja vaivattomasti.
 * Tehokas tekstin etsimisen valintaikkuna, joka tukee hakuhistoriaa ja säännöllisiä lausekkeita.
 * Voidaan käyttää massamuistiversiona tai asentaa siten, että tiedostokytkennät määritetään automaattisesti.
-* Tukee erittäin kattavasti yleisiä tiedostomuotoja.
+* Tukee yli 20 eri tiedostomuotoa, joiden luettelo on kohdassa ”Tuettavat tiedostomuodot”.
+* Lukee asiakirjoja tekstistä puheeksi -toiminnolla valitsemallasi puheäänellä ja haluamallasi nopeudella.
 * Toistaa äänikirjoja ja tukee niiden toistonopeuden muuttamista  sekä tarkan kohdan muistavia kirjanmerkkejä.
 * Mahdollistaa skannattujen PDF-asiakirjojen lukemisen Windowsin ja macOSin tekstintunnistuksen tai Linuxissa Tesseractin avulla.
-* Skannaa paperisia asiakirjoja skannerin lasilta tai arkinsyöttölaitteesta, ilmoittaa jokaisesta vaiheesta ja mahdollistaa asiakirjojen sisällön lukemisen tekstintunnistuksen avulla.
+* Skannaa paperiasiakirjoja skannerin lasilta tai arkinsyöttölaitteesta, ilmoittaa jokaisesta vaiheesta ja mahdollistaa asiakirjojen sisällön lukemisen tekstintunnistuksen avulla.
 * Kirjanmerkit ja muistiinpanot lukukohdan merkitsemistä ja siihen palaamista varten.
 * Kaikkia pikanäppäimiä on mahdollista muokata.
 * Avaa asiakirjoja suoraan HTTP- ja HTTPS-osoitteista. Ne ladataan uudelleen jokaisella avauskerralla tai `F5`-näppäimen painalluksella, mutta lukukohta ja kirjanmerkit säilyvät. Kun aiemmin avoinna olleet asiakirjat palautetaan, URL-osoitteista avatut asiakirjat ladataan uudelleen, jos niiden koko on enintään 2 Mt.
@@ -50,6 +53,7 @@ Paperback tukee seuraavia tiedostomuotoja:
 
 * National Library Service -palvelun BARD-pistekirjat, joiden niteet luetaan yhtenä kirjana. Pistekirjoitus muunnetaan tavalliseksi tekstiksi kirjapaketissa ilmoitetun pistetaulukon avulla (BARD-palvelusta ladatut `.zip`-paketit tai purettujen pakettien `.bopf`-tiedostot)
 * Braille Ready File- ja Portable Embosser Format -muodossa olevat pistekirjat (`.brf`, `.pef`), joiden pistekirjoitus muunnetaan tavalliseksi tekstiksi käyttäjän valitseman pistetaulukon avulla
+* Japaninkieliset `.bes`- ja `.bet`-pistekirjoitustiedostot, jotka on luotu BES-ohjelmalla tai muilla kyseistä tiedostomuotoa tukevilla muokkausohjelmilla, muunnetaan kana-kirjoitukseksi  [MOMO](https://github.com/ji6czd/momo)-pistekirjoituskääntäjällä. Kanji-merkkien palauttaminen ei ole mahdollista, sillä vain tekstin lukutapa säilyy pistekirjoitukseksi muunnettaessa. Paperback tunnistaa otsikoiksi merkityt rivit ja muodostaa niistä sisällysluettelon.
 * Sarjakuvapaketit (`.cbz`, `.cbr`)
 * CHM-ohjetiedostot (`.chm`)
 * DAISY-kirjat (`.opf`, `.zip`)
@@ -124,7 +128,14 @@ Paperback ilmoittaa selkeästi, jos skannatussa sivussa näyttää olevan jotain
 
 Uusi skannaus säilytetään aluksi tallentamattomana Paperbackin asetuskansion `scans`-alikansiossa. Jos haluat tallentaa asiakirjan, valitse Tiedosto > Tallenna skannaus nimellä ja määritä tallennuspaikka. Asiakirja tallennetaan skannattujen sivujen kuvista koostuvaksi sarjakuvapaketiksi (`.cbz`), jonka voi avata Paperbackilla ja muilla sarjakuvien lukuohjelmilla. Paperback tallentaa tunnistetun tekstin pakettiin kunkin kuvan yhteyteen, joten tekstintunnistusta ei tarvitse tehdä uudelleen, vaikka tiedosto avattaisiin toisella tietokoneella. Muut sarjakuvien lukuohjelmat jättävät tunnistetun tekstin huomiotta. Tallennuksen jälkeen Paperbackissa on avoinna asiakirjan tallennettu kopio.
 
-Kun suljet tallentamattoman skannauksen, Paperback kysyy, haluatko tallentaa sen ensin. Jos valitset Älä tallenna, skannaus poistetaan.
+Jos haluat lähettää skannauksen jonnekin tai tulostaa sen, valitse Tallenna skannaus nimellä -valintaikkunassa jokin muu tiedostomuoto:
+
+* JPEG-kuvat (`.jpg`): Sivut tallennetaan erillisiksi kuvatiedostoiksi. Jos sivuja on vain yksi, tiedosto tallennetaan antamallasi nimellä. Mikäli sivuja on useita, tiedostonimeen lisätään järjestysnumero, esimerkiksi `Kuitti 1.jpg` ja `Kuitti 2.jpg`.
+* PDF-asiakirjat (`.pdf`): Kaikki sivut tallennetaan samaan tiedostoon siten, että niiden alkuperäinen paperikoko säilyy.
+
+Näihin tiedostomuotoihin tallentuvat vain sivujen kuvat ilman Paperbackin tunnistamaa tekstiä. Tämän vuoksi skannaus jää avoimeksi ja sitä pidetään edelleen tallentamattomana. Jos tallennat sen sulkemisen yhteydessä jompaankumpaan näistä muodoista, Paperback sulkee skannauksen ja poistaa sen tallennuksen valmistuttua.
+
+Kun suljet tallentamattoman skannauksen, Paperback kysyy, haluatko ensin tallentaa sen. Jos valitset Älä tallenna, skannaus poistetaan.
 
 Paperback ei koskaan poista skannausta, ellet itse valitse sen poistamista. Kun suljet Paperbackin ja skannaus on edelleen avoinna, se avataan seuraavalla käynnistyskerralla uudelleen, jos asiakirjojen automaattinen uudelleenavaaminen on käytössä. Jos toiminto ei ole käytössä tai skannausta ei avattu uudelleen, Paperback ilmoittaa käynnistyessään edelliseltä käyttökerralta löytyneiden tallentamattomien skannausten määrän ja tarjoaa mahdollisuuden niiden avaamiseen. Valittavissa ovat Avaa, Poista ja Säilytä toistaiseksi. Poista-valinta edellyttää vahvistusta. Säilytä toistaiseksi -vaihtoehdolla Paperback kysyy skannauksesta uudelleen seuraavalla käynnistyskerralla. Jos Paperback sulkeutui odottamattomasti sivua lisättäessä, skannaus korjataan seuraavan käynnistyksen yhteydessä. Valmiit sivut säilytetään, mistä sovellus myös ilmoittaa.
 
@@ -266,6 +277,10 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Enter` muun kuin linkkinä toimivan kuvan kohdalla: Näyttää kuvasta tunnistetun tekstin Esc-näppäimellä suljettavassa näkymässä. Kuvaan tai asiakirjan tekstiin ei tehdä muutoksia.
 * `Vaihto+F10` tai sovellusnäppäin asiakirjan tekstissä: Avaa pikavalikko. PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2- ja sarjakuvakirjoissa on lisäksi mahdollista tallentaa kohdistimen kohdalla oleva kuva tiedostoksi sekä Windowsissa ja macOSissa lukea sen teksti, mikä mahdollistaa myös linkkinä toimivan kuvan sisällön lukemisen.
 
+## Päivitykset
+
+Paperback tarkistaa päivitykset käynnistyessään, ellet poista automaattista päivitysten tarkistusta käytöstä asetusikkunan Yleiset-välilehdellä. Jos hylkäät päivitysehdotuksen, sovellus odottaa 12 tuntia ennen kuin kysyy päivityksestä uudelleen käynnistyksen yhteydessä. Samalla välilehdellä voit vaihtaa odotusajaksi yhden tunnin, päivän tai seuraavan käynnistyksen. Ohje-valikon Tarkista päivitykset -komento tarkistaa päivitykset heti.
+
 ## Asiakirjojen muuntaminen Scribe for Documents -palvelulla
 
 Scribe for Documents on Pneuma Solutionsin verkkopalvelu, joka tekee asiakirjoista saavutettavia tunnistamalla skannattujen sivujen tekstin ja kuvailemalla kuvia. Paperback voi lähettää Windowsissa ja macOSissa asiakirjan Scribe-palveluun ja lukea sen palauttaman sisällön. Palvelun käyttö edellyttää Scribe-tiliä. Asiakirjan jokainen sivu vähentää Scribe-muunnoskiintiötäsi yhden sivun verran.
@@ -284,26 +299,27 @@ iOS- ja Android-sovellukset käyttävät samaa lukumoottoria kuin työpöytäver
 ### Asiakirjojen avaaminen
 
 * Käytä Avaa kirja -painiketta tai avaa asiakirja Tiedostot- tai muusta sovelluksesta ja valitse Paperback.
+* Kokeile esimerkkikirjaa -painike avaa iOSissa sovelluksen mukana tulevan englanninkielisen, kuvitetun *Liisan seikkailut ihmemaassa* -kirjan. Painike on käytettävissä vain, kun avoimia asiakirjoja ei ole. Kirja tallennetaan Tiedostot-sovelluksen Paperback-kansioon, josta voit myös poistaa sen.
 * Androidissa voit ottaa asetuksista käyttöön sovelluksen sisäisen tiedostoselaimen. Se tarvitsee kaikkien tiedostojen käyttöoikeuden, minkä jälkeen suurikokoiset tiedostot voidaan avata suoraan kopioimatta niitä ensin.
-* Tuo tai vie asiakirjan tiedot (`.paperback`) painamalla pitkään Avaa kirja -painiketta. Samoja tiedostoja käytetään myös työpöytäsovelluksessa.
+* Tuo tai vie asiakirjan tiedot `.paperback`-tiedostosta painamalla pitkään Avaa kirja -painiketta. Samoja tiedostoja käytetään myös työpöytäsovelluksessa. iOSissa painikkeen pitkä painallus ja sen ruudunlukijatoiminnot avaavat myös viimeksi avattujen asiakirjojen luettelon.
 
 ### Lukeminen ja kuunteleminen
 
-Asiakirjoja voi lukea sovelluksissa kahdella tavalla. Tekstitilassa teksti luetaan ruudunlukijalla. Tekstistä puheeksi -tilassa Paperback lukee tekstin asetuksista valitulla äänellä. Lukeminen jatkuu myös taustalla ja lukitusnäytössä. Tilaa voi vaihtaa Lisää vaihtoehtoja -valikosta.
+Asiakirjoja voi lukea sovelluksissa kahdella tavalla. Tekstitilassa teksti luetaan ruudunlukijalla. Tekstistä puheeksi -tilassa Paperback lukee tekstin asetuksissa valitulla puheäänellä. Lukeminen jatkuu myös taustalla ja lukitusnäytössä. iOSissa tilaa voi vaihtaa välilehtien alapuolella olevalla kytkimellä, jonka vaihtoehdot ovat Kuuntele ja Lue. Androidissa tilaa voi vaihtaa Lisää vaihtoehtoja -valikosta.
 
 DAISY-, M4B- ja MP3-äänikirjoissa toistetaan niiden omaa äänitallennetta.
 
-Tekstistä puheeksi -tilassa näytetään oletusarvoisesti koko kirjan lukemisen edistyminen. Edistymistietoa napauttamalla näet sen sijaan nykyisen luvun nimen, lukemisen edistymisen ja jäljellä olevien sanojen määrän, esimerkiksi ”Luku 3, 42 %, jäljellä 1 850 sanaa”. Äänikirjoissa näytetään vastaavat aikatiedot, esimerkiksi ”Luku 3, 4:10 / 12:00, jäljellä 7:50”. Palaa takaisin koko kirjan edistymistietoihin napauttamalla edistymistietoa uudelleen.
+Tekstistä puheeksi -tilassa näytetään oletusarvoisesti koko kirjan lukemisen edistyminen. iOSissa edistymistieto näkyy liukusäätimenä, jolla voit siirtyä kirjassa prosenteittain pyyhkäisemällä ylös tai alas tai vetämällä säädintä. Äänikirjoissa liukusäätimellä voi siirtyä äänitteen eri kohtiin. Nykyisen luvun nimi näkyy näytön yläreunassa. Androidissa edistymistietoa napauttamalla näytetään sen sijaan nykyisen luvun nimi, luvun lukemisen edistyminen ja jäljellä olevien sanojen määrä, esimerkiksi ”Luku 3, 42 %, jäljellä 1 850 sanaa”. Äänikirjoissa näytetään vastaavat aikatiedot, esimerkiksi ”Luku 3, 4:10 / 12:00, jäljellä 7:50”. Palaa takaisin koko kirjan tietoihin napauttamalla edistymistietoa uudelleen.
 
 ### Lukupalkki
 
 Näytön alareunassa olevassa palkissa ovat vasemmalta oikealle:
 
-* Siirtymistapa, kuten kappale, otsikko, sivu tai linkki. Vaihda sitä pyyhkäisemällä ylös- tai alaspäin.
+* Navigointitapa, kuten kappale, otsikko, sivu tai linkki. Vaihda sitä pyyhkäisemällä ylös tai alas.
 * Edellinen-, Toista- ja Seuraava-painikkeet. Edellinen- ja Seuraava-painikkeilla siirrytään valitun siirtymistavan mukaisesti.
 * Puhenopeus. Muuta Paperbackin lukunopeutta pyyhkäisemällä ylös tai alas.
 
-Voit siirtyä valitun siirtymistavan mukaisesti myös pyyhkäisemällä Toista-painikkeen kohdalla ylös- tai alaspäin, jolloin Edellinen- ja Seuraava-painikkeita ei tarvitse käyttää. Jos käytät vain tätä tapaa, voit piilottaa painikkeet ruudunlukijalta Piilota Edellinen- ja Seuraava-painikkeet -asetuksella. Ylöspäin pyyhkäisy siirtää eteenpäin -asetuksella valitaan, kumpaan suuntaan pyyhkäisyllä siirrytään.
+Voit siirtyä valitun siirtymistavan mukaisesti myös pyyhkäisemällä Toista-painikkeen kohdalla ylös- tai alas, jolloin Edellinen- ja Seuraava-painikkeita ei tarvitse käyttää. Jos käytät vain tätä tapaa, voit piilottaa painikkeet ruudunlukijalta Piilota Edellinen- ja Seuraava-painikkeet -asetuksella. Ylöspäin pyyhkäisy siirtää eteenpäin -asetuksella valitaan, kumpaan suuntaan pyyhkäisyllä siirrytään.
 
 ### Kirjanmerkit ja muistiinpanot
 
@@ -315,7 +331,7 @@ Näytön yläreunassa olevalla kirjanmerkkipainikkeella voit merkitä nykyisen l
 * Tekstistä puheeksi -tilassa kappaleeseen liitetty muistiinpano näytetään sen alapuolella. Voit muokata muistiinpanoa napauttamalla sitä.
 * Tekstitilassa jokaisella kappaleella on ruudunlukijatoiminnot kirjanmerkin lisäämiseen ja poistamiseen sekä muistiinpanon lisäämiseen ja muokkaamiseen. iOSissa VoiceOver ilmoittaa kirjanmerkillä merkityn kappaleen tekstin jälkeen joko ”Kirjanmerkki” tai siihen liitetyn muistiinpanon. Roottorin Kirjanmerkit-vaihtoehdolla voi siirtyä kirjanmerkin sisältävien kappaleiden välillä.
 * Lisää vaihtoehtoja -valikon **Kirjanmerkit**-kohdasta avautuu kirjanmerkkien ja muistiinpanojen luettelo. Sitä voi suodattaa Kaikki-, Kirjanmerkit- ja Muistiinpanot-valinnoilla. Luettelo avautuu nykyistä lukukohtaa lähimpänä olevan merkinnän kohdalta. Valitse merkintä siirtyäksesi kirjassa sen kohdalle. Voit muokata kirjanmerkkiin liitettyä muistiinpanoa tai poistaa kirjanmerkin iOSissa pyyhkäisemällä sen kohdalla, Androidissa painamalla sitä pitkään tai käyttämällä ruudunlukijatoimintoja.
-* Kun asiakirjassa on kirjanmerkkejä, lukupalkin navigoinnin tarkkuuteen lisätään Kirjanmerkki-vaihtoehto. Kun se on valittuna, Edellinen- ja Seuraava-painikkeilla voi siirtyä kirjanmerkkien välillä.
+* Kun asiakirjassa on kirjanmerkkejä, lukupalkin navigointitapaan lisätään Kirjanmerkki-vaihtoehto. Kun se on valittuna, Edellinen- ja Seuraava-painikkeilla voi siirtyä kirjanmerkkien välillä.
 
 Kirjanmerkit ja muistiinpanot ovat yhteensopivia työpöytäversion kanssa, joten ne voidaan siirtää versiosta toiseen asiakirjan `.paperback`-tiedostossa.
 
@@ -323,27 +339,27 @@ Kirjanmerkit ja muistiinpanot ovat yhteensopivia työpöytäversion kanssa, jote
 
 Muut toiminnot löytyvät Lisää vaihtoehtoja -valikosta. Osa niistä toimii sovelluksesta riippuen hieman eri tavalla.
 
-* **Vaihda tekstistä puheeksi -tilaan tai Vaihda tekstitilaan:** vaihtaa edellä kuvatun tekstistä puheeksi -lukutilan ja tekstitilan välillä. Tekstitilassa ”Lue tekstistä puheeksi -toiminnolla” -vaihtoehto aloittaa ja pysäyttää ääneenluvun poistumatta tekstitilasta.
+* **Vaihda tekstistä puheeksi -tilaan tai Vaihda tekstitilaan (Androidissa):** vaihtaa edellä kuvatun tekstistä puheeksi -tilan ja tekstitilan välillä. Tekstitilassa ”Lue tekstistä puheeksi -toiminnolla” -vaihtoehto aloittaa ja keskeyttää lukemisen poistumatta tekstitilasta.
 * **Sisällysluettelo:** näyttää kirjan luvut avattuna parhaillaan luettavan luvun kohdalta. Valitse luku siirtyäksesi sen kohdalle. Alalukuja sisältävät kohdat voidaan laajentaa ja supistaa ruudunlukijan toiminnoilla.
 * **Kirjanmerkit:** asiakirjan kirjanmerkit ja muistiinpanot, jotka on kuvailtu edellä.
 * **Elementit:** näyttää asiakirjan otsikot ja linkit erillisissä luetteloissa. iOSissa luetteloa vaihdetaan Tyyppi-valitsimella ja Androidissa välilehdillä. Valitse haluamasi kohde siirtyäksesi siihen.
-* **Etsi:** kirjoita etsittävä teksti tai valitse hakuhistoriasta aiempi haku ja valitse, otetaanko kirjainkoko huomioon, etsitäänkö vain kokonaisia sanoja vai käytetäänkö säännöllistä lauseketta. Etsi edellinen- ja Etsi seuraava -painikkeet siirtävät hakutuloksen kohdalle samalla kun sen sijainti ilmoitetaan. Etsi-ikkuna pysyy avoinna haun jatkamista varten. Tekstistä puheeksi -lukutilassa Etsi-toiminto näkyy myös lukupalkissa navigoinnin tarkkuuden yksikkönä, joten hakutuloksia voi selata myös sitä kautta. **Keskeytä lukeminen hakutuloksen sisältävän kappaleen jälkeen** -asetus on oletusarvoisesti käytössä Tekstistä puheeksi -asetuksissa. Kun asetus on käytössä, lukeminen keskeytetään hakutuloksen sisältävän kappaleen jälkeen. Poista asetus käytöstä, jos haluat lukemisen jatkuvan hakutuloksen kohdalta samalla, kun lukupalkin Edellinen- ja Seuraava-painikkeilla voi edelleen siirtyä hakutulosten välillä.
+* **Etsi:** kirjoita etsittävä teksti tai valitse hakuhistoriasta aiempi haku ja valitse, otetaanko kirjainkoko huomioon, etsitäänkö vain kokonaisia sanoja vai käytetäänkö säännöllistä lauseketta. Etsi edellinen- ja Etsi seuraava -painikkeet siirtävät hakutuloksen kohdalle samalla kun sen sijainti ilmoitetaan. Etsi-ikkuna pysyy avoinna haun jatkamista varten. Tekstistä puheeksi -lukutilassa Etsi-toiminto näkyy myös lukupalkissa navigointitavan säätimessä yhtenä vaihtoehtona, joten hakutuloksia voi selata myös sitä kautta. **Keskeytä lukeminen hakutuloksen sisältävän kappaleen jälkeen** -asetus on oletusarvoisesti käytössä Tekstistä puheeksi -asetuksissa. Kun asetus on käytössä, lukeminen keskeytetään hakutuloksen sisältävän kappaleen jälkeen. Poista asetus käytöstä, jos haluat lukemisen jatkuvan hakutuloksen kohdalta samalla, kun lukupalkin Edellinen- ja Seuraava-painikkeilla voi edelleen siirtyä hakutulosten välillä.
 * **Siirry:** siirry asiakirjassa haluamallesi riville, sivulle tai tiettyyn prosenttikohtaan. Valitse haluamasi siirtymätapa Tila-valitsimella.
-* **Viimeksi avatut:** näyttää kaikki avaamasi asiakirjat ja ilmoittaa kunkin kohdalla, onko se parhaillaan avoinna, suljettu tai jos sen tiedostoa ei löydy. Asiakirjoille on kaksi ruudunlukijan toimintoa: ”Poista” poistaa asiakirjan luettelosta ja ”Etsi”-toiminnolla voit etsiä asiakirjan tiedoston, jos se on siirretty toiseen hakemistoon. ”Tyhjennä viimeksi avattujen luettelo” tyhjentää luettelon poistamatta varsinaisia asiakirjoja.
-* **Sulje kaikki:** sulkee kaikki avoimet asiakirjat.
-* **Sanamäärä:** näyttää asiakirjan sanojen määrän.
+* **Viimeksi avatut:** näyttää kaikki avaamasi asiakirjat ja ilmoittaa kunkin kohdalla, onko se avoinna, suljettu tai jos sen tiedostoa ei löydy. Asiakirjoille on kaksi ruudunlukijan toimintoa: ”Poista” poistaa asiakirjan luettelosta ja ”Etsi”-toiminnolla voit etsiä asiakirjan tiedoston, jos se on siirretty toiseen hakemistoon. ”Tyhjennä viimeksi avattujen luettelo” tyhjentää luettelon poistamatta varsinaisia asiakirjoja. iOSissa luettelo avataan painamalla pitkään Avaa kirja -painiketta.
+* **Sulje kaikki:** sulkee kaikki avoimet asiakirjat. iOSissa toiminto on käytettävissä välilehden pitkällä painalluksella tai ruudunlukijatoiminnolla, kun avoinna on useampi kuin yksi asiakirja.
+* **Sanamäärä (Androidissa):** näyttää asiakirjan sanojen määrän. iOSissa sanamäärä näkyy Asiakirjan tiedot -kohdassa.
 * **Asiakirjan tiedot:** näyttää asiakirjan otsikon, tekijän, tiedostonimen, luetun osuuden sekä sanojen, rivien ja merkkien määrän. Äänikirjoissa näytetään myös tiedostojen määrä sekä mahdollisuuksien mukaan niiden kokonais- ja keskimääräinen kesto.
 * **Vie:** tallentaa asiakirjan teksti-, HTML- tai Markdown-muodossa.
 * **Uniajastin:** pysäyttää lukemisen 5, 10, 15, 30, 45 tai 60 minuutin kuluttua tai itse valitsemanasi ajankohtana. Avaa se uudelleen ajastuksen ollessa käynnissä nähdäksesi jäljellä olevan ajan tai peruuttaaksesi sen.
 * **Ohje:** avaa tämän lueminut-tiedoston.
 * **Asetukset:**
-    * **Tekstistä puheeksi:** ääni, puhenopeus ja äänenkorkeus, Toista näyte -painike arvojen vaikutuksen kuuntelemiseksi sekä kappaleiden välinen tauko. Androidissa voit valita myös puhemoottorin. iOSissa täältä löytyy myös käyttäjän sanasto, johon lisättävillä säännöillä on mahdollista muuttaa sanojen ääntämistä kaikilla tai vain tietyillä äänillä.
-    * **Luettavuus:** tekstin koko, rivi- ja kappaleväli, tasaus sekä suurikontrastinen teksti. iOSissa on myös vaalea ja tumma ulkoasu.
+    * **Tekstistä puheeksi:** ääni, puhenopeus ja äänenkorkeus, Toista näyte -painike arvojen vaikutuksen kuuntelemiseksi sekä kappaleiden välinen tauko. Androidissa voit valita myös puhemoottorin. iOSissa täältä löytyy myös käyttäjän sanasto, johon lisättävillä säännöillä on mahdollista muuttaa sanojen lukutapaa kaikilla tai vain tietyillä puheäänillä.
+    * **Luettavuus:** tekstin koko, rivi- ja kappaleväli, tasaus sekä suurikontrastinen teksti. iOSissa on myös vaalea ja tumma ulkoasu, Serif-fontti sekä oletusarvoisesti käytössä oleva Paperinsävyinen sivu -asetus. Lue-tilassa näytetään myös kirjan kuvat, joiden kuvaukset VoiceOver lukee.
     * **Toiminta:** avataanko asiakirjat uudelleen sovelluksen käynnistyessä, mihin suuntaan toistopainikkeen pyyhkäisy siirtää ja piilotetaanko Edellinen- ja Seuraava-painikkeet. Android-versiossa täällä on myös sovelluksen sisäinen tiedostoselain.
 
 ### Näppäimistöt ja kuulokkeet
 
-Näppäimistöä käytettäessä työpöytäsovelluksen pikanäppäimillä voi avata kirjoja ja viimeksi avattuja asiakirjoja, käyttää Etsi- ja Siirry-toimintoja, avata sisällysluettelon, tarkistaa sanamäärän ja tarkastella asiakirjan tietoja, viedä asiakirjan eri tiedostomuotoihin sekä käyttää uniajastinta. iOSissa `Ctrl`-näppäin korvataan `Cmd`-näppäimellä. Myös otsikoiden, sivujen, linkkien ja muiden kohteiden välillä siirtymiseen tarkoitetut navigointikomennot toimivat, ja `Välilyönti` aloittaa ja keskeyttää toiston. Kirjanmerkkien pikanäppäimet ovat samat kuin työpöytäversiossa: `B` ja `Vaihto+B` siirtävät seuraavaan ja edelliseen kirjanmerkkiin, `N` ja `Vaihto+N` seuraavaan ja edelliseen muistiinpanoon, `Ctrl+Vaihto+B` lisää tai poistaa kirjanmerkin, `Ctrl+Vaihto+N` lisää muistiinpanon tai muokkaa sitä ja `Ctrl+B` avaa kirjanmerkkiluettelon. Paperbackin navigointikomennot toimivat iOSissa vain, kun VoiceOverin pikanavigointinäppäimet on poistettu käytöstä.
+Näppäimistöä käytettäessä työpöytäsovelluksen pikanäppäimillä voi avata kirjoja ja viimeksi avattuja asiakirjoja, käyttää Etsi- ja Siirry-toimintoja, avata sisällysluettelon, tarkistaa sanamäärän (Androidissa) ja tarkastella asiakirjan tietoja, viedä asiakirjan eri tiedostomuotoihin sekä käyttää uniajastinta. iOSissa `Ctrl`-näppäin korvataan `Cmd`-näppäimellä. Myös otsikoiden, sivujen, linkkien ja muiden kohteiden välillä siirtymiseen tarkoitetut navigointikomennot toimivat, ja `Välilyönti` aloittaa ja keskeyttää toiston. Kirjanmerkkien pikanäppäimet ovat samat kuin työpöytäversiossa: `B` ja `Vaihto+B` siirtävät seuraavaan ja edelliseen kirjanmerkkiin, `N` ja `Vaihto+N` seuraavaan ja edelliseen muistiinpanoon, `Ctrl+Vaihto+B` lisää tai poistaa kirjanmerkin, `Ctrl+Vaihto+N` lisää muistiinpanon tai muokkaa sitä ja `Ctrl+B` avaa kirjanmerkkiluettelon. Paperbackin navigointikomennot toimivat iOSissa vain, kun VoiceOverin pikanavigointinäppäimet on poistettu käytöstä.
 
 Android-laitteissa kuulokkeiden painikkeen yksi painallus aloittaa tai pysäyttää toiston, kaksi painallusta siirtää eteenpäin ja kolme painallusta taaksepäin.
 
@@ -400,6 +416,43 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Tyler Rodick
 
 ## Versiohistoria
+
+### Versio 1.3
+
+#### Lisätty
+
+##### iOS
+* Välilehtien alapuolella oleva Kuuntele- ja Lue-tilojen valintakytkin korvaa valikon tilanvaihtokomennot. Kuuntele-tilassa näytetään nykyinen luku, pidempi tekstikatkelma ja liukusäädin, jolla voi siirtyä kirjan eri kohtiin. Lukupalkin säätimet näyttävät painikkeilta.
+* Lue-tilassa näytetään kirjan kuvat ja niiden kuvaukset kuvateksteinä.
+* Paperbackin omat väriasetukset, paperinsävyisen sivun asetus ja mahdollisuus valita kirjan tekstille päätteellinen fontti. iPadissa rivien pituus pidetään sopivana lukemista varten.
+* Kun kirjoja ei ole avoinna, Paperback esittelee ominaisuuksiaan ja näyttää Avaa kirja- ja Kokeile esimerkkikirjaa -painikkeet. Jälkimmäinen avaa englanninkielisen, kuvitetun Liisan seikkailut ihmemaassa -kirjan.
+
+##### Asiakirjojen skannaaminen
+* Tallenna skannaus nimellä -toiminnolla skannauksen voi tallentaa myös JPEG-kuvina tai PDF-tiedostona. Kumpikaan ei sisällä tunnistettua tekstiä, vaan pelkät sivujen kuvat.
+* Skannaa asiakirja -toiminto tukee Windowsissa dokumenttikameroita, kuten Freedom Scientificin PEARL-kameraa. Skannaa seuraava sivu -painikkeen jokaisella painalluksella otetaan yksi kuva, jota kirkastetaan tekstintunnistusta varten.
+
+##### Uudet tiedostomuodot
+* BES-sovelluksella ja muilla samaa tiedostomuotoa käyttävillä muokkaussovelluksilla luodut japaninkieliset pistekirjoitustiedostot (`.bes`, `.bet`), jotka muunnetaan kana-kirjoitukseksi alkuperäiset otsikkomerkinnät säilyttäen.
+
+##### Yleiset
+* Windowsissa ja macOSissa kuvat näytetään tekstin osana niihin liittyvien kappaleiden alapuolella.
+* VoiceOver tunnistaa macOSissa asiakirjan linkit ja näyttää ne Linkit-roottorissa. Linkin napsauttaminen avaa sen samoin kuin Enter-näppäimen painalluskin.
+* Paperback ilmoittaa Amazonista ostettujen Kindle-kirjojen sekä Adoben, Applen ja Readium LCP:n DRM-tekniikalla suojattujen EPUB-kirjojen olevan DRM-suojattuja sen sijaan, että niiden avaaminen epäonnistuisi ilman asianmukaista selitystä.
+
+#### Muutettu
+* Lukunäkymän uudessa oletusarvoisessa ulkoasussa teksti rivittyy automaattisesti, fontti on aiempaa suurempi ja otsikot lihavoituja. Marginaalit ja kappalevälit ovat myös käytössä.
+* Jos hylkäät päivitysehdotuksen, Paperback odottaa 12 tuntia ennen kuin ehdottaa päivitystä uudelleen sen sijaan, että kysyisi siitä jokaisen käynnistyksen yhteydessä. Voit valita asetusten Yleiset-välilehdellä odotusajaksi yhden tunnin, päivän tai seuraavan käynnistyksen. Tarkista päivitykset -komento toimii edelleen heti.
+* Lisää vaihtoehtoja -valikon toiminnot on ryhmitelty iOSissa. Viimeksi avattujen asiakirjojen luettelo avataan Avaa kirja -painikkeen kautta ja Sulje kaikki -toiminto löytyy välilehtien yhteydestä. Sanamäärä-toiminto on poistettu valikosta, mutta sanojen määrä näkyy edelleen Asiakirjan tiedot -kohdassa.
+* Asetusten puhenopeudella ja äänenkorkeudella sekä lukupalkin nopeudella on kullakin iOSissa oma VoiceOverilla käytettävä säädin. Edistymisliukusäädin ilmoittaa vain prosenttiosuuden.
+* Linuxissa esitetään käyttöönoton yhteydessä samat kysymykset kuin Windowsin asennusohjelmassa. Paperback näkyy Avaa sovelluksella -valikossa kaikkien tuettavien tiedostomuotojen kohdalla, ja tiedostonhallintaohjelmat tunnistavat nyt myös pistekirjoitus-, Info-, OS/2- ja Kindle-tiedostot.
+
+#### Korjattu
+* Kiinan- ja japaninkielisten kirjojen jokainen kirjoitusmerkki ja kana-merkki lasketaan erilliseksi sanaksi. Tämän ansiosta sanamäärät ja arvioidut lukuajat ovat aiempaa tarkempia.
+* Macilla luodut, äänikirjan osia sisältävät ZIP-paketit avautuvat nyt huomattavasti nopeammin, eikä Macin piilotiedostoja enää tulkita ääniraidoiksi.
+* iOSin versiossa 27.2 pitkät kappaleet luetaan nyt loppuun asti, eikä seuraavaan kappaleeseen enää siirrytä ennenaikaisesti.
+* iOSin lukitusnäytössä näkyy, kuinka pitkälle äänikirjan toisto on edennyt ja mikä äänikirjan kokonaiskesto on.
+* Uudelleen käynnistyksen yhteydessä avatut kirjat näkyvät iOSissa avoimina viimeksi avattujen asiakirjojen luettelossa. Jokainen kirja näkyy luettelossa vain kerran ja Paperbackin omaan kansioon tallennetut kirjat löytyvät myös sovelluksen uudelleenasennuksen jälkeen.
+* Rivi- ja kappalevälit toimivat nyt oikein Linuxissa.
 
 ### Versio 1.2
 
@@ -1144,7 +1197,7 @@ iOS- ja Android-sovellukset tukevat samoja tiedostomuotoja kuin työpöytäversi
 * Lisätty viimeksi avattujen asiakirjojen valikko. Siihen tallennetaan tällä hetkellä 10 viimeksi avattua asiakirjaa, ja Enter-näppäimen painaminen jonkin kohteen kohdalla avaa kyseisen asiakirjan luettavaksi.
 * Etsi-valintaikkuna on kirjoitettu kokonaan uudelleen, joten sitä on nyt paljon helpompi käyttää. Siihen on lisätty myös viimeisimmän 25 haun historia sekä sääntölausekkeiden tuki.
 * Aiemmin avatut asiakirjat muistetaan nyt myös sovelluksen uudelleenkäynnistyksen jälkeen. Tämä toiminto voidaan määrittää Työkalut-valikon uudesta Asetukset-kohdasta.
-* Lisätty näppäinkomento Vaihto+F1, joka avaa readme-tiedoston suoraan Paperbackissa.
+* Lisätty näppäinkomento Vaihto+F1, joka avaa readme-tiedoston Paperbackissa.
 
 ### Versio 0.1.0
 * Ensimmäinen julkaisu.

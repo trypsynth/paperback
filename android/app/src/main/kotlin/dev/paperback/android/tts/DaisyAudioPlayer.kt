@@ -17,7 +17,13 @@ private const val POLL_INTERVAL_MS = 250L
 
 class DaisyAudioPlayer(context: Context) : RecordedPlayer {
 	private val scope = CoroutineScope(Dispatchers.Main)
-	private val cacheDir = File(context.cacheDir, "paperback_daisy_audio_cache")
+
+	/** Files are cached by their number in the book, so the folder gets a new name when a book's files are numbered differently. */
+	private val cacheDir = File(context.cacheDir, "paperback_audio_cache_2")
+
+	init {
+		scope.launch(Dispatchers.IO) { File(context.cacheDir, "paperback_daisy_audio_cache").deleteRecursively() }
+	}
 
 	private var session: DocumentSession? = null
 	private var docKey: String? = null

@@ -55,7 +55,7 @@ jobs:
       # deliberate change with the reformat in the same commit.
       - uses: dtolnay/rust-toolchain@stable
         with:
-          toolchain: nightly-2026-12-07
+          toolchain: nightly-2026-12-17
           components: rustfmt
       - name: Check formatting
         run: cargo fmt --check

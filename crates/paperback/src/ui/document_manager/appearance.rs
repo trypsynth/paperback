@@ -8,7 +8,7 @@ use crate::{
 	ui::{
 		pictures,
 		readability::{
-			ParagraphLook, apply_bg_color_to_ctrl, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl,
+			ParagraphLook, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl, apply_margins,
 			apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl, readability_style,
 		},
 		reader_input,
@@ -17,11 +17,13 @@ use crate::{
 };
 
 impl DocumentManager {
-	pub fn apply_bg_color(&self, color: i32) {
+	/// A new line length moves the text into a wider or narrower column, and the pictures with it.
+	pub fn apply_margins(&self) {
 		for tab in &self.tabs {
-			apply_bg_color_to_ctrl(tab.text_ctrl.widget(), color);
+			apply_margins(tab.text_ctrl.widget());
 			tab.text_ctrl.refresh(true, None);
 		}
+		self.redraw_pictures();
 	}
 
 	pub fn apply_text_alignment(&self, alignment: i32) {
@@ -80,12 +82,13 @@ impl DocumentManager {
 			let sizer = BoxSizer::builder(Orientation::Vertical).build();
 			sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
 			tab.panel.set_sizer(sizer, true);
+			// Before the fill, so the text is wrapped once, at its real width.
+			tab.panel.layout();
 			tab.window = TextWindow::of(&slice);
 			style_and_fill(text_ctrl, &tab.session, &slice, &tab.window, &style);
 			tab.look.set(ParagraphLook::of(&style));
 			let max_pos = text_ctrl.get_last_position();
 			let pos = tab.window.to_local(current_doc_pos).min(max_pos);
-			tab.panel.layout();
 			text_ctrl.set_insertion_point(pos);
 			text_ctrl.show_position(pos);
 			pictures::forget(old_ctrl);

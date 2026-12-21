@@ -11,11 +11,10 @@
 # See https://github.com/trypsynth/paperback/issues/638
 
 bs
-cs
 fi
 ja
 pl
+ru
 sk
 sr
 zh_CN
-uk

@@ -2,6 +2,7 @@
 
 use std::borrow::Cow;
 
+use image::imageops::FilterType;
 use paperback_core::{
 	ocr::RecognizedLine,
 	scan::check::{self, Turn},
@@ -48,6 +49,8 @@ pub enum Mode {
 	BothSidesSmart,
 	/// Both sides of each sheet, every one kept: the default for two-sided scanning.
 	BothSidesAll,
+	/// A document camera's picture, treated as a flatbed page once it's brightened.
+	Camera,
 }
 
 /// Fewer plausible words than this and a side reads as having no text: a page number, a speck, or show-through from the printed side.
@@ -136,6 +139,56 @@ fn read_with(
 	result.cut_off = check::cut_off_edges(&lines, width, height).any();
 	result.lines = lines;
 	result
+}
+
+/// A camera's picture is dim and gray: stretched to black and white, a PEARL page went from about 30% of its words read to almost 90%.
+#[must_use]
+pub fn brighten(page: &DynamicImage) -> DynamicImage {
+	let gray = page.to_luma8();
+	let mut counts = [0_usize; 256];
+	for pixel in gray.pixels() {
+		counts[usize::from(pixel.0[0])] += 1;
+	}
+	// The darkest and lightest half percent are specks and glare.
+	let cut = gray.pixels().len() / 200;
+	let level = |from_light: bool| {
+		let mut seen = 0;
+		(0..256).map(|step| if from_light { 255 - step } else { step }).find(|&level| {
+			seen += counts[level];
+			seen > cut
+		})
+	};
+	let (Some(low), Some(high)) = (level(false), level(true)) else { return page.clone() };
+	// Too little contrast to be a page: stretching it would only blow up noise.
+	if high < low + 32 {
+		return page.clone();
+	}
+	let table: Vec<u8> = (0..256)
+		.map(|level: usize| u8::try_from(level.saturating_sub(low) * 255 / (high - low)).unwrap_or(u8::MAX))
+		.collect();
+	if let DynamicImage::ImageLuma8(image) = page {
+		let mut image = image.clone();
+		image.pixels_mut().for_each(|pixel| pixel.0[0] = table[usize::from(pixel.0[0])]);
+		return DynamicImage::ImageLuma8(image);
+	}
+	let mut image = page.to_rgb8();
+	image.pixels_mut().for_each(|pixel| pixel.0 = pixel.0.map(|value| table[usize::from(value)]));
+	DynamicImage::ImageRgb8(image)
+}
+
+/// A camera's picture is small for the page in it: doubled, a PEARL page read 93% of its words rather than 88%.
+pub fn enlarged(page: &DynamicImage) -> Cow<'_, DynamicImage> {
+	const ENLARGE_BELOW: u32 = 2000;
+	if page.width().max(page.height()) >= ENLARGE_BELOW {
+		return Cow::Borrowed(page);
+	}
+	Cow::Owned(page.resize_exact(page.width() * 2, page.height() * 2, FilterType::Lanczos3))
+}
+
+/// A camera has no resolution of its own; taking its picture's long side as a letter page's 11 inches makes exported pages about the size of the paper.
+#[must_use]
+pub fn camera_dpi(page: &DynamicImage) -> u32 {
+	(page.width().max(page.height()) / 11).max(1)
 }
 
 /// The app's own OCR engine, given the page shrunk to what the engine takes.
@@ -420,5 +473,26 @@ mod tests {
 			}
 		}
 		assert!(!is_blank(&DynamicImage::ImageLuma8(printed)));
+	}
+
+	#[test]
+	fn a_dim_camera_page_is_stretched_to_black_and_white() {
+		let mut dim = GrayImage::from_pixel(100, 100, Luma([150]));
+		for x in 10..90 {
+			dim.put_pixel(x, 50, Luma([60]));
+		}
+		let DynamicImage::ImageLuma8(bright) = brighten(&DynamicImage::ImageLuma8(dim)) else { panic!("not gray") };
+		assert_eq!((bright.get_pixel(0, 0).0[0], bright.get_pixel(50, 50).0[0]), (255, 0));
+		let flat = DynamicImage::ImageLuma8(GrayImage::from_pixel(10, 10, Luma([30])));
+		assert_eq!(brighten(&flat), flat, "a dark picture with no page in it is left alone");
+	}
+
+	#[test]
+	fn a_small_picture_is_doubled_for_ocr_and_a_large_one_is_not() {
+		let small = DynamicImage::ImageLuma8(GrayImage::new(960, 1280));
+		assert_eq!((enlarged(&small).width(), enlarged(&small).height()), (1920, 2560));
+		let large = DynamicImage::ImageLuma8(GrayImage::new(2550, 3300));
+		assert!(matches!(enlarged(&large), Cow::Borrowed(_)));
+		assert_eq!(camera_dpi(&small), 116);
 	}
 }

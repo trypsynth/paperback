@@ -4,6 +4,7 @@ use crate::document::{Document, DocumentBuffer, Marker};
 mod accessors;
 mod audio;
 mod chapter;
+mod display;
 mod find_all;
 mod formula;
 mod images;
@@ -43,6 +44,7 @@ fn sample_session(parser_flags: ParserFlags) -> DocumentSession {
 		parser_flags,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 
@@ -58,6 +60,7 @@ fn session_with_content(content: &str) -> DocumentSession {
 		parser_flags: ParserFlags::empty(),
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 
@@ -72,5 +75,6 @@ pub(super) fn session_from_buffer(buffer: DocumentBuffer) -> DocumentSession {
 		parser_flags: ParserFlags::empty(),
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }

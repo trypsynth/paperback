@@ -1,9 +1,8 @@
-use std::{cell::RefCell, rc::Rc};
-
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::MarkerNavTarget;
+use crate::ui::once;
 
 pub(super) enum NavFoundFormat {
 	TextOnly,
@@ -220,20 +219,8 @@ pub fn announce_waiting_for_command(live_region_label: StaticText, from_keyboard
 	announce_after(live_region_label, message, delay_ms);
 }
 
-// The timer hangs off the live region, not the frame, so handlers without the window can announce; its callback's `Rc` keeps it alive until the tick clears it.
+// The timer hangs off the live region, not the frame, so handlers without the window can announce.
 fn announce_after(live_region_label: StaticText, message: impl AsRef<str>, delay_ms: i32) {
-	let message = message.as_ref();
-	let timer_holder: Rc<RefCell<Option<Timer<StaticText>>>> = Rc::new(RefCell::new(None));
-	let holder = Rc::clone(&timer_holder);
-	let timer = Timer::new(&live_region_label);
-	let announce = message.to_string();
-	timer.on_tick(move |_event| {
-		live_region::announce(live_region_label, &announce);
-		*holder.borrow_mut() = None;
-	});
-	if !timer.start(delay_ms, true) {
-		live_region::announce(live_region_label, message);
-		return;
-	}
-	*timer_holder.borrow_mut() = Some(timer);
+	let announce = message.as_ref().to_string();
+	once::after(&live_region_label, delay_ms, move || live_region::announce(live_region_label, &announce));
 }

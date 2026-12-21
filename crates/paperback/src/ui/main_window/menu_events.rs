@@ -10,7 +10,7 @@ use wxdragon::{prelude::*, timer::Timer};
 use super::HotkeyHandle;
 use super::{
 	DocumentManager, FindDialogState, MainWindow, background, commands, dialogs, find, get_update_channel, help, menu,
-	menu_edit, menu_file, menu_go, menu_ids, menu_tools, menu_view, sleep_timer, update_title_from_manager, updater,
+	menu_edit, menu_file, menu_go, menu_ids, menu_tools, menu_view, sleep_timer, updater,
 };
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 use crate::ui::scribe_conversion;
@@ -46,10 +46,11 @@ impl MainWindow {
 				dm.catch_caret_up();
 			}
 			menu_view::sync_page_layout_items(&frame_copy, &dm_for_open, &config_for_open);
+			menu_view::sync_braille_code_items(&frame_copy, &dm_for_open, &config_for_open);
 		});
 		frame.on_menu(move |event| {
 			let id = event.get_id();
-			if menu_view::handle_page_layout(&dm, id) {
+			if menu_view::handle_page_layout(&dm, id) || menu_view::handle_braille_code(&dm, id) {
 				return;
 			}
 			// Cleared whatever the outcome, so a key that led nowhere can't leave it set for a later menu click.
@@ -102,7 +103,7 @@ impl MainWindow {
 				}
 				menu_ids::TOGGLE_WORD_WRAP => {
 					let new_state = {
-						let cfg = config.lock().unwrap();
+						let mut cfg = config.lock().unwrap();
 						let v = !cfg.get_app_bool("word_wrap", false);
 						cfg.set_app_bool("word_wrap", v);
 						cfg.flush();
@@ -218,18 +219,7 @@ impl MainWindow {
 					help::handle_view_help_browser(&frame_copy);
 				}
 				menu_ids::VIEW_HELP_PAPERBACK => {
-					if help::handle_view_help_paperback(&frame_copy, &dm, &config) {
-						{
-							let dm_ref = dm.lock().unwrap();
-							update_title_from_manager(&frame_copy, &dm_ref);
-							dm_ref.restore_focus();
-						}
-						let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
-						frame_copy.set_menu_bar(menu_bar);
-						menu::update_menu_item_states(&frame_copy, true);
-						let has_reopen = dm.lock().unwrap().has_recently_closed();
-						menu::update_reopen_state(&frame_copy, has_reopen);
-					}
+					help::handle_view_help_paperback(&frame_copy, &dm, &config);
 				}
 				menu_ids::CHECK_FOR_UPDATES => {
 					let channel = get_update_channel(&config.lock().unwrap());

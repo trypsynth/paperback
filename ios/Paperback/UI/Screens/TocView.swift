@@ -80,7 +80,9 @@ private struct TocTree: View {
 		let template = t("{}, Level {}")
 		let withTitle =
 			template.range(of: "{}").map { template.replacingCharacters(in: $0, with: entry.title) } ?? template
-		let spokenLabel = withTitle.replacingOccurrences(of: "{}", with: "\(entry.level + 1)")
+		let leveled = withTitle.replacingOccurrences(of: "{}", with: "\(entry.level + 1)")
+		let percent = viewModel.reading.percent(at: entry.position)
+		let spokenLabel = percent.map { "\(leveled), \($0)%" } ?? leveled
 		return HStack(spacing: 8) {
 			if isParent {
 				Button {
@@ -105,6 +107,12 @@ private struct TocTree: View {
 						.fontWeight(isActive ? .semibold : .regular)
 						.foregroundStyle(isActive ? Color.accentColor : Color.primary)
 					Spacer()
+					if let percent {
+						Text("\(percent)%")
+							.font(.caption)
+							.foregroundStyle(.secondary)
+							.monospacedDigit()
+					}
 				}
 				.contentShape(Rectangle())
 			}

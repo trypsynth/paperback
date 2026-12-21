@@ -46,7 +46,7 @@ impl GeneralSettings {
 		}
 	}
 
-	pub fn save(&self, config: &ConfigManager) {
+	pub fn save(&self, config: &mut ConfigManager) {
 		config.set_app_bool("restore_previous_documents", self.restore_previous_documents);
 		config.set_app_bool("auto_reload_documents", self.auto_reload_documents);
 		config.set_app_int("recent_documents_to_show", self.recent_documents_to_show);

@@ -113,6 +113,10 @@ impl Run {
 		self.cancelled_at.lock().unwrap().get_or_insert_with(Instant::now);
 	}
 
+	fn cancelled(&self) -> bool {
+		self.cancelled_at.lock().unwrap().is_some()
+	}
+
 	fn heard(&self) {
 		*self.last_heard.lock().unwrap() = Some(Instant::now());
 	}
@@ -157,6 +161,8 @@ struct Session {
 	held: Option<String>,
 	told_ocr_problem: bool,
 	storage_failed: bool,
+	/// The scanner was looked for under a new ID, which is tried once a session.
+	relocated: bool,
 	opened: bool,
 	/// Pages or text not yet shown in the tab. Re-reading the tab is put off a moment so a run's pages share one re-read, and, once the Scanning window is closed and the reader may be reading, until the run ends.
 	dirty: bool,
@@ -201,6 +207,11 @@ enum Event {
 	/// A re-read parsed off the UI thread, to put in the tab.
 	Parsed(Box<Result<DocumentSession, String>>),
 	Ended(ScanSummary),
+	/// The scanner listed under the same name after its ID was gone, if exactly one was; the summary is the run's, for when none was.
+	Relocated {
+		scanner: Option<Box<ScannerInfo>>,
+		summary: ScanSummary,
+	},
 }
 
 /// Pages travel to the OCR thread as PNG, a fraction of their decoded size.
@@ -300,10 +311,10 @@ fn choose(shared: &Shared, scanners: &[ScannerInfo], remembered: &Remembered, of
 
 fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_blank_sides: bool) {
 	{
-		let config = shared.config.lock().unwrap();
+		let mut config = shared.config.lock().unwrap();
 		let mut remembered = Remembered::load(&config);
 		remembered.remember(scanner, settings, skip_blank_sides);
-		remembered.save(&config);
+		remembered.save(&mut config);
 	}
 	// Skipping is opt-in for both feeder modes, and even then a page with ink that OCR can't read is kept.
 	let mode = match settings.source {
@@ -312,6 +323,7 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		Source::Feeder => Mode::Feeder,
 		Source::FeederDuplex if skip_blank_sides => Mode::BothSidesSmart,
 		Source::FeederDuplex => Mode::BothSidesAll,
+		Source::Camera => Mode::Camera,
 	};
 	// TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 	let mut archive = match ScanArchive::create(&store::scans_dir(), &t("Scan")) {
@@ -326,7 +338,10 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 			return;
 		}
 	};
-	archive.set_resolution(settings.dpi);
+	// A camera's is set from each picture as it comes.
+	if settings.source != Source::Camera {
+		archive.set_resolution(settings.dpi);
+	}
 	let window = ScanningWindow::build(&shared.frame, settings.source.is_feeder());
 	bind_buttons(window);
 	let now = Instant::now();
@@ -354,6 +369,7 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		held: None,
 		told_ocr_problem: false,
 		storage_failed: false,
+		relocated: false,
 		opened: false,
 		dirty: false,
 		flush_scheduled: false,
@@ -639,8 +655,17 @@ struct Kept {
 /// A page is read (and turned if need be) before it's added, so it goes into the document once, already the right way up, with its text.
 fn sort_page(page: &DynamicImage, png: Vec<u8>, mode: Mode, recognize: &mut Recognize<'_>) -> Sorted {
 	match mode {
-		Mode::Flatbed if pages::is_blank(page) => Sorted::Blank,
+		Mode::Flatbed | Mode::Camera if pages::is_blank(page) => Sorted::Blank,
 		Mode::Flatbed => keep(png, pages::read(page, recognize), false, false),
+		Mode::Camera => {
+			let page = pages::brighten(page);
+			let png = encode_png(&page).unwrap_or_else(|error| {
+				tracing::warn!(%error, "a brightened camera page could not be encoded; keeping it as taken");
+				png
+			});
+			let read = pages::read(&page, &mut |image: &DynamicImage| recognize(&pages::enlarged(image)));
+			keep(png, read, false, false)
+		}
 		Mode::Feeder | Mode::BothSidesAll => {
 			let blank = pages::is_blank(page);
 			let read = if blank { pages::ReadPage::default() } else { pages::read(page, recognize) };
@@ -746,18 +771,23 @@ impl OcrJob<'_> {
 						tracing::warn!(%error, "a scanned page could not be decoded again");
 						post(Event::Unreadable);
 					}
-					Ok(page) => match sort_page(&page, png, self.mode, recognize) {
-						Sorted::Blank => post(Event::Blank),
-						Sorted::Dropped => post(Event::Dropped),
-						Sorted::Keep(kept) => match self.store(*kept) {
-							Ok(stored) => post(Event::Stored(Box::new(stored))),
-							Err(event) => {
-								failed = true;
-								(self.cancel)();
-								post(event);
-							}
-						},
-					},
+					Ok(page) => {
+						if self.mode == Mode::Camera {
+							self.archive.lock().unwrap().set_resolution(pages::camera_dpi(&page));
+						}
+						match sort_page(&page, png, self.mode, recognize) {
+							Sorted::Blank => post(Event::Blank),
+							Sorted::Dropped => post(Event::Dropped),
+							Sorted::Keep(kept) => match self.store(*kept) {
+								Ok(stored) => post(Event::Stored(Box::new(stored))),
+								Err(event) => {
+									failed = true;
+									(self.cancel)();
+									post(event);
+								}
+							},
+						}
+					}
 				},
 			}
 		}
@@ -823,6 +853,13 @@ fn carry_text_over(before: &Path, after: &Path, replaced: Option<usize>) {
 		}
 		Err(error) => tracing::warn!(%error, "could not move recognized text along with a scan in progress"),
 	}
+}
+
+/// The scanner listed under the remembered name, when exactly one is and its ID is new: two scanners of the same model can't be told apart this way.
+fn same_scanner(scanners: Vec<ScannerInfo>, name: &str, old_id: &str) -> Option<ScannerInfo> {
+	let mut named = scanners.into_iter().filter(|scanner| scanner.name == name);
+	let found = named.next()?;
+	(found.id != old_id && named.next().is_none()).then_some(found)
 }
 
 fn post(event: Event) {
@@ -935,15 +972,81 @@ impl Session {
 			}
 			Event::Ended(summary) => {
 				tracing::info!(pages = summary.pages, error = ?summary.error, "a scan run ended");
-				self.run = None;
-				if self.dirty {
-					self.flush();
+				if self.may_relocate(&summary) {
+					self.relocate(summary);
+				} else {
+					self.end_run(summary);
 				}
-				// The buttons first: the focus moves, and what's said next isn't cut off by it.
-				self.show_buttons();
-				self.summarize(summary);
+			}
+			Event::Relocated { scanner, summary } => {
+				let cancelled = self.run.as_ref().is_some_and(|run| run.cancelled());
+				match scanner {
+					Some(scanner) if !cancelled && self.window.is_some() => self.scan_with(*scanner),
+					_ if cancelled => {
+						let error = Some(ScanError { kind: ErrorKind::Cancelled, message: String::new() });
+						self.end_run(ScanSummary { pages: summary.pages, error });
+					}
+					_ => self.end_run(summary),
+				}
 			}
 		}
+	}
+
+	fn end_run(&mut self, summary: ScanSummary) {
+		self.run = None;
+		if self.dirty {
+			self.flush();
+		}
+		// The buttons first: the focus moves, and what's said next isn't cut off by it.
+		self.show_buttons();
+		self.summarize(summary);
+	}
+
+	/// A remembered scanner that was plugged into another port is still offered by name, but its ID is gone (#1472); the run stays on while it is looked for.
+	fn may_relocate(&self, summary: &ScanSummary) -> bool {
+		let not_found = summary.error.as_ref().is_some_and(|error| error.kind == ErrorKind::NotFound);
+		let cancelled = self.run.as_ref().is_some_and(|run| run.cancelled());
+		not_found
+			&& !cancelled
+			&& !self.relocated
+			&& self.run_pages == 0
+			&& !self.storage_failed
+			&& self.window.is_some()
+	}
+
+	fn relocate(&mut self, summary: ScanSummary) {
+		self.relocated = true;
+		let name = Remembered::load(&self.shared.config.lock().unwrap())
+			.scanners
+			.get(&self.scanner_id)
+			.map(|entry| entry.name.clone());
+		let (scanner, old_id) = (Arc::clone(&self.shared.scanner), self.scanner_id.clone());
+		let fallback = ScanSummary { pages: summary.pages, error: summary.error.clone() };
+		let spawned = thread::Builder::new().name("paperback-scan-relocate".into()).spawn(move || {
+			let found =
+				name.and_then(|name| same_scanner(scanner.list().unwrap_or_default(), &name, &old_id)).map(Box::new);
+			post(Event::Relocated { scanner: found, summary });
+		});
+		if let Err(error) = spawned {
+			tracing::warn!(%error, "could not start looking for the scanner again");
+			self.end_run(fallback);
+		}
+	}
+
+	/// Goes on with the scanner under its new ID, with the settings it was remembered with, and remembers it under that ID from now on.
+	fn scan_with(&mut self, scanner: ScannerInfo) {
+		tracing::info!(from = %self.scanner_id, to = %scanner.id, "the scanner has a new ID; scanning with it");
+		{
+			let mut config = self.shared.config.lock().unwrap();
+			let mut remembered = Remembered::load(&config);
+			let skip_blank_sides =
+				remembered.scanners.remove(&self.scanner_id).is_some_and(|entry| entry.skip_blank_sides);
+			remembered.remember(&scanner, self.settings, skip_blank_sides);
+			remembered.save(&mut config);
+		}
+		self.scanner_id = scanner.id;
+		self.run = None;
+		app::when_unlocked(|_| start_run());
 	}
 
 	/// A flatbed page is said in full once the run ends; a feeder's first page is said in full, then a count every few seconds, with notes about particular pages kept for the end. After Done nothing is said until the end.
@@ -1247,11 +1350,13 @@ pub(crate) fn save_to(
 	if let Some(index) = manager.find_tab_by_path(source) {
 		manager.discard_scan(index, source);
 	} else {
-		store::discard(source, &manager.config.lock().unwrap());
+		store::discard(source, &mut manager.config.lock().unwrap());
 	}
-	if manager.open_file(dm, destination) {
-		manager.place_caret(position);
-	}
+	manager.open_file_then(dm, destination, move |dm, opened| {
+		if opened {
+			dm.lock().unwrap().place_caret(position);
+		}
+	});
 	Ok(())
 }
 
@@ -1287,8 +1392,8 @@ pub(crate) fn offer_unsaved_scans(frame: Frame, dm: &Rc<Mutex<DocumentManager>>,
 				.collect::<Vec<_>>()
 		},
 		move |checked, _| {
-			let config_guard = config.lock().unwrap();
-			let unsaved = store::clear_empty(checked, &config_guard);
+			let mut config_guard = config.lock().unwrap();
+			let unsaved = store::clear_empty(checked, &mut config_guard);
 			drop(config_guard);
 			if !unsaved.is_empty() {
 				ask_about(frame, &dm, &config, &unsaved);
@@ -1310,17 +1415,11 @@ fn ask_about(
 			for scan in unsaved.iter().filter(|scan| scan.state != Recovery::Unreadable) {
 				manager.open_file(dm, &scan.path);
 			}
-			update_title_from_manager(&frame, &manager);
-			manager.focus_document_text();
-			drop(manager);
-			let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
-			frame.set_menu_bar(menu_bar);
-			menu::update_menu_item_states(&frame, true);
 		}
 		UnsavedChoice::Delete => {
-			let config = config.lock().unwrap();
+			let mut config = config.lock().unwrap();
 			for scan in unsaved {
-				store::discard(&scan.path, &config);
+				store::discard(&scan.path, &mut config);
 			}
 		}
 		UnsavedChoice::Later => {}
@@ -1355,7 +1454,7 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 
 /// The Scanning window has closed: a scan still running is stopped, and the reader is taken to the document. If pages are still being read, the final count is said when they're done.
 fn finish() {
-	let Some((dm, label, pages, running, over)) = with_session(|session| {
+	let Some((dm, scanner, label, pages, running, over)) = with_session(|session| {
 		session.window = None;
 		let running = session.run.is_some();
 		if running {
@@ -1363,10 +1462,18 @@ fn finish() {
 		} else if session.dirty {
 			session.flush();
 		}
-		(Rc::clone(&session.shared.dm), session.shared.label, session.pages, running, session.is_over())
+		(
+			Rc::clone(&session.shared.dm),
+			Arc::clone(&session.shared.scanner),
+			session.shared.label,
+			session.pages,
+			running,
+			session.is_over(),
+		)
 	}) else {
 		return;
 	};
+	scanner.close();
 	if over {
 		SESSION.set(None);
 	}
@@ -1391,6 +1498,24 @@ mod tests {
 		fake::{FakeScanner, Script},
 		scan_blocking,
 	};
+
+	fn listed(id: &str, name: &str) -> ScannerInfo {
+		ScannerInfo { id: id.into(), name: name.into(), sources: vec![Source::Flatbed], problem: None }
+	}
+
+	#[test]
+	fn a_moved_scanner_is_found_by_its_name_under_a_new_id() {
+		let epson = "EPSON Perfection 3200";
+		let moved = vec![listed("canon", "Canon LiDE 400"), listed("01100000-04B8011C", epson)];
+		assert_eq!(
+			same_scanner(moved, epson, "00100000-04B8011C").map(|scanner| scanner.id).as_deref(),
+			Some("01100000-04B8011C")
+		);
+		assert_eq!(same_scanner(vec![listed("00100000-04B8011C", epson)], epson, "00100000-04B8011C"), None);
+		let twins = vec![listed("a", epson), listed("b", epson)];
+		assert_eq!(same_scanner(twins, epson, "old"), None);
+		assert_eq!(same_scanner(vec![listed("canon", "Canon LiDE 400")], epson, "old"), None);
+	}
 
 	const TEXT: &str = "The committee met on Tuesday to review the proposal and agreed that the plan should move forward after small changes were made to the budget section";
 
@@ -1638,6 +1763,25 @@ mod tests {
 		assert_eq!(outcome.archive.page_count(), 3);
 		let numbers: Vec<i32> = archive::recognized_pages(outcome.archive.path()).iter().map(|page| page.0).collect();
 		assert_eq!(numbers, vec![2]);
+	}
+
+	#[test]
+	fn a_camera_page_is_kept_brightened_and_sized_from_its_picture() {
+		let mut dim = sheet(false, false, true);
+		dim.pixels_mut().for_each(|pixel| pixel.0[0] = pixel.0[0] / 2 + 40);
+		let outcome = run_into(Mode::Camera, vec![DynamicImage::ImageLuma8(dim)], |_| {}, None);
+		assert!(matches!(&outcome.events[0], Event::Stored(stored) if stored.number == 1));
+		let mut kept = Vec::new();
+		outcome
+			.archive
+			.each_page(&mut |png| {
+				kept.push(png);
+				Ok(true)
+			})
+			.unwrap();
+		assert_eq!(archive::resolution(&kept[0]), Some(300 / 11));
+		let page = image::load_from_memory(&kept[0]).unwrap().to_luma8();
+		assert_eq!((page.get_pixel(5, 5).0[0], page.get_pixel(100, 62).0[0]), (255, 0));
 	}
 
 	#[test]

@@ -304,14 +304,17 @@ impl DocumentManager {
 			}
 		}
 		let buffer = &tab.session.handle().document().buffer;
-		let caret = outcome.shift(caret.min(buffer.end()));
+		let caret = outcome.shown.shift(caret.min(buffer.end()));
 		// The mark is document-absolute, so the insertions above moved it like the caret.
 		if let Some(mark) = tab.selection_mark.get() {
-			tab.selection_mark.set(Some(outcome.shift(mark.min(buffer.end()))));
+			tab.selection_mark.set(Some(outcome.shown.shift(mark.min(buffer.end()))));
 		}
 		refresh_after_ocr(tab, &starts, loaded_end, caret, is_active);
-		// The config's reading position, history and bookmarks are document-absolute, so the edits above moved them too.
-		self.config.lock().unwrap().shift_document_positions(&file_path.to_string_lossy(), &outcome);
+		// The config's reading position, history and bookmarks are kept in the parsed text, which the edits above moved too, and with it where any hidden picture sits.
+		let mut config = self.config.lock().unwrap();
+		let key = file_path.to_string_lossy();
+		config.shift_document_positions(&key, &outcome.parsed);
+		config.set_display_map(&key, tab.session.display_map());
 	}
 
 	/// Silent for a closed or re-read job, or a queued count would cut off "Document reloaded."

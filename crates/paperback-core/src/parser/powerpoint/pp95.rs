@@ -24,10 +24,13 @@ pub(super) fn slide_texts(stream: &[u8]) -> Vec<String> {
 
 /// `slide` is the slide being read, if any; a run under that slide's notes, or outside any slide, is not slide text.
 fn collect(data: &[u8], slide: Option<usize>, in_notes: bool, slides: &mut Vec<Vec<String>>) {
-	let mut offset = 0;
-	while let Some((record_type, mark, len, last)) = header(data, offset) {
+	// A stack of where each level is up to, not recursion: containers nest as deep as the file says, and a crafted one overflowed the thread's stack.
+	let mut levels = vec![(data, 0, slide, in_notes)];
+	while let Some((data, offset, slide, in_notes)) = levels.pop() {
+		let Some((record_type, mark, len, last)) = header(data, offset) else { continue };
 		let start = offset + HEADER_SIZE;
-		let Some(body) = data.get(start..start + len) else { return };
+		let Some(body) = start.checked_add(len).and_then(|end| data.get(start..end)) else { continue };
+		levels.push((data, start + len, slide, in_notes));
 		if record_type == TEXT && last == TEXT_MARK {
 			if let (Some(index), false) = (slide, in_notes) {
 				slides[index].push(WINDOWS_1252.decode(body).0.into_owned());
@@ -39,9 +42,8 @@ fn collect(data: &[u8], slide: Option<usize>, in_notes: bool, slides: &mut Vec<V
 			} else {
 				slide
 			};
-			collect(body, slide, in_notes || record_type == NOTES, slides);
+			levels.push((body, 0, slide, in_notes || record_type == NOTES));
 		}
-		offset = start + len;
 	}
 }
 

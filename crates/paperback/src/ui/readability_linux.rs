@@ -23,14 +23,14 @@ fn text_view(text_ctrl: TextCtrl) -> Option<NonNull<c_void>> {
 	NonNull::new(unsafe { gtk_bin_get_child(scrolled.as_ptr()) })
 }
 
-pub fn apply_margins(text_ctrl: TextCtrl, pixels: i32) {
+pub fn apply_margins(text_ctrl: TextCtrl, side: i32, top: i32) {
 	let Some(view) = text_view(text_ctrl) else { return };
 	let view = view.as_ptr();
 	unsafe {
-		gtk_text_view_set_left_margin(view, pixels);
-		gtk_text_view_set_right_margin(view, pixels);
-		gtk_text_view_set_top_margin(view, pixels);
-		gtk_text_view_set_bottom_margin(view, pixels);
+		gtk_text_view_set_left_margin(view, side);
+		gtk_text_view_set_right_margin(view, side);
+		gtk_text_view_set_top_margin(view, top);
+		gtk_text_view_set_bottom_margin(view, top);
 	}
 }
 

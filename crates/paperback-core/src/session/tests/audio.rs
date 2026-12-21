@@ -21,6 +21,7 @@ fn session_with_audio(timeline: AudioTimeline) -> DocumentSession {
 		parser_flags: ParserFlags::empty(),
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 

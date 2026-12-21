@@ -3,43 +3,41 @@
 use super::ConfigManager;
 use crate::{
 	config::settings::{Bookmark, StoredBookmark},
+	display::DisplayMap,
 	document::DocPos,
 };
 
 impl ConfigManager {
-	pub fn add_bookmark(&self, path: &str, start: DocPos, end: DocPos, note: &str) {
+	pub fn add_bookmark(&mut self, path: &str, start: DocPos, end: DocPos, note: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			if doc.bookmarks.iter().any(|bm| is_text_bookmark_at(bm, start, end)) {
-				return;
-			}
-			doc.bookmarks.push(StoredBookmark { start, end, note: note.to_string(), audio_ms: None });
-			sort_bookmarks(&mut doc.bookmarks);
+		let (start, end) = (self.to_parsed(path, start), self.to_parsed(path, end));
+		let doc = self.doc_mut(path);
+		if doc.bookmarks.iter().any(|bm| is_text_bookmark_at(bm, start, end)) {
+			return;
 		}
-		self.dirty.set(true);
+		doc.bookmarks.push(StoredBookmark { start, end, note: note.to_string(), audio_ms: None });
+		sort_bookmarks(&mut doc.bookmarks);
+
+		self.dirty = true;
 	}
 
-	pub fn remove_bookmark(&self, path: &str, start: DocPos, end: DocPos) {
+	/// Matched in the shown text, where `start` and `end` came from, since a bookmark on a hidden picture is shown where the picture was and so can't be found by converting them back.
+	pub fn remove_bookmark(&mut self, path: &str, start: DocPos, end: DocPos) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			if let Some(idx) = doc.bookmarks.iter().position(|bm| is_text_bookmark_at(bm, start, end)) {
-				doc.bookmarks.remove(idx);
-			}
+		let map = self.display_map(path);
+		let doc = self.doc_mut(path);
+		if let Some(idx) = doc.bookmarks.iter().position(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
+			doc.bookmarks.remove(idx);
 		}
-		self.dirty.set(true);
+
+		self.dirty = true;
 	}
 
-	pub fn toggle_bookmark(&self, path: &str, start: DocPos, end: DocPos, note: &str) {
+	pub fn toggle_bookmark(&mut self, path: &str, start: DocPos, end: DocPos, note: &str) {
 		if self.get_bookmarks(path).iter().any(|bm| bm.audio_ms.is_none() && bm.start == start && bm.end == end) {
 			self.remove_bookmark(path, start, end);
 		} else {
@@ -47,87 +45,78 @@ impl ConfigManager {
 		}
 	}
 
-	pub fn update_bookmark_note(&self, path: &str, start: DocPos, end: DocPos, note: &str) {
+	pub fn update_bookmark_note(&mut self, path: &str, start: DocPos, end: DocPos, note: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_text_bookmark_at(bm, start, end)) {
-				bm.note = note.to_string();
-			}
+		let map = self.display_map(path);
+		let doc = self.doc_mut(path);
+		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
+			bm.note = note.to_string();
 		}
-		self.dirty.set(true);
+
+		self.dirty = true;
 	}
 
 	pub fn get_bookmarks(&self, path: &str) -> Vec<Bookmark> {
 		if !self.initialized {
 			return Vec::new();
 		}
-		let key = self.get_doc_key(path);
-		self.data
-			.borrow()
-			.documents
-			.get(&key)
-			.map(|d| {
-				d.bookmarks
-					.iter()
-					.map(|bm| Bookmark { start: bm.start, end: bm.end, note: bm.note.clone(), audio_ms: bm.audio_ms })
-					.collect()
-			})
-			.unwrap_or_default()
+		let doc = self.doc(path);
+		doc.map(|d| {
+			d.bookmarks
+				.iter()
+				.map(|bm| Bookmark {
+					start: self.to_shown(path, bm.start),
+					end: self.to_shown(path, bm.end),
+					note: bm.note.clone(),
+					audio_ms: bm.audio_ms,
+				})
+				.collect()
+		})
+		.unwrap_or_default()
 	}
 
-	pub fn add_audio_bookmark(&self, path: &str, position: DocPos, audio_ms: u64, note: &str) {
+	pub fn add_audio_bookmark(&mut self, path: &str, position: DocPos, audio_ms: u64, note: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			if doc.bookmarks.iter().any(|bm| bm.audio_ms == Some(audio_ms)) {
-				return;
-			}
-			doc.bookmarks.push(StoredBookmark {
-				start: position,
-				end: position,
-				note: note.to_string(),
-				audio_ms: Some(audio_ms),
-			});
-			sort_bookmarks(&mut doc.bookmarks);
+		let position = self.to_parsed(path, position);
+		let doc = self.doc_mut(path);
+		if doc.bookmarks.iter().any(|bm| bm.audio_ms == Some(audio_ms)) {
+			return;
 		}
-		self.dirty.set(true);
+		doc.bookmarks.push(StoredBookmark {
+			start: position,
+			end: position,
+			note: note.to_string(),
+			audio_ms: Some(audio_ms),
+		});
+		sort_bookmarks(&mut doc.bookmarks);
+
+		self.dirty = true;
 	}
 
-	pub fn remove_audio_bookmark(&self, path: &str, audio_ms: u64) {
+	pub fn remove_audio_bookmark(&mut self, path: &str, audio_ms: u64) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			doc.bookmarks.retain(|bm| bm.audio_ms != Some(audio_ms));
-		}
-		self.dirty.set(true);
+		let doc = self.doc_mut(path);
+		doc.bookmarks.retain(|bm| bm.audio_ms != Some(audio_ms));
+
+		self.dirty = true;
 	}
 
-	pub fn update_audio_bookmark_note(&self, path: &str, audio_ms: u64, note: &str) {
+	pub fn update_audio_bookmark_note(&mut self, path: &str, audio_ms: u64, note: &str) {
 		if !self.initialized {
 			return;
 		}
-		{
-			let key = self.get_doc_key(path);
-			let mut data = self.data.borrow_mut();
-			let doc = Self::doc_entry_mut(&mut data, key, path);
-			if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| bm.audio_ms == Some(audio_ms)) {
-				bm.note = note.to_string();
-			}
+		let doc = self.doc_mut(path);
+		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| bm.audio_ms == Some(audio_ms)) {
+			bm.note = note.to_string();
 		}
-		self.dirty.set(true);
+
+		self.dirty = true;
 	}
 
 	/// The text bookmark a reader is on when reading `start..end`, such as the paragraph being read aloud: one made mid-paragraph, or as a range on desktop, still counts. An empty range matches only a bookmark at `start`.
@@ -152,6 +141,10 @@ fn is_text_bookmark_at(bookmark: &StoredBookmark, start: DocPos, end: DocPos) ->
 	bookmark.audio_ms.is_none() && bookmark.start == start && bookmark.end == end
 }
 
+fn is_shown_bookmark_at(bookmark: &StoredBookmark, map: &DisplayMap, start: DocPos, end: DocPos) -> bool {
+	bookmark.audio_ms.is_none() && map.to_shown(bookmark.start) == start && map.to_shown(bookmark.end) == end
+}
+
 fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
 	bookmarks.sort_by_key(|bm| (bm.start, bm.audio_ms));
 }
@@ -166,10 +159,59 @@ mod tests {
 		config
 	}
 
+	/// "One.\n[Image: a cat]\nTwo.\n" shown with its picture hidden as "One.\nTwo.\n".
+	fn hidden_picture() -> DisplayMap {
+		use crate::{
+			display::{self, DisplaySettings},
+			document::{Document, DocumentBuffer, Marker, MarkerType},
+		};
+		let mut buffer = DocumentBuffer::with_content("One.\n[Image: a cat]\nTwo.\n".to_string());
+		buffer.add_marker(Marker::new(MarkerType::Image, 5.into()).with_length(14.into()));
+		let mut doc = Document::new();
+		doc.set_buffer(buffer);
+		display::build(&doc, DisplaySettings { hide_images: true }).unwrap().1
+	}
+
+	/// Amir's case on #1357: turning pictures off and on again must leave every bookmark on the words it was made on.
+	#[test]
+	fn a_bookmark_stays_on_its_words_whether_pictures_are_shown_or_not() {
+		let mut config = config();
+		config.add_bookmark("book", 20.into(), 24.into(), "two");
+		config.set_display_map("book", &hidden_picture());
+		let shown = &config.get_bookmarks("book")[0];
+		assert_eq!((shown.start, shown.end), (5.into(), 9.into()));
+		config.add_bookmark("book", 0.into(), 4.into(), "one");
+		config.set_display_map("book", &DisplayMap::default());
+		let starts: Vec<DocPos> = config.get_bookmarks("book").iter().map(|bm| bm.start).collect();
+		assert_eq!(starts, [DocPos::from(0), DocPos::from(20)]);
+	}
+
+	#[test]
+	fn a_bookmark_on_a_hidden_picture_can_still_be_removed() {
+		let mut config = config();
+		config.add_bookmark("book", 7.into(), 7.into(), "");
+		config.set_display_map("book", &hidden_picture());
+		let shown = config.get_bookmarks("book")[0].clone();
+		assert_eq!(shown.start, DocPos::from(5));
+		config.remove_bookmark("book", shown.start, shown.end);
+		assert!(config.get_bookmarks("book").is_empty());
+	}
+
+	#[test]
+	fn the_reading_position_and_history_are_kept_in_the_parsed_text() {
+		let mut config = config();
+		config.set_display_map("book", &hidden_picture());
+		config.set_document_position("book", 5.into());
+		config.set_navigation_history("book", &[7.into()], 0);
+		config.set_display_map("book", &DisplayMap::default());
+		assert_eq!(config.get_document_position("book"), DocPos::from(20));
+		assert_eq!(config.get_navigation_history("book").positions, [DocPos::from(22)]);
+	}
+
 	/// The reported case: every bookmark in a chapterless MP3 is at position 0, so the second removed the first.
 	#[test]
 	fn two_audio_bookmarks_in_one_chapter_are_both_kept() {
-		let config = config();
+		let mut config = config();
 		config.add_audio_bookmark("book.mp3", 0.into(), 10_000, "");
 		config.add_audio_bookmark("book.mp3", 0.into(), 60_000, "");
 		let times: Vec<_> = config.get_bookmarks("book.mp3").iter().map(|bm| bm.audio_ms).collect();
@@ -183,7 +225,7 @@ mod tests {
 
 	#[test]
 	fn a_bookmark_a_moment_away_is_found_but_one_further_off_is_not() {
-		let config = config();
+		let mut config = config();
 		config.add_audio_bookmark("book.mp3", 0.into(), 10_000, "");
 		assert_eq!(Some(10_000), config.audio_bookmark_near("book.mp3", 10_400, 1000).and_then(|bm| bm.audio_ms));
 		assert!(config.audio_bookmark_near("book.mp3", 12_000, 1000).is_none());
@@ -191,7 +233,7 @@ mod tests {
 
 	#[test]
 	fn text_and_audio_bookmarks_at_one_position_stay_separate() {
-		let config = config();
+		let mut config = config();
 		config.add_bookmark("book.mp3", 0.into(), 0.into(), "text");
 		config.add_audio_bookmark("book.mp3", 0.into(), 5000, "audio");
 		config.remove_bookmark("book.mp3", 0.into(), 0.into());
@@ -206,7 +248,7 @@ mod tests {
 
 	#[test]
 	fn a_bookmark_anywhere_in_the_paragraph_is_found_but_not_one_past_it() {
-		let config = config();
+		let mut config = config();
 		config.add_bookmark("book.epub", 15.into(), 15.into(), "mid");
 		config.add_bookmark("book.epub", 30.into(), 30.into(), "");
 		assert_eq!("mid", config.text_bookmark_in("book.epub", 10.into(), 30.into()).unwrap().note);
@@ -216,7 +258,7 @@ mod tests {
 
 	#[test]
 	fn an_audio_bookmark_is_not_a_text_bookmark_in_range() {
-		let config = config();
+		let mut config = config();
 		config.add_audio_bookmark("book.mp3", 0.into(), 5000, "");
 		assert!(config.text_bookmark_in("book.mp3", 0.into(), 10.into()).is_none());
 	}

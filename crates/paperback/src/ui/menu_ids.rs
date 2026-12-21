@@ -106,6 +106,8 @@ seq_ids!(BASE + 500 => VIEW_HELP_BROWSER, VIEW_HELP_PAPERBACK, CHECK_FOR_UPDATES
 
 seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES);
 
+seq_ids!(BASE + 530 => BRAILLE_CODE_SHARED, BRAILLE_CODE_EBAE, BRAILLE_CODE_UEB);
+
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
@@ -121,6 +123,10 @@ pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 4] = {
 		(PAGE_LAYOUT_LINES, Some(PageLayout::Lines)),
 	]
 };
+
+/// The View menu's braille code items and the table each gives the open braille book, `None` following the app's own and telling EBAE from UEB.
+pub const BRAILLE_CODES: [(i32, Option<&str>); 3] =
+	[(BRAILLE_CODE_SHARED, None), (BRAILLE_CODE_EBAE, Some("en-us-g2.ctb")), (BRAILLE_CODE_UEB, Some("en-ueb-g2.ctb"))];
 
 pub const fn action_to_menu_id(action: ActionId) -> i32 {
 	use paperback_core::config::ActionId;

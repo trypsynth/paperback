@@ -1,10 +1,15 @@
-use std::{collections::HashSet, sync::Mutex};
+use std::{
+	collections::HashSet,
+	sync::{Arc, Mutex},
+};
 
 use crate::{
 	config::{Bookmark, ConfigManager, DocumentSpeech, NavigationUnit},
+	display::DisplayMap,
 	document::{DocPos, PageLayout},
 	parser::ParserRegistry,
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
+	session::DocumentSession,
 	speech::{RuleProblem, SpeechRule, Voice, apply_rules},
 	types::{BookmarkFfi, BookmarkStepFfi},
 };
@@ -28,6 +33,11 @@ impl ConfigManagerFfi {
 
 	pub(crate) fn with<R>(&self, f: impl FnOnce(&ConfigManager) -> R) -> R {
 		f(&self.inner.lock().unwrap())
+	}
+
+	#[cfg(test)]
+	pub(crate) fn with_mut<R>(&self, f: impl FnOnce(&mut ConfigManager) -> R) -> R {
+		f(&mut self.inner.lock().unwrap())
 	}
 }
 
@@ -99,6 +109,16 @@ impl ConfigManagerFfi {
 		self.inner.lock().unwrap().associate_uri_with_local_file(&uri, &local_path);
 	}
 
+	/// Before any position of the document's is read or saved, and again whenever a new session replaces its old one, since the config keeps positions in the parsed text.
+	pub fn set_display_map(&self, path: String, session: Arc<DocumentSession>) {
+		self.inner.lock().unwrap().set_display_map(&path, session.display_map());
+	}
+
+	/// When the document closes, so its positions are no longer converted for a session that's gone.
+	pub fn forget_display_map(&self, path: String) {
+		self.inner.lock().unwrap().set_display_map(&path, &DisplayMap::default());
+	}
+
 	pub fn set_document_position(&self, path: String, position: DocPos) {
 		self.inner.lock().unwrap().set_document_position(&path, position);
 	}
@@ -109,6 +129,11 @@ impl ConfigManagerFfi {
 
 	pub fn seed_document_position(&self, path: String, position: DocPos) {
 		self.inner.lock().unwrap().seed_document_position(&path, position);
+	}
+
+	/// With the document's start position, so its own notes, such as a Kurzweil 1000 book's, become notes N moves between.
+	pub fn seed_document_notes(&self, path: String, session: Arc<DocumentSession>) {
+		self.inner.lock().unwrap().seed_document_notes(&path, session.document_notes());
 	}
 
 	/// `time_ms < 0` leaves the stored value alone, so a document that hasn't started playing can't wipe it.
@@ -202,7 +227,7 @@ impl ConfigManagerFfi {
 	}
 
 	pub fn clear_recent_documents(&self) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		inner.clear_recent_documents();
 		inner.flush();
 	}
@@ -280,7 +305,7 @@ impl ConfigManagerFfi {
 
 	/// A point bookmark at `position`, or at the playback time for an audio-only book. Saved straight away, as desktop does.
 	pub fn add_bookmark(&self, path: String, position: DocPos, audio_ms: Option<i64>, note: String) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.add_audio_bookmark(&path, position, ms, &note),
 			None => inner.add_bookmark(&path, position, position, &note),
@@ -290,7 +315,7 @@ impl ConfigManagerFfi {
 
 	/// Takes the bookmark as [`Self::bookmark_at`] or a row gave it, so a range bookmark made on desktop is removed whole.
 	pub fn remove_bookmark(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.remove_audio_bookmark(&path, ms),
 			None => inner.remove_bookmark(&path, start, end),
@@ -299,7 +324,7 @@ impl ConfigManagerFfi {
 	}
 
 	pub fn set_bookmark_note(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>, note: String) {
-		let inner = self.inner.lock().unwrap();
+		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.update_audio_bookmark_note(&path, ms, &note),
 			None => inner.update_bookmark_note(&path, start, end, &note),

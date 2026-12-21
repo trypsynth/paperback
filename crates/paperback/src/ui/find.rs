@@ -1,5 +1,6 @@
 use std::{
 	cell::{Cell, RefCell},
+	path::PathBuf,
 	rc::Rc,
 	sync::Mutex,
 };
@@ -30,6 +31,19 @@ use crate::ui::navigation::announce;
 
 const MAX_FIND_HISTORY_SIZE: usize = 10;
 
+/// The document Find All searched, so Go doesn't reveal its offsets in another tab, or in this one after a reload moved its text.
+#[derive(PartialEq, Eq)]
+struct SearchedDocument {
+	path: PathBuf,
+	end: DocPos,
+}
+
+impl SearchedDocument {
+	fn of(tab: &DocumentTab) -> Self {
+		Self { path: tab.file_path.clone(), end: tab.session.handle().document().buffer.end() }
+	}
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum FindView {
 	Query,
@@ -57,6 +71,7 @@ pub struct FindDialogState {
 	last_match: Rc<Cell<Option<(DocPos, DocPos)>>>,
 	result_rows: Rc<RefCell<Vec<FindAllLine>>>,
 	result_labels: Rc<RefCell<Vec<String>>>,
+	searched: Rc<RefCell<Option<SearchedDocument>>>,
 }
 
 impl FindDialogState {
@@ -119,6 +134,7 @@ impl FindDialogState {
 			last_match: Rc::new(Cell::new(None)),
 			result_rows,
 			result_labels,
+			searched: Rc::new(RefCell::new(None)),
 		};
 		state.reload_history(config);
 		state.save_settings(config);
@@ -293,16 +309,9 @@ pub fn show_find_dialog(
 		return;
 	};
 	state.switch_to_query_view();
-	let text_ctrl = {
-		let dm = doc_manager.lock().unwrap();
-		dm.active_tab().map(|tab| tab.text_ctrl)
-	};
-	if let Some(text_ctrl) = text_ctrl {
-		let (start, end) = text_ctrl.get_selection();
-		if start != end {
-			let selection = text_ctrl.get_string_selection();
-			state.set_find_text(&selection);
-		}
+	let selection = doc_manager.lock().unwrap().active_tab().map(DocumentTab::selected_text).unwrap_or_default();
+	if !selection.is_empty() {
+		state.set_find_text(&selection);
 	}
 	state.dialog.show(true);
 	state.dialog.raise();
@@ -313,16 +322,9 @@ fn ensure_query(state: &FindDialogState, doc_manager: &Rc<Mutex<DocumentManager>
 	if !state.find_text().trim().is_empty() {
 		return true;
 	}
-	let text_ctrl = {
-		let dm = doc_manager.lock().unwrap();
-		dm.active_tab().map(|tab| tab.text_ctrl)
-	};
-	if let Some(text_ctrl) = text_ctrl {
-		let (start, end) = text_ctrl.get_selection();
-		if start != end {
-			let selection = text_ctrl.get_string_selection();
-			state.set_find_text(&selection);
-		}
+	let selection = doc_manager.lock().unwrap().active_tab().map(DocumentTab::selected_text).unwrap_or_default();
+	if !selection.is_empty() {
+		state.set_find_text(&selection);
 	}
 	!state.find_text().trim().is_empty()
 }

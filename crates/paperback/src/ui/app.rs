@@ -16,8 +16,6 @@ use paperback_core::config::ConfigManager;
 use wxdragon::{app, prelude::*};
 
 use super::MainWindow;
-#[cfg(target_os = "windows")]
-use super::link_format;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 use crate::ipc::commands_from_message;
 #[cfg(target_os = "linux")]
@@ -44,9 +42,6 @@ impl PaperbackApp {
 		migrate_if_needed();
 		let mut config = ConfigManager::new();
 		let _ = config.initialize(config_toml_path());
-		// Before the main window, which restores the documents left open.
-		#[cfg(target_os = "windows")]
-		link_format::set_link_marking(!config.get_app_bool("remove_links", false));
 		{
 			let mut translations = TranslationManager::instance().lock().unwrap();
 			translations.initialize();
@@ -192,7 +187,8 @@ pub fn quit_for_update() {
 	// macOS posts live-region announcements on the next run-loop iteration, so the window stays alive briefly without blocking the UI thread.
 	thread::spawn(|| {
 		thread::sleep(Duration::from_secs(2));
-		wx_utils::post_to_ui(finish_quit_for_update);
+		// The close handler locks the document manager, so closing inside a modal that holds it, like a password prompt the update offer opened over, hung for good.
+		when_unlocked(|_| finish_quit_for_update());
 	});
 }
 

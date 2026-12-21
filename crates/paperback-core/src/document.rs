@@ -35,6 +35,8 @@ pub struct Document {
 	pub audio_only: bool,
 	/// Where the file says reading left off, as QRead's books keep it; used only until Paperback has a position of its own for the document.
 	pub start_position: Option<DocPos>,
+	/// Notes the reader made in the program the file comes from, as Kurzweil 1000's books keep them, each on the place it was made; taken into Paperback's own notes the first time the document is opened.
+	pub notes: Vec<(DocPos, String)>,
 }
 
 impl Document {
@@ -52,6 +54,7 @@ impl Document {
 			audio: None,
 			audio_only: false,
 			start_position: None,
+			notes: Vec::new(),
 		}
 	}
 
@@ -65,6 +68,33 @@ impl Document {
 	pub fn with_author(mut self, author: String) -> Self {
 		self.author = author;
 		self
+	}
+
+	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position and notes as well as the markers, which are sorted again afterwards.
+	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
+		let outcome = self.buffer.replace_ranges(edits);
+		if outcome.is_empty() {
+			return outcome;
+		}
+		for position in self.id_positions.values_mut() {
+			*position = outcome.shift(*position);
+		}
+		if let Some(audio) = self.audio.as_mut() {
+			audio.shift_positions(|position| outcome.shift(position));
+		}
+		self.start_position = self.start_position.map(|position| outcome.shift(position));
+		for (position, _) in &mut self.notes {
+			*position = outcome.shift(*position);
+		}
+		// Left behind, every entry after a recognized page pointed into the text before it.
+		let mut toc: Vec<&mut TocItem> = self.toc_items.iter_mut().collect();
+		while let Some(item) = toc.pop() {
+			item.offset = outcome.shift(item.offset);
+			toc.extend(item.children.iter_mut());
+		}
+		self.buffer.markers.sort_by_key(|m| m.position);
+		self.stats.take();
+		outcome
 	}
 
 	pub fn set_buffer(&mut self, buffer: DocumentBuffer) {
@@ -141,6 +171,8 @@ pub struct ParseSettings {
 	pub markdown_dollar_math: bool,
 	/// The liblouis table Braille Ready Files and PEF books are back-translated with, one of [`crate::parser::braille::braille_tables`].
 	pub braille_table: &'static str,
+	/// The reader chose `braille_table` for this book, so neither the book's own word on its code nor how its braille looks changes it.
+	pub braille_table_fixed: bool,
 	/// Braille books keep their braille, as Unicode braille, for a reader on a braille display, whose screen reader would otherwise translate the print back into braille.
 	pub keep_braille: bool,
 }
@@ -153,6 +185,7 @@ impl Default for ParseSettings {
 			strip_running_text: true,
 			markdown_dollar_math: true,
 			braille_table: braille::DEFAULT_TABLE,
+			braille_table_fixed: false,
 			keep_braille: false,
 		}
 	}
@@ -171,6 +204,7 @@ pub struct ParserContext {
 	pub markdown_dollar_math: bool,
 	/// Still read when `keep_braille` is on, since it says which braille ASCII a BRF is written in.
 	pub braille_table: &'static str,
+	pub braille_table_fixed: bool,
 	pub keep_braille: bool,
 }
 
@@ -186,6 +220,7 @@ impl ParserContext {
 			strip_running_text: true,
 			markdown_dollar_math: true,
 			braille_table: braille::DEFAULT_TABLE,
+			braille_table_fixed: false,
 			keep_braille: false,
 		}
 	}
@@ -226,6 +261,13 @@ impl ParserContext {
 		self
 	}
 
+	/// The table given is the reader's choice for this book, so it is kept whatever the book says or looks to be in.
+	#[must_use]
+	pub const fn with_braille_table_fixed(mut self, fixed: bool) -> Self {
+		self.braille_table_fixed = fixed;
+		self
+	}
+
 	#[must_use]
 	pub const fn with_keep_braille(mut self, keep: bool) -> Self {
 		self.keep_braille = keep;
@@ -239,6 +281,7 @@ impl ParserContext {
 		self.strip_running_text = settings.strip_running_text;
 		self.markdown_dollar_math = settings.markdown_dollar_math;
 		self.braille_table = settings.braille_table;
+		self.braille_table_fixed = settings.braille_table_fixed;
 		self.keep_braille = settings.keep_braille;
 		self
 	}

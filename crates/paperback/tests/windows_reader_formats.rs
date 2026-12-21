@@ -20,6 +20,10 @@ pub mod rtf;
 pub mod rtf_stream;
 
 #[cfg(target_os = "windows")]
+#[expect(
+	unused_imports,
+	reason = "the included module's unit tests compile here without the test harness that would run them"
+)]
 #[path = "../src/ui/readability.rs"]
 pub mod readability;
 
@@ -65,7 +69,10 @@ mod support {
 	};
 	use wxdragon::prelude::*;
 
-	use crate::{rtf::RtfFontInfo, text_window::CtrlPos};
+	use crate::{
+		rtf::{RtfBase, RtfLook},
+		text_window::CtrlPos,
+	};
 
 	/// Every char of the test texts is one unit of the control, so positions and units agree.
 	pub fn unit(position: DocPos) -> CtrlPos {
@@ -92,9 +99,9 @@ mod support {
 		cf.Base
 	}
 
-	pub fn font_info(text_ctrl: TextCtrl) -> RtfFontInfo {
+	pub fn font_info(text_ctrl: TextCtrl) -> RtfBase {
 		let font = text_ctrl.get_font().expect("the control has a font");
-		RtfFontInfo { face_name: font.get_face_name(), point_size: font.get_point_size() }
+		RtfBase { face_name: font.get_face_name(), point_size: font.get_point_size(), look: RtfLook::default() }
 	}
 }
 
@@ -112,8 +119,8 @@ mod paragraph_styles {
 
 	use crate::{
 		paragraph_format::apply_paragraph_formats,
-		readability::apply_readability_format_to_ctrl,
-		rtf::{build_rtf, build_rtf_for_whole_control},
+		readability::{ParagraphLook, apply_readability_format_to_ctrl},
+		rtf::{RtfBase, build_rtf, build_rtf_for_whole_control},
 		rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
 		support::{characters_at, font_info, hwnd, unit},
 		ui::reader_ctrl::ReaderCtrl,
@@ -192,7 +199,56 @@ mod paragraph_styles {
 		}
 	}
 
+	/// Line spacing in twentieths of a line: the formatting pass stores one and a half and double as rules of their own, and RTF as a multiple.
+	fn line_spacing(pf: &PARAFORMAT2) -> i32 {
+		match pf.bLineSpacingRule {
+			0 => 20,
+			1 => 30,
+			2 => 40,
+			_ => pf.dyLineSpacing,
+		}
+	}
+
+	/// The indent, space after, line spacing, alignment, style and list of the paragraph at `position`.
+	fn look_at(text_ctrl: TextCtrl, position: i64) -> (i32, i32, i32, u16, i16, bool) {
+		let pf = paragraph_at(text_ctrl, position);
+		let alignment = pf.Base.wAlignment.0;
+		(pf.Base.dxStartIndent, pf.dySpaceAfter, line_spacing(&pf), alignment, pf.sStyle, is_list_item(&pf))
+	}
+
+	/// The look goes into the RTF instead of on afterwards (#1456), so it has to come out as the formatting pass would have it.
+	fn assert_rtf_carries_the_look(text_ctrl: TextCtrl, look: ParagraphLook) {
+		let load = |base: &RtfBase| {
+			assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control(CONTENT, &[], &FORMATS, base)));
+		};
+		let looks = || [INTRO, TITLE, LIST[0], LIST[1], BODY].map(|position| look_at(text_ctrl, position));
+		load(&font_info(text_ctrl));
+		apply_readability_format_to_ctrl(
+			text_ctrl,
+			look.line_spacing,
+			look.paragraph_spacing,
+			look.letter_spacing,
+			look.alignment,
+		);
+		let passed = looks();
+		load(&RtfBase { look: look.rtf(), ..font_info(text_ctrl) });
+		assert_eq!(text_ctrl.get_value(), CONTENT, "{look:?}: the text is untouched");
+		assert_eq!(looks(), passed, "{look:?}: loaded as RTF against formatted afterwards");
+	}
+
 	pub fn run(text_ctrl: TextCtrl) {
+		for setting in 0..=3 {
+			assert_rtf_carries_the_look(
+				text_ctrl,
+				ParagraphLook {
+					line_spacing: setting.min(2),
+					paragraph_spacing: setting.min(2),
+					letter_spacing: setting.min(2),
+					alignment: setting,
+				},
+			);
+		}
+		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf(CONTENT, &[], &[], &font_info(text_ctrl))));
 		text_ctrl.set_value(CONTENT);
 		let unformatted = appearance(text_ctrl);
 		apply_paragraph_formats(ReaderCtrl::new(text_ctrl), unit, &FORMATS);
@@ -243,16 +299,22 @@ mod link_marks {
 		document::{DocLen, DocPos, MarkerType},
 		session::LineMarker,
 	};
-	use windows::Win32::UI::Controls::RichEdit::{CFE_LINK, tomLink, tomStart};
+	use windows::Win32::{
+		Foundation::{LPARAM, WPARAM},
+		UI::{
+			Controls::RichEdit::{CFE_LINK, EM_GETPARAFORMAT, PARAFORMAT2, tomLink, tomStart},
+			WindowsAndMessaging::SendMessageW,
+		},
+	};
 	use wxdragon::prelude::*;
 
 	use crate::{
 		link_format::apply_link_marks,
 		paragraph_format::text_document,
-		readability::apply_readability_format_to_ctrl,
-		rtf::{build_rtf, build_rtf_for_whole_control},
+		readability::{ParagraphLook, apply_readability_format_to_ctrl},
+		rtf::{RtfBase, build_rtf, build_rtf_for_whole_control},
 		rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
-		support::{characters_at, font_info, unit},
+		support::{characters_at, font_info, hwnd, unit},
 		text_window::CtrlPos,
 		ui::reader_ctrl::ReaderCtrl,
 	};
@@ -332,11 +394,31 @@ mod link_marks {
 		assert_marked(text_ctrl, LINK, "rtf");
 		// An appended chunk's markers are local to the chunk, as a window extension's are.
 		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control("Intro\n", &[], &[], &font)));
+		assert_eq!(space_after(text_ctrl, 0), 0, "rtf append: the window starts without the look");
 		let base = text_ctrl.get_last_position();
 		assert!(append_rtf_into_ctrl(text_ctrl, &build_rtf("Text link Body", &[], &[], &font)));
 		assert_eq!(text_ctrl.get_value(), "Intro\nText link Body", "rtf append: the chunk lands after the text");
 		mark(text_ctrl, |offset| unit(offset) + base, &markers(5), "rtf append");
 		assert_marked(text_ctrl, base + 5, "rtf append");
+		let look = ParagraphLook::default().rtf();
+		let font = RtfBase { look, ..font };
+		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control("Intro\n", &[], &[], &font)));
+		assert!(append_rtf_into_ctrl(text_ctrl, &build_rtf("Text link Body\nMore text\n", &[], &[], &font)));
+		mark(text_ctrl, |offset| unit(offset) + base, &markers(5), "look");
+		for position in [0, base, base + 5, base + 15] {
+			assert_eq!(space_after(text_ctrl, position), look.space_after, "look: still there at {position}");
+		}
+	}
+
+	#[expect(clippy::cast_possible_truncation, reason = "Win32 struct sizes fit a u32")]
+	fn space_after(text_ctrl: TextCtrl, position: i64) -> i32 {
+		let mut pf = PARAFORMAT2::default();
+		pf.Base.cbSize = size_of::<PARAFORMAT2>() as u32;
+		text_ctrl.set_selection(position, position);
+		unsafe {
+			SendMessageW(hwnd(text_ctrl), EM_GETPARAFORMAT, Some(WPARAM(0)), Some(LPARAM(&raw mut pf as isize)));
+		}
+		pf.dySpaceAfter
 	}
 }
 

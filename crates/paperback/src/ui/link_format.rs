@@ -1,6 +1,4 @@
 //! Marks links with `RichEdit`'s link effect.
-use std::sync::atomic::{AtomicBool, Ordering};
-
 use paperback_core::{
 	document::{DocPos, MarkerType},
 	session::LineMarker,
@@ -14,19 +12,8 @@ use wxdragon::prelude::*;
 use super::paragraph_format::{change_text_document, text_document, text_range};
 use crate::{text_window::CtrlPos, ui::reader_ctrl::ReaderCtrl};
 
-/// Global because the window reloads that mark links have no `ConfigManager` (see `reload_window_around`); set at startup and whenever Settings is saved.
-static MARK_LINKS: AtomicBool = AtomicBool::new(true);
-
-/// Off reads as before #1326: links are still found, listed and followed, but a screen reader doesn't say "link" on them. With NVDA, replacing a loaded window that holds marked links can leave it reading the old text after a far jump (#1331), so leaving them unmarked is also a way round that.
-pub fn set_link_marking(on: bool) {
-	MARK_LINKS.store(on, Ordering::Relaxed);
-}
-
 /// Every format change in the reading control makes `RichEdit` update each UI Automation range a screen reader holds on it, each counted from the start of the text, so marking the thousands of links at the end of a big book in place took minutes (#1331). They're marked in a hidden copy instead, which no screen reader holds ranges on, and come back in one replace.
 pub fn apply_link_marks(text_ctrl: ReaderCtrl, place: impl Fn(DocPos) -> CtrlPos, markers: &[LineMarker]) {
-	if !MARK_LINKS.load(Ordering::Relaxed) {
-		return;
-	}
 	let links: Vec<&LineMarker> = markers.iter().filter(|marker| marker.mtype == MarkerType::Link).collect();
 	let (Some(start), Some(end)) = (
 		links.iter().map(|link| place(link.position)).min(),

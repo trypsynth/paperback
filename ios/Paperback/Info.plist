@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Paperback</string>
+	<string>$(PAPERBACK_DISPLAY_NAME)</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
@@ -227,6 +227,27 @@
 		</dict>
 		<dict>
 			<key>UTTypeIdentifier</key>
+			<string>dev.paperback.kes</string>
+			<key>UTTypeDescription</key>
+			<string>Kurzweil 1000 Book</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>kes</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>application/x-kurzweil-kes</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeIdentifier</key>
 			<string>dev.paperback.qrd</string>
 			<key>UTTypeDescription</key>
 			<string>QRead Book</string>
@@ -412,6 +433,7 @@
 				<string>dev.paperback.mobi</string>
 				<string>dev.paperback.fb2</string>
 				<string>dev.paperback.qrd</string>
+				<string>dev.paperback.kes</string>
 			</array>
 		</dict>
 		<dict>

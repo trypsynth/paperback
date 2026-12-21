@@ -23,6 +23,8 @@ pub enum Source {
 	Flatbed,
 	Feeder,
 	FeederDuplex,
+	/// A document camera: each scan is one picture of the page under it.
+	Camera,
 }
 
 impl Source {
@@ -38,12 +40,13 @@ impl Source {
 			Self::Flatbed => "flatbed",
 			Self::Feeder => "feeder",
 			Self::FeederDuplex => "feeder_duplex",
+			Self::Camera => "camera",
 		}
 	}
 
 	#[must_use]
 	pub fn from_key(key: &str) -> Option<Self> {
-		[Self::Flatbed, Self::Feeder, Self::FeederDuplex].into_iter().find(|source| source.key() == key)
+		[Self::Flatbed, Self::Feeder, Self::FeederDuplex, Self::Camera].into_iter().find(|source| source.key() == key)
 	}
 }
 
@@ -87,6 +90,8 @@ pub enum ErrorKind {
 	/// Linux only: SANE is not installed, which is not the same as having no scanner.
 	SaneMissing,
 	Cancelled,
+	/// No scanner has the ID asked for. A USB scanner without a serial number gets an ID that names its port, so it changes when the scanner is plugged in elsewhere.
+	NotFound,
 	Other,
 }
 
@@ -131,6 +136,9 @@ pub trait Scanner: Send + Sync {
 
 	/// Called before a scan is started: forgets a cancel meant for an earlier scan.
 	fn prepare(&self) {}
+
+	/// The scanning window closed, so a camera kept running for the next page can stop.
+	fn close(&self) {}
 
 	/// macOS's ImageCaptureCore drives a scan from the main thread's run loop, so there `on_event` runs on the main thread and must not block; elsewhere it runs on a thread of the scan's own, where waiting makes the scanner wait.
 	fn events_on_main_thread(&self) -> bool {

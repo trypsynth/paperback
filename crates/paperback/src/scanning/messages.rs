@@ -20,6 +20,8 @@ pub fn source_name(source: Source) -> String {
 		Source::Feeder => t("Document feeder, one side"),
 		// TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 		Source::FeederDuplex => t("Document feeder, both sides"),
+		// TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+		Source::Camera => t("Camera"),
 	}
 }
 
@@ -174,7 +176,7 @@ pub fn scan_failed(error: &ScanError) -> String {
 		ErrorKind::SaneMissing => sane_missing(),
 		ErrorKind::Cancelled => stopped(),
 		// TRANSLATORS: Said when a scan fails; %s is the scanner's own description of the problem, in English
-		ErrorKind::Other => t("The scan stopped: %s").replacen("%s", &error.message, 1),
+		ErrorKind::NotFound | ErrorKind::Other => t("The scan stopped: %s").replacen("%s", &error.message, 1),
 	}
 }
 

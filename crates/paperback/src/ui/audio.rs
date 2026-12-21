@@ -342,7 +342,7 @@ pub fn handle_change_seek_amount(
 	from_keyboard: bool,
 ) {
 	let presets = dialogs::AUDIO_SEEK_AMOUNTS_SECONDS;
-	let cfg = config.lock().unwrap();
+	let mut cfg = config.lock().unwrap();
 	let current = cfg.get_app_int("audio_seek_amount_seconds", 10);
 	let index = presets.iter().position(|&secs| secs == current).unwrap_or_else(|| {
 		presets

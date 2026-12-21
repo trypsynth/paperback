@@ -49,8 +49,14 @@ final class DaisyAudioPlayer {
 		didSet { player?.rate = speed }
 	}
 
+	/// Files are cached by their number in the book, so the folder gets a new name when a book's files are numbered differently.
 	private var cacheDirectory: URL {
-		FileManager.default.temporaryDirectory.appendingPathComponent("paperback_daisy_audio_cache")
+		FileManager.default.temporaryDirectory.appendingPathComponent("paperback_audio_cache_2")
+	}
+
+	init() {
+		let outdated = FileManager.default.temporaryDirectory.appendingPathComponent("paperback_daisy_audio_cache")
+		Task.detached(priority: .background) { try? FileManager.default.removeItem(at: outdated) }
 	}
 
 	var hasAudio: Bool { session?.hasAudioFfi() == true }

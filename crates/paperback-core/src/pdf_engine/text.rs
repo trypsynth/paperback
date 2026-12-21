@@ -41,6 +41,7 @@ use super::{
 pub(super) const INVALID_CODE: u32 = u32::MAX;
 const DEFAULT_FONT_SIZE: f32 = 1.0;
 const SIZE_EPSILON: f32 = 0.01;
+const MAX_MASK_UNITS: i32 = 65_536;
 
 /// An area of a page, in page space, where y grows upward.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -716,6 +717,37 @@ fn calculate_base_space_adjustment(object: &TextObject, matrix: &Matrix) -> f32 
 	}
 }
 
+/// Not in pdfium. Ghostscript's `ps2pdf` draws a justified line's short words as one string without its space glyphs, spread apart by character spacing ("lik" then "eat" at 3.5 points for "like a telescope"), and pdfium, taking even spacing for tracking, joins them ("likeatelescope") (#1505).
+/// Only that shape counts: two or three letters, with no space glyph and no kerning, spaced at least a space wide, between strings that aren't spaced at all. Wider rules split letter-spaced headings ("C A N A D A"), dot leaders, digits, and Chinese and Japanese text, which justification spreads the same way.
+fn char_space_separates_words(objects: &[TextObject], index: usize, matrix: &Matrix) -> bool {
+	let object = &objects[index];
+	if object.char_space <= 0.001
+		|| !(2..=3).contains(&object.items.len())
+		|| object.kernings.iter().any(|&kerning| kerning != 0.0)
+	{
+		return false;
+	}
+	let is_letter = |c: u32| char::from_u32(c).is_some_and(|c| c.is_alphabetic() && !is_cjk(c));
+	if !object.items.iter().all(|item| !item.unicode.is_empty() && item.unicode.iter().all(|&c| is_letter(c))) {
+		return false;
+	}
+	let untracked = |neighbor: Option<&TextObject>| neighbor.is_none_or(|neighbor| neighbor.char_space.abs() <= 0.001);
+	if !untracked(index.checked_sub(1).and_then(|before| objects.get(before))) || !untracked(objects.get(index + 1)) {
+		return false;
+	}
+	let font = &object.font;
+	let spacing = matrix.transform_distance(object.char_space);
+	object.items[1..].iter().all(|item| {
+		let threshold = calculate_space_threshold(font, object.font_size_h, item.code);
+		threshold != 0.0 && spacing >= threshold * 2.0
+	})
+}
+
+/// Scripts written without spaces between words, where spacing between characters is never a word break.
+fn is_cjk(c: char) -> bool {
+	matches!(c, '\u{3040}'..='\u{30ff}' | '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{ac00}'..='\u{d7af}' | '\u{ff66}'..='\u{ff9f}')
+}
+
 fn calculate_space_threshold(font: &FontData, font_size_h: f32, code: u32) -> f32 {
 	let mut threshold = font.space_code().map_or(0.0, |space| font_size_h * font.char_width(space) as f32 / 1000.0);
 	if threshold > font_size_h / 3.0 {
@@ -839,8 +871,9 @@ impl<'p> Builder<'p> {
 	}
 
 	fn find_textline_flow_orientation(&self) -> Orientation {
-		let width = self.page_width as i32;
-		let height = self.page_height as i32;
+		// A mask cell per unit, so a page box from the file like 2e9 units across would ask for gigabytes; the spec's pages stop at 14,400.
+		let width = (self.page_width as i32).min(MAX_MASK_UNITS);
+		let height = (self.page_height as i32).min(MAX_MASK_UNITS);
 		if width <= 0 || height <= 0 {
 			return Orientation::Unknown;
 		}
@@ -1345,9 +1378,12 @@ impl<'p> Builder<'p> {
 		let matrix = object.matrix;
 		let base_space = calculate_base_space(object, &matrix) + calculate_base_space_adjustment(object, &matrix);
 		let font = &object.font;
+		let spaced_words = char_space_separates_words(self.objects, index, &matrix);
 		let mut spacing = 0.0_f32;
 		for (i, item) in object.items.iter().enumerate() {
-			if i > 0 && object.kernings[i - 1] != 0.0 {
+			if spaced_words && i > 0 {
+				spacing = matrix.transform_distance(object.char_space) + base_space;
+			} else if i > 0 && object.kernings[i - 1] != 0.0 {
 				let text = if self.temp_text_buf.is_empty() { &self.text_buf } else { &self.temp_text_buf };
 				if text.last().is_some_and(|&last| last != u32::from(' ')) {
 					spacing = -object.font_size_h * object.kernings[i - 1] / 1000.0;

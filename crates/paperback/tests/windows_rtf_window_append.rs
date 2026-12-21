@@ -25,7 +25,7 @@ mod checks {
 	use wxdragon::prelude::*;
 
 	use crate::{
-		rtf::{RtfFontInfo, build_rtf, build_rtf_for_whole_control},
+		rtf::{RtfBase, RtfLook, build_rtf, build_rtf_for_whole_control},
 		rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
 	};
 
@@ -33,9 +33,9 @@ mod checks {
 	const WINDOW: &str = "Intro\n";
 	const EXTENSION: &str = "Title\nBody\n";
 
-	fn font_info(text_ctrl: TextCtrl) -> RtfFontInfo {
+	fn font_info(text_ctrl: TextCtrl) -> RtfBase {
 		let font = text_ctrl.get_font().expect("the control has a font");
-		RtfFontInfo { face_name: font.get_face_name(), point_size: font.get_point_size() }
+		RtfBase { face_name: font.get_face_name(), point_size: font.get_point_size(), look: RtfLook::default() }
 	}
 
 	fn load_window(text_ctrl: TextCtrl) {

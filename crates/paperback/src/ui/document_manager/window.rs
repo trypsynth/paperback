@@ -59,7 +59,7 @@ impl DocumentManager {
 		);
 		let text = match source {
 			CopySource::Nothing => return None,
-			CopySource::Selection => tab.text_ctrl.get_string_selection(),
+			CopySource::Selection => tab.selected_text(),
 			CopySource::WholeDocument => tab.session.content(),
 		};
 		(!text.is_empty()).then_some(text)

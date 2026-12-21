@@ -567,12 +567,11 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		return try {
 			val currentLocale = Locale.getDefault()
 			val voices = ttsInstance.voices ?: return emptyList()
-			val filtered = voices.filter { it.locale.language == currentLocale.language }
-			if (filtered.isNotEmpty()) {
-				filtered.sortedBy { it.name }
-			} else {
-				voices.sortedBy { it.name }
-			}
+			// Every language, since a book needn't be in the phone's language (#1458); the phone's own come first.
+			val order = compareBy<Voice> { it.locale.language != currentLocale.language }
+				.thenBy { it.locale.displayName }
+				.thenBy { it.name }
+			voices.sortedWith(order)
 		} catch (_: Exception) {
 			emptyList()
 		}

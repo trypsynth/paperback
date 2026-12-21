@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"POT-Creation-Date: 2026-12-20 07:59-0700\n"
 "PO-Revision-Date: 2026-02-26 00:00+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -181,11 +181,13 @@ msgid "Create a &Start Menu shortcut"
 msgstr "Créer un raccourci dans le menu &Démarrer"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 #, fuzzy
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "Définir Paperback comme application par défaut pour les livres EPUB (*.epub)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 #, fuzzy
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "Définir Paperback comme application par défaut pour les fichiers PDF (*.pdf)"
@@ -220,19 +222,17 @@ msgstr "Téléchargement de %s"
 msgid "Downloading %d of %d: %s"
 msgstr "Téléchargement de %d sur %d : %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+#, fuzzy
+msgid "Create a desktop shortcut"
+msgstr "Créer un raccourci sur le bureau"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 #, fuzzy
 msgid "Add the pb command-line tool to PATH"
 msgstr "Ajouter l'outil en ligne de commande pb au PATH"
-
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-#, fuzzy
-msgid "ZIP Archives (.zip)"
-msgstr "Archives ZIP (.zip)"
 
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 #, fuzzy
@@ -273,6 +273,11 @@ msgstr "Chargeur de documents, recto"
 #, fuzzy
 msgid "Document feeder, both sides"
 msgstr "Chargeur de documents, recto verso"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+#, fuzzy
+msgid "Camera"
+msgstr "Caméra"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 #, fuzzy
@@ -430,6 +435,23 @@ msgstr "Finalisation de la numérisation. Paperback indiquera quand le document 
 #, fuzzy
 msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
 msgstr "Cette numérisation est encore en cours de lecture. Enregistrez-la ou fermez-la une fois que Paperback aura indiqué que le document est terminé."
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#, fuzzy
+msgid "Saved as %s."
+msgstr "Enregistré sous %s."
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+#, fuzzy
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "%d image enregistrée, %s à %s."
+msgstr[1] "%d images enregistrées, %s à %s."
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#, fuzzy
+msgid "The scan could not be saved: %s"
+msgstr "La numérisation n'a pas pu être enregistrée : %s"
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
 #, fuzzy
@@ -1661,17 +1683,17 @@ msgstr "Heure hors limites."
 msgid "Image Text"
 msgstr "Texte de l'image"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 #, fuzzy
 msgid "Set Up Paperback"
 msgstr "Configurer Paperback"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
 #, fuzzy
-msgid "Choose which file types should open in Paperback:"
-msgstr "Choisissez les types de fichiers à ouvrir dans Paperback :"
+msgid "Choose how to set up Paperback:"
+msgstr "Choisissez comment configurer Paperback :"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 #, fuzzy
 msgid "Set Up"
 msgstr "Configurer"
@@ -1765,6 +1787,16 @@ msgstr "Trace"
 msgid "&Word wrap"
 msgstr "&Retour à la ligne automatique"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "Li&miter la longueur des lignes"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Caractères par ligne :"
+
 #. TRANSLATORS: Label/header for the Font options section
 #, fuzzy
 msgid "Font"
@@ -1794,6 +1826,11 @@ msgstr "Choisir la couleur d'&arrière-plan..."
 #, fuzzy
 msgid "Reset to &Default Background"
 msgstr "Rétablir l'arrière-plan par &défaut"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "&Utiliser la couleur du papier"
 
 #, fuzzy
 msgid "&Line spacing:"
@@ -1861,9 +1898,9 @@ msgstr "Droite"
 msgid "Justify"
 msgstr "Justifié"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
+#. TRANSLATORS: Title of the system dialog for picking a background color
 #, fuzzy
-msgid "Choose a colour"
+msgid "Choose a color"
 msgstr "Choisir une couleur"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -2000,6 +2037,16 @@ msgstr "Code &braille des livres BRF et PEF :"
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Conserver les livres braille en braille, pour la lecture sur afficheur braille"
 
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Masquer les &images et les figures"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Arrière-plan : papier"
+
 #. TRANSLATORS: Description text shown when the background color is set to default
 #, fuzzy
 msgid "Background: Default"
@@ -2075,6 +2122,11 @@ msgstr "&Réduire dans la barre des tâches"
 msgid "Check for &updates on startup"
 msgstr "Vérifier les &mises à jour au démarrage"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+#, fuzzy
+msgid "After I say &no to an update, ask again:"
+msgstr "Si je refuse une mise à jour, me le &redemander :"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "&Langue :"
@@ -2083,6 +2135,23 @@ msgstr "&Langue :"
 #, fuzzy
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Personnaliser les raccourcis &clavier..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "Next time Paperback starts"
+msgstr "Au prochain démarrage de Paperback"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#, fuzzy
+msgid "After 1 day"
+msgstr "Après 1 jour"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#, fuzzy
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "Après %d heure"
+msgstr[1] "Après %d heures"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2424,7 +2493,7 @@ msgstr "Lecture"
 msgid "Audio"
 msgstr "Audio"
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 #, fuzzy
 msgid "Appearance"
 msgstr "Apparence"
@@ -2540,6 +2609,7 @@ msgid "&Done"
 msgstr "&Terminé"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 #, fuzzy
 msgid "Save Scan"
 msgstr "Enregistrer la numérisation"
@@ -2568,10 +2638,27 @@ msgstr "Enregistrer la numérisation sous"
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "Archives de bande dessinée (*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+#, fuzzy
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "Images JPEG (*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+#, fuzzy
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "Documents PDF (*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 #, fuzzy
 msgid "%s already exists. Replace it?"
 msgstr "%s existe déjà. Voulez-vous le remplacer ?"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+#, fuzzy
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "%d fichier image existe déjà. Le remplacer ?"
+msgstr[1] "%d fichiers image existent déjà. Les remplacer ?"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 #, fuzzy
@@ -2768,14 +2855,20 @@ msgstr "Importer les données du document"
 msgid "Password is required."
 msgstr "Un mot de passe est requis."
 
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
 #, fuzzy
-msgid "The scan could not be saved: %s"
-msgstr "La numérisation n'a pas pu être enregistrée : %s"
+msgid "Opening Document"
+msgstr "Ouverture du document"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Ouverture de {}..."
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Mot de passe :"
+#, fuzzy
+msgid "Password:"
+msgstr "Mot de passe :"
 
 msgid "Document Password"
 msgstr "Mot de passe du document"
@@ -3641,6 +3734,36 @@ msgstr "Par colonnes, &chaque ligne séparée"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Trouver les colonnes de chaque page et garder chaque ligne séparée"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Comme les autres livres"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Lire ce livre avec le code braille défini dans les Paramètres, ou le code anglais dans lequel il est écrit"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Lire ce livre en braille anglais, édition américaine"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Lire ce livre en braille anglais unifié"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3649,6 +3772,15 @@ msgstr "&Mise en page"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Façon dont les pages de ce document sont lues"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "&Code braille"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Code braille dans lequel ce livre est lu"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -3967,10 +4099,10 @@ msgstr "Numérisation"
 msgid "Save Scan As is for scanned documents."
 msgstr "Enregistrer la numérisation sous concerne les documents numérisés."
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
 #, fuzzy
-msgid "Saved as %s."
-msgstr "Enregistré sous %s."
+msgid "Saving the scan..."
+msgstr "Enregistrement de la numérisation..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 #, fuzzy
@@ -4849,6 +4981,11 @@ msgstr "L'archive ZIP ne semble pas être un livre DAISY 3 ou DAISY 2.02 valide"
 msgid "rootfile not found in container.xml"
 msgstr "rootfile introuvable dans container.xml"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+#, fuzzy
+msgid "No readable content found in the ZIP archive"
+msgstr "Aucun contenu lisible trouvé dans l'archive ZIP"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 #, fuzzy
 msgid "OPF package element missing"
@@ -4868,11 +5005,6 @@ msgstr "impossible de convertir les éléments spine : {}"
 #, fuzzy
 msgid "EPUB has no readable content ({})"
 msgstr "L'EPUB ne contient aucun contenu lisible ({})"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-#, fuzzy
-msgid "No readable content found in the ZIP archive"
-msgstr "Aucun contenu lisible trouvé dans l'archive ZIP"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 #, fuzzy
@@ -5173,6 +5305,11 @@ msgstr "Le fichier XPS ne contient aucune page"
 #, fuzzy
 msgid "This page has no text."
 msgstr "Cette page ne contient aucun texte."
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+#, fuzzy
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "Ce livre est protégé par DRM, donc Paperback ne peut pas l'ouvrir."
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 #, fuzzy
@@ -5666,7 +5803,7 @@ msgstr "Paramètres importés"
 msgid "Failed to import settings"
 msgstr "Impossible d'importer les paramètres"
 
-#. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
+#. TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 #: swift
 #, fuzzy
 msgid "Document Data"
@@ -5677,18 +5814,6 @@ msgstr "Données du document"
 #, fuzzy
 msgid "More options"
 msgstr "Plus d'options"
-
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
-#, fuzzy
-msgid "Switch to TTS Mode"
-msgstr "Passer en mode lecture à voix haute"
-
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
-#, fuzzy
-msgid "Switch to Text Mode"
-msgstr "Passer en mode texte"
 
 #: kt swift
 #, fuzzy
@@ -5718,12 +5843,6 @@ msgstr "Aucun élément"
 #, fuzzy
 msgid "Headings, images, and other elements will appear here."
 msgstr "Les titres, images et autres éléments apparaîtront ici."
-
-#. TRANSLATORS: Shown in the main reading area when no document is currently open
-#: swift
-#, fuzzy
-msgid "No document open"
-msgstr "Aucun document ouvert"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
@@ -5807,7 +5926,7 @@ msgstr "Synthèse vocale"
 msgid "Voice"
 msgstr "Voix"
 
-#. TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech rate slider
 #: swift
 #, fuzzy
 msgid "Rate"
@@ -5819,7 +5938,7 @@ msgstr "Vitesse"
 msgid "Speech Rate"
 msgstr "Vitesse de parole"
 
-#. TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech pitch slider
 #: kt swift
 #, fuzzy
 msgid "Pitch"
@@ -6163,7 +6282,7 @@ msgid "Next {}"
 msgstr "{} suivant"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Press play to start listening."
 msgstr "Appuyez sur lecture pour commencer l'écoute."
@@ -6232,12 +6351,6 @@ msgstr "Terme recherché"
 #, fuzzy
 msgid "Search History"
 msgstr "Historique de recherche"
-
-#. TRANSLATORS: Label for the password input field
-#: kt
-#, fuzzy
-msgid "Password:"
-msgstr "Mot de passe :"
 
 #: kt
 #, fuzzy
@@ -6364,7 +6477,7 @@ msgstr "Réduire"
 msgid "Expand"
 msgstr "Développer"
 
-#: swift kt
+#: kt
 #, fuzzy
 msgid "This document contains {} words."
 msgstr "Ce document contient {} mots."
@@ -6392,12 +6505,6 @@ msgstr "Impossible d'exporter le document"
 msgid "No document open. Please open a book."
 msgstr "Aucun document ouvert. Veuillez ouvrir un livre."
 
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-#, fuzzy
-msgid "No Documents"
-msgstr "Aucun document"
-
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
 #, fuzzy
@@ -6423,7 +6530,7 @@ msgid "More Options"
 msgstr "Plus d'options"
 
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
+#: kt
 #, fuzzy
 msgid "Pause Read Aloud"
 msgstr "Mettre en pause la lecture à voix haute"
@@ -6641,7 +6748,7 @@ msgstr "Personnalisé : {} minutes⁣"
 #. replaced with the number. Which of the three forms is used depends on the target language's
 #. own plural rule, read from its catalogue (see nt() in Translations.kt). The "many" form's
 #. trailing character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: swift kt
+#: kt
 #, fuzzy
 msgid "This document contains {} word."
 msgstr "Ce document contient {} mot."
@@ -6675,7 +6782,7 @@ msgstr "{} seconde"
 msgid "{} seconds⁣"
 msgstr "{} secondes⁣"
 
-#: swift kt
+#: kt
 #, fuzzy
 msgid "This document contains {} words.⁣"
 msgstr "Ce document contient {} mots.⁣"
@@ -6713,13 +6820,13 @@ msgstr "Alimente le navigateur de fichiers intégré facultatif, afin que vous p
 msgid "File Manager"
 msgstr "Gestionnaire de fichiers"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 #, fuzzy
 msgid "{}% through"
 msgstr "{}% parcouru"
 
-#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
+#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
 #: swift
 #, fuzzy
 msgid "With VoiceOver, swipe up on the play button to move forward, or down to move back."
@@ -6813,19 +6920,19 @@ msgstr "Formule"
 msgid "No matches."
 msgstr "Aucune occurrence."
 
-#. TRANSLATORS: Appearance option following the phone's own light/dark setting
-#: swift
+#. TRANSLATORS: Font option using the phone's own sans-serif typeface
+#: kt swift
 #, fuzzy
 msgid "System"
 msgstr "Système"
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 #, fuzzy
 msgid "Light"
 msgstr "Clair"
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 #, fuzzy
 msgid "Dark"
@@ -6885,7 +6992,7 @@ msgstr "Paramètres exportés"
 msgid "Language"
 msgstr "Langue"
 
-#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
+#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
 #: kt swift
 #, fuzzy
 msgid "Opens Paperback in the Settings app, where its language can be changed."
@@ -7022,7 +7129,6 @@ msgstr "Vitesse propre"
 msgid "Own Pitch"
 msgstr "Hauteur propre"
 
-#. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 #, fuzzy
 msgid "Whatever is switched off follows Settings."
@@ -7086,14 +7192,14 @@ msgstr "{} mots restants"
 msgid "{} words left⁣"
 msgstr "{} mots restants⁣"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
+#: kt
 #, fuzzy
 msgid "Show book progress"
 msgstr "Afficher la progression du livre"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
+#: kt
 #, fuzzy
 msgid "Show chapter progress"
 msgstr "Afficher la progression du chapitre"
@@ -7306,6 +7412,129 @@ msgstr "modifier la règle"
 #, fuzzy
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Utilisez Ajouter une règle pour modifier la façon dont un mot ou un motif est lu à voix haute."
+
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: kt swift
+#, fuzzy
+msgid "Navigate"
+msgstr "Naviguer"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: kt swift
+#, fuzzy
+msgid "This Book"
+msgstr "Ce livre"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: kt swift
+#, fuzzy
+msgid "Read or listen to any book"
+msgstr "Lisez ou écoutez n'importe quel livre"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any app that shares them."
+msgstr "Ouvrez des fichiers EPUB, PDF, Word et bien d'autres formats depuis Fichiers, iCloud Drive ou toute application qui les partage."
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: kt swift
+#, fuzzy
+msgid "Open a Book"
+msgstr "Ouvrir un livre"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: kt swift
+#, fuzzy
+msgid "Try a Sample Book"
+msgstr "Essayer un livre d'exemple"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: kt swift
+#, fuzzy
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr "Ouvre Alice au pays des merveilles, avec ses illustrations."
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+#, fuzzy
+msgid "Reading mode"
+msgstr "Mode de lecture"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: kt swift
+#, fuzzy
+msgid "Listen"
+msgstr "Écouter"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: kt swift
+#, fuzzy
+msgid "Read"
+msgstr "Lire"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: kt swift
+#, fuzzy
+msgid "Serif"
+msgstr "Serif"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: kt swift
+#, fuzzy
+msgid "Paper Page"
+msgstr "Page papier"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: kt swift
+#, fuzzy
+msgid "Book progress"
+msgstr "Progression du livre"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Ouvrez des fichiers EPUB, PDF, Word et bien d'autres formats depuis votre téléphone, Google Drive ou toute application qui les partage."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Chapitre : {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Masquer les images et les figures"
+
+#~ msgid "&Password:"
+#~ msgstr "&Mot de passe :"
+
+#, fuzzy
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Passer en mode lecture à voix haute"
+
+#, fuzzy
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Passer en mode texte"
+
+#, fuzzy
+#~ msgid "No Documents"
+#~ msgstr "Aucun document"
+
+#, fuzzy
+#~ msgid "No document open"
+#~ msgstr "Aucun document ouvert"
+
+#, fuzzy
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "Archives ZIP (.zip)"
+
+#, fuzzy
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Choisissez les types de fichiers à ouvrir dans Paperback :"
 
 #, fuzzy
 #~ msgid "Page %d looks blank. If it is face down, turn it over and choose Rescan. Otherwise choose Skip to leave it out."

@@ -20,29 +20,17 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
 			.accessibilityAction(named: t("Sleep Timer")) { viewModel.navigation.showSleepTimer = true }
 			.accessibilityAction(named: t("Document Info")) { viewModel.navigation.showDocumentInfo = true }
-			.accessibilityAction(named: t("Word Count")) { viewModel.navigation.showWordCount = true }
 	}
 
 	private var fullMenu: some View {
 		fullMenuAccessibilityBase
-			.accessibilityAction(named: t("Recent Documents")) { viewModel.navigation.showRecents = true }
-			.accessibilityAction(named: t("Close All")) { viewModel.closeAllTabs() }
 			.accessibilityAction(named: t("Go To")) { viewModel.navigation.showGoTo = true }
 			.accessibilityAction(named: t("Find")) { viewModel.navigation.showFind = true }
 			.accessibilityAction(named: t("Elements")) { viewModel.navigation.showElements = true }
 			.accessibilityAction(named: t("Table of Contents")) { viewModel.navigation.showToc = true }
-			.accessibilityAction(named: t("Bookmarks")) { viewModel.navigation.showBookmarks = true }
 			.accessibilityActions {
 				if speaksWithTts {
 					Button(t("Speech for This Book")) { viewModel.navigation.showBookSpeech = true }
-				}
-			}
-			.accessibilityAction(named: toggleModeActionName) {
-				viewModel.reading.toggleTextMode()
-			}
-			.accessibilityActions {
-				if showsReadAloud {
-					Button(readAloudTitle) { viewModel.reading.togglePlayPause() }
 				}
 			}
 	}
@@ -50,16 +38,6 @@ struct DocumentMenu: View {
 	/// A recording reads itself, so voice settings mean nothing to it.
 	private var speaksWithTts: Bool {
 		!viewModel.reading.hasAudio
-	}
-
-	// Text mode has no reading bar, so this is the way to start reading aloud without leaving it.
-	private var showsReadAloud: Bool {
-		viewModel.reading.isTextMode && !viewModel.reading.isAudioOnly
-	}
-
-	// TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-	private var readAloudTitle: String {
-		viewModel.reading.isPlayingNow ? t("Pause Read Aloud") : t("Read Aloud")
 	}
 
 	private var emptyMenu: some View {
@@ -71,39 +49,20 @@ struct DocumentMenu: View {
 			.accessibilityAction(named: t("Help")) { viewModel.openHelpDocument() }
 	}
 
-	// TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-	private var toggleModeActionName: String {
-		viewModel.reading.isTextMode ? t("Switch to TTS Mode") : t("Switch to Text Mode")
-	}
-
 	private var fullMenuButton: some View {
+		// Switching modes and reading aloud are on the screen itself, and what concerns every document is on the Open button, so this holds only finding your way and this book.
 		Menu {
-			modeToggleItem
-			if showsReadAloud {
-				Button {
-					viewModel.reading.togglePlayPause()
-				} label: {
-					Label(readAloudTitle, systemImage: viewModel.reading.isPlayingNow ? "pause" : "play")
-				}
+			// TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+			Section(t("Navigate")) {
+				navigationItems
 			}
-			Divider()
-			navigationItems
-			Divider()
-			infoItems
-			Divider()
-			sleepTimerItem
-			if speaksWithTts {
-				Button {
-					viewModel.navigation.showBookSpeech = true
-				} label: {
-					Label(t("Speech for This Book"), systemImage: "person.wave.2")
-				}
+			// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+			Section(t("This Book")) {
+				bookItems
 			}
-			if let layout = viewModel.activeDocumentPageLayout {
-				pageLayoutPicker(layout)
+			Section {
+				helpAndSettingsItems
 			}
-			Divider()
-			helpAndSettingsItems
 		} label: {
 			Image(systemName: "ellipsis.circle")
 		}
@@ -136,7 +95,6 @@ struct DocumentMenu: View {
 			// TRANSLATORS: Menu item / accessibility action opening the list of the document's bookmarks and notes
 			Label(t("Bookmarks"), systemImage: "bookmark")
 		}
-		Divider()
 		Button {
 			viewModel.navigation.showFind = true
 		} label: {
@@ -151,30 +109,22 @@ struct DocumentMenu: View {
 		}
 	}
 
-	@ViewBuilder private var infoItems: some View {
-		Button {
-			viewModel.navigation.showRecents = true
-		} label: {
-			// TRANSLATORS: Menu item to open the list of recently opened documents
-			Label(t("Recent Documents"), systemImage: "clock")
+	@ViewBuilder private var bookItems: some View {
+		if speaksWithTts {
+			Button {
+				viewModel.navigation.showBookSpeech = true
+			} label: {
+				Label(t("Speech for This Book"), systemImage: "person.wave.2")
+			}
 		}
-		Button {
-			viewModel.closeAllTabs()
-		} label: {
-			// TRANSLATORS: Menu item / accessibility action closing every open document
-			Label(t("Close All"), systemImage: "xmark.circle")
-		}
-		Divider()
-		Button {
-			viewModel.navigation.showWordCount = true
-		} label: {
-			// TRANSLATORS: Menu item to show word/character/line count statistics for the document
-			Label(t("Word Count"), systemImage: "textformat.123")
+		sleepTimerItem
+		if let layout = viewModel.activeDocumentPageLayout {
+			pageLayoutPicker(layout)
 		}
 		Button {
 			viewModel.navigation.showDocumentInfo = true
 		} label: {
-			// TRANSLATORS: Menu item to show document metadata (title, author, format, etc.)
+			// TRANSLATORS: Menu item to show document metadata (title, author, format, etc.) and its word count
 			Label(t("Document Info"), systemImage: "info.circle")
 		}
 		Button {
@@ -184,17 +134,6 @@ struct DocumentMenu: View {
 			Label(t("Export Document"), systemImage: "square.and.arrow.up")
 		}
 		.disabled(viewModel.supportedExportFormats.isEmpty)
-	}
-
-	private var modeToggleItem: some View {
-		Button {
-			viewModel.reading.toggleTextMode()
-		} label: {
-			// TRANSLATORS: Menu item toggling between spoken (TTS) reading mode and visual text reading mode; label reflects the mode it will switch TO
-			let title: String = viewModel.reading.isTextMode ? t("Switch to TTS Mode") : t("Switch to Text Mode")
-			let icon: String = viewModel.reading.isTextMode ? "speaker.wave.2" : "text.alignleft"
-			Label(title, systemImage: icon)
-		}
 	}
 
 	private var sleepTimerItem: some View {

@@ -26,8 +26,15 @@ pub(super) fn normalize_wrapped_space_lines(input: &str) -> String {
 	while i < bytes.len() {
 		let mut j = i;
 		if consume_line_break(bytes, &mut j) {
+			let spaces = j;
 			while j < bytes.len() && matches!(bytes[j], b' ' | b'\t') {
 				j += 1;
+			}
+			// A space wrapped to the start of a line before a group or control word (`Model\r\n {\*\kesr ...}of`, as Kurzweil 1000 writes) is a slice of its own to the lexer, which drops it as blank; kept on the word's line it stays in the word's text.
+			if j > spaces && matches!(bytes.get(j), Some(b'{' | b'\\')) && ends_in_text(&out) {
+				out.push_str(&input[spaces..j]);
+				i = j;
+				continue;
 			}
 			let mut k = j;
 			if consume_line_break(bytes, &mut k) {
@@ -50,6 +57,19 @@ pub(super) fn normalize_wrapped_space_lines(input: &str) -> String {
 		i += ch.len_utf8();
 	}
 	out
+}
+
+/// Whether the output so far ends in text, rather than whitespace, a brace or a control word such as `\\fs20`, whose delimiter a following space would be.
+fn ends_in_text(out: &str) -> bool {
+	let Some(last) = out.chars().next_back() else { return false };
+	if last.is_whitespace() || matches!(last, '\\' | '{' | '}') {
+		return false;
+	}
+	let bytes = out.as_bytes();
+	let word_start = bytes.len() - bytes.iter().rev().take_while(|b| b.is_ascii_alphanumeric() || **b == b'-').count();
+	let backslashes = bytes[..word_start].iter().rev().take_while(|&&b| b == b'\\').count();
+	let is_control_word = backslashes % 2 == 1 && bytes.get(word_start).is_some_and(u8::is_ascii_alphabetic);
+	!is_control_word
 }
 
 fn consume_line_break(bytes: &[u8], idx: &mut usize) -> bool {

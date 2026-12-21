@@ -27,12 +27,23 @@ accepted() {
 	esac
 }
 
+# Standard Ebooks answers a download with a thank-you page whose refresh carries a one-time token to the file itself.
+download_book() {
+	local name="$1" path="$2" token
+	echo "==> downloading $name"
+	curl -fsSL -o "$BOOKS/$name" "https://standardebooks.org/ebooks/$path?source=download" || fail "could not download $name"
+	[[ "$(unzip -p "$BOOKS/$name" mimetype 2> /dev/null)" == "application/epub+zip" ]] && return
+	token="$(grep -oE 'url=[^"]*download-token=[^"]+' "$BOOKS/$name" | head -1 | sed 's/^url=//')"
+	[[ -n "$token" ]] || return 0
+	curl -fsSL -o "$BOOKS/$name" "https://standardebooks.org$token" || fail "could not download $name"
+}
+
 fetch_books() {
 	mkdir -p "$BOOKS"
 	local entry name path
 	for entry in "${BOOK_SOURCES[@]}"; do
 		IFS='|' read -r name path <<< "$entry"
-		[[ -s "$BOOKS/$name" ]] || { echo "==> downloading $name"; curl -fsSL -o "$BOOKS/$name" "https://standardebooks.org/ebooks/$path?source=download" || fail "could not download $name"; }
+		[[ -s "$BOOKS/$name" ]] || download_book "$name" "$path"
 		# A failed download can leave an HTML error page behind under the book's name.
 		[[ "$(unzip -p "$BOOKS/$name" mimetype 2> /dev/null)" == "application/epub+zip" ]] || { rm -f "$BOOKS/$name"; fail "$name is not an EPUB; rerun to download it again"; }
 	done
@@ -41,8 +52,9 @@ fetch_books() {
 # The shots should show the current iOS, and the 6.5" models Apple still asks for often only exist on old runtimes, so the device is created on the newest one when it is not already there.
 simulator_on_latest_ios() {
 	local runtime udid
-	runtime="$(xcrun simctl list -j runtimes available | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS"]; print(max(r, key=lambda x: [int(p) for p in x["version"].split(".")])["identifier"] if r else "")')"
-	[[ -n "$runtime" ]] || fail "no iOS simulator runtime is installed"
+	# Newest of those that can run the device: a runtime made for one new model alone can share the newest version number.
+	runtime="$(xcrun simctl list -j runtimes available | python3 -c 'import json,sys; r=[x for x in json.load(sys.stdin)["runtimes"] if x["platform"]=="iOS" and any(d["name"]==sys.argv[1] for d in x.get("supportedDeviceTypes", []))]; print(max(r, key=lambda x: [int(p) for p in x["version"].split(".")])["identifier"] if r else "")' "$1")"
+	[[ -n "$runtime" ]] || fail "no installed iOS simulator runtime runs a '$1'"
 	udid="$(xcrun simctl list -j devices available | python3 -c 'import json,sys; d=json.load(sys.stdin)["devices"].get(sys.argv[1], []); print(next((x["udid"] for x in d if x["name"]==sys.argv[2]), ""))' "$runtime" "$1")"
 	[[ -n "$udid" ]] || udid="$(xcrun simctl create "$1" "$1" "$runtime" 2> /dev/null)" || fail "could not create a '$1' simulator on $runtime; is that a device type Xcode knows?"
 	echo "$udid"

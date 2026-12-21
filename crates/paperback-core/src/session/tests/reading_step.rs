@@ -17,6 +17,7 @@ fn session_with_toc(buffer: DocumentBuffer, toc_items: Vec<TocItem>, parser_flag
 		parser_flags,
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
+		display: Display::default(),
 	}
 }
 

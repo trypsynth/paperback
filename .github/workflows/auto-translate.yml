@@ -12,6 +12,8 @@ on:
       - 'android/app/src/main/kotlin/**/*.kt'
       - 'ios/Paperback/**/*.swift'
       - 'po/**/*.po'
+      # Taking a language off this list hands it to machine translation, which should start then and not at the next string change.
+      - 'po/human-maintained-locales.txt'
       - 'doc/readme.md'
   workflow_dispatch:
     inputs:

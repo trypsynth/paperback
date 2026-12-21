@@ -140,7 +140,7 @@ mod audio_tests {
 	use super::*;
 
 	fn config_with(times: &[(u64, &str)]) -> RustConfigManager {
-		let config = RustConfigManager::in_memory();
+		let mut config = RustConfigManager::in_memory();
 		for (ms, note) in times {
 			config.add_audio_bookmark("book.mp3", 0.into(), *ms, note);
 		}
@@ -178,7 +178,7 @@ mod audio_tests {
 
 	#[test]
 	fn text_bookmarks_are_not_audio_bookmarks() {
-		let config = RustConfigManager::in_memory();
+		let mut config = RustConfigManager::in_memory();
 		config.add_bookmark("book.mp3", 0.into(), 0.into(), "");
 		assert!(audio_bookmark_navigate(&config, "book.mp3", 0, true, true, false).is_none());
 	}

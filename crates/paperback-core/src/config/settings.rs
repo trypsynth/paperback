@@ -248,6 +248,9 @@ pub struct DocumentConfig {
 	pub bookmarks: Vec<StoredBookmark>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub temporary_bookmark: Option<DocPos>,
+	/// An audiobook chapter is one blank line of text, so without the playback time the temporary bookmark could only return to the chapter's start.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub temporary_bookmark_audio_ms: Option<u64>,
 	#[serde(default, skip_serializing_if = "String::is_empty")]
 	pub format: String,
 	#[serde(default, skip_serializing_if = "String::is_empty")]
@@ -257,6 +260,9 @@ pub struct DocumentConfig {
 	/// Whether the document's own starting position has been offered, so it's taken once and never over Paperback's.
 	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
 	pub start_position_used: bool,
+	/// Whether the document's own notes have been taken into its bookmarks, so a note the reader deletes stays deleted.
+	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
+	pub notes_used: bool,
 	/// Decides whether a document opened from a link is downloaded again at startup.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub download_size: Option<u64>,
@@ -270,6 +276,9 @@ pub struct DocumentConfig {
 	/// Overrides the app's page layout for this document alone.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub page_layout: Option<PageLayout>,
+	/// Overrides the app's braille table for this braille book alone, and whatever the book says or looks to be in.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub braille_table: Option<String>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]

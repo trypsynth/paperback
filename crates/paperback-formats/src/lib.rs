@@ -126,6 +126,14 @@ formats! {
 		mime_types: ["application/x-qread"],
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_PAGES,
 	},
+	/// Books scanned with Kurzweil 1000, which kept each page's recognised text and the book's nested bookmarks in an OLE compound file.
+	/// `application/x-kurzweil-kes` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
+	KES {
+		name: "Kurzweil 1000 books",
+		extensions: ["kes"],
+		mime_types: ["application/x-kurzweil-kes"],
+		flags: SUPPORTS_TOC | SUPPORTS_PAGES,
+	},
 	/// Declared ahead of [`WORD`] so it gets first crack at the `.zip` both claim.
 	/// `application/x-daisy-opf` isn't a registered freedesktop.org type, so the Linux setup installs a shared-mime-info entry for it.
 	DAISY {
@@ -143,7 +151,7 @@ formats! {
 	},
 	WORD {
 		name: "Word Documents",
-		extensions: ["docx", "docm", "doc", "zip"],
+		extensions: ["docx", "docm", "doc", "dotx", "dotm", "dot", "zip"],
 		mime_types: ["application/vnd.openxmlformats-officedocument.wordprocessingml.document", "application/msword"],
 		flags: SUPPORTS_TOC | SUPPORTS_SECTIONS | SUPPORTS_LISTS | SUPPORTS_PAGES | SUPPORTS_IMAGES,
 	},
@@ -170,7 +178,7 @@ formats! {
 	},
 	HTML {
 		name: "HTML Files",
-		extensions: ["htm", "html", "shtml", "xhtml", "zip"],
+		extensions: ["htm", "html", "shtml", "xhtml", "htmlz", "zip"],
 		mime_types: ["text/html", "application/xhtml+xml"],
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
 	},
@@ -195,10 +203,10 @@ formats! {
 		mime_types: ["application/x-info"],
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
 	},
-	/// Back-translated to print with the reader's braille table.
+	/// Back-translated to print with the reader's braille table. Duxbury and `MicroBraille` write the same braille ASCII as `.brl`.
 	BRF {
 		name: "Braille Ready Files",
-		extensions: ["brf"],
+		extensions: ["brf", "brl"],
 		mime_types: ["application/x-brf"],
 		flags: SUPPORTS_PAGES,
 	},
@@ -223,8 +231,8 @@ formats! {
 	},
 	M4B {
 		name: "M4B Audiobooks",
-		extensions: ["m4b"],
-		mime_types: ["audio/x-m4b"],
+		extensions: ["m4b", "m4a"],
+		mime_types: ["audio/x-m4b", "audio/mp4"],
 		flags: SUPPORTS_SECTIONS | SUPPORTS_TOC | SUPPORTS_AUDIO,
 	},
 	MP3 {
@@ -233,9 +241,16 @@ formats! {
 		mime_types: ["audio/mpeg"],
 		flags: SUPPORTS_SECTIONS | SUPPORTS_TOC | SUPPORTS_AUDIO,
 	},
+	/// Opus is left out: the desktop player can't decode it.
+	AUDIO {
+		name: "Audio Files",
+		extensions: ["ogg", "oga", "flac", "wav", "aif", "aiff"],
+		mime_types: ["audio/ogg", "audio/flac", "audio/wav", "audio/aiff"],
+		flags: SUPPORTS_SECTIONS | SUPPORTS_TOC | SUPPORTS_AUDIO,
+	},
 	MOBI {
 		name: "MOBI Books",
-		extensions: ["mobi", "azw", "azw3"],
+		extensions: ["mobi", "azw", "azw3", "prc"],
 		mime_types: ["application/x-mobipocket-ebook", "application/vnd.amazon.ebook"],
 		// Only KF8 books carry the EPUB file boundaries that sections come from; older Mobipocket ones produce none.
 		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_SECTIONS,
@@ -260,7 +275,7 @@ formats! {
 	},
 	ODT {
 		name: "OpenDocument Text Files",
-		extensions: ["odt"],
+		extensions: ["odt", "ott"],
 		mime_types: ["application/vnd.oasis.opendocument.text"],
 		flags: SUPPORTS_TOC | SUPPORTS_IMAGES,
 	},
@@ -372,7 +387,7 @@ mod tests {
 		assert_eq!(associated_extensions(&DAISY), ["opf", "zip"]);
 		assert_eq!(associated_extensions(&EBRAILLE), ["ebrl"]);
 		assert_eq!(associated_extensions(&EPUB), ["epub"]);
-		assert_eq!(associated_extensions(&WORD), ["docx", "docm", "doc"]);
+		assert_eq!(associated_extensions(&WORD), ["docx", "docm", "doc", "dotx", "dotm", "dot"]);
 	}
 
 	#[test]
@@ -394,10 +409,10 @@ mod tests {
 		assert!(PDF.installer.offered_as_default && !PDF.installer.default_checked);
 	}
 
-	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310). A `.zip` of pages is a newspaper, as RNIB sends them.
+	/// A `.shtml` page is HTML with server-side includes already filled in by the server, as on old sites such as sfw.org (#1310). A `.zip` of pages is a newspaper, as RNIB sends them, and `.htmlz` is a book Calibre zipped.
 	#[test]
 	fn html_covers_server_side_include_pages_and_zips_of_pages() {
-		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml", "zip"]);
+		assert_eq!(HTML.extensions, ["htm", "html", "shtml", "xhtml", "htmlz", "zip"]);
 	}
 
 	/// The Word parser marks lists, their items and pages, and the mobile apps only offer those to step through for a format that claims them.

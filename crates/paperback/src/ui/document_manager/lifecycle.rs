@@ -6,12 +6,19 @@ use std::{
 	time::Instant,
 };
 
-use paperback_core::{document::DocPos, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession};
+use paperback_core::{
+	display::DisplayMap,
+	document::{DocPos, ParseSettings},
+	parser::PASSWORD_REQUIRED_ERROR_PREFIX,
+	session::DocumentSession,
+};
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
 	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
+	background::{Parsed, Window, parse_off_ui, when_free},
+	display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path, title_or_filename,
 };
@@ -22,33 +29,59 @@ use crate::{
 	shell,
 	ui::{
 		dialogs::scan::{CloseChoice, ask_to_save_scan, choose_save_path},
-		main_window::update_title_from_manager,
+		main_window::{rebuild_menu_bar, update_title_from_manager},
 		menu, pictures,
 		readability::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
-			apply_readability_format_to_ctrl, build_font_from_readability,
+			build_font_from_readability, set_line_length,
 		},
 		reader_input, scan_session,
-		text_render::load_window_into_ctrl,
+		text_render::{load_window_into_ctrl, set_link_marking},
 	},
 	working_copy::WorkingCopy,
 };
 
 impl DocumentManager {
+	/// Starts opening the document, which is parsed in the background and then selected and focused; false if it couldn't be started, such as when the file is missing.
 	pub fn open_file(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path) -> bool {
-		self.open_file_impl(self_rc, path, true, false, None)
+		self.open_file_impl(self_rc, path, true, false, Opening::Background(Then::selected()))
 	}
 
-	pub fn open_file_restore(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path) -> bool {
-		self.open_file_impl(self_rc, path, true, true, None)
+	/// As [`Self::open_file`], then `after` runs with whether it opened. It runs only when this returns true.
+	pub fn open_file_then(
+		&mut self,
+		self_rc: &Rc<Mutex<Self>>,
+		path: &Path,
+		after: impl FnOnce(&Rc<Mutex<Self>>, bool) + 'static,
+	) -> bool {
+		let then = Then { after: Some(Box::new(after)), ..Then::selected() };
+		self.open_file_impl(self_rc, path, true, false, Opening::Background(then))
+	}
+
+	/// Opens the document before returning, for one Paperback has just written and whose caller goes on to use its tab, such as a scan's first page.
+	pub fn open_file_now(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path) -> bool {
+		self.open_file_impl(self_rc, path, true, false, Opening::Now(None))
+	}
+
+	/// A document left open last time, put at `at` among the tabs. Only the one the reader was reading is `select`ed, so the rest don't take the focus from it as they come in. `after` runs only when this returns true.
+	pub fn open_file_restore(
+		&mut self,
+		self_rc: &Rc<Mutex<Self>>,
+		path: &Path,
+		at: Option<usize>,
+		select: bool,
+		after: impl FnOnce(&Rc<Mutex<Self>>, bool) + 'static,
+	) -> bool {
+		let then = Then { select, at, after: Some(Box::new(after)) };
+		self.open_file_impl(self_rc, path, true, true, Opening::Background(then))
 	}
 
 	pub fn open_help_file(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path) -> bool {
-		self.open_file_impl(self_rc, path, false, false, None)
+		self.open_file_impl(self_rc, path, false, false, Opening::Background(Then::selected()))
 	}
 
 	pub fn open_source_file(&mut self, self_rc: &Rc<Mutex<Self>>, path: &Path, title: &str) -> bool {
-		self.open_file_impl(self_rc, path, false, false, Some(title))
+		self.open_file_impl(self_rc, path, false, false, Opening::Now(Some(title)))
 	}
 
 	pub fn open_link(&mut self, self_rc: &Rc<Mutex<Self>>, link: &str, copy: WorkingCopy) -> bool {
@@ -74,7 +107,7 @@ impl DocumentManager {
 		path: &Path,
 		track: bool,
 		is_restore: bool,
-		title_override: Option<&str>,
+		opening: Opening<'_>,
 	) -> bool {
 		if !path.exists() {
 			// TRANSLATORS: Error message shown when the requested document file does not exist; {} is the file path
@@ -85,7 +118,25 @@ impl DocumentManager {
 			return false;
 		}
 		if let Some(index) = self.find_tab_by_path(path) {
-			self.notebook.set_selection(index);
+			if let Opening::Background(then) = opening {
+				if then.select {
+					self.notebook.set_selection(index);
+					self.finish_page_change(false);
+				}
+				let dm = Rc::clone(self_rc);
+				when_free(move || finished(&dm, then, true));
+			} else {
+				self.notebook.set_selection(index);
+				self.finish_page_change(false);
+			}
+			return true;
+		}
+		if self.opening.iter().any(|opening| opening == path) {
+			tracing::debug!(path = %path.display(), "already opening this document");
+			if let Opening::Background(then) = opening {
+				let dm = Rc::clone(self_rc);
+				when_free(move || finished(&dm, Then { select: false, ..then }, true));
+			}
 			return true;
 		}
 		let import_path = path.with_extension("paperback");
@@ -95,11 +146,32 @@ impl DocumentManager {
 			// TRANSLATORS: Title of the dialog prompting to import a document's saved settings and bookmarks
 			let title = t("Import document data");
 			if wx_utils::confirm(&self.notebook, &message, &title) {
-				let config = self.config.lock().unwrap();
+				let mut config = self.config.lock().unwrap();
 				config.import_settings_from_file(&path.to_string_lossy(), import_path.to_str().unwrap());
 			}
 		}
-		self.parse_and_add_tab(self_rc, path, None, track, title_override, None)
+		match opening {
+			Opening::Now(title_override) => self.parse_and_add_tab(self_rc, path, None, track, title_override, None),
+			Opening::Background(then) => {
+				let request = {
+					let config = self.config.lock().unwrap();
+					let path_str = path.to_string_lossy();
+					OpenRequest {
+						path: path.to_path_buf(),
+						password: config.get_document_password(&path_str),
+						forced_extension: config.get_document_format(&path_str),
+						settings: parse_settings(&config, &path_str),
+						retried: false,
+						track,
+						then,
+					}
+				};
+				tracing::info!(path = %path.display(), "opening document");
+				self.opening.push(path.to_path_buf());
+				start_parse(self_rc, self.frame, request);
+				true
+			}
+		}
 	}
 
 	fn parse_and_add_tab(
@@ -126,11 +198,11 @@ impl DocumentManager {
 		tracing::info!(path = %path.display(), "opening document");
 		match open(&password) {
 			Ok(session) => {
-				self.add_session_tab(self_rc, path, working_copy, session, &password, track, title_override, at)
+				self.add_session_tab(self_rc, path, working_copy, session, &password, track, title_override, at, true)
 			}
 			Err(err) => {
 				if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) {
-					let config = self.config.lock().unwrap();
+					let mut config = self.config.lock().unwrap();
 					config.set_document_password(&path_str, "");
 					drop(config);
 					let password = prompt_for_password(&self.notebook);
@@ -149,6 +221,7 @@ impl DocumentManager {
 							track,
 							title_override,
 							at,
+							true,
 						),
 						Err(retry_error) => {
 							tracing::error!(path = %path.display(), error = %retry_error, "failed to open document");
@@ -179,15 +252,19 @@ impl DocumentManager {
 		track: bool,
 		title_override: Option<&str>,
 		at: Option<usize>,
+		select: bool,
 	) -> bool {
 		if let Some(index) = self.find_tab_by_path(path) {
-			self.notebook.set_selection(index);
+			if select {
+				self.notebook.set_selection(index);
+				self.finish_page_change(false);
+			}
 			return true;
 		}
 		let local_path = reading_path(path, working_copy.as_ref()).to_path_buf();
 		let title = title_override.map_or_else(|| title_or_filename(session.title(), &local_path), ToString::to_string);
 		let panel = Panel::builder(&self.notebook).build();
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		let mut session = session;
 		// Before the position is read, since it was saved against the text OCR put in.
 		restore_recognized(
@@ -195,7 +272,12 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
+		session.set_display_settings(display_settings(&config));
+		// Before any position is read or saved, since the config keeps them in the parsed text and converts through this.
+		config.set_display_map(&path.to_string_lossy(), session.display_map());
 		let word_wrap = config.get_app_bool("word_wrap", true);
+		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
+		set_link_marking(config.get_app_bool("mark_links", true));
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();
@@ -208,32 +290,29 @@ impl DocumentManager {
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
 		sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
 		panel.set_sizer(sizer, true);
+		// The notebook sizes the page only once it's added, and text loaded before that is wrapped at the control's tiny default width, then all over again at the real one (#1456).
+		panel.set_size(self.notebook.get_client_size());
+		panel.layout();
 		let path_str = path.to_string_lossy();
 		if let Some(start) = session.start_position() {
 			config.seed_document_position(&path_str, start);
 		}
+		config.seed_document_notes(&path_str, session.document_notes());
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
-		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len);
 		let look = ParagraphLook {
 			line_spacing: config.get_line_spacing(),
 			paragraph_spacing: config.get_paragraph_spacing(),
 			letter_spacing: config.get_letter_spacing(),
 			alignment: config.get_text_alignment(),
 		};
-		apply_readability_format_to_ctrl(
-			text_ctrl.widget(),
-			look.line_spacing,
-			look.paragraph_spacing,
-			look.letter_spacing,
-			look.alignment,
-		);
+		let (window, slice) = load_window_into_ctrl(text_ctrl, &session, initial_pos, doc_len, look);
 		pictures::show(text_ctrl, &session, &slice, &window, false);
 		// `insert_page(select: true)` can synchronously fire page-changed, whose handler locks `self.config` again; `Mutex` isn't reentrant, so holding it here deadlocked the app.
 		drop(config);
 		let tab_index = at.filter(|&at| at < self.tabs.len()).unwrap_or(self.tabs.len());
-		self.notebook.insert_page(tab_index, &panel, &title, true, None);
-		let config = self.config.lock().unwrap();
+		self.notebook.insert_page(tab_index, &panel, &title, select, None);
+		let mut config = self.config.lock().unwrap();
 		let nav_history = config.get_navigation_history(&path_str);
 		session.set_history(&nav_history.positions, nav_history.index);
 		let audio_player = session.audio().cloned().and_then(|timeline| match AudioPlayer::new(timeline) {
@@ -299,6 +378,11 @@ impl DocumentManager {
 			}
 		}
 		config.flush();
+		drop(config);
+		// On Windows `insert_page` sends page-changed while this holds the manager, so its handler's `try_lock` misses it and the tab left behind would keep playing.
+		if select {
+			self.finish_page_change(false);
+		}
 		true
 	}
 
@@ -370,7 +454,7 @@ impl DocumentManager {
 		if self.recently_closed.last().is_some_and(|last| last == path) {
 			self.recently_closed.pop();
 		}
-		store::discard(path, &self.config.lock().unwrap());
+		store::discard(path, &mut self.config.lock().unwrap());
 		closed
 	}
 
@@ -388,7 +472,7 @@ impl DocumentManager {
 				self.recently_closed.push(tab.file_path.clone());
 			}
 			let path_str = tab.file_path.to_string_lossy();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			if save_state && tab.track {
 				let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 				config.set_document_position(&path_str, position);
@@ -401,6 +485,7 @@ impl DocumentManager {
 				config.set_document_opened(&path_str, false);
 			}
 			config.remove_opened_document(&path_str);
+			config.set_display_map(&path_str, &DisplayMap::default());
 			config.flush();
 		}
 		if let Some(tab) = self.tabs.get_mut(index)
@@ -420,6 +505,7 @@ impl DocumentManager {
 		if count > 0 {
 			let new_index = index.min(count - 1);
 			self.notebook.set_selection(new_index);
+			self.finish_page_change(false);
 		}
 		true
 	}
@@ -440,7 +526,7 @@ impl DocumentManager {
 				return;
 			}
 		}
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		config.clear_opened_documents();
 		config.flush();
 	}
@@ -456,7 +542,7 @@ impl DocumentManager {
 	}
 
 	pub fn save_all_positions(&self) {
-		let config = self.config.lock().unwrap();
+		let mut config = self.config.lock().unwrap();
 		for tab in &self.tabs {
 			if !tab.track {
 				continue;
@@ -490,7 +576,7 @@ impl DocumentManager {
 		{
 			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 			let path_str = tab.file_path.to_string_lossy();
-			let config = self.config.lock().unwrap();
+			let mut config = self.config.lock().unwrap();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
 			config.flush();
@@ -499,9 +585,118 @@ impl DocumentManager {
 	}
 }
 
+/// How a document is opened: `Now` before the call returns, with the tab title to use if not the document's own, or in the background.
+enum Opening<'a> {
+	Now(Option<&'a str>),
+	Background(Then),
+}
+
+type After = Box<dyn FnOnce(&Rc<Mutex<DocumentManager>>, bool)>;
+
+/// What follows a document opened in the background.
+struct Then {
+	/// Whether its tab is selected and focused, with a progress window if it takes a while.
+	select: bool,
+	at: Option<usize>,
+	after: Option<After>,
+}
+
+impl Then {
+	const fn selected() -> Self {
+		Self { select: true, at: None, after: None }
+	}
+}
+
+struct OpenRequest {
+	path: PathBuf,
+	password: String,
+	forced_extension: String,
+	settings: ParseSettings,
+	/// After the reader has typed a password, so a wrong one is reported rather than asked for again.
+	retried: bool,
+	track: bool,
+	then: Then,
+}
+
+fn start_parse(dm: &Rc<Mutex<DocumentManager>>, frame: Frame, request: OpenRequest) {
+	let window = request.then.select.then(|| {
+		let name =
+			request.path.file_name().map_or_else(|| request.path.to_string_lossy(), |name| name.to_string_lossy());
+		Window {
+			// TRANSLATORS: Title of the window shown while a document that takes a while is opened
+			title: t("Opening Document"),
+			// TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+			message: t("Opening {}...").replace("{}", &name),
+		}
+	});
+	let parse_path = request.path.to_string_lossy().into_owned();
+	let (password, forced_extension, settings) =
+		(request.password.clone(), request.forced_extension.clone(), request.settings);
+	let dm = Rc::clone(dm);
+	parse_off_ui(
+		frame,
+		window,
+		move || DocumentSession::new(&parse_path, &password, &forced_extension, settings),
+		move |parsed| finish_open(&dm, request, parsed),
+	);
+}
+
+fn finish_open(dm: &Rc<Mutex<DocumentManager>>, mut request: OpenRequest, parsed: Parsed) {
+	let frame = dm.lock().unwrap().frame;
+	let opened = match parsed {
+		Parsed::Cancelled => {
+			tracing::info!(path = %request.path.display(), "opening cancelled");
+			false
+		}
+		Parsed::Ready(Ok(session)) => {
+			let mut manager = dm.lock().unwrap();
+			manager.opening.retain(|opening| *opening != request.path);
+			let OpenRequest { path, password, track, then, .. } = &request;
+			manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select)
+		}
+		Parsed::Ready(Err(err)) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) && !request.retried => {
+			let config = Rc::clone(&dm.lock().unwrap().config);
+			config.lock().unwrap().set_document_password(&request.path.to_string_lossy(), "");
+			if let Some(password) = prompt_for_password(&frame) {
+				request.password = password;
+				request.retried = true;
+				start_parse(dm, frame, request);
+				return;
+			}
+			// TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
+			show_error_dialog(&frame, &t("Password is required."), &t("Error"));
+			false
+		}
+		Parsed::Ready(Err(err)) => {
+			tracing::error!(path = %request.path.display(), error = %err, "failed to open document");
+			let message = build_document_load_error_message(&request.path, &err);
+			// TRANSLATORS: Generic error dialog title
+			show_error_dialog(&frame, &message, &t("Error"));
+			false
+		}
+	};
+	dm.lock().unwrap().opening.retain(|opening| *opening != request.path);
+	finished(dm, request.then, opened);
+}
+
+fn finished(dm: &Rc<Mutex<DocumentManager>>, then: Then, opened: bool) {
+	if opened && then.select {
+		let (frame, config) = {
+			let manager = dm.lock().unwrap();
+			update_title_from_manager(&manager.frame, &manager);
+			manager.focus_document_text();
+			(manager.frame, Rc::clone(&manager.config))
+		};
+		rebuild_menu_bar(&frame, dm, &config);
+	}
+	if let Some(after) = then.after {
+		after(dm, opened);
+	}
+}
+
 pub(crate) fn prompt_for_password(parent: &dyn WxWidget) -> Option<String> {
 	// TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-	let dialog = TextEntryDialog::builder(parent, &t("&Password:"), &t("Document Password")).password().build();
+	let dialog = TextEntryDialog::builder(parent, &t("Password:"), &t("Document Password")).password().build();
 	if dialog.show_modal() != ID_OK {
 		return None;
 	}

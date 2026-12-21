@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 10:21-0700\n"
+"POT-Creation-Date: 2026-12-15 18:53-0700\n"
 "PO-Revision-Date: 2026-11-02 21:16+0900\n"
 "Last-Translator: Kazto Kitabatake <contact@kitabatake1013.jp>\n"
 "Language-Team: \n"
@@ -26,7 +26,9 @@ msgid "Report a Problem"
 msgstr "問題の報告"
 
 #. TRANSLATORS: Asked at startup after the app crashed or was closed unexpectedly. %s is the app's name.
-msgid "%s closed unexpectedly the last time it ran. Would you like to report the problem?"
+msgid ""
+"%s closed unexpectedly the last time it ran. Would you like to report the "
+"problem?"
 msgstr "%sは前回の実行中に予期せず終了しました。問題を報告しますか？"
 
 #. TRANSLATORS: Check box in the question asked after a crash, which stops the question being asked again
@@ -34,8 +36,12 @@ msgid "&Don't ask again"
 msgstr "次回から確認しない(&D)"
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog after a crash. %s is the app's name.
-msgid "%s closed unexpectedly the last time it ran. Describe what you were doing when it happened."
-msgstr "%sは前回の実行中に予期せず終了しました。そのとき何をしていたかを入力してください。"
+msgid ""
+"%s closed unexpectedly the last time it ran. Describe what you were doing "
+"when it happened."
+msgstr ""
+"%sは前回の実行中に予期せず終了しました。そのとき何をしていたかを入力してくだ"
+"さい。"
 
 #. TRANSLATORS: Shown at the top of the Report a Problem dialog
 msgid "Describe the problem, and what you were doing when it happened."
@@ -53,8 +59,12 @@ msgid "&Include the log"
 msgstr "ログを含める(&I)"
 
 #. TRANSLATORS: Explains what a problem report contains, in the Report a Problem dialog. %s is the app's name.
-msgid "The report also includes %s's version and your operating system. Select Preview to see everything that will be sent."
-msgstr "報告には%sのバージョンとオペレーティングシステムの情報も含まれます。送信される内容をすべて確認するには「プレビュー」を選択してください。"
+msgid ""
+"The report also includes %s's version and your operating system. Select "
+"Preview to see everything that will be sent."
+msgstr ""
+"報告には%sのバージョンとオペレーティングシステムの情報も含まれます。送信され"
+"る内容をすべて確認するには「プレビュー」を選択してください。"
 
 #. TRANSLATORS: Button in the Report a Problem dialog that shows the report before it is sent
 msgid "&Preview"
@@ -101,8 +111,12 @@ msgstr "ありがとうございます。報告を送信しました。"
 msgid "Success"
 msgstr "完了"
 
-msgid "Email can't be delivered to that address. Check it for typing mistakes, or leave it blank."
-msgstr "このアドレスにはメールを配信できません。入力に誤りがないか確認するか、空欄にしてください。"
+msgid ""
+"Email can't be delivered to that address. Check it for typing mistakes, or "
+"leave it blank."
+msgstr ""
+"このアドレスにはメールを配信できません。入力に誤りがないか確認するか、空欄に"
+"してください。"
 
 #. TRANSLATORS: Shown when the report server has taken as many reports as it will for the day
 msgid "Too many reports have been sent today."
@@ -146,10 +160,12 @@ msgid "Create a &Start Menu shortcut"
 msgstr "スタートメニューにショートカットを作成(&S)"
 
 #. TRANSLATORS: Checkbox in the Windows installer: EPUB books open in Paperback when opened from File Explorer. Every other format Paperback reads is offered in Explorer's "Open with" without asking.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: EPUB books open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for EPUB books (*.epub)"
 msgstr "EPUBファイル(*.epub)の既定のアプリにPaperbackを設定"
 
 #. TRANSLATORS: Checkbox in the Windows installer: PDF files open in Paperback when opened from File Explorer, instead of in a browser or another PDF reader.
+#. TRANSLATORS: Checkbox in the Linux setup dialog: PDF files open in Paperback when opened from the file manager
 msgid "Make Paperback the default app for PDF files (*.pdf)"
 msgstr "PDFファイル(*.pdf)の既定のアプリにPaperbackを設定"
 
@@ -177,21 +193,21 @@ msgstr "ダウンロード中: %s"
 msgid "Downloading %d of %d: %s"
 msgstr "ダウンロード中（%d/%d）: %s"
 
+#. TRANSLATORS: Checkbox in the Linux setup dialog for a Paperback shortcut on the desktop
+msgid "Create a desktop shortcut"
+msgstr "デスクトップにショートカットを作成"
+
 #. TRANSLATORS: Checkbox label in the Linux setup dialog, offering to make the `pb`
 #. command-line tool (Paperback's headless document-to-text/HTML converter) runnable
 #. from a shell. Mirrors the Windows installer's "Add Paperback directory to PATH" task.
 msgid "Add the pb command-line tool to PATH"
 msgstr "pbコマンドをPATHに追加する"
 
-#. TRANSLATORS: Checkbox label in the Linux file-association setup dialog. Shared by
-#. multiple parsers (DAISY, Word-in-zip), so it's kept as its own opt-in entry rather
-#. than tied to one format.
-msgid "ZIP Archives (.zip)"
-msgstr "ZIPアーカイブ(.zip)"
-
 #. TRANSLATORS: Announced on Linux when OCR is requested but the Tesseract OCR engine isn't installed
 msgid "OCR needs Tesseract. Install it from your package manager."
-msgstr "OCRを使うにはTesseractが必要です。パッケージマネージャーからインストールしてください。"
+msgstr ""
+"OCRを使うにはTesseractが必要です。パッケージマネージャーからインストールして"
+"ください。"
 
 #. TRANSLATORS: Announced when the OCR engine fails on a page
 msgid "OCR failed."
@@ -203,11 +219,17 @@ msgstr "このシステムではOCRを利用できません。"
 
 #. TRANSLATORS: Announced when OCR can't run because the system has no OCR language installed
 msgid "No OCR language is installed. Add one in your system language settings."
-msgstr "OCR用の言語がインストールされていません。システムの言語設定から追加してください。"
+msgstr ""
+"OCR用の言語がインストールされていません。システムの言語設定から追加してくださ"
+"い。"
 
 #. TRANSLATORS: Announced on Linux when Tesseract is installed but has no language data for OCR
-msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
-msgstr "OCR用の言語がインストールされていません。パッケージマネージャーからTesseractの言語パッケージをインストールしてください。"
+msgid ""
+"No OCR language is installed. Install a Tesseract language package from your "
+"package manager."
+msgstr ""
+"OCR用の言語がインストールされていません。パッケージマネージャーからTesseract"
+"の言語パッケージをインストールしてください。"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 msgid "Flatbed"
@@ -220,6 +242,10 @@ msgstr "フィーダー（片面）"
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the document feeder, scanning the front and back of each sheet and keeping the sides with text
 msgid "Document feeder, both sides"
 msgstr "フィーダー（両面）"
+
+#. TRANSLATORS: A scanner source in the Scan Document dialog: a document camera, which takes a picture of the page under it
+msgid "Camera"
+msgstr "カメラ"
 
 #. TRANSLATORS: Announced after a scanned page is read and no text is found on it; %d is the page number
 msgid "Page %d: no text found."
@@ -251,33 +277,54 @@ msgstr "文字が端にかかっています。ページがずれているかも
 msgid "Only a little text was found, so the page might not be lined up."
 msgstr "文字が少ししか見つかりません。ページがずれているかもしれません。"
 
-msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "読み直すには、まっすぐ置き直して「再スキャン」を選んでください。そのまま次のページへ進むにはEnterを押してください。"
+msgid ""
+"To scan it again, straighten it and choose Rescan. Otherwise press Enter to "
+"go on to the next page."
+msgstr ""
+"読み直すには、まっすぐ置き直して「再スキャン」を選んでください。そのまま次の"
+"ページへ進むにはEnterを押してください。"
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
-msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
-msgstr "ページ%dは白紙のようです。裏返しなら、ひっくり返して「再スキャン」を選んでください。そうでなければ「スキップ」を選んで除外してください。"
+msgid ""
+"Page %d looks blank. If it is the wrong side up, turn it over and choose "
+"Rescan. Otherwise choose Skip to leave it out."
+msgstr ""
+"ページ%dは白紙のようです。裏返しなら、ひっくり返して「再スキャン」を選んでく"
+"ださい。そうでなければ「スキップ」を選んで除外してください。"
 
 #. TRANSLATORS: Said after a page from the document feeder that has nothing on it; it is kept, and might be the wrong side up
 msgid "It looks blank; it might be the wrong side up."
 msgstr "白紙のようです。裏返しかもしれません。"
 
 #. TRANSLATORS: Said when every page from the document feeder came out blank
-msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
-msgstr "すべてのページが白紙でした。裏返しに入っているかもしれません。束を裏返して、もう一度スキャンしてください。"
+msgid ""
+"Every page was blank. The pages might be the wrong side up. Turn the stack "
+"over and scan again."
+msgstr ""
+"すべてのページが白紙でした。裏返しに入っているかもしれません。束を裏返して、"
+"もう一度スキャンしてください。"
 
 #. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
-msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "次のページを原稿台に置いてEnterを押すとスキャンします。Escapeで終了します。"
+msgid ""
+"Put the next page on the glass and press Enter to scan it, or press Escape "
+"to finish."
+msgstr ""
+"次のページを原稿台に置いてEnterを押すとスキャンします。Escapeで終了します。"
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 msgid "Scanned %d page."
 msgid_plural "Scanned %d pages."
 msgstr[0] "%dページをスキャンしました。"
 
-msgid "%d blank page left out. It might have been the wrong side up; turn it over and choose Scan More to scan it again."
-msgid_plural "%d blank pages left out. They might have been the wrong side up; turn them over and choose Scan More to scan them again."
-msgstr[0] "白紙の%dページを除外しました。裏返しだったかもしれません。読み直すには、裏返して「続けてスキャン」を選んでください。"
+msgid ""
+"%d blank page left out. It might have been the wrong side up; turn it over "
+"and choose Scan More to scan it again."
+msgid_plural ""
+"%d blank pages left out. They might have been the wrong side up; turn them "
+"over and choose Scan More to scan them again."
+msgstr[0] ""
+"白紙の%dページを除外しました。裏返しだったかもしれません。読み直すには、裏返"
+"して「続けてスキャン」を選んでください。"
 
 #. TRANSLATORS: Part of the summary after a two-sided feeder scan; %d is the number of sheets of paper that went through
 msgid "%d sheet"
@@ -310,8 +357,13 @@ msgstr "スキャンしています。"
 msgid "Looking for scanners..."
 msgstr "スキャナーを検索中..."
 
-msgid "No scanners were found. Check that the scanner is turned on and connected, and that the system's own scanning app can see it, then try again."
-msgstr "スキャナーが見つかりません。スキャナーの電源が入って接続されていることと、システムのスキャン用アプリから認識できることを確認して、もう一度実行してください。"
+msgid ""
+"No scanners were found. Check that the scanner is turned on and connected, "
+"and that the system's own scanning app can see it, then try again."
+msgstr ""
+"スキャナーが見つかりません。スキャナーの電源が入って接続されていることと、シ"
+"ステムのスキャン用アプリから認識できることを確認して、もう一度実行してくださ"
+"い。"
 
 #. TRANSLATORS: Said when the reader stops a scan
 msgid "Scan stopped."
@@ -325,8 +377,13 @@ msgstr "スキャンは既に実行中です。"
 msgid "The scan stopped: %s"
 msgstr "スキャンが止まりました: %s"
 
-msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
-msgstr "スキャンにはSANEが必要です。パッケージマネージャーからsane-utilsパッケージを、ネットワークスキャナーを使う場合はsane-airscanもインストールしてください。"
+msgid ""
+"Scanning needs SANE. Install the sane-utils package, and sane-airscan for "
+"network scanners, from your package manager."
+msgstr ""
+"スキャンにはSANEが必要です。パッケージマネージャーからsane-utilsパッケージ"
+"を、ネットワークスキャナーを使う場合はsane-airscanもインストールしてくださ"
+"い。"
 
 #. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
 msgid "Scanned document, %d page."
@@ -338,12 +395,33 @@ msgid "Finishing the scan. Paperback will say when the document is complete."
 msgstr "スキャンの仕上げ中です。文書ができあがったらお知らせします。"
 
 #. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "このスキャンはまだ読み取り中です。文書ができあがったとお知らせしてから、保存するか閉じてください。"
+msgid ""
+"This scan is still being read. Save or close it once Paperback says the "
+"document is complete."
+msgstr ""
+"このスキャンはまだ読み取り中です。文書ができあがったとお知らせしてから、保存"
+"するか閉じてください。"
+
+#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
+msgid "Saved as %s."
+msgstr "%sとして保存しました。"
+
+#. TRANSLATORS: Announced after a scanned document's pages are saved as separate images; %d is how many, the first %s the first image's file name and the second %s the last one's
+msgid "Saved %d image, %s to %s."
+msgid_plural "Saved %d images, %s to %s."
+msgstr[0] "画像%d枚（%s～%s）を保存しました。"
+
+#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
+msgid "The scan could not be saved: %s"
+msgstr "スキャンした文書を保存できませんでした: %s"
 
 #. TRANSLATORS: Asked when Paperback is closed while a scan is still being read
-msgid "A scan is still being read. Quit anyway? Pages already added are kept; pages not yet read are lost."
-msgstr "スキャンを読み取り中です。終了しますか？追加済みのページは残りますが、まだ読み取っていないページは失われます。"
+msgid ""
+"A scan is still being read. Quit anyway? Pages already added are kept; pages "
+"not yet read are lost."
+msgstr ""
+"スキャンを読み取り中です。終了しますか？追加済みのページは残りますが、まだ読"
+"み取っていないページは失われます。"
 
 #. TRANSLATORS: Asked when the Scanning window is closed while the document feeder is still scanning
 msgid "Stop scanning? The pages scanned so far are kept."
@@ -372,12 +450,20 @@ msgid_plural "%d more pages had a note."
 msgstr[0] "ほかに%dページに注意点があります。"
 
 #. TRANSLATORS: Said once when several scanned pages in a row have ink but no readable text
-msgid "Several pages in a row had no text that could be read. The OCR language might not match the document."
-msgstr "読み取れる文字のないページが続いています。OCR用の言語が文書と合っていないかもしれません。"
+msgid ""
+"Several pages in a row had no text that could be read. The OCR language "
+"might not match the document."
+msgstr ""
+"読み取れる文字のないページが続いています。OCR用の言語が文書と合っていないかも"
+"しれません。"
 
 #. TRANSLATORS: Shown when Save Scan As is pointed at the folder Paperback keeps unsaved scans in
-msgid "that folder is where Paperback keeps scans in progress. Choose another folder."
-msgstr "そのフォルダーは、Paperbackがスキャン中の文書を保管する場所です。別のフォルダーを選んでください。"
+msgid ""
+"that folder is where Paperback keeps scans in progress. Choose another "
+"folder."
+msgstr ""
+"そのフォルダーは、Paperbackがスキャン中の文書を保管する場所です。別のフォル"
+"ダーを選んでください。"
 
 #. TRANSLATORS: Announced when skipping forward while read aloud is on the last paragraph
 msgid "No next paragraph."
@@ -396,7 +482,9 @@ msgstr "この文書には音声ナレーションがありません。"
 msgid "Audio hasn't started playing yet."
 msgstr "音声はまだ再生されていません。"
 
-msgid "This book doesn't say how long its audio runs, so Paperback can't go to a time in it."
+msgid ""
+"This book doesn't say how long its audio runs, so Paperback can't go to a "
+"time in it."
 msgstr "この本には音声の長さの情報がないため、時間を指定して移動できません。"
 
 #. TRANSLATORS: Announced when asking for the time in an audiobook's chapter while the length of its files isn't known, such as in many DAISY books
@@ -1015,8 +1103,12 @@ msgstr "音声ナレーションの音量を下げます"
 msgid "An accessible, lightweight, fast ebook and document reader"
 msgstr "アクセシブル、軽量、高速な電子書籍・文書リーダー"
 
-msgid "Paperback is built on other people's work. The libraries it uses, and their licenses, are credited at {}."
-msgstr "Paperbackは多くの人の成果の上に成り立っています。使用しているライブラリーとそのライセンスは、{}に掲載しています。"
+msgid ""
+"Paperback is built on other people's work. The libraries it uses, and their "
+"licenses, are credited at {}."
+msgstr ""
+"Paperbackは多くの人の成果の上に成り立っています。使用しているライブラリーとそ"
+"のライセンスは、{}に掲載しています。"
 
 #. TRANSLATORS: Title of the All Documents dialog
 msgid "All Documents"
@@ -1087,10 +1179,15 @@ msgstr "すべて削除(&C)"
 msgid "Close"
 msgstr "閉じる"
 
-msgid "Are you sure you want to remove the selected document? This will also remove its reading position and bookmarks."
-msgstr "選択した文書を削除しますか？これにより、読書位置としおりも削除されます。"
+msgid ""
+"Are you sure you want to remove the selected document? This will also remove "
+"its reading position and bookmarks."
+msgstr ""
+"選択した文書を削除しますか？これにより、読書位置としおりも削除されます。"
 
-msgid "Are you sure you want to remove the {} selected documents? This will also remove their reading positions and bookmarks."
+msgid ""
+"Are you sure you want to remove the {} selected documents? This will also "
+"remove their reading positions and bookmarks."
 msgstr "{}件の文書を削除しますか？これにより、読書位置としおりも削除されます。"
 
 #. TRANSLATORS: Title of the confirmation dialog
@@ -1098,8 +1195,11 @@ msgid "Confirm"
 msgstr "確認"
 
 #. TRANSLATORS: Confirmation prompt when clearing all documents from the list.
-msgid "Are you sure you want to remove all documents from the list? This will also remove all reading positions and bookmarks."
-msgstr "すべての文書を削除しますか？これにより、読書位置としおりも削除されます。"
+msgid ""
+"Are you sure you want to remove all documents from the list? This will also "
+"remove all reading positions and bookmarks."
+msgstr ""
+"すべての文書を削除しますか？これにより、読書位置としおりも削除されます。"
 
 #. TRANSLATORS: Status bar text in the All Documents dialog when the list is empty
 msgid "No documents."
@@ -1398,15 +1498,15 @@ msgstr "時間が範囲外です。"
 msgid "Image Text"
 msgstr "画像のテキスト"
 
-#. TRANSLATORS: Title of the one-time dialog offering to associate Paperback with file types, shown the first time it's run from an AppImage
+#. TRANSLATORS: Title of the one-time dialog offering to set Paperback up, shown the first time it's run from an AppImage
 msgid "Set Up Paperback"
 msgstr "Paperbackのセットアップ"
 
-#. TRANSLATORS: Explains the checkbox list below in the Linux file-association setup dialog
-msgid "Choose which file types should open in Paperback:"
-msgstr "Paperbackで開くファイル形式を選んでください:"
+#. TRANSLATORS: Explains the checkbox list below in the Linux setup dialog
+msgid "Choose how to set up Paperback:"
+msgstr "Paperbackのセットアップ方法を選んでください:"
 
-#. TRANSLATORS: Confirms the file association choices in the Linux setup dialog and applies them
+#. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "セットアップ"
 
@@ -1566,8 +1666,8 @@ msgstr "右揃え"
 msgid "Justify"
 msgstr "両端揃え"
 
-#. TRANSLATORS: Title of the system dialog for picking a background colour
-msgid "Choose a colour"
+#. TRANSLATORS: Title of the system dialog for picking a background color
+msgid "Choose a color"
 msgstr "色の選択"
 
 #. TRANSLATORS: Bookmark sounds option: no sound effects play for bookmarks and notes
@@ -1651,7 +1751,9 @@ msgstr "段組みごと（行を分けたまま）"
 
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
-msgstr "このタブの設定を変更すると、OKを押したときに開いている文書を読み込み直します。"
+msgstr ""
+"このタブの設定を変更すると、OKを押したときに開いている文書を読み込み直しま"
+"す。"
 
 #. TRANSLATORS: Option to render tables inline rather than showing a placeholder link
 msgid "Render tables &inline"
@@ -1741,6 +1843,10 @@ msgstr "システムトレーに最小化(&M)"
 msgid "Check for &updates on startup"
 msgstr "起動時に更新を確認(&U)"
 
+#. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
+msgid "After I say &no to an update, ask again:"
+msgstr "更新の通知で「いいえ」を選んだ後の再確認(&N):"
+
 #. TRANSLATORS: Label for the language selection dropdown
 msgid "&Language:"
 msgstr "言語(&L):"
@@ -1748,6 +1854,19 @@ msgstr "言語(&L):"
 #. TRANSLATORS: Button label to open the Keyboard Shortcuts customization dialog
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "キーボードショートカットのカスタマイズ(&K)..."
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "Next time Paperback starts"
+msgstr "次回の起動時"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+msgid "After 1 day"
+msgstr "1日後"
+
+#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+msgid "After %d hour"
+msgid_plural "After %d hours"
+msgstr[0] "%d時間後"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2023,7 +2142,7 @@ msgstr "閲覧"
 msgid "Audio"
 msgstr "音声"
 
-#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, colour, spacing and alignment
+#. TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
 msgid "Appearance"
 msgstr "外観"
 
@@ -2116,11 +2235,16 @@ msgid "&Done"
 msgstr "完了(&D)"
 
 #. TRANSLATORS: Title of the question asked when a scanned document that hasn't been saved is closed
+#. TRANSLATORS: Title of the progress window while a scanned document is saved as images or a PDF
 msgid "Save Scan"
 msgstr "スキャンの保存"
 
-msgid "%s hasn't been saved. Save it before closing? If you don't, the scan is deleted."
-msgstr "%sは保存されていません。閉じる前に保存しますか？保存しない場合、スキャンした文書は削除されます。"
+msgid ""
+"%s hasn't been saved. Save it before closing? If you don't, the scan is "
+"deleted."
+msgstr ""
+"%sは保存されていません。閉じる前に保存しますか？保存しない場合、スキャンした"
+"文書は削除されます。"
 
 #. TRANSLATORS: Button that saves a scanned document before closing it
 msgid "&Save..."
@@ -2138,9 +2262,22 @@ msgstr "スキャンした文書に名前を付けて保存"
 msgid "Comic book archives (*.cbz)|*.cbz"
 msgstr "コミックアーカイブ(*.cbz)|*.cbz"
 
-#. TRANSLATORS: Asked when the name chosen for a saved scan, with .cbz added, is already taken; %s is the file name
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.jpg) and the |*.jpg;*.jpeg after it as they are
+msgid "JPEG images (*.jpg)|*.jpg;*.jpeg"
+msgstr "JPEG画像(*.jpg)|*.jpg;*.jpeg"
+
+#. TRANSLATORS: File type in the Save Scan As file picker; keep the (*.pdf) and the |*.pdf after it as they are
+msgid "PDF documents (*.pdf)|*.pdf"
+msgstr "PDF文書(*.pdf)|*.pdf"
+
+#. TRANSLATORS: Asked when the name a scan would be saved under, once Paperback has completed it, is already taken; %s is the file name
 msgid "%s already exists. Replace it?"
 msgstr "%sは既に存在します。置き換えますか？"
+
+#. TRANSLATORS: Asked when a scan's pages would be saved as numbered images and several of those files are already there; %d is how many
+msgid "%d of the image files already exists. Replace it?"
+msgid_plural "%d of the image files already exist. Replace them?"
+msgstr[0] "画像ファイルのうち%d個は既に存在します。置き換えますか？"
 
 #. TRANSLATORS: Title of the question asked at start about scanned documents that were never saved
 msgid "Unsaved Scans"
@@ -2150,12 +2287,19 @@ msgid "Paperback found %d unsaved scan from last time."
 msgid_plural "Paperback found %d unsaved scans from last time."
 msgstr[0] "前回保存されなかったスキャンが%d件あります。"
 
-msgid "%d of them was cut short when Paperback closed unexpectedly, and its complete pages have been recovered."
-msgid_plural "%d of them were cut short when Paperback closed unexpectedly, and their complete pages have been recovered."
-msgstr[0] "そのうち%d件はPaperbackが予期せず終了したため途中で途切れていますが、読み取り済みのページは復元しました。"
+msgid ""
+"%d of them was cut short when Paperback closed unexpectedly, and its "
+"complete pages have been recovered."
+msgid_plural ""
+"%d of them were cut short when Paperback closed unexpectedly, and their "
+"complete pages have been recovered."
+msgstr[0] ""
+"そのうち%d件はPaperbackが予期せず終了したため途中で途切れていますが、読み取り"
+"済みのページは復元しました。"
 
 msgid "%d of them could not be opened just now; it is kept as it is."
-msgid_plural "%d of them could not be opened just now; they are kept as they are."
+msgid_plural ""
+"%d of them could not be opened just now; they are kept as they are."
 msgstr[0] "そのうち%d件は今は開けないため、そのまま残しています。"
 
 #. TRANSLATORS: The end of the question asked at start about unsaved scans; Open, Delete and Keep for Later are its buttons
@@ -2287,7 +2431,8 @@ msgid "File not found: {}"
 msgstr "ファイルが見つかりません: {}"
 
 #. TRANSLATORS: Prompt asking whether to import a document's previously saved settings and bookmarks found alongside it
-msgid "A .paperback file was found for this document. Would you like to import it?"
+msgid ""
+"A .paperback file was found for this document. Would you like to import it?"
 msgstr "この文書用の.paperbackファイルが見つかりました。インポートしますか？"
 
 #. TRANSLATORS: Title of the dialog prompting to import a document's saved settings and bookmarks
@@ -2297,10 +2442,6 @@ msgstr "文書データのインポート"
 #. TRANSLATORS: Error shown when the user dismisses the password prompt for an encrypted document without entering one
 msgid "Password is required."
 msgstr "パスワードが必要です。"
-
-#. TRANSLATORS: Shown when a scanned document can't be saved; %s is the reason
-msgid "The scan could not be saved: %s"
-msgstr "スキャンした文書を保存できませんでした: %s"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 msgid "&Password:"
@@ -2464,8 +2605,11 @@ msgid "This document was opened from a link, so it has no folder to show."
 msgstr "この文書はリンクから開いたため、表示できるフォルダーがありません。"
 
 #. TRANSLATORS: Error shown when the bundled help/readme file could not be located on disk
-msgid "readme.html not found. Please ensure the application was built properly."
-msgstr "readme.htmlが見つかりません。アプリケーションが正しくビルドされていることをご確認ください。"
+msgid ""
+"readme.html not found. Please ensure the application was built properly."
+msgstr ""
+"readme.htmlが見つかりません。アプリケーションが正しくビルドされていることをご"
+"確認ください。"
 
 #. TRANSLATORS: Error shown when the OS default web browser could not be launched to display help
 msgid "Failed to launch default browser."
@@ -3044,7 +3188,8 @@ msgid "By &Columns"
 msgstr "段組みごと(&C)"
 
 #. TRANSLATORS: Status-bar help text for the By Columns page layout item
-msgid "Find the columns of each page instead of following the document's own order"
+msgid ""
+"Find the columns of each page instead of following the document's own order"
 msgstr "文書自体の順序ではなく、各ページの段組みを見つけて読みます"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
@@ -3351,18 +3496,23 @@ msgstr "スキャン"
 
 #. TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
 msgid "Save Scan As is for scanned documents."
-msgstr "「スキャンした文書に名前を付けて保存」は、スキャンした文書でだけ使えます。"
+msgstr ""
+"「スキャンした文書に名前を付けて保存」は、スキャンした文書でだけ使えます。"
 
-#. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
-msgid "Saved as %s."
-msgstr "%sとして保存しました。"
+#. TRANSLATORS: Shown while a scanned document is saved as images or a PDF
+msgid "Saving the scan..."
+msgstr "スキャンした文書を保存中..."
 
 #. TRANSLATORS: Shown at start while scanned documents that were cut short by Paperback closing unexpectedly are repaired
 msgid "Recovering scans that were cut short..."
 msgstr "途中で途切れたスキャンを復元中..."
 
-msgid "%s was cut short when Paperback closed; its complete pages have been recovered."
-msgstr "%sはPaperbackの終了で途中で途切れましたが、読み取り済みのページは復元しました。"
+msgid ""
+"%s was cut short when Paperback closed; its complete pages have been "
+"recovered."
+msgstr ""
+"%sはPaperbackの終了で途中で途切れましたが、読み取り済みのページは復元しまし"
+"た。"
 
 #. TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
 msgid "%s could not be opened just now. It has been kept."
@@ -3405,8 +3555,12 @@ msgid "Converting it uses %d page."
 msgid_plural "Converting it uses %d pages."
 msgstr[0] "変換には%dページを使います。"
 
-msgid "Scribe counts its pages as it lays the document out, and uses one of yours for each."
-msgstr "ページ数はScribeが文書をレイアウトするときに数え、1ページごとに残りを1ページ使います。"
+msgid ""
+"Scribe counts its pages as it lays the document out, and uses one of yours "
+"for each."
+msgstr ""
+"ページ数はScribeが文書をレイアウトするときに数え、1ページごとに残りを1ページ"
+"使います。"
 
 #. TRANSLATORS: Part of the question whether to convert a document with Scribe, when neither its pages nor the reader's pages left are known
 msgid "Converting uses one of your Scribe pages for each page of the document."
@@ -3428,7 +3582,8 @@ msgid "Opening from Scribe..."
 msgstr "Scribeから開いています..."
 
 #. TRANSLATORS: Shown when Paperback can't make the temporary file a Scribe conversion is read from. %s is the reason.
-msgid "Paperback couldn't make a temporary copy to read the conversion from: %s"
+msgid ""
+"Paperback couldn't make a temporary copy to read the conversion from: %s"
 msgstr "変換結果を読み込むための一時コピーを作成できませんでした: %s"
 
 msgid "Ready for reading. More pages are on the way."
@@ -3951,8 +4106,12 @@ msgid ".{} files cannot be read, so the link was not downloaded"
 msgstr ".{}のファイルは読み込めないため、ダウンロードしていません"
 
 #. TRANSLATORS: Error when a secure https link is redirected to an insecure http address
-msgid "the secure link was redirected to an insecure address, so it was not downloaded"
-msgstr "httpsのリンクが安全でないアドレスへリダイレクトされたため、ダウンロードしていません"
+msgid ""
+"the secure link was redirected to an insecure address, so it was not "
+"downloaded"
+msgstr ""
+"httpsのリンクが安全でないアドレスへリダイレクトされたため、ダウンロードしてい"
+"ません"
 
 #. TRANSLATORS: Error when a document behind a link is too large to download; {} is the limit in megabytes
 msgid "the document is larger than {} MB, so it was not downloaded"
@@ -3963,11 +4122,13 @@ msgid "this is not a web link"
 msgstr "Webのリンクではありません"
 
 #. TRANSLATORS: Security warning before downloading a document from a link; %s is the type the server gave, such as text/html
-msgid "The server sends a web page (%s) instead of the document the link names."
+msgid ""
+"The server sends a web page (%s) instead of the document the link names."
 msgstr "サーバーから、リンク先の文書ではなくWebページ（%s）が送られてきます。"
 
 msgid "The server sends %s, which is not a format Paperback reads."
-msgstr "サーバーから送られてくるのは%sで、Paperbackで読める形式ではありません。"
+msgstr ""
+"サーバーから送られてくるのは%sで、Paperbackで読める形式ではありません。"
 
 #. TRANSLATORS: Security warning before downloading a document from a link whose server gave no type
 msgid "The server does not say what it sends."
@@ -4041,7 +4202,8 @@ msgstr "画像"
 
 #. TRANSLATORS: Error shown when a DAISY .opf file is invalid or its DTBook XML can't be located
 msgid "Invalid DAISY .opf file or could not find DTBook XML in manifest"
-msgstr "DAISY .opfファイルが正しくないか、マニフェストにDTBook XMLが見つかりません"
+msgstr ""
+"DAISY .opfファイルが正しくないか、マニフェストにDTBook XMLが見つかりません"
 
 #. TRANSLATORS: Error shown when a DAISY 2.02 ncc.html file names no readable content pages
 msgid "Invalid DAISY 2.02 ncc.html file or could not find its content pages"
@@ -4059,6 +4221,10 @@ msgstr "このZIPファイルはDAISY 3やDAISY 2.02の図書ではありませ�
 msgid "rootfile not found in container.xml"
 msgstr "container.xmlにルートファイルがありません"
 
+#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
+msgid "No readable content found in the ZIP archive"
+msgstr "ZIPアーカイブ内に読み取れる内容が見つかりません"
+
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 msgid "OPF package element missing"
 msgstr "OPFにpackage要素がありません"
@@ -4074,10 +4240,6 @@ msgstr "spine要素を変換できません: {}"
 #. TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 msgid "EPUB has no readable content ({})"
 msgstr "EPUBに読み取り可能な要素がありません（{}）"
-
-#. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
-msgid "No readable content found in the ZIP archive"
-msgstr "ZIPアーカイブ内に読み取れる内容が見つかりません"
 
 #. TRANSLATORS: Error shown when an FB2 (FictionBook) file's XML fails to convert to plain text
 msgid "Failed to convert FB2 XML to text"
@@ -4310,7 +4472,9 @@ msgstr "ファイルの内容がプレーンテキストではないようです
 
 #. TRANSLATORS: Error shown when both DOC parsing strategies fail; the two {} are the underlying error details
 msgid "Legacy DOC parse failed: {}. OOXML fallback failed: {}"
-msgstr "旧形式DOCとしての解析に失敗しました: {}。OOXMLとしての再試行も失敗しました: {}"
+msgstr ""
+"旧形式DOCとしての解析に失敗しました: {}。OOXMLとしての再試行も失敗しました: "
+"{}"
 
 #. TRANSLATORS: Error shown when an XPS document has no pages
 msgid "XPS file contains no pages"
@@ -4319,6 +4483,10 @@ msgstr "XPSファイルにページがありません"
 #. TRANSLATORS: Shown in place of an XPS page that has no text, such as a scanned one
 msgid "This page has no text."
 msgstr "このページにはテキストがありません。"
+
+#. TRANSLATORS: Error shown when a book (such as a Kindle book bought from Amazon, or an EPUB borrowed from a library) is locked with DRM, copy protection that only the store's own apps can open
+msgid "This book is protected by DRM, so Paperback can't open it."
+msgstr "この本はDRMで保護されているため、Paperbackでは開けません。"
 
 #. TRANSLATORS: Error shown when a file has no extension to determine its format; {} is the file path
 msgid "No file extension found for: {}"
@@ -4349,8 +4517,12 @@ msgstr[0] "残り%d語"
 msgid "image"
 msgstr "image"
 
-msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
-msgstr "分割されたRARアーカイブは開けません。1つのアーカイブに結合してから開いてください。"
+msgid ""
+"Paperback can't open a RAR archive split into parts. Join the parts into one "
+"archive to read it here."
+msgstr ""
+"分割されたRARアーカイブは開けません。1つのアーカイブに結合してから開いてくだ"
+"さい。"
 
 msgid "Current version is not a valid semver."
 msgstr "現在のバージョンが有効なsemverではありません。"
@@ -4394,8 +4566,11 @@ msgstr "リリース情報のJSONを解析できません"
 msgid "Latest release does not include downloadable assets."
 msgstr "最新リリースにダウンロードできるファイルがありません。"
 
-msgid "Update is available but no matching download asset or signature was found."
-msgstr "更新はありますが、対応するダウンロードファイルまたは署名が見つかりませんでした。"
+msgid ""
+"Update is available but no matching download asset or signature was found."
+msgstr ""
+"更新はありますが、対応するダウンロードファイルまたは署名が見つかりませんでし"
+"た。"
 
 msgid "Not running from an AppImage; cannot self-update."
 msgstr "AppImageから実行されていないため、自己更新できません。"
@@ -4406,8 +4581,11 @@ msgstr "exeのパスを特定できません"
 msgid "Failed to get exe directory"
 msgstr "exeのディレクトリーを取得できません"
 
-msgid "Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
-msgstr "キャッシュディレクトリーを特定できません: XDG_CACHE_HOMEもHOMEも設定されていません"
+msgid ""
+"Could not determine a cache directory: neither XDG_CACHE_HOME nor HOME is set"
+msgstr ""
+"キャッシュディレクトリーを特定できません: XDG_CACHE_HOMEもHOMEも設定されてい"
+"ません"
 
 msgid "Failed to create cache directory"
 msgstr "キャッシュディレクトリーを作成できません"
@@ -4436,14 +4614,20 @@ msgstr "更新ヘルパーを起動できません"
 msgid "The update helper did not start. See the log:"
 msgstr "更新ヘルパーが起動しませんでした。ログを確認してください:"
 
-msgid "The application did not quit within 60 seconds. The current app was kept."
-msgstr "アプリケーションが60秒以内に終了しませんでした。既存のアプリケーションは変更していません。"
+msgid ""
+"The application did not quit within 60 seconds. The current app was kept."
+msgstr ""
+"アプリケーションが60秒以内に終了しませんでした。既存のアプリケーションは変更"
+"していません。"
 
 msgid "The installation changed while waiting. The current app was kept."
-msgstr "待機中にインストール先のアプリケーションが別のものに変わりました。既存のアプリケーションは変更していません。"
+msgstr ""
+"待機中にインストール先のアプリケーションが別のものに変わりました。既存のアプ"
+"リケーションは変更していません。"
 
 msgid "Could not move the current application. The current app was kept."
-msgstr "アプリケーションを移動できません。既存のアプリケーションは変更していません。"
+msgstr ""
+"アプリケーションを移動できません。既存のアプリケーションは変更していません。"
 
 msgid "Could not install the update. The previous version was restored."
 msgstr "更新をインストールできません。以前のバージョンを復元しました。"
@@ -4451,8 +4635,11 @@ msgstr "更新をインストールできません。以前のバージョンを
 msgid "Could not restore the previous version. Recover it from:"
 msgstr "以前のバージョンを復元できません。次の場所から復元してください:"
 
-msgid "macOS could not launch the update. The previous version is preserved at:"
-msgstr "macOSが更新を起動できませんでした。以前のバージョンは次の場所に保存されています:"
+msgid ""
+"macOS could not launch the update. The previous version is preserved at:"
+msgstr ""
+"macOSが更新を起動できませんでした。以前のバージョンは次の場所に保存されていま"
+"す:"
 
 msgid "Application update failed"
 msgstr "アプリケーションの更新失敗"
@@ -4463,8 +4650,12 @@ msgstr "ログ:"
 msgid "Update cancelled."
 msgstr "更新を中止しました。"
 
-msgid "%s will quit and open the update's disk image. Drag the new version into Applications to finish installing."
-msgstr "%sを終了して、更新のディスクイメージを開きます。新しいバージョンをアプリケーションフォルダーにドラッグして、インストールを完了してください。"
+msgid ""
+"%s will quit and open the update's disk image. Drag the new version into "
+"Applications to finish installing."
+msgstr ""
+"%sを終了して、更新のディスクイメージを開きます。新しいバージョンをアプリケー"
+"ションフォルダーにドラッグして、インストールを完了してください。"
 
 msgid "Failed to open disk image"
 msgstr "ディスクイメージを開けません"
@@ -4473,10 +4664,14 @@ msgid "Invalid application metadata"
 msgstr "アプリケーションのメタデータが正しくありません"
 
 msgid "The disk image must contain exactly one matching application."
-msgstr "ディスクイメージには、一致するアプリケーションが1つだけ含まれている必要があります。"
+msgstr ""
+"ディスクイメージには、一致するアプリケーションが1つだけ含まれている必要があり"
+"ます。"
 
 msgid "The update must be signed by the application's developer team"
-msgstr "更新データは、アプリケーションと同じ開発者チームによって署名されている必要があります"
+msgstr ""
+"更新データは、アプリケーションと同じ開発者チームによって署名されている必要が"
+"あります"
 
 msgid "Invalid application executable."
 msgstr "アプリケーションの実行ファイルが正しくありません。"
@@ -4538,8 +4733,11 @@ msgstr "更新がありません。最新バージョン: %s"
 msgid "Info"
 msgstr "情報"
 
-msgid "Security verification failed. The update might have been tampered with: %s"
-msgstr "セキュリティ検証に失敗しました。更新ファイルが改ざんされている可能性があります: %s"
+msgid ""
+"Security verification failed. The update might have been tampered with: %s"
+msgstr ""
+"セキュリティ検証に失敗しました。更新ファイルが改ざんされている可能性がありま"
+"す: %s"
 
 msgid "Security Error"
 msgstr "セキュリティエラー"
@@ -4547,8 +4745,12 @@ msgstr "セキュリティエラー"
 msgid "The update server returned HTTP error %s."
 msgstr "更新サーバーがHTTPエラー%sを返しました。"
 
-msgid "Could not reach the update server. Check your internet connection and try again."
-msgstr "更新サーバーに接続できません。インターネット接続を確認して、もう一度実行してください。"
+msgid ""
+"Could not reach the update server. Check your internet connection and try "
+"again."
+msgstr ""
+"更新サーバーに接続できません。インターネット接続を確認して、もう一度実行して"
+"ください。"
 
 #. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
 msgid "%d hour"
@@ -4602,7 +4804,9 @@ msgid "&Key:"
 msgstr "キー(&K):"
 
 msgid "Tip: click in the key field and press the key combination you want."
-msgstr "ヒント: キー入力欄をクリックして、割り当てたいキーの組み合わせを押してください。"
+msgstr ""
+"ヒント: キー入力欄をクリックして、割り当てたいキーの組み合わせを押してくださ"
+"い。"
 
 #. TRANSLATORS: Placeholder shown in the Set Shortcut dialog before any key combination has been captured
 msgid "Detected: (none)"
@@ -4642,8 +4846,12 @@ msgstr "既定に戻す(&R)"
 msgid "Reset &All to Defaults"
 msgstr "すべて既定に戻す(&A)"
 
-msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
-msgstr "システム全体で使うショートカットには、Ctrl、Alt、Winのいずれかが必要です。含めないと、そのキーがほかのすべてのプログラムで使えなくなります。"
+msgid ""
+"A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key "
+"from every other program."
+msgstr ""
+"システム全体で使うショートカットには、Ctrl、Alt、Winのいずれかが必要です。含"
+"めないと、そのキーがほかのすべてのプログラムで使えなくなります。"
 
 #. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
 msgid "Shortcut Not Allowed"
@@ -4705,7 +4913,7 @@ msgstr "設定をインポートしました"
 msgid "Failed to import settings"
 msgstr "設定をインポートできません"
 
-#. TRANSLATORS: Title of the alert reporting the result of importing/exporting a document's settings and bookmarks
+#. TRANSLATORS: Heading over the Open button's long-press group for moving a document's saved settings and bookmarks in and out of a .paperback file
 #: swift
 msgid "Document Data"
 msgstr "文書データ"
@@ -4715,13 +4923,13 @@ msgstr "文書データ"
 msgid "More options"
 msgstr "その他のオプション"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to TTS Mode"
 msgstr "読み上げモードに切り替え"
 
-#. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
-#: kt swift
+#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
+#: kt
 msgid "Switch to Text Mode"
 msgstr "テキストモードに切り替え"
 
@@ -4748,11 +4956,6 @@ msgstr "要素がありません"
 #: swift
 msgid "Headings, images, and other elements will appear here."
 msgstr "見出しや画像などの要素がここに表示されます。"
-
-#. TRANSLATORS: Shown in the main reading area when no document is currently open
-#: swift
-msgid "No document open"
-msgstr "文書が開いていません"
 
 #. TRANSLATORS: Button below the short recent-documents preview that opens the full Recent Documents list
 #: kt swift
@@ -4822,7 +5025,7 @@ msgstr "読み上げ"
 msgid "Voice"
 msgstr "音声"
 
-#. TRANSLATORS: Label above the speech rate slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech rate slider
 #: swift
 msgid "Rate"
 msgstr "速度"
@@ -4832,7 +5035,7 @@ msgstr "速度"
 msgid "Speech Rate"
 msgstr "読み上げ速度"
 
-#. TRANSLATORS: Label above the speech pitch slider (visual label; the percent control next to it has its own accessibility label)
+#. TRANSLATORS: Label above the speech pitch slider
 #: kt swift
 msgid "Pitch"
 msgstr "ピッチ"
@@ -5188,8 +5391,12 @@ msgstr "すべてのファイルへのアクセスが必要です"
 
 #. TRANSLATORS: Intro sentence explaining what the "All Files Access" permission is used for
 #: kt
-msgid "Paperback requires the 'All Files Access' permission to enable the custom in-app file browser."
-msgstr "アプリ内のファイルブラウザーを使うには、「すべてのファイルへのアクセス」の権限が必要です。"
+msgid ""
+"Paperback requires the 'All Files Access' permission to enable the custom in-"
+"app file browser."
+msgstr ""
+"アプリ内のファイルブラウザーを使うには、「すべてのファイルへのアクセス」の権"
+"限が必要です。"
 
 #. TRANSLATORS: Heading introducing the list of reasons the permission is needed
 #: kt
@@ -5198,12 +5405,18 @@ msgstr "この権限が必要な理由:"
 
 #. TRANSLATORS: First reason for requesting the "All Files Access" permission
 #: kt
-msgid "To provide a fast, fully screen-reader accessible file manager inside the app."
-msgstr "アプリ内に、高速でスクリーンリーダーに完全対応したファイル管理画面を提供するため。"
+msgid ""
+"To provide a fast, fully screen-reader accessible file manager inside the "
+"app."
+msgstr ""
+"アプリ内に、高速でスクリーンリーダーに完全対応したファイル管理画面を提供する"
+"ため。"
 
 #. TRANSLATORS: Second reason for requesting the "All Files Access" permission
 #: kt
-msgid "To load large files instantly without needing to copy them into the app's cache."
+msgid ""
+"To load large files instantly without needing to copy them into the app's "
+"cache."
 msgstr "大きなファイルを、アプリのキャッシュにコピーせずにすぐ読み込むため。"
 
 #. TRANSLATORS: Third reason for requesting the "All Files Access" permission
@@ -5286,7 +5499,7 @@ msgstr "折りたたむ"
 msgid "Expand"
 msgstr "展開する"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words."
 msgstr "この文書の単語数は{}です。"
 
@@ -5335,7 +5548,7 @@ msgid "More Options"
 msgstr "その他のオプション"
 
 #. TRANSLATORS: Menu item / accessibility action toggling text-to-speech playback; label names the action that tapping it performs
-#: swift kt
+#: kt
 msgid "Pause Read Aloud"
 msgstr "読み上げを一時停止"
 
@@ -5411,8 +5624,12 @@ msgstr "はじめる前に"
 
 #. TRANSLATORS: Intro paragraph explaining that the following sections describe requested permissions
 #: kt
-msgid "Paperback works best with a couple of permissions. Here's what we ask for and why:"
-msgstr "Paperbackはいくつかの権限があると最も快適に使えます。必要な権限とその理由は次のとおりです。"
+msgid ""
+"Paperback works best with a couple of permissions. Here's what we ask for "
+"and why:"
+msgstr ""
+"Paperbackはいくつかの権限があると最も快適に使えます。必要な権限とその理由は次"
+"のとおりです。"
 
 #. TRANSLATORS: Heading for the notifications permission section on the onboarding screen
 #: kt
@@ -5517,7 +5734,7 @@ msgstr "カスタム: {}分"
 #. replaced with the number. Which of the three forms is used depends on the target language's
 #. own plural rule, read from its catalogue (see nt() in Translations.kt). The "many" form's
 #. trailing character isn't a typo — see PLURAL_MANY_MARKER in Translations.kt.
-#: swift kt
+#: kt
 msgid "This document contains {} word."
 msgstr "この文書の単語数は{}です。"
 
@@ -5547,7 +5764,7 @@ msgstr "{}秒"
 msgid "{} seconds⁣"
 msgstr "{}秒"
 
-#: swift kt
+#: kt
 msgid "This document contains {} words.⁣"
 msgstr "この文書の単語数は{}です。"
 
@@ -5561,18 +5778,34 @@ msgstr "単語"
 
 #. TRANSLATORS: Closing note explaining the fallback if the user denies the permission
 #: kt
-msgid "If you deny this permission, you can still use the Android System File Picker to open your books by turning off the custom file browser setting."
-msgstr "この権限を許可しない場合も、アプリ内のファイルブラウザーの設定をオフにすれば、Androidのファイル選択画面から本を開けます。"
+msgid ""
+"If you deny this permission, you can still use the Android System File "
+"Picker to open your books by turning off the custom file browser setting."
+msgstr ""
+"この権限を許可しない場合も、アプリ内のファイルブラウザーの設定をオフにすれ"
+"ば、Androidのファイル選択画面から本を開けます。"
 
 #. TRANSLATORS: Explanation of why the app requests the notifications permission
 #: kt
-msgid "Lets Paperback show playback controls in the notification shade while text-to-speech is reading, so you can pause, resume, and skip without reopening the app."
-msgstr "読み上げ中に通知パネルで再生操作ができるようになり、アプリを開き直さずに一時停止・再開・スキップができます。"
+msgid ""
+"Lets Paperback show playback controls in the notification shade while text-"
+"to-speech is reading, so you can pause, resume, and skip without reopening "
+"the app."
+msgstr ""
+"読み上げ中に通知パネルで再生操作ができるようになり、アプリを開き直さずに一時"
+"停止・再開・スキップができます。"
 
 #. TRANSLATORS: Explanation of why the app requests the all files access permission
 #: kt
-msgid "Powers the optional in-app file browser, so you can open documents from anywhere on your device — including network drives — instantly, with full screen-reader support. You can skip this and use the system file picker instead."
-msgstr "アプリ内のファイルブラウザーが使えるようになり、ネットワークドライブを含む端末内のどこからでも、スクリーンリーダーに対応した操作で文書をすぐに開けます。許可せずにシステムのファイル選択画面を使うこともできます。"
+msgid ""
+"Powers the optional in-app file browser, so you can open documents from "
+"anywhere on your device — including network drives — instantly, with full "
+"screen-reader support. You can skip this and use the system file picker "
+"instead."
+msgstr ""
+"アプリ内のファイルブラウザーが使えるようになり、ネットワークドライブを含む端"
+"末内のどこからでも、スクリーンリーダーに対応した操作で文書をすぐに開けます。"
+"許可せずにシステムのファイル選択画面を使うこともできます。"
 
 #. TRANSLATORS: Announced by the screen reader when the in-app file browser opens
 #: kt
@@ -5584,15 +5817,23 @@ msgstr "ファイル管理"
 msgid "{}% through"
 msgstr "{}%経過"
 
-#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it
+#. TRANSLATORS: Footer explaining the "Swipe up moves forward" toggle above it, also VoiceOver's hint on that toggle
 #: swift
-msgid "With VoiceOver, swipe up on the play button to move forward, or down to move back."
-msgstr "VoiceOverでは、再生ボタンを上にスワイプすると進み、下にスワイプすると戻ります。"
+msgid ""
+"With VoiceOver, swipe up on the play button to move forward, or down to move "
+"back."
+msgstr ""
+"VoiceOverでは、再生ボタンを上にスワイプすると進み、下にスワイプすると戻りま"
+"す。"
 
 #. TRANSLATORS: Explanation shown under the "Swipe up moves forward" switch
 #: kt
-msgid "With TalkBack, swipe up on the play button to move forward, or down to move back."
-msgstr "TalkBackでは、再生ボタンを上にスワイプすると進み、下にスワイプすると戻ります。"
+msgid ""
+"With TalkBack, swipe up on the play button to move forward, or down to move "
+"back."
+msgstr ""
+"TalkBackでは、再生ボタンを上にスワイプすると進み、下にスワイプすると戻りま"
+"す。"
 
 #. TRANSLATORS: TalkBack description of the folder the file browser is showing; {} is its path
 #: kt
@@ -5662,17 +5903,17 @@ msgstr "数式"
 msgid "No matches."
 msgstr "見つかりません。"
 
-#. TRANSLATORS: Appearance option following the phone's own light/dark setting
+#. TRANSLATORS: Font option using the phone's own sans-serif typeface
 #: swift
 msgid "System"
 msgstr "システムに合わせる"
 
-#. TRANSLATORS: Appearance option pinning the app to its light colours
+#. TRANSLATORS: Appearance option pinning the app to its light colors
 #: swift
 msgid "Light"
 msgstr "ライト"
 
-#. TRANSLATORS: Appearance option pinning the app to its dark colours
+#. TRANSLATORS: Appearance option pinning the app to its dark colors
 #: swift
 msgid "Dark"
 msgstr "ダーク"
@@ -5722,10 +5963,11 @@ msgstr "設定をエクスポートしました"
 msgid "Language"
 msgstr "言語"
 
-#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads
+#. TRANSLATORS: Footer under the Language row in Settings, explaining where it leads, also VoiceOver's hint on that row
 #: kt swift
 msgid "Opens Paperback in the Settings app, where its language can be changed."
-msgstr "システムの設定アプリでPaperbackのページを開きます。言語はそこで変更できます。"
+msgstr ""
+"システムの設定アプリでPaperbackのページを開きます。言語はそこで変更できます。"
 
 #. TRANSLATORS: Accessibility label for the read-aloud bar's previous button when navigating by paragraph
 #: kt swift
@@ -5836,7 +6078,6 @@ msgstr "独自の速度"
 msgid "Own Pitch"
 msgstr "独自のピッチ"
 
-#. TRANSLATORS: Footer in Speech for This Book explaining what a switch left off does
 #: swift
 msgid "Whatever is switched off follows Settings."
 msgstr "オフにした項目は「設定」に従います。"
@@ -5889,13 +6130,13 @@ msgstr "残り{}語"
 msgid "{} words left⁣"
 msgstr "残り{}語"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the chapter's progress under the read-aloud bar does: it switches to how far through the whole book the reader is
+#: kt
 msgid "Show book progress"
 msgstr "本全体の進み具合を表示"
 
-#. TRANSLATORS: What tapping the progress under the read-aloud bar does: it switches between how far through the whole book the reader is, and how far through the current chapter with how much of it is left
-#: kt swift
+#. TRANSLATORS: What tapping the book's progress under the read-aloud bar does: it switches to how far through the current chapter the reader is and how much of it is left
+#: kt
 msgid "Show chapter progress"
 msgstr "章の進み具合を表示"
 
@@ -6073,6 +6314,84 @@ msgstr "ルールを編集"
 msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "「ルールを追加」で、単語やパターンの読み方を変えられます。"
 
+#. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
+#: swift
+msgid "Navigate"
+msgstr "移動"
+
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#: swift
+msgid "This Book"
+msgstr "この本"
+
+#. TRANSLATORS: Heading in the main reading area when no document is open
+#: swift
+msgid "Read or listen to any book"
+msgstr "あらゆる本を読む、聴く"
+
+#. TRANSLATORS: Under the heading shown when no document is open, saying where books come from
+#: swift
+msgid ""
+"Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any "
+"app that shares them."
+msgstr ""
+"EPUB、PDF、Wordなど多くの形式を、ファイルアプリやiCloud Drive、共有に対応した"
+"アプリから開けます。"
+
+#. TRANSLATORS: Main button shown when no document is open, choosing a book to open
+#: swift
+msgid "Open a Book"
+msgstr "本を開く"
+
+#. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
+#: swift
+msgid "Try a Sample Book"
+msgstr "サンプルの本を開く"
+
+#. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
+#: swift
+msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
+msgstr "挿絵入りの『不思議の国のアリス』（英語版）を開きます。"
+
+#. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
+#: swift
+msgid "Reading mode"
+msgstr "読み方"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
+#: swift
+msgid "Listen"
+msgstr "聴く"
+
+#. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
+#: swift
+msgid "Read"
+msgstr "読む"
+
+#. TRANSLATORS: Font option using a serif typeface, as printed books do
+#: swift
+msgid "Serif"
+msgstr "明朝体"
+
+#. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
+#: swift
+msgid "Paper Page"
+msgstr "紙の色"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
+#: swift
+msgid "Book progress"
+msgstr "本全体の進み具合"
+
+#~ msgid "ZIP Archives (.zip)"
+#~ msgstr "ZIPアーカイブ(.zip)"
+
+#~ msgid "Choose which file types should open in Paperback:"
+#~ msgstr "Paperbackで開くファイル形式を選んでください:"
+
+#~ msgid "No document open"
+#~ msgstr "文書が開いていません"
+
 #~ msgid "Failed to create IPC server"
 #~ msgstr "IPCサーバーを作成できません"
 
@@ -6185,8 +6504,12 @@ msgstr "「ルールを追加」で、単語やパターンの読み方を変え
 #~ msgid_plural "%d chars"
 #~ msgstr[0] "%d文字"
 
-#~ msgid "Password-protected PPT files are not currently supported. Try saving the file as PPTX and opening that instead."
-#~ msgstr "パスワードで保護されたPPTファイルは現在サポートされていません。ファイルをPPTX形式で保存してそちらを開いてください。"
+#~ msgid ""
+#~ "Password-protected PPT files are not currently supported. Try saving the "
+#~ "file as PPTX and opening that instead."
+#~ msgstr ""
+#~ "パスワードで保護されたPPTファイルは現在サポートされていません。ファイルを"
+#~ "PPTX形式で保存してそちらを開いてください。"
 
 #~ msgid "1 document."
 #~ msgstr "1件の文書。"
@@ -6209,8 +6532,12 @@ msgstr "「ルールを追加」で、単語やパターンの読み方を変え
 #~ msgid "Sleep timer set for 1 minute."
 #~ msgstr "スリープタイマーを1分に設定しました。"
 
-#~ msgid "This PDF contains images only, with no extractable text. You may need to run it through OCR software to read its contents."
-#~ msgstr "このPDFには画像のみが含まれ、抽出可能なテキストがありません。内容を読むにはOCRソフトウェアが必要です。"
+#~ msgid ""
+#~ "This PDF contains images only, with no extractable text. You may need to "
+#~ "run it through OCR software to read its contents."
+#~ msgstr ""
+#~ "このPDFには画像のみが含まれ、抽出可能なテキストがありません。内容を読むに"
+#~ "はOCRソフトウェアが必要です。"
 
 #~ msgid "Previous Section\t["
 #~ msgstr "前のセクション\t["
@@ -6476,11 +6803,19 @@ msgstr "「ルールを追加」で、単語やパターンの読み方を変え
 #~ msgid "Show All...\tCtrl+R"
 #~ msgstr "すべて表示...\tCtrl+R"
 
-#~ msgid "Are you sure you want to remove this document from the list? This will also remove its reading position."
-#~ msgstr "リストからこの文書を削除しますか？これにより、文書の読み上げ位置の情報も削除されます。"
+#~ msgid ""
+#~ "Are you sure you want to remove this document from the list? This will "
+#~ "also remove its reading position."
+#~ msgstr ""
+#~ "リストからこの文書を削除しますか？これにより、文書の読み上げ位置の情報も削"
+#~ "除されます。"
 
-#~ msgid "Are you sure you want to remove these {} documents from the list? This will also remove their reading positions."
-#~ msgstr "リストから文書「{}」を削除しますか？これにより、文書の読み上げ位置の情報も削除されます。"
+#~ msgid ""
+#~ "Are you sure you want to remove these {} documents from the list? This "
+#~ "will also remove their reading positions."
+#~ msgstr ""
+#~ "リストから文書「{}」を削除しますか？これにより、文書の読み上げ位置の情報も"
+#~ "削除されます。"
 
 #~ msgid "Root"
 #~ msgstr "ルート"

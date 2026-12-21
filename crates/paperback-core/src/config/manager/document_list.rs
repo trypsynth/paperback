@@ -1,4 +1,12 @@
-use std::{cmp, collections::HashSet, fs, path::Path};
+use std::{
+	cmp,
+	collections::HashSet,
+	fs,
+	path::{Component, MAIN_SEPARATOR_STR, Path, PathBuf},
+	sync::mpsc,
+	thread,
+	time::{Duration, Instant},
+};
 
 use sha1::{Digest, Sha1};
 
@@ -8,11 +16,17 @@ use crate::{
 	types::{DocumentListItem, DocumentListStatus},
 };
 
+/// How long the drives and shares documents are on get to answer. Windows tries to reconnect a mapped network drive that's gone before it gives up, which takes about 30 seconds.
+const DRIVE_TIMEOUT: Duration = Duration::from_secs(1);
+
 /// Every file is checked once here, since a missing one on a network drive can take seconds to answer; [`filter_document_list`] narrows the result as the reader types.
 #[must_use]
 pub fn get_sorted_document_list(config: &ConfigManager, open_paths: &[String]) -> Vec<DocumentListItem> {
+	let paths = config.get_all_documents().into_iter().chain(config.get_recent_documents());
+	let answering = answering_drives(paths, Path::exists);
 	let item = |path: String| {
-		let status = if document_missing(&path) {
+		let on_silent_drive = drive_of(&path).is_some_and(|drive| !answering.contains(&drive));
+		let status = if (on_silent_drive && !is_remote_url(&path)) || document_missing(&path) {
 			DocumentListStatus::Missing
 		} else if open_paths.contains(&path) {
 			DocumentListStatus::Open
@@ -55,6 +69,48 @@ pub fn document_name(config: &ConfigManager, path: &str) -> String {
 		Path::new(path).file_name().and_then(|name| name.to_str()).map(str::to_string)
 	};
 	name.unwrap_or_else(|| path.to_string())
+}
+
+/// The drive letter or network share a Windows path is on, such as `M:\` or `\\server\share\`. Elsewhere there is none, and every file is checked on its own.
+fn drive_of(path: &str) -> Option<PathBuf> {
+	match Path::new(path).components().next()? {
+		Component::Prefix(prefix) => Some(PathBuf::from(prefix.as_os_str()).join(MAIN_SEPARATOR_STR)),
+		_ => None,
+	}
+}
+
+/// The drives `paths` are on that answer within [`DRIVE_TIMEOUT`], each asked once with `exists`, all at the same time.
+fn answering_drives(
+	paths: impl Iterator<Item = String>,
+	exists: impl Fn(&Path) -> bool + Copy + Send + 'static,
+) -> HashSet<PathBuf> {
+	let drives: HashSet<PathBuf> =
+		paths.filter(|path| !is_remote_url(path)).filter_map(|path| drive_of(&path)).collect();
+	let (sender, receiver) = mpsc::channel();
+	let mut answering = HashSet::new();
+	for drive in drives {
+		let sender = sender.clone();
+		let asked = drive.clone();
+		// Not joined: one still waiting on a network drive finishes on its own, and its answer goes nowhere.
+		let spawned = thread::Builder::new().name("paperback-drive-check".into()).spawn(move || {
+			let _ = sender.send((exists(&asked), asked));
+		});
+		if spawned.is_err() && exists(&drive) {
+			answering.insert(drive);
+		}
+	}
+	drop(sender);
+	let deadline = Instant::now() + DRIVE_TIMEOUT;
+	while let Some(left) = deadline.checked_duration_since(Instant::now()) {
+		match receiver.recv_timeout(left) {
+			Ok((true, drive)) => {
+				answering.insert(drive);
+			}
+			Ok((false, _)) => {}
+			Err(_) => break,
+		}
+	}
+	answering
 }
 
 /// A link is never missing, since opening it downloads it again.
@@ -139,9 +195,33 @@ mod tests {
 		assert_eq!(missing_only.iter().map(|item| &item.path).collect::<Vec<_>>(), vec![&missing_path]);
 	}
 
+	#[cfg(windows)]
+	#[test]
+	fn a_windows_path_is_on_its_drive_letter_or_share() {
+		assert_eq!(drive_of(r"M:\books\a.epub"), Some(PathBuf::from(r"M:\")));
+		assert_eq!(drive_of(r"\\server\share\a.epub"), Some(PathBuf::from(r"\\server\share\")));
+		assert_eq!(drive_of("https://example.org/a.epub"), None);
+	}
+
+	/// The slow drive stands in for a mapped network drive that's been disconnected, which Windows takes about 30 seconds to give up on.
+	#[cfg(windows)]
+	#[test]
+	fn a_drive_that_doesnt_answer_in_time_is_left_out_without_waiting_for_it() {
+		let paths = [r"C:\books\a.epub", r"M:\books\b.epub", r"M:\books\c.epub", r"Q:\gone.epub"].map(String::from);
+		let started = Instant::now();
+		let answering = answering_drives(paths.into_iter(), |drive| {
+			if drive == Path::new(r"M:\") {
+				thread::sleep(DRIVE_TIMEOUT * 10);
+			}
+			drive != Path::new(r"Q:\")
+		});
+		assert!(started.elapsed() < DRIVE_TIMEOUT * 2, "took {:?}", started.elapsed());
+		assert_eq!(answering, HashSet::from([PathBuf::from(r"C:\")]));
+	}
+
 	#[test]
 	fn a_link_is_open_or_closed_and_never_missing() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/a.epub");
 		config.add_recent_document("https://example.org/b.pdf");
 		let open_paths = vec!["https://example.org/b.pdf".to_string()];
@@ -158,7 +238,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_named_and_found_by_its_file_name() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/books/Moby%20Dick.epub?from=aardvark");
 		let all = get_sorted_document_list(&config, &[]);
 		let found = filter_document_list(&all, "moby", None);
@@ -168,7 +248,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_named_and_found_by_the_name_it_was_downloaded_under() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.add_recent_document("https://example.org/download?id=7");
 		config.set_document_download("https://example.org/download?id=7", "Moby Dick.epub", 10);
 		let all = get_sorted_document_list(&config, &[]);
@@ -184,7 +264,7 @@ mod tests {
 
 	#[test]
 	fn a_link_is_sorted_by_its_file_name() {
-		let config = ConfigManager::in_memory();
+		let mut config = ConfigManager::in_memory();
 		config.set_document_position("b.epub-notes.txt", 1.into());
 		config.set_document_position("https://example.org/b.epub?ref=zzz", 1.into());
 		let order: Vec<_> = get_sorted_document_list(&config, &[]).into_iter().map(|item| item.filename).collect();

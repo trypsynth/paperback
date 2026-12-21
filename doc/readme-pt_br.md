@@ -1,26 +1,30 @@
-<!-- machine-translated from doc/readme.md (source-hash: c88e7f3aca0cd60d; sections: af99ce08,db723a70,df2f4c18,8f689600,1387e8b7,bc0095e6,6d7bca65,6b2a4712,9cb7f76f,14372c8c,d3762a01,e9860ee8,d248efd4); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
-# Paperback - versão 1.2
+# Paperback - versão 1.3
 
 ## Introdução
 
-Paperback é um leitor leve, rápido e acessível para livros eletrônicos, documentos e audiolivros, para todos, desde leitores ocasionais até usuários avançados. É projetado para acessibilidade com leitores de tela, velocidades rápidas e uma experiência sem excesso de recursos.
+Paperback é um leitor de e-books, documentos e audiolivros. EPUBs, PDFs, arquivos do Word e outros formatos abrem lado a lado em abas, e você navega, pesquisa e adiciona marcadores em todos com os mesmos comandos. Ele também pode ler qualquer um deles em voz alta.
+
+O Paperback funciona totalmente com leitores de tela, mas não é só para leitores cegos: você pode escolher a fonte, o tamanho, as cores e o espaçamento que preferir.
 
 ## Requisitos do Sistema
 
-Paperback funciona em Windows 10/11, todas as versões modernas do ARM macOS, Linux, iOS 17 e posterior, e Android 7 e posterior. Os aplicativos para iOS e Android estão disponíveis na App Store e no Google Play.
+O Paperback funciona no Windows 10 e posterior, no macOS 15 e posterior e na maioria dos sistemas Linux. No iPhone e no iPad, ele exige o iOS 17 ou posterior, e no Android, o Android 7 ou posterior. Os aplicativos para celular estão na App Store e no Google Play.
 
 ## Recursos
 
-* Totalmente independente, não requer software instalado no seu computador para começar a ler.
-* Incrivelmente rápido, mesmo em hardware antigo.
-* Interface com abas simples, permitindo que você abra quantos documentos quiser lado a lado.
+* Não precisa de nada mais instalado para começar a ler.
+* Livros grandes abrem em instantes, mesmo em um computador antigo.
+* Mantém abertos em abas quantos documentos você quiser.
 * Salva sua posição exata de leitura em cada documento que você abre.
 * Opcionalmente lembra quais documentos você tinha abertos quando fechou o programa e os restaura no próximo lançamento.
 * Inclui funcionalidade de navegação semelhante à encontrada no modo de navegação da web de muitos leitores de tela para navegar rápida e facilmente pelos documentos.
 * Inclui um robusto diálogo de busca, com recursos como histórico e suporte a expressões regulares.
 * Pode ser executado totalmente de forma portátil ou instalado com associações de arquivo configuradas automaticamente.
-* Suporta uma enorme variedade de formatos de arquivo comuns.
+* Abre mais de vinte formatos, listados em Tipos de arquivo atualmente suportados.
+* Organiza o livro para uma leitura confortável pela visão: imagens no lugar, espaço ao redor dos títulos, uma página opcional na cor de papel e, em Configurações > Aparência, linhas limitadas a mais ou menos quantos caracteres você escolher, que um leitor de tela também lê linha por linha.
+* Lê qualquer documento em voz alta com a voz que você escolher, na velocidade que preferir, mais rápida ou mais lenta.
 * Reproduz audiolivros, com velocidade ajustável e marcadores que lembram o tempo exato.
 * Lê páginas de PDF digitalizadas com OCR integrado no Windows e macOS, ou com Tesseract no Linux.
 * Digitaliza documentos em papel de um scanner de mesa plana ou alimentador automático, dizendo cada passo em voz alta, e os lê com OCR.
@@ -51,7 +55,8 @@ Se o JAWS não disser nada quando você pressionar uma tecla que deveria informa
 Paperback suporta os seguintes formatos e extensões:
 
 * Livros braille BARD da Biblioteca Nacional de Serviços, lidos como um livro de todos os seus volumes, traduzidos de volta com o código braille nomeado em seu pacote (o `.zip` que o BARD baixa, ou seu `.bopf` uma vez descompactado)
-* Arquivos Pronto em Braille e livros em Formato Embossador Portátil, traduzidos de volta para impressão com a tabela braille que você escolher (`.brf`, `.pef`)
+* Arquivos Pronto em Braille e livros em Formato Embossador Portátil, traduzidos de volta para impressão com a tabela braille que você escolher (`.brf`, e `.brl` do Duxbury e do MicroBraille, `.pef`). Um livro em inglês é lido no código em que está, EBAE ou UEB, mesmo quando sua tabela é a outra, já que o arquivo não diz qual é. Exibição > Código braille define o código de um livro manualmente.
+* Arquivos braille japonês do BES e dos editores que o escrevem, traduzidos de volta para kana com o tradutor de braille japonês do [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Os kanji não podem ser recuperados, já que transcrever um texto em braille mantém apenas a sua leitura. As linhas que o transcritor marcou como títulos também são títulos no Paperback e formam o índice.
 * Arquivos de livros em quadrinhos (`.cbz`, `.cbr`)
 * Arquivos de ajuda CHM (`.chm`)
 * Livros DAISY (`.opf`, `.zip`)
@@ -60,6 +65,7 @@ Paperback suporta os seguintes formatos e extensões:
 * Ebooks FB2 (`.fb2`)
 * Manuais GNU Info (`.info`, compactados ou não, e manuais divididos abertos de qualquer uma de suas partes)
 * Documentos HTML (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Livros Kurzweil 1000, com seus marcadores como índice, seus links e suas notas de texto (`.kes`)
 * Páginas de manual, tanto `man` quanto `mdoc` BSD (`.1` a `.9`, `.man`, `.roff`, e as formas compactadas de cada)
 * Documentos Markdown (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Documentos Microsoft Word (`.docx`, `.docm`, `.doc`)
@@ -125,6 +131,13 @@ Paperback informa a você, em palavras simples, quando algo sobre uma página pa
 ### Salvando o que você digitalizou
 
 Uma nova digitalização é um trabalho em progresso, mantida na pasta `scans` da pasta de configurações do Paperback até que você a salve. Para mantê-la, escolha Arquivo > Salvar Digitalização Como e escolha para onde ela vai. Ela é salva como um arquivo de livro em quadrinhos (`.cbz`) das imagens das páginas, que Paperback e outros leitores de livros em quadrinhos abrem. O texto que Paperback leu é armazenado dentro do arquivo, ao lado de cada página, portanto, reabrir, mesmo em outro computador, não executa OCR novamente; outros leitores de livros em quadrinhos simplesmente o ignoram. Depois de salvar, a cópia salva é a que fica aberta no Paperback.
+
+Para enviar ou imprimir uma digitalização, escolha outro tipo de arquivo em Salvar digitalização como:
+
+* Imagens JPEG (`.jpg`) salva cada página como uma imagem. Uma página é salva com o nome que você der, e várias recebem o número depois dele, como `Receipt 1.jpg` e `Receipt 2.jpg`.
+* Documentos PDF (`.pdf`) mantém todas as páginas juntas em um único arquivo, cada uma em seu tamanho no papel.
+
+Ambos guardam apenas imagens das páginas, não o texto que o Paperback leu, então a digitalização continua aberta e ainda conta como não salva. Se você salvar um deles quando for perguntado sobre fechar uma digitalização não salva, o Paperback fecha a digitalização e a exclui assim que o arquivo for salvo.
 
 Quando você fecha uma digitalização que não salvou, Paperback pergunta se deseja salvá-la primeiro. Se você escolher Não Salvar, a digitalização é deletada.
 
@@ -268,6 +281,10 @@ Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado do
 * `Enter` em uma imagem que não é um link: Mostrar o texto reconhecido na imagem, em uma exibição que `Escape` fecha. A imagem em si é deixada intacta, e o texto do documento não é alterado.
 * `Shift+F10` ou a tecla Menu/Aplicativo no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou livro de quadrinhos, também oferece salvar a imagem em um arquivo e, no Windows e no macOS, ler o texto nela, que é como ler uma imagem que também é um link.
 
+## Atualizações
+
+O Paperback verifica atualizações ao iniciar, a menos que você desative essa opção na aba Geral das Configurações. Se você recusar uma atualização, ele espera 12 horas antes de perguntar novamente ao iniciar. Na mesma aba, você pode alterar esse intervalo para 1 hora ou 1 dia, ou fazer com que ele pergunte na próxima vez que for iniciado. Verificar atualizações, no menu Ajuda, sempre verifica imediatamente.
+
 ## Scribe para Documentos
 
 Scribe para Documentos é o serviço online da Pneuma Solutions para tornar documentos acessíveis: ele lê páginas digitalizadas e descreve imagens. No Windows e macOS, o Paperback pode enviar um documento a ele e ler o que volta. Você precisa de uma conta Scribe, e cada conversão usa uma de suas páginas Scribe para cada página do documento.
@@ -286,16 +303,17 @@ Os aplicativos iOS e Android usam o mesmo mecanismo de leitura do desktop, entã
 ### Abrindo documentos
 
 * Use o botão Livro Aberto, ou abra um documento do aplicativo Arquivos ou de outro aplicativo e escolha Paperback.
+* Sem nenhum documento aberto, Try a Sample Book abre o livro ilustrado *Alice's Adventures in Wonderland* que acompanha o aplicativo. No iOS, ele é salvo na pasta do Paperback no aplicativo Arquivos, então você pode excluí-lo de lá.
 * No Android, você pode ativar o navegador de arquivos do aplicativo em Configurações. É necessária a permissão de Acesso a Todos os Arquivos e abre arquivos grandes diretamente em vez de copiá-los primeiro.
-* Toque e mantenha pressionado o botão Livro Aberto para importar ou exportar dados do documento (`.paperback`), os mesmos arquivos que o aplicativo para desktop usa.
+* Toque e mantenha pressionado o botão Abrir livro, ou use suas ações de leitor de tela, para importar ou exportar dados de um documento (`.paperback`), os mesmos arquivos que o aplicativo para desktop usa. No iOS, elas também abrem Documentos recentes, e no Android também abrem um documento a partir de um link da web.
 
 ### Leitura e audição
 
-Cada app tem duas formas de ler um documento. No modo de texto, você lê o texto com seu leitor de tela. No modo de leitura em voz alta, o Paperback lê o texto para você com a voz que você escolhe em Configurações, e continua funcionando em segundo plano e na tela de bloqueio. Alterne entre eles no menu Mais opções.
+Cada aplicativo tem duas formas de ler um documento. No modo de texto, você lê o texto com seu leitor de tela. No modo de leitura em voz alta, o Paperback lê o texto para você com a voz que você escolhe em Configurações, e continua funcionando em segundo plano e na tela de bloqueio. A chave Ouvir e Ler abaixo das abas alterna entre eles.
 
 Audiolivros, como DAISY, M4B e livros MP3, reproduzem sua própria gravação.
 
-No modo de leitura em voz alta, a tela mostra o quanto você avançou no livro. Toque nela para ver o capítulo: seu nome, o quanto você avançou nele e quantas palavras ainda faltam, por exemplo, "Chapter 3, 42%, 1,850 words left" (Capítulo 3, 42%, 1.850 palavras restantes). Em um audiolivro, mostra o tempo, por exemplo, "Chapter 3, 4:10 of 12:00, 7:50 left" (Capítulo 3, 4:10 de 12:00, 7:50 restante). Toque novamente para voltar ao livro todo.
+No modo de leitura em voz alta, o capítulo em que você está é nomeado no topo da tela, e um controle deslizante Progresso do livro mostra o quanto você avançou no livro. Deslize para cima ou para baixo nele, ou arraste-o, para se mover pelo livro de porcentagem em porcentagem, ou pela gravação em um audiolivro. No Android, Mostrar progresso do capítulo abaixo do controle deslizante mostra o quanto você avançou no capítulo e quantas palavras dele ainda faltam, por exemplo, "Chapter 3, 42%, 1,850 words left" (Capítulo 3, 42%, 1.850 palavras restantes). Em um audiolivro, mostra o tempo, por exemplo, "Chapter 3, 4:10 of 12:00, 7:50 left" (Capítulo 3, 4:10 de 12:00, 7:50 restante). Toque novamente para ocultá-lo.
 
 ### A barra de leitura
 
@@ -323,29 +341,28 @@ Marcadores e anotações são os mesmos que o desktop usa, então eles viajam en
 
 ### Mais opções
 
-O menu Mais opções é onde tudo mais fica. Alguns itens funcionam um pouco diferente em cada app.
+O menu Mais opções é onde tudo mais fica, agrupado em Navegar e Este livro. Alguns itens funcionam um pouco diferente em cada aplicativo.
 
-* **Switch to TTS Mode or Switch to Text Mode:** move entre o modo de leitura em voz alta e o modo de texto, descritos acima. No modo de texto, um item Leitura em voz alta inicia e pausa a leitura em voz alta sem sair do modo de texto.
+* **Leitura em voz alta (Android, em Ler):** inicia e pausa a leitura em voz alta sem sair de Ler.
 * **Índice:** os capítulos do livro, aberto no que você está lendo. Escolha um para ir direto a ele. Entradas com capítulos sob elas podem ser expandidas e recolhidas com as ações do leitor de tela.
 * **Marcadores:** seus marcadores e anotações neste documento, descritos acima.
 * **Elements:** uma lista de títulos ou links do documento. Alterne entre os dois com o seletor Type no iOS, ou as abas no Android, e escolha um para ir a ele.
 * **Localizar:** digite o que procurar, ou escolha uma pesquisa anterior do Histórico de pesquisas, e escolha se quer corresponder maiúsculas e minúsculas, corresponder apenas palavras inteiras ou usar uma expressão regular. Localizar Anterior e Localizar Próxima pulam para uma correspondência e dizem onde ela chegou, e Localizar fica aberto para você continuar. No modo de leitura em voz alta, Localizar também aparece como uma unidade de navegação na barra de leitura, para que você possa avançar pelas correspondências de lá também. **Stop reading after search matches** em Configurações em Síntese de Fala está ativada por padrão e para após ler o parágrafo contendo uma correspondência. Desative para continuar lendo a partir da correspondência enquanto os controles anterior e próximo da barra de leitura ainda navegam por Localizar.
 * **Ir para:** pule para uma linha, uma página ou uma porcentagem através do documento. Escolha qual com o seletor Mode.
-* **Documentos Recentes:** todos os documentos que você abriu, cada um marcado como aberto, fechado ou arquivo faltando. Cada um tem duas ações do leitor de tela: Remover o tira da lista, e Localizar deixa você encontrar um documento cujo arquivo se moveu. Limpar Documentos Recentes esvazia a lista sem deletar nenhum documento.
-* **Fechar todos:** fecha todos os documentos abertos.
-* **Contagem de Palavras:** o número de palavras no documento.
+* **Documentos recentes** (no iOS, no toque longo do botão Abrir livro; sem nenhum documento aberto, os últimos também ficam na tela principal)**:** todos os documentos que você abriu, cada um marcado como aberto no momento, fechado ou arquivo ausente. Cada um tem duas ações de leitor de tela: Remover o tira da lista, e Localizar permite encontrar um documento cujo arquivo foi movido. Limpar documentos recentes esvazia a lista sem excluir nenhum documento.
+* **Fechar todos** (no iOS, um toque longo ou ação de leitor de tela em qualquer aba, com mais de um documento aberto)**:** fecha todos os documentos abertos.
 * **Informações do Documento:** o título, o autor, o nome do arquivo, quanto você avançou no documento e as contagens de palavras, linhas e caracteres. Para um audiolivro, também mostra quantos arquivos ele tem e, quando o Paperback consegue saber, quanto tempo eles executam no total e em média.
 * **Exportar:** salva o documento como texto simples, HTML ou Markdown.
 * **Temporizador de Dormir:** para a leitura após 5, 10, 15, 30, 45 ou 60 minutos, ou um tempo seu. Abra-o novamente enquanto está em execução para ver quanto tempo falta, ou para cancelá-lo.
 * **Ajuda:** abre este readme.
 * **Configurações:**
     * **Síntese de Fala:** a voz, a velocidade da fala e o tom, um botão Reproduzir Amostra para ouvi-los, e a pausa entre parágrafos. Android também deixa você escolher o mecanismo de fala. No iOS, é também onde está o dicionário de fala: regras que mudam como as palavras são faladas, para todas as vozes ou apenas algumas.
-    * **Legibilidade:** tamanho do texto, espaçamento entre linhas, espaçamento entre parágrafos, alinhamento e texto de alto contraste. iOS também tem aparência clara e escura.
+* **Legibilidade:** tamanho do texto, espaçamento entre linhas, espaçamento entre parágrafos, alinhamento, texto de alto contraste, uma fonte com serifa e uma Página de papel quente, ativada por padrão. O iOS também tem aparência clara e escura. Os dois aplicativos desenham as imagens de um livro em Ler, onde seu leitor de tela ainda lê suas descrições.
     * **Comportamento:** se reabre seus documentos quando o app inicia, de qual forma um deslizar no botão de reprodução se move, e se oculta os botões anterior e próximo. Android também tem o navegador de arquivos no app aqui.
 
 ### Teclados e headsets
 
-Com um teclado, os atalhos da área de trabalho para abrir livros, documentos recentes, Localizar, Ir para, Índice, Contagem de Palavras, Informações do Documento, Exportar e Temporizador de Dormir funcionam, usando `Cmd` em lugar de `Ctrl` no iOS. O mesmo vale para as teclas de letra única para mover por título, página, link e o resto, e `Space` reproduz e pausa. As teclas de marcador correspondem às do desktop também: `B` e `Shift+B` movem para o marcador seguinte e anterior, `N` e `Shift+N` para a nota seguinte e anterior, `Ctrl+Shift+B` adiciona ou remove um marcador, `Ctrl+Shift+N` adiciona ou edita uma nota, e `Ctrl+B` abre a lista de Marcadores. No iOS, as teclas de letra única apenas atingem o Paperback enquanto a Quick Nav de letra única do VoiceOver está desativada.
+Com um teclado, os atalhos do desktop para abrir livros, documentos recentes, Localizar, Ir para, índice, contagem de palavras (no Android), informação do documento, exportar e o temporizador de desligamento funcionam, usando `Cmd` em lugar de `Ctrl` no iOS. O mesmo vale para as teclas de letra única para mover por título, página, link e o resto, e `Space` reproduz e pausa. As teclas de marcador também correspondem às do desktop: `B` e `Shift+B` movem para o próximo marcador e o anterior, `N` e `Shift+N` para a próxima nota e a anterior, `Ctrl+Shift+B` adiciona ou remove um marcador, `Ctrl+Shift+N` adiciona ou edita uma nota, e `Ctrl+B` abre a lista de Marcadores. No iOS, as teclas de letra única só chegam ao Paperback enquanto a Navegação Rápida de letra única do VoiceOver está desativada.
 
 No Android, um botão do headset reproduz e pausa com um pressionamento, avança com dois e volta com três.
 
@@ -403,6 +420,43 @@ Anotação: Considero um patrocinador público do GitHub motivo suficiente para 
 * Tyler Rodick
 
 ## Registro de Mudanças
+
+### Versão 1.3
+
+#### Adicionado
+
+##### iOS
+* Um seletor Ouvir e Ler sob as abas substitui os itens de modo no menu. Ouvir mostra o capítulo e um trecho maior, com um controle deslizante pelo livro, e os controles da barra de leitura parecem botões.
+* Ler desenha as imagens de um livro, com suas descrições como legendas.
+* Cores próprias do Paperback, uma Página de papel quente e uma escolha de fonte serifada para o texto dos livros. No iPad, as linhas mantêm uma largura confortável.
+* Sem nenhum livro aberto, o Paperback diz o que faz, oferece Abrir um livro e oferece Experimentar um livro de exemplo, que abre uma edição ilustrada de Alice no País das Maravilhas.
+
+##### Digitalização
+* Salvar digitalização como também salva uma digitalização como imagens JPEG ou um PDF. Estes mantêm apenas as imagens, não o texto reconhecido.
+* No Windows, Digitalizar documento funciona com câmeras de documentos, como a PEARL da Freedom Scientific. Cada vez que você pressiona Digitalizar próxima página, uma foto é tirada, e a imagem é clareada para o OCR.
+
+##### Novos formatos
+* Arquivos braille japoneses do BES e dos editores que o gravam (`.bes`, `.bet`), retrotraduzidos para kana, com os títulos marcados pelo transcritor.
+
+##### Geral
+* No Windows e no macOS, as imagens são desenhadas no texto, sob o parágrafo a que pertencem.
+* No macOS, o VoiceOver diz "link" nos links de um documento e os lista em seu rotor Links, e selecionar um link o segue, como `Enter` faz.
+* Livros Kindle comprados na Amazon e livros EPUB bloqueados pela Adobe, pela Apple ou pelo Readium LCP informam que são protegidos por DRM, em vez de falhar como se estivessem corrompidos.
+
+#### Alterado
+* A visualização de leitura tem uma nova aparência padrão: quebra automática de linha, fonte maior, títulos em negrito, margens e um espaço entre parágrafos.
+* Depois que você diz Não a uma atualização, o Paperback espera 12 horas antes de perguntar novamente, em vez de perguntar a cada inicialização. Escolha 1 hora, 1 dia ou a próxima inicialização na aba Geral das Configurações. Verificar atualizações continua sempre verificando.
+* iOS: Mais opções está agrupado, Documentos recentes está em Abrir livro, Fechar todos está nas abas, e Contagem de palavras saiu do menu. Informação do documento continua mostrando as palavras.
+* iOS: a velocidade de fala e o tom em Configurações, e a velocidade da barra de leitura, são cada um um controle ajustável para o VoiceOver, e o controle deslizante de progresso diz apenas sua porcentagem.
+* Linux: a instalação faz as mesmas perguntas que o instalador do Windows, o Paperback aparece em Abrir com para todos os formatos que lê, e os gerenciadores de arquivos agora reconhecem arquivos braille, Info, OS/2 e Kindle.
+
+#### Corrigido
+* Livros em chinês e japonês contam cada caractere e kana como uma palavra, então suas contagens de palavras e tempos de leitura não ficam mais muito baixos.
+* Um zip de partes de audiolivro feito em um Mac não lista mais os arquivos ocultos do Mac como faixas, e abre muito mais rápido.
+* iOS: parágrafos longos são lidos até o fim no iOS 27.2, em vez de pular para o próximo parágrafo.
+* iOS: a tela de bloqueio mostra quanto você já avançou em um audiolivro e quanto tempo ele dura.
+* iOS: os livros reabertos na inicialização aparecem como abertos em Documentos recentes, cada livro é listado uma só vez, e um livro na pasta do próprio Paperback é encontrado novamente após uma reinstalação.
+* Linux: o espaçamento entre linhas e entre parágrafos funciona.
 
 ### Versão 1.2
 

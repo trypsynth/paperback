@@ -4,6 +4,7 @@
 		<comment>Braille Ready File</comment>
 		<sub-class-of type="text/plain"/>
 		<glob pattern="*.brf"/>
+		<glob pattern="*.brl"/>
 	</mime-type>
 	<mime-type type="application/x-pef+xml">
 		<comment>Portable Embosser Format braille</comment>
@@ -39,6 +40,12 @@
 		<comment>GNU Info manual</comment>
 		<sub-class-of type="text/plain"/>
 		<glob pattern="*.info"/>
+	</mime-type>
+	<!-- An OLE compound file, which shared-mime-info sniffs as application/x-ole-storage, so the glob is weighted to win over the magic. -->
+	<mime-type type="application/x-kurzweil-kes">
+		<comment>Kurzweil 1000 book</comment>
+		<sub-class-of type="application/x-ole-storage"/>
+		<glob pattern="*.kes" weight="60"/>
 	</mime-type>
 	<mime-type type="application/x-os2-inf">
 		<comment>OS/2 help book</comment>

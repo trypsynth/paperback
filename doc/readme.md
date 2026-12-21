@@ -1,4 +1,4 @@
-# Paperback - version 1.2
+# Paperback - version 1.3
 
 ## Introduction
 
@@ -21,6 +21,7 @@ Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux syste
 * Includes a robust find dialog, including features such as history and regular expression support.
 * Can be run entirely portably, or installed with file associations automatically set up.
 * Opens more than twenty formats, listed under Currently supported file types.
+* Lays a book out to read comfortably by sight: pictures in place, space around headings, an optional paper-colored page, and, under Settings > Appearance, lines limited to about as many characters as you choose, which a screen reader then reads line by line too.
 * Reads any document out loud in the voice you choose, as fast or slow as you like.
 * Plays audio books, with adjustable speed and bookmarks that remember the exact time.
 * Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.
@@ -52,7 +53,7 @@ If JAWS says nothing when you press a key that should report something, open Set
 Paperback supports the following formats and extensions:
 
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
-* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, `.pef`)
+* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, and `.brl` from Duxbury and MicroBraille, `.pef`). An English book is read in the code it's in, EBAE or UEB, even when your table is the other one, since the file doesn't say which. View > Braille Code sets the code for one book by hand.
 * Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
 * Comic book archives (`.cbz`, `.cbr`)
 * CHM help files (`.chm`)
@@ -62,6 +63,7 @@ Paperback supports the following formats and extensions:
 * FB2 ebooks (`.fb2`)
 * GNU Info manuals (`.info`, gzipped or not, and split manuals opened from any of their parts)
 * HTML documents (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Kurzweil 1000 books, with their bookmarks as a table of contents, their links and their text notes (`.kes`)
 * Manual pages, both `man` and BSD `mdoc` (`.1` to `.9`, `.man`, `.roff`, and the gzipped forms of each)
 * Markdown documents (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Microsoft Word documents (`.docx`, `.docm`, `.doc`)
@@ -299,16 +301,17 @@ The iOS and Android apps use the same reading engine as the desktop, so they ope
 ### Opening documents
 
 * Use the Open Book button, or open a document from the Files app or another app and choose Paperback.
+* With no document open, Try a Sample Book opens the illustrated *Alice's Adventures in Wonderland* that comes with the app. On iOS it's saved in Paperback's folder in the Files app, so you can delete it there.
 * On Android, you can turn on the in-app file browser in Settings instead. It needs the All Files Access permission, and opens large files straight away instead of copying them first.
-* Long-press the Open Book button to import or export a document's data (`.paperback`), the same files the desktop app uses.
+* Long-press the Open Book button, or use its screen reader actions, to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, they also open Recent Documents, and on Android they also open a document from a web link.
 
 ### Reading and listening
 
-Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. Switch between them from the More Options menu.
+Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. The Listen and Read switch under the tabs moves between them.
 
 Audio books, like DAISY, M4B, and MP3 books, play their own recording instead.
 
-In read aloud mode, the screen shows how far through the book you are. Tap that to see the chapter instead: its name, how far through it you are, and how many words of it are left, e.g. "Chapter 3, 42%, 1,850 words left". In an audio book it gives the time, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". Tap it again to go back to the whole book.
+In read aloud mode, the chapter you're in is named at the top of the screen, and a Book progress slider shows how far through the book you are. Swipe up or down on it, or drag it, to move through the book a percent at a time, or through the recording in an audio book. On Android, Show Chapter Progress under the slider shows how far through the chapter you are and how many words of it are left, e.g. "Chapter 3, 42%, 1,850 words left". In an audio book it gives the time, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". Tap it again to hide it.
 
 ### The reading bar
 
@@ -336,29 +339,28 @@ Bookmarks and notes are the same ones the desktop uses, so they travel between t
 
 ### More options
 
-The More Options menu is where everything else lives. Some items work a little differently on each app.
+The More Options menu is where everything else lives, grouped into Navigate and This Book. Some items work a little differently on each app.
 
-* **Switch to TTS Mode or Switch to Text Mode:** moves between read aloud mode and text mode, described above. In text mode, a Read Aloud item starts and pauses reading aloud without leaving text mode.
+* **Read Aloud (Android, in Read):** starts and pauses reading aloud without leaving Read.
 * **Table of Contents:** the book's chapters, opened at the one you're reading. Pick one to go straight to it. Entries with chapters under them can be expanded and collapsed with the screen reader's actions.
 * **Bookmarks:** your bookmarks and notes in this document, described above.
 * **Elements:** a list of the document's headings or links. Switch between the two with the Type picker on iOS, or the tabs on Android, then pick one to go to it.
 * **Find:** type what to look for, or pick an earlier search from Search History, and choose whether to match case, match whole words only, or use a regular expression. Find Previous and Find Next jump to a match and say where it landed, and Find stays open so you can keep going. In read aloud mode, Find also shows up as a navigation unit on the reading bar, so you can step through the matches from there too. **Stop reading after search matches** in Settings under Text to Speech is on by default and stops after reading the paragraph containing a match. Turn it off to keep reading from the match while the reading bar's previous and next controls still navigate by Find.
 * **Go To:** jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.
-* **Recent Documents:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
-* **Close All:** closes every open document.
-* **Word Count:** the number of words in the document.
+* **Recent Documents** (on iOS, on the Open Book button's long press; with no document open, the last few are also on the main screen)**:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
+* **Close All** (on iOS, a long press or screen reader action on any tab, with more than one open)**:** closes every open document.
 * **Document Info:** the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.
 * **Export:** saves the document as plain text, HTML, or Markdown.
 * **Sleep Timer:** stops reading after 5, 10, 15, 30, 45, or 60 minutes, or a time of your own. Open it again while it's running to see how long is left, or to cancel it.
 * **Help:** opens this readme.
 * **Settings:**
     * **Text to speech:** the voice, speech rate, and pitch, a Play Sample button to hear them, and the pause between paragraphs. Android also lets you pick the speech engine. On iOS, this is also where the speech dictionary is: rules that change how words are spoken, for every voice or just some.
-    * **Readability:** text size, line spacing, paragraph spacing, alignment, and high contrast text. iOS also has light and dark appearance.
+    * **Readability:** text size, line spacing, paragraph spacing, alignment, high contrast text, a serif font, and a warm Paper Page, on by default. iOS also has light and dark appearance. Both apps draw a book's pictures in Read, where your screen reader still reads their descriptions.
     * **Behavior:** whether to reopen your documents when the app starts, which way a swipe on the play button moves, and whether to hide the previous and next buttons. Android also has the in-app file browser here.
 
 ### Keyboards and headsets
 
-With a keyboard, the desktop shortcuts for opening books, recent documents, Find, Go To, the table of contents, word count, document info, export, and the sleep timer all work, using `Cmd` in place of `Ctrl` on iOS. So do the single-letter keys for moving by heading, page, link, and the rest, and `Space` plays and pauses. The bookmark keys match the desktop's too: `B` and `Shift+B` move to the next and previous bookmark, `N` and `Shift+N` to the next and previous note, `Ctrl+Shift+B` adds or removes a bookmark, `Ctrl+Shift+N` adds or edits a note, and `Ctrl+B` opens the Bookmarks list. On iOS, the single-letter keys only reach Paperback while VoiceOver's single-letter Quick Nav is off.
+With a keyboard, the desktop shortcuts for opening books, recent documents, Find, Go To, the table of contents, word count (on Android), document info, export, and the sleep timer all work, using `Cmd` in place of `Ctrl` on iOS. So do the single-letter keys for moving by heading, page, link, and the rest, and `Space` plays and pauses. The bookmark keys match the desktop's too: `B` and `Shift+B` move to the next and previous bookmark, `N` and `Shift+N` to the next and previous note, `Ctrl+Shift+B` adds or removes a bookmark, `Ctrl+Shift+N` adds or edits a note, and `Ctrl+B` opens the Bookmarks list. On iOS, the single-letter keys only reach Paperback while VoiceOver's single-letter Quick Nav is off.
 
 On Android, a headset button plays and pauses with one press, moves forward with two, and goes back with three.
 
@@ -416,6 +418,43 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 ## Changelog
 
+### Version 1.3
+
+#### Added
+
+##### iOS
+* A Listen and Read switch under the tabs replaces the mode items in the menu. Listen shows the chapter and a larger passage, with a slider through the book, and the reading bar's controls look like buttons.
+* Read draws a book's pictures, with their descriptions as captions.
+* Paperback's own colors, a warm Paper Page, and a choice of serif font for book text. On an iPad, lines keep a comfortable width.
+* With no book open, Paperback says what it does, offers Open a Book, and offers Try a Sample Book, which opens an illustrated Alice's Adventures in Wonderland.
+
+##### Scanning
+* Save Scan As also saves a scan as JPEG images or a PDF. These keep the pictures only, not the recognized text.
+* On Windows, Scan Document works with document cameras, such as Freedom Scientific's PEARL. Each press of Scan Next Page takes one picture, and the picture is brightened for OCR.
+
+##### New Formats
+* Japanese braille files from BES and the editors that write it (`.bes`, `.bet`), back-translated to kana, with the headings the transcriber marked.
+
+##### General
+* On Windows and macOS, pictures are drawn in the text, under the paragraph they belong to.
+* On macOS, VoiceOver says "link" on the links in a document and lists them in its Links rotor, and clicking a link follows it, as `Enter` does.
+* Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they're protected by DRM instead of failing as if they were broken.
+
+#### Changed
+* The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.
+* After you say No to an update, Paperback waits 12 hours before it asks again, instead of asking at every start. Choose 1 hour, 1 day, or the next start in the General tab of Settings. Check for Updates still always checks.
+* iOS: More options is grouped, Recent Documents is in Open Book, Close All is in the tabs, and Word Count is gone from the menu. Document Info still shows the words.
+* iOS: speech rate and pitch in Settings, and the reading bar's speed, are each one adjustable control for VoiceOver, and the progress slider says only its percentage.
+* Linux: setup asks the same questions as the Windows installer, Paperback shows in Open with for every format it reads, and file managers now know braille, Info, OS/2, and Kindle files.
+
+#### Fixed
+* Chinese and Japanese books count each character and kana as a word, so their word counts and reading times are no longer far too low.
+* A zip of audio book parts made on a Mac no longer lists the Mac's hidden files as tracks, and opens much faster.
+* iOS: long paragraphs are read to the end on iOS 27.2, instead of skipping to the next paragraph.
+* iOS: the lock screen shows how far into an audio book you are and how long it runs.
+* iOS: the books reopened at launch show as open in Recent Documents, each book is listed once, and a book in Paperback's own folder is found again after a reinstall.
+* Linux: line and paragraph spacing work.
+
 ### Version 1.2
 
 #### Added
@@ -466,7 +505,6 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * Formulas inside links and table cells can be navigated to.
 * HTML export keeps block quotes, figures, definition lists, asides, line breaks, superscripts, and subscripts.
 * On Windows, screen readers say "link" on the links in a document as you read, and clicking a link follows it, as `Enter` does.
-* A Remove links setting, in the Documents tab of Settings on Windows, stops screen readers saying "link" on links while reading, as before. Links can still be moved between, listed, and followed.
 * A page layout setting for PDFs read out of order, in the Documents tab of Settings and for one document in View > Page Layout: by columns finds the columns from where the text sits instead of following the document, and can keep every line apart. It replaces the setting that kept lines apart. `pb --layout` does the same.
 
 ##### iOS and Android

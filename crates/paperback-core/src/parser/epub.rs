@@ -11,7 +11,10 @@ use crate::{
 		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
 	},
 	t,
-	util::{package as unpacked, zip::read_zip_entry_by_name},
+	util::{
+		package as unpacked,
+		zip::{entry_names, read_zip_entry_by_name},
+	},
 };
 
 mod drm;
@@ -54,14 +57,10 @@ pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
 		File::open(&context.file_path).with_context(|| format!("Failed to open ZIP file '{}'", context.file_path))?;
 	let archive = ZipArchive::new(BufReader::new(file))
 		.with_context(|| format!("Failed to read ZIP archive '{}'", context.file_path))?;
-	let pages: Vec<String> = archive
-		.file_names()
-		.flatten()
+	let pages: Vec<String> = entry_names(&archive)
 		.filter(|name| {
 			let lower = name.to_ascii_lowercase();
-			// macOS's Archive Utility adds a resource fork beside each file, which is no page.
-			!lower.starts_with("__macosx/")
-				&& [".html", ".htm", ".xhtml"].iter().any(|extension| lower.ends_with(extension))
+			[".html", ".htm", ".xhtml"].iter().any(|extension| lower.ends_with(extension))
 		})
 		.map(String::from)
 		.collect();
