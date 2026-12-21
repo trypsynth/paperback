@@ -273,8 +273,12 @@ impl DocumentManager {
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
 		session.set_display_settings(display_settings(&config));
-		// Before any position is read or saved, since the config keeps them in the parsed text and converts through this.
-		config.set_display_map(&path.to_string_lossy(), session.display_map());
+		// Before any position is read or saved, since the config keeps them in the parsed text, and moves them if that has changed since. A source view of a text file has the file's own entry, as they have the same content, but not its text.
+		if track {
+			config.follow_text(&path.to_string_lossy(), &session);
+		} else {
+			config.set_display_map(&path.to_string_lossy(), session.display_map());
+		}
 		let word_wrap = config.get_app_bool("word_wrap", true);
 		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
 		set_link_marking(config.get_app_bool("mark_links", true));
@@ -484,6 +488,9 @@ impl DocumentManager {
 				config.set_navigation_history(&path_str, history, history_index);
 				config.set_document_opened(&path_str, false);
 			}
+			if tab.track {
+				config.anchor_places(&path_str, &tab.session);
+			}
 			config.remove_opened_document(&path_str);
 			config.set_display_map(&path_str, &DisplayMap::default());
 			config.flush();
@@ -553,6 +560,7 @@ impl DocumentManager {
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
 			let (history, history_index) = tab.session.get_history();
 			config.set_navigation_history(&path_str, history, history_index);
+			config.anchor_places(&path_str, &tab.session);
 		}
 		config.flush();
 	}
@@ -579,6 +587,7 @@ impl DocumentManager {
 			let mut config = self.config.lock().unwrap();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
+			config.anchor_places(&path_str, &tab.session);
 			config.flush();
 		}
 		self.last_position_save.set(Some(now));

@@ -24,6 +24,8 @@ impl ConfigManager {
 			bookmark.end = outcome.shift(bookmark.end);
 		}
 		doc.bookmarks.sort_by_key(|bookmark| bookmark.start);
+		// Made again for the text as it is now.
+		doc.text = None;
 
 		self.dirty = true;
 	}

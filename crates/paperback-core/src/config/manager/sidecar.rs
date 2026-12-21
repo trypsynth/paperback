@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 
 use super::ConfigManager;
 use crate::{
-	config::settings::{DocumentSpeech, StoredBookmark},
+	config::settings::{DocumentSpeech, SavedText, StoredBookmark},
 	document::DocPos,
 };
 
@@ -22,6 +22,9 @@ pub(super) struct SidecarData {
 	temporary_bookmark_audio_ms: Option<u64>,
 	#[serde(default, skip_serializing_if = "DocumentSpeech::is_empty")]
 	speech: DocumentSpeech,
+	/// So the places are found in a copy of the document that reads differently, on another device or in another version.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	text: Option<SavedText>,
 }
 
 impl ConfigManager {
@@ -61,6 +64,11 @@ impl ConfigManager {
 			self.doc_mut(doc_path).bookmarks = sidecar.bookmarks;
 			self.dirty = true;
 		}
+		// The document's own history keeps its place, having no anchor in the sidecar.
+		if let Some(text) = sidecar.text {
+			self.doc_mut(doc_path).text = Some(text);
+			self.dirty = true;
+		}
 	}
 
 	pub fn export_document_settings(&self, doc_path: &str, export_path: &str) {
@@ -75,6 +83,7 @@ impl ConfigManager {
 			temporary_bookmark: doc.and_then(|d| d.temporary_bookmark),
 			temporary_bookmark_audio_ms: doc.and_then(|d| d.temporary_bookmark_audio_ms),
 			speech: doc.map(|d| d.speech.clone()).unwrap_or_default(),
+			text: doc.and_then(|d| d.text.clone()),
 		};
 		if let Ok(s) = toml::to_string_pretty(&sidecar) {
 			let _ = fs::write(export_path, s);

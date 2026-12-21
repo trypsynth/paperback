@@ -21,6 +21,7 @@ mod document_state;
 mod documents;
 mod find;
 mod keybindings;
+mod places;
 mod readability;
 mod sidecar;
 mod speech;

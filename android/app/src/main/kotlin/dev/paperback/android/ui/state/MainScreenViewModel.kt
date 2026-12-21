@@ -593,7 +593,8 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 					val position = if (sameText) {
 						session.toShown(current.session.toParsed(oldPosition))
 					} else {
-						positionAfterReread(oldPosition, current.session.textLength(), session.textLength())
+						session.placeFrom(current.session, oldPosition)
+							?: positionAfterReread(oldPosition, current.session.textLength(), session.textLength())
 					}
 					// Before the position is saved, so it's saved through the new session's map.
 					config.setDisplayMap(uri, session)

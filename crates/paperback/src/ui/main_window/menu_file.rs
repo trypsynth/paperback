@@ -175,6 +175,9 @@ pub(super) fn handle_export_document_data(
 			let default_name =
 				// TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 				tab.local_path().file_stem().map_or_else(|| t("document"), |s| s.to_string_lossy().to_string());
+			if tab.track {
+				config.lock().unwrap().anchor_places(&tab.file_path.to_string_lossy(), &tab.session);
+			}
 			(tab.file_path.clone(), default_name)
 		})
 	}) else {
@@ -297,10 +300,17 @@ pub(super) fn handle_import_document_data(
 		// A file opened from another copy of Paperback while the dialog was open can have become the active tab.
 		if let Ok(mut dm_ref) = dm.try_lock()
 			&& let Some(tab) = dm_ref.active_tab_mut().filter(|tab| tab.file_path == file_path)
-			&& let Some(pos) =
-				config.lock().unwrap().get_validated_document_position(&path_str, tab.session.document_len().as_pos())
 		{
-			set_caret_to_doc_offset(tab, pos);
+			let position = {
+				let mut config = config.lock().unwrap();
+				if tab.track {
+					config.follow_text(&path_str, &tab.session);
+				}
+				config.get_validated_document_position(&path_str, tab.session.document_len().as_pos())
+			};
+			if let Some(position) = position {
+				set_caret_to_doc_offset(tab, position);
+			}
 		}
 		let dialog = MessageDialog::builder(
 			frame,

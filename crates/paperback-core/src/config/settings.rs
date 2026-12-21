@@ -4,7 +4,8 @@ use serde::{Deserialize, Serialize};
 
 use super::shortcuts::{KeyChord, ShortcutsConfig, default_window_hotkey};
 use crate::{
-	document::{DocPos, PageLayout},
+	anchor::Anchor,
+	document::{DocLen, DocPos, PageLayout},
 	session::SegmentTypeFfi,
 	speech::SpeechRule,
 };
@@ -78,6 +79,23 @@ pub struct StoredBookmark {
 	/// An audiobook's text is a blank line per chapter, so every bookmark in a chapterless MP3 has the same position and only the playback time tells them apart.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub audio_ms: Option<u64>,
+}
+
+/// The text a document's positions were saved against, and what finds them again in another (#1425).
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+pub struct SavedText {
+	pub hash: String,
+	pub len: DocLen,
+	/// Sorted by position.
+	#[serde(default)]
+	pub places: Vec<SavedPlace>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct SavedPlace {
+	pub at: DocPos,
+	#[serde(flatten)]
+	pub anchor: Anchor,
 }
 
 const fn default_true() -> bool {
@@ -279,6 +297,8 @@ pub struct DocumentConfig {
 	/// Overrides the app's braille table for this braille book alone, and whatever the book says or looks to be in.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub braille_table: Option<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub text: Option<SavedText>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]

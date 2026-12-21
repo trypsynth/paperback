@@ -145,7 +145,7 @@ fn is_shown_bookmark_at(bookmark: &StoredBookmark, map: &DisplayMap, start: DocP
 	bookmark.audio_ms.is_none() && map.to_shown(bookmark.start) == start && map.to_shown(bookmark.end) == end
 }
 
-fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
+pub(super) fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
 	bookmarks.sort_by_key(|bm| (bm.start, bm.audio_ms));
 }
 

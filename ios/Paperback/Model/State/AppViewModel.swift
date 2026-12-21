@@ -310,7 +310,8 @@ final class AppViewModel {
 		let position =
 			sameText
 			? session.toShown(parsed: old.toParsed(shown: oldPosition))
-			: positionAfterReadingAgain(oldPosition, from: old, to: session)
+			: session.placeFrom(old: old, position: oldPosition)
+				?? positionAfterReadingAgain(oldPosition, from: old, to: session)
 		bookModels[id] = nil
 		tabs[index].session = session
 		tabs[index].currentPosition = position

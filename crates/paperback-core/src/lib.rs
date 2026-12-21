@@ -1,3 +1,4 @@
+pub mod anchor;
 pub mod audio;
 pub mod config;
 pub mod display;

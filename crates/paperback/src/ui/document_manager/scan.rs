@@ -39,11 +39,12 @@ impl DocumentManager {
 	pub fn show_parsed_scan(&mut self, path: &Path, session: DocumentSession) -> bool {
 		let Some(index) = self.find_tab_by_path(path) else { return false };
 		let style = readability_style(&self.config.lock().unwrap());
-		let tab = &mut self.tabs[index];
+		let tab = &self.tabs[index];
 		let unchanged = session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 		if !unchanged {
-			install_session(tab, session, false, &style);
-			self.remember_display_maps();
+			self.anchor_places(index);
+			install_session(&mut self.tabs[index], session, false, &style);
+			self.follow_text(index);
 		}
 		true
 	}

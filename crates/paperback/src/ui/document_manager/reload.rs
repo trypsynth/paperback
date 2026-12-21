@@ -62,10 +62,15 @@ impl DocumentManager {
 				.collect();
 			(readability_style(&cfg), display_settings(&cfg), parse_inputs)
 		};
+		for index in 0..self.tabs.len() {
+			self.anchor_places(index);
+		}
 		for (tab, (password, forced_extension, settings)) in self.tabs.iter_mut().zip(parse_inputs) {
 			let _ = reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style);
 		}
-		self.remember_display_maps();
+		for index in 0..self.tabs.len() {
+			self.follow_text(index);
+		}
 	}
 
 	/// Shows every open document again under the display settings, without reading any of them again, keeping each caret on the text it was on.
@@ -88,8 +93,26 @@ impl DocumentManager {
 		self.remember_display_maps();
 	}
 
+	/// Before a tab is read again, while its old text still says which words its bookmarks and other saved places are on.
+	pub(super) fn anchor_places(&self, index: usize) {
+		if let (Some(tab), Ok(mut cfg)) = (self.tabs.get(index).filter(|tab| tab.track), self.config.try_lock()) {
+			cfg.anchor_places(&tab.file_path.to_string_lossy(), &tab.session);
+		}
+	}
+
+	/// After a tab is read again, so its saved places move to where their words are now.
+	pub(super) fn follow_text(&self, index: usize) {
+		let (Some(tab), Ok(mut cfg)) = (self.tabs.get(index), self.config.try_lock()) else { return };
+		let path = tab.file_path.to_string_lossy();
+		if tab.track {
+			cfg.follow_text(&path, &tab.session);
+		} else {
+			cfg.set_display_map(&path, tab.session.display_map());
+		}
+	}
+
 	/// The config keeps positions in each document's parsed text, so it has to know how each open one is shown; a stale map would save a position on the wrong words.
-	pub(super) fn remember_display_maps(&self) {
+	fn remember_display_maps(&self) {
 		// `try_lock` for the same reason as in `reparse`: a nested modal loop's opener may hold it, and the next reload or toggle brings the map up to date.
 		let Ok(mut cfg) = self.config.try_lock() else {
 			return;
@@ -122,9 +145,10 @@ impl DocumentManager {
 			(inputs, display_settings(&cfg), readability_style(&cfg))
 		};
 		if let Some((password, forced_extension, settings)) = inputs {
+			self.anchor_places(index);
 			let _ =
 				reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
-			self.remember_display_maps();
+			self.follow_text(index);
 		}
 	}
 
@@ -152,8 +176,9 @@ impl DocumentManager {
 			(inputs, display_settings(&cfg), readability_style(&cfg))
 		};
 		let (password, forced_extension, settings) = inputs;
+		self.anchor_places(index);
 		let _ = reparse_tab_in_place(&mut self.tabs[index], &password, &forced_extension, settings, display, &style);
-		self.remember_display_maps();
+		self.follow_text(index);
 	}
 
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy) -> bool {
@@ -229,6 +254,7 @@ impl DocumentManager {
 		let display = display_settings(&cfg);
 		let style = readability_style(&cfg);
 		drop(cfg);
+		self.anchor_places(index);
 		let tab = &mut self.tabs[index];
 		let reloaded = match reparse_tab_in_place(tab, &password, &forced_extension, settings, display, &style) {
 			Ok(()) => true,
@@ -240,7 +266,7 @@ impl DocumentManager {
 			Err(_) => false,
 		};
 		if reloaded {
-			self.remember_display_maps();
+			self.follow_text(index);
 			tracing::info!(path = %path_str, forced, "document reloaded");
 		} else {
 			self.tabs[index].disk_fingerprint = Some(current);
@@ -340,7 +366,7 @@ pub(super) fn parse_with_text(
 	Ok(session)
 }
 
-/// Puts a freshly parsed session in the tab, keeping the caret where it was (by anchor where there is one).
+/// Puts a freshly parsed session in the tab, keeping the caret on the words it was on (or near a link target in the text, where those are gone).
 pub(super) fn install_session(
 	tab: &mut DocumentTab,
 	new_session: DocumentSession,
@@ -366,14 +392,19 @@ pub(super) fn install_session(
 		let (history, index) = tab.session.get_history();
 		(history.to_vec(), index)
 	};
+	let places: Vec<DocPos> = history.iter().copied().chain([pos]).collect();
+	let found = if unchanged { vec![None; places.len()] } else { new_session.places_from(&tab.session, &places) };
 	tab.session = new_session;
 	// Scaled by length rather than through the whole-number percentage, which in a book of millions of characters is tens of thousands off.
 	let doc_len = tab.session.document_len();
 	let new_anchors = &tab.session.handle().document().id_positions;
 	// The caret and Back's history go through the same mapping, or Back would land on whatever text now sits at the old offsets.
-	let remap = |pos: DocPos| -> DocPos {
+	let remap = |(pos, found): (DocPos, Option<DocPos>)| -> DocPos {
 		if pos.get() <= unchanged_chars {
 			return pos;
+		}
+		if let Some(found) = found {
+			return found;
 		}
 		anchors
 			.iter()
@@ -382,8 +413,8 @@ pub(super) fn install_session(
 			.and_then(|(key, offset)| new_anchors.get(key).map(|&new_offset| new_offset + (pos - *offset)))
 			.unwrap_or_else(|| DocPos::from_raw(pos.get().saturating_mul(doc_len.get()) / old_len))
 	};
-	let restored_pos = remap(pos);
-	let history: Vec<DocPos> = history.into_iter().map(remap).collect();
+	let mut history: Vec<DocPos> = places.into_iter().zip(found).map(remap).collect();
+	let restored_pos = history.pop().unwrap_or_default();
 	tab.session.set_history(&history, history_index);
 	show_at(tab, restored_pos, style);
 	tab.disk_fingerprint = new_fingerprint;
