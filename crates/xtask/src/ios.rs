@@ -14,10 +14,7 @@ use serde::Deserialize;
 
 use crate::{
 	app_store, docs,
-	workspace::{
-		MOBILE_CORE_FEATURES, MOBILE_UNWIND, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root,
-		quick_build,
-	},
+	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
 };
 
 #[derive(Parser)]
@@ -153,7 +150,6 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		vec!["rustc", "-p", "paperback-core", "--features", MOBILE_CORE_FEATURES, "--lib", "--crate-type", "staticlib"];
 	if release {
 		build_args.push("--release");
-		build_args.extend(MOBILE_UNWIND);
 	}
 	let quick = release && quick_build();
 	if quick {

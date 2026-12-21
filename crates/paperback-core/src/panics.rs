@@ -1,4 +1,4 @@
-//! What a panic ends. One while a document is being read fails that document, as a file no parser expected shouldn't close the others. Anywhere else it still ends the process, since going on with a lock poisoned or a change half made is worse, and the UI toolkit would otherwise swallow it and do just that.
+//! What a panic ends. One while a document is being read fails that document, as a file no parser expected shouldn't close the others. Anywhere else it still ends the desktop app, since going on with a lock poisoned or a change half made is worse, and the UI toolkit would otherwise swallow it and do just that. The phone apps leave it to uniffi, which turns it into an error for Swift or Kotlin.
 
 use std::{
 	any::Any,
@@ -60,7 +60,7 @@ fn are_caught() -> bool {
 		|| (rayon::current_thread_index().is_some() && CATCHING.load(Ordering::SeqCst) > 0)
 }
 
-/// Makes a panic outside [`catch`] end the process, once whatever hook is set by now has recorded it.
+/// Makes a panic outside [`catch`] end the process, once whatever hook is set by now has recorded it. For the desktop app; see the top of this file.
 pub fn end_process_unless_caught() {
 	static INSTALL: Once = Once::new();
 	INSTALL.call_once(|| {
