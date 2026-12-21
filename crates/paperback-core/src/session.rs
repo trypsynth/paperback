@@ -482,7 +482,7 @@ impl DocumentSession {
 	/// The file's own notes, in the text as parsed; [`crate::config::ConfigManager::seed_document_notes`] takes them.
 	#[must_use]
 	pub fn document_notes(&self) -> &[(DocPos, String)] {
-		&self.handle.document().notes
+		&self.display.parsed.as_ref().unwrap_or_else(|| self.handle.document()).notes
 	}
 
 	#[must_use]

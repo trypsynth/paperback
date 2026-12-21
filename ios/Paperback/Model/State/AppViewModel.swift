@@ -335,6 +335,7 @@ final class AppViewModel {
 		if let start = session.startPosition() {
 			configManager.seedDocumentPosition(path: path, position: start)
 		}
+		configManager.seedDocumentNotes(path: path, session: session)
 		tab.currentPosition = configManager.getDocumentPosition(path: path)
 		tab.securityScopeURL = scopeStarted ? url : nil
 		tabs.append(tab)

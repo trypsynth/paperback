@@ -1,3 +1,5 @@
+use std::mem;
+
 use super::*;
 use crate::{
 	display::DisplaySettings,
@@ -46,6 +48,18 @@ fn back_keeps_its_places_across_a_toggle() {
 	assert_eq!(session.get_history().0, [position_of(&session, "after")]);
 	session.set_display_settings(DisplaySettings::default());
 	assert_eq!(session.get_history().0, [after]);
+}
+
+#[test]
+fn a_files_own_notes_stay_in_the_parsed_text_while_pictures_are_hidden() {
+	let mut session = session_with_picture();
+	let after = position_of(&session, "after");
+	let mut document = mem::take(&mut session.handle).into_document();
+	document.notes = vec![(after, "a note".to_string())];
+	session.handle = DocumentHandle::new(document);
+	session.set_display_settings(HIDE);
+	assert_eq!(session.document_notes(), [(after, "a note".to_string())]);
+	assert_ne!(position_of(&session, "after"), after);
 }
 
 #[test]
