@@ -2115,7 +2115,7 @@ msgstr "Verificar se há &atualizações na inicialização"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
 #, fuzzy
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Depois que eu disser &não a uma atualização, perguntar novamente:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -2127,17 +2127,17 @@ msgstr "&Idioma:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Personalizar atalhos de &teclado..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Na próxima vez que o Paperback iniciar"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "After 1 day"
 msgstr "Após 1 dia"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"

@@ -6630,18 +6630,18 @@ msgid "Choose how to set up Paperback:"
 msgstr "Wybierz, jak skonfigurować Paperbacka:"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Po odrzuceniu aktualizacji zapytaj pono&wnie:"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
 msgstr "Przy następnym uruchomieniu Paperbacka"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr "Po 1 dniu"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, c-format
 msgid "After %d hour"
 msgid_plural "After %d hours"

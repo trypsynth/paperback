@@ -2141,7 +2141,7 @@ msgstr "&Kiểm tra cập nhật khi khởi động"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
 #, fuzzy
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Sau khi tôi chọn &không cập nhật, hỏi lại:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -2153,17 +2153,17 @@ msgstr "&Ngôn ngữ:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Tùy chỉnh &phím tắt..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Lần tiếp theo Paperback khởi động"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "After 1 day"
 msgstr "Sau 1 ngày"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
