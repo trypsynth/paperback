@@ -154,6 +154,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Inclut une boîte de dialogue de recherche robuste, avec des fonctionnalités telles que l’historique et la prise en charge des expressions régulières.</li>
 <li>Peut être exécuté entièrement de manière portable, ou installé avec les associations de fichiers configurées automatiquement.</li>
 <li>Ouvre plus de vingt formats, listés sous Types de fichiers actuellement pris en charge.</li>
+<li>Met en page un livre pour une lecture visuelle confortable : images à leur place, espace autour des titres, page de couleur papier en option et, sous Paramètres &gt; Apparence, lignes limitées à un nombre approximatif de caractères que vous choisissez, que le lecteur d’écran lit alors aussi ligne par ligne.</li>
 <li>Lit n’importe quel document à voix haute avec la voix de votre choix, aussi vite ou aussi lentement que vous le souhaitez.</li>
 <li>Lit les audiolivres, avec vitesse ajustable et signets qui mémorisent l’heure exacte.</li>
 <li>Lit les pages PDF numérisées avec l’OCR intégré à Windows et macOS, ou avec Tesseract sous Linux.</li>
@@ -176,7 +177,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>Paperback prend en charge les formats et extensions suivants :</p>
 <ul>
 <li>Livres braille BARD de la National Library Service, lus comme un seul livre de tous leurs volumes, rétro-traduits avec le code braille nommé dans leur paquet (le <code>.zip</code> téléchargé par BARD, ou son <code>.bopf</code> une fois décompressé)</li>
-<li>Fichiers Prêt braille et livres au format Portable Embosser Format, rétro-traduits en braille pour l’impression avec la table braille que vous choisissez (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Fichiers Prêt braille et livres au format Portable Embosser Format, rétro-traduits en imprimé avec la table braille que vous choisissez (<code>.brf</code>, et <code>.brl</code> de Duxbury et MicroBraille, <code>.pef</code>). Un livre en anglais est lu dans le code dans lequel il est écrit, EBAE ou UEB, même lorsque votre table est l’autre, car le fichier n’indique pas lequel. Affichage &gt; Code braille définit manuellement le code pour un seul livre.</li>
 <li>Fichiers braille japonais de BES et des éditeurs qui l’écrivent, rétro-traduits en kana avec le traducteur de braille japonais de <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Les kanji ne peuvent pas être restitués, car la transcription d’un texte en braille ne conserve que sa lecture. Les lignes que le transcripteur a marquées comme des titres sont aussi des titres dans Paperback et forment la table des matières.</li>
 <li>Archives de bandes dessinées (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Fichiers d’aide CHM (<code>.chm</code>)</li>
@@ -186,6 +187,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Livres FB2 (<code>.fb2</code>)</li>
 <li>Manuels GNU Info (<code>.info</code>, compressés ou non, et manuels divisés ouverts à partir de n’importe quelle partie)</li>
 <li>Documents HTML (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
+<li>Livres Kurzweil 1000, avec leurs signets comme table des matières, leurs liens et leurs notes textuelles (<code>.kes</code>)</li>
 <li>Pages de manuel, à la fois <code>man</code> et BSD <code>mdoc</code> (<code>.1</code> à <code>.9</code>, <code>.man</code>, <code>.roff</code>, et les formes compressées de chacun)</li>
 <li>Documents Markdown (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Documents Microsoft Word (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -392,14 +394,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="ouverture-de-documents">Ouverture de documents</h3>
 <ul>
 <li>Utilisez le bouton Livre ouvert, ou ouvrez un document depuis l’application Fichiers ou une autre application et choisissez Paperback.</li>
-<li>Sur iOS, quand aucun document n’est ouvert, Essayer un livre d’exemple ouvre <em>Alice’s Adventures in Wonderland</em> en version illustrée, fourni avec l’application. Il est enregistré dans le dossier de Paperback de l’application Fichiers, vous pouvez donc l’y supprimer.</li>
+<li>Quand aucun document n’est ouvert, Essayer un livre d’exemple ouvre <em>Alice’s Adventures in Wonderland</em> en version illustrée, fourni avec l’application. Sur iOS, il est enregistré dans le dossier de Paperback de l’application Fichiers, vous pouvez donc l’y supprimer.</li>
 <li>Sur Android, vous pouvez activer le navigateur de fichiers intégré dans Paramètres à la place. Il nécessite la permission d’accès à tous les fichiers et ouvre les fichiers volumineux directement au lieu de les copier d’abord.</li>
-<li>Appuyez longuement sur le bouton Livre ouvert pour importer ou exporter les données d’un document (<code>.paperback</code>), les mêmes fichiers que ceux utilisés par l’application de bureau. Sur iOS, l’appui long, ainsi que les actions de lecteur d’écran du bouton, ouvrent aussi les Documents récents.</li>
+<li>Appuyez longuement sur le bouton Ouvrir un livre, ou utilisez ses actions de lecteur d’écran, pour importer ou exporter les données d’un document (<code>.paperback</code>), les mêmes fichiers que ceux utilisés par l’application de bureau. Sur iOS, elles ouvrent aussi les Documents récents, et sur Android elles permettent aussi d’ouvrir un document depuis un lien web.</li>
 </ul>
 <h3 id="lecture-et-écoute">Lecture et écoute</h3>
-<p>Chaque application offre deux façons de lire un document. En mode texte, vous lisez le texte avec votre lecteur d’écran. En mode lecture à voix haute, Paperback lit le texte pour vous avec la voix que vous choisissez dans Paramètres, et continue de fonctionner en arrière-plan et depuis l’écran de verrouillage. Sur iOS, le commutateur Écouter et Lire situé sous les onglets permet de passer de l’un à l’autre. Sur Android, basculez entre les deux à partir du menu Plus d’options.</p>
+<p>Chaque application offre deux façons de lire un document. En mode texte, vous lisez le texte avec votre lecteur d’écran. En mode lecture à voix haute, Paperback lit le texte pour vous avec la voix que vous choisissez dans Paramètres, et continue de fonctionner en arrière-plan et depuis l’écran de verrouillage. Le commutateur Écouter et Lire situé sous les onglets permet de passer de l’un à l’autre.</p>
 <p>Les livres audio, comme DAISY, M4B et les livres MP3, lisent leur propre enregistrement à la place.</p>
-<p>En mode lecture à voix haute, l’écran affiche votre progression dans le livre. Sur iOS, il s’agit d’un curseur : balayez-le vers le haut ou vers le bas, ou faites-le glisser, pour avancer dans le livre d’un pour cent à la fois, ou dans l’enregistrement pour un livre audio, et le chapitre en cours est indiqué en haut de l’écran. Sur Android, appuyez dessus pour voir le chapitre à la place : son nom, votre progression dans le chapitre, et combien de mots il en reste, par exemple « Chapitre 3, 42 %, 1 850 mots restants ». Dans un livre audio, cela affiche l’heure, par exemple « Chapitre 3, 4:10 sur 12:00, 7:50 restants ». Appuyez à nouveau pour revenir au livre entier.</p>
+<p>En mode lecture à voix haute, le chapitre en cours est indiqué en haut de l’écran, et un curseur Progression du livre montre votre avancement dans le livre. Balayez-le vers le haut ou vers le bas, ou faites-le glisser, pour avancer dans le livre d’un pour cent à la fois, ou dans l’enregistrement pour un livre audio. Sur Android, Afficher la progression du chapitre, sous le curseur, indique votre progression dans le chapitre et combien de mots il en reste, par exemple « Chapitre 3, 42 %, 1 850 mots restants ». Dans un livre audio, cela affiche l’heure, par exemple « Chapitre 3, 4:10 sur 12:00, 7:50 restants ». Appuyez à nouveau dessus pour le masquer.</p>
 <h3 id="la-barre-de-lecture">La barre de lecture</h3>
 <p>La barre en bas de l’écran contient, de gauche à droite :</p>
 <ul>
@@ -421,17 +423,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Les signets et les notes sont les mêmes que ceux qu’utilise le bureau, ils se déplacent donc entre eux dans le fichier <code>.paperback</code> d’un document.</p>
 <h3 id="plus-doptions">Plus d’options</h3>
-<p>Le menu Plus d’options contient tout le reste. Certains éléments fonctionnent un peu différemment selon l’application.</p>
+<p>Le menu Plus d’options contient tout le reste, regroupé sous Naviguer et Ce livre. Certains éléments fonctionnent un peu différemment selon l’application.</p>
 <ul>
-<li><strong>Passer en mode TTS ou Passer en mode texte (Android) :</strong> bascule entre le mode lecture à voix haute et le mode texte, décrits ci-dessus. En mode texte, un élément Lecture à voix haute démarre et met en pause la lecture à voix haute sans quitter le mode texte.</li>
+<li><strong>Lecture à voix haute (Android, dans Lecture) :</strong> démarre et met en pause la lecture à voix haute sans quitter Lecture.</li>
 <li><strong>Table des matières :</strong> les chapitres du livre, ouverts à celui que vous lisez. Sélectionnez-en un pour y accéder directement. Les entrées ayant des chapitres sous elles peuvent être développées et réduites à l’aide des actions du lecteur d’écran.</li>
 <li><strong>Signets :</strong> vos signets et notes dans ce document, décrits ci-dessus.</li>
 <li><strong>Éléments :</strong> une liste des titres ou des liens du document. Basculez entre les deux à l’aide du sélecteur Type sur iOS, ou des onglets sur Android, puis sélectionnez-en un pour y accéder.</li>
 <li><strong>Rechercher :</strong> tapez ce que vous recherchez, ou sélectionnez une recherche antérieure dans l’Historique de recherche, et choisissez si vous voulez respecter la casse, ne chercher que des mots entiers, ou utiliser une expression régulière. Rechercher le précédent et Rechercher le suivant accèdent à une correspondance et indiquent où elle se trouve, et Rechercher reste ouvert pour que vous puissiez continuer. En mode de lecture à voix haute, Rechercher apparaît aussi comme une unité de navigation sur la barre de lecture, vous permettant de parcourir les correspondances à partir de là aussi. <strong>Stop reading after search matches</strong> dans Paramètres sous Synthèse vocale est activée par défaut et s’arrête après la lecture du paragraphe contenant une correspondance. Désactivez-la pour continuer à lire à partir de la correspondance tandis que les contrôles précédent et suivant de la barre de lecture naviguent toujours par Rechercher.</li>
 <li><strong>Aller à :</strong> accédez à une ligne, une page, ou un pourcentage dans le document. Choisissez lequel avec le sélecteur Mode.</li>
-<li><strong>Documents récents</strong> (sur iOS, par l’appui long sur le bouton Livre ouvert) <strong>:</strong> chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d’écran : Retirer l’enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.</li>
+<li><strong>Documents récents</strong> (sur iOS, par l’appui long sur le bouton Ouvrir un livre ; quand aucun document n’est ouvert, les derniers figurent aussi sur l’écran principal) <strong>:</strong> chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d’écran : Retirer l’enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.</li>
 <li><strong>Fermer tout</strong> (sur iOS, un appui long ou une action de lecteur d’écran sur n’importe quel onglet, lorsque plusieurs documents sont ouverts) <strong>:</strong> ferme tous les documents ouverts.</li>
-<li><strong>Nombre de mots (Android) :</strong> le nombre de mots dans le document. Sur iOS, Informations sur le document l’indique.</li>
 <li><strong>Informations sur le document :</strong> le titre, l’auteur, le nom du fichier, votre progression dans le document, et le nombre de mots, de lignes et de caractères. Pour un livre audio, il affiche aussi le nombre de fichiers qu’il contient et, quand Paperback peut le déterminer, la durée totale et moyenne de leur lecture.</li>
 <li><strong>Exporter :</strong> enregistre le document en texte brut, HTML, ou Markdown.</li>
 <li><strong>Minuterie de veille :</strong> arrête la lecture après 5, 10, 15, 30, 45, ou 60 minutes, ou un délai de votre choix. Ouvrez-la à nouveau pendant qu’elle s’exécute pour voir le temps restant, ou pour l’annuler.</li>
@@ -441,7 +442,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Synthèse vocale :</strong> la voix, la vitesse de parole et la hauteur, un bouton Lire un échantillon pour les entendre, et la pause entre les paragraphes. Android vous permet aussi de choisir le moteur de synthèse vocale. Sur iOS, c’est aussi ici que se trouve le dictionnaire de parole : des règles qui modifient la façon dont les mots sont prononcés, pour chaque voix ou seulement certaines.</li>
 </ul>
 </li>
-<li><strong>Lisibilité :</strong> taille du texte, interligne, espacement des paragraphes, alignement, et texte à contraste élevé. iOS propose aussi l’apparence claire et sombre, une police à empattements et une Page papier chaleureuse, activée par défaut, et affiche les images d’un livre dans Lecture, où VoiceOver lit toujours leurs descriptions.
+<li><strong>Lisibilité :</strong> taille du texte, interligne, espacement des paragraphes, alignement, texte à contraste élevé, une police à empattements, et une Page papier chaleureuse, activée par défaut. iOS propose aussi l’apparence claire et sombre. Les deux applications affichent les images d’un livre dans Lecture, où votre lecteur d’écran lit toujours leurs descriptions.
 <ul>
 <li><strong>Comportement :</strong> si vous voulez rouvrir vos documents au démarrage de l’application, dans quelle direction un balayage sur le bouton de lecture se déplace, et si vous voulez masquer les boutons précédent et suivant. Android a aussi le navigateur de fichiers dans l’application ici.</li>
 </ul>

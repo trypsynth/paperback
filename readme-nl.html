@@ -154,6 +154,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Bevat een robuust zoekvenster, met functies zoals geschiedenis en ondersteuning voor reguliere expressies.</li>
 <li>Kan volledig portable worden uitgevoerd of worden geïnstalleerd met automatisch ingestelde bestandstoewijzingen.</li>
 <li>Opent meer dan twintig formaten (zie Momenteel ondersteunde bestandstypen).</li>
+<li>Zet een boek zo op de pagina dat het prettig is om met het oog te lezen: afbeeldingen op hun plaats, ruimte rond koppen, op wens een papierkleurige pagina en, onder Instellingen &gt; Uiterlijk, regels die beperkt blijven tot ongeveer zoveel tekens als je kiest, die een schermlezer dan ook regel voor regel voorleest.</li>
 <li>Leest elk document voor met de stem die je kiest, zo snel of langzaam als je wilt.</li>
 <li>Speelt audioboeken af, met instelbare snelheid en bladwijzers die het exacte tijdstip onthouden.</li>
 <li>Leest gescande PDF-pagina’s met de OCR die in Windows en macOS is ingebouwd, of met Tesseract op Linux.</li>
@@ -176,7 +177,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>Paperback ondersteunt de volgende formaten en extensies:</p>
 <ul>
 <li>BARD-brailleboeken van de National Library Service, gelezen als één boek met al hun banden, terugvertaald met de braillecode die in hun pakket staat (de <code>.zip</code> die je van BARD downloadt, of de <code>.bopf</code> ervan na het uitpakken)</li>
-<li>Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (<code>.brf</code>, en <code>.brl</code> van Duxbury en MicroBraille, <code>.pef</code>). Een Engels boek wordt gelezen in de code waarin het staat, EBAE of UEB, ook als jouw tabel de andere is, omdat het bestand niet aangeeft welke dat is. Met Beeld &gt; Braillecode stel je de code voor één boek handmatig in.</li>
 <li>Japanse braillebestanden van BES en andere editors die dit formaat schrijven, terugvertaald naar kana met de Japanse braillevertaler van <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.</li>
 <li>Comicarchieven (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM-helpbestanden (<code>.chm</code>)</li>
@@ -186,6 +187,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>FB2-e-books (<code>.fb2</code>)</li>
 <li>GNU Info-handleidingen (<code>.info</code>, met of zonder gzip, en gesplitste handleidingen geopend vanaf een van hun onderdelen)</li>
 <li>HTML-documenten (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
+<li>Kurzweil 1000-boeken, met hun bladwijzers als inhoudsopgave, hun links en hun tekstnotities (<code>.kes</code>)</li>
 <li>Manual pages, zowel <code>man</code> als BSD <code>mdoc</code> (<code>.1</code> t/m <code>.9</code>, <code>.man</code>, <code>.roff</code> en de met gzip gecomprimeerde vormen daarvan)</li>
 <li>Markdown-documenten (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Microsoft Word-documenten (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -392,14 +394,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="documenten-openen">Documenten openen</h3>
 <ul>
 <li>Gebruik de knop Boek openen, of open een document vanuit de app Bestanden of een andere app en kies Paperback.</li>
-<li>Als er op iOS geen document open is, opent Voorbeeldboek proberen het geïllustreerde <em>Alice’s Adventures in Wonderland</em> (Engels) dat met de app wordt meegeleverd. Het boek wordt opgeslagen in de map van Paperback in de app Bestanden, dus je kunt het daar verwijderen.</li>
+<li>Als er geen document open is, opent Voorbeeldboek proberen het geïllustreerde <em>Alice’s Adventures in Wonderland</em> dat met de app wordt meegeleverd. Op iOS wordt het opgeslagen in de map van Paperback in de app Bestanden, dus je kunt het daar verwijderen.</li>
 <li>Op Android kun je in plaats daarvan in Instellingen de bestandsbrowser in de app inschakelen. Die heeft de toestemming “Toegang tot alle bestanden” nodig en opent grote bestanden meteen, in plaats van ze eerst te kopiëren.</li>
-<li>Houd de knop Boek openen lang ingedrukt om de documentgegevens (<code>.paperback</code>) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt. Op iOS open je met lang indrukken, of met de schermlezeracties van de knop, ook Recente documenten.</li>
+<li>Houd de knop Boek openen lang ingedrukt, of gebruik de schermlezeracties ervan, om de documentgegevens (<code>.paperback</code>) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt. Op iOS openen ze ook Recente documenten, en op Android openen ze ook een document via een weblink.</li>
 </ul>
 <h3 id="lezen-en-luisteren">Lezen en luisteren</h3>
-<p>Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. Op iOS wissel je met de schakelaar Luisteren en Lezen onder de tabbladen. Op Android wissel je via het menu Meer opties.</p>
+<p>Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. De schakelaar Luisteren en Lezen onder de tabbladen wisselt tussen beide.</p>
 <p>Audioboeken, zoals DAISY-, M4B- en MP3-boeken, spelen in plaats daarvan hun eigen opname af.</p>
-<p>In de voorleesmodus toont het scherm hoe ver je in het boek bent. Op iOS is dat een schuifregelaar: veeg erop omhoog of omlaag, of versleep hem, om per procent door het boek te gaan, of bij een audioboek door de opname. Bovenaan het scherm staat de naam van het hoofdstuk waarin je bent. Op Android tik je erop om in plaats daarvan het hoofdstuk te zien: de naam, hoe ver je erin bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld “Hoofdstuk 3, 42%, 1.850 woorden resterend”. Bij een audioboek geeft het de tijd, bijvoorbeeld “Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend”. Tik nogmaals om terug te gaan naar het hele boek.</p>
+<p>In de voorleesmodus staat bovenaan het scherm de naam van het hoofdstuk waarin je bent, en een schuifregelaar Voortgang in boek toont hoe ver je in het boek bent. Veeg erop omhoog of omlaag, of versleep hem, om per procent door het boek te gaan, of bij een audioboek door de opname. Op Android toont Voortgang in hoofdstuk tonen onder de schuifregelaar hoe ver je in het hoofdstuk bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld “Hoofdstuk 3, 42%, 1.850 woorden resterend”. Bij een audioboek geeft het de tijd, bijvoorbeeld “Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend”. Tik er nogmaals op om het te verbergen.</p>
 <h3 id="de-leesbalk">De leesbalk</h3>
 <p>De balk onderaan het scherm bevat, van links naar rechts:</p>
 <ul>
@@ -421,17 +423,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Het zijn dezelfde bladwijzers en notities als in de desktopversie, dus je kunt ze tussen beide uitwisselen via het <code>.paperback</code>-bestand van een document.</p>
 <h3 id="meer-opties">Meer opties</h3>
-<p>In het menu Meer opties vind je al het andere. Sommige items werken in elke app een beetje anders.</p>
+<p>In het menu Meer opties vind je al het andere, gegroepeerd in Navigeren en Dit boek. Sommige items werken in elke app een beetje anders.</p>
 <ul>
-<li><strong>Overschakelen naar TTS-modus of Overschakelen naar tekstmodus (Android):</strong> wisselt tussen de voorleesmodus en de tekstmodus, zoals hierboven beschreven. In de tekstmodus start en pauzeert een item Voorlezen het voorlezen zonder de tekstmodus te verlaten.</li>
+<li><strong>Voorlezen (Android, in Lezen):</strong> start en pauzeert het voorlezen zonder Lezen te verlaten.</li>
 <li><strong>Inhoudsopgave:</strong> de hoofdstukken van het boek, geopend bij het hoofdstuk dat je aan het lezen bent. Kies er een om er direct naartoe te gaan. Items met hoofdstukken eronder kun je uit- en samenvouwen met de acties van je schermlezer.</li>
 <li><strong>Bladwijzers:</strong> je bladwijzers en notities in dit document, hierboven beschreven.</li>
 <li><strong>Elementen:</strong> een lijst met de koppen of links van het document. Wissel tussen de twee met de keuzelijst Type op iOS of de tabbladen op Android, en kies er dan een om ernaartoe te gaan.</li>
 <li><strong>Zoeken:</strong> typ waarnaar je wilt zoeken, of kies een eerdere zoekopdracht uit Zoekgeschiedenis, en kies of je hoofdlettergevoelig wilt zoeken, alleen hele woorden wilt vinden of een reguliere expressie wilt gebruiken. Vorige zoeken en Volgende zoeken springen naar een overeenkomst en zeggen waar je terecht bent gekomen, en Zoeken blijft open zodat je verder kunt. In de voorleesmodus verschijnt Zoeken ook als navigatie-eenheid op de leesbalk, zodat je ook van daaruit door de overeenkomsten kunt gaan. <strong>Voorlezen stoppen na zoekovereenkomsten</strong> in Instellingen onder Tekst-naar-spraak staat standaard aan en stopt na het voorlezen van de alinea met de overeenkomst. Schakel dit uit om vanaf de overeenkomst door te blijven lezen, terwijl Vorige en Volgende op de leesbalk nog steeds per zoekovereenkomst navigeren.</li>
 <li><strong>Ga naar:</strong> spring naar een regel, een pagina of een percentage van het document. Kies welke met de keuzelijst Modus.</li>
-<li><strong>Recente documenten</strong> (op iOS: houd de knop Boek openen lang ingedrukt)<strong>:</strong> alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.</li>
+<li><strong>Recente documenten</strong> (op iOS: houd de knop Boek openen lang ingedrukt; als er geen document open is, staan de laatste paar ook op het hoofdscherm)<strong>:</strong> alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.</li>
 <li><strong>Alles sluiten</strong> (op iOS: houd een tabblad lang ingedrukt of gebruik de schermlezeractie ervan, als er meer dan één document open is)<strong>:</strong> sluit elk geopend document.</li>
-<li><strong>Woordenaantal (Android):</strong> het aantal woorden in het document. Op iOS staat het bij Documentinformatie.</li>
 <li><strong>Documentinformatie:</strong> de titel, de auteur, de bestandsnaam, hoe ver je in het document bent, en het aantal woorden, regels en tekens. Bij een audioboek zie je ook hoeveel bestanden het bevat en, als Paperback dat kan bepalen, hoe lang ze in totaal en gemiddeld duren.</li>
 <li><strong>Exporteren:</strong> slaat het document op als platte tekst, HTML of Markdown.</li>
 <li><strong>Slaaptimer:</strong> stopt het lezen na 5, 10, 15, 30, 45 of 60 minuten, of na een tijd die je zelf opgeeft. Open hem opnieuw terwijl hij loopt om te zien hoeveel tijd er nog over is, of om hem te annuleren.</li>
@@ -439,7 +440,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Instellingen:</strong>
 <ul>
 <li><strong>Tekst-naar-spraak:</strong> de stem, spraaksnelheid en toonhoogte, een knop Voorbeeld afspelen om ze te horen, en de pauze tussen alinea’s. Op Android kun je hier ook de spraakengine kiezen. Op iOS vind je hier ook het uitspraakwoordenboek: regels die veranderen hoe woorden worden uitgesproken, voor elke stem of alleen voor sommige.</li>
-<li><strong>Leesbaarheid:</strong> tekstgrootte, regelafstand, alinea-afstand, uitlijning en tekst met hoog contrast. iOS heeft ook een licht en donker uiterlijk, het lettertype Serif en de schakelaar Papierkleuren, die de pagina en de tekst een warme tint geeft en standaard aan staat. In Lezen toont iOS de afbeeldingen van een boek, en VoiceOver leest de beschrijvingen ervan nog steeds voor.</li>
+</ul>
+</li>
+<li><strong>Leesbaarheid:</strong> tekstgrootte, regelafstand, alinea-afstand, uitlijning, tekst met hoog contrast, een schreeflettertype en warme Papierkleuren, die standaard aan staan. iOS heeft ook een licht en donker uiterlijk. Beide apps tonen de afbeeldingen van een boek in Lezen, waar je schermlezer de beschrijvingen ervan nog steeds voorleest.
+<ul>
 <li><strong>Gedrag:</strong> of je documenten opnieuw worden geopend wanneer de app start, welke kant een veeg op de afspeelknop op gaat, en of de knoppen Vorige en Volgende worden verborgen. Op Android staat hier ook de bestandsbrowser in de app.</li>
 </ul>
 </li>

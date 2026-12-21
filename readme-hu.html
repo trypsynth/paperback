@@ -154,6 +154,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sokoldalú keresési párbeszédpanel, többek között keresési előzményekkel és a reguláris kifejezések támogatásával.</li>
 <li>Teljesen hordozható módon is futtatható, de telepíthető is, ekkor a fájltársítások automatikusan beállnak.</li>
 <li>Több mint húsz formátumot nyit meg; ezeket a Jelenleg támogatott fájltípusok című rész sorolja fel.</li>
+<li>A könyvet úgy tördeli, hogy látva is kényelmesen olvasható legyen: a képek a helyükön maradnak, a címsorok körül hely van, választható a papírszínű oldal, a Beállítások &gt; Megjelenés alatt pedig a sorok hossza nagyjából a megadott számú karakterre korlátozható, így a képernyőolvasó is soronként olvassa őket.</li>
 <li>Bármelyik dokumentumot felolvassa a kiválasztott beszédhangon, tetszőleges sebességgel.</li>
 <li>Hangoskönyveket is lejátszik, állítható sebességgel és olyan könyvjelzőkkel, amelyek a pontos időpontot jegyzik meg.</li>
 <li>A szkennelt PDF-oldalakat a Windows és a macOS beépített szövegfelismerésével, Linuxon pedig a Tesseract segítségével teszi olvashatóvá.</li>
@@ -176,7 +177,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>A Paperback a következő formátumokat és kiterjesztéseket támogatja:</p>
 <ul>
 <li>BARD braille-könyvek az amerikai National Library Service-től (NLS), az összes kötetük egyetlen könyvként, a csomagjukban megnevezett braille-kóddal visszafordítva (a <code>.zip</code> BARD-letöltések, vagy kibontás után a bennük lévő <code>.bopf</code> fájl)</li>
-<li>Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (<code>.brf</code>, valamint a Duxbury és a MicroBraille <code>.brl</code> fájljai, <code>.pef</code>). Az angol nyelvű könyveket a program abban a kódban olvassa, amelyben vannak, EBAE vagy UEB, akkor is, ha a kiválasztott táblázat a másik, mert a fájl nem jelzi, melyik. A Nézet &gt; Braille-kód egy könyvhöz kézzel állítja be a kódot.</li>
 <li>Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből, kanára visszafordítva a <a href="https://github.com/ji6czd/momo">MOMO</a> japán braille-fordítójával (<code>.bes</code>, <code>.bet</code>). A kandzsi nem állítható vissza, mert a braille-átírás a szövegnek csak az olvasatát őrzi meg. Az átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.</li>
 <li>Képregényarchívumok (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM-súgófájlok (<code>.chm</code>)</li>
@@ -186,6 +187,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>FB2 formátumú e-könyvek (<code>.fb2</code>)</li>
 <li>GNU Info-kézikönyvek (<code>.info</code>, tömörítve vagy sem, valamint felosztott kézikönyvek megnyitva bármelyik részükből)</li>
 <li>HTML-dokumentumok (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
+<li>Kurzweil 1000 könyvek, a könyvjelzőikkel tartalomjegyzékként, a hivatkozásaikkal és a szöveges jegyzeteikkel (<code>.kes</code>)</li>
 <li>Unix-kézikönyvoldalak, <code>man</code> és BSD <code>mdoc</code> formátumban is (<code>.1</code>–<code>.9</code>, <code>.man</code>, <code>.roff</code>, valamint mindegyik gzippel tömörített változata)</li>
 <li>Markdown-dokumentumok (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Microsoft Word-dokumentumok (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -392,14 +394,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="dokumentumok-megnyitása">Dokumentumok megnyitása</h3>
 <ul>
 <li>Használja a Könyv megnyitása gombot, vagy nyisson meg egy dokumentumot a Fájlok alkalmazásból vagy egy másik alkalmazásból, és válassza a Paperbacket.</li>
-<li>iOS-en, ha nincs megnyitott dokumentum, a Mintakönyv kipróbálása gomb megnyitja az alkalmazáshoz mellékelt, illusztrált, angol nyelvű <em>Alice Csodaországban</em> című könyvet. A könyv a Fájlok alkalmazásban, a Paperback mappájában található, ott törölheti is.</li>
+<li>Ha nincs megnyitott dokumentum, a Mintakönyv kipróbálása megnyitja az alkalmazáshoz mellékelt, illusztrált, angol nyelvű <em>Alice Csodaországban</em> című könyvet. iOS-en a Fájlok alkalmazásban, a Paperback mappájában van elmentve, ott törölheti is.</li>
 <li>Androidon a Beállításokban bekapcsolhatja a beépített fájlböngészőt is. Ehhez a „Hozzáférés az összes fájlhoz” engedély szükséges, cserébe a nagy fájlokat azonnal megnyitja, és nem másolja át őket előbb.</li>
-<li>Ha hosszan megnyomja a Könyv megnyitása gombot, importálhatja vagy exportálhatja egy dokumentum adatait (<code>.paperback</code>); ezek ugyanazok a fájlok, amelyeket az asztali alkalmazás is használ. iOS-en a gomb hosszú megnyomásával és képernyőolvasó-műveleteivel a Legutóbbi dokumentumok is megnyithatók.</li>
+<li>Ha hosszan megnyomja a Könyv megnyitása gombot, vagy a képernyőolvasó-műveleteit használja, importálhatja vagy exportálhatja egy dokumentum adatait (<code>.paperback</code>); ezek ugyanazok a fájlok, amelyeket az asztali alkalmazás is használ. iOS-en így a Legutóbbi dokumentumok is megnyithatók, Androidon pedig egy dokumentum webhivatkozásból is megnyitható.</li>
 </ul>
 <h3 id="olvasás-és-hallgatás">Olvasás és hallgatás</h3>
-<p>Mindkét alkalmazásban kétféleképpen olvashat egy dokumentumot. Szöveges módban a képernyőolvasóval olvassa a szöveget. Felolvasási módban a Paperback olvassa fel a szöveget a Beállításokban kiválasztott beszédhangon, és a háttérben, illetve a zárolási képernyőn is folytatja. iOS-en a lapok alatti kapcsolóval válthat a két mód között: a Felolvasás a felolvasási mód, az Olvasás a szöveges mód. Androidon a További lehetőségek menüben válthat.</p>
+<p>Mindkét alkalmazásban kétféleképpen olvashat egy dokumentumot. Szöveges módban a képernyőolvasóval olvassa a szöveget. Felolvasási módban a Paperback olvassa fel a szöveget a Beállításokban kiválasztott beszédhangon, és a háttérben, illetve a zárolási képernyőn is folytatja. A lapok alatti Felolvasás és Olvasás kapcsolóval válthat a két mód között.</p>
 <p>A hangoskönyvek, például a DAISY-, M4B- és MP3-könyvek ehelyett a saját hangfelvételüket játsszák le.</p>
-<p>Felolvasási módban a képernyőn látható, hol tart a könyvben. iOS-en ez egy csúszka: ha felfelé vagy lefelé legyint rajta, vagy húzza, százalékonként lépkedhet a könyvben, hangoskönyvnél pedig a felvételben. Az aktuális fejezet neve a képernyő tetején található. Androidon, ha rákoppint, helyette a fejezet adatai jelennek meg: a fejezet neve, hogy hol tart benne, és hány szó van még hátra belőle, például „3. fejezet, 42%, 1850 szó van hátra”. Hangoskönyvben az időt mutatja, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Ha újra rákoppint, ismét a teljes könyv adatai látszanak.</p>
+<p>Felolvasási módban a képernyő tetején az aktuális fejezet neve látható, a Haladás a könyvben csúszka pedig megmutatja, hol tart a könyvben. Ha felfelé vagy lefelé legyint rajta, vagy húzza, százalékonként lépkedhet a könyvben, hangoskönyvnél pedig a felvételben. Androidon a csúszka alatti „Fejezet haladásának megjelenítése” megmutatja, hol tart a fejezetben, és hány szó van még hátra belőle, például „3. fejezet, 42%, 1850 szó van hátra”. Hangoskönyvben az időt mutatja, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Ha újra rákoppint, elrejti.</p>
 <h3 id="az-olvasósáv">Az olvasósáv</h3>
 <p>A képernyő alján lévő sávon balról jobbra a következők találhatók:</p>
 <ul>
@@ -421,17 +423,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>A könyvjelzők és a jegyzetek ugyanazok, mint az asztali verzióban, ezért a dokumentum <code>.paperback</code> fájljával a mobil és az asztali verzió között is átvihetők.</p>
 <h3 id="további-lehetőségek">További lehetőségek</h3>
-<p>A További lehetőségek menüben található minden más. Egyes elemek a két alkalmazásban kissé eltérően működnek.</p>
+<p>A További lehetőségek menüben található minden más, Navigálás és Ez a könyv csoportokba rendezve. Egyes elemek a két alkalmazásban kissé eltérően működnek.</p>
 <ul>
-<li><strong>Váltás felolvasási módra vagy Váltás szöveges módra (csak Androidon):</strong> vált a fent leírt felolvasási és szöveges mód között. Szöveges módban a Felolvasás elem elindítja és szünetelteti a felolvasást anélkül, hogy kilépne a szöveges módból.</li>
+<li><strong>Felolvasás (Androidon, szöveges módban):</strong> elindítja és szünetelteti a felolvasást anélkül, hogy kilépne a szöveges módból.</li>
 <li><strong>Tartalomjegyzék:</strong> a könyv fejezetei, az éppen olvasottnál megnyitva. Válasszon ki egyet, és közvetlenül odaugrik. Az alfejezeteket tartalmazó bejegyzések a képernyőolvasó műveleteivel kibonthatók és összecsukhatók.</li>
 <li><strong>Könyvjelzők:</strong> a dokumentum könyvjelzői és jegyzetei, ahogy fent olvasható.</li>
 <li><strong>Elemek:</strong> a dokumentum címsorainak vagy hivatkozásainak listája. iOS-en a Típus választóval, Androidon a lapokkal válthat a kettő között, majd válasszon ki egy elemet, és odaugrik.</li>
 <li><strong>Keresés:</strong> írja be, mit keres, vagy válasszon egy korábbi keresést a Keresési előzmények közül, és adja meg, hogy megkülönböztesse-e a kis- és nagybetűket, csak teljes szavakra keressen-e, illetve reguláris kifejezést használjon-e. Az Előző keresése és a Következő keresése a találatra ugrik, és bejelenti, hová került, a Keresés pedig nyitva marad, így folytathatja. Felolvasási módban a Keresés navigációs egységként is megjelenik az olvasósávon, így onnan is végiglépkedhet a találatokon. A Beállításokban a Szövegfelolvasás alatt található <strong>Felolvasás leállítása a keresési találatok után</strong> beállítás alapértelmezés szerint be van kapcsolva, és a találatot tartalmazó bekezdés felolvasása után leállítja a felolvasást. Kapcsolja ki, ha a találattól folytatni szeretné a felolvasást; az olvasósáv előző és következő gombja ekkor is a keresési találatok között navigál.</li>
 <li><strong>Ugrás:</strong> ugrás egy sorra, egy oldalra vagy a dokumentum adott százalékára. Hogy melyikre, azt a Mód választóval adhatja meg.</li>
-<li><strong>Legutóbbi dokumentumok</strong> (iOS-en a Könyv megnyitása gomb hosszú megnyomásával)<strong>:</strong> az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.</li>
+<li><strong>Legutóbbi dokumentumok</strong> (iOS-en a Könyv megnyitása gomb hosszú megnyomásával; ha nincs megnyitott dokumentum, az utolsó néhány a főképernyőn is látható)<strong>:</strong> az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.</li>
 <li><strong>Összes bezárása</strong> (iOS-en bármelyik lap hosszú megnyomásával vagy képernyőolvasó-műveletével, ha egynél több dokumentum van megnyitva)<strong>:</strong> az összes megnyitott dokumentum bezárása.</li>
-<li><strong>Szavak száma (csak Androidon):</strong> a dokumentumban lévő szavak száma. iOS-en ez nem külön menüpont, ott a Dokumentuminformáció mutatja a szavak számát is.</li>
 <li><strong>Dokumentuminformáció:</strong> a cím, a szerző, a fájlnév, az, hogy hol tart a dokumentumban, valamint a szavak, a sorok és a karakterek száma. Hangoskönyvnél azt is mutatja, hány fájlból áll, és ha a Paperback meg tudja állapítani, a fájlok teljes és átlagos lejátszási idejét.</li>
 <li><strong>Exportálás:</strong> a dokumentum mentése egyszerű szövegként, HTML-ként vagy Markdownként.</li>
 <li><strong>Elalvási időzítő:</strong> 5, 10, 15, 30, 45 vagy 60 perc, illetve egy saját maga által megadott idő elteltével leállítja a felolvasást. Ha futás közben újra megnyitja, láthatja, mennyi idő van hátra, és le is állíthatja.</li>
@@ -439,7 +440,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Beállítások:</strong>
 <ul>
 <li><strong>Szövegfelolvasás:</strong> a beszédhang, a beszédsebesség és a hangmagasság, a meghallgatásukhoz egy Minta lejátszása gomb, valamint a bekezdések közötti szünet. Androidon a beszédmotor is kiválasztható. iOS-en itt található a kiejtési szótár is: szabályok, amelyek megváltoztatják bizonyos szavak kiejtését, akár minden beszédhangnál, akár csak egyeseknél.</li>
-<li><strong>Olvashatóság:</strong> szövegméret, sorköz, bekezdésköz, igazítás és nagy kontrasztú szöveg. iOS-en világos és sötét megjelenés, talpas betűtípus és az alapértelmezés szerint bekapcsolt, meleg tónusú Papírszerű oldal is választható, az Olvasás nézetben pedig a könyv képei is megjelennek; a VoiceOver itt is felolvassa a leírásukat.</li>
+</ul>
+</li>
+<li><strong>Olvashatóság:</strong> szövegméret, sorköz, bekezdésköz, igazítás, nagy kontrasztú szöveg, talpas betűtípus és az alapértelmezés szerint bekapcsolt, meleg tónusú Papírszerű oldal. iOS-en világos és sötét megjelenés is választható. Mindkét alkalmazás megjeleníti a könyv képeit szöveges módban, ahol a képernyőolvasó továbbra is felolvassa a leírásukat.
+<ul>
 <li><strong>Működés:</strong> a dokumentumok újbóli megnyitása az alkalmazás indításakor, a lejátszás gombon végzett legyintés iránya, valamint az előző és a következő gomb elrejtése. Androidon itt kapcsolható be a beépített fájlböngésző is.</li>
 </ul>
 </li>

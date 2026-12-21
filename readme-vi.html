@@ -154,6 +154,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Bao gồm hộp thoại tìm kiếm mạnh mẽ, với các tính năng như lịch sử và hỗ trợ biểu thức chính quy.</li>
 <li>Có thể chạy hoàn toàn di động, hoặc cài đặt với liên kết tệp được thiết lập tự động.</li>
 <li>Mở hơn hai mươi định dạng, được liệt kê trong phần Các loại tệp được hỗ trợ hiện nay.</li>
+<li>Trình bày sách để đọc thoải mái bằng mắt: hình ảnh nằm đúng vị trí, có khoảng cách quanh các tiêu đề, trang tùy chọn có màu giấy, và trong Cài đặt &gt; Giao diện, các dòng được giới hạn ở khoảng số ký tự bạn chọn, nên trình đọc màn hình cũng đọc từng dòng như vậy.</li>
 <li>Đọc to bất kỳ tài liệu nào bằng giọng nói bạn chọn, nhanh hay chậm tùy ý bạn.</li>
 <li>Phát audiobooks, với tốc độ có thể điều chỉnh và dấu trang nhớ thời gian chính xác.</li>
 <li>Đọc các trang PDF được quét bằng OCR tích hợp trong Windows và macOS, hoặc với Tesseract trên Linux.</li>
@@ -176,7 +177,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>Paperback hỗ trợ các định dạng và phần mở rộng sau:</p>
 <ul>
 <li>Sách nổi BARD từ Thư viện Quốc gia Dịch vụ, được đọc dưới dạng một cuốn sách của tất cả các tập của chúng, được dịch ngược lại bằng mã nổi được đặt tên trong gói của chúng (tệp <code>.zip</code> mà BARD tải xuống, hoặc tệp <code>.bopf</code> của nó sau khi giải nén)</li>
-<li>Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng nổi bạn chọn (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng Braille bạn chọn (<code>.brf</code>, và <code>.brl</code> từ Duxbury và MicroBraille, <code>.pef</code>). Một cuốn sách tiếng Anh được đọc theo mã mà nó đang dùng, EBAE hoặc UEB, ngay cả khi bảng của bạn là mã còn lại, vì tệp không cho biết đó là mã nào. Xem &gt; Mã Braille đặt mã cho một cuốn sách theo cách thủ công.</li>
 <li>Tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này, được dịch ngược thành kana bằng trình dịch Braille tiếng Nhật của <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji không thể khôi phục lại, vì khi chuyển một văn bản sang Braille thì chỉ giữ lại cách đọc của nó. Những dòng mà người chuyển soạn đánh dấu là tiêu đề cũng là tiêu đề trong Paperback, và tạo nên mục lục.</li>
 <li>Lưu trữ sách truyện tranh (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>Tệp trợ giúp CHM (<code>.chm</code>)</li>
@@ -186,6 +187,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Sách điện tử FB2 (<code>.fb2</code>)</li>
 <li>Hướng dẫn GNU Info (<code>.info</code>, được nén gzip hoặc không, và hướng dẫn chia nhỏ được mở từ bất kỳ phần nào của chúng)</li>
 <li>Tài liệu HTML (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
+<li>Sách Kurzweil 1000, với dấu trang của chúng làm mục lục, cùng các liên kết và ghi chú văn bản của chúng (<code>.kes</code>)</li>
 <li>Trang hướng dẫn, cả <code>man</code> và BSD <code>mdoc</code> (<code>.1</code> đến <code>.9</code>, <code>.man</code>, <code>.roff</code>, và các dạng được nén gzip của mỗi)</li>
 <li>Tài liệu Markdown (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Tài liệu Microsoft Word (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -392,14 +394,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="mở-tài-liệu">Mở tài liệu</h3>
 <ul>
 <li>Sử dụng nút Open Book, hoặc mở một tài liệu từ ứng dụng Files hoặc ứng dụng khác và chọn Paperback.</li>
-<li>Trên iOS, khi chưa mở tài liệu nào, Try a Sample Book sẽ mở cuốn <em>Alice’s Adventures in Wonderland</em> có minh họa đi kèm với ứng dụng. Cuốn sách được lưu trong thư mục của Paperback trong ứng dụng Files, nên bạn có thể xóa nó ở đó.</li>
+<li>Khi chưa mở tài liệu nào, Try a Sample Book sẽ mở cuốn <em>Alice’s Adventures in Wonderland</em> có minh họa đi kèm với ứng dụng. Trên iOS, cuốn sách được lưu trong thư mục của Paperback trong ứng dụng Files, nên bạn có thể xóa nó ở đó.</li>
 <li>Trên Android, bạn có thể bật trình duyệt tệp trong ứng dụng trong Settings. Nó cần quyền All Files Access và mở các tệp lớn ngay lập tức thay vì sao chép chúng trước.</li>
-<li>Nhấn giữ nút Open Book để nhập hoặc xuất dữ liệu tài liệu (<code>.paperback</code>), các tệp giống như ứng dụng trên máy tính để bàn sử dụng. Trên iOS, thao tác nhấn giữ và các hành động trình đọc màn hình của nút cũng mở Tài liệu gần đây.</li>
+<li>Nhấn giữ nút Open Book, hoặc sử dụng các hành động trình đọc màn hình của nút, để nhập hoặc xuất dữ liệu tài liệu (<code>.paperback</code>), các tệp giống như ứng dụng trên máy tính để bàn sử dụng. Trên iOS, chúng cũng mở Tài liệu gần đây, còn trên Android, chúng cũng mở một tài liệu từ liên kết web.</li>
 </ul>
 <h3 id="đọc-và-nghe">Đọc và nghe</h3>
-<p>Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Trên iOS, công tắc Nghe và Đọc dưới các tab dùng để chuyển giữa hai chế độ. Trên Android, hãy chuyển đổi giữa hai chế độ từ menu Tùy chọn khác.</p>
+<p>Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Công tắc Nghe và Đọc dưới các tab dùng để chuyển giữa hai chế độ.</p>
 <p>Các sách nói, như DAISY, M4B và sách MP3, sẽ phát bản ghi âm của riêng chúng thay thế.</p>
-<p>Ở chế độ Đọc to, màn hình hiển thị bạn đã đọc được bao xa trong cuốn sách. Trên iOS, đó là một thanh trượt: vuốt lên hoặc xuống trên đó, hoặc kéo nó, để di chuyển qua cuốn sách từng phần trăm một, hoặc qua bản ghi âm trong sách nói, và tên chương bạn đang đọc được nêu ở đầu màn hình. Trên Android, hãy chạm vào đó để xem chương thay thế: tên của chương, bạn đã đọc được bao xa trong đó và còn lại bao nhiêu từ, ví dụ “Chương 3, 42%, 1.850 từ còn lại”. Trong một sách nói, nó hiển thị thời gian, ví dụ “Chương 3, 4:10 trên 12:00, 7:50 còn lại”. Chạm vào nó lần nữa để quay lại toàn bộ cuốn sách.</p>
+<p>Ở chế độ Đọc to, tên chương bạn đang đọc được nêu ở đầu màn hình, và thanh trượt Tiến độ đọc sách cho biết bạn đã đọc được bao xa trong cuốn sách. Vuốt lên hoặc xuống trên đó, hoặc kéo nó, để di chuyển qua cuốn sách từng phần trăm một, hoặc qua bản ghi âm trong sách nói. Trên Android, Show Chapter Progress dưới thanh trượt cho biết bạn đã đọc được bao xa trong chương và còn lại bao nhiêu từ của chương, ví dụ “Chương 3, 42%, 1.850 từ còn lại”. Trong một sách nói, nó hiển thị thời gian, ví dụ “Chương 3, 4:10 trên 12:00, 7:50 còn lại”. Chạm vào nó lần nữa để ẩn nó.</p>
 <h3 id="thanh-đọc">Thanh đọc</h3>
 <p>Thanh ở cuối cùng của màn hình có, từ trái sang phải:</p>
 <ul>
@@ -421,17 +423,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Dấu trang và ghi chú là những cái mà máy tính để bàn sử dụng, do đó chúng di chuyển giữa chúng trong tệp <code>.paperback</code> của tài liệu.</p>
 <h3 id="các-tùy-chọn-khác">Các tùy chọn khác</h3>
-<p>Menu Các tùy chọn khác là nơi chứa mọi thứ khác. Một số mục hoạt động hơi khác nhau trên mỗi ứng dụng.</p>
+<p>Menu Thêm tùy chọn là nơi chứa mọi thứ khác, được nhóm thành Điều hướng và Cuốn sách này. Một số mục hoạt động hơi khác nhau trên mỗi ứng dụng.</p>
 <ul>
-<li><strong>Switch to TTS Mode or Switch to Text Mode (Android):</strong> chuyển đổi giữa chế độ Đọc to và chế độ văn bản, được mô tả ở trên. Ở chế độ văn bản, một mục Đọc to bắt đầu và tạm dừng việc đọc to mà không rời khỏi chế độ văn bản.</li>
+<li><strong>Đọc to (Android, trong Đọc):</strong> bắt đầu và tạm dừng việc đọc to mà không rời khỏi Đọc.</li>
 <li><strong>Mục lục:</strong> các chương của sách, được mở tại chương bạn đang đọc. Chọn một chương để chuyển thẳng đến nó. Các mục có chương con có thể được mở rộng và thu gọn bằng các hành động của trình đọc màn hình.</li>
 <li><strong>Dấu trang:</strong> các dấu trang và ghi chú của bạn trong tài liệu này, được mô tả ở trên.</li>
 <li><strong>Thành phần:</strong> danh sách các tiêu đề hoặc liên kết của tài liệu. Chuyển đổi giữa hai loại bằng bộ chọn Loại trên iOS hoặc các tab trên Android, sau đó chọn một để chuyển đến nó.</li>
 <li><strong>Tìm:</strong> nhập những gì bạn muốn tìm, hoặc chọn một tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có khớp chữ hoa chữ thường, khớp toàn bộ từ hoặc sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó hạ cánh ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện như một đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. <strong>Stop reading after search matches</strong> trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng sau khi đọc đoạn chứa một kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng bằng Tìm.</li>
 <li><strong>Chuyển đến:</strong> nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.</li>
-<li><strong>Tài liệu gần đây</strong> (trên iOS, khi nhấn giữ nút Open Book)<strong>:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Gỡ bỏ loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
+<li><strong>Tài liệu gần đây</strong> (trên iOS, khi nhấn giữ nút Open Book; khi chưa mở tài liệu nào, một vài tài liệu gần nhất cũng có trên màn hình chính)<strong>:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Xóa loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
 <li><strong>Đóng tất cả</strong> (trên iOS, nhấn giữ hoặc dùng hành động trình đọc màn hình trên bất kỳ tab nào, khi có nhiều hơn một tài liệu đang mở)<strong>:</strong> đóng mọi tài liệu đang mở.</li>
-<li><strong>Số từ (Android):</strong> số từ trong tài liệu. Trên iOS, Thông tin tài liệu có mục này.</li>
 <li><strong>Thông tin tài liệu:</strong> tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.</li>
 <li><strong>Xuất:</strong> lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
 <li><strong>Hẹn giờ ngủ:</strong> dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.</li>
@@ -441,7 +442,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Text to speech:</strong> giọng nói, tốc độ nói và cao độ, nút Phát Mẫu để nghe chúng, và khoảng tạm dừng giữa các đoạn. Android cũng cho phép bạn chọn công cụ nói. Trên iOS, đây cũng là nơi từ điển nói: các quy tắc thay đổi cách phát âm các từ, cho mọi giọng hoặc chỉ một số giọng.</li>
 </ul>
 </li>
-<li><strong>Khả năng đọc:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn, căn chỉnh và văn bản độ tương phản cao. iOS cũng có giao diện sáng và tối, phông chữ có chân, và Trang giấy màu ấm được bật theo mặc định, đồng thời vẽ các hình ảnh của sách trong Đọc, nơi VoiceOver vẫn đọc phần mô tả của chúng.
+<li><strong>Khả năng đọc:</strong> kích thước văn bản, khoảng cách dòng, khoảng cách đoạn văn, căn chỉnh, văn bản độ tương phản cao, phông chữ có chân, và Trang giấy màu ấm được bật theo mặc định. iOS cũng có giao diện sáng và tối. Cả hai ứng dụng đều vẽ các hình ảnh của sách trong Đọc, nơi trình đọc màn hình của bạn vẫn đọc phần mô tả của chúng.
 <ul>
 <li><strong>Hành vi:</strong> có hay không mở lại tài liệu của bạn khi ứng dụng khởi động, cách vuốt trên nút phát di chuyển theo hướng nào, và có hay không ẩn các nút trước và tiếp theo. Android cũng có trình duyệt tệp trong ứng dụng ở đây.</li>
 </ul>
