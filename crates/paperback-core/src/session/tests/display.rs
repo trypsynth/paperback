@@ -4,9 +4,11 @@ use super::*;
 use crate::{
 	display::DisplaySettings,
 	document::{DocLen, DocPos},
+	math::MathForm,
 };
 
-const HIDE: DisplaySettings = DisplaySettings { hide_images: true };
+const HIDE: DisplaySettings =
+	DisplaySettings { hide_images: true, math_form: MathForm::AsciiMath, math_language: String::new() };
 const PICTURE: &str = "[Image: a cat]";
 
 /// Three pages, the second with a picture on a line of its own between two of text.

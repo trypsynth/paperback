@@ -1,9 +1,11 @@
+use std::ops::Range;
+
 use super::{
 	DocumentSession, ReadingAheadFfi, ReadingStepFfi, SearchOptionsFfi, SegmentDirectionFfi, SegmentTypeFfi,
 	StepUnitFfi,
 };
 use crate::{
-	document::{DocLen, DocPos, TocItem},
+	document::{DocLen, DocPos, MarkerType, TocItem},
 	speech::SpeechParagraph,
 };
 
@@ -86,11 +88,27 @@ impl DocumentSession {
 		let buffer = &self.handle.document().buffer;
 		let raw = buffer.slice(buffer.byte_at(segment.start_pos)..buffer.byte_at(segment.end_pos));
 		let leading = &raw[..raw.len() - raw.trim_start().len()];
-		Some(SpeechParagraph {
-			start: segment.start_pos,
-			text_start: segment.start_pos + DocLen::of(leading),
-			text: segment.text,
-		})
+		let text_start = segment.start_pos + DocLen::of(leading);
+		let (from, to) = (buffer.byte_at(text_start).get(), buffer.byte_at(text_start).get() + segment.text.len());
+		let mut formulas: Vec<(Range<usize>, String)> = buffer
+			.markers
+			.iter()
+			.filter(|marker| {
+				marker.mtype == MarkerType::Formula
+					&& marker.length > DocLen::ZERO
+					&& marker.position >= text_start
+					&& marker.position < segment.end_pos
+			})
+			.map(|marker| {
+				let end = buffer.byte_at(marker.position + marker.length).get();
+				(buffer.byte_at(marker.position).get()..end, marker.reference.clone())
+			})
+			.filter(|(range, _)| range.end <= to)
+			.map(|(range, mathml)| (range.start - from..range.end - from, mathml))
+			.collect();
+		formulas.sort_by_key(|(range, _)| range.start);
+		formulas.dedup_by(|(next, _), (kept, _)| next.start < kept.end);
+		Some(SpeechParagraph { start: segment.start_pos, text_start, text: segment.text, formulas })
 	}
 
 	/// Lands on the match itself rather than its paragraph's start, so the next search starts past it.

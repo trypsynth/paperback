@@ -38,6 +38,9 @@ impl ConfigManager {
 	}
 
 	pub fn toggle_bookmark(&mut self, path: &str, start: DocPos, end: DocPos, note: &str) {
+		// One made inside a formula shown another way is kept at the formula's start, so that is where to look for it.
+		let kept_at = |position| self.to_shown(path, self.to_parsed(path, position));
+		let (start, end) = (kept_at(start), kept_at(end));
 		if self.get_bookmarks(path).iter().any(|bm| bm.audio_ms.is_none() && bm.start == start && bm.end == end) {
 			self.remove_bookmark(path, start, end);
 		} else {
@@ -152,6 +155,11 @@ pub(super) fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
 #[cfg(test)]
 mod tests {
 	use super::*;
+	use crate::{
+		display::{self, DisplaySettings},
+		document::{Document, DocumentBuffer, Marker, MarkerType},
+		math::MathForm,
+	};
 
 	fn config() -> ConfigManager {
 		let mut config = ConfigManager::new();
@@ -161,15 +169,11 @@ mod tests {
 
 	/// "One.\n[Image: a cat]\nTwo.\n" shown with its picture hidden as "One.\nTwo.\n".
 	fn hidden_picture() -> DisplayMap {
-		use crate::{
-			display::{self, DisplaySettings},
-			document::{Document, DocumentBuffer, Marker, MarkerType},
-		};
 		let mut buffer = DocumentBuffer::with_content("One.\n[Image: a cat]\nTwo.\n".to_string());
 		buffer.add_marker(Marker::new(MarkerType::Image, 5.into()).with_length(14.into()));
 		let mut doc = Document::new();
 		doc.set_buffer(buffer);
-		display::build(&doc, DisplaySettings { hide_images: true }).unwrap().1
+		display::build(&doc, &DisplaySettings { hide_images: true, ..DisplaySettings::default() }).unwrap().1
 	}
 
 	/// Amir's case on #1357: turning pictures off and on again must leave every bookmark on the words it was made on.
@@ -194,6 +198,22 @@ mod tests {
 		let shown = config.get_bookmarks("book")[0].clone();
 		assert_eq!(shown.start, DocPos::from(5));
 		config.remove_bookmark("book", shown.start, shown.end);
+		assert!(config.get_bookmarks("book").is_empty());
+	}
+
+	#[test]
+	fn a_bookmark_made_inside_a_formula_in_words_is_removed_from_the_same_place() {
+		let mut buffer = DocumentBuffer::with_content("If x^2 is y.".to_string());
+		let mathml = "<math><msup><mi>x</mi><mn>2</mn></msup></math>".to_string();
+		buffer.add_marker(Marker::new(MarkerType::Formula, 3.into()).with_reference(mathml).with_length(3.into()));
+		let mut doc = Document::new();
+		doc.set_buffer(buffer);
+		let settings = DisplaySettings { math_form: MathForm::Words, ..DisplaySettings::default() };
+		let mut config = config();
+		config.set_display_map("book", &display::build(&doc, &settings).unwrap().1);
+		config.toggle_bookmark("book", 9.into(), 9.into(), "");
+		assert_eq!(config.get_bookmarks("book")[0].start, DocPos::from(3));
+		config.toggle_bookmark("book", 9.into(), 9.into(), "");
 		assert!(config.get_bookmarks("book").is_empty());
 	}
 

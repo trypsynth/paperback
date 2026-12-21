@@ -244,7 +244,7 @@ final class AppViewModel {
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			display: DisplaySettings(hideImages: hideImages))
+			display: DisplaySettings(hideImages: hideImages, mathForm: .asciiMath, mathLanguage: ""))
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.

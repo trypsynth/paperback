@@ -4,7 +4,7 @@ use rstest::{fixture, rstest};
 use scraper::{Html, Selector};
 
 use super::*;
-use crate::{document::DocLen, util::test_support::TempDir};
+use crate::{display::DisplaySettings, document::DocLen, math::MathForm, util::test_support::TempDir};
 
 const MATHML: &str = "<math><mi>x</mi><mo>=</mo><mn>1</mn></math>";
 
@@ -133,4 +133,20 @@ fn text_segment_navigates_formulas() {
 	assert_eq!(segment.start_pos, 7);
 	assert_eq!(segment.end_pos, 12);
 	assert_eq!(segment.text, "x = 1");
+}
+
+#[rstest]
+fn a_place_survives_math_being_shown_another_way(mut markdown: MarkdownSession) {
+	let after = |session: &DocumentSession| DocLen::of(session.content().split("After").next().unwrap()).as_pos();
+	let parsed = after(&markdown.session);
+	let words =
+		DisplaySettings { math_form: MathForm::Words, math_language: "en".to_string(), ..DisplaySettings::default() };
+	markdown.session.set_display_settings(words);
+	assert!(markdown.session.content().starts_with("Before x squared."), "{}", markdown.session.content());
+	assert_eq!(markdown.session.to_shown(parsed), after(&markdown.session));
+	assert_eq!(markdown.session.navigate_formula(0.into(), false, true).marker_text, "x squared");
+	let view = markdown.session.get_formula_at_position(10.into()).expect("the formula view");
+	assert!(view.contains("<msup>"), "{view}");
+	markdown.session.set_display_settings(DisplaySettings::default());
+	assert_eq!(after(&markdown.session), parsed);
 }

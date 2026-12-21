@@ -6,6 +6,7 @@ pub mod document;
 pub mod export;
 pub mod fetch;
 pub mod ffi_config;
+pub mod math;
 pub mod ocr;
 pub mod panics;
 pub mod parser;

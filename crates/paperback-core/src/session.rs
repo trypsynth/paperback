@@ -465,7 +465,7 @@ impl DocumentSession {
 	}
 
 	fn show(&mut self, parsed: Document) {
-		if let Some((shown, map)) = display::build(&parsed, self.display.settings) {
+		if let Some((shown, map)) = display::build(&parsed, &self.display.settings) {
 			self.handle = DocumentHandle::new(shown);
 			self.display.parsed = Some(parsed);
 			self.display.map = map;
@@ -476,8 +476,8 @@ impl DocumentSession {
 	}
 
 	#[must_use]
-	pub const fn display_settings(&self) -> DisplaySettings {
-		self.display.settings
+	pub const fn display_settings(&self) -> &DisplaySettings {
+		&self.display.settings
 	}
 
 	/// What saved positions convert through; [`crate::config::ConfigManager::set_display_map`] takes it.
@@ -678,6 +678,10 @@ mod tests;
 impl DocumentSession {
 	/// A session over plain `text`, for tests outside this module.
 	pub(crate) fn from_text(text: &str) -> Self {
-		tests::session_from_buffer(document::DocumentBuffer::with_content(text.to_string()))
+		Self::from_buffer(document::DocumentBuffer::with_content(text.to_string()))
+	}
+
+	pub(crate) fn from_buffer(buffer: document::DocumentBuffer) -> Self {
+		tests::session_from_buffer(buffer)
 	}
 }
