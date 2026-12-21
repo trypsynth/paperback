@@ -7,6 +7,7 @@ use crate::{
 	config::{Bookmark, ConfigManager, DocumentSpeech, NavigationUnit},
 	display::DisplayMap,
 	document::{DocPos, PageLayout},
+	panics,
 	parser::ParserRegistry,
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
 	session::DocumentSession,
@@ -25,6 +26,8 @@ pub struct ConfigManagerFfi {
 impl ConfigManagerFfi {
 	#[must_use]
 	pub fn new() -> Self {
+		// The first thing both phone apps make.
+		panics::end_process_unless_caught();
 		Self { inner: Mutex::new(ConfigManager::new()), sessions: Mutex::default() }
 	}
 

@@ -406,3 +406,11 @@ fn reusing_a_converter_clears_formula_markers(#[values(Source::Html, Source::Xml
 		}
 	}
 }
+
+#[test]
+fn an_expression_mathcat_panics_on_reads_as_its_text() {
+	// A bold theta symbol, which MathCAT 0.7.8 borrows its own rules twice over.
+	let mathml = "<math><mi>\u{1d6b9}</mi></math>";
+	assert_eq!(super::formula_text(mathml, None, || "\u{1d6b9}".to_string()).as_deref(), Some("\u{1d6b9}"));
+	assert_eq!(super::formula_text("<math><mi>x</mi></math>", None, String::new).as_deref(), Some("x"));
+}

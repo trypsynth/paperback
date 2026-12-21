@@ -1,8 +1,9 @@
 //! `MathCAT`'s state is per thread, so it is initialized lazily, including on EPUB's rayon workers.
 use std::{
-	cell::OnceCell,
+	cell::{Cell, OnceCell},
 	collections::HashMap,
-	sync::{LazyLock, Mutex},
+	panic,
+	sync::{LazyLock, Mutex, Once},
 };
 
 use roxmltree::Node;
@@ -38,17 +39,45 @@ static CACHE: LazyLock<Mutex<FormulaCache>> = LazyLock::new(|| Mutex::new(Formul
 
 thread_local! {
 	static MATHCAT_INIT: OnceCell<bool> = const { OnceCell::new() };
+	static IN_MATHCAT: Cell<bool> = const { Cell::new(false) };
+}
+
+/// `MathCAT` catches its own panics, but replaces the app's panic hook with one that says nothing, so every later crash went unrecorded. This puts the app's back, which hears of any panic that isn't `MathCAT`'s.
+fn keep_panic_hook() {
+	static KEEP: Once = Once::new();
+	KEEP.call_once(|| {
+		let ours = panic::take_hook();
+		libmathcat::init_panic_handler();
+		drop(panic::take_hook());
+		panic::set_hook(Box::new(move |info| {
+			if IN_MATHCAT.try_with(Cell::get).unwrap_or(false) {
+				tracing::debug!(%info, "MathCAT panicked on an expression");
+			} else {
+				ours(info);
+			}
+		}));
+	});
+}
+
+fn in_mathcat<T>(work: impl FnOnce() -> T) -> T {
+	keep_panic_hook();
+	IN_MATHCAT.set(true);
+	let result = work();
+	IN_MATHCAT.set(false);
+	result
 }
 
 fn init() -> bool {
 	// TODO: make the output code configurable when math preferences are implemented.
 	// The rules live in the binary's embedded zip vfs, not on disk, but MathCAT still requires a rules dir.
-	let result = libmathcat::set_rules_dir("Rules")
-		// Otherwise MathCAT re-reads its preference files on every get_braille call, resetting BrailleCode to Nemeth and discarding the ASCIIMath set below.
-		.and_then(|()| libmathcat::set_preference("CheckRuleFiles", "None"))
-		.and_then(|()| libmathcat::set_preference("Language", "en"))
-		// ASCIIMath is a text notation, despite being exposed through MathCAT's braille API.
-		.and_then(|()| libmathcat::set_preference("BrailleCode", "ASCIIMath"));
+	let result = in_mathcat(|| {
+		libmathcat::set_rules_dir("Rules")
+			// Otherwise MathCAT re-reads its preference files on every get_braille call, resetting BrailleCode to Nemeth and discarding the ASCIIMath set below.
+			.and_then(|()| libmathcat::set_preference("CheckRuleFiles", "None"))
+			.and_then(|()| libmathcat::set_preference("Language", "en"))
+			// ASCIIMath is a text notation, despite being exposed through MathCAT's braille API.
+			.and_then(|()| libmathcat::set_preference("BrailleCode", "ASCIIMath"))
+	});
 	if let Err(error) = result {
 		tracing::warn!(%error, "failed to initialize embedded MathCAT rules");
 		return false;
@@ -100,7 +129,7 @@ fn asciimath(mathml: &str) -> Option<String> {
 		return hit.clone();
 	}
 	// Convert outside the lock so independent EPUB sections remain parallel.
-	let result = libmathcat::set_mathml(mathml).and_then(|_| libmathcat::get_braille(""));
+	let result = in_mathcat(|| libmathcat::set_mathml(mathml).and_then(|_| libmathcat::get_braille("")));
 	let rendered = match result {
 		Ok(text) => normalized_text(&text),
 		Err(error) => {

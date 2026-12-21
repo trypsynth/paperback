@@ -7,6 +7,7 @@ pub mod export;
 pub mod fetch;
 pub mod ffi_config;
 pub mod ocr;
+pub mod panics;
 pub mod parser;
 mod pdf_engine;
 pub mod reader_core;
