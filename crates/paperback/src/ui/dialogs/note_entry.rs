@@ -18,8 +18,8 @@ pub fn show_note_entry_dialog(
 		.with_style(TextCtrlStyle::MultiLine)
 		.with_size(dialog.from_dip(Size::new(400, 200)))
 		.build();
-	// TRANSLATORS: OK button that confirms the entered bookmark/note text
-	let (ok_button, cancel_button) = build_ok_cancel_buttons(&dialog, &t("OK"));
+	// TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+	let (ok_button, cancel_button) = build_ok_cancel_buttons(&dialog, &t("Save"));
 	let dialog_for_key = dialog;
 	note_ctrl.bind_internal(EventType::KEY_DOWN, move |event| {
 		if let Some(key) = event.get_key_code()
