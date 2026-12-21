@@ -479,6 +479,12 @@ impl DocumentSession {
 		&self.display.map
 	}
 
+	/// The file's own notes, in the text as parsed; [`crate::config::ConfigManager::seed_document_notes`] takes them.
+	#[must_use]
+	pub fn document_notes(&self) -> &[(DocPos, String)] {
+		&self.handle.document().notes
+	}
+
 	#[must_use]
 	pub const fn handle(&self) -> &DocumentHandle {
 		&self.handle

@@ -12,12 +12,13 @@ use anyhow::{Context, Result};
 use cfb::CompoundFile;
 
 use crate::{
-	document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, TocItem},
+	document::{
+		DocLen, DocPos, Document, DocumentBuffer, Edit, Marker, MarkerType, ParserContext, ReplaceOutcome, TocItem,
+	},
 	parser::{
 		Parser, add_toc_heading_markers, align_toc_to_title_lines, rtf::rtf_to_buffer,
 		util::path::extract_title_from_path,
 	},
-	t,
 };
 
 pub struct KesParser;
@@ -310,28 +311,42 @@ fn link_len(page: &str, at: usize, text: &str) -> usize {
 	}
 }
 
-/// Notes go after the text, as other formats' notes and comments do, each a link back to the word it was made on.
-fn write_notes(buffer: &mut DocumentBuffer, id_positions: &mut HashMap<String, DocPos>, notes: Vec<(DocPos, String)>) {
-	if notes.is_empty() {
-		return;
+/// Kurzweil 1000 follows each paragraph with an empty one, which reads as a blank line between every two that the arrow keys stop on (#1523). Each blank line goes, along with its line break; the outcome says where a place in the page as read went.
+fn drop_blank_lines(page: &mut DocumentBuffer) -> ReplaceOutcome {
+	let mut edits: Vec<Edit> = Vec::new();
+	let mut line_start = 0;
+	let mut blank = true;
+	for (index, c) in page.content.chars().enumerate() {
+		if c != '\n' {
+			blank &= c.is_whitespace();
+			continue;
+		}
+		// The page's text is trimmed, so its first line is never blank, and every blank one comes after a line break that stays.
+		if blank && line_start > 0 {
+			let (start, end) = (DocPos::from_raw(line_start), DocPos::from_raw(index + 1));
+			match edits.last_mut() {
+				Some(last) if last.end == start => last.end = end,
+				_ => edits.push(Edit { start, end, text: String::new() }),
+			}
+		}
+		line_start = index + 1;
+		blank = true;
 	}
-	if !buffer.is_empty() {
-		buffer.append("\n");
-	}
-	// TRANSLATORS: Heading over the footnotes and endnotes of a document, written after its text
-	let heading = t("Notes");
-	let heading_offset = buffer.end();
-	buffer.append(&heading);
-	buffer.append("\n");
-	buffer.add_marker(Marker::new(MarkerType::Heading1, heading_offset).with_text(heading).with_level(1));
-	for (index, (position, text)) in notes.into_iter().enumerate() {
-		let key = format!("note-{}", index + 1);
-		id_positions.insert(key.clone(), position);
-		let offset = buffer.end();
-		buffer.append(&text);
-		buffer.append("\n");
-		buffer.add_marker(Marker::new(MarkerType::Link, offset).with_text(text).with_reference(format!("#{key}")));
-	}
+	// Formatting can start on a blank line after another, as bold does on the heading after "Answers" ends its own; moved to the words after, rather than dropped with the lines.
+	page.markers.retain_mut(|marker| {
+		let at = edits.partition_point(|edit| edit.end <= marker.position);
+		let Some(edit) = edits.get(at).filter(|edit| edit.start < marker.position) else { return true };
+		let skipped = edit.end - marker.position;
+		if marker.length > DocLen::ZERO {
+			if marker.length <= skipped {
+				return false;
+			}
+			marker.length = marker.length - skipped;
+		}
+		marker.position = edit.end;
+		true
+	});
+	page.replace_ranges(edits)
 }
 
 /// Each bookmark goes under the nearest one before it of a lower level, so a level that skips one still lands somewhere.
@@ -437,6 +452,30 @@ fn page_text<F: Read + Seek>(compound: &mut CompoundFile<F>, page: &str) -> (Doc
 		.unwrap_or_default()
 }
 
+/// A page as Kurzweil 1000 has it, where its bookmarks, notes and links are found, and where that text went in the book.
+struct PageText {
+	/// Where the page starts in the book.
+	start: DocPos,
+	/// With its blank lines, which the book's text drops.
+	text: String,
+	/// The whitespace trimmed off its start.
+	lead: String,
+	/// Where each place in `text` went once its blank lines were dropped.
+	squeezed: ReplaceOutcome,
+}
+
+impl PageText {
+	/// Characters into `text` for a position Kurzweil 1000 gives.
+	fn offset(&self, position: i64) -> usize {
+		page_offset(&self.text, &self.lead, usize::try_from(position).unwrap_or(0))
+	}
+
+	/// Where characters into `text` are in the book.
+	fn position(&self, offset: usize) -> DocPos {
+		self.start + self.squeezed.shift(DocPos::from_raw(offset)).from_start()
+	}
+}
+
 /// Enough of a bookmark's name to find it by; the rest of a long one is likelier to differ from the page through a recognition error.
 const SNAP_CHARS: usize = 24;
 
@@ -484,8 +523,8 @@ impl Parser for KesParser {
 		);
 		let pages = page_order(&values, &storages);
 		let mut buffer = DocumentBuffer::new();
-		// Each page's start, text and trimmed lead, by page id, which is what a bookmark names its page by.
-		let mut page_texts: HashMap<u64, (DocPos, String, String)> = HashMap::with_capacity(pages.len());
+		// By page id, which is what a bookmark names its page by.
+		let mut page_texts: HashMap<u64, PageText> = HashMap::with_capacity(pages.len());
 		for (index, (id, name)) in pages.iter().enumerate() {
 			// Every page after the first gets its own line, even after a page of only a picture, so each page marker has a place of its own.
 			if index > 0 {
@@ -493,7 +532,10 @@ impl Parser for KesParser {
 			}
 			let start = buffer.end();
 			buffer.add_marker(Marker::new(MarkerType::PageBreak, start).with_text(format!("Page {}", index + 1)));
-			let (page, lead) = page_text(&mut compound, name);
+			let (mut page, lead) = page_text(&mut compound, name);
+			// Kurzweil 1000 counts its places in the page as it has it, blank lines and all, so they are found in that and moved along after.
+			let as_kept = page.content.clone();
+			let squeezed = drop_blank_lines(&mut page);
 			buffer.append(&page.content);
 			let page_end = page.end();
 			// A marker the RTF reader left in the whitespace it trimmed off the end would land on the next page.
@@ -512,19 +554,19 @@ impl Parser for KesParser {
 						.with_level(marker.level),
 				);
 			}
-			page_texts.insert(*id, (start, page.content, lead));
+			page_texts.insert(*id, PageText { start, text: as_kept, lead, squeezed });
 		}
 		let page_text = |id: i64| u64::try_from(id).ok().and_then(|id| page_texts.get(&id));
 		let mut bookmarks: Vec<(Bookmark, DocPos)> = bookmarks(&values)
 			.into_iter()
 			.filter_map(|bookmark| {
 				// A bookmark on a page since deleted has nowhere to go.
-				let Some((start, text, lead)) = page_text(bookmark.page) else {
+				let Some(page) = page_text(bookmark.page) else {
 					tracing::debug!(name = bookmark.name, page = bookmark.page, "kes bookmark is on a missing page");
 					return None;
 				};
-				let offset = page_offset(text, lead, usize::try_from(bookmark.position).unwrap_or(0));
-				let position = *start + DocLen::from_raw(locate(text, &bookmark.name, offset));
+				let offset = page.offset(bookmark.position);
+				let position = page.position(locate(&page.text, &bookmark.name, offset));
 				Some((bookmark, position))
 			})
 			.collect();
@@ -535,12 +577,12 @@ impl Parser for KesParser {
 		align_toc_to_title_lines(&buffer, &mut toc);
 		add_toc_heading_markers(&mut buffer, &toc);
 		let at_word = |page: i64, offset: i64| {
-			let (start, text, lead) = page_text(page)?;
-			let offset = page_offset(text, lead, usize::try_from(offset).unwrap_or(0));
-			Some(*start + DocLen::from_raw(word_start(text, offset)))
+			let page = page_text(page)?;
+			Some(page.position(word_start(&page.text, page.offset(offset))))
 		};
 		let start_position =
 			reading_position(&values).and_then(|(page, offset)| at_word(page, offset)).filter(|&at| at > DocPos::ZERO);
+		// Paperback's own notes, which N moves between, take these the first time the book is opened.
 		let mut notes: Vec<(DocPos, String)> = text_notes(&values)
 			.into_iter()
 			.filter_map(|note| Some((at_word(note.page, note.position)?, note.text)))
@@ -548,14 +590,9 @@ impl Parser for KesParser {
 		notes.sort_by_key(|(position, _)| *position);
 		let mut id_positions = HashMap::new();
 		let (links, destinations) = links(&values);
-		let at_place = |(page, offset): Place| {
-			let (start, text, lead) = page_text(page)?;
-			let offset = page_offset(text, lead, usize::try_from(offset).unwrap_or(0));
-			Some((*start + DocLen::from_raw(offset), text, offset))
-		};
-		for (name, place) in destinations {
-			if let Some((position, _, _)) = at_place(place) {
-				id_positions.insert(format!("link-{name}"), position);
+		for (name, (page, offset)) in destinations {
+			if let Some(page) = page_text(page) {
+				id_positions.insert(format!("link-{name}"), page.position(page.offset(offset)));
 			}
 		}
 		for link in links {
@@ -569,23 +606,25 @@ impl Parser for KesParser {
 				}
 				LinkTarget::Outside(address) => address,
 			};
-			let Some((position, text, offset)) = at_place(link.place) else { continue };
-			let length = link_len(text, offset, &link.text);
+			let Some(page) = page_text(link.place.0) else { continue };
+			let offset = page.offset(link.place.1);
+			let length = link_len(&page.text, offset, &link.text);
 			if length == 0 {
 				continue;
 			}
-			let covered: String = text.chars().skip(offset).take(length).collect();
+			let covered: String = page.text.chars().skip(offset).take(length).collect();
+			let position = page.position(offset);
 			buffer.add_marker(
 				Marker::new(MarkerType::Link, position)
 					.with_text(covered)
 					.with_reference(reference)
-					.with_length(DocLen::from_raw(length)),
+					.with_length(page.position(offset + length) - position),
 			);
 		}
-		write_notes(&mut buffer, &mut id_positions, notes);
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.toc_items = toc;
 		document.start_position = start_position;
+		document.notes = notes;
 		document.id_positions = id_positions;
 		document.set_buffer(buffer);
 		tracing::debug!(path = %context.file_path, pages = pages.len(), "parsed kes document successfully");

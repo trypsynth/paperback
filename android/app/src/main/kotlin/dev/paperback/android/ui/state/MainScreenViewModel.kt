@@ -452,6 +452,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
+			config.seedDocumentNotes(uriString, session)
 			val savedPosition = config.getDocumentPosition(uriString)
 			if (providedPassword != null) {
 				config.setDocumentPassword(uriString, providedPassword)

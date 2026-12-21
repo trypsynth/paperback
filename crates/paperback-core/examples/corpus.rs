@@ -358,6 +358,14 @@ fn read(path: &Path) -> anyhow::Result<Document> {
 fn dump(document: &Document) -> String {
 	let mut out = format!("title: {}\nauthor: {}\ntoc:\n", document.title, document.author);
 	dump_toc(&document.toc_items, 1, &mut out);
+	if !document.notes.is_empty() {
+		out.push_str("notes:\n");
+		for (position, note) in &document.notes {
+			let rest = document.buffer.text(*position..document.buffer.end());
+			let word = rest.split_whitespace().next().unwrap_or_default();
+			let _ = writeln!(out, "  @{} on {word:?}: {note}", position.get());
+		}
+	}
 	out.push_str("text:\n");
 	out.push_str(&annotated_text(document));
 	if !out.ends_with('\n') {
