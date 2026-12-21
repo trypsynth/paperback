@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 13:15-0700\n"
+"POT-Creation-Date: 2026-12-21 13:34-0700\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2009,6 +2009,12 @@ msgstr ""
 msgid "Re&move"
 msgstr ""
 
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr ""
+
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 msgid "removed"
 msgstr ""
@@ -2117,12 +2123,6 @@ msgstr ""
 
 #. TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
 msgid "Advanced"
-msgstr ""
-
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
 msgstr ""
 
 #. TRANSLATORS: Title of the dialog that sets up a scan

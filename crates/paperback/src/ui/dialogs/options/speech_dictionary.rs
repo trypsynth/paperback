@@ -35,8 +35,8 @@ pub(super) fn show_speech_dictionary(
 	buttons.add(&edit, 0, SizerFlag::Right, padding);
 	buttons.add(&remove, 0, SizerFlag::empty(), 0);
 	form.sizer().add_sizer(&buttons, 0, SizerFlag::Left | SizerFlag::Right | SizerFlag::Top, padding);
-	// TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("Save"));
+	// Not "Save", since the rules are only stored once Settings is confirmed too.
+	let (ok, cancel) = build_ok_cancel_buttons(&dialog, &t("OK"));
 	add_ok_cancel_footer(form.sizer(), ok, cancel);
 	let current = move || list.get_selection().map(|index| index as usize);
 	let show = {
