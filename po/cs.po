@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-20 07:59-0700\n"
 "PO-Revision-Date: 2026-10-02 23:55+0200\n"
 "Last-Translator: 4Sense Gaming <lukas@4sensegaming.cz>\n"
 "Language-Team: Lukáš Hosnedl <lukas@4sensegaming.cz>\n"
@@ -138,7 +138,10 @@ msgid ""
 "%s\n"
 "\n"
 "Would you like to save the report to a file, so you can send it another way?"
-msgstr "%s\n\nChcete hlášení uložit do souboru, abyste je mohli odeslat jinak?"
+msgstr ""
+"%s\n"
+"\n"
+"Chcete hlášení uložit do souboru, abyste je mohli odeslat jinak?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 #, fuzzy
@@ -1656,6 +1659,16 @@ msgstr "Trace"
 msgid "&Word wrap"
 msgstr "Zalamovat &řádky"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "&Omezit délku řádku"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Znaků na řádek:"
+
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
 msgstr "Font"
@@ -1679,6 +1692,11 @@ msgstr "Vybrat barvu &pozadí..."
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
 msgstr "Obnovit na výchozí barvu &pozadí"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "Použít &barvu papíru"
 
 msgid "&Line spacing:"
 msgstr "&Velikost řádkování:"
@@ -1864,6 +1882,16 @@ msgstr "&Brailleovo písmo knih BRF a PEF:"
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Ponechat braillovské knihy v braillu pro čtení na braillském řádku"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Skrýt &obrázky a ilustrace"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Pozadí: papír"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -2650,9 +2678,19 @@ msgstr "Importovat data dokumentu"
 msgid "Password is required."
 msgstr "Je vyžadováno heslo."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Otevírání dokumentu"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Otevírá se {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Heslo:"
+msgid "Password:"
+msgstr "Heslo:"
 
 msgid "Document Password"
 msgstr "Heslo dokumentu"
@@ -3446,6 +3484,36 @@ msgstr "Podle sloupců, &každý řádek zvlášť"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Najít sloupce každé stránky a ponechat každý řádek zvlášť"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Stejně jako ostatní knihy"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Číst tuto knihu s braillským kódem nastaveným v Nastavení, nebo s anglickým kódem, ve kterém je napsána"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Číst tuto knihu jako anglický braille, americké vydání"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Číst tuto knihu jako sjednocený anglický braille"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3454,6 +3522,15 @@ msgstr "&Rozložení stránek"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Jak se čtou stránky tohoto dokumentu"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "&Braillský kód"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Braillský kód, ve kterém se tato kniha čte"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -5271,16 +5348,6 @@ msgstr "Data dokumentu"
 msgid "More options"
 msgstr "Další možnosti"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to TTS Mode"
-msgstr "Přepnout do režimu TTS"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to Text Mode"
-msgstr "Přepnout do režimu textu"
-
 #: kt swift
 msgid "Recent Documents"
 msgstr "Nedávné dokumenty"
@@ -5670,7 +5737,7 @@ msgid "Next {}"
 msgstr "Následující {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 msgid "Press play to start listening."
 msgstr "Stiskněte přehrát a začněte poslouchat."
 
@@ -5727,11 +5794,6 @@ msgstr "Hledaný výraz"
 #: swift kt
 msgid "Search History"
 msgstr "Historie vyhledávání"
-
-#. TRANSLATORS: Label for the password input field
-#: kt
-msgid "Password:"
-msgstr "Heslo:"
 
 #: kt
 msgid "All Files Access Required"
@@ -5859,11 +5921,6 @@ msgstr "Nepodařilo se exportovat dokument"
 #: kt
 msgid "No document open. Please open a book."
 msgstr "Není otevřen žádný dokument. Otevřete prosím některou knihu."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-msgid "No Documents"
-msgstr "Žádné dokumenty"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -6130,7 +6187,7 @@ msgstr "Umožňuje používat volitelný vestavěný prohlížeč souborů, tak�
 msgid "File Manager"
 msgstr "Správce souborů"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 msgid "{}% through"
 msgstr "{}% přečteno"
@@ -6214,7 +6271,7 @@ msgid "No matches."
 msgstr "Žádné shody."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 msgid "System"
 msgstr "Podle systému"
 
@@ -6694,19 +6751,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Pomocí Přidat pravidlo změníte, jak se slovo nebo vzor čte nahlas."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Navigate"
 msgstr "Navigace"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 #, fuzzy
 msgid "This Book"
 msgstr "Tato kniha"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read or listen to any book"
 msgstr "Čtěte nebo poslouchejte jakoukoli knihu"
@@ -6718,19 +6775,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "Otevřete EPUB, PDF, Word a mnoho dalších formátů ze složky Soubory, iCloud Drive nebo z jakékoli aplikace, která je sdílí."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Open a Book"
 msgstr "Otevřít knihu"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Try a Sample Book"
 msgstr "Vyzkoušet ukázkovou knihu"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Otevře Alenku v říši divů s ilustracemi."
@@ -6742,34 +6799,64 @@ msgid "Reading mode"
 msgstr "Režim čtení"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Listen"
 msgstr "Poslech"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read"
 msgstr "Čtení"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Serif"
 msgstr "Patkové"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Paper Page"
 msgstr "Papírová stránka"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Book progress"
 msgstr "Průběh knihy"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Otevírejte EPUB, PDF, Word a mnoho dalších formátů z telefonu, Disku Google nebo z jakékoli aplikace, která je sdílí."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Kapitola: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Skrýt obrázky a ilustrace"
+
+#~ msgid "&Password:"
+#~ msgstr "&Heslo:"
+
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Přepnout do režimu TTS"
+
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Přepnout do režimu textu"
+
+#~ msgid "No Documents"
+#~ msgstr "Žádné dokumenty"
 
 #~ msgid "ZIP Archives (.zip)"
 #~ msgstr "ZIP archivy (.zip)"

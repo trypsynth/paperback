@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback - verze 1.3
 
@@ -23,6 +23,7 @@ Paperback funguje na Windows 10 a novějších, macOS 15 a novějších a na vě
 * Obsahuje robustní dialog hledání s funkcemi, jako je historie a podpora regulárních výrazů.
 * Může běžet zcela přenosně, nebo si ho můžete nainstalovat s automaticky nastavenými asociacemi souborů.
 * Otevře více než dvacet formátů, které jsou uvedeny v části Aktuálně podporované typy souborů.
+* Rozvrhne knihu tak, aby se pohodlně četla zrakem: obrázky na svých místech, mezery kolem nadpisů, volitelná stránka v barvě papíru a v nabídce Nastavení > Vzhled řádky omezené zhruba na zvolený počet znaků, které pak odečítač obrazovky čte také po řádcích.
 * Přečte libovolný dokument nahlas zvoleným hlasem, tak rychle či pomalu, jak chcete.
 * Přehrává audioknihy s nastavitelnou rychlostí a záložkami, které si pamatují přesný čas.
 * Čte stránky naskenovaných PDF pomocí OCR zabudovaného ve Windows a macOS, nebo pomocí Tesseractu v Linuxu.
@@ -54,7 +55,7 @@ Pokud JAWS mlčí, když stisknete klávesu, která by měla něco oznámit, ote
 Paperback podporuje následující formáty a přípony:
 
 * Braillovské knihy BARD z National Library Service, čtené jako jedna kniha složená ze všech svazků, zpětně převedené podle braillské tabulky uvedené v jejich balíčku (soubor `.zip` stažený z BARD nebo po rozbalení jeho `.bopf`)
-* Soubory Braille Ready Files a knihy ve formátu Portable Embosser Format, zpětně převedené do černotisku podle braillské tabulky, kterou zvolíte (`.brf`, `.pef`)
+* Soubory Braille Ready Files a knihy ve formátu Portable Embosser Format, zpětně převedené do černotisku podle braillské tabulky, kterou zvolíte (`.brf`, a `.brl` z Duxbury a MicroBraille, `.pef`). Anglická kniha se čte v kódu, v němž je zapsána, tedy EBAE nebo UEB, i když je vaše tabulka nastavena na ten druhý, protože soubor neuvádí, o který jde. Pomocí Zobrazit > Braillský kód nastavíte kód pro jednu knihu ručně.
 * Japonské braillské soubory z BES a z editorů, které je zapisují, zpětně převedené do kany pomocí japonského braillského překladače [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kandži se zpět získat nedají, protože braillský přepis textu uchovává jen jeho čtení. Řádky, které přepisovatel označil jako nadpisy, jsou nadpisy i v Paperback a vytvářejí obsah.
 * Archivy komiksů (`.cbz`, `.cbr`)
 * Soubory nápovědy CHM (`.chm`)
@@ -64,6 +65,7 @@ Paperback podporuje následující formáty a přípony:
 * E-knihy FB2 (`.fb2`)
 * Příručky GNU Info (`.info`, komprimované gzipem i nekomprimované; rozdělené příručky otevřete z kterékoli jejich části)
 * Dokumenty HTML (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Knihy Kurzweil 1000, se záložkami jako obsahem, s odkazy a textovými poznámkami (`.kes`)
 * Manuálové stránky, jak `man`, tak BSD `mdoc` (`.1` až `.9`, `.man`, `.roff` a jejich formy komprimované gzipem)
 * Dokumenty Markdown (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Dokumenty Microsoft Word (`.docx`, `.docm`, `.doc`)
@@ -301,17 +303,17 @@ Aplikace pro iOS a Android používají stejný čtecí modul jako desktopová v
 ### Otevírání dokumentů
 
 * Použijte tlačítko Otevřít knihu, nebo otevřete dokument v aplikaci Soubory či v jiné aplikaci a vyberte Paperback.
-* V iOS, když není otevřený žádný dokument, položka Vyzkoušet ukázkovou knihu otevře ilustrovanou knihu *Alice's Adventures in Wonderland*, která je součástí aplikace. Je uložená ve složce Paperbacku v aplikaci Soubory, takže ji tam můžete smazat.
+* Když není otevřený žádný dokument, položka Vyzkoušet ukázkovou knihu otevře ilustrovanou knihu *Alice's Adventures in Wonderland*, která je součástí aplikace. V iOS je uložená ve složce Paperbacku v aplikaci Soubory, takže ji tam můžete smazat.
 * V Androidu můžete místo toho v Nastavení zapnout vestavěný prohlížeč souborů. Vyžaduje oprávnění Přístup ke všem souborům a velké soubory otevírá okamžitě, bez předchozího kopírování.
-* Dlouhým stisknutím tlačítka Otevřít knihu můžete importovat nebo exportovat data dokumentu (`.paperback`), tedy stejné soubory, které používá desktopová aplikace. V iOS dlouhé stisknutí a také akce čtečky obrazovky tohoto tlačítka otevřou i Nedávné dokumenty.
+* Dlouhým stisknutím tlačítka Otevřít knihu nebo pomocí jeho akcí čtečky obrazovky můžete importovat nebo exportovat data dokumentu (`.paperback`), tedy stejné soubory, které používá desktopová aplikace. V iOS se jimi otevřou i Nedávné dokumenty a v Androidu také dokument z webového odkazu.
 
 ### Čtení a poslech
 
-Každá aplikace nabízí dva způsoby, jak číst dokument. V režimu textu čtete text pomocí odečítače obrazovky. V režimu čtení nahlas vám Paperback text předčítá hlasem, který si zvolíte v Nastavení, a pokračuje dál na pozadí i ze zamčené obrazovky. V iOS mezi nimi přepínáte přepínačem Poslech a Čtení pod kartami. V Androidu mezi nimi přepínáte v nabídce Další možnosti.
+Každá aplikace nabízí dva způsoby, jak číst dokument. V režimu textu čtete text pomocí odečítače obrazovky. V režimu čtení nahlas vám Paperback text předčítá hlasem, který si zvolíte v Nastavení, a pokračuje dál na pozadí i ze zamčené obrazovky. Mezi nimi přepínáte přepínačem Poslech a Čtení pod kartami.
 
 Audioknihy, například knihy ve formátu DAISY, M4B a MP3, místo toho přehrávají vlastní nahrávku.
 
-V režimu čtení nahlas obrazovka ukazuje, jak daleko jste v knize. V iOS jde o posuvník: přejetím nahoru nebo dolů po něm, nebo jeho přetažením, se po knize posouváte po jednom procentu, u audioknihy po nahrávce, a kapitola, ve které se nacházíte, je uvedena v horní části obrazovky. V Androidu na něj klepnutím zobrazíte místo toho kapitolu: její název, jak daleko jste v ní a kolik slov z ní zbývá, např. „Kapitola 3, 42 %, zbývá 1 850 slov". U audioknihy zobrazí čas, např. „Kapitola 3, 4:10 z 12:00, zbývá 7:50". Dalším klepnutím se vrátíte k celé knize.
+V režimu čtení nahlas je kapitola, ve které se nacházíte, uvedena v horní části obrazovky a posuvník Průběh knihy ukazuje, jak daleko jste v knize. Přejetím nahoru nebo dolů po něm, nebo jeho přetažením, se po knize posouváte po jednom procentu, u audioknihy po nahrávce. V Androidu položka Zobrazit průběh kapitoly pod posuvníkem ukazuje, jak daleko jste v kapitole a kolik slov z ní zbývá, např. „Kapitola 3, 42 %, zbývá 1 850 slov". U audioknihy zobrazí čas, např. „Kapitola 3, 4:10 z 12:00, zbývá 7:50". Dalším klepnutím ji skryjete.
 
 ### Lišta čtení
 
@@ -339,24 +341,23 @@ Záložky a poznámky jsou stejné jako ty, které používá počítačová ver
 
 ### Další možnosti
 
-V nabídce Další možnosti najdete všechno ostatní. Některé položky fungují v každé aplikaci trochu jinak.
+V nabídce Další možnosti najdete všechno ostatní, rozdělené do částí Navigace a Tato kniha. Některé položky fungují v každé aplikaci trochu jinak.
 
-* **Přepnout do režimu TTS nebo Přepnout do režimu textu (Android):** přepíná mezi režimem čtení nahlas a režimem textu, které jsou popsány výše. V režimu textu položka Číst nahlas spouští a pozastavuje čtení nahlas, aniž byste museli režim textu opustit.
+* **Číst nahlas (Android, v části Čtení):** spouští a pozastavuje čtení nahlas, aniž byste museli opustit část Čtení.
 * **Obsah:** kapitoly knihy, otevřené u té, kterou právě čtete. Vyberte některou a přejdete rovnou na ni. Položky, které mají pod sebou další kapitoly, lze rozbalit a sbalit pomocí akcí odečítače obrazovky.
 * **Záložky:** vaše záložky a poznámky v tomto dokumentu, jak je popsáno výše.
 * **Seznam prvků:** seznam nadpisů nebo odkazů v dokumentu. Mezi oběma přepínáte pomocí výběru Typ na iOS, nebo pomocí karet na Androidu, a poté vyberete položku, na kterou chcete přejít.
 * **Najít:** zadejte, co hledat, nebo vyberte dřívější hledání z Historie vyhledávání a zvolte, zda rozlišovat velikost písmen, hledat pouze celá slova, nebo použít regulární výraz. Najít předchozí a Najít následující přeskočí na shodu a oznámí, kde skončil, a Najít zůstane otevřené, takže můžete pokračovat. V režimu čtení nahlas se Najít zobrazuje také jako navigační jednotka na liště čtení, takže mezi shodami můžete procházet i odtud. Volba **Zastavit čtení po nalezených shodách** v Nastavení v části Nastavení hlasu je ve výchozím stavu zapnutá a čtení se zastaví po přečtení odstavce, který obsahuje shodu. Vypnete-li ji, čtení bude pokračovat od shody, zatímco ovládací prvky předchozí a další na liště čtení budou stále procházet podle výsledků hledání.
 * **Přejít na:** přeskočte na řádek, stránku nebo procentuální pozici v dokumentu. Co z toho použijete, vyberete pomocí výběru Režim.
-* **Nedávné dokumenty** (na iOS dlouhým stisknutím tlačítka Otevřít knihu)**:** všechny dokumenty, které jste otevřeli, každý označený jako aktuálně otevřený, zavřený nebo s chybějícím souborem. Každý má dvě akce odečítače obrazovky: Odebrat jej odstraní ze seznamu a Dohledat umožňuje najít dokument, jehož soubor byl přesunut. Vymazat nedávné dokumenty vyprázdní seznam, aniž by se smazaly jakékoli dokumenty.
+* **Nedávné dokumenty** (na iOS dlouhým stisknutím tlačítka Otevřít knihu; když není otevřený žádný dokument, je posledních několik také na hlavní obrazovce)**:** všechny dokumenty, které jste otevřeli, každý označený jako aktuálně otevřený, zavřený nebo s chybějícím souborem. Každý má dvě akce odečítače obrazovky: Odstranit jej odebere ze seznamu a Dohledat umožňuje najít dokument, jehož soubor byl přesunut. Vymazat nedávné dokumenty vyprázdní seznam, aniž by se smazaly jakékoli dokumenty.
 * **Zavřít všechny** (na iOS dlouhým stisknutím nebo akcí odečítače obrazovky na libovolné kartě, pokud je otevřeno více dokumentů)**:** zavře všechny otevřené dokumenty.
-* **Počet slov (Android):** počet slov v dokumentu. Na iOS jej najdete v části Informace o dokumentu.
 * **Informace o dokumentu:** název, autor, název souboru, kolik z dokumentu jste již prošli a počet slov, řádků a znaků. U audioknihy zobrazuje také počet souborů a, pokud to Paperback dokáže zjistit, jejich celkovou a průměrnou délku.
 * **Exportovat:** uloží dokument jako prostý text, HTML nebo Markdown.
 * **Časovač spánku:** zastaví čtení po 5, 10, 15, 30, 45 nebo 60 minutách, nebo v čase, který si sami zvolíte. Když běží, otevřete jej znovu a zjistíte, kolik času zbývá, nebo jej můžete zrušit.
 * **Nápověda:** otevře tuto příručku.
 * **Nastavení:**
     * **Nastavení hlasu:** hlas, rychlost řeči a výška hlasu, tlačítko Přehrát ukázku, kterým si je poslechnete, a pauza mezi odstavci. Android také umožňuje vybrat řečový engine. Na iOS je zde také slovník výslovnosti: pravidla, která mění způsob, jakým se slova vyslovují, pro všechny hlasy nebo jen pro některé.
-    * **Čitelnost:** velikost textu, řádkování, mezery mezi odstavci, zarovnání a text s vysokým kontrastem. iOS má navíc světlý a tmavý vzhled, patkové písmo a teplou Papírovou stránku, která je ve výchozím stavu zapnutá, a v části Čtení vykresluje obrázky z knihy, přičemž VoiceOver stále čte jejich popisy.
+* **Čitelnost:** velikost textu, řádkování, mezery mezi odstavci, zarovnání, text s vysokým kontrastem, patkové písmo a teplá Papírová stránka, která je ve výchozím stavu zapnutá. iOS má navíc světlý a tmavý vzhled. Obě aplikace vykreslují obrázky z knihy v části Čtení, kde váš odečítač obrazovky stále čte jejich popisy.
     * **Chování:** zda se mají dokumenty znovu otevřít při spuštění aplikace, kterým směrem se pohybuje přejetí po tlačítku přehrávání a zda skrýt tlačítka předchozí a další. Android zde má také vestavěný prohlížeč souborů.
 
 ### Klávesnice a sluchátka
