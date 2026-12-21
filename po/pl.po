@@ -1408,8 +1408,8 @@ msgid "%s, page %d"
 msgstr "%s, strona %d"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Hasło:"
+#~ msgid "&Password:"
+#~ msgstr "&Hasło:"
 
 msgid "Document Password"
 msgstr "Hasło dokumentu"
@@ -6808,3 +6808,11 @@ msgstr "Rozdział: {}"
 #: swift
 msgid "Hide images and figures"
 msgstr "Ukrywaj obrazy i ilustracje"
+
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+msgid "Opening Document"
+msgstr "Otwieranie dokumentu"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+msgid "Opening {}..."
+msgstr "Otwieranie pliku „{}”..."
