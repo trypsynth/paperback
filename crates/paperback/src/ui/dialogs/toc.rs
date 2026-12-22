@@ -25,7 +25,12 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 	let dialog = Dialog::builder(parent, &dialog_title).build();
 	let _destroy = super::DestroyOnDrop(dialog);
 	let selected_offset = Rc::new(Cell::new(-1i32));
+	#[cfg(target_os = "macos")]
+	// Without a second element in the window, VoiceOver opens inside a cell rather than on the table, and then loses track of the arrow keys. Created before the tree, which takes its name from it.
+	let label = StaticText::builder(&dialog).with_label(&dialog_title).build();
 	let tree = DataViewTreeCtrl::builder(&dialog).with_size(dialog.from_dip(Size::new(400, 500))).build();
+	#[cfg(target_os = "macos")]
+	super::make_read_only(tree);
 	let mut item_offsets: HashMap<usize, i32> = HashMap::new();
 	populate_toc_tree_dv(tree, &DataViewItem::default(), toc_items, &mut item_offsets);
 	if current_offset != -1 {
@@ -55,13 +60,13 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 			true
 		});
 		super::bind_escape_closes(dialog);
-		bind_toc_layout_dv(dialog, tree, None);
+		bind_toc_layout_dv(dialog, tree, Some(label), None);
 	}
 	#[cfg(not(target_os = "macos"))]
 	{
 		let (ok_button, cancel_button) = build_toc_buttons(dialog);
 		bind_toc_ok(dialog, ok_button, Rc::clone(&selected_offset), resolve_selected);
-		bind_toc_layout_dv(dialog, tree, Some((ok_button, cancel_button)));
+		bind_toc_layout_dv(dialog, tree, None, Some((ok_button, cancel_button)));
 	}
 	tree.set_focus();
 	if dialog.show_modal() == ID_OK {
@@ -134,9 +139,17 @@ fn bind_toc_activation_dv(
 }
 
 #[cfg(not(target_os = "windows"))]
-fn bind_toc_layout_dv(dialog: Dialog, tree: DataViewTreeCtrl, buttons: Option<(Button, Button)>) {
+fn bind_toc_layout_dv(
+	dialog: Dialog,
+	tree: DataViewTreeCtrl,
+	label: Option<StaticText>,
+	buttons: Option<(Button, Button)>,
+) {
 	let padding = super::dialog_padding(&dialog);
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
+	if let Some(label) = label {
+		content_sizer.add(&label, 0, SizerFlag::Left | SizerFlag::Right | SizerFlag::Top, padding);
+	}
 	content_sizer.add(&tree, 1, SizerFlag::Expand | SizerFlag::All, padding);
 	if let Some((ok_button, cancel_button)) = buttons {
 		let button_sizer = BoxSizer::builder(Orientation::Horizontal).build();
