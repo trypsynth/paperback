@@ -3,8 +3,10 @@ use super::{
 };
 use crate::{
 	document::{ContentBytePos, DocLen, DocPos, DocumentBuffer, MarkerType, ParserFlags},
+	math::spoken,
 	reader_core::reader_navigate,
 	types::{self as ffi, NavDirection, NavTarget},
+	util::html::{MATHML_STYLES, escape_attr},
 };
 
 #[cfg_attr(feature = "uniffi", uniffi::export)]
@@ -228,6 +230,21 @@ impl DocumentSession {
 				length: marker.length,
 			})
 			.collect()
+	}
+
+	/// A page showing the formula at `position` large and centered, for a phone's web view: it fits the screen's width and follows its light or dark look. With `in_words`, a screen reader is given the formula as one picture named in words, in the app's language or else English, for one that reads MathML only as loose symbols, as `TalkBack` does.
+	#[must_use]
+	pub fn formula_page(&self, position: DocPos, in_words: bool) -> Option<String> {
+		let mathml = self.get_formula_at_position(position)?;
+		// English words for a language MathCAT has none for, as a picture named in a strange language still beats loose symbols.
+		let words = in_words.then(|| spoken(&mathml, &patois::locale()).or_else(|| spoken(&mathml, "en"))).flatten();
+		let body = match words {
+			Some(words) => format!("<div role=\"img\" aria-label=\"{}\">{mathml}</div>", escape_attr(&words)),
+			None => mathml,
+		};
+		Some(format!(
+			"<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>{MATHML_STYLES}\n:root {{ color-scheme: light dark; }} body {{ font: -apple-system-body; margin: 2em 1em; text-align: center; }} math {{ font-size: 2em; }}</style></head><body>{body}</body></html>"
+		))
 	}
 }
 
