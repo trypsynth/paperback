@@ -23,7 +23,7 @@ use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 use rodio_wsola::WsolaSourceExt;
 use zip::ZipArchive;
 
-use crate::audio_file::AudioFile;
+use crate::{audio_file::AudioFile, xhe_aac::XheAacSource};
 
 /// Leaves enough of the file to play out, so a seek past the end moves on to the next source instead of replaying this one.
 const END_MARGIN_MS: u64 = 100;
@@ -47,7 +47,7 @@ const VOLUME_STEP: f32 = 0.1;
 
 const SPEED_POLL_PERIOD: Duration = Duration::from_millis(20);
 
-type FileDecoder = Decoder<BufReader<AudioFile>>;
+type FileDecoder = Box<dyn Source<Item = f32> + Send>;
 
 thread_local! {
 	static AUDIO_DEVICE: RefCell<Weak<MixerDeviceSink>> = const { RefCell::new(Weak::new()) };
@@ -427,7 +427,16 @@ fn open_decoder(path: &Path) -> Result<FileDecoder> {
 	if let Some(extension) = path.extension().and_then(|extension| extension.to_str()) {
 		builder = builder.with_hint(extension);
 	}
-	builder.build().with_context(|| format!("failed to decode '{}'", path.display()))
+	match builder.build() {
+		Ok(decoder) => Ok(Box::new(decoder)),
+		Err(err) => match XheAacSource::open(path) {
+			Ok(source) => Ok(Box::new(source)),
+			Err(xhe_aac_err) => {
+				tracing::debug!(error = %format!("{xhe_aac_err:#}"), "audio: not playable as xHE-AAC either");
+				Err(err).with_context(|| format!("failed to decode '{}'", path.display()))
+			}
+		},
+	}
 }
 
 fn duration_ms(duration: Duration) -> u64 {

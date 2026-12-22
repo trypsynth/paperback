@@ -21,6 +21,7 @@ accepted = [
 	"bzip2-1.0.6",
 	"CC0-1.0",
 	"CDLA-Permissive-2.0",
+	"FDK-AAC",
 	"ISC",
 	"LGPL-2.1-or-later",
 	"LGPL-3.0-or-later",

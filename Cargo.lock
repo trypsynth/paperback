@@ -1421,6 +1421,91 @@ dependencies = [
 ]
 
 [[package]]
+name = "fdk-aac-rs"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fedb187a0f5633585e517b78b0e08149f8b2b6db3389b1ad4b55558edee9750a"
+dependencies = [
+ "fdk-aac-rs-aacdec",
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-aacdec"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ffaa0b60ab4add280800c5e84540b1d943889cdce1a7c668ce1b7106096b291f"
+dependencies = [
+ "fdk-aac-rs-arith",
+ "fdk-aac-rs-drc",
+ "fdk-aac-rs-fdk",
+ "fdk-aac-rs-pcmutils",
+ "fdk-aac-rs-sacdec",
+ "fdk-aac-rs-sbrdec",
+ "fdk-aac-rs-tpdec",
+]
+
+[[package]]
+name = "fdk-aac-rs-arith"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f579916b73b303487458ce18c5a38d200cfc61f0e00310688b8b372e13bcf220"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-drc"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2b864324016b276c72a2a1229dfb644246c30410f8566439c31d909332d32ec3"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-fdk"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "231195c947a0acc3c68f2f4d63876a4acf4bb980d29aeea19f178f3ce734ebe4"
+
+[[package]]
+name = "fdk-aac-rs-pcmutils"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b70cfacfdb9be46702e0284d361bf60618469f05f40ddc42f70b93300f3b9feb"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-sacdec"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "efc25df1c335db4d87c2bf27034e6840834cb20374cf2527aed11ff5bc6d819b"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-sbrdec"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d78fa6ee36eec7f5d53e607f988bfd9703ea32ed05cb0bc3aa5813916fcda323"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
+name = "fdk-aac-rs-tpdec"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c44dbc20488dc53942e6a9faf4aae754620b23b12cac8c6bdd1e21076640c6e0"
+dependencies = [
+ "fdk-aac-rs-fdk",
+]
+
+[[package]]
 name = "fearless_simd"
 version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3417,6 +3502,7 @@ dependencies = [
  "block2",
  "doorbell",
  "dunce",
+ "fdk-aac-rs",
  "homeport",
  "image",
  "live-region",
@@ -3441,6 +3527,7 @@ dependencies = [
  "serde_json",
  "ship-shape",
  "shipfitter",
+ "symphonia",
  "tempfile",
  "toml 1.2.3+spec-1.1.0",
  "tracing",

@@ -37,6 +37,7 @@ mod updater;
 #[cfg(target_os = "windows")]
 mod windows_audio;
 mod working_copy;
+mod xhe_aac;
 
 use std::{env, fs, io};
 
