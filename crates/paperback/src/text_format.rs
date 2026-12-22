@@ -38,6 +38,7 @@ pub fn heading_point_size(base: i32, level: u8) -> i32 {
 	(f64::from(base) * heading_scale(level)).round() as i32
 }
 
+#[cfg(any(target_os = "windows", target_os = "macos", test))]
 /// How much space a heading of this level holds above itself, as a share of the text's point size: a chapter title stands well clear of the text before it, and a minor heading less so.
 #[must_use]
 pub const fn heading_space(level: u8) -> f64 {
