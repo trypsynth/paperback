@@ -19,6 +19,7 @@ mod linux_integration;
 #[cfg(target_os = "macos")]
 mod macos_audio;
 mod ocr;
+mod opus_source;
 mod problem_report;
 mod read_aloud;
 #[cfg(any(target_os = "windows", test))]
