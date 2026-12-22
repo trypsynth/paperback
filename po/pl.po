@@ -6816,3 +6816,45 @@ msgstr "Otwieranie dokumentu"
 #. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
 msgid "Opening {}..."
 msgstr "Otwieranie pliku „{}”..."
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+msgid "Plain words"
+msgstr "Zapis słowny"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+msgid "Nemeth braille"
+msgstr "Brajlowski kod Nemetha"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+msgid "Unified English Braille"
+msgstr "Ujednolicony brajl angielski (UEB)"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+msgid "Show ma&th as:"
+msgstr "Zapis &wzorów matematycznych:"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+msgid "Mark li&nks in the text"
+msgstr "Oznaczaj od&nośniki w tekście"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt
+#: swift
+msgid "Show math as"
+msgstr "Zapis wzorów matematycznych"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt
+#: swift
+msgid "Show Formula"
+msgstr "Pokaż wzór"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt
+#: swift
+msgid "Show Formula: {}"
+msgstr "Pokaż wzór: {}"
