@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
-"PO-Revision-Date: 2026-12-16 21:59+0200\n"
+"POT-Creation-Date: 2026-12-20 07:59-0700\n"
+"PO-Revision-Date: 2026-12-22 02:03+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -1625,6 +1625,15 @@ msgstr "Yksityiskohtainen"
 msgid "&Word wrap"
 msgstr "Automaattinen r&ivitys"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+msgid "Li&mit line length"
+msgstr "Rajoita rivin &pituutta"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#| msgid "Characters:"
+msgid "C&haracters per line:"
+msgstr "Merkkejä r&ivillä:"
+
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
 msgstr "Fontti"
@@ -1648,6 +1657,11 @@ msgstr "Valitse ta&ustaväri..."
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
 msgstr "Palauta &oletustausta"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#| msgid "Choose a color"
+msgid "&Use Paper Color"
+msgstr "Käytä &paperinsävyistä taustaa"
 
 msgid "&Line spacing:"
 msgstr "R&iviväli:"
@@ -1819,6 +1833,15 @@ msgstr "&BRF- ja PEF-kirjojen pistetaulukko:"
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Näytä pistekirjojen teksti Unicode-pistekirjoituksena"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+msgid "Hide im&ages and figures"
+msgstr "Piilota k&uvat ja kuvitukset"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#| msgid "Background Color"
+msgid "Background: Paper"
+msgstr "Tausta: Paperinsävyinen"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -2502,9 +2525,19 @@ msgstr "Asiakirjatietojen tuonti"
 msgid "Password is required."
 msgstr "Salasana tarvitaan."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#| msgid "Open Document"
+msgid "Opening Document"
+msgstr "Asiakirjaa avataan"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#| msgid "Open..."
+msgid "Opening {}..."
+msgstr "Avataan {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Salasana:"
+msgid "Password:"
+msgstr "Salasana:"
 
 msgid "Document Password"
 msgstr "Asiakirjan salasana"
@@ -3269,12 +3302,49 @@ msgstr "Pa&lstoittain (rivinvaihdot säilytetään)"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Tunnista kunkin sivun palstat ja säilytä rivinvaihdot"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+msgid "&Same as Other Books"
+msgstr "&Sama kuin muissa kirjoissa"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+msgid ""
+"Read this book with the braille code set in Settings, or the English code "
+"it's in"
+msgstr ""
+"Lue kirja asetuksissa määritettyä pistetaulukkoa tai kirjassa käytettyä "
+"englanninkielistä pistekirjoitusjärjestelmää käyttäen"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+msgid "Read this book as English Braille, American Edition"
+msgstr ""
+"Lue tämä kirja englanninkielisen pistekirjoituksen amerikkalaisella versiolla"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+msgid "Read this book as Unified English Braille"
+msgstr "Lue tämä kirja yhtenäistetyllä englanninkielisellä pistekirjoituksella"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
 msgstr "&Lukemisjärjestys"
 
 msgid "How this document's pages are read"
 msgstr "Miten tämän asiakirjan sivut luetaan"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#| msgid "&Braille table:"
+msgid "&Braille Code"
+msgstr "Pistekirjoitus&järjestelmä"
+
+msgid "Which braille code this book is read in"
+msgstr "Kirjan lukemiseen käytettävä pistekirjoitusjärjestelmä"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 msgid "&Services"
@@ -5009,16 +5079,6 @@ msgstr "Asiakirjan tiedot"
 msgid "More options"
 msgstr "Lisää vaihtoehtoja"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to TTS Mode"
-msgstr "Vaihda tekstistä puheeksi -tilaan"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to Text Mode"
-msgstr "Vaihda tekstitilaan"
-
 #: kt swift
 msgid "Recent Documents"
 msgstr "Viimeksi avatut asiakirjat"
@@ -5408,7 +5468,7 @@ msgid "Next {}"
 msgstr "Seuraava {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 msgid "Press play to start listening."
 msgstr "Aloita kuuntelu painamalla Toista."
 
@@ -5465,11 +5525,6 @@ msgstr "Hakusana"
 #: swift kt
 msgid "Search History"
 msgstr "Hakuhistoria"
-
-#. TRANSLATORS: Label for the password input field
-#: kt
-msgid "Password:"
-msgstr "Salasana:"
 
 #: kt
 msgid "All Files Access Required"
@@ -5609,11 +5664,6 @@ msgstr "Asiakirjan vienti epäonnistui"
 #: kt
 msgid "No document open. Please open a book."
 msgstr "Ei avointa asiakirjaa."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-msgid "No Documents"
-msgstr "Asiakirjoja ei ole"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -5904,7 +5954,7 @@ msgstr ""
 msgid "File Manager"
 msgstr "Tiedostoselain"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 msgid "{}% through"
 msgstr "{} % luettu"
@@ -5996,7 +6046,7 @@ msgid "No matches."
 msgstr "Hakutuloksia ei löydy."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 msgid "System"
 msgstr "Järjestelmän asetus"
 
@@ -6413,20 +6463,17 @@ msgstr ""
 "tai muu korvattava teksti puhutaan."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
-#| msgid "Navigate by pages"
+#: kt swift
 msgid "Navigate"
 msgstr "Siirtyminen"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
-#| msgid "Speech for This Book"
+#: kt swift
 msgid "This Book"
 msgstr "Kirjan toiminnot"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
-#| msgid "Restore last open book"
+#: kt swift
 msgid "Read or listen to any book"
 msgstr "Lue tai kuuntele kirjaa"
 
@@ -6436,58 +6483,88 @@ msgid ""
 "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or any "
 "app that shares them."
 msgstr ""
-"Voit avata EPUB-, PDF- ja Word-tiedostoja sekä monia muita tiedostomuotoja "
-"Tiedostot-sovelluksesta, iCloud Drivesta tai muista tiedostojen jakamista "
-"tukevista apeista."
+"Avaa Tiedostot-sovellukseen tai iCloud Driveen tallennettuja EPUB-, PDF- ja "
+"Word-tiedostoja sekä muita tuettuja tiedostomuotoja tai jaa niitä muista "
+"apeista."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
-#| msgid "Open Book"
+#: kt swift
 msgid "Open a Book"
 msgstr "Avaa kirja"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 msgid "Try a Sample Book"
 msgstr "Kokeile esimerkkikirjaa"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr ""
 "Avaa englanninkielisen Liisan seikkailut ihmemaassa -kirjan kuvituksineen."
 
 #. TRANSLATORS: VoiceOver label for the control at the top of the reading screen that switches between listening to the book and reading its text
 #: swift
-#| msgid "Reading"
 msgid "Reading mode"
 msgstr "Lukutila"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
-#| msgid "List"
+#: kt swift
 msgid "Listen"
 msgstr "Kuuntele"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
-#| msgid "Ready"
+#: kt swift
 msgid "Read"
 msgstr "Lue"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 msgid "Serif"
 msgstr "Päätteellinen"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
-#| msgid "Paperback"
+#: kt swift
 msgid "Paper Page"
 msgstr "Paperinsävyinen sivu"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
-#| msgid "Show book progress"
+#: kt swift
 msgid "Book progress"
 msgstr "Kirjan edistyminen"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#| msgid ""
+#| "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or "
+#| "any app that shares them."
+msgid ""
+"Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or "
+"any app that shares them."
+msgstr ""
+"Avaa puhelimeesi tai Google Driveen tallennettuja EPUB-, PDF- ja Word-"
+"tiedostoja sekä muita tuettuja tiedostomuotoja tai jaa niitä muista "
+"sovelluksista."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#| msgid "Chapter {}"
+msgid "Chapter: {}"
+msgstr "Luku: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+msgid "Hide images and figures"
+msgstr "Piilota kuvat ja kuvitukset"
+
+#~ msgid "&Password:"
+#~ msgstr "&Salasana:"
+
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Vaihda tekstistä puheeksi -tilaan"
+
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Vaihda tekstitilaan"
+
+#~ msgid "No Documents"
+#~ msgstr "Asiakirjoja ei ole"
