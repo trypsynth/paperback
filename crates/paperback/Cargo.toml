@@ -21,6 +21,8 @@ live-region = "0.3.3"
 logkeeper = "0.1.1"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }
+# libopus, built with the CMake wxWidgets already needs. Symphonia, which rodio decodes everything else with, has no Opus decoder.
+opus = "0.4.0"
 # pagescan is Pneuma Solutions' scanner library: WIA on Windows, ImageCaptureCore on macOS, SANE (loaded at run time) on Linux.
 pagescan = "0.1.2"
 paperback-core = { workspace = true, features = ["fetch", "scribe"] }
@@ -31,6 +33,8 @@ rodio-wsola = "0.2.0"
 rubato = "5.1.1"
 serde_json = { workspace = true }
 ship-shape = "0.6.1"
+# The copy rodio uses, for reading the Ogg container Opus comes in.
+symphonia = { version = "0.5.5", default-features = false, features = ["ogg"] }
 tempfile = { workspace = true }
 toml = { workspace = true }
 tracing = { workspace = true }

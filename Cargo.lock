@@ -3369,6 +3369,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
+name = "opus"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216"
+dependencies = [
+ "opusic-sys",
+]
+
+[[package]]
+name = "opusic-sys"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c7b752cb64088a92cecccb3de3a6f23db8c237faa3ed2191f3ba4479af91532"
+dependencies = [
+ "cmake",
+ "pkg-config",
+]
+
+[[package]]
 name = "packed_struct"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3428,6 +3447,7 @@ dependencies = [
  "objc2-avf-audio",
  "objc2-core-audio",
  "objc2-foundation",
+ "opus",
  "pagescan",
  "paperback-core",
  "paperback-formats",
@@ -3441,6 +3461,7 @@ dependencies = [
  "serde_json",
  "ship-shape",
  "shipfitter",
+ "symphonia",
  "tempfile",
  "toml 1.2.3+spec-1.1.0",
  "tracing",

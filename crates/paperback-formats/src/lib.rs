@@ -241,11 +241,10 @@ formats! {
 		mime_types: ["audio/mpeg"],
 		flags: SUPPORTS_SECTIONS | SUPPORTS_TOC | SUPPORTS_AUDIO,
 	},
-	/// Opus is left out: the desktop player can't decode it.
 	AUDIO {
 		name: "Audio Files",
-		extensions: ["ogg", "oga", "flac", "wav", "aif", "aiff"],
-		mime_types: ["audio/ogg", "audio/flac", "audio/wav", "audio/aiff"],
+		extensions: ["ogg", "oga", "opus", "flac", "wav", "aif", "aiff"],
+		mime_types: ["audio/ogg", "audio/opus", "audio/x-opus+ogg", "audio/flac", "audio/wav", "audio/aiff"],
 		flags: SUPPORTS_SECTIONS | SUPPORTS_TOC | SUPPORTS_AUDIO,
 	},
 	MOBI {
