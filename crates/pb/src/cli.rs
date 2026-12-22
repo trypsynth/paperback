@@ -60,10 +60,10 @@ pub struct Cli {
 	/// The largest document to download from a link, in MB
 	#[arg(long, value_name = "MB", default_value_t = 512)]
 	pub max_download_size: u64,
-	/// How PDF and XPS pages are put in reading order: automatic follows the document's tags where it has them and joins wrapped lines into paragraphs; columns finds the columns from where the text sits, for documents read out of order; lines does the same but keeps every line separate (for code listings, poetry and clauses)
+	/// How PDF and XPS pages are put in reading order: automatic follows the document's tags where it has them and joins wrapped lines into paragraphs; columns finds the columns from where the text sits, for documents read out of order; lines does the same but keeps every line separate (for code listings, poetry and clauses); drawn-lines keeps every line separate in the document's own order, without looking for columns, which keeps a table's wrapped cells together
 	#[arg(long, value_enum, default_value_t = Layout::Automatic)]
 	pub layout: Layout,
-	/// The same as --layout lines, from before there was --layout
+	/// The same as --layout drawn-lines, from before there was --layout
 	#[arg(long, hide = true, conflicts_with = "layout")]
 	pub no_join_paragraphs: bool,
 	/// Print paperback-core's parser log output to stderr (set `RUST_LOG` for finer control)
@@ -79,16 +79,18 @@ pub enum Layout {
 	Automatic,
 	Columns,
 	Lines,
+	DrawnLines,
 }
 
 impl Cli {
 	#[must_use]
 	pub const fn page_layout(&self) -> PageLayout {
 		match self.layout {
-			_ if self.no_join_paragraphs => PageLayout::Lines,
+			_ if self.no_join_paragraphs => PageLayout::DrawnLines,
 			Layout::Automatic => PageLayout::Automatic,
 			Layout::Columns => PageLayout::Columns,
 			Layout::Lines => PageLayout::Lines,
+			Layout::DrawnLines => PageLayout::DrawnLines,
 		}
 	}
 }
@@ -241,7 +243,8 @@ mod tests {
 	#[test]
 	fn reads_the_page_layout() {
 		assert_eq!(parse(&["pb", "b.pdf", "--layout", "columns"]).page_layout(), PageLayout::Columns);
-		assert_eq!(parse(&["pb", "b.pdf", "--no-join-paragraphs"]).page_layout(), PageLayout::Lines);
+		assert_eq!(parse(&["pb", "b.pdf", "--no-join-paragraphs"]).page_layout(), PageLayout::DrawnLines);
+		assert_eq!(parse(&["pb", "b.pdf", "--layout", "drawn-lines"]).page_layout(), PageLayout::DrawnLines);
 	}
 
 	/// Parsed later, so a bad one gets its error from the code that knows what a page is.

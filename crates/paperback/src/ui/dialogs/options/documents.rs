@@ -66,6 +66,8 @@ fn layout_label(layout: PageLayout) -> String {
 		PageLayout::Columns => t("By columns, ignoring the document's own order"),
 		// TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 		PageLayout::Lines => t("By columns, keeping every line apart"),
+		// TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+		PageLayout::DrawnLines => t("In the document's own order, keeping every line apart"),
 	}
 }
 

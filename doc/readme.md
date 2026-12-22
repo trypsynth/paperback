@@ -439,6 +439,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * On Windows and macOS, pictures are drawn in the text, under the paragraph they belong to.
 * On macOS, VoiceOver says "link" on the links in a document and lists them in its Links rotor, and clicking a link follows it, as `Enter` does.
 * Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they're protected by DRM instead of failing as if they were broken.
+* A page layout that keeps every line apart in the PDF's own order, without looking for columns, so a table whose cells wrap over several lines keeps each cell together. It's in the Documents tab of Settings and in View > Page Layout, and the old setting that kept lines apart now carries over to it. `pb --layout drawn-lines` does the same.
 
 #### Changed
 * The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.
@@ -454,6 +455,7 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * iOS: the lock screen shows how far into an audio book you are and how long it runs.
 * iOS: the books reopened at launch show as open in Recent Documents, each book is listed once, and a book in Paperback's own folder is found again after a reinstall.
 * Linux: line and paragraph spacing work.
+* PDF pages read by columns: a superscript, such as the 2 in O(n²), stays in its line instead of being read on a line of its own, and a page number set beside the last line of text is taken out instead of being read mid-sentence.
 
 ### Version 1.2
 

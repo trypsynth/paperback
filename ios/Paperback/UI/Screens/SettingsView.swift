@@ -296,6 +296,8 @@ struct SettingsView: View {
 					Text(t("By columns, ignoring the document's own order")).tag(PageLayout.columns)
 					// TRANSLATORS: Page layout choice in Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 					Text(t("By columns, keeping every line apart")).tag(PageLayout.lines)
+					// TRANSLATORS: Page layout choice in Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+					Text(t("In the document's own order, keeping every line apart")).tag(PageLayout.drawnLines)
 				}
 				.menuPickerTraits()
 				// TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text

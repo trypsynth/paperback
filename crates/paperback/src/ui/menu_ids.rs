@@ -104,7 +104,7 @@ seq_ids!(BASE + 490 => ANNOUNCE_CHAPTER_PROGRESS);
 
 seq_ids!(BASE + 500 => VIEW_HELP_BROWSER, VIEW_HELP_PAPERBACK, CHECK_FOR_UPDATES, DONATE, REPORT_PROBLEM);
 
-seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES);
+seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES, PAGE_LAYOUT_DRAWN_LINES);
 
 seq_ids!(BASE + 530 => BRAILLE_CODE_SHARED, BRAILLE_CODE_EBAE, BRAILLE_CODE_UEB);
 
@@ -114,13 +114,14 @@ pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 pub const MY_SCRIBE_DOCUMENTS: i32 = BASE + 521;
 
 /// The View menu's page layout items and what each gives the open document, `None` following the app's own.
-pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 4] = {
+pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 5] = {
 	use paperback_core::document::PageLayout;
 	[
 		(PAGE_LAYOUT_SHARED, None),
 		(PAGE_LAYOUT_AUTOMATIC, Some(PageLayout::Automatic)),
 		(PAGE_LAYOUT_COLUMNS, Some(PageLayout::Columns)),
 		(PAGE_LAYOUT_LINES, Some(PageLayout::Lines)),
+		(PAGE_LAYOUT_DRAWN_LINES, Some(PageLayout::DrawnLines)),
 	]
 };
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 14:06-0700\n"
+"POT-Creation-Date: 2026-12-22 13:22-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1679,6 +1679,10 @@ msgstr ""
 msgid "By columns, keeping every line apart"
 msgstr ""
 
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+msgid "In the document's own order, keeping every line apart"
+msgstr ""
+
 #. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
 msgid "AsciiMath"
 msgstr ""
@@ -3177,6 +3181,14 @@ msgstr ""
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 msgid "Find the columns of each page and keep every line separate"
+msgstr ""
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+msgid "Every &Line Apart, in the Document's Order"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+msgid "Read this document in its own order, keeping every line separate"
 msgstr ""
 
 #. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
@@ -6410,4 +6422,10 @@ msgstr ""
 #: kt
 #: swift
 msgid "Show math as"
+msgstr ""
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt
+#: swift
+msgid "Every Line Apart, in the Document's Order"
 msgstr ""

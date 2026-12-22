@@ -16,11 +16,11 @@ pub(in crate::parser) struct PageEdges {
 }
 
 impl PageEdges {
-	pub(in crate::parser) fn of(lines: &[Line]) -> Self {
-		let text = |line: &Line| line.text.clone();
+	/// Into `first` go all of a page's edge lines, since only the count of pages a line opens or closes is used.
+	pub(in crate::parser) fn of(lines: &[Line], by_position: bool) -> Self {
 		Self {
-			first: lines.iter().take(EDGE_LINES).map(text).collect(),
-			last: lines.iter().rev().take(EDGE_LINES).map(text).collect(),
+			first: edge_lines(lines, by_position).into_iter().map(|index| lines[index].text.clone()).collect(),
+			last: Vec::new(),
 		}
 	}
 
@@ -30,6 +30,26 @@ impl PageEdges {
 			last: lines.iter().rev().take(EDGE_LINES).cloned().collect(),
 		}
 	}
+}
+
+/// The indexes of the lines at a page's edges: the first and last [`EDGE_LINES`] in reading order and, for a page read by columns,
+/// the highest and lowest on it too. Reading by columns can carry a footer set beside the last line of text into the middle of the
+/// order, where it was kept as text and read mid-sentence. In drawing order a page's edges are already first and last, and its highest
+/// line can be a figure's label, which a bare number would have taken for a page number.
+pub(in crate::parser) fn edge_lines(lines: &[Line], by_position: bool) -> Vec<usize> {
+	let mut placed: Vec<usize> =
+		(0..lines.len()).filter(|&index| lines[index].top.is_finite() && lines[index].bottom.is_finite()).collect();
+	placed.sort_by(|&a, &b| lines[b].top.total_cmp(&lines[a].top));
+	let highest: Vec<usize> = placed.iter().copied().take(EDGE_LINES).collect();
+	placed.sort_by(|&a, &b| lines[a].bottom.total_cmp(&lines[b].bottom));
+	let lowest: Vec<usize> = placed.iter().copied().take(EDGE_LINES).collect();
+	(0..lines.len())
+		.filter(|index| {
+			*index < EDGE_LINES
+				|| *index + EDGE_LINES >= lines.len()
+				|| by_position && (highest.contains(index) || lowest.contains(index))
+		})
+		.collect()
 }
 
 /// Roman numerals are left alone: too many real words are made of their letters.
@@ -125,7 +145,37 @@ fn edge_counts(pages: &[PageEdges]) -> HashMap<String, usize> {
 mod tests {
 	use std::collections::HashSet;
 
-	use super::{PageEdges, RunningText, detect, signature};
+	use super::{PageEdges, RunningText, detect, edge_lines, signature};
+	use crate::parser::layout::line::Line;
+
+	fn placed(text: &str, top: f64, bottom: f64) -> Line {
+		Line {
+			text: text.to_string(),
+			size: 10.0,
+			top,
+			bottom,
+			left: 72.0,
+			right: 500.0,
+			monospaced: false,
+			bold: false,
+		}
+	}
+
+	/// Page 420 of the algorithms book: its page number sits beside the last line of text, so reading by columns put it third from last.
+	#[test]
+	fn a_page_number_beside_the_last_line_is_at_the_edge_when_read_by_columns() {
+		let lines = vec![
+			placed("The body of the page", 700.0, 690.0),
+			placed("goes on down it", 688.0, 678.0),
+			placed("420 Appendix B", 44.0, 35.0),
+			placed("and nearly ends", 56.0, 46.0),
+			placed("is O(n² log n).", 44.0, 34.0),
+		];
+		assert!(edge_lines(&lines, true).contains(&2));
+		assert!(PageEdges::of(&lines, true).first.contains(&"420 Appendix B".to_string()));
+		// In drawing order the edges are first and last already, and a figure's label can be the highest line on the page.
+		assert!(!edge_lines(&lines, false).contains(&2));
+	}
 
 	fn edges(first: &[&str], last: &[&str]) -> PageEdges {
 		PageEdges {

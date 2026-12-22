@@ -147,7 +147,7 @@ struct DocumentMenu: View {
 		}
 	}
 
-	// Left out of the More options button's actions: its four choices would crowd the rotor, and the menu already says which one is selected.
+	// Left out of the More options button's actions: its five choices would crowd the rotor, and the menu already says which one is selected.
 	private func pageLayoutPicker(_ layout: PageLayout?) -> some View {
 		Picker(selection: Binding(get: { layout }, set: { viewModel.setActiveDocumentPageLayout($0) })) {
 			// TRANSLATORS: Item in the Page Layout submenu of the document actions menu: the open PDF or XPS document follows the page layout chosen for all documents in Settings
@@ -158,6 +158,8 @@ struct DocumentMenu: View {
 			Text(t("By Columns")).tag(PageLayout?.some(.columns))
 			// TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
 			Text(t("By Columns, Every Line Apart")).tag(PageLayout?.some(.lines))
+			// TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+			Text(t("Every Line Apart, in the Document's Order")).tag(PageLayout?.some(.drawnLines))
 		} label: {
 			// TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 			Label(t("Page Layout"), systemImage: "doc.text")

@@ -138,19 +138,22 @@ pub enum PageLayout {
 	Columns,
 	/// As `Columns`, but every line kept apart, for code listings, poetry and clauses whose line breaks are the content.
 	Lines,
+	/// As `Automatic`, but every line kept apart: no columns are looked for, so a table whose cells wrap keeps each cell together,
+	/// where reading by columns took its lines across the row and mixed the cells.
+	DrawnLines,
 }
 
 impl PageLayout {
-	pub const ALL: [Self; 3] = [Self::Automatic, Self::Columns, Self::Lines];
+	pub const ALL: [Self; 4] = [Self::Automatic, Self::Columns, Self::Lines, Self::DrawnLines];
 
 	#[must_use]
 	pub const fn joins_lines(self) -> bool {
-		!matches!(self, Self::Lines)
+		matches!(self, Self::Automatic | Self::Columns)
 	}
 
 	#[must_use]
 	pub const fn reads_by_columns(self) -> bool {
-		!matches!(self, Self::Automatic)
+		matches!(self, Self::Columns | Self::Lines)
 	}
 
 	/// Whether the document at `path` is of a format read off laid-out pages, the only ones a page layout changes.
