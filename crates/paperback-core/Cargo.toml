@@ -31,8 +31,8 @@ aho-corasick = "1.1.5"
 anyhow = { workspace = true }
 base64 = { workspace = true }
 bitflags = { workspace = true }
-# Paperback's braille reading and the liblouis tables, packed into the binary.
-braille-kit = { version = "0.1.2", features = ["bard", "bes"] }
+# Paperback's braille reading, with the liblouis tables that louis-rs builds into the binary.
+braille-kit = { version = "0.2.0", features = ["bard", "bes"] }
 # The fork until mdsteele/rust-cfb#142 is released: Kurzweil 1000 books leave the root's mini stream length unrounded, which cfb 0.17 refuses.
 cfb = { git = "https://github.com/trypsynth/rust-cfb", branch = "round-mini-stream-len" }
 chardetng = "1.0.0"
