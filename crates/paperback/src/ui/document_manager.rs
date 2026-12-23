@@ -1,5 +1,5 @@
 use std::{
-	cell::Cell,
+	cell::{Cell, RefCell},
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
 	sync::Mutex,
@@ -10,7 +10,7 @@ use paperback_core::{
 	config::ConfigManager,
 	document::DocPos,
 	parser::is_remote_url,
-	session::{DocumentSession, LinkAction},
+	session::{DocumentSession, IncrementalSelection, LinkAction},
 	util::html::MATHML_STYLES,
 };
 use patois::t;
@@ -21,7 +21,12 @@ use crate::{
 	audio_player::AudioPlayer,
 	read_aloud::Speaker,
 	text_window::TextWindow,
-	ui::{bookmark_sounds::Unit, navigation::announce, readability::ParagraphLook, reader_ctrl::ReaderCtrl},
+	ui::{
+		bookmark_sounds::Unit,
+		navigation::{announce, selected_range},
+		readability::ParagraphLook,
+		reader_ctrl::ReaderCtrl,
+	},
 	working_copy::WorkingCopy,
 };
 
@@ -41,8 +46,8 @@ mod scan;
 pub use scan::{parse_scan, scan_parse_settings};
 mod tabs;
 mod window;
-
 use reload::{FileFingerprint, parse_settings, read_fingerprint};
+pub use window::{CopySource, copy_source};
 
 pub struct DocumentTab {
 	pub panel: Panel,
@@ -58,6 +63,8 @@ pub struct DocumentTab {
 	pub preferred_column: Cell<Option<i64>>,
 	/// Document-absolute rather than a `text_ctrl` position because the loaded window can be swapped out between marking and copying.
 	pub selection_mark: Cell<Option<DocPos>>,
+	/// Active incremental selection (F6 / Shift+F6) and the control range it last wrote.
+	pub incremental_selection: RefCell<Option<TabIncrementalSelection>>,
 	/// Covers the whole document except for huge ones, which get a partial window.
 	pub window: TextWindow,
 	/// The spacing and alignment last applied, which `text_render` applies again to each part of a large book it loads.
@@ -66,6 +73,13 @@ pub struct DocumentTab {
 	reading: Option<reread::Reading>,
 	/// Asked for, and waiting for its turn.
 	read_next: Option<reread::Request>,
+}
+
+/// Pairs the document-level incremental selection stack with the range last applied to the text control so external caret moves invalidate it.
+#[derive(Debug, Clone)]
+pub struct TabIncrementalSelection {
+	pub state: IncrementalSelection,
+	pub applied_ctrl_range: (i64, i64),
 }
 
 pub fn title_or_filename(title: String, path: &Path) -> String {
@@ -80,8 +94,24 @@ pub fn title_or_filename(title: String, path: &Path) -> String {
 impl DocumentTab {
 	/// From the document rather than the control, which on Windows holds stand-ins for characters it can't store.
 	pub fn selected_text(&self) -> String {
+		if let Some(selection) = self.active_incremental_selection() {
+			let (from, to) = selection.current_range();
+			return self.session.text_range(from, to);
+		}
 		let (from, to) = self.text_ctrl.get_selection();
 		self.session.text_range(self.window.to_doc(from), self.window.to_doc(to))
+	}
+
+	pub fn active_incremental_selection(&self) -> Option<IncrementalSelection> {
+		let saved = self.incremental_selection.borrow();
+		let saved = saved.as_ref()?;
+		let (from, to) = selected_range(self.text_ctrl);
+		(saved.applied_ctrl_range == (from.get(), to.get())).then(|| saved.state.clone())
+	}
+
+	pub fn reading_caret(&self) -> DocPos {
+		self.active_incremental_selection()
+			.map_or_else(|| self.window.to_doc(self.text_ctrl.get_insertion_point()), |selection| selection.origin)
 	}
 
 	pub fn local_path(&self) -> &Path {

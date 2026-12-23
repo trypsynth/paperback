@@ -1,5 +1,5 @@
 use std::{
-	cell::Cell,
+	cell::{Cell, RefCell},
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
 	sync::Mutex,
@@ -343,6 +343,7 @@ impl DocumentManager {
 				disk_fingerprint: read_fingerprint(&local_path),
 				preferred_column: Cell::new(None),
 				selection_mark: Cell::new(None),
+				incremental_selection: RefCell::new(None),
 				window,
 				look: Cell::new(look),
 				ocr_job: None,
@@ -408,7 +409,7 @@ impl DocumentManager {
 			wx_utils::show_info(&self.notebook, messages::still_reading(), &title);
 			return false;
 		}
-		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let position = tab.reading_caret();
 		match ask_to_save_scan(&self.notebook, &title) {
 			CloseChoice::Cancel => false,
 			CloseChoice::Save => {
@@ -481,7 +482,7 @@ impl DocumentManager {
 			let path_str = tab.file_path.to_string_lossy();
 			let mut config = self.config.lock().unwrap();
 			if save_state && tab.track {
-				let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+				let position = tab.reading_caret();
 				config.set_document_position(&path_str, position);
 				config.set_document_audio_time(
 					&path_str,
@@ -557,7 +558,7 @@ impl DocumentManager {
 			if !tab.track {
 				continue;
 			}
-			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let position = tab.reading_caret();
 			let path_str = tab.file_path.to_string_lossy();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
@@ -585,7 +586,7 @@ impl DocumentManager {
 		if let Some(tab) = self.active_tab()
 			&& tab.track
 		{
-			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let position = tab.reading_caret();
 			let path_str = tab.file_path.to_string_lossy();
 			let mut config = self.config.lock().unwrap();
 			config.set_document_position(&path_str, position);

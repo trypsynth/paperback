@@ -297,7 +297,15 @@ pub(super) fn build_text_ctrl(
 }
 
 const fn is_selection_command(action: ActionId) -> bool {
-	matches!(action, ActionId::SetSelectionStart | ActionId::CopyFromSelectionStart | ActionId::JumpToSelectionStart)
+	matches!(
+		action,
+		ActionId::SetSelectionStart
+			| ActionId::CopyFromSelectionStart
+			| ActionId::JumpToSelectionStart
+			| ActionId::ExpandSelection
+			| ActionId::ReduceSelection
+			| ActionId::ReadSelection
+	)
 }
 
 // Takes the key and modifiers, not a `KeyboardEvent`, so it can be tested outside a running app; Shift and Alt chords are left for the reader's own bindings.
