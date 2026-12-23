@@ -17,6 +17,10 @@ pub mod activation;
 pub mod dialog_activation;
 
 #[cfg(target_os = "macos")]
+#[path = "../src/ui/dialogs/read_only_tree.rs"]
+pub mod read_only_tree;
+
+#[cfg(target_os = "macos")]
 #[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/mac_shortcuts.rs"]
 mod mac_shortcuts;
@@ -86,7 +90,9 @@ mod native {
 	use std::{cell::RefCell, rc::Rc};
 
 	use objc2::MainThreadMarker;
-	use objc2_app_kit::{NSApplication, NSEvent, NSEventModifierFlags, NSEventType, NSView};
+	use objc2_app_kit::{
+		NSApplication, NSCell, NSEvent, NSEventModifierFlags, NSEventType, NSScrollView, NSTableView, NSView,
+	};
 	use objc2_foundation::{NSPoint, NSString};
 	use wxdragon::prelude::*;
 
@@ -117,6 +123,16 @@ mod native {
 		NSApplication::sharedApplication(main_thread).sendEvent(&event);
 	}
 
+	/// Whether the tree's column and its cell can be edited.
+	pub fn editable(tree: DataViewTreeCtrl) -> (bool, bool) {
+		// wxWidgets owns the tree's view while the test runs.
+		let scroll_view = unsafe { &*tree.get_handle().cast::<NSScrollView>() };
+		let table = scroll_view.documentView().unwrap().downcast::<NSTableView>().unwrap();
+		let column = table.tableColumns().objectAtIndex(0);
+		let cell = column.dataCell().downcast::<NSCell>().unwrap();
+		(column.isEditable(), cell.isEditable())
+	}
+
 	pub fn expect_command(
 		received: &Rc<RefCell<Vec<(i32, bool)>>>,
 		frame: Frame,
@@ -140,7 +156,7 @@ fn main() {
 		sync::Mutex,
 	};
 
-	use native::{COMMAND, CONTROL, OPTION, SHIFT, expect_command, send_key};
+	use native::{COMMAND, CONTROL, OPTION, SHIFT, editable, expect_command, send_key};
 	use paperback_core::config::{ActionId, ConfigManager, KeyChord};
 	use wxdragon::prelude::*;
 
@@ -351,6 +367,8 @@ fn main() {
 		let toc_dialog = Dialog::builder(&other, "Buttonless dialog checks").build();
 		let toc_tree = DataViewTreeCtrl::builder(&toc_dialog).build();
 		toc_tree.append_item(&DataViewItem::default(), "Chapter", -1);
+		read_only_tree::make_read_only(toc_tree);
+		assert_eq!(editable(toc_tree), (false, false), "entries must not be editable through VoiceOver");
 		let can_go = Rc::new(Cell::new(false));
 		let gone = Rc::new(Cell::new(0));
 		let can_go_for_enter = Rc::clone(&can_go);

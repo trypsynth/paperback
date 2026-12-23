@@ -10,6 +10,10 @@ use activation::{bind_enter, bind_enter_button, bind_escape_closes};
 #[cfg(target_os = "macos")]
 use wxdragon::prelude::Button;
 #[cfg(target_os = "macos")]
+mod read_only_tree;
+#[cfg(target_os = "macos")]
+use read_only_tree::make_read_only;
+#[cfg(target_os = "macos")]
 mod spin_label;
 
 /// wxDragon's `Dialog` is `Copy` with no `Drop`, so one never destroyed stayed alive, hidden, with all its controls and handlers until exit.

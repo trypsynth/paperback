@@ -1,8 +1,7 @@
-use std::{fs::File, io::ErrorKind, num::NonZero, path::Path, sync::Arc, time::Duration};
+use std::{fs::File, io::ErrorKind, path::Path, sync::Arc, time::Duration};
 
 use anyhow::{Context, Result, bail};
-use fdk_aac_rs::decoder::{DecodeFlags, Decoder};
-use rodio::{ChannelCount, SampleRate, Source, source::SeekError};
+use rodio::{ChannelCount, Sample, SampleRate, Source, source::SeekError};
 use symphonia::{
 	core::{
 		codecs::CODEC_TYPE_AAC,
@@ -14,159 +13,155 @@ use symphonia::{
 	default::formats::IsoMp4Reader,
 };
 
-const ESCAPED_OBJECT_TYPE: u8 = 31;
-const USAC_OBJECT_TYPE: u8 = 42;
-/// Two channels of the longest USAC frame.
-const MAX_FRAME_SAMPLES: usize = 2 * 4096;
-/// Most frames build on the ones before, so a seek starts this much early to meet one that stands alone. Audible has one every second.
-const PREROLL: Duration = Duration::from_secs(2);
+#[cfg(target_os = "macos")]
+use crate::macos_xhe_aac::FrameDecoder;
+#[cfg(target_os = "windows")]
+use crate::windows_xhe_aac::FrameDecoder;
 
-/// Plays MP4 files holding xHE-AAC (also called USAC), which Audible uses for its newer books and Symphonia can't decode.
+const ESCAPED_OBJECT_TYPE: u64 = 31;
+const USAC_OBJECT_TYPE: u64 = 42;
+/// Most frames build on the ones before, so a seek starts this much early to meet one that stands alone. Audible has one every second.
+const PRE_ROLL: Duration = Duration::from_secs(2);
+
+/// Plays MP4 files holding xHE-AAC (also called USAC), which some Audible books are in and Symphonia has no decoder for.
+///
+/// The system decodes it, but Symphonia still reads the file: Core Audio's own reader turns down some of these books.
 pub struct XheAacSource {
-	format: Box<dyn FormatReader>,
-	decoder: Decoder,
-	config: Box<[u8]>,
-	track_id: u32,
+	reader: IsoMp4Reader,
+	decoder: FrameDecoder,
+	config: Config,
+	track: u32,
 	time_base: TimeBase,
 	total_duration: Option<Duration>,
-	channels: ChannelCount,
-	sample_rate: SampleRate,
-	pcm: Vec<i16>,
-	pcm_len: usize,
-	next_sample: usize,
-	/// Set until a frame that needs no earlier one arrives.
-	awaiting_independent_frame: bool,
+	/// The frames decoded since `decoding_from`, where the decoder was last started. That is `None` until a frame that stands alone arrives.
+	decoded_frames: u64,
+	decoding_from: Option<Duration>,
 	/// Audio before this is decoded but not played.
 	play_from: Duration,
+	decoded: Vec<f32>,
+	next: usize,
+}
+
+/// What a decoder has to be told before the first frame.
+pub struct Config {
+	/// The `AudioSpecificConfig` from the file.
+	pub bytes: Box<[u8]>,
+	pub channels: ChannelCount,
+	pub sample_rate: SampleRate,
 }
 
 impl XheAacSource {
 	pub fn open(path: &Path) -> Result<Self> {
-		let file = File::open(path).with_context(|| format!("failed to open '{}'", path.display()))?;
+		let file = File::open(path)?;
 		let stream = MediaSourceStream::new(Box::new(file), MediaSourceStreamOptions::default());
-		let format = IsoMp4Reader::try_new(stream, &FormatOptions::default()).context("not an MP4 file")?;
-		let track = format
+		let reader = IsoMp4Reader::try_new(stream, &FormatOptions::default()).context("not an MP4 file")?;
+		let (track, channels) = reader
 			.tracks()
 			.iter()
-			.find(|track| {
-				track.codec_params.codec == CODEC_TYPE_AAC
-					&& track.codec_params.extra_data.as_deref().is_some_and(is_usac)
-			})
+			.filter(|track| track.codec_params.codec == CODEC_TYPE_AAC)
+			.find_map(|track| Some((track, usac_channels(track.codec_params.extra_data.as_deref()?)?)))
 			.context("no xHE-AAC track")?;
 		let params = &track.codec_params;
-		let config = params.extra_data.clone().context("no xHE-AAC configuration")?;
-		let time_base = params.time_base.context("no time base")?;
-		let total_duration = params.n_frames.map(|frames| time_base.calc_time(frames).into());
-		let mut source = Self {
-			decoder: Decoder::with_config(&config)?,
-			config,
-			track_id: track.id,
-			time_base,
-			total_duration,
-			format: Box::new(format),
-			channels: NonZero::<u16>::MIN,
-			sample_rate: NonZero::<u32>::MIN,
-			pcm: vec![0; MAX_FRAME_SAMPLES],
-			pcm_len: 0,
-			next_sample: 0,
-			awaiting_independent_frame: true,
-			play_from: Duration::ZERO,
+		let config = Config {
+			bytes: params.extra_data.clone().context("no xHE-AAC configuration")?,
+			channels,
+			sample_rate: params.sample_rate.and_then(SampleRate::new).context("no sample rate")?,
 		};
-		// The channels and sample rate are only certain once a frame is decoded.
-		if !source.decode_next()? {
+		let time_base = params.time_base.context("no time base")?;
+		let mut source = Self {
+			track: track.id,
+			time_base,
+			total_duration: params.n_frames.map(|frames| time_base.calc_time(frames).into()),
+			decoder: FrameDecoder::new(&config)?,
+			config,
+			reader,
+			decoded_frames: 0,
+			decoding_from: None,
+			play_from: Duration::ZERO,
+			decoded: Vec::new(),
+			next: 0,
+		};
+		// A decoder can take the configuration and still turn down the audio.
+		source.refill()?;
+		if source.decoded.is_empty() {
 			bail!("no xHE-AAC audio could be decoded");
 		}
 		Ok(source)
 	}
 
-	/// Decodes up to the next frame with something to play. `false` is the end of the file.
-	fn decode_next(&mut self) -> Result<bool> {
+	/// Decodes up to the next stretch with something to play. Nothing in `decoded` afterwards is the end of the file.
+	fn refill(&mut self) -> Result<()> {
 		loop {
-			let packet = match self.format.next_packet() {
+			self.decoded.clear();
+			self.next = 0;
+			let packet = match self.reader.next_packet() {
 				Ok(packet) => packet,
-				Err(Error::IoError(err)) if err.kind() == ErrorKind::UnexpectedEof => return Ok(false),
+				Err(Error::IoError(err)) if err.kind() == ErrorKind::UnexpectedEof => return Ok(()),
 				Err(err) => return Err(err.into()),
 			};
-			if packet.track_id() != self.track_id {
+			if packet.track_id() != self.track {
 				continue;
 			}
-			// A USAC frame opens with the bit that says whether it stands alone.
-			if self.awaiting_independent_frame && packet.data.first().is_none_or(|byte| byte & 0x80 == 0) {
+			// A frame opens with the bit that says whether it stands alone.
+			if self.decoding_from.is_none() && packet.data.first().is_none_or(|byte| byte & 0x80 == 0) {
 				continue;
 			}
-			self.awaiting_independent_frame = false;
-			// A damaged frame is skipped, as rodio does for the other formats.
-			if self.decoder.fill(&packet.data).is_err() {
+			let decoding_from = *self.decoding_from.get_or_insert_with(|| self.time_base.calc_time(packet.ts()).into());
+			if let Err(err) = self.decoder.decode(&packet.data, &mut self.decoded) {
+				// One damaged frame shouldn't end the book.
+				tracing::debug!(error = %format!("{err:#}"), "audio: skipped an xHE-AAC frame");
 				continue;
 			}
-			let Ok(frame) = self.decoder.decode_frame(&mut self.pcm, DecodeFlags::empty()) else { continue };
-			let len = frame.samples().len();
-			let info = self.decoder.stream_info();
-			let (Some(channels), Some(sample_rate)) = (
-				u16::try_from(info.num_channels()).ok().and_then(NonZero::new),
-				u32::try_from(info.sample_rate()).ok().and_then(NonZero::new),
-			) else {
-				continue;
-			};
-			let start = Duration::from(self.time_base.calc_time(packet.ts()));
-			let early_frames =
-				self.play_from.saturating_sub(start).as_micros() * u128::from(sample_rate.get()) / 1_000_000;
-			let skip = usize::try_from(early_frames).unwrap_or(usize::MAX).saturating_mul(usize::from(channels.get()));
-			if skip >= len {
-				continue;
+			let rate = u128::from(self.sample_rate().get());
+			let channels = usize::from(self.channels().get());
+			// How much of what has been decoded since the start comes before the place to play from.
+			let early = self.play_from.saturating_sub(decoding_from).as_nanos() * rate / 1_000_000_000;
+			let early = early.saturating_sub(u128::from(self.decoded_frames));
+			self.decoded_frames += (self.decoded.len() / channels) as u64;
+			self.next = usize::try_from(early).unwrap_or(usize::MAX).saturating_mul(channels);
+			if self.next < self.decoded.len() {
+				return Ok(());
 			}
-			self.channels = channels;
-			self.sample_rate = sample_rate;
-			self.pcm_len = len;
-			self.next_sample = skip;
-			return Ok(true);
 		}
 	}
 
 	fn seek(&mut self, position: Duration) -> Result<()> {
-		let time = position.saturating_sub(PREROLL).into();
-		self.format.seek(SeekMode::Accurate, SeekTo::Time { time, track_id: Some(self.track_id) })?;
-		self.decoder = Decoder::with_config(&self.config)?;
-		self.awaiting_independent_frame = true;
+		let time = position.saturating_sub(PRE_ROLL).into();
+		self.reader.seek(SeekMode::Accurate, SeekTo::Time { time, track_id: Some(self.track) })?;
+		self.decoder = FrameDecoder::new(&self.config)?;
+		self.decoded_frames = 0;
+		self.decoding_from = None;
 		self.play_from = position;
-		self.pcm_len = 0;
-		self.next_sample = 0;
-		self.decode_next()?;
-		Ok(())
+		self.refill()
 	}
 }
 
 impl Iterator for XheAacSource {
-	type Item = f32;
+	type Item = Sample;
 
-	fn next(&mut self) -> Option<f32> {
-		if self.next_sample >= self.pcm_len {
-			match self.decode_next() {
-				Ok(true) => {}
-				Ok(false) => return None,
-				Err(err) => {
-					tracing::warn!(error = %format!("{err:#}"), "xHE-AAC playback stopped early");
-					return None;
-				}
-			}
+	fn next(&mut self) -> Option<Sample> {
+		if self.next >= self.decoded.len()
+			&& let Err(err) = self.refill()
+		{
+			tracing::warn!(error = %format!("{err:#}"), "audio: xHE-AAC playback stopped early");
 		}
-		let sample = self.pcm[self.next_sample];
-		self.next_sample += 1;
-		Some(f32::from(sample) / 32768.0)
+		let sample = *self.decoded.get(self.next)?;
+		self.next += 1;
+		Some(sample)
 	}
 }
 
 impl Source for XheAacSource {
 	fn current_span_len(&self) -> Option<usize> {
-		Some(self.pcm_len)
+		None
 	}
 
 	fn channels(&self) -> ChannelCount {
-		self.channels
+		self.decoder.channels()
 	}
 
 	fn sample_rate(&self) -> SampleRate {
-		self.sample_rate
+		self.decoder.sample_rate()
 	}
 
 	fn total_duration(&self) -> Option<Duration> {
@@ -178,10 +173,26 @@ impl Source for XheAacSource {
 	}
 }
 
-/// Reads the audio object type that opens an AAC config: five bits, or six more after an escape.
-fn is_usac(config: &[u8]) -> bool {
-	matches!(config, [first, second, ..]
-		if first >> 3 == ESCAPED_OBJECT_TYPE && 32 + ((first & 0b111) << 3 | second >> 5) == USAC_OBJECT_TYPE)
+/// The channels an `AudioSpecificConfig` announces, or `None` if it isn't for xHE-AAC.
+fn usac_channels(config: &[u8]) -> Option<ChannelCount> {
+	const EXPLICIT_SAMPLE_RATE: u64 = 15;
+	let mut start = [0; 8];
+	let len = config.len().min(start.len());
+	start[..len].copy_from_slice(&config[..len]);
+	let mut bits = u64::from_be_bytes(start);
+	let mut take = |count: u32| {
+		let value = bits >> (u64::BITS - count);
+		bits <<= count;
+		value
+	};
+	if take(5) != ESCAPED_OBJECT_TYPE || 32 + take(6) != USAC_OBJECT_TYPE {
+		return None;
+	}
+	if take(4) == EXPLICIT_SAMPLE_RATE {
+		take(24);
+	}
+	// xHE-AAC is only ever mono or stereo.
+	u16::try_from(take(4)).ok().filter(|channels| *channels <= 2).and_then(ChannelCount::new)
 }
 
 #[cfg(test)]
@@ -189,11 +200,15 @@ mod tests {
 	use super::*;
 
 	#[test]
-	fn tells_xhe_aac_from_other_aac() {
-		assert!(is_usac(&[0xf9, 0x48, 0x44, 0x22]));
-		// AAC-LC, HE-AAC, the escaped ALS type, and nothing at all.
-		for config in [&[0x12, 0x10][..], &[0x2b, 0x92, 0x08, 0x00], &[0xf8, 0x80], &[]] {
-			assert!(!is_usac(config), "{config:x?}");
+	fn tells_xhe_aac_and_its_channels_from_other_aac() {
+		let channels = |config: &[u8]| usac_channels(config).map(ChannelCount::get);
+		assert_eq!(channels(&[0xf9, 0x48, 0x44, 0x22]), Some(2));
+		assert_eq!(channels(&[0xf9, 0x48, 0x24, 0x22]), Some(1));
+		// The sample rate spelled out, as 44100 in 24 bits.
+		assert_eq!(channels(&[0xf9, 0x5e, 0x01, 0x58, 0x88, 0x40]), Some(2));
+		// AAC-LC, HE-AAC, ALS, which is escaped too, and nothing at all.
+		for config in [&[0x12, 0x10][..], &[0x2b, 0x92, 0x08, 0x00], &[0xf8, 0x88, 0x40], &[]] {
+			assert_eq!(channels(config), None, "{config:x?}");
 		}
 	}
 }
