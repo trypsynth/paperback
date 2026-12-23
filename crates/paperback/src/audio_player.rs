@@ -23,6 +23,8 @@ use rodio::{Decoder, DeviceSinkBuilder, MixerDeviceSink, Player, Source};
 use rodio_wsola::WsolaSourceExt;
 use zip::ZipArchive;
 
+#[cfg(any(target_os = "macos", target_os = "windows"))]
+use crate::xhe_aac::XheAacSource;
 use crate::{
 	audio_file::AudioFile,
 	opus_source::{OpusSource, is_ogg_opus},
@@ -434,8 +436,16 @@ fn open_decoder(path: &Path) -> Result<FileDecoder> {
 	if let Some(extension) = path.extension().and_then(|extension| extension.to_str()) {
 		builder = builder.with_hint(extension);
 	}
-	let decoder = builder.build().with_context(|| format!("failed to decode '{}'", path.display()))?;
-	Ok(Box::new(decoder))
+	let err = match builder.build() {
+		Ok(decoder) => return Ok(Box::new(decoder)),
+		Err(err) => err,
+	};
+	#[cfg(any(target_os = "macos", target_os = "windows"))]
+	match XheAacSource::open(path) {
+		Ok(source) => return Ok(Box::new(source)),
+		Err(err) => tracing::debug!(error = %format!("{err:#}"), "audio: not playable as xHE-AAC either"),
+	}
+	Err(err).with_context(|| format!("failed to decode '{}'", path.display()))
 }
 
 fn duration_ms(duration: Duration) -> u64 {
