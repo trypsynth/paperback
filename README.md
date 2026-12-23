@@ -83,9 +83,9 @@ To build the iOS app, you need a Mac with Xcode. To build it and start it in the
 cargo ios run
 ```
 
-This builds the reading engine for devices and the Simulator, generates the Swift bindings and translations that the Xcode project uses, then builds the app and starts it. It uses the booted simulator, or the newest iPhone simulator if none is booted. To pick one, add `--simulator` with its name or UDID, like `--simulator "iPhone 17"`. To keep printing the app's output until it quits, add `--console`.
+This builds the reading engine for the Simulator (or only for devices with `--device`, below), generates the Swift bindings and translations that the Xcode project uses, then builds the app and starts it. It uses the booted simulator, or the newest iPhone simulator if none is booted. To pick one, add `--simulator` with its name or UDID, like `--simulator "iPhone 17"`. To keep printing the app's output until it quits, add `--console`.
 
-`cargo ios` (with no `run`) builds the Rust parts. Afterwards, you can also open `ios/Paperback.xcodeproj` and build in Xcode.
+`cargo ios` (with no `run`) builds the Rust parts for both devices and the Simulator. Afterwards, you can also open `ios/Paperback.xcodeproj` and build in Xcode.
 
 The Simulator doesn't work well with VoiceOver, so this is mostly for agents testing their work. To try Paperback yourself, run it on a device instead.
 
