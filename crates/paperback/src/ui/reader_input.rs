@@ -302,7 +302,7 @@ const fn is_selection_command(action: ActionId) -> bool {
 
 // Takes the key and modifiers, not a `KeyboardEvent`, so it can be tested outside a running app; Shift and Alt chords are left for the reader's own bindings.
 #[cfg(not(target_os = "macos"))]
-const fn stock_edit_command(key: i32, control: bool, alt: bool, shift: bool) -> Option<i32> {
+pub(in crate::ui) const fn stock_edit_command(key: i32, control: bool, alt: bool, shift: bool) -> Option<i32> {
 	if !control || alt || shift {
 		return None;
 	}

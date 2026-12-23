@@ -12,9 +12,14 @@ use super::{
 	DocumentManager, FindDialogState, MainWindow, background, commands, dialogs, find, get_update_channel, help, menu,
 	menu_edit, menu_file, menu_go, menu_ids, menu_tools, menu_view, sleep_timer, updater,
 };
+#[cfg(not(target_os = "macos"))]
+use crate::ui::reader_input;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 use crate::ui::scribe_conversion;
-use crate::{problem_report, ui::navigation::announce_for_command};
+use crate::{
+	problem_report,
+	ui::{availability, navigation::announce_for_command},
+};
 
 impl MainWindow {
 	pub(super) fn bind_menu_events(
@@ -255,8 +260,16 @@ impl MainWindow {
 /// Accelerators turn a shortcut into a menu command before the text control sees it, so the mark is set on `CHAR_HOOK`, the last point the key is still a key.
 /// On macOS `mac_shortcuts` sets the mark itself for menu shortcuts; this hook covers keys left to wxWidgets.
 /// On Windows Ctrl/Alt punctuation chords have no accelerator (see `menu::is_punctuation_chord`), so this hook runs them; plain punctuation stays with the book so typing elsewhere is never a shortcut.
-pub(super) fn bind_key_source(frame: &Frame, config: &Rc<Mutex<ConfigManager>>, from_keyboard: Rc<Cell<bool>>) {
+/// It is also where a shortcut for a command that can't run is answered: a disabled item takes its accelerator with it, so nothing downstream would ever hear the key (see `availability`).
+pub(super) fn bind_key_source(
+	frame: &Frame,
+	config: &Rc<Mutex<ConfigManager>>,
+	doc_manager: &Rc<Mutex<DocumentManager>>,
+	live_region_label: StaticText,
+	from_keyboard: Rc<Cell<bool>>,
+) {
 	let config = Rc::clone(config);
+	let dm = Rc::clone(doc_manager);
 	#[cfg(target_os = "windows")]
 	let frame_for_hook = *frame;
 	frame.bind_internal(EventType::CHAR_HOOK, move |event| {
@@ -275,6 +288,27 @@ pub(super) fn bind_key_source(frame: &Frame, config: &Rc<Mutex<ConfigManager>>, 
 			.and_then(|action| cfg.get_shortcut_chord(action))
 			.is_some_and(|chord| menu::is_punctuation_chord(&chord));
 		drop(cfg);
+		// Ahead of the mark below: nothing follows to read it, and it would be left for the next menu click.
+		let command = action.map(menu_ids::action_to_menu_id);
+		#[cfg(not(target_os = "macos"))]
+		let command = command.or_else(|| {
+			reader_input::stock_edit_command(key, event.control_down(), event.alt_down(), event.shift_down())
+		});
+		let missing = match command {
+			Some(id) => availability::unavailable(id, &dm),
+			None if availability::is_document_key(key, event.control_down(), event.alt_down(), event.shift_down()) => {
+				availability::missing_document(&dm)
+			}
+			None => None,
+		};
+		// A key typed into a field is the reader's own; the lookup is only paid for by a key that would be announced.
+		if let Some(missing) = missing
+			&& !availability::is_typing_in(event.get_event_object())
+		{
+			availability::announce(missing, live_region_label);
+			event.skip(false);
+			return;
+		}
 		if action.is_some() {
 			from_keyboard.set(true);
 		}

@@ -24,7 +24,7 @@ use super::{DocumentManager, DocumentTab};
 use crate::{
 	ocr::{self, OcrError},
 	ui::{
-		app,
+		app, availability,
 		navigation::{announce, announce_for_command, announce_waiting_for_command},
 		text_render::reload_window_around,
 	},
@@ -155,8 +155,7 @@ impl DocumentManager {
 	pub fn recognize_current_page(&mut self, from_keyboard: bool) {
 		let label = self.live_region_label;
 		let Some(tab) = self.active_tab() else {
-			// TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-			announce_for_command(label, from_keyboard, t("No document open."));
+			announce_for_command(label, from_keyboard, availability::no_document());
 			return;
 		};
 		if tab.ocr_job.is_some() {
@@ -179,8 +178,7 @@ impl DocumentManager {
 	pub fn start_batch_ocr(&mut self, start: i32, end: i32, include_text_pages: bool) {
 		let label = self.live_region_label;
 		let Some(tab) = self.active_tab() else {
-			// TRANSLATORS: Announced when batch OCR is triggered with no document open
-			announce(label, t("No document open."));
+			announce(label, availability::no_document());
 			return;
 		};
 		if tab.ocr_job.is_some() {
