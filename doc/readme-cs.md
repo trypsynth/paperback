@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback - verze 1.3
 
@@ -54,6 +54,7 @@ Pokud JAWS mlčí, když stisknete klávesu, která by měla něco oznámit, ote
 
 Paperback podporuje následující formáty a přípony:
 
+* Zvukové soubory (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), rozdělené na kapitoly, pokud je soubor FLAC, Ogg nebo Opus obsahuje
 * Braillovské knihy BARD z National Library Service, čtené jako jedna kniha složená ze všech svazků, zpětně převedené podle braillské tabulky uvedené v jejich balíčku (soubor `.zip` stažený z BARD nebo po rozbalení jeho `.bopf`)
 * Soubory Braille Ready Files a knihy ve formátu Portable Embosser Format, zpětně převedené do černotisku podle braillské tabulky, kterou zvolíte (`.brf`, a `.brl` z Duxbury a MicroBraille, `.pef`). Anglická kniha se čte v kódu, v němž je zapsána, tedy EBAE nebo UEB, i když je vaše tabulka nastavena na ten druhý, protože soubor neuvádí, o který jde. Pomocí Zobrazit > Braillský kód nastavíte kód pro jednu knihu ručně.
 * Japonské braillské soubory z BES a z editorů, které je zapisují, zpětně převedené do kany pomocí japonského braillského překladače [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kandži se zpět získat nedají, protože braillský přepis textu uchovává jen jeho čtení. Řádky, které přepisovatel označil jako nadpisy, jsou nadpisy i v Paperback a vytvářejí obsah.
@@ -179,6 +180,9 @@ Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké kláv
 * `Alt+F9` (macOS: `Cmd+F9`): Označí začátek výběru, takže vše odtud až do místa, kam se dostanete, lze zkopírovat najednou.
 * `Alt+F10` (macOS: `Cmd+F10`): Zkopíruje vše od označeného začátku výběru po aktuální pozici.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Přejde zpět na označený začátek výběru a značku ponechá na místě.
+* `F6`: Postupně rozšiřuje výběr o slovo, větu, řádek, odstavec, stránku a celý dokument. V macOS a Linuxu se krok po řádcích přeskočí, protože by vybral stejný text jako krok po odstavcích.
+* `Shift+F6`: Zmenší postupný výběr o jednu úroveň zpět a obnoví předchozí hranice výběru.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Přečte aktuálně vybraný text (pokud je vybráno několik celých stránek nebo celý dokument, oznámí pouze to, co je vybráno, například „Vybrána stránka.“, „Vybrány 2 stránky.“ nebo „Vybrán dokument.“).
 
 ### Nabídka Zobrazit
 
