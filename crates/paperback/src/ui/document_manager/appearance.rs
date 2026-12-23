@@ -74,7 +74,7 @@ impl DocumentManager {
 		let style = readability_style(&self.config.lock().unwrap());
 		for tab in &mut self.tabs {
 			let old_ctrl = tab.text_ctrl;
-			let current_doc_pos = tab.window.to_doc(old_ctrl.get_insertion_point());
+			let current_doc_pos = tab.reading_caret();
 			// A wrap toggle changes layout, not the loaded range, so only the current window is re-sliced.
 			let slice = tab.session.get_window(tab.window.start(), tab.window.end());
 			let text_ctrl =

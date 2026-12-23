@@ -61,12 +61,13 @@ impl DocumentManager {
 			if *tab.session.display_settings() == display {
 				continue;
 			}
-			let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let caret = tab.reading_caret();
 			let caret = tab.session.to_parsed(caret.min(tab.session.handle().document().buffer.end()));
 			tab.session.set_display_settings(display.clone());
 			show_at(tab, tab.session.to_shown(caret), &style);
 			// The mark was in the text as it was shown, which no longer is.
 			tab.selection_mark.set(None);
+			tab.incremental_selection.borrow_mut().take();
 		}
 		self.remember_display_maps();
 	}
@@ -255,7 +256,7 @@ pub(super) fn install_session(
 	style: &ReadabilityStyle,
 ) {
 	let new_fingerprint = read_fingerprint(tab.local_path());
-	let current_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+	let current_pos = tab.reading_caret();
 	let pos = current_pos.min(tab.session.handle().document().buffer.end());
 	// Uses the full `id_positions` key, not `nearest_fragment_before`, which strips EPUB's "path#" prefix and so fails the lookup after reparsing.
 	let anchors: Vec<(String, DocPos)> =
@@ -301,6 +302,7 @@ pub(super) fn install_session(
 	tab.disk_fingerprint = new_fingerprint;
 	// The caret was re-derived rather than carried over, so there's nothing honest to map the old mark onto.
 	tab.selection_mark.set(None);
+	tab.incremental_selection.borrow_mut().take();
 }
 
 /// Fills the tab's text control from its session around `position`, with the caret there.

@@ -24,7 +24,7 @@ impl DocumentManager {
 	pub fn reading_position(&self) -> Option<DocPos> {
 		let tab = self.active_tab()?;
 		let reading = self.caret_behind.filter(|_| self.speaker_tab.as_ref() == Some(&tab.file_path));
-		Some(reading.unwrap_or_else(|| navigation::doc_caret(tab)))
+		Some(reading.unwrap_or_else(|| tab.reading_caret()))
 	}
 
 	pub fn update_status_bar(&self) {

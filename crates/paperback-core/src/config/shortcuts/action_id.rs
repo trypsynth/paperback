@@ -250,6 +250,12 @@ actions! {
 	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 	JumpToSelectionStart, Edit, t("Jump to Selection Start"), alt_shift("F9"), mac: ctrl_shift("F9");
 	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+	ExpandSelection, Edit, t("Expand Selection"), key("F6");
+	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+	ReduceSelection, Edit, t("Reduce Selection"), shift("F6");
+	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+	ReadSelection, Edit, t("Read Selection"), ctrl("F6");
+	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 	ToggleWordWrap, View, t("Toggle Word Wrap"), ctrl_alt("W");
 	// TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 	PlayPauseAudio, Audio, t("Play/Pause Audio"), ctrl("Space"), mac: physical_ctrl("Space");
