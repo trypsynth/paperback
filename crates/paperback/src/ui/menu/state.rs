@@ -24,6 +24,7 @@ const DOCUMENT_DEPENDENT_IDS: &[i32] = &[
 	menu_ids::EXPORT_DOCUMENT_DATA,
 	menu_ids::EXPORT_TO_PLAIN_TEXT,
 	menu_ids::EXPORT_NOTES_AND_BOOKMARKS,
+	menu_ids::EXPORT_SELECTION,
 ];
 
 /// macOS leaves these to its native Edit menu.

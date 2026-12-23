@@ -28,7 +28,7 @@ mod remote;
 
 use cli::{Cli, Format};
 use inputs::Source;
-use pages::PageSelection;
+use pages::Selection;
 
 #[derive(Debug)]
 enum Destination<'a> {
@@ -67,7 +67,7 @@ fn main() -> Result<()> {
 		bail!("There is no braille table named '{name}'; --list-braille-tables lists them");
 	}
 	// Parsed up front so a bad specification is refused before a long parse rather than after it.
-	let selection = cli.pages.as_deref().map(PageSelection::parse).transpose()?;
+	let selection = Selection::from_flags(cli.pages.as_deref(), cli.lines.as_deref(), cli.percent.as_deref())?;
 	let listed = cli.files_from.as_deref().map(read_files_from).transpose()?;
 	let given = inputs::gather(&cli.input, listed)?;
 	let inputs = inputs::collect(&given);
@@ -131,12 +131,7 @@ fn destination(cli: &Cli, count: usize) -> Result<Destination<'_>> {
 }
 
 /// Carries on past failures: stopping at the first locked EPUB in a folder of a hundred leaves the reader nothing and no clue which one it was.
-fn run(
-	cli: &Cli,
-	inputs: &inputs::Inputs,
-	selection: Option<&PageSelection>,
-	destination: &Destination<'_>,
-) -> Result<()> {
+fn run(cli: &Cli, inputs: &inputs::Inputs, selection: Option<&Selection>, destination: &Destination<'_>) -> Result<()> {
 	if let Destination::Directory(dir) = destination {
 		// Up front, so a folder pb can't create is reported once rather than as every file's failure.
 		fs::create_dir_all(dir).with_context(|| format!("failed to create the folder {}", dir.display()))?;
@@ -208,7 +203,7 @@ fn at_once(cli: &Cli, count: usize) -> bool {
 fn convert_at_once<'s>(
 	cli: &Cli,
 	destination: &Destination<'_>,
-	selection: Option<&PageSelection>,
+	selection: Option<&Selection>,
 	files: &[&'s Source],
 	written: &mut HashMap<PathBuf, String>,
 ) -> Result<Vec<(&'s Source, Result<PathBuf>)>> {
@@ -263,7 +258,7 @@ fn convert_at_once<'s>(
 fn convert_file(
 	cli: &Cli,
 	destination: &Destination<'_>,
-	selection: Option<&PageSelection>,
+	selection: Option<&Selection>,
 	input: &Path,
 	shown: &str,
 ) -> Result<PathBuf> {
@@ -292,7 +287,7 @@ fn outcome(shown: &str, result: &Result<PathBuf>, reporting: bool, destination: 
 struct Job<'a> {
 	cli: &'a Cli,
 	destination: &'a Destination<'a>,
-	selection: Option<&'a PageSelection>,
+	selection: Option<&'a Selection>,
 	converter: Converter<'a>,
 	downloads: remote::Downloads,
 	written: HashMap<PathBuf, String>,
@@ -376,7 +371,7 @@ impl<'a> Converter<'a> {
 		self.cli.password.as_ref().or(self.remembered.as_ref())
 	}
 
-	fn convert(&mut self, input: &Path, shown: &str, selection: Option<&PageSelection>) -> Result<String> {
+	fn convert(&mut self, input: &Path, shown: &str, selection: Option<&Selection>) -> Result<String> {
 		let cli = self.cli;
 		input::check(input)?;
 		let file_path = input.to_string_lossy().into_owned();
@@ -415,7 +410,7 @@ impl<'a> Converter<'a> {
 		};
 		// Chosen from the parsed document, since an encrypted PDF's range can't be resolved before the password and repeated lines are judged over the whole document.
 		let mut doc = match selection {
-			Some(selection) => pages::apply(selection, &doc)?,
+			Some(selection) => selection.apply(&doc)?,
 			None => doc,
 		};
 		let ocr = ocr::Selection { image_pages: cli.ocr_image_pages, text_pages: cli.ocr_text_pages };
@@ -445,7 +440,7 @@ fn write_converted(
 	destination: &Destination<'_>,
 	input: &Path,
 	shown: &str,
-	selection: Option<&PageSelection>,
+	selection: Option<&Selection>,
 	converted: &str,
 	written: &mut HashMap<PathBuf, String>,
 ) -> Result<()> {
@@ -481,16 +476,16 @@ fn resolved(path: &Path) -> PathBuf {
 	inputs::same_file(&full)
 }
 
-fn target_for(cli: &Cli, input: &Path, selection: Option<&PageSelection>) -> PathBuf {
+fn target_for(cli: &Cli, input: &Path, selection: Option<&Selection>) -> PathBuf {
 	let stem = input.file_stem().map_or_else(String::new, |stem| stem.to_string_lossy().into_owned());
 	output_name(&stem, cli.format, selection)
 }
 
-/// The page range is in the name so two runs asking for different extracts don't replace each other.
-fn output_name(stem: &str, format: Format, selection: Option<&PageSelection>) -> PathBuf {
+/// The range is in the name so two runs asking for different extracts don't replace each other.
+fn output_name(stem: &str, format: Format, selection: Option<&Selection>) -> PathBuf {
 	let mut name = PathBuf::from(stem);
 	if let Some(selection) = selection {
-		let _ = write!(name.as_mut_os_string(), ".p{}", selection.label());
+		let _ = write!(name.as_mut_os_string(), ".{}", selection.suffix());
 	}
 	let _ = write!(name.as_mut_os_string(), ".{}", format.extension());
 	name
@@ -582,8 +577,17 @@ mod tests {
 	}
 
 	fn named(stem: &str, format: Format, pages: Option<&str>) -> String {
-		let selection = pages.map(|spec| PageSelection::parse(spec).expect("a page specification"));
+		let selection =
+			pages.map(|spec| Selection::from_flags(Some(spec), None, None).expect("a page specification").unwrap());
 		output_name(stem, format, selection.as_ref()).to_string_lossy().into_owned()
+	}
+
+	#[test]
+	fn line_and_percent_ranges_are_named_distinctly() {
+		let lines = Selection::from_flags(None, Some("1-20,50-end"), None).unwrap().unwrap();
+		assert_eq!(output_name("book", Format::Markdown, Some(&lines)), PathBuf::from("book.l1-20_50-end.md"));
+		let percent = Selection::from_flags(None, None, Some("10-25")).unwrap().unwrap();
+		assert_eq!(output_name("book", Format::Html, Some(&percent)), PathBuf::from("book.pct10-25.html"));
 	}
 
 	#[test]

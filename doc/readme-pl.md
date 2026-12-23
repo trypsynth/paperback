@@ -54,6 +54,7 @@ Jeśli JAWS milczy po naciśnięciu klawisza, który powinien wywołać komunika
 
 Paperback obsługuje następujące formaty i rozszerzenia:
 
+* Pliki audio (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`). Jeśli plik FLAC, Ogg lub Opus zawiera podział na rozdziały, Paperback go zachowuje.
 * Książki brajlowskie BARD z National Library Service, których wszystkie tomy są odczytywane jako jedna książka, przekształcane z brajla na tekst z użyciem kodu brajlowskiego wskazanego w pakiecie (archiwum `.zip` pobrane z BARD lub plik `.bopf` po jego rozpakowaniu)
 * Pliki BRF (Braille Ready Files), pliki `.brl` z programów Duxbury i MicroBraille oraz książki PEF (Portable Embosser Format), przekształcane z brajla na zwykły tekst przy użyciu wybranej tablicy brajlowskiej (`.brf`, `.pef`). Jeśli w Ustawieniach wybrano EBAE lub UEB, Paperback może rozpoznać w książce drugi z tych standardów i użyć go zamiast wybranego. Plik nie podaje tej informacji. Aby ręcznie ustawić standard dla jednej książki, w menu Widok wybierz Zapis brajlowski.
 * Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (`.bes`, `.bet`). Translator japońskiego brajla [MOMO](https://github.com/ji6czd/momo) przekształca je na zapis w kanie. Znaków kanji nie da się odtworzyć, bo zapis brajlowski zachowuje tylko ich wymowę. Wiersze oznaczone przez osobę przygotowującą zapis brajlowski jako nagłówki są też nagłówkami w Paperbacku i tworzą spis treści.

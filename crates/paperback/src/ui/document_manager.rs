@@ -1,5 +1,6 @@
 use std::{
 	cell::{Cell, RefCell},
+	ops::Range,
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
 	sync::Mutex,
@@ -100,6 +101,20 @@ impl DocumentTab {
 		}
 		let (from, to) = self.text_ctrl.get_selection();
 		self.session.text_range(self.window.to_doc(from), self.window.to_doc(to))
+	}
+
+	pub fn selection_range(&self) -> Option<Range<DocPos>> {
+		let doc_len = self.session.document_len();
+		let selection = self.text_ctrl.get_selection();
+		match window::copy_source(selection, self.text_ctrl.get_last_position(), self.window.is_whole_document(doc_len))
+		{
+			window::CopySource::Nothing => None,
+			window::CopySource::Selection => {
+				let (from, to) = selection;
+				Some(self.window.to_doc(from)..self.window.to_doc(to))
+			}
+			window::CopySource::WholeDocument => Some(DocPos::ZERO..doc_len.as_pos()),
+		}
 	}
 
 	pub fn active_incremental_selection(&self) -> Option<IncrementalSelection> {
