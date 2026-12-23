@@ -154,6 +154,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Uključuje opsežan dijalog za traženje, uključujući funkcije kao što su historija i podrška za regularne izraze.</li>
 <li>Može se koristiti kao prenosivi program ili instalirati uz automatsko postavljanje pridruživanja datoteka.</li>
 <li>Otvara više od dvadeset formata, navedenih pod “Trenutno podržane vrste datoteka”.</li>
+<li>Raspoređuje knjigu tako da se ugodno čita vidom: slike su na svom mjestu, oko naslova ima prostora, stranica po želji ima boju papira, a na kartici “Izgled” u “Postavkama” redovi se mogu ograničiti na otprilike onoliko znakova koliko odaberete, pa ih i čitač zaslona čita red po red.</li>
 <li>Čita bilo koji dokument naglas glasom koji odaberete, brzinom koja vam odgovara.</li>
 <li>Reprodukuje zvučne knjige, uz podesivu brzinu i oznake koje pamte tačno vrijeme.</li>
 <li>Čita skenirane PDF stranice pomoću OCR-a ugrađenog u Windows i macOS ili pomoću Tesseracta na Linuxu.</li>
@@ -175,8 +176,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="trenutno-podržane-vrste-datoteka">Trenutno podržane vrste datoteka</h2>
 <p>Paperback podržava sljedeće formate i ekstenzije:</p>
 <ul>
+<li>Zvučne datoteke (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), podijeljene na poglavlja kada ih FLAC, Ogg ili Opus datoteka ima</li>
 <li>BARD brajeve knjige National Library Service, koje se čitaju kao jedna knjiga od svih svojih svezaka i prevode natrag u običan tekst pomoću brajevog koda navedenog u njihovom paketu (<code>.zip</code> koji BARD preuzima ili njegov <code>.bopf</code> nakon raspakivanja)</li>
-<li>Braille Ready Files i Portable Embosser Format knjige, prevedene natrag u običan tekst pomoću brajeve tabele koju odaberete (<code>.brf</code>, <code>.pef</code>)</li>
+<li>Braille Ready Files i Portable Embosser Format knjige, prevedene natrag u običan tekst pomoću brajeve tabele koju odaberete (<code>.brf</code>, a <code>.brl</code> iz Duxburyja i MicroBraillea, <code>.pef</code>). Engleska knjiga čita se u kodu u kojem je napisana, EBAE ili UEB, čak i kada je vaša tabela onaj drugi, jer datoteka ne kaže koji je. “Prikaz” &gt; “Brajev kod” ručno određuje kod za jednu knjigu.</li>
 <li>Japanske brajeve datoteke iz programa BES i uređivača koji pišu taj format, prevedene natrag u kanu pomoću <a href="https://github.com/ji6czd/momo">MOMO</a> prevoditelja japanske brajice (<code>.bes</code>, <code>.bet</code>). Kanji se ne može vratiti, jer brajica čuva samo čitanje teksta. Redovi koje je prepisivač označio kao naslove naslovi su i u Paperbacku te čine sadržaj.</li>
 <li>Arhive stripova (<code>.cbz</code>, <code>.cbr</code>)</li>
 <li>CHM datoteke pomoći (<code>.chm</code>)</li>
@@ -186,6 +188,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>FB2 e-knjige (<code>.fb2</code>)</li>
 <li>GNU Info priručnike (<code>.info</code>, komprimovane gzipom ili ne, i podijeljene priručnike otvorene iz bilo kojeg njihovog dijela)</li>
 <li>HTML dokumente (<code>.htm</code>, <code>.html</code>, <code>.shtml</code>, <code>.xhtml</code>)</li>
+<li>Kurzweil 1000 knjige, s njihovim oznakama kao sadržajem te njihovim poveznicama i tekstualnim bilješkama (<code>.kes</code>)</li>
 <li>Stranice priručnika, u formatu <code>man</code> i BSD <code>mdoc</code> (od <code>.1</code> do <code>.9</code>, <code>.man</code>, <code>.roff</code>, kao i njihove gzip komprimovane verzije)</li>
 <li>Markdown dokumente (<code>.md</code>, <code>.markdown</code>, <code>.mdx</code>, <code>.mdown</code>, <code>.mdwn</code>, <code>.mkd</code>, <code>.mkdn</code>, <code>.mkdown</code>, <code>.ronn</code>)</li>
 <li>Microsoft Word dokumente (<code>.docx</code>, <code>.docm</code>, <code>.doc</code>)</li>
@@ -347,7 +350,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+.</code>: Ubrzava zvučnu naraciju.</li>
 <li><code>Ctrl+Shift+,</code>: Usporava zvučnu naraciju.</li>
 <li><code>Ctrl+'</code>: Pojačava zvučnu naraciju.</li>
-<li><code>Ctrl+;</code>: Utišava zvučnu naraciju.</li>
+<li><code>Ctrl+;</code>: Stišava zvučnu naraciju.</li>
 </ul>
 <h3 id="izbornik-alati">Izbornik “Alati”</h3>
 <ul>
@@ -392,14 +395,14 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="otvaranje-dokumenata">Otvaranje dokumenata</h3>
 <ul>
 <li>Koristite dugme “Otvori knjigu” ili otvorite dokument iz aplikacije Files (Datoteke) ili neke druge aplikacije i odaberite Paperback.</li>
-<li>Na iOS-u, kada nijedan dokument nije otvoren, “Isprobaj oglednu knjigu” otvara ilustrovanu knjigu <em>Alisa u Zemlji čuda</em> koja dolazi s aplikacijom. Sprema se u mapu Paperbacka u aplikaciji Files, pa je tamo možete izbrisati.</li>
+<li>Kada nijedan dokument nije otvoren, “Isprobaj oglednu knjigu” otvara ilustrovanu knjigu <em>Alisa u Zemlji čuda</em> koja dolazi s aplikacijom. Na iOS-u se sprema u mapu Paperbacka u aplikaciji Files, pa je tamo možete izbrisati.</li>
 <li>Na Androidu umjesto toga u postavkama možete uključiti ugrađeni pretraživač datoteka. Za njega je potrebna dozvola “Pristup svim datotekama”, a velike datoteke otvara odmah, bez prethodnog kopiranja.</li>
-<li>Dugo pritisnite dugme “Otvori knjigu” da biste uvezli ili izvezli podatke dokumenta (<code>.paperback</code>). To su iste datoteke koje koristi i verzija za računare. Na iOS-u dugi pritisak i radnje čitača zaslona na tom dugmetu otvaraju i “Nedavne dokumente”.</li>
+<li>Dugo pritisnite dugme “Otvori knjigu” ili koristite njegove radnje čitača zaslona da biste uvezli ili izvezli podatke dokumenta (<code>.paperback</code>). To su iste datoteke koje koristi i verzija za računare. Na iOS-u se tako otvaraju i “Nedavni dokumenti”, a na Androidu se tako otvara i dokument s web poveznice.</li>
 </ul>
 <h3 id="čitanje-i-slušanje">Čitanje i slušanje</h3>
-<p>Svaka aplikacija nudi dva načina čitanja dokumenta. U tekstualnom načinu rada tekst čitate pomoću čitača zaslona. U načinu čitanja naglas Paperback vam čita tekst glasom koji odaberete u postavkama i nastavlja čitati u pozadini i na zaključanom zaslonu. Na iOS-u se između njih prebacujete prekidačem “Slušanje” i “Čitanje” ispod kartica. Na Androidu se prebacujete iz izbornika “Više opcija”.</p>
+<p>Svaka aplikacija nudi dva načina čitanja dokumenta. U tekstualnom načinu rada tekst čitate pomoću čitača zaslona. U načinu čitanja naglas Paperback vam čita tekst glasom koji odaberete u postavkama i nastavlja čitati u pozadini i na zaključanom zaslonu. Između njih se prebacujete prekidačem “Slušanje” i “Čitanje” ispod kartica.</p>
 <p>Zvučne knjige, poput DAISY, M4B i MP3 knjiga, umjesto toga reprodukuju vlastiti snimak.</p>
-<p>U načinu čitanja naglas zaslon pokazuje koliko ste odmakli kroz knjigu. Na iOS-u je to klizač: kliznite po njemu prema gore ili dolje, ili ga povucite, da biste se kretali kroz knjigu postotak po postotak, odnosno kroz snimak u zvučnoj knjizi, a poglavlje u kojem se nalazite navedeno je na vrhu zaslona. Na Androidu ga dodirnite da biste umjesto toga vidjeli poglavlje: njegov naziv, koliko ste odmakli kroz njega i koliko je u njemu riječi preostalo, npr. “Poglavlje 3, 42%, 1.850 riječi je preostalo”. U zvučnoj knjizi prikazuje vrijeme, npr. “Poglavlje 3, 4:10 od 12:00, preostalo: 7:50”. Ponovo dodirnite da se vratite na cijelu knjigu.</p>
+<p>U načinu čitanja naglas poglavlje u kojem se nalazite navedeno je na vrhu zaslona, a klizač “Napredak kroz knjigu” pokazuje koliko ste odmakli kroz knjigu. Kliznite po njemu prema gore ili dolje, ili ga povucite, da biste se kretali kroz knjigu postotak po postotak, odnosno kroz snimak u zvučnoj knjizi. Na Androidu “Prikaži napredak poglavlja” ispod klizača pokazuje koliko ste odmakli kroz poglavlje i koliko je u njemu riječi preostalo, npr. “Poglavlje 3, 42%, 1.850 riječi je preostalo”. U zvučnoj knjizi prikazuje vrijeme, npr. “Poglavlje 3, 4:10 od 12:00, preostalo: 7:50”. Ponovo dodirnite da ga sakrijete.</p>
 <h3 id="traka-za-čitanje">Traka za čitanje</h3>
 <p>Traka na dnu zaslona sadrži, s lijeva na desno:</p>
 <ul>
@@ -421,17 +424,16 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <p>Oznake i bilješke iste su kao na računaru, pa se prenose između uređaja u <code>.paperback</code> datoteci dokumenta.</p>
 <h3 id="više-opcija">Više opcija</h3>
-<p>U izborniku “Više opcija” nalazi se sve ostalo. Neke stavke rade malo drugačije u svakoj od aplikacija.</p>
+<p>U izborniku “Više opcija” nalazi se sve ostalo, razvrstano u “Kretanje” i “Ova knjiga”. Neke stavke rade malo drugačije u svakoj od aplikacija.</p>
 <ul>
-<li><strong>Prebaci na čitanje naglas ili Prebaci na tekstualni način (Android):</strong> prebacuje između načina čitanja naglas i tekstualnog načina rada, opisanih iznad. U tekstualnom načinu rada stavka “Čitaj naglas” pokreće i pauzira čitanje naglas bez napuštanja tekstualnog načina rada.</li>
+<li><strong>Čitaj naglas (Android, u načinu “Čitanje”):</strong> pokreće i pauzira čitanje naglas bez napuštanja načina “Čitanje”.</li>
 <li><strong>Sadržaj:</strong> poglavlja knjige, otvorena na poglavlju koje trenutno čitate. Odaberite poglavlje da biste odmah prešli na njega. Stavke koje sadrže podređena poglavlja mogu se proširiti i sažeti pomoću radnji čitača zaslona.</li>
 <li><strong>Oznake:</strong> vaše oznake i bilješke u ovom dokumentu, opisane iznad.</li>
 <li><strong>Elementi:</strong> popis naslova ili poveznica u dokumentu. Između njih se prebacujete biračem “Vrsta” na iOS-u ili karticama na Androidu, a zatim odaberete stavku da biste prešli na nju.</li>
 <li><strong>Traži:</strong> upišite šta tražite ili odaberite raniju pretragu iz historije pretraživanja te odaberite želite li razlikovati velika i mala slova, tražiti samo cijele riječi ili koristiti regularni izraz. “Traži prethodno” i “Traži sljedeće” prelaze na rezultat i izgovaraju gdje ste se našli, a pretraga ostaje otvorena kako biste mogli nastaviti. U načinu čitanja naglas traženje se pojavljuje i kao jedinica kretanja na traci za čitanje, pa se i odatle možete kretati kroz rezultate. Opcija <strong>Zaustavi čitanje nakon rezultata pretrage</strong> u postavkama, pod “Tekst u govor”, podrazumijevano je uključena i zaustavlja čitanje nakon odlomka koji sadrži rezultat. Isključite je ako želite da se čitanje nastavi od rezultata, a da se kontrolama za prethodno i sljedeće na traci za čitanje i dalje krećete po pretrazi.</li>
 <li><strong>Idi na:</strong> prelazi na red, stranicu ili postotak dokumenta. Šta od toga želite, birate biračem “Način”.</li>
-<li><strong>Nedavni dokumenti</strong> (na iOS-u dugim pritiskom na dugme “Otvori knjigu”)<strong>:</strong> svi dokumenti koje ste otvorili, pri čemu svaki ima status “Trenutno otvoreno”, “Zatvoreno” ili “Datoteka nedostaje”. Svaki od njih ima dvije radnje čitača zaslona: “Ukloni” ga uklanja s popisa, a “Pronađi” vam omogućava da pronađete dokument čija je datoteka premještena. “Očisti nedavne dokumente” prazni popis bez brisanja ijednog dokumenta.</li>
+<li><strong>Nedavni dokumenti</strong> (na iOS-u dugim pritiskom na dugme “Otvori knjigu”; kada nijedan dokument nije otvoren, posljednjih nekoliko nalazi se i na glavnom zaslonu)<strong>:</strong> svi dokumenti koje ste otvorili, pri čemu svaki ima status “Trenutno otvoreno”, “Zatvoreno” ili “Datoteka nedostaje”. Svaki od njih ima dvije radnje čitača zaslona: “Ukloni” ga uklanja s popisa, a “Pronađi” vam omogućava da pronađete dokument čija je datoteka premještena. “Očisti nedavne dokumente” prazni popis bez brisanja ijednog dokumenta.</li>
 <li><strong>Zatvori sve</strong> (na iOS-u dugim pritiskom ili radnjom čitača zaslona na bilo kojoj kartici, kada ih je otvoreno više od jedne)<strong>:</strong> zatvara sve otvorene dokumente.</li>
-<li><strong>Broj riječi (Android):</strong> broj riječi u dokumentu. Na iOS-u ga prikazuju “Informacije o dokumentu”.</li>
 <li><strong>Informacije o dokumentu:</strong> naslov, autor, naziv datoteke, koliko ste odmakli kroz dokument te broj riječi, redova i znakova. Za zvučnu knjigu prikazuje i broj datoteka te, kada Paperback to može utvrditi, njihovo ukupno i prosječno trajanje.</li>
 <li><strong>Izvoz:</strong> sprema dokument kao običan tekst, HTML ili Markdown.</li>
 <li><strong>Odbrojavanje za spavanje:</strong> zaustavlja čitanje nakon 5, 10, 15, 30, 45 ili 60 minuta ili nakon vremena koje sami odredite. Ako ga ponovo otvorite dok radi, možete vidjeti koliko je vremena preostalo ili ga otkazati.</li>
@@ -439,7 +441,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Postavke:</strong>
 <ul>
 <li><strong>Tekst u govor:</strong> glas, brzina govora i visina glasa, dugme “Reprodukuj uzorak” za preslušavanje te pauza između odlomaka. Na Androidu možete odabrati i govorni mehanizam. Na iOS-u se ovdje nalazi i govorni rječnik: pravila koja mijenjaju način na koji se riječi izgovaraju, za sve glasove ili samo za neke.</li>
-<li><strong>Čitljivost:</strong> veličina teksta, prored, razmak između odlomaka, poravnanje i tekst visokog kontrasta. Na iOS-u možete birati i između svijetlog i tamnog izgleda, serifni font i toplu “Papirnu stranicu”, koja je podrazumijevano uključena, a u načinu “Čitanje” prikazuju se slike iz knjige, čije opise VoiceOver i dalje čita.</li>
+<li><strong>Čitljivost:</strong> veličina teksta, prored, razmak između odlomaka, poravnanje, tekst visokog kontrasta, serifni font i topla “Papirna stranica”, koja je podrazumijevano uključena. Na iOS-u možete birati i između svijetlog i tamnog izgleda. Obje aplikacije u načinu “Čitanje” prikazuju slike iz knjige, čije opise čitač zaslona i dalje čita.</li>
 <li><strong>Ponašanje:</strong> da li se vaši dokumenti ponovo otvaraju pri pokretanju aplikacije, u kojem smjeru klizanje po dugmetu za reprodukciju pomjera i da li se dugmad za prethodno i sljedeće skrivaju. Na Androidu se ovdje nalazi i ugrađeni pretraživač datoteka.</li>
 </ul>
 </li>
