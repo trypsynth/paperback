@@ -123,6 +123,7 @@ mod paragraph_styles {
 		rtf::{RtfBase, build_rtf, build_rtf_for_whole_control},
 		rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
 		support::{characters_at, font_info, hwnd, unit},
+		text_format::heading_space,
 		ui::reader_ctrl::ReaderCtrl,
 	};
 
@@ -199,6 +200,30 @@ mod paragraph_styles {
 		}
 	}
 
+	/// The RTF holds space above a heading itself (#1529), so the title differs from plain text in that alone.
+	#[expect(clippy::cast_possible_truncation, reason = "a heading's space in twips is small")]
+	fn assert_looks_unchanged_but_for_heading_space(
+		text_ctrl: TextCtrl,
+		unformatted: &[(CHARFORMATW, Layout)],
+		path: &str,
+	) {
+		let space = (f64::from(font_info(text_ctrl).point_size) * heading_space(2) * 20.0).round() as i32;
+		assert!(space > 0, "{path}: a heading holds space above itself");
+		let title = TITLE..LIST[0];
+		for (position, (now, &(format, layout))) in (0..).zip(appearance(text_ctrl).iter().zip(unformatted)) {
+			let expected = if title.contains(&position) {
+				(space, layout.1, layout.2, layout.3, layout.4, layout.5)
+			} else {
+				layout
+			};
+			assert_eq!(
+				*now,
+				(format, expected),
+				"{path}: position {position} looks as it does without paragraph formats"
+			);
+		}
+	}
+
 	/// Line spacing in twentieths of a line: the formatting pass stores one and a half and double as rules of their own, and RTF as a multiple.
 	fn line_spacing(pf: &PARAFORMAT2) -> i32 {
 		match pf.bLineSpacingRule {
@@ -264,7 +289,7 @@ mod paragraph_styles {
 		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf(CONTENT, &[], &FORMATS, &font_info(text_ctrl))));
 		assert_eq!(text_ctrl.get_value(), CONTENT, "rtf: the text is untouched");
 		assert_formatted(text_ctrl, "rtf");
-		assert_looks_unchanged(text_ctrl, &unformatted, "rtf");
+		assert_looks_unchanged_but_for_heading_space(text_ctrl, &unformatted, "rtf");
 		// An appended chunk's formats are local to the chunk, as a window extension's are.
 		let heading = [ParagraphFormat {
 			start: DocPos::ZERO,
