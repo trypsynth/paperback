@@ -285,12 +285,13 @@ mod tests {
 	}
 
 	#[test]
-	fn tools_category_holds_the_remaining_seven() {
+	fn tools_category_holds_the_tools_actions() {
 		assert_eq!(
 			ShortcutCategory::Tools.actions(),
 			[
 				ActionId::WordCount,
 				ActionId::DocumentInfo,
+				ActionId::ExportSelection,
 				ActionId::Options,
 				ActionId::SleepTimer,
 				ActionId::BatchOcr,

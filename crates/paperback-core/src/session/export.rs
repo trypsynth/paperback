@@ -14,7 +14,7 @@ use super::{
 };
 use crate::{
 	config::compute_document_hash,
-	document::{DocLen, DocPos, MarkerType},
+	document::{DocLen, DocPos, DocumentHandle, MarkerType},
 	export::{ExportFormat, html as export_html, render},
 	parser,
 	reader_core::{encode_url_fragment, nearest_fragment_before},
@@ -234,6 +234,11 @@ impl DocumentSession {
 		} else {
 			Ok(false)
 		}
+	}
+
+	#[must_use]
+	pub fn extract_range(&self, range: Range<DocPos>) -> Option<DocumentHandle> {
+		self.handle.document().extract_ranges(&[range]).map(DocumentHandle::new)
 	}
 
 	pub fn export_as(&self, output_path: &str, format: ExportFormat) -> io::Result<()> {
