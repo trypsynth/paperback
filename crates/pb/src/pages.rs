@@ -1,17 +1,57 @@
 //! A page is a `PageBreak` marker, the same definition the app uses; `ParserFlags::SUPPORTS_PAGES` is deliberately unset for presentations, so keying off it would make pb disagree with the app.
-//! A specification is parsed before the document is read and resolved against its page count after, which is what lets `80-end` work.
-use std::ops::RangeInclusive;
+//! A specification is parsed before the document is read and resolved against its counts after, which is what lets `80-end` work.
+use std::ops::{Range, RangeInclusive};
 
 use anyhow::{Result, bail};
-use paperback_core::document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, TocItem};
+use paperback_core::document::{DocLen, DocPos, Document, MarkerType};
+
+#[derive(Debug, Clone)]
+pub enum Selection {
+	Pages(RangeList),
+	Lines(RangeList),
+	Percent(PercentSelection),
+}
+
+impl Selection {
+	pub fn from_flags(pages: Option<&str>, lines: Option<&str>, percent: Option<&str>) -> Result<Option<Self>> {
+		if let Some(spec) = pages {
+			return RangeList::parse(spec, "--pages", "page", "pages").map(|selection| Some(Self::Pages(selection)));
+		}
+		if let Some(spec) = lines {
+			return RangeList::parse(spec, "--lines", "line", "lines").map(|selection| Some(Self::Lines(selection)));
+		}
+		if let Some(spec) = percent {
+			return PercentSelection::parse(spec).map(|selection| Some(Self::Percent(selection)));
+		}
+		Ok(None)
+	}
+
+	#[must_use]
+	pub fn suffix(&self) -> String {
+		match self {
+			Self::Pages(list) => format!("p{}", list.label()),
+			Self::Lines(list) => format!("l{}", list.label()),
+			Self::Percent(list) => format!("pct{}", list.label()),
+		}
+	}
+
+	pub fn apply(&self, doc: &Document) -> Result<Document> {
+		let (ranges, empty_message) = match self {
+			Self::Pages(list) => (page_ranges(list, doc)?, "no text on the pages asked for"),
+			Self::Lines(list) => (line_ranges(list, doc)?, "no text on the lines asked for"),
+			Self::Percent(list) => (percent_ranges(list, doc)?, "no text in the percentages asked for"),
+		};
+		doc.extract_ranges(&ranges).ok_or_else(|| anyhow::anyhow!(empty_message))
+	}
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum PageRange {
+enum BoundRange {
 	Fixed(usize, usize),
 	ToEnd(usize),
 }
 
-impl PageRange {
+impl BoundRange {
 	const fn start(&self) -> usize {
 		match *self {
 			Self::Fixed(start, _) | Self::ToEnd(start) => start,
@@ -25,8 +65,8 @@ impl PageRange {
 		}
 	}
 
-	fn last(&self, page_count: usize) -> usize {
-		self.end().unwrap_or(page_count)
+	fn last(&self, limit: usize) -> usize {
+		self.end().unwrap_or(limit)
 	}
 
 	/// `book.p7.md` reads as the page asked for, where `book.p7-7.md` reads as a range typed the long way.
@@ -39,48 +79,47 @@ impl PageRange {
 	}
 
 	/// For `8-700` against 417 pages this is 700, not 8, which is there.
-	const fn past_page(&self, page_count: usize) -> usize {
+	const fn past(&self, limit: usize) -> usize {
 		match self.end() {
-			Some(end) if end > page_count => end,
+			Some(end) if end > limit => end,
 			_ => self.start(),
 		}
 	}
 
-	/// A range running past the last page is refused, not shortened: `5-10` on five pages is a mistyped end, and five pages back would hide that.
-	fn resolve(&self, page_count: usize) -> Option<RangeInclusive<usize>> {
-		if self.start() > page_count || self.last(page_count) > page_count {
+	/// A range running past the end is refused, not shortened: `5-10` on five pages is a mistyped end, and five pages back would hide that.
+	fn resolve(&self, limit: usize) -> Option<RangeInclusive<usize>> {
+		if self.start() > limit || self.last(limit) > limit {
 			return None;
 		}
-		Some(self.start()..=self.last(page_count))
+		Some(self.start()..=self.last(limit))
 	}
 }
 
-/// Held as ranges rather than page numbers, because `end` can't become a number until the document is parsed.
+/// Held as ranges rather than numbers, because `end` can't become a number until the document is parsed.
 #[derive(Debug, Clone)]
-pub struct PageSelection(Vec<PageRange>);
+pub struct RangeList(Vec<BoundRange>);
 
-impl PageSelection {
+impl RangeList {
 	/// Semicolons work as commas, for a shell that makes commas awkward to type.
-	pub fn parse(spec: &str) -> Result<Self> {
+	pub fn parse(spec: &str, flag: &str, singular: &str, plural: &str) -> Result<Self> {
 		let mut ranges = Vec::new();
 		for element in spec.split([',', ';']) {
 			let element = element.trim();
 			if element.is_empty() {
-				// The all-empty specification is caught in `resolve`, which has the document to talk about.
-				bail!("no page given for the empty part of --pages \"{spec}\"");
+				bail!("no {singular} given for the empty part of {flag} \"{spec}\"");
 			}
-			ranges.push(parse_range(element, spec)?);
+			ranges.push(parse_range(element, spec, flag, singular, plural)?);
 		}
-		Ok(Self(merge(ranges)))
+		Ok(Self(merge(ranges, 1)))
 	}
 
-	fn pages(&self, page_count: usize) -> Result<Vec<usize>> {
+	fn indices(&self, count: usize, singular: &str) -> Result<Vec<usize>> {
 		let mut selected: Vec<usize> = self
 			.0
 			.iter()
 			.map(|range| {
-				range.resolve(page_count).ok_or_else(|| {
-					anyhow::anyhow!("page {} is past the last page of {page_count}", range.past_page(page_count))
+				range.resolve(count).ok_or_else(|| {
+					anyhow::anyhow!("{singular} {} is past the last {singular} of {count}", range.past(count))
 				})
 			})
 			.collect::<Result<Vec<_>>>()?
@@ -89,94 +128,120 @@ impl PageSelection {
 			.collect();
 		selected.sort_unstable();
 		selected.dedup();
-		Ok(selected.into_iter().map(|page| page - 1).collect())
-	}
-
-	pub fn resolve(&self, doc: &Document) -> Result<Vec<usize>> {
-		let breaks = page_breaks(doc);
-		if breaks.is_empty() {
-			bail!("{}", no_pages_message(doc));
-		}
-		// Checked here rather than left to `pages`, so the message names the document and its real page count.
-		for range in &self.0 {
-			if range.resolve(breaks.len()).is_none() {
-				bail!(
-					"page {} is past the last page; {} has {} {}",
-					range.past_page(breaks.len()),
-					describe(doc),
-					breaks.len(),
-					page_word(breaks.len())
-				);
-			}
-		}
-		self.pages(breaks.len())
+		Ok(selected.into_iter().map(|item| item - 1).collect())
 	}
 
 	/// Joined with `_` so `1-5;20` isn't `p1-5-20`, which reads as 1 to 520; built from the merged ranges so `5-10,7-12` and `5-12` name the same file.
 	#[must_use]
 	pub fn label(&self) -> String {
-		self.0.iter().map(PageRange::label).collect::<Vec<_>>().join("_")
+		self.0.iter().map(BoundRange::label).collect::<Vec<_>>().join("_")
 	}
 }
 
-fn parse_range(element: &str, spec: &str) -> Result<PageRange> {
+#[derive(Debug, Clone)]
+pub struct PercentSelection(Vec<BoundRange>);
+
+impl PercentSelection {
+	pub fn parse(spec: &str) -> Result<Self> {
+		let mut ranges = Vec::new();
+		for element in spec.split([',', ';']) {
+			let element = element.trim();
+			if element.is_empty() {
+				bail!("no percentage given for the empty part of --percent \"{spec}\"");
+			}
+			ranges.push(parse_percent_range(element, spec)?);
+		}
+		Ok(Self(merge(ranges, 0)))
+	}
+
+	#[must_use]
+	pub fn label(&self) -> String {
+		self.0.iter().map(BoundRange::label).collect::<Vec<_>>().join("_")
+	}
+}
+
+fn parse_range(element: &str, spec: &str, flag: &str, singular: &str, plural: &str) -> Result<BoundRange> {
 	let unreadable =
-		|| anyhow::anyhow!("cannot read \"{element}\" in --pages \"{spec}\" as a page number or a range of them");
-	let zero = || anyhow::anyhow!("page 0 in --pages \"{spec}\" does not exist; pages are numbered from 1");
+		|| anyhow::anyhow!("cannot read \"{element}\" in {flag} \"{spec}\" as a {singular} number or a range of them");
+	let zero = || anyhow::anyhow!("{singular} 0 in {flag} \"{spec}\" does not exist; {plural} are numbered from 1");
 	let Some((start, end)) = element.split_once('-') else {
 		// `+5` and `05` parse but aren't what anyone meant, so the round-trip check rejects them.
-		let page = element.parse::<usize>().map_err(|_| unreadable())?;
-		if element != page.to_string() {
-			return Err(unreadable());
-		}
-		if page == 0 {
+		let value = parse_number(element).ok_or_else(unreadable)?;
+		if value == 0 {
 			return Err(zero());
 		}
-		return Ok(PageRange::Fixed(page, page));
+		return Ok(BoundRange::Fixed(value, value));
 	};
 	let (start, end) = (start.trim(), end.trim());
-	let start = parse_page(start).ok_or_else(unreadable)?;
+	let start = parse_number(start).ok_or_else(unreadable)?;
 	if start == 0 {
 		return Err(zero());
 	}
 	// A capitalised format name elsewhere on the command line makes `End` a likely typing.
 	if end.eq_ignore_ascii_case("end") {
-		return Ok(PageRange::ToEnd(start));
+		return Ok(BoundRange::ToEnd(start));
 	}
-	let end = parse_page(end).ok_or_else(unreadable)?;
+	let end = parse_number(end).ok_or_else(unreadable)?;
 	if end == 0 {
 		return Err(zero());
 	}
 	if end < start {
-		bail!("--pages \"{spec}\" starts at page {start} but ends at page {end}, which is before it");
+		bail!("{flag} \"{spec}\" starts at {singular} {start} but ends at {singular} {end}, which is before it");
 	}
-	Ok(PageRange::Fixed(start, end))
+	Ok(BoundRange::Fixed(start, end))
 }
 
-fn parse_page(text: &str) -> Option<usize> {
-	let page = text.parse::<usize>().ok()?;
-	(text == page.to_string()).then_some(page)
+fn parse_percent_range(element: &str, spec: &str) -> Result<BoundRange> {
+	let Some((start, end)) = element.split_once('-') else {
+		bail!("use a range such as 25-50 in --percent \"{spec}\"");
+	};
+	let (start, end) = (start.trim(), end.trim());
+	let unreadable = || anyhow::anyhow!("cannot read \"{element}\" in --percent \"{spec}\" as a percentage range");
+	let start = parse_percent(start).ok_or_else(unreadable)?;
+	if start > 100 {
+		bail!("percentage {start} in --percent \"{spec}\" is past 100%");
+	}
+	if end.eq_ignore_ascii_case("end") {
+		return Ok(BoundRange::ToEnd(start));
+	}
+	let end = parse_percent(end).ok_or_else(unreadable)?;
+	if end > 100 {
+		bail!("percentage {end} in --percent \"{spec}\" is past 100%");
+	}
+	if end < start {
+		bail!("--percent \"{spec}\" starts at {start}% but ends at {end}%, which is before it");
+	}
+	Ok(BoundRange::Fixed(start, end))
 }
 
-fn merge(ranges: Vec<PageRange>) -> Vec<PageRange> {
+fn parse_percent(text: &str) -> Option<usize> {
+	parse_number(text.strip_suffix('%').unwrap_or(text).trim())
+}
+
+fn parse_number(text: &str) -> Option<usize> {
+	let value = text.parse::<usize>().ok()?;
+	(text == value.to_string()).then_some(value)
+}
+
+fn merge(ranges: Vec<BoundRange>, gap: usize) -> Vec<BoundRange> {
 	let mut sorted = ranges;
 	// Which of a `ToEnd` and a `Fixed` at the same start sorts first doesn't matter: the merge keeps the `ToEnd` either way.
 	sorted.sort_unstable_by_key(|range| (range.start(), range.end().is_some()));
-	let mut merged: Vec<PageRange> = Vec::new();
+	let mut merged: Vec<BoundRange> = Vec::new();
 	for range in sorted {
 		// Saturating, since a reader may write the largest page number there is.
 		let merged_into_previous = merged
 			.last()
-			.is_some_and(|previous| previous.end().is_none_or(|end| range.start() <= end.saturating_add(1)));
+			.is_some_and(|previous| previous.end().is_none_or(|end| range.start() <= end.saturating_add(gap)));
 		if !merged_into_previous {
 			merged.push(range);
 			continue;
 		}
 		let previous = merged.pop().expect("checked as present just above");
 		merged.push(match (previous, range) {
-			(PageRange::ToEnd(_), _) | (_, PageRange::ToEnd(_)) => PageRange::ToEnd(previous.start()),
-			(PageRange::Fixed(start, previous_end), PageRange::Fixed(_, end)) => {
-				PageRange::Fixed(start, previous_end.max(end))
+			(BoundRange::ToEnd(_), _) | (_, BoundRange::ToEnd(_)) => BoundRange::ToEnd(previous.start()),
+			(BoundRange::Fixed(start, previous_end), BoundRange::Fixed(_, end)) => {
+				BoundRange::Fixed(start, previous_end.max(end))
 			}
 		});
 	}
@@ -196,8 +261,86 @@ fn page_breaks(doc: &Document) -> Vec<DocPos> {
 	positions
 }
 
-const fn page_word(page_count: usize) -> &'static str {
-	if page_count == 1 { "page" } else { "pages" }
+fn page_ranges(selection: &RangeList, doc: &Document) -> Result<Vec<Range<DocPos>>> {
+	let breaks = page_breaks(doc);
+	if breaks.is_empty() {
+		bail!("{}", no_pages_message(doc));
+	}
+	for range in &selection.0 {
+		if range.resolve(breaks.len()).is_none() {
+			bail!(
+				"page {} is past the last page; {} has {} {}",
+				range.past(breaks.len()),
+				describe(doc),
+				breaks.len(),
+				plural(breaks.len(), "page", "pages")
+			);
+		}
+	}
+	let selected = selection.indices(breaks.len(), "page")?;
+	let total = doc.buffer.end();
+	Ok(selected
+		.into_iter()
+		.map(|page| {
+			let start = breaks[page];
+			let end = breaks.get(page + 1).copied().unwrap_or(total);
+			start..end
+		})
+		.collect())
+}
+
+fn line_ranges(selection: &RangeList, doc: &Document) -> Result<Vec<Range<DocPos>>> {
+	let line_count = doc.stats().line_count;
+	if line_count == 0 {
+		bail!("{} has no lines to select from", describe(doc));
+	}
+	for range in &selection.0 {
+		if range.resolve(line_count).is_none() {
+			bail!(
+				"line {} is past the last line; {} has {} {}",
+				range.past(line_count),
+				describe(doc),
+				line_count,
+				plural(line_count, "line", "lines")
+			);
+		}
+	}
+	let selected = selection.indices(line_count, "line")?;
+	let newlines = doc.buffer.newline_positions();
+	let total = doc.buffer.end();
+	Ok(selected
+		.into_iter()
+		.map(|line| {
+			let start = if line == 0 { DocPos::ZERO } else { newlines[line - 1] + DocLen::ONE };
+			let end = newlines.get(line).map_or(total, |&pos| pos + DocLen::ONE);
+			start..end
+		})
+		.collect())
+}
+
+fn percent_ranges(selection: &PercentSelection, doc: &Document) -> Result<Vec<Range<DocPos>>> {
+	let total = doc.buffer.end();
+	if total == DocPos::ZERO {
+		bail!("{} has no text to select from", describe(doc));
+	}
+	Ok(selection
+		.0
+		.iter()
+		.map(|range| {
+			let start = percent_pos(range.start(), total);
+			let end = percent_pos(range.last(100), total);
+			start..end
+		})
+		.collect())
+}
+
+fn percent_pos(percent: usize, total: DocPos) -> DocPos {
+	let raw = usize::try_from((percent as u128 * total.get() as u128).div_ceil(100)).unwrap_or_else(|_| total.get());
+	DocPos::from_raw(raw).min(total)
+}
+
+const fn plural<'a>(count: usize, singular: &'a str, plural: &'a str) -> &'a str {
+	if count == 1 { singular } else { plural }
 }
 
 /// This module never sees the file path.
@@ -214,92 +357,10 @@ fn no_pages_message(doc: &Document) -> String {
 	message
 }
 
-struct Span {
-	start: DocPos,
-	end: DocPos,
-	/// Where `start` landed in the new content.
-	offset: DocPos,
-	/// Tells two stretches apart from two halves of one continuous run.
-	page: usize,
-}
-
-/// Every marker, toc entry and id is rebased or dropped: renderers don't crash on stale positions, they produce plausible output that is wrong.
-pub fn apply(selection: &PageSelection, doc: &Document) -> Result<Document> {
-	let selected = selection.resolve(doc)?;
-	let breaks = page_breaks(doc);
-	let total = doc.buffer.end();
-	let mut content = String::new();
-	let mut spans: Vec<Span> = Vec::new();
-	for &page in &selected {
-		let start = breaks[page];
-		let end = breaks.get(page + 1).copied().unwrap_or(total);
-		if start >= end {
-			continue;
-		}
-		let page_text = doc.buffer.text(start..end);
-		let offset = DocLen::of(&content).as_pos();
-		// Adjacent pages already carry the parser's separator, so only a gap gets a break.
-		if spans.last().is_some_and(|previous| previous.page + 1 != page) {
-			content.push('\n');
-		}
-		content.push_str(page_text);
-		spans.push(Span { start, end, offset, page });
-	}
-	if spans.is_empty() {
-		bail!("no text on the pages asked for");
-	}
-	// A marker exactly on a page boundary stays with the page it heads.
-	let rebase = |position: DocPos| -> Option<DocPos> {
-		spans
-			.iter()
-			.find(|span| position >= span.start && position < span.end)
-			.or_else(|| spans.last().filter(|span| position == span.end))
-			.map(|span| span.offset + (position - span.start))
-	};
-	let mut buffer = DocumentBuffer::with_content(content);
-	for marker in &doc.buffer.markers {
-		let Some(position) = rebase(marker.position) else { continue };
-		let Some(span) = spans.iter().find(|span| marker.position >= span.start && marker.position < span.end) else {
-			continue;
-		};
-		// A marker running past the kept text makes the renderer emit an unopened closing tag or silently blank the tail.
-		let length = marker.length.min(span.end - marker.position);
-		if !marker.length.is_zero() && length.is_zero() {
-			continue;
-		}
-		buffer.add_marker(Marker {
-			mtype: marker.mtype,
-			position,
-			text: marker.text.clone(),
-			reference: marker.reference.clone(),
-			level: marker.level,
-			length,
-			prefix_length: marker.prefix_length,
-		});
-	}
-	let mut out = Document::new().with_title(doc.title.clone()).with_author(doc.author.clone());
-	out.toc_items = doc.toc_items.iter().filter_map(|item| rebase_toc(item, &rebase)).collect();
-	out.id_positions =
-		doc.id_positions.iter().filter_map(|(id, position)| rebase(*position).map(|at| (id.clone(), at))).collect();
-	out.spine_items.clone_from(&doc.spine_items);
-	out.manifest_items.clone_from(&doc.manifest_items);
-	out.audio_only = doc.audio_only;
-	out.set_buffer(buffer);
-	Ok(out)
-}
-
-/// A dropped entry's children go with it, since their positions mean nothing without their parent.
-fn rebase_toc(item: &TocItem, rebase: &impl Fn(DocPos) -> Option<DocPos>) -> Option<TocItem> {
-	let mut copy = item.clone();
-	copy.offset = rebase(item.offset)?;
-	copy.children = item.children.iter().filter_map(|child| rebase_toc(child, rebase)).collect();
-	Some(copy)
-}
-
 #[cfg(test)]
 mod tests {
 	use paperback_core::{
-		document::DocumentHandle,
+		document::{DocumentBuffer, DocumentHandle, Marker, TocItem},
 		export::{self, ExportFormat},
 	};
 
@@ -310,12 +371,20 @@ mod tests {
 
 	const LAST_PAGE: usize = usize::MAX;
 
+	fn parse_pages(spec: &str) -> Result<RangeList> {
+		RangeList::parse(spec, "--pages", "page", "pages")
+	}
+
 	fn pages(spec: &str) -> Vec<usize> {
-		PageSelection::parse(spec).expect("a valid --pages value").pages(PAGES).expect("the range fits the document")
+		parse_pages(spec).expect("a valid --pages value").indices(PAGES, "page").expect("the range fits the document")
 	}
 
 	fn message(spec: &str) -> String {
-		PageSelection::parse(spec).expect_err("the specification cannot be read").to_string()
+		parse_pages(spec).expect_err("the specification cannot be read").to_string()
+	}
+
+	fn apply_pages(spec: &str, doc: &Document) -> Result<Document> {
+		Selection::Pages(parse_pages(spec).expect("valid")).apply(doc)
 	}
 
 	#[test]
@@ -360,8 +429,8 @@ mod tests {
 
 	#[test]
 	fn the_largest_page_number_does_not_wrap_around_when_ranges_are_merged() {
-		let selection = PageSelection::parse(&format!("1-{LAST_PAGE},2")).expect("a valid --pages value");
-		assert_eq!(selection.0, vec![PageRange::Fixed(1, LAST_PAGE)]);
+		let selection = parse_pages(&format!("1-{LAST_PAGE},2")).expect("a valid --pages value");
+		assert_eq!(selection.0, vec![BoundRange::Fixed(1, LAST_PAGE)]);
 	}
 
 	#[test]
@@ -392,8 +461,8 @@ mod tests {
 
 	#[test]
 	fn end_is_read_in_any_case() {
-		assert!(PageSelection::parse("80-END").is_ok());
-		assert!(PageSelection::parse("80-End").is_ok());
+		assert!(parse_pages("80-END").is_ok());
+		assert!(parse_pages("80-End").is_ok());
 	}
 
 	#[test]
@@ -418,7 +487,7 @@ mod tests {
 	#[test]
 	fn text_that_is_not_a_range_is_refused() {
 		for spec in ["five", "5-x", "5-", "-10", "5..10", "5 10", "+5", "007"] {
-			assert!(PageSelection::parse(spec).is_err(), "{spec} was accepted");
+			assert!(parse_pages(spec).is_err(), "{spec} was accepted");
 		}
 	}
 
@@ -441,8 +510,7 @@ mod tests {
 	}
 
 	fn extract_document(spec: &str, doc: &Document) -> Document {
-		let selection = PageSelection::parse(spec).expect("a valid --pages value");
-		apply(&selection, doc).expect("the selection can be satisfied")
+		apply_pages(spec, doc).expect("the selection can be satisfied")
 	}
 
 	fn extract(spec: &str, doc: &Document) -> String {
@@ -489,8 +557,7 @@ mod tests {
 	#[test]
 	fn a_range_past_the_end_says_how_many_pages_there_are() {
 		let doc = document_of_pages(4, "Page");
-		let selection = PageSelection::parse("9-end").expect("valid");
-		let message = apply(&selection, &doc).expect_err("page 9 does not exist").to_string();
+		let message = apply_pages("9-end", &doc).expect_err("page 9 does not exist").to_string();
 		assert!(message.contains('9'), "{message}");
 		assert!(message.contains("4 pages"), "{message}");
 	}
@@ -500,8 +567,7 @@ mod tests {
 	fn a_range_running_off_the_end_is_refused_rather_than_truncated() {
 		let doc = document_of_pages(5, "Page");
 		for spec in ["5-10", "4-10", "3-99"] {
-			let selection = PageSelection::parse(spec).expect("valid");
-			let message = apply(&selection, &doc).expect_err("the range runs off the end").to_string();
+			let message = apply_pages(spec, &doc).expect_err("the range runs off the end").to_string();
 			assert!(message.contains("5 pages"), "{spec}: {message}");
 		}
 	}
@@ -510,14 +576,11 @@ mod tests {
 	#[test]
 	fn the_error_names_the_page_that_is_missing_rather_than_the_one_that_is_not() {
 		let doc = document_of_pages(417, "Page");
-		let selection = PageSelection::parse("8-700").expect("valid");
-		let message = apply(&selection, &doc).expect_err("page 700 does not exist").to_string();
+		let message = apply_pages("8-700", &doc).expect_err("page 700 does not exist").to_string();
 		assert!(message.contains("700"), "{message}");
 		assert!(!message.contains("page 8 is past"), "{message}");
 		assert!(message.contains("417 pages"), "{message}");
-
-		let selection = PageSelection::parse("900-end").expect("valid");
-		let message = apply(&selection, &doc).expect_err("page 900 does not exist").to_string();
+		let message = apply_pages("900-end", &doc).expect_err("page 900 does not exist").to_string();
 		assert!(message.contains("900"), "{message}");
 	}
 
@@ -532,8 +595,7 @@ mod tests {
 		let mut doc = Document::new().with_title("A Book".to_string());
 		doc.set_buffer(DocumentBuffer::with_content("chapter one\nchapter two\n".to_string()));
 		doc.toc_items = vec![TocItem::new("One".to_string(), String::new(), DocPos::ZERO)];
-		let selection = PageSelection::parse("1-2").expect("valid");
-		let message = apply(&selection, &doc).expect_err("there are no pages").to_string();
+		let message = apply_pages("1-2", &doc).expect_err("there are no pages").to_string();
 		assert!(message.contains("no pages"), "{message}");
 		assert!(message.contains("table of contents"), "{message}");
 	}
@@ -570,7 +632,7 @@ mod tests {
 	}
 
 	#[test]
-	fn a_marker_starting_on_a_discarded_page_is_dropped() {
+	fn a_marker_starting_on_a_discarded_page_covers_only_the_kept_text() {
 		let mut buffer = DocumentBuffer::new();
 		buffer.add_marker(Marker::new(MarkerType::PageBreak, DocPos::ZERO).with_text("Page 1".to_string()));
 		buffer.append("bold across\n");
@@ -587,10 +649,14 @@ mod tests {
 		doc.set_buffer(buffer);
 		let out = extract_document("2", &doc);
 		assert_eq!(out.buffer.content, "the rest\n");
-		assert!(
-			out.buffer.markers.iter().all(|marker| marker.mtype != MarkerType::Bold),
-			"a bold marker from the discarded page survived"
-		);
+		let bold: Vec<(DocPos, DocLen)> = out
+			.buffer
+			.markers
+			.iter()
+			.filter(|marker| marker.mtype == MarkerType::Bold)
+			.map(|marker| (marker.position, marker.length))
+			.collect();
+		assert_eq!(bold, [(DocPos::ZERO, DocLen::from_raw(4))]);
 	}
 
 	/// A table marker past the end of the extract made the HTML renderer skip every remaining character.
@@ -643,5 +709,31 @@ mod tests {
 		let doc = document_of_pages(1, "Page");
 		assert_eq!(extract("1", &doc), "page1 text\n");
 		assert_eq!(extract("1-end", &doc), "page1 text\n");
+	}
+
+	#[test]
+	fn lines_select_single_ranges_and_gaps() {
+		let mut doc = Document::new().with_title("Lines".to_string());
+		doc.set_buffer(DocumentBuffer::with_content("one\ntwo\nthree\nfour\n".to_string()));
+		let select = |spec: &str| Selection::from_flags(None, Some(spec), None).unwrap().unwrap().apply(&doc).unwrap();
+		assert_eq!(select("2").buffer.content, "two\n");
+		assert_eq!(select("2-3").buffer.content, "two\nthree\n");
+		assert_eq!(select("1,4").buffer.content, "one\n\nfour\n");
+		assert_eq!(select("3-end").buffer.content, "three\nfour\n");
+		assert!(Selection::from_flags(None, Some("5"), None).unwrap().unwrap().apply(&doc).is_err());
+	}
+
+	#[test]
+	fn percent_selects_and_partitions_cleanly() {
+		let mut doc = Document::new().with_title("Pct".to_string());
+		doc.set_buffer(DocumentBuffer::with_content("0123456789".to_string()));
+		let select = |spec: &str| Selection::from_flags(None, None, Some(spec)).unwrap().unwrap().apply(&doc).unwrap();
+		assert_eq!(select("0-50").buffer.content, "01234");
+		assert_eq!(select("50-end").buffer.content, "56789");
+		assert_eq!(select("0%-20%,80%-100%").buffer.content, "01\n89");
+		assert!(Selection::from_flags(None, None, Some("50")).is_err());
+		assert!(Selection::from_flags(None, None, Some("50-101")).is_err());
+		assert!(Selection::from_flags(None, None, Some("80-20")).is_err());
+		assert!(Selection::from_flags(None, None, Some("50-50")).unwrap().unwrap().apply(&doc).is_err());
 	}
 }

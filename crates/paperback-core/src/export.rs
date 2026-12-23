@@ -33,7 +33,7 @@ fn split_after_chars(text: &str, count: usize) -> (&str, &str) {
 }
 
 // Link markers store no length, so it is inferred from the text with whitespace runs collapsed, as the parser wrote it into the content.
-fn link_span_end(marker: &Marker) -> Option<DocPos> {
+pub(crate) fn link_span_end(marker: &Marker) -> Option<DocPos> {
 	let text: String = marker.text.split_whitespace().collect::<Vec<_>>().join(" ");
 	let implied_len = if marker.length.is_zero() { DocLen::of(&text) } else { marker.length };
 	if implied_len.is_zero() { None } else { Some(marker.position + implied_len) }

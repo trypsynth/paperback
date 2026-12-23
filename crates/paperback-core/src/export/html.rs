@@ -64,6 +64,7 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 		.enumerate()
 		.map(|(i, &(start, path))| (path, (start, sections.get(i + 1).map_or(doc_end, |&(next, _)| next))))
 		.collect();
+	let manifest_paths: HashSet<&str> = document.manifest_items.values().map(String::as_str).collect();
 	let section_path_at = |pos: DocPos| -> Option<&str> {
 		let count = sections.partition_point(|&(start, _)| start <= pos);
 		sections.get(count.checked_sub(1)?).map(|&(_, path)| path)
@@ -211,13 +212,15 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 							format!("<a href=\"#pos-{off}\">")
 						} else {
 							// CHM / fallback: try fragment, then bare file-path key
-							let current_path = section_path_at(pos);
+							let current_path = section_path_at(pos).filter(|_| !manifest_paths.contains(file_part));
 							let off = if frag_part.is_empty() {
 								document.id_positions.get(file_part).copied()
 							} else {
 								resolve_fragment(&document.id_positions, frag_part, Some(file_part))
 									.or_else(|| document.id_positions.get(file_part).copied())
-									.or_else(|| resolve_fragment(&document.id_positions, frag_part, current_path))
+									.or_else(|| {
+										resolve_fragment(&document.id_positions, frag_part, Some(current_path?))
+									})
 							};
 							off.map_or_else(
 								|| format!("<a href=\"{}\">", escape_attr(href)),
