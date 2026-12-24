@@ -9,7 +9,10 @@ import hashlib
 import http.client
 import io
 import os
+import re
 import shutil
+import stat
+import subprocess
 import sys
 import tarfile
 import tempfile
@@ -32,6 +35,7 @@ ATTEMPTS = 6
 LIMITS = {"bugs.documentfoundation.org": (2, 2.0)}
 DEFAULT_LIMIT = (4, 0.1)
 NOT_FOUND = "it isn't in the archive"
+SZDD = b"SZDD\x88\xf0\x27\x33"
 
 
 class Entry(NamedTuple):
@@ -205,6 +209,59 @@ def from_deb(url, entries):
 		position += size + size % 2
 
 
+def from_disc(url, entries, scratch):
+	program = seven_zip()
+	disc = scratch / "disc.iso"
+	download_to(url, disc)
+	yield from unpack(program, disc, {entry.member: entry for entry in entries}, scratch, only_wanted=True)
+
+
+def unpack(program, archive, wanted, scratch, only_wanted=False):
+	"""The files `wanted` names by their paths in `archive`, where `!/` goes into an archive inside it. Nothing extracted is ever run."""
+	nested = collections.defaultdict(dict)
+	for path, entry in wanted.items():
+		# Only after an extension, because Windows 95 has a folder called `Plus!`.
+		outer, inner = re.fullmatch(r"(.*?\.\w+)!/(.*)|(.*)", path).group(1, 2)
+		nested[outer or path][inner] = entry
+	folder = Path(tempfile.mkdtemp(dir=scratch))
+	command = [program, "x", "-y", "-bso0", "-bsp0", "-bse0", "-p", f"-o{folder}", str(archive)]
+	if only_wanted:
+		names = scratch / "wanted.txt"
+		names.write_text("\n".join(nested), encoding="utf-8")
+		command += ["-scsUTF-8", f"@{names}"]
+	# An old archive with one damaged file still gives up the others, so what matters is which files came out.
+	subprocess.run(command, stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+	try:
+		for outer, inside in nested.items():
+			file = folder / outer
+			if None in inside and file.is_file():
+				yield inside.pop(None), file.read_bytes()
+			if inside and file.is_file():
+				yield from unpack(program, file, inside, scratch)
+	finally:
+		remove(folder)
+
+
+def remove(folder):
+	def writable(retry, path, _):
+		# Files off a CD are read-only, which on Windows keeps them from being deleted.
+		try:
+			os.chmod(path, stat.S_IWRITE)
+			retry(path)
+		except OSError:
+			pass
+	shutil.rmtree(folder, onexc=writable)
+
+
+def seven_zip():
+	found = next(filter(None, map(shutil.which, ("7zz", "7z"))), None)
+	if not found and os.name == "nt":
+		found = shutil.which("7z", path=os.path.expandvars(r"%ProgramFiles%\7-Zip"))
+	if not found:
+		raise Unavailable("needs 7-Zip, from https://7-zip.org")
+	return found
+
+
 def documents(url, entries, scratch):
 	if not entries[0].member:
 		body = download(url)
@@ -212,8 +269,39 @@ def documents(url, entries, scratch):
 			yield entry, body
 	elif url.endswith(".deb"):
 		yield from from_deb(url, entries)
-	else:
+	elif url.lower().endswith(".zip"):
 		yield from from_zip(url, entries, scratch)
+	else:
+		yield from from_disc(url, entries, scratch)
+
+
+def expand_szdd(data):
+	"""Undoes MS-DOS `COMPRESS`, which installers left their files in."""
+	size = int.from_bytes(data[10:14], "little")
+	window, at = bytearray(b" " * 4096), 4096 - 16
+	out, position = bytearray(), 14
+	while position < len(data) and len(out) < size:
+		flags = data[position]
+		position += 1
+		for bit in range(8):
+			if position >= len(data) or len(out) >= size:
+				break
+			if flags >> bit & 1:
+				run = data[position : position + 1]
+				position += 1
+				out += run
+				window[at] = run[0]
+				at = (at + 1) % 4096
+			else:
+				low, high = data[position : position + 2].ljust(2, b"\0")
+				position += 2
+				source = low | (high & 0xF0) << 4
+				for step in range((high & 0x0F) + 3):
+					byte = window[(source + step) % 4096]
+					out.append(byte)
+					window[at] = byte
+					at = (at + 1) % 4096
+	return bytes(out[:size])
 
 
 def digest(data):
@@ -223,6 +311,8 @@ def digest(data):
 def expanded(data, sha256):
 	"""Some files were collected as they were, and some once they had been decompressed."""
 	if digest(data) != sha256:
+		if data.startswith(SZDD):
+			return expand_szdd(data)
 		if data.startswith(b"\x1f\x8b"):
 			return gzip.decompress(data)
 	return data
@@ -262,7 +352,7 @@ def fetch(url, entries, options):
 		# Whatever is wrong with one source, the others can still be had.
 		missing = {entry: str(error) if why == NOT_FOUND else why for entry, why in missing.items()}
 	finally:
-		shutil.rmtree(scratch, ignore_errors=True)
+		remove(scratch)
 	return missing
 
 
@@ -353,7 +443,7 @@ def main():
 	parser = argparse.ArgumentParser(description="Downloads real documents to test Paperback's parsers on. With no options, a small set with some of every format it has.")
 	parser.add_argument("--set", action="append", default=[], metavar="NAME", help="only this set; --list names them")
 	parser.add_argument("--format", action="append", default=[], metavar="EXTENSION", help="only files with this extension, such as chm")
-	parser.add_argument("--only", action="append", default=[], metavar="PATTERN", help="only files whose path matches, such as 'text/rst/linux/*'")
+	parser.add_argument("--only", action="append", default=[], metavar="PATTERN", help="only files whose path matches, such as 'archive/hlp/cica92__*'")
 	parser.add_argument("--all", action="store_true", help="every file of every set")
 	parser.add_argument("--list", action="store_true", help="list the sets and stop")
 	parser.add_argument("--dry-run", action="store_true", help="say what would be downloaded and stop")
@@ -370,6 +460,9 @@ def main():
 		return check(entries, options)
 	wanted = [entry for entry in entries if not is_present(entry, options)]
 	print(f"{len(entries):,} files chosen, {len(entries) - len(wanted):,} already here, {len(wanted):,} to download, {megabytes(sum(entry.size for entry in wanted))}.", flush=True)
+	discs = {entry.url for entry in wanted if entry.member and urlsplit(entry.url).hostname == "archive.org"}
+	if discs:
+		print(f"Some are on {len(discs)} CDs, which are downloaded whole, at up to 750 MB each, and deleted again.", flush=True)
 	if options.dry_run or not wanted:
 		return 0
 	options.scratch = options.to / ".fetching"
