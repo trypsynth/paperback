@@ -16,7 +16,10 @@ use crate::{
 	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, TocItem},
 	parser::{
 		Parser,
-		util::{path::extract_title_from_path, toc::heading_level_to_marker_type},
+		util::{
+			path::{extract_title_from_path, join_local},
+			toc::heading_level_to_marker_type,
+		},
 	},
 	util::{encoding::convert_to_utf8, text::normalize_line_endings},
 };
@@ -132,7 +135,10 @@ impl Manual {
 			collect_nodes(&main, &main_sections, 0, 0, &mut nodes);
 		} else {
 			for (name, start) in pieces {
-				let piece_path = path.with_file_name(&name);
+				let folder = path.parent().unwrap_or_else(|| Path::new(""));
+				let piece_path = join_local(folder, &name).with_context(|| {
+					format!("Info manual '{}' keeps its part '{name}' on another computer", path.display())
+				})?;
 				let piece_path = if piece_path.is_file() {
 					piece_path
 				} else {
