@@ -174,6 +174,14 @@ pub struct BookmarkDisplayAtPosition {
 	pub snippet: String,
 }
 
+/// An encoding a text document can be said to be in, as the mobile apps list it.
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TextEncodingFfi {
+	pub name: String,
+	pub label: String,
+}
+
 /// A bookmark as the mobile apps see it; `audio_ms` is set only for one in an audio-only book, which is told apart by its playback time.
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]

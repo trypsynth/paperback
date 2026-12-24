@@ -22,7 +22,7 @@ impl Parser for RstParser {
 		tracing::debug!(path = %context.file_path, "parsing reStructuredText file");
 		let bytes = fs::read(&context.file_path)
 			.with_context(|| format!("Failed to open reStructuredText file '{}'", context.file_path))?;
-		let source = convert_to_utf8(&bytes);
+		let source = context.encoding.map_or_else(|| convert_to_utf8(&bytes), |encoding| encoding.decode(&bytes));
 		let html_content = translate::rst_to_html(&source);
 		let mut converter = HtmlToText::with_render_tables_inline(context.render_tables_inline);
 		converter.convert(&html_content, HtmlSourceMode::NativeHtml);

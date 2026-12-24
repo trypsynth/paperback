@@ -14,6 +14,7 @@ use paperback_core::{
 	document::{Document, DocumentHandle, ParserContext},
 	export::{self, ExportFormat},
 	parser::{PasswordRequired, braille, parse_document},
+	util::encoding::TextEncoding,
 };
 use rayon::ThreadPoolBuilder;
 
@@ -60,6 +61,21 @@ fn main() -> Result<()> {
 			listing.push('\n');
 		}
 		return write_stdout(&listing);
+	}
+	if cli.list_encodings {
+		let mut listing = String::new();
+		for encoding in TextEncoding::ALL {
+			listing.push_str(encoding.name());
+			listing.push('\t');
+			listing.push_str(&encoding.label());
+			listing.push('\n');
+		}
+		return write_stdout(&listing);
+	}
+	if let Some(name) = cli.encoding.as_deref()
+		&& TextEncoding::for_name(name).is_none()
+	{
+		bail!("There is no encoding named '{name}'; --list-encodings lists them");
 	}
 	if let Some(name) = cli.braille_table.as_deref()
 		&& braille::table_name(name).is_none()
@@ -380,7 +396,8 @@ impl<'a> Converter<'a> {
 			.with_page_layout(cli.page_layout())
 			.with_braille_table(cli.braille_table.as_deref().map_or(braille::DEFAULT_TABLE, braille::chosen_table))
 			.with_braille_table_fixed(cli.braille_table.is_some())
-			.with_keep_braille(cli.keep_braille);
+			.with_keep_braille(cli.keep_braille)
+			.with_encoding(cli.encoding.as_deref().and_then(TextEncoding::for_name));
 		// Stripping repeated page-edge lines can cost real sentences (see `ParserContext::strip_running_text`), hence `--keep-repeated`.
 		context = context.with_strip_running_text(!cli.keep_repeated);
 		if let Some(password) = self.password() {

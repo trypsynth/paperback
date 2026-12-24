@@ -19,7 +19,11 @@ impl Parser for TextParser {
 		let bytes = fs::read(&context.file_path)
 			.with_context(|| format!("Failed to open text file '{}'", context.file_path))?;
 		let byte_len = bytes.len();
-		let doc = text_document(&context.file_path, convert_owned_to_utf8(bytes));
+		let text = match context.encoding {
+			Some(encoding) => encoding.decode(&bytes),
+			None => convert_owned_to_utf8(bytes),
+		};
+		let doc = text_document(&context.file_path, text);
 		tracing::debug!(path = %context.file_path, bytes = byte_len, chars = doc.buffer.len().get(), "parsed text file");
 		Ok(doc)
 	}

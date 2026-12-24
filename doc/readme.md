@@ -190,6 +190,8 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Ctrl+Shift+V`: Open current content in Web View.
 * `Ctrl+U`: View the document source in a new tab.
 
+If the letters in a plain text, HTML, Markdown, or reStructuredText document come out wrong, choose the character encoding it was written in from View > Reopen with Encoding. Paperback reads the document again in that encoding, and remembers it for that document. Detect Automatically goes back to letting Paperback work it out.
+
 ### Go menu
 
 * `Ctrl+T`: Show table of contents.
@@ -353,6 +355,7 @@ The More Options menu is where everything else lives, grouped into Navigate and 
 * **Go To:** jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.
 * **Recent Documents** (on iOS, on the Open Book button's long press; with no document open, the last few are also on the main screen)**:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
 * **Close All** (on iOS, a long press or screen reader action on any tab, with more than one open)**:** closes every open document.
+* **Reopen with Encoding** (Android, in plain text, HTML, Markdown, and reStructuredText documents)**:** reads the document again in the character encoding you pick, for one whose letters come out wrong, and remembers it for that document.
 * **Document Info:** the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.
 * **Export:** saves the document as plain text, HTML, or Markdown.
 * **Sleep Timer:** stops reading after 5, 10, 15, 30, 45, or 60 minutes, or a time of your own. Open it again while it's running to see how long is left, or to cancel it.
@@ -444,8 +447,10 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * On macOS, VoiceOver says "link" on the links in a document and lists them in its Links rotor, and clicking a link follows it, as `Enter` does.
 * Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they're protected by DRM instead of failing as if they were broken.
 * A page layout that keeps every line apart in the PDF's own order, without looking for columns, so a table whose cells wrap over several lines keeps each cell together. It's in the Documents tab of Settings and in View > Page Layout, and the old setting that kept lines apart now carries over to it. `pb --layout drawn-lines` does the same.
+* Reopen with Encoding, in the View menu, and in More options on Android, sets the character encoding of one text, HTML, Markdown, or reStructuredText document whose letters come out wrong. `pb --encoding` does the same, and `pb --list-encodings` lists the encodings.
 
 #### Changed
+* Text files in an older encoding, such as Windows-1250 or Windows-1251, are recognized more often when they're in the language Paperback or your system is set to.
 * The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.
 * After you say No to an update, Paperback waits 12 hours before it asks again, instead of asking at every start. Choose 1 hour, 1 day, or the next start in the General tab of Settings. Check for Updates still always checks.
 * iOS: More options is grouped, Recent Documents is in Open Book, Close All is in the tabs, and Word Count is gone from the menu. Document Info still shows the words.

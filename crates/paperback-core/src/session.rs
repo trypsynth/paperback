@@ -1,7 +1,5 @@
-use std::mem;
+use std::{mem, path::Path};
 
-#[cfg(feature = "uniffi")]
-use crate::document::PageLayout;
 use crate::{
 	anchor::{self, Anchor},
 	audio::AudioTimeline,
@@ -14,6 +12,8 @@ use crate::{
 	reader_core::record_history_position,
 	types::{self as ffi},
 };
+#[cfg(feature = "uniffi")]
+use crate::{document::PageLayout, util::encoding::TextEncoding};
 
 mod audio;
 mod chapter;
@@ -362,7 +362,8 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	#[uniffi::constructor(name = "new_ffi")]
+	// Optional because the iOS app has no choice of encoding yet.
+	#[uniffi::constructor(name = "new_ffi", default(encoding = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
 		file_path: String,
@@ -370,10 +371,16 @@ impl DocumentSession {
 		forced_extension: String,
 		render_tables_inline: bool,
 		page_layout: PageLayout,
+		encoding: Option<String>,
 		display: DisplaySettings,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
-		let settings = ParseSettings { render_tables_inline, page_layout, ..ParseSettings::default() };
+		let settings = ParseSettings {
+			render_tables_inline,
+			page_layout,
+			encoding: encoding.as_deref().and_then(TextEncoding::for_name),
+			..ParseSettings::default()
+		};
 		let mut session =
 			Self::new(&file_path, &password, &forced_extension, settings).map_err(DocumentError::ParseError)?;
 		// A session can't be changed once the apps hold it, so a new display setting reads the book again, and a place carries over through `to_parsed` on the old session and `to_shown` on the new.
@@ -392,6 +399,15 @@ impl DocumentSession {
 	#[must_use]
 	pub fn author(&self) -> String {
 		self.handle.document().author.clone()
+	}
+
+	/// Whether the reader can say what encoding the document is in. A zip of pages can hold several, so it is left to detection.
+	#[must_use]
+	pub fn takes_text_encoding(&self) -> bool {
+		let zipped = Path::new(&self.file_path)
+			.extension()
+			.is_some_and(|extension| ["zip", "htmlz"].iter().any(|zip| extension.eq_ignore_ascii_case(zip)));
+		self.parser_flags.contains(ParserFlags::SUPPORTS_TEXT_ENCODING) && !zipped
 	}
 
 	#[must_use]

@@ -3,6 +3,11 @@ use std::str;
 use chardetng::{EncodingDetector, Iso2022JpDetection, Utf8Detection};
 use encoding_rs::{Encoding, UTF_8, UTF_16BE, UTF_16LE, WINDOWS_1252};
 
+mod choice;
+mod language;
+
+pub use choice::TextEncoding;
+
 /// A file doesn't change encoding part-way, so a prefix answers as well as the whole; scanning all of a 60 MB GB18030 book made it open several times slower than in UTF-8 (#886).
 const DETECTION_SAMPLE_BYTES: usize = 64 * 1024;
 
@@ -14,6 +19,11 @@ const SHORT_BOX_DRAWING_RUN_BYTES: usize = 4;
 
 #[must_use]
 pub fn convert_to_utf8(input: &[u8]) -> String {
+	convert_for(input, language::reader_language)
+}
+
+/// `language` is only asked for once the text turns out to need guessing.
+fn convert_for(input: &[u8], language: impl FnOnce() -> String) -> String {
 	if input.len() >= 4 {
 		if input[0] == 0xFF && input[1] == 0xFE && input[2] == 0x00 && input[3] == 0x00 {
 			return decode_utf32_le(&input[4..]);
@@ -50,7 +60,11 @@ pub fn convert_to_utf8(input: &[u8]) -> String {
 		}
 	}
 	// A short DOS file reads to the detector as a clean CJK encoding, so its box drawing and accents are checked first.
-	if looks_like_cp437(sample) {
+	let is_dos = looks_like_cp437(sample);
+	if let Some(encoding) = language::encoding_in(sample, sample.len() == input.len(), is_dos, &language()) {
+		return encoding.decode_without_bom_handling(input).0.into_owned();
+	}
+	if is_dos {
 		return decode_cp437(input);
 	}
 	// Only a multi-byte guess is trusted: their structure makes a clean decode meaningful, while single-byte encodings decode almost anything.

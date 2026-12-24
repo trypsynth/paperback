@@ -28,6 +28,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Translate
 import androidx.compose.material.icons.filled.ViewColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -51,6 +52,7 @@ import dev.paperback.android.ui.screens.noteActionLabel
 import dev.paperback.android.ui.state.MainScreenUiState
 import uniffi.paperback.BookmarkFfi
 import uniffi.paperback.PageLayout
+import uniffi.paperback.TextEncodingFfi
 
 /** One definition for both the visible menu item and the TalkBack custom action, so the two can't drift out of sync. */
 private data class MenuAction(val label: String, val icon: ImageVector? = null, val onClick: () -> Unit)
@@ -136,6 +138,8 @@ fun MainScreenTopBar(
 	onOpenFromUrl: () -> Unit,
 	onHelpOpen: () -> Unit,
 	onPageLayoutChange: (PageLayout?) -> Unit = {},
+	encodings: List<TextEncodingFfi> = emptyList(),
+	onEncodingChange: (String?) -> Unit = {},
 	bookmarkHere: BookmarkFfi? = null,
 	onToggleBookmark: () -> Unit = {},
 	onBookmarkNote: () -> Unit = {},
@@ -161,6 +165,7 @@ fun MainScreenTopBar(
 					BookmarkTopBarButton(bookmarkHere, onToggleBookmark, onBookmarkNote, onBookmarksOpen)
 				}
 				var pageLayoutExpanded by remember { mutableStateOf(false) }
+				var encodingExpanded by remember { mutableStateOf(false) }
 				val groups = if (activeTab == null) {
 					listOf(MenuGroup(null, helpAndSettings(onHelpOpen, onSettingsOpen)))
 				} else {
@@ -201,6 +206,10 @@ fun MainScreenTopBar(
 									// TRANSLATORS: Menu item / accessibility action opening the choices of how the open PDF or XPS document's pages are put in reading order and paragraphs
 									add(MenuAction(t("Page Layout"), Icons.Filled.ViewColumn) { pageLayoutExpanded = true })
 								}
+								if (activeTab.takesTextEncoding) {
+									// TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+									add(MenuAction(t("Reopen with Encoding"), Icons.Filled.Translate) { encodingExpanded = true })
+								}
 								// TRANSLATORS: Menu item / accessibility action to show metadata (title, author, etc.) about the current document
 								add(MenuAction(t("Document Info"), Icons.Filled.Info, onDocumentInfoOpen))
 								if (!isAudioOnly) {
@@ -227,6 +236,17 @@ fun MainScreenTopBar(
 						PickerMenuItem(label = label, selected = layout == ownPageLayout) {
 							pageLayoutExpanded = false
 							onPageLayoutChange(layout)
+						}
+					}
+				}
+				val ownEncoding = activeTab?.ownEncoding
+				DropdownMenu(expanded = encodingExpanded, onDismissRequest = { encodingExpanded = false }) {
+					// TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+					val detected = null to t("Detect Automatically")
+					(listOf(detected) + encodings.map { it.name to it.label }).forEach { (encoding, label) ->
+						PickerMenuItem(label = label, selected = encoding == ownEncoding) {
+							encodingExpanded = false
+							onEncodingChange(encoding)
 						}
 					}
 				}
