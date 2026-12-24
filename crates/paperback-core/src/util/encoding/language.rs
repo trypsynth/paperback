@@ -103,7 +103,8 @@ impl Letters {
 				};
 				if fits_here {
 					fits += 1;
-					if !in_windows_1252(letter) && neighbours.iter().any(Option::is_some) {
+					// A legal `§§` is a doubled letter in the Cyrillic and Thai encodings, not a word.
+					if !in_windows_1252(letter) && neighbours.iter().flatten().any(|other| *other != letter) {
 						telling.insert(letter);
 					}
 				} else {
@@ -177,6 +178,8 @@ mod tests {
 	#[case(WINDOWS_1252, "Smørrebrød og æbleskiver på Åland.")]
 	// Two fractions, which are letters in the Cyrillic and Thai encodings.
 	#[case(WINDOWS_1252, "Please send me the disk size I have ticked: 5¼\" 360K or 3½\" 720K.")]
+	// Doubled signs, which are doubled letters in Thai.
+	#[case(WINDOWS_1252, "It’s under 47 U.S.C. §§ 154(i) and 309 – see the Commission’s Order, ¶¶ 3 and 7.")]
 	#[case(WINDOWS_1252, "A ação não é só informação, é também coração e opiniões.")]
 	#[case(GBK, "你好，世界。这是一个测试。")]
 	#[case(SHIFT_JIS, "こんにちは世界。これはテストです。")]
