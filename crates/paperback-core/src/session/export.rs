@@ -2,7 +2,7 @@ use std::{
 	fs::{self, File},
 	io::{self, BufReader},
 	ops::Range,
-	path::{Path, PathBuf},
+	path::{Component, Path, PathBuf},
 };
 
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -43,7 +43,11 @@ impl DocumentSession {
 impl DocumentSession {
 	#[must_use]
 	pub fn webview_target_path(&self, position: DocPos, temp_dir: &str) -> Option<WebviewTarget> {
-		let section_path = self.get_current_section_path(position).filter(|path| !path.is_empty());
+		// The book chooses this name, and on Windows a backslash or a drive letter in it could lead out of the temp folder.
+		let section_path = self
+			.get_current_section_path(position)
+			.filter(|path| !path.is_empty())
+			.filter(|path| Path::new(path).components().all(|part| matches!(part, Component::Normal(_))));
 		if let Some(section_path) = section_path
 			&& let Some(doc_temp_dir) = self.document_temp_dir(temp_dir)
 		{
