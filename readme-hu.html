@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="jelenleg-támogatott-fájltípusok">Jelenleg támogatott fájltípusok</h2>
 <p>A Paperback a következő formátumokat és kiterjesztéseket támogatja:</p>
 <ul>
+<li>Hangfájlok (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), fejezetekre bontva, ha a FLAC-, Ogg- vagy Opus-fájl tartalmaz fejezeteket</li>
 <li>BARD braille-könyvek az amerikai National Library Service-től (NLS), az összes kötetük egyetlen könyvként, a csomagjukban megnevezett braille-kóddal visszafordítva (a <code>.zip</code> BARD-letöltések, vagy kibontás után a bennük lévő <code>.bopf</code> fájl)</li>
 <li>Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (<code>.brf</code>, valamint a Duxbury és a MicroBraille <code>.brl</code> fájljai, <code>.pef</code>). Az angol nyelvű könyveket a program abban a kódban olvassa, amelyben vannak, EBAE vagy UEB, akkor is, ha a kiválasztott táblázat a másik, mert a fájl nem jelzi, melyik. A Nézet &gt; Braille-kód egy könyvhöz kézzel állítja be a kódot.</li>
 <li>Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből, kanára visszafordítva a <a href="https://github.com/ji6czd/momo">MOMO</a> japán braille-fordítójával (<code>.bes</code>, <code>.bet</code>). A kandzsi nem állítható vissza, mert a braille-átírás a szövegnek csak az olvasatát őrzi meg. Az átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): A kijelölés elejének megjelölése, hogy innen addig, ameddig eljut, egyetlen lépésben kimásolhasson mindent.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Minden szöveg másolása a kijelölés megjelölt elejétől az aktuális pozícióig.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Visszaugrás a kijelölés megjelölt elejére; a jelölés megmarad.</li>
+<li><code>F6</code>: A kijelölés fokozatos bővítése szavanként, mondatonként, soronként, bekezdésenként, oldalanként, végül a teljes dokumentumra. macOS-en és Linuxon a sor lépése kimarad, mert ugyanazt a szöveget jelölné ki, mint a bekezdés lépése.</li>
+<li><code>Shift+F6</code>: A fokozatos kijelölés szűkítése egy szinttel, a korábbi kijelölési határok visszaállításával.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): Az aktuálisan kijelölt szöveg felolvasása (ha a kijelölés teljes oldalakból áll, vagy a teljes dokumentum, csak a kijelölt rész bejelentése, például „Oldal kijelölve.”, „2 oldal kijelölve.” vagy „Dokumentum kijelölve.”).</li>
 </ul>
 <h3 id="nézet-menü">Nézet menü</h3>
 <ul>

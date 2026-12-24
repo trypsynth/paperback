@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="aktuálně-podporované-typy-souborů">Aktuálně podporované typy souborů</h2>
 <p>Paperback podporuje následující formáty a přípony:</p>
 <ul>
+<li>Zvukové soubory (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), rozdělené na kapitoly, pokud je soubor FLAC, Ogg nebo Opus obsahuje</li>
 <li>Braillovské knihy BARD z National Library Service, čtené jako jedna kniha složená ze všech svazků, zpětně převedené podle braillské tabulky uvedené v jejich balíčku (soubor <code>.zip</code> stažený z BARD nebo po rozbalení jeho <code>.bopf</code>)</li>
 <li>Soubory Braille Ready Files a knihy ve formátu Portable Embosser Format, zpětně převedené do černotisku podle braillské tabulky, kterou zvolíte (<code>.brf</code>, a <code>.brl</code> z Duxbury a MicroBraille, <code>.pef</code>). Anglická kniha se čte v kódu, v němž je zapsána, tedy EBAE nebo UEB, i když je vaše tabulka nastavena na ten druhý, protože soubor neuvádí, o který jde. Pomocí Zobrazit &gt; Braillský kód nastavíte kód pro jednu knihu ručně.</li>
 <li>Japonské braillské soubory z BES a z editorů, které je zapisují, zpětně převedené do kany pomocí japonského braillského překladače <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kandži se zpět získat nedají, protože braillský přepis textu uchovává jen jeho čtení. Řádky, které přepisovatel označil jako nadpisy, jsou nadpisy i v Paperback a vytvářejí obsah.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Označí začátek výběru, takže vše odtud až do místa, kam se dostanete, lze zkopírovat najednou.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Zkopíruje vše od označeného začátku výběru po aktuální pozici.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Přejde zpět na označený začátek výběru a značku ponechá na místě.</li>
+<li><code>F6</code>: Postupně rozšiřuje výběr o slovo, větu, řádek, odstavec, stránku a celý dokument. V macOS a Linuxu se krok po řádcích přeskočí, protože by vybral stejný text jako krok po odstavcích.</li>
+<li><code>Shift+F6</code>: Zmenší postupný výběr o jednu úroveň zpět a obnoví předchozí hranice výběru.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): Přečte aktuálně vybraný text (pokud je vybráno několik celých stránek nebo celý dokument, oznámí pouze to, co je vybráno, například „Vybrána stránka.“, „Vybrány 2 stránky.“ nebo „Vybrán dokument.“).</li>
 </ul>
 <h3 id="nabídka-zobrazit">Nabídka Zobrazit</h3>
 <ul>

@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="aktuell-unterstützte-dateitypen">Aktuell unterstützte Dateitypen</h2>
 <p>Paperback unterstützt die folgenden Formate und Dateitypen:</p>
 <ul>
+<li>Audiodateien (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), in Kapitel unterteilt, wenn eine FLAC-, Ogg- oder Opus-Datei welche enthält</li>
 <li>BARD-Braille-Bücher aus der National Library Service, gelesen als ein Buch aller ihrer Bände, rückübersetzt mit dem im Paket benannten Braille-Code (die <code>.zip</code>-Datei, die BARD herunterlädt, oder deren <code>.bopf</code> nach dem Entpacken)</li>
 <li>Braille Ready Files und Portable Embosser Format-Bücher, rückübersetzt in Druck mit der von dir gewählten Braille-Tabelle (<code>.brf</code>, und <code>.brl</code> von Duxbury und MicroBraille, <code>.pef</code>). Ein englisches Buch wird in dem Code gelesen, in dem es vorliegt, EBAE oder UEB, auch wenn deine Tabelle der andere ist, da die Datei nicht angibt, welcher es ist. Mit Ansicht &gt; Brailleschrift wird der Code für ein einzelnes Buch von Hand festgelegt.</li>
 <li>Japanische Braille-Dateien von BES und den Editoren, die es schreiben, rückübersetzt in Kana mit dem japanischen Braille-Übersetzer von <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji können nicht zurückgewonnen werden, da beim Übertragen eines Textes in Braille nur seine Lesung erhalten bleibt. Zeilen, die der Übertragende als Überschriften markiert hat, sind auch in Paperback Überschriften und bilden das Inhaltsverzeichnis.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Markiert den Anfang einer Auswahl, sodass alles von hier bis dahin, wo du hinkommst, auf einmal kopiert werden kann.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Kopiert alles von der markierten Anfangsposition der Auswahl bis zur aktuellen Position.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Springt zurück zur markierten Anfangsposition der Auswahl und behält die Markierung bei.</li>
+<li><code>F6</code>: Erweitert die Auswahl schrittweise um Wort, Satz, Zeile, Absatz, Seite und das gesamte Dokument. Unter macOS und Linux wird der Zeilenschritt übersprungen, da er denselben Text wie der Absatzschritt auswählen würde.</li>
+<li><code>Shift+F6</code>: Verkleinert die schrittweise Auswahl um eine Stufe und stellt die vorherigen Auswahlgrenzen wieder her.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): Liest den aktuell ausgewählten Text vor (angekündigt wird nur, was ausgewählt ist, etwa „Seite ausgewählt.“, „2 Seiten ausgewählt.“ oder „Dokument ausgewählt.“, wenn die Auswahl aus ganzen Seiten oder dem gesamten Dokument besteht).</li>
 </ul>
 <h3 id="menü-ansicht">Menü „Ansicht“</h3>
 <ul>

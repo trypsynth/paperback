@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="types-de-fichiers-actuellement-pris-en-charge">Types de fichiers actuellement pris en charge</h2>
 <p>Paperback prend en charge les formats et extensions suivants :</p>
 <ul>
+<li>Fichiers audio (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), divisés en chapitres lorsqu’un fichier FLAC, Ogg ou Opus en contient</li>
 <li>Livres braille BARD de la National Library Service, lus comme un seul livre de tous leurs volumes, rétro-traduits avec le code braille nommé dans leur paquet (le <code>.zip</code> téléchargé par BARD, ou son <code>.bopf</code> une fois décompressé)</li>
 <li>Fichiers Prêt braille et livres au format Portable Embosser Format, rétro-traduits en imprimé avec la table braille que vous choisissez (<code>.brf</code>, et <code>.brl</code> de Duxbury et MicroBraille, <code>.pef</code>). Un livre en anglais est lu dans le code dans lequel il est écrit, EBAE ou UEB, même lorsque votre table est l’autre, car le fichier n’indique pas lequel. Affichage &gt; Code braille définit manuellement le code pour un seul livre.</li>
 <li>Fichiers braille japonais de BES et des éditeurs qui l’écrivent, rétro-traduits en kana avec le traducteur de braille japonais de <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Les kanji ne peuvent pas être restitués, car la transcription d’un texte en braille ne conserve que sa lecture. Les lignes que le transcripteur a marquées comme des titres sont aussi des titres dans Paperback et forment la table des matières.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS : <code>Cmd+F9</code>) : Marquer le début d’une sélection, afin que tout ce qui se trouve à partir d’ici jusqu’où vous allez puisse être copié en une seule fois.</li>
 <li><code>Alt+F10</code> (macOS : <code>Cmd+F10</code>) : Copier tout depuis le début marqué de la sélection jusqu’à la position actuelle.</li>
 <li><code>Alt+Shift+F9</code> (macOS : <code>Cmd+Shift+F9</code>) : Revenir au début marqué de la sélection, en laissant la marque en place.</li>
+<li><code>F6</code> : Étendre la sélection progressivement par mot, phrase, ligne, paragraphe, page, puis document entier. Sur macOS et Linux, l’étape de la ligne est ignorée, car elle sélectionnerait le même texte que l’étape du paragraphe.</li>
+<li><code>Shift+F6</code> : Réduire la sélection progressive d’un niveau, en restaurant les limites de la sélection précédente.</li>
+<li><code>Ctrl+F6</code> (macOS : <code>Cmd+F6</code>) : Lire le texte actuellement sélectionné (en annonçant uniquement ce qui est sélectionné, par exemple « Page sélectionnée. », « 2 pages sélectionnées. » ou « Document sélectionné. », lorsque la sélection correspond à des pages entières ou au document entier).</li>
 </ul>
 <h3 id="affichage">Affichage</h3>
 <ul>

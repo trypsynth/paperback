@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="các-loại-tệp-được-hỗ-trợ-hiện-tại">Các loại tệp được hỗ trợ hiện tại</h2>
 <p>Paperback hỗ trợ các định dạng và phần mở rộng sau:</p>
 <ul>
+<li>Tệp âm thanh (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), được chia thành các chương khi tệp FLAC, Ogg hoặc Opus có chương</li>
 <li>Sách nổi BARD từ Thư viện Quốc gia Dịch vụ, được đọc dưới dạng một cuốn sách của tất cả các tập của chúng, được dịch ngược lại bằng mã nổi được đặt tên trong gói của chúng (tệp <code>.zip</code> mà BARD tải xuống, hoặc tệp <code>.bopf</code> của nó sau khi giải nén)</li>
 <li>Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng Braille bạn chọn (<code>.brf</code>, và <code>.brl</code> từ Duxbury và MicroBraille, <code>.pef</code>). Một cuốn sách tiếng Anh được đọc theo mã mà nó đang dùng, EBAE hoặc UEB, ngay cả khi bảng của bạn là mã còn lại, vì tệp không cho biết đó là mã nào. Xem &gt; Mã Braille đặt mã cho một cuốn sách theo cách thủ công.</li>
 <li>Tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này, được dịch ngược thành kana bằng trình dịch Braille tiếng Nhật của <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji không thể khôi phục lại, vì khi chuyển một văn bản sang Braille thì chỉ giữ lại cách đọc của nó. Những dòng mà người chuyển soạn đánh dấu là tiêu đề cũng là tiêu đề trong Paperback, và tạo nên mục lục.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Đánh dấu điểm bắt đầu của một lựa chọn, để mọi thứ từ đây đến nơi bạn đến có thể được sao chép cùng một lúc.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Sao chép mọi thứ từ điểm bắt đầu được đánh dấu của lựa chọn đến vị trí hiện tại.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Nhảy lại đến điểm bắt đầu được đánh dấu của lựa chọn, giữ dấu tại chỗ.</li>
+<li><code>F6</code>: Mở rộng vùng chọn dần dần theo từ, câu, dòng, đoạn văn, trang và toàn bộ tài liệu. Trên macOS và Linux, bước theo dòng bị bỏ qua, vì nó sẽ chọn cùng đoạn văn bản với bước theo đoạn văn.</li>
+<li><code>Shift+F6</code>: Thu nhỏ vùng chọn tăng dần lại một cấp, khôi phục ranh giới vùng chọn trước đó.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): Đọc văn bản đang được chọn (chỉ thông báo phần được chọn, chẳng hạn “Đã chọn trang.”, “Đã chọn 2 trang.” hoặc “Đã chọn tài liệu.”, khi vùng chọn là các trang nguyên vẹn hoặc toàn bộ tài liệu).</li>
 </ul>
 <h3 id="menu-xem">Menu Xem</h3>
 <ul>

@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="tipos-de-arquivo-suportados-atualmente">Tipos de arquivo suportados atualmente</h2>
 <p>Paperback suporta os seguintes formatos e extensões:</p>
 <ul>
+<li>Arquivos de áudio (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), divididos em capítulos quando um arquivo FLAC, Ogg ou Opus os tem</li>
 <li>Livros braille BARD da Biblioteca Nacional de Serviços, lidos como um livro de todos os seus volumes, traduzidos de volta com o código braille nomeado em seu pacote (o <code>.zip</code> que o BARD baixa, ou seu <code>.bopf</code> uma vez descompactado)</li>
 <li>Arquivos Pronto em Braille e livros em Formato Embossador Portátil, traduzidos de volta para impressão com a tabela braille que você escolher (<code>.brf</code>, e <code>.brl</code> do Duxbury e do MicroBraille, <code>.pef</code>). Um livro em inglês é lido no código em que está, EBAE ou UEB, mesmo quando sua tabela é a outra, já que o arquivo não diz qual é. Exibição &gt; Código braille define o código de um livro manualmente.</li>
 <li>Arquivos braille japonês do BES e dos editores que o escrevem, traduzidos de volta para kana com o tradutor de braille japonês do <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Os kanji não podem ser recuperados, já que transcrever um texto em braille mantém apenas a sua leitura. As linhas que o transcritor marcou como títulos também são títulos no Paperback e formam o índice.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Marcar o início de uma seleção, para que tudo daqui até onde você chegar possa ser copiado de uma vez.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Copiar tudo do início marcado da seleção até a posição atual.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Voltar para o início marcado da seleção, deixando a marca no lugar.</li>
+<li><code>F6</code>: Expandir a seleção incrementalmente por palavra, frase, linha, parágrafo, página e documento inteiro. No macOS e no Linux, a etapa de linha é ignorada, pois selecionaria o mesmo texto que a etapa de parágrafo.</li>
+<li><code>Shift+F6</code>: Reduzir a seleção incremental em um nível, restaurando os limites da seleção anterior.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): Ler o texto selecionado no momento (anunciando apenas o que está selecionado, como “Página selecionada.”, “2 páginas selecionadas.” ou “Documento selecionado.”, quando a seleção são páginas inteiras ou o documento inteiro).</li>
 </ul>
 <h3 id="menu-visualização">Menu Visualização</h3>
 <ul>

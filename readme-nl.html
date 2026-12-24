@@ -176,6 +176,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="momenteel-ondersteunde-bestandstypen">Momenteel ondersteunde bestandstypen</h2>
 <p>Paperback ondersteunt de volgende formaten en extensies:</p>
 <ul>
+<li>Audiobestanden (<code>.flac</code>, <code>.ogg</code>, <code>.oga</code>, <code>.opus</code>, <code>.wav</code>, <code>.aif</code>, <code>.aiff</code>), opgesplitst in hoofdstukken als een FLAC-, Ogg- of Opus-bestand die heeft</li>
 <li>BARD-brailleboeken van de National Library Service, gelezen als één boek met al hun banden, terugvertaald met de braillecode die in hun pakket staat (de <code>.zip</code> die je van BARD downloadt, of de <code>.bopf</code> ervan na het uitpakken)</li>
 <li>Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (<code>.brf</code>, en <code>.brl</code> van Duxbury en MicroBraille, <code>.pef</code>). Een Engels boek wordt gelezen in de code waarin het staat, EBAE of UEB, ook als jouw tabel de andere is, omdat het bestand niet aangeeft welke dat is. Met Beeld &gt; Braillecode stel je de code voor één boek handmatig in.</li>
 <li>Japanse braillebestanden van BES en andere editors die dit formaat schrijven, terugvertaald naar kana met de Japanse braillevertaler van <a href="https://github.com/ji6czd/momo">MOMO</a> (<code>.bes</code>, <code>.bet</code>). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.</li>
@@ -276,6 +277,9 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Alt+F9</code> (macOS: <code>Cmd+F9</code>): Het begin van een selectie markeren, zodat alles van hier tot waar je ook uitkomt in één keer kan worden gekopieerd.</li>
 <li><code>Alt+F10</code> (macOS: <code>Cmd+F10</code>): Alles van het gemarkeerde begin van de selectie tot de huidige positie kopiëren.</li>
 <li><code>Alt+Shift+F9</code> (macOS: <code>Cmd+Shift+F9</code>): Terugspringen naar het gemarkeerde begin van de selectie, waarbij de markering blijft staan.</li>
+<li><code>F6</code>: De selectie stapsgewijs uitbreiden per woord, zin, regel, alinea, pagina en het hele document. Op macOS en Linux wordt de regelstap overgeslagen, omdat die dezelfde tekst zou selecteren als de alineastap.</li>
+<li><code>Shift+F6</code>: De stapsgewijze selectie met één niveau verkleinen, waarbij de vorige selectiegrenzen worden hersteld.</li>
+<li><code>Ctrl+F6</code> (macOS: <code>Cmd+F6</code>): De geselecteerde tekst lezen (waarbij alleen wordt gemeld wat is geselecteerd, zoals “Pagina geselecteerd.”, “2 pagina’s geselecteerd.” of “Document geselecteerd.”, wanneer de selectie uit hele pagina’s of het hele document bestaat).</li>
 </ul>
 <h3 id="menu-beeld">Menu Beeld</h3>
 <ul>
