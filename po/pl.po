@@ -1346,8 +1346,8 @@ msgstr "Rozpoznawanie tekstu w toku."
 
 #. TRANSLATORS: Announced when batch OCR is triggered with no document open
 #. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-msgid "No document open."
-msgstr "Nie otwarto żadnego dokumentu."
+#~ msgid "No document open."
+#~ msgstr "Nie otwarto żadnego dokumentu."
 
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
 msgid "OCR already in progress."
@@ -6858,3 +6858,155 @@ msgstr "Pokaż wzór"
 #: swift
 msgid "Show Formula: {}"
 msgstr "Pokaż wzór: {}"
+
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+msgid "&Expand Selection"
+msgstr "&Rozszerz zaznaczenie"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+msgid "Expand the selection to the next larger unit"
+msgstr "Rozszerz zaznaczenie do kolejnego poziomu"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Expand Selection"
+msgstr "Rozszerz zaznaczenie"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+msgid "&Reduce Selection"
+msgstr "Z&mniejsz zaznaczenie"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Zmniejsz zaznaczenie do poprzedniego poziomu"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Reduce Selection"
+msgstr "Zmniejsz zaznaczenie"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+msgid "Rea&d Selection"
+msgstr "O&dczytaj zaznaczenie"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+msgid "Read the currently selected text"
+msgstr "Odczytaj zaznaczony tekst"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Read Selection"
+msgstr "Odczytaj zaznaczenie"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+msgid "&Expand selection from original cursor position"
+msgstr "&Rozszerzaj zaznaczenie od początkowej pozycji kursora"
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+msgid "Word selected."
+msgstr "Zaznaczono słowo."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+msgid "Sentence selected."
+msgstr "Zaznaczono zdanie."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+msgid "Line selected."
+msgstr "Zaznaczono wiersz."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+msgid "Paragraph selected."
+msgstr "Zaznaczono akapit."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+msgid "Page selected."
+msgstr "Zaznaczono stronę."
+
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "Zaznaczono %d stronę."
+msgstr[1] "Zaznaczono %d strony."
+msgstr[2] "Zaznaczono %d stron."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+msgid "Document selected."
+msgstr "Zaznaczono cały dokument."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+msgid "No text selected."
+msgstr "Nie zaznaczono tekstu."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+msgid "Entire document already selected."
+msgstr "Cały dokument jest już zaznaczony."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+msgid "Nothing to select."
+msgstr "Nie ma czego zaznaczyć."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+msgid "No selection to reduce."
+msgstr "Nie ma zaznaczenia do zmniejszenia."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+msgid "Selection cleared."
+msgstr "Usunięto zaznaczenie."
+
+msgid "Original selection restored."
+msgstr "Przywrócono pierwotne zaznaczenie."
+
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+msgid "&Export Selection..."
+msgstr "&Eksportuj zaznaczenie..."
+
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+msgid "&Export selection..."
+msgstr "&Eksportuj zaznaczenie..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Export Selection..."
+msgstr "Eksportuj zaznaczenie..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+msgid "Export the selected text"
+msgstr "Eksportuj zaznaczony tekst"
+
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+msgid "Export selection"
+msgstr "Eksport zaznaczenia"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+msgid "Select some text to export first."
+msgstr "Najpierw zaznacz tekst do wyeksportowania."
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Pliki tekstowe (*.txt)|*.txt|Pliki HTML (*.html)|*.html|Pliki Markdown (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+msgid "Failed to export selection."
+msgstr "Nie udało się wyeksportować zaznaczenia."
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+msgid "In the document's own order, keeping every line apart"
+msgstr "Według kolejności dokumentu, z zachowaniem podziału na wiersze"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+msgid "Every &Line Apart, in the Document's Order"
+msgstr "Według kolejności &dokumentu, z zachowaniem podziału na wiersze"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt
+#: swift
+msgid "Every Line Apart, in the Document's Order"
+msgstr "Według kolejności dokumentu, z zachowaniem podziału na wiersze"
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+msgid "Read this document in its own order, keeping every line separate"
+msgstr "Czytaj w kolejności zapisanej w dokumencie, bez scalania wierszy"
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+msgid "No recently closed documents."
+msgstr "Brak ostatnio zamkniętych dokumentów."
+
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+msgid "No document is open."
+msgstr "Nie otwarto żadnego dokumentu."
