@@ -342,8 +342,13 @@ mod tests {
 	}
 
 	/// What a reader's own chord runs is what the shortcut table says it runs, whatever the default was.
+	/// `matches` takes either Control or Command for `ctrl`, so chords on the Mac's own Control key, such as Control+Command+F, are left out.
 	fn action_for_chord(shortcuts: &ShortcutsConfig, key: i32, ctrl: bool, alt: bool, shift: bool) -> Option<ActionId> {
-		shortcuts.chords().into_iter().find(|(_, chord)| chord.matches(key, ctrl, alt, shift)).map(|(action, _)| action)
+		shortcuts
+			.chords()
+			.into_iter()
+			.find(|(_, chord)| !chord.raw_ctrl && chord.matches(key, ctrl, alt, shift))
+			.map(|(action, _)| action)
 	}
 
 	#[test]
