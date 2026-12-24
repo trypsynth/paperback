@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:52-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -1140,6 +1140,36 @@ msgstr "&Nhảy đến đầu vùng chọn"
 msgid "Go back to the beginning of the selection"
 msgstr "Quay lại đầu vùng chọn"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "&Mở rộng vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "Mở rộng vùng chọn đến đơn vị lớn hơn tiếp theo"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "&Thu nhỏ vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Thu nhỏ vùng chọn về đơn vị nhỏ hơn trước đó"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "Đọc &to vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "Đọc to văn bản đang chọn"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 #, fuzzy
 msgid "&Play/Pause Audio"
@@ -2208,6 +2238,11 @@ msgstr "Chuyển đến &đầu dòng"
 msgid "&Highlight found text"
 msgstr "&Đánh dấu văn bản tìm thấy"
 
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
+msgid "&Expand selection from original cursor position"
+msgstr "&Mở rộng vùng chọn từ vị trí con trỏ ban đầu"
+
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 #, fuzzy
 msgid "&Reading speed (words per minute):"
@@ -3193,10 +3228,30 @@ msgstr "Tệp Markdown (*.md)|*.md|Tất cả tệp (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Xuất tài liệu sang Markdown"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Xuất vùng chọn"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Hãy chọn một đoạn văn bản để xuất trước."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 #, fuzzy
 msgid "document"
 msgstr "tài liệu"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Tệp văn bản thuần túy (*.txt)|*.txt|Tệp HTML (*.html)|*.html|Tệp Markdown (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "Không thể xuất vùng chọn."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3716,6 +3771,16 @@ msgstr "&Thông tin tài liệu..."
 msgid "Show document information"
 msgstr "Hiển thị thông tin tài liệu"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "&Xuất vùng chọn..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "Xuất văn bản đang chọn"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 #, fuzzy
 msgid "Sleep &Timer..."
@@ -4130,6 +4195,11 @@ msgstr "Đọc &văn bản trong hình ảnh"
 msgid "Read the text in the picture"
 msgstr "Đọc văn bản trong hình ảnh"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "&Xuất vùng chọn..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 #, fuzzy
 msgid "Create &bookmark"
@@ -4374,6 +4444,71 @@ msgstr "Không thể nhảy; hãy đặt đầu vùng chọn trước."
 #, fuzzy
 msgid "Jumped to beginning of selection."
 msgstr "Đã nhảy đến đầu vùng chọn."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "Đã chọn %d trang."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Đã chọn từ."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Đã chọn câu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Đã chọn dòng."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Đã chọn đoạn văn."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Đã chọn trang."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Đã chọn tài liệu."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Không có văn bản được chọn."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "Đã chọn toàn bộ tài liệu."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Không có gì để chọn."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "Không có vùng chọn để thu nhỏ."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Đã xóa vùng chọn."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Đã khôi phục vùng chọn ban đầu."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 #, fuzzy
@@ -4751,6 +4886,21 @@ msgstr "Nhảy đến đầu vùng chọn"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
+msgid "Expand Selection"
+msgstr "Mở rộng vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Thu nhỏ vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Đọc to vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
 msgid "Toggle Word Wrap"
 msgstr "Bật/tắt tự động ngắt dòng"
 
@@ -4813,6 +4963,11 @@ msgstr "Giảm âm lượng âm thanh"
 #, fuzzy
 msgid "Full Screen"
 msgstr "Toàn màn hình"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Xuất vùng chọn..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy

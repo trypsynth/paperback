@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback – 1.3-as verzió
 
@@ -54,6 +54,7 @@ Ha a JAWS semmit sem mond, amikor olyan billentyűt nyom meg, amelynek valamit b
 
 A Paperback a következő formátumokat és kiterjesztéseket támogatja:
 
+* Hangfájlok (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), fejezetekre bontva, ha a FLAC-, Ogg- vagy Opus-fájl tartalmaz fejezeteket
 * BARD braille-könyvek az amerikai National Library Service-től (NLS), az összes kötetük egyetlen könyvként, a csomagjukban megnevezett braille-kóddal visszafordítva (a `.zip` BARD-letöltések, vagy kibontás után a bennük lévő `.bopf` fájl)
 * Braille Ready Files és Portable Embosser Format könyvek, a kiválasztott braille-táblázattal visszafordítva nyomtatásra (`.brf`, valamint a Duxbury és a MicroBraille `.brl` fájljai, `.pef`). Az angol nyelvű könyveket a program abban a kódban olvassa, amelyben vannak, EBAE vagy UEB, akkor is, ha a kiválasztott táblázat a másik, mert a fájl nem jelzi, melyik. A Nézet > Braille-kód egy könyvhöz kézzel állítja be a kódot.
 * Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből, kanára visszafordítva a [MOMO](https://github.com/ji6czd/momo) japán braille-fordítójával (`.bes`, `.bet`). A kandzsi nem állítható vissza, mert a braille-átírás a szövegnek csak az olvasatát őrzi meg. Az átíró által címsorként megjelölt sorok a Paperbackben is címsorok, és ezekből áll össze a tartalomjegyzék.
@@ -179,6 +180,9 @@ Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billen
 * `Alt+F9` (macOS: `Cmd+F9`): A kijelölés elejének megjelölése, hogy innen addig, ameddig eljut, egyetlen lépésben kimásolhasson mindent.
 * `Alt+F10` (macOS: `Cmd+F10`): Minden szöveg másolása a kijelölés megjelölt elejétől az aktuális pozícióig.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Visszaugrás a kijelölés megjelölt elejére; a jelölés megmarad.
+* `F6`: A kijelölés fokozatos bővítése szavanként, mondatonként, soronként, bekezdésenként, oldalanként, végül a teljes dokumentumra. macOS-en és Linuxon a sor lépése kimarad, mert ugyanazt a szöveget jelölné ki, mint a bekezdés lépése.
+* `Shift+F6`: A fokozatos kijelölés szűkítése egy szinttel, a korábbi kijelölési határok visszaállításával.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Az aktuálisan kijelölt szöveg felolvasása (ha a kijelölés teljes oldalakból áll, vagy a teljes dokumentum, csak a kijelölt rész bejelentése, például „Oldal kijelölve.”, „2 oldal kijelölve.” vagy „Dokumentum kijelölve.”).
 
 ### Nézet menü
 

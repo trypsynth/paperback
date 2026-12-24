@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback - versie 1.3
 
@@ -54,6 +54,7 @@ Als JAWS niets zegt wanneer je op een toets drukt die iets zou moeten melden, op
 
 Paperback ondersteunt de volgende formaten en extensies:
 
+* Audiobestanden (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), opgesplitst in hoofdstukken als een FLAC-, Ogg- of Opus-bestand die heeft
 * BARD-brailleboeken van de National Library Service, gelezen als één boek met al hun banden, terugvertaald met de braillecode die in hun pakket staat (de `.zip` die je van BARD downloadt, of de `.bopf` ervan na het uitpakken)
 * Braille Ready Files en boeken in Portable Embosser Format, terugvertaald naar zwartschrift met de brailletabel die je kiest (`.brf`, en `.brl` van Duxbury en MicroBraille, `.pef`). Een Engels boek wordt gelezen in de code waarin het staat, EBAE of UEB, ook als jouw tabel de andere is, omdat het bestand niet aangeeft welke dat is. Met Beeld > Braillecode stel je de code voor één boek handmatig in.
 * Japanse braillebestanden van BES en andere editors die dit formaat schrijven, terugvertaald naar kana met de Japanse braillevertaler van [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji komen niet terug, omdat bij het omzetten van een tekst naar braille alleen de uitspraak bewaard blijft. Regels die de transcribent als kop heeft gemarkeerd, zijn ook in Paperback koppen en vormen de inhoudsopgave.
@@ -179,6 +180,9 @@ Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toets
 * `Alt+F9` (macOS: `Cmd+F9`): Het begin van een selectie markeren, zodat alles van hier tot waar je ook uitkomt in één keer kan worden gekopieerd.
 * `Alt+F10` (macOS: `Cmd+F10`): Alles van het gemarkeerde begin van de selectie tot de huidige positie kopiëren.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Terugspringen naar het gemarkeerde begin van de selectie, waarbij de markering blijft staan.
+* `F6`: De selectie stapsgewijs uitbreiden per woord, zin, regel, alinea, pagina en het hele document. Op macOS en Linux wordt de regelstap overgeslagen, omdat die dezelfde tekst zou selecteren als de alineastap.
+* `Shift+F6`: De stapsgewijze selectie met één niveau verkleinen, waarbij de vorige selectiegrenzen worden hersteld.
+* `Ctrl+F6` (macOS: `Cmd+F6`): De geselecteerde tekst lezen (waarbij alleen wordt gemeld wat is geselecteerd, zoals "Pagina geselecteerd.", "2 pagina's geselecteerd." of "Document geselecteerd.", wanneer de selectie uit hele pagina's of het hele document bestaat).
 
 ### Menu Beeld
 
