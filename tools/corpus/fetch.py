@@ -4,13 +4,20 @@ import argparse
 import collections
 import csv
 import fnmatch
+import gzip
 import hashlib
 import http.client
+import io
+import os
+import shutil
 import sys
+import tarfile
+import tempfile
 import threading
 import time
 import urllib.error
 import urllib.request
+import zipfile
 from concurrent.futures import ThreadPoolExecutor, wait
 from pathlib import Path
 from typing import NamedTuple
@@ -70,12 +77,13 @@ def host_of(url):
 		return HOSTS.setdefault(name, Host(name))
 
 
-def request(url, handle):
+def request(url, handle, headers=None, method="GET"):
 	"""Passes the response to `handle`, again from the start when the connection fails or the site is busy."""
 	for attempt in range(1, ATTEMPTS + 1):
 		host_of(url).wait()
 		try:
-			with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=60) as response:
+			extra = headers() if headers else {}
+			with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS | extra, method=method), timeout=60) as response:
 				return handle(response)
 		except urllib.error.HTTPError as error:
 			is_busy = error.code in (408, 429) or error.code >= 500
@@ -93,14 +101,131 @@ def download(url):
 	return request(url, lambda response: response.read())
 
 
-def documents(url, entries):
-	body = download(url)
-	for entry in entries:
-		yield entry, body
+def download_range(url, start, length):
+	def body(response):
+		if response.status != 206:
+			raise Unavailable("the site doesn't send parts of files")
+		return response.read()
+	return request(url, body, lambda: {"Range": f"bytes={start}-{start + length - 1}"})
+
+
+def size_of(url):
+	return request(url, lambda response: int(response.headers.get("Content-Length") or 0), method="HEAD")
+
+
+def download_to(url, path):
+	"""Carries on from what is already at `path`, which can be most of a disc."""
+	def done():
+		return path.stat().st_size if path.exists() else 0
+	total = size_of(url)
+	def append(response):
+		with path.open("ab" if response.status == 206 else "wb") as file:
+			while chunk := response.read(1 << 20):
+				pause(0)
+				file.write(chunk)
+		if done() < total:
+			raise EOFError(f"the connection closed after {done()} of {total} bytes")
+	if done() < total or not total:
+		request(url, append, lambda: {"Range": f"bytes={done()}-"} if done() else {})
+
+
+class RemoteFile(io.RawIOBase):
+	"""A file on a site, read a part at a time, so a few documents can come out of a large zip without all of it."""
+
+	def __init__(self, url, size):
+		self.url, self.size = url, size
+		self.position = self.start = 0
+		self.window = b""
+
+	def readable(self):
+		return True
+
+	def seekable(self):
+		return True
+
+	def tell(self):
+		return self.position
+
+	def seek(self, offset, whence=os.SEEK_SET):
+		self.position = offset + {os.SEEK_SET: 0, os.SEEK_CUR: self.position, os.SEEK_END: self.size}[whence]
+		return self.position
+
+	def load(self, start, length):
+		self.start, self.window = start, download_range(self.url, start, min(length, self.size - start))
+
+	def readinto(self, buffer):
+		if self.position >= self.size:
+			return 0
+		if not self.start <= self.position < self.start + len(self.window):
+			self.load(self.position, max(len(buffer), 1 << 16))
+		offset = self.position - self.start
+		chunk = self.window[offset : offset + len(buffer)]
+		buffer[: len(chunk)] = chunk
+		self.position += len(chunk)
+		return len(chunk)
+
+
+def from_zip(url, entries, scratch):
+	size = size_of(url)
+	if not size or sum(entry.size for entry in entries) * 3 > size:
+		local = scratch / "archive.zip"
+		download_to(url, local)
+		remote, file = None, local.open("rb")
+	else:
+		remote = RemoteFile(url, size)
+		file = io.BufferedReader(remote, 1 << 16)
+	with file, zipfile.ZipFile(file) as archive:
+		names = set(archive.namelist())
+		for entry in entries:
+			if entry.member not in names:
+				continue
+			info = archive.getinfo(entry.member)
+			if remote:
+				# The local header repeats the name and can have more extra fields than the directory's copy.
+				remote.load(info.header_offset, info.compress_size + len(info.filename.encode()) + 1024)
+			yield entry, archive.read(info)
+
+
+def from_deb(url, entries):
+	"""A Debian package is an `ar` archive whose files are in the member called `data.tar`."""
+	if sys.version_info < (3, 14):
+		raise Unavailable("needs Python 3.14, to read Ubuntu's packages")
+	package = download(url)
+	position = len(b"!<arch>\n")
+	while position < len(package):
+		name = package[position : position + 16].decode().strip().rstrip("/")
+		size = int(package[position + 48 : position + 58])
+		position += 60
+		if name.startswith("data.tar"):
+			with tarfile.open(fileobj=io.BytesIO(package[position : position + size])) as files:
+				names = set(files.getnames())
+				for entry in entries:
+					if f"./{entry.member}" in names:
+						yield entry, files.extractfile(f"./{entry.member}").read()
+		position += size + size % 2
+
+
+def documents(url, entries, scratch):
+	if not entries[0].member:
+		body = download(url)
+		for entry in entries:
+			yield entry, body
+	elif url.endswith(".deb"):
+		yield from from_deb(url, entries)
+	else:
+		yield from from_zip(url, entries, scratch)
 
 
 def digest(data):
 	return hashlib.sha256(data).hexdigest()
+
+
+def expanded(data, sha256):
+	"""Some files were collected as they were, and some once they had been decompressed."""
+	if digest(data) != sha256:
+		if data.startswith(b"\x1f\x8b"):
+			return gzip.decompress(data)
+	return data
 
 
 def is_right(entry, data):
@@ -111,6 +236,8 @@ def is_right(entry, data):
 
 
 def save(entry, data, options):
+	if entry.sha256:
+		data = expanded(data, entry.sha256)
 	if not is_right(entry, data):
 		raise Unavailable("it has changed since it was listed")
 	target = options.to / entry.path
@@ -123,8 +250,9 @@ def save(entry, data, options):
 def fetch(url, entries, options):
 	"""Returns why each file that couldn't be had couldn't."""
 	missing = {entry: NOT_FOUND for entry in entries}
+	scratch = Path(tempfile.mkdtemp(prefix="corpus-", dir=options.scratch))
 	try:
-		for entry, data in documents(url, entries):
+		for entry, data in documents(url, entries, scratch):
 			try:
 				save(entry, data, options)
 				del missing[entry]
@@ -133,6 +261,8 @@ def fetch(url, entries, options):
 	except Exception as error:
 		# Whatever is wrong with one source, the others can still be had.
 		missing = {entry: str(error) if why == NOT_FOUND else why for entry, why in missing.items()}
+	finally:
+		shutil.rmtree(scratch, ignore_errors=True)
 	return missing
 
 
@@ -242,7 +372,11 @@ def main():
 	print(f"{len(entries):,} files chosen, {len(entries) - len(wanted):,} already here, {len(wanted):,} to download, {megabytes(sum(entry.size for entry in wanted))}.", flush=True)
 	if options.dry_run or not wanted:
 		return 0
+	options.scratch = options.to / ".fetching"
+	options.scratch.mkdir(parents=True, exist_ok=True)
 	missing = fetch_all(wanted, options)
+	if not any(options.scratch.iterdir()):
+		options.scratch.rmdir()
 	for entry, why in sorted(missing.items()):
 		print(f"missing: {entry.path}: {why}")
 	print(f"Downloaded {len(wanted) - len(missing):,} files to {options.to}. {len(missing):,} couldn't be had.")
