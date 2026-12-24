@@ -9,7 +9,7 @@ The documents themselves aren't in this repository, because most of them belong 
 
 ## Download documents
 
-You need Python 3.12 or later.
+You need Python 3.12 or later. The Ubuntu manual pages need Python 3.14.
 
 To download a small set with some of each format, run the following command:
 
@@ -39,10 +39,11 @@ Some files can't be had anymore, or have changed since they were listed. The scr
 | `archive` | DAISY books | The [DAISY Consortium](https://daisy.org)'s samples and [Pipeline](https://github.com/daisy/pipeline-modules) tests |
 | `braille` | BRF, PEF and eBraille books | [Bristol Braille](https://github.com/Bristol-Braille/canute-ui) and [SBS](https://github.com/sbsdev/ebraille-sample-books) |
 | `epub` | EPUB books | The [IDPF's EPUB 3 samples](https://github.com/IDPF/epub3-samples) |
+| `office` | Word, PowerPoint, RTF, PDF, HTML and text files | [Govdocs1](https://digitalcorpora.org/corpora/file-corpora/files/), a collection of files from US government sites |
 | `office` | Word, PowerPoint, RTF and OpenDocument files | Files attached to [LibreOffice bug reports](https://bugs.documentfoundation.org) |
 | `os2` | OS/2 help and books | [Discmaster](https://discmaster.textfiles.com) |
 | `text` | Kindle books, HTML and text | [Project Gutenberg](https://www.gutenberg.org) |
-| `text` | Manual pages | FreeBSD and OpenBSD |
+| `text` | Manual pages | Ubuntu 24.04 packages, FreeBSD and OpenBSD |
 | `text` | Markdown and reStructuredText | The documentation of projects on GitHub |
 | `text` | FB2 books | [az.lib.ru](http://az.lib.ru) and [Wolne Lektury](https://wolnelektury.pl) |
 
@@ -54,7 +55,7 @@ Add a line to a manifest, with the following columns separated by tabs:
 
 - `path`: where the file goes in `corpus/wild`.
 - `url`: a link that keeps giving the same file. On GitHub, use a commit rather than a branch.
-- `member`: nothing, for now.
+- `member`: for a file inside a zip or a Debian package, its path there. Otherwise, nothing.
 - `sha256` and `bytes`: the file's hash and size. Leave the hash empty for a file that its site rebuilds, as Project Gutenberg does with most of its books.
 
 To make a document part of the small set, add its path to `starter.txt` too. Don't add a document that someone sent you privately or attached to a bug report, unless they agreed to that.
