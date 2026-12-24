@@ -21,9 +21,9 @@ MANIFESTS = HERE / "manifests"
 DESTINATION = HERE.parents[1] / "corpus" / "wild"
 HEADERS = {"User-Agent": "corpus-fetch/1.0"}
 ATTEMPTS = 6
-# So as not to be a burden on any one site.
-CONNECTIONS = 4
-INTERVAL = 0.1
+# Connections at once, and seconds between requests. This one turns clients away when asked for more.
+LIMITS = {"bugs.documentfoundation.org": (2, 2.0)}
+DEFAULT_LIMIT = (4, 0.1)
 NOT_FOUND = "it isn't in the archive"
 
 
@@ -42,14 +42,15 @@ class Unavailable(Exception):
 class Host:
 	"""Spaces out the requests to one site."""
 
-	def __init__(self):
+	def __init__(self, name):
+		self.connections, self.interval = LIMITS.get(name, DEFAULT_LIMIT)
 		self.lock = threading.Lock()
 		self.next = 0.0
 
 	def wait(self):
 		with self.lock:
 			at = max(self.next, time.monotonic())
-			self.next = at + INTERVAL
+			self.next = at + self.interval
 		pause(at - time.monotonic())
 
 
@@ -66,7 +67,7 @@ def pause(seconds):
 def host_of(url):
 	name = urlsplit(url).hostname
 	with HOSTS_LOCK:
-		return HOSTS.setdefault(name, Host())
+		return HOSTS.setdefault(name, Host(name))
 
 
 def request(url, handle):
@@ -102,8 +103,15 @@ def digest(data):
 	return hashlib.sha256(data).hexdigest()
 
 
+def is_right(entry, data):
+	"""A file that its site rebuilds has no hash listed, so all there is to tell is whether an error page came instead."""
+	if entry.sha256:
+		return digest(data) == entry.sha256
+	return entry.path.endswith("html") or not data[:200].lstrip().lower().startswith((b"<!doctype html", b"<html"))
+
+
 def save(entry, data, options):
-	if digest(data) != entry.sha256:
+	if not is_right(entry, data):
 		raise Unavailable("it has changed since it was listed")
 	target = options.to / entry.path
 	target.parent.mkdir(parents=True, exist_ok=True)
@@ -138,7 +146,7 @@ def fetch_all(entries, options):
 	try:
 		for url, wanted in sources.items():
 			host = host_of(url)
-			pool = pools.setdefault(host, ThreadPoolExecutor(CONNECTIONS))
+			pool = pools.setdefault(host, ThreadPoolExecutor(host.connections))
 			jobs[pool.submit(fetch, url, wanted, options)] = len(wanted)
 		waiting = set(jobs)
 		while waiting:
@@ -188,7 +196,7 @@ def chosen(sets, options):
 
 def is_present(entry, options):
 	path = options.to / entry.path
-	return path.is_file() and path.stat().st_size == entry.size
+	return path.is_file() and (not entry.sha256 or path.stat().st_size == entry.size)
 
 
 def megabytes(size):
@@ -204,7 +212,7 @@ def list_sets(sets):
 
 def check(entries, options):
 	present = [entry for entry in entries if (options.to / entry.path).is_file()]
-	changed = [entry for entry in present if digest((options.to / entry.path).read_bytes()) != entry.sha256]
+	changed = [entry for entry in present if not is_right(entry, (options.to / entry.path).read_bytes())]
 	for entry in changed:
 		print(f"changed: {entry.path}")
 	print(f"{len(entries):,} files listed: {len(present) - len(changed):,} are right, {len(changed):,} have changed, {len(entries) - len(present):,} aren't here.")
@@ -215,7 +223,7 @@ def main():
 	parser = argparse.ArgumentParser(description="Downloads real documents to test Paperback's parsers on. With no options, a small set with some of every format it has.")
 	parser.add_argument("--set", action="append", default=[], metavar="NAME", help="only this set; --list names them")
 	parser.add_argument("--format", action="append", default=[], metavar="EXTENSION", help="only files with this extension, such as chm")
-	parser.add_argument("--only", action="append", default=[], metavar="PATTERN", help="only files whose path matches, such as 'braille/pef/*'")
+	parser.add_argument("--only", action="append", default=[], metavar="PATTERN", help="only files whose path matches, such as 'text/rst/linux/*'")
 	parser.add_argument("--all", action="store_true", help="every file of every set")
 	parser.add_argument("--list", action="store_true", help="list the sets and stop")
 	parser.add_argument("--dry-run", action="store_true", help="say what would be downloaded and stop")

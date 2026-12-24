@@ -22,8 +22,8 @@ To download more, choose by set, by format, or by path:
 ```
 python tools/corpus/fetch.py --list
 python tools/corpus/fetch.py --set braille
-python tools/corpus/fetch.py --format brf
-python tools/corpus/fetch.py --only 'braille/pef/*'
+python tools/corpus/fetch.py --format hlp
+python tools/corpus/fetch.py --only 'text/rst/linux/*'
 python tools/corpus/fetch.py --all
 ```
 
@@ -35,9 +35,16 @@ Some files can't be had anymore, or have changed since they were listed. The scr
 
 | Set | Documents | Source |
 |---|---|---|
+| `archive` | Comics and audiobooks | Public domain comics and [LibriVox](https://librivox.org) recordings, on the Internet Archive |
+| `archive` | DAISY books | The [DAISY Consortium](https://daisy.org)'s samples and [Pipeline](https://github.com/daisy/pipeline-modules) tests |
 | `braille` | BRF, PEF and eBraille books | [Bristol Braille](https://github.com/Bristol-Braille/canute-ui) and [SBS](https://github.com/sbsdev/ebraille-sample-books) |
 | `epub` | EPUB books | The [IDPF's EPUB 3 samples](https://github.com/IDPF/epub3-samples) |
+| `office` | Word, PowerPoint, RTF and OpenDocument files | Files attached to [LibreOffice bug reports](https://bugs.documentfoundation.org) |
 | `os2` | OS/2 help and books | [Discmaster](https://discmaster.textfiles.com) |
+| `text` | Kindle books, HTML and text | [Project Gutenberg](https://www.gutenberg.org) |
+| `text` | Manual pages | FreeBSD and OpenBSD |
+| `text` | Markdown and reStructuredText | The documentation of projects on GitHub |
+| `text` | FB2 books | [az.lib.ru](http://az.lib.ru) and [Wolne Lektury](https://wolnelektury.pl) |
 
 Each document keeps its own license, and many have none that lets you share them. Use them for testing, and don't commit or upload them anywhere.
 
@@ -48,6 +55,6 @@ Add a line to a manifest, with the following columns separated by tabs:
 - `path`: where the file goes in `corpus/wild`.
 - `url`: a link that keeps giving the same file. On GitHub, use a commit rather than a branch.
 - `member`: nothing, for now.
-- `sha256` and `bytes`: the file's hash and size.
+- `sha256` and `bytes`: the file's hash and size. Leave the hash empty for a file that its site rebuilds, as Project Gutenberg does with most of its books.
 
 To make a document part of the small set, add its path to `starter.txt` too. Don't add a document that someone sent you privately or attached to a bug report, unless they agreed to that.
