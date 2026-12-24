@@ -52,10 +52,14 @@ impl MainWindow {
 			}
 			menu_view::sync_page_layout_items(&frame_copy, &dm_for_open, &config_for_open);
 			menu_view::sync_braille_code_items(&frame_copy, &dm_for_open, &config_for_open);
+			menu_view::sync_encoding_items(&frame_copy, &dm_for_open, &config_for_open);
 		});
 		frame.on_menu(move |event| {
 			let id = event.get_id();
-			if menu_view::handle_page_layout(&dm, id) || menu_view::handle_braille_code(&dm, id) {
+			if menu_view::handle_page_layout(&dm, id)
+				|| menu_view::handle_braille_code(&dm, id)
+				|| menu_view::handle_encoding(&dm, id)
+			{
 				return;
 			}
 			// Cleared whatever the outcome, so a key that led nowhere can't leave it set for a later menu click.

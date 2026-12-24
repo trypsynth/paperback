@@ -1,4 +1,7 @@
-use paperback_core::config::{ActionId, ConfigManager};
+use paperback_core::{
+	config::{ActionId, ConfigManager},
+	util::encoding::TextEncoding,
+};
 use patois::t;
 
 use super::builder::{MenuEntry, check, format_menu_label, item_with_help, radio, submenu};
@@ -84,8 +87,21 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 			t("Read this book as Unified English Braille"),
 		),
 	];
+	let encodings = menu_ids::encodings()
+		.map(|(id, encoding)| {
+			let label = encoding.map_or_else(
+				// TRANSLATORS: First item in the View menu's Reopen with Encoding submenu: Paperback works out the open text document's character encoding itself
+				|| t("&Detect Automatically"),
+				TextEncoding::label,
+			);
+			// TRANSLATORS: Status-bar help text for the items of the Reopen with Encoding submenu
+			radio(id, label, t("Read this document again in this encoding"), encoding.is_none())
+		})
+		.collect();
 	let mut entries = commands::menu_entries(&[ActionId::Reload], config);
 	entries.extend([
+		// TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+		submenu(t("Reopen with &Encoding"), t("Which character encoding this document is read in"), encodings),
 		MenuEntry::Separator,
 		check(menu_ids::TOGGLE_WORD_WRAP, word_wrap_label, word_wrap_help, config.get_app_bool("word_wrap", true)),
 		check(menu_ids::TOGGLE_FULL_SCREEN, full_screen_label, full_screen_help, false),

@@ -18,11 +18,14 @@ data class DocumentTabState(
 	val hasAudio: Boolean = false,
 	/** The text spine only anchors the audio, e.g. a zip of narration files. */
 	val isAudioOnly: Boolean = false,
-	/** The copy that is parsed, which a content URI's document is read from again when its page layout changes. */
+	/** The copy that is parsed, which a content URI's document is read from again when its page layout or encoding changes. */
 	val localPath: String = "",
 	val hasPageLayout: Boolean = false,
 	/** Null follows the app's page layout. */
-	val ownPageLayout: PageLayout? = null
+	val ownPageLayout: PageLayout? = null,
+	val takesTextEncoding: Boolean = false,
+	/** The name of the encoding chosen for it; null detects it. */
+	val ownEncoding: String? = null
 )
 
 data class RecentDocumentItem(

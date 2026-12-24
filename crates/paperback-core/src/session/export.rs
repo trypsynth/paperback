@@ -66,7 +66,7 @@ impl DocumentSession {
 				if let Some(doc_temp_dir) = self.document_temp_dir(temp_dir) {
 					let html_path = doc_temp_dir.join("document.html");
 					if let Ok(bytes) = fs::read(&self.file_path) {
-						let markdown_text = convert_to_utf8(&bytes);
+						let markdown_text = self.decode_source(&bytes);
 						let html_body = parser::markdown::markdown_to_html(
 							&markdown_text,
 							self.parse_settings.markdown_dollar_math,
@@ -144,6 +144,10 @@ impl DocumentSession {
 		nearest_fragment_before(&self.handle, pos).map(|id| encode_url_fragment(&id))
 	}
 
+	fn decode_source(&self, bytes: &[u8]) -> String {
+		self.parse_settings.encoding.map_or_else(|| convert_to_utf8(bytes), |encoding| encoding.decode(bytes))
+	}
+
 	fn is_epub(&self) -> bool {
 		self.file_path.to_lowercase().ends_with(".epub")
 	}
@@ -182,7 +186,7 @@ impl DocumentSession {
 		}
 		let ext = Path::new(&self.file_path).extension().map(|ext| ext.to_string_lossy().to_ascii_lowercase());
 		let name = Path::new(&self.file_path).file_name()?.to_string_lossy().to_string();
-		let content = convert_to_utf8(&fs::read(&self.file_path).ok()?);
+		let content = self.decode_source(&fs::read(&self.file_path).ok()?);
 		let caret = match ext.as_deref() {
 			Some("html" | "htm" | "shtml" | "xhtml") => Self::xml_caret(&content, pos),
 			Some("md" | "markdown") => self.markdown_caret(&content, pos),

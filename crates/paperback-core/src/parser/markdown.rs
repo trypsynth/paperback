@@ -138,7 +138,8 @@ impl Parser for MarkdownParser {
 		tracing::debug!(path = %context.file_path, "parsing markdown file");
 		let bytes = fs::read(&context.file_path)
 			.with_context(|| format!("Failed to open Markdown file '{}'", context.file_path))?;
-		let markdown_content = convert_to_utf8(&bytes);
+		let markdown_content =
+			context.encoding.map_or_else(|| convert_to_utf8(&bytes), |encoding| encoding.decode(&bytes));
 		let html_content = markdown_to_html(&markdown_content, context.markdown_dollar_math);
 		let mut converter = HtmlToText::with_render_tables_inline(context.render_tables_inline);
 		converter.convert(&html_content, HtmlSourceMode::Markdown);

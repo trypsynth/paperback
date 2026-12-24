@@ -44,7 +44,8 @@ impl Parser for HtmlParser {
 			// TRANSLATORS: Error shown when an HTML file has no content; {} is the file path
 			anyhow::bail!(t("HTML file is empty: {}").replace("{}", &context.file_path));
 		}
-		let html_content = decode_html(&bytes, None);
+		let html_content =
+			context.encoding.map_or_else(|| decode_html(&bytes, None), |encoding| encoding.decode(&bytes));
 		let mut converter = HtmlToText::with_render_tables_inline(context.render_tables_inline)
 			.with_content_images(content_images(&html_content, &context.file_path));
 		converter.convert(&html_content, HtmlSourceMode::NativeHtml);

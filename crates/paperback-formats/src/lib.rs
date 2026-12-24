@@ -14,6 +14,8 @@ bitflags! {
 		const SUPPORTS_IMAGES = 1 << 4;
 		const SUPPORTS_FIGURES = 1 << 5;
 		const SUPPORTS_AUDIO = 1 << 6;
+		/// A bare text file, which the reader can say the encoding of.
+		const SUPPORTS_TEXT_ENCODING = 1 << 7;
 	}
 }
 
@@ -180,7 +182,7 @@ formats! {
 		name: "HTML Files",
 		extensions: ["htm", "html", "shtml", "xhtml", "htmlz", "zip"],
 		mime_types: ["text/html", "application/xhtml+xml"],
-		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
+		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_TEXT_ENCODING,
 	},
 	PDF {
 		name: "PDF Documents",
@@ -227,7 +229,7 @@ formats! {
 		name: "Markdown Files",
 		extensions: ["md", "markdown", "mdx", "mdown", "mdwn", "mkd", "mkdn", "mkdown", "ronn"],
 		mime_types: ["text/markdown"],
-		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
+		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_TEXT_ENCODING,
 	},
 	M4B {
 		name: "M4B Audiobooks",
@@ -288,7 +290,7 @@ formats! {
 		name: "reStructuredText Files",
 		extensions: ["rst", "rest"],
 		mime_types: ["text/x-rst"],
-		flags: SUPPORTS_TOC | SUPPORTS_LISTS,
+		flags: SUPPORTS_TOC | SUPPORTS_LISTS | SUPPORTS_TEXT_ENCODING,
 	},
 	RTF {
 		name: "RTF Documents",
@@ -300,7 +302,7 @@ formats! {
 		name: "Text Files",
 		extensions: ["txt", "log"],
 		mime_types: ["text/plain"],
-		flags: NONE,
+		flags: SUPPORTS_TEXT_ENCODING,
 	},
 	/// Real `.wri` files are mostly RTF or plain text that the parser routes elsewhere, so the flags stay `NONE` rather than over-promise.
 	WRI {
@@ -399,7 +401,8 @@ mod tests {
 	#[test]
 	fn declared_flags_and_installer_settings_survive_the_macro() {
 		assert_eq!(RTF.flags, ParserFlags::SUPPORTS_PAGES);
-		assert_eq!(TEXT.flags, ParserFlags::NONE);
+		assert_eq!(TEXT.flags, ParserFlags::SUPPORTS_TEXT_ENCODING);
+		assert_eq!(WRI.flags, ParserFlags::NONE);
 		assert!(HTML.flags.contains(ParserFlags::SUPPORTS_TOC | ParserFlags::SUPPORTS_LISTS));
 		assert_eq!(M4B.flags, ParserFlags::SUPPORTS_SECTIONS | ParserFlags::SUPPORTS_TOC | ParserFlags::SUPPORTS_AUDIO);
 		assert!(!HTML.flags.contains(ParserFlags::SUPPORTS_PAGES));
