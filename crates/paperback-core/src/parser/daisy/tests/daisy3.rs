@@ -472,3 +472,16 @@ fn an_audio_only_daisy_3_book_reads_its_ncx_labels_and_plays_each_section() {
 	assert_eq!(names, ["Great Apes", "Everyday Life"]);
 	assert!(document.audio.is_some(), "the sections play their audio");
 }
+
+/// 192.0.2.1 is reserved for documentation, so were the share looked for, the wait and the system's error would show it.
+#[cfg(windows)]
+#[test]
+fn a_loose_book_cannot_name_a_file_on_another_computer() {
+	let dir = TempDir::new("daisy-share");
+	let opf_path = dir.write_str(
+		"book.opf",
+		r#"<package><manifest><item href="\\192.0.2.1\share\book.xml" media-type="application/x-dtbook+xml"/></manifest></package>"#,
+	);
+	let error = DaisyParser.parse(&ParserContext::new(opf_path)).expect_err("the share is refused");
+	assert!(error.to_string().contains("on another computer"), "{error:#}");
+}

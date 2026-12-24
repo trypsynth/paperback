@@ -112,7 +112,7 @@ impl ConfigManager {
 		let data = &self.data;
 		data.app.page_layout.unwrap_or_else(|| {
 			let joined = data.app.extra.get(OLD_JOIN_KEY).and_then(Value::as_bool).unwrap_or(true);
-			if joined { PageLayout::Automatic } else { PageLayout::Lines }
+			if joined { PageLayout::Automatic } else { PageLayout::DrawnLines }
 		})
 	}
 
@@ -184,11 +184,11 @@ mod tests {
 	}
 
 	#[test]
-	fn turning_off_joined_paragraphs_carries_over_as_keeping_every_line() {
+	fn turning_off_joined_paragraphs_carries_over_as_keeping_every_line_as_drawn() {
 		let mut config = ConfigManager::new();
 		config.initialized = true;
 		config.set_app_bool(OLD_JOIN_KEY, false);
-		assert_eq!(config.get_page_layout(), PageLayout::Lines);
+		assert_eq!(config.get_page_layout(), PageLayout::DrawnLines);
 		config.set_page_layout(PageLayout::Automatic);
 		assert!(config.get_app_bool(OLD_JOIN_KEY, true), "the old key goes once the new one is set");
 	}

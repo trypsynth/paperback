@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback – Version 1.3
 
@@ -54,6 +54,7 @@ Wenn JAWS nichts sagt, wenn du eine Taste drückst, die etwas mitteilen sollte, 
 
 Paperback unterstützt die folgenden Formate und Dateitypen:
 
+* Audiodateien (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), in Kapitel unterteilt, wenn eine FLAC-, Ogg- oder Opus-Datei welche enthält
 * BARD-Braille-Bücher aus der National Library Service, gelesen als ein Buch aller ihrer Bände, rückübersetzt mit dem im Paket benannten Braille-Code (die `.zip`-Datei, die BARD herunterlädt, oder deren `.bopf` nach dem Entpacken)
 * Braille Ready Files und Portable Embosser Format-Bücher, rückübersetzt in Druck mit der von dir gewählten Braille-Tabelle (`.brf`, und `.brl` von Duxbury und MicroBraille, `.pef`). Ein englisches Buch wird in dem Code gelesen, in dem es vorliegt, EBAE oder UEB, auch wenn deine Tabelle der andere ist, da die Datei nicht angibt, welcher es ist. Mit Ansicht > Brailleschrift wird der Code für ein einzelnes Buch von Hand festgelegt.
 * Japanische Braille-Dateien von BES und den Editoren, die es schreiben, rückübersetzt in Kana mit dem japanischen Braille-Übersetzer von [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji können nicht zurückgewonnen werden, da beim Übertragen eines Textes in Braille nur seine Lesung erhalten bleibt. Zeilen, die der Übertragende als Überschriften markiert hat, sind auch in Paperback Überschriften und bilden das Inhaltsverzeichnis.
@@ -179,6 +180,9 @@ Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt.
 * `Alt+F9` (macOS: `Cmd+F9`): Markiert den Anfang einer Auswahl, sodass alles von hier bis dahin, wo du hinkommst, auf einmal kopiert werden kann.
 * `Alt+F10` (macOS: `Cmd+F10`): Kopiert alles von der markierten Anfangsposition der Auswahl bis zur aktuellen Position.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Springt zurück zur markierten Anfangsposition der Auswahl und behält die Markierung bei.
+* `F6`: Erweitert die Auswahl schrittweise um Wort, Satz, Zeile, Absatz, Seite und das gesamte Dokument. Unter macOS und Linux wird der Zeilenschritt übersprungen, da er denselben Text wie der Absatzschritt auswählen würde.
+* `Shift+F6`: Verkleinert die schrittweise Auswahl um eine Stufe und stellt die vorherigen Auswahlgrenzen wieder her.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Liest den aktuell ausgewählten Text vor (angekündigt wird nur, was ausgewählt ist, etwa „Seite ausgewählt.“, „2 Seiten ausgewählt.“ oder „Dokument ausgewählt.“, wenn die Auswahl aus ganzen Seiten oder dem gesamten Dokument besteht).
 
 ### Menü „Ansicht“
 

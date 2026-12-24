@@ -139,12 +139,13 @@ impl MainWindow {
 			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
-		menu_events::bind_key_source(&frame, &config, Rc::clone(&from_keyboard));
+		menu_events::bind_key_source(&frame, &config, &doc_manager, live_region_label, Rc::clone(&from_keyboard));
 		#[cfg(target_os = "macos")]
 		{
 			super::mac_shortcuts::keep_editing_keys_for_controls(frame);
 			let dm = Rc::clone(&doc_manager);
 			let dm_for_key = Rc::clone(&doc_manager);
+			let dm_for_unavailable = Rc::clone(&doc_manager);
 			super::mac_shortcuts::install(
 				frame,
 				Rc::clone(&config),
@@ -155,10 +156,15 @@ impl MainWindow {
 						dm.catch_caret_up();
 					}
 				},
+				move |id| {
+					super::availability::unavailable(id, &dm_for_unavailable)
+						.map(|missing| super::availability::announce(missing, live_region_label))
+						.is_some()
+				},
 			);
 		}
 		#[cfg(not(target_os = "windows"))]
-		window_events::bind_tab_cycling(&frame, &doc_manager);
+		window_events::bind_tab_cycling(&frame, &doc_manager, live_region_label);
 		window_events::bind_document_events(frame, &doc_manager, live_region_label);
 		let visibility = Rc::new(Visibility::new(frame));
 		#[cfg(target_os = "windows")]

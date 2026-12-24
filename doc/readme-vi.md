@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback - version 1.3
 
@@ -54,6 +54,7 @@ Nếu JAWS không nói gì khi bạn nhấn một phím sẽ báo cáo điều g
 
 Paperback hỗ trợ các định dạng và phần mở rộng sau:
 
+* Tệp âm thanh (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), được chia thành các chương khi tệp FLAC, Ogg hoặc Opus có chương
 * Sách nổi BARD từ Thư viện Quốc gia Dịch vụ, được đọc dưới dạng một cuốn sách của tất cả các tập của chúng, được dịch ngược lại bằng mã nổi được đặt tên trong gói của chúng (tệp `.zip` mà BARD tải xuống, hoặc tệp `.bopf` của nó sau khi giải nén)
 * Tệp Braille Ready Files và sách Portable Embosser Format, được dịch ngược lại thành bản in bằng bảng Braille bạn chọn (`.brf`, và `.brl` từ Duxbury và MicroBraille, `.pef`). Một cuốn sách tiếng Anh được đọc theo mã mà nó đang dùng, EBAE hoặc UEB, ngay cả khi bảng của bạn là mã còn lại, vì tệp không cho biết đó là mã nào. Xem > Mã Braille đặt mã cho một cuốn sách theo cách thủ công.
 * Tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này, được dịch ngược thành kana bằng trình dịch Braille tiếng Nhật của [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji không thể khôi phục lại, vì khi chuyển một văn bản sang Braille thì chỉ giữ lại cách đọc của nó. Những dòng mà người chuyển soạn đánh dấu là tiêu đề cũng là tiêu đề trong Paperback, và tạo nên mục lục.
@@ -179,6 +180,9 @@ Các phím tắt dấu câu được đặt tên theo các phím của bàn phí
 * `Alt+F9` (macOS: `Cmd+F9`): Đánh dấu điểm bắt đầu của một lựa chọn, để mọi thứ từ đây đến nơi bạn đến có thể được sao chép cùng một lúc.
 * `Alt+F10` (macOS: `Cmd+F10`): Sao chép mọi thứ từ điểm bắt đầu được đánh dấu của lựa chọn đến vị trí hiện tại.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Nhảy lại đến điểm bắt đầu được đánh dấu của lựa chọn, giữ dấu tại chỗ.
+* `F6`: Mở rộng vùng chọn dần dần theo từ, câu, dòng, đoạn văn, trang và toàn bộ tài liệu. Trên macOS và Linux, bước theo dòng bị bỏ qua, vì nó sẽ chọn cùng đoạn văn bản với bước theo đoạn văn.
+* `Shift+F6`: Thu nhỏ vùng chọn tăng dần lại một cấp, khôi phục ranh giới vùng chọn trước đó.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Đọc văn bản đang được chọn (chỉ thông báo phần được chọn, chẳng hạn "Đã chọn trang.", "Đã chọn 2 trang." hoặc "Đã chọn tài liệu.", khi vùng chọn là các trang nguyên vẹn hoặc toàn bộ tài liệu).
 
 ### Menu Xem
 

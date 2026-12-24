@@ -242,12 +242,22 @@ fn main() {
 			.build();
 		frame.set_menu_bar(MenuBar::builder().append(menu, "Commands").build());
 		let reader_focused_for_shortcuts = Rc::clone(&reader_focused);
+		let has_document = Rc::new(Cell::new(true));
+		let has_document_for_shortcuts = Rc::clone(&has_document);
+		let announced = Rc::new(RefCell::new(Vec::new()));
+		let announced_for_shortcuts = Rc::clone(&announced);
 		mac_shortcuts::install(
 			frame,
 			Rc::clone(&config),
 			Rc::clone(&from_keyboard),
 			move || reader_focused_for_shortcuts.get(),
 			|| {},
+			move |id| {
+				if !has_document_for_shortcuts.get() {
+					announced_for_shortcuts.borrow_mut().push(id);
+				}
+				!has_document_for_shortcuts.get()
+			},
 		);
 		frame.show(true);
 		text.set_focus();
@@ -317,6 +327,12 @@ fn main() {
 		received.borrow_mut().clear();
 		send_key(frame, "h", 0, 4);
 		assert!(received.borrow().is_empty(), "disabled commands must not run");
+		assert!(announced.borrow().is_empty(), "nothing is missing while a document is open");
+		has_document.set(false);
+		send_key(frame, "h", 0, 4);
+		assert_eq!(*announced.borrow(), [menu_ids::NEXT_HEADING], "a command missing its document must say so once");
+		assert!(received.borrow().is_empty(), "a command missing its document must not run");
+		has_document.set(true);
 		bar.enable_item(menu_ids::NEXT_HEADING, true);
 		send_key(frame, "h", CONTROL | OPTION, 4);
 		assert!(received.borrow().is_empty(), "VoiceOver chords must pass through");

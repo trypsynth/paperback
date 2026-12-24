@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: ede54154fcce4602; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,d2b0faf2,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback - versión 1.3
 
@@ -54,6 +54,7 @@ Si JAWS no dice nada cuando presionas una tecla que debería informar algo, abre
 
 Paperback admite los siguientes formatos y extensiones:
 
+* Archivos de audio (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), divididos en capítulos cuando un archivo FLAC, Ogg u Opus los tiene
 * Libros braille BARD de la National Library Service, leídos como un libro de todos sus volúmenes, retrotransducidos con el código braille nombrado en su paquete (el `.zip` de BARD descargado, o su `.bopf` una vez descomprimido)
 * Archivos Braille Listos y libros de Portable Embosser Format, retrotransducidos a impresión con la tabla braille que elijas (`.brf`, y `.brl` de Duxbury y MicroBraille, `.pef`). Un libro en inglés se lee en el código en que está, EBAE o UEB, aunque tu tabla sea la otra, ya que el archivo no indica cuál es. Ver > Código braille establece el código de un libro de forma manual.
 * Archivos braille japoneses de BES y de los editores que lo escriben, retrotransducidos a kana con el traductor de braille japonés de [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Los kanji no se pueden recuperar, ya que al transcribir un texto a braille solo se conserva su lectura. Las líneas que el transcriptor marcó como encabezados también son encabezados en Paperback y forman la tabla de contenidos.
@@ -179,6 +180,9 @@ Los atajos de puntuación se nombran según las teclas de un teclado estadounide
 * `Alt+F9` (macOS: `Cmd+F9`): Marca el inicio de una selección, de modo que todo desde aquí hasta donde llegues pueda copiarse de una vez.
 * `Alt+F10` (macOS: `Cmd+F10`): Copia todo desde el inicio marcado de la selección hasta la posición actual.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Vuelve al inicio marcado de la selección, dejando la marca en su lugar.
+* `F6`: Expande la selección de forma incremental por palabra, oración, línea, párrafo, página y documento completo. En macOS y Linux se omite el paso de línea, ya que seleccionaría el mismo texto que el paso de párrafo.
+* `Shift+F6`: Reduce la selección incremental un nivel, restaurando los límites de la selección anterior.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Lee el texto seleccionado actualmente (anunciando solo lo que está seleccionado, como "Página seleccionada.", "2 páginas seleccionadas." o "Documento seleccionado.", cuando la selección son páginas completas o el documento completo).
 
 ### Vista
 

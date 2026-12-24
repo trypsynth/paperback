@@ -13,6 +13,8 @@ use super::{
 	DocumentManager, close_active_document_announced, display_title, menu, tab_index_for_key,
 	update_title_from_manager, window_geometry,
 };
+#[cfg(not(target_os = "windows"))]
+use crate::ui::availability;
 use crate::{
 	problem_report,
 	ui::{navigation::announce, scan_session},
@@ -205,7 +207,7 @@ pub(super) fn bind_teardown(
 
 /// The Windows tab control handles Ctrl+Tab itself; macOS and GTK don't. On the char hook so it works from the book and tab strip before Tab moves focus.
 #[cfg(not(target_os = "windows"))]
-pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>) {
+pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText) {
 	let dm = Rc::clone(doc_manager);
 	frame.bind_internal(EventType::CHAR_HOOK, move |event| {
 		// wxWidgets reports Command as Control on macOS, so the physical Control key is read directly.
@@ -214,6 +216,12 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 		#[cfg(not(target_os = "macos"))]
 		let control = event.control_down();
 		if event.get_key_code() != Some(WXK_TAB) || !control || event.alt_down() {
+			return;
+		}
+		// Ahead of the lock below, since this key never reaches `menu_events::bind_key_source`: the handler bound last runs first, and this one spends the key.
+		if let Some(missing) = availability::missing_document(&dm) {
+			availability::announce(missing, live_region_label);
+			event.skip(false);
 			return;
 		}
 		let Ok(mut dm) = dm.try_lock() else { return };
