@@ -180,6 +180,9 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 * `Alt+F9` (macOS: `Cmd+F9`): Ustaw początek zaznaczenia, aby później skopiować za jednym razem tekst od tego miejsca do pozycji, do której przejdziesz.
 * `Alt+F10` (macOS: `Cmd+F10`): Skopiuj tekst od ustawionego początku zaznaczenia do bieżącej pozycji.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Wróć do początku zaznaczenia, nie usuwając jego znacznika.
+* `F6`: Rozszerz zaznaczenie do kolejnego poziomu: słowo, zdanie, wiersz, akapit, strona, cały dokument. Na macOS i Linuksie etap zaznaczania wiersza jest pomijany, bo dałby ten sam wynik co zaznaczenie akapitu.
+* `Shift+F6`: Zmniejsz zaznaczenie o jeden poziom, przywracając jego poprzednie granice.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Odczytaj zaznaczony tekst. Jeśli zaznaczono jedną lub więcej pełnych stron albo cały dokument, Paperback podaje tylko zakres zaznaczenia, np. informuje, że zaznaczono stronę, 2 strony albo cały dokument.
 
 ### Menu Widok
 
