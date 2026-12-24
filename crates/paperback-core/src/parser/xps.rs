@@ -313,7 +313,11 @@ fn read_document<R: Read + Seek>(
 	if context.page_layout.reads_by_columns() {
 		read.par_iter_mut().for_each(ReadPage::read_by_columns);
 	}
-	let running = survey_running_text(read.iter().filter_map(ReadPage::drawn_lines), context.strip_running_text);
+	let running = survey_running_text(
+		read.iter().filter_map(ReadPage::drawn_lines),
+		context.strip_running_text,
+		context.page_layout.reads_by_columns(),
+	);
 	let laid_out: Vec<_> = read.par_iter_mut().map(|page| page.lay_out(&running, context.page_layout)).collect();
 	let mut buffer = DocumentBuffer::new();
 	let mut id_positions = HashMap::new();

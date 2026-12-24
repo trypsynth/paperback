@@ -330,7 +330,9 @@ fun SettingsScreen(
 						// TRANSLATORS: Page layout choice in Settings: the document's own reading order is ignored and the columns of each page are found from where the text sits, then read one after the other. It suits documents whose text is read out of order, such as two-column layouts
 						t("By columns, ignoring the document's own order"),
 						// TRANSLATORS: Page layout choice in Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
-						t("By columns, keeping every line apart")
+						t("By columns, keeping every line apart"),
+						// TRANSLATORS: Page layout choice in Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+						t("In the document's own order, keeping every line apart")
 					),
 					selectedIndex = PageLayout.entries.indexOf(pageLayout),
 					onSelect = { viewModel.setPageLayout(PageLayout.entries[it]) }

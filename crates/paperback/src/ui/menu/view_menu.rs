@@ -51,6 +51,13 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 			// TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 			t("Find the columns of each page and keep every line separate"),
 		),
+		page_layout(
+			menu_ids::PAGE_LAYOUT_DRAWN_LINES,
+			// TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+			t("Every &Line Apart, in the Document's Order"),
+			// TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+			t("Read this document in its own order, keeping every line separate"),
+		),
 	];
 	let braille_code =
 		|id: i32, label: String, help: String| radio(id, label, help, id == menu_ids::BRAILLE_CODE_SHARED);
