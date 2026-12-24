@@ -52,6 +52,7 @@ If JAWS says nothing when you press a key that should report something, open Set
 
 Paperback supports the following formats and extensions:
 
+* Audio files (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), split into chapters when a FLAC, Ogg, or Opus file has them
 * BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
 * Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, and `.brl` from Duxbury and MicroBraille, `.pef`). An English book is read in the code it's in, EBAE or UEB, even when your table is the other one, since the file doesn't say which. View > Braille Code sets the code for one book by hand.
 * Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
@@ -177,6 +178,9 @@ Punctuation shortcuts are named after the keys of a US keyboard. On another layo
 * `Alt+F9` (macOS: `Cmd+F9`): Mark the beginning of a selection, so everything from here to wherever you get to can be copied in one go.
 * `Alt+F10` (macOS: `Cmd+F10`): Copy everything from the marked beginning of the selection to the current position.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Jump back to the marked beginning of the selection, leaving the mark in place.
+* `F6`: Expand the selection incrementally by word, sentence, line, paragraph, page, and entire document. On macOS and Linux, the line step is skipped, as it would select the same text as the paragraph step.
+* `Shift+F6`: Reduce the incremental selection back by one level, restoring the previous selection boundaries.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Read the currently selected text (announcing only what is selected, such as "Page selected.", "2 pages selected." or "Document selected.", when the selection is whole pages or the entire document).
 
 ### View menu
 

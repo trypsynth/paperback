@@ -1,4 +1,4 @@
-//! The liblouis tables `braille-kit` packs into the binary, and the back-translators built from them.
+//! The liblouis tables built into the binary, and the back-translators built from them.
 use anyhow::{Context, Result};
 pub use braille_kit::{BrailleCode, Table as BrailleTable};
 use braille_kit::{Tables, ascii::BrailleAscii};
@@ -56,8 +56,7 @@ pub(super) fn table_language(name: &str) -> String {
 /// Returns an error if there is no such table, or louis-rs cannot compile it.
 pub fn back_translator(name: &str) -> Result<(Translator, BrailleAscii)> {
 	let tables = tables();
-	let source = tables.inlined_source(name).with_context(|| format!("Braille table '{name}' could not be read"))?;
-	let translator = Translator::from_table_source(&source, Direction::Backward)
-		.map_err(|error| anyhow::anyhow!("Braille table '{name}' could not be read: {error}"))?;
+	let translator = Translator::with_provider(&[name], Direction::Backward, tables)
+		.with_context(|| format!("Braille table '{name}' could not be read"))?;
 	Ok((translator, tables.braille_ascii(name)?))
 }

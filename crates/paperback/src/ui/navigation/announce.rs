@@ -1,3 +1,6 @@
+use std::mem;
+
+use live_region::Priority;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -187,6 +190,8 @@ pub fn page_announcement(page: i32, content: &str) -> String {
 	}
 }
 
+const MAX_ANNOUNCEMENT_CHARS: usize = 512;
+
 /// Must land just after NVDA starts the focus-return chain, or the chain reads over it; found by binary search on Find (60ms left a sliver of the chain, 10ms sometimes let all of it through).
 const FOCUS_CHAIN_INTERRUPT_DELAY_MS: i32 = 30;
 
@@ -207,8 +212,52 @@ pub fn announce_for_command(live_region_label: StaticText, from_keyboard: bool, 
 	}
 }
 
+pub fn announce_text_for_command(live_region_label: StaticText, from_keyboard: bool, text: &str) {
+	let chunks = announcement_chunks(text);
+	let speak = move || {
+		for (index, chunk) in chunks.iter().enumerate() {
+			let priority = if index == 0 { Priority::High } else { Priority::Low };
+			live_region::announce_with_priority(live_region_label, chunk, priority);
+		}
+	};
+	if from_keyboard {
+		speak();
+	} else {
+		once::after(&live_region_label, MENU_FOCUS_CHAIN_INTERRUPT_DELAY_MS, speak);
+	}
+}
+
+fn announcement_chunks(text: &str) -> Vec<String> {
+	let mut chunks = Vec::new();
+	let mut current = String::new();
+	let mut current_len = 0;
+	let mut sentence_end = None;
+	for word in text.split_whitespace() {
+		let chars: Vec<char> = word.chars().collect();
+		for piece in chars.chunks(MAX_ANNOUNCEMENT_CHARS) {
+			while current_len > 0 && current_len + 1 + piece.len() > MAX_ANNOUNCEMENT_CHARS {
+				let rest = sentence_end.take().map_or_else(String::new, |end| current.split_off(end));
+				chunks.push(mem::replace(&mut current, rest.trim_start().to_string()));
+				current_len = current.chars().count();
+			}
+			if current_len > 0 {
+				current.push(' ');
+				current_len += 1;
+			}
+			current.extend(piece);
+			current_len += piece.len();
+		}
+		if word.ends_with(['.', '!', '?', '\u{3002}', '\u{0964}', '\u{06D4}', '\u{061F}']) {
+			sentence_end = Some(current.len());
+		}
+	}
+	if !current.is_empty() {
+		chunks.push(current);
+	}
+	chunks
+}
+
 /// The screen reader reports a selection change itself, so even a shortcut waits, cutting that report off instead of leaving "selected" trailing the message.
-#[cfg(not(target_os = "macos"))]
 pub fn announce_for_selection_command(live_region_label: StaticText, from_keyboard: bool, message: impl AsRef<str>) {
 	announce_waiting_for_command(live_region_label, from_keyboard, message);
 }
@@ -223,4 +272,37 @@ pub fn announce_waiting_for_command(live_region_label: StaticText, from_keyboard
 fn announce_after(live_region_label: StaticText, message: impl AsRef<str>, delay_ms: i32) {
 	let announce = message.as_ref().to_string();
 	once::after(&live_region_label, delay_ms, move || live_region::announce(live_region_label, &announce));
+}
+
+#[cfg(test)]
+mod tests {
+	use super::{MAX_ANNOUNCEMENT_CHARS, announcement_chunks};
+
+	#[test]
+	fn a_short_text_is_one_announcement() {
+		assert_eq!(announcement_chunks("Hello\n  world."), ["Hello world."]);
+		assert!(announcement_chunks(" \n").is_empty());
+	}
+
+	#[test]
+	fn a_long_text_is_split_without_losing_words() {
+		let text = format!("Short. {}", "नमस्ते words without an end ".repeat(100));
+		let chunks = announcement_chunks(&text);
+		assert!(chunks.len() > 1);
+		assert!(chunks.iter().all(|chunk| chunk.chars().count() <= MAX_ANNOUNCEMENT_CHARS));
+		assert_eq!(chunks.join(" "), text.trim_end());
+	}
+
+	#[test]
+	fn a_long_text_is_split_after_a_sentence() {
+		let text = "This sentence is about forty chars long. ".repeat(40);
+		assert!(announcement_chunks(&text).iter().all(|chunk| chunk.ends_with("long.")));
+	}
+
+	#[test]
+	fn a_word_longer_than_an_announcement_is_split() {
+		let text = "x".repeat(MAX_ANNOUNCEMENT_CHARS * 2 + 1);
+		let lengths: Vec<usize> = announcement_chunks(&text).iter().map(String::len).collect();
+		assert_eq!(lengths, [MAX_ANNOUNCEMENT_CHARS, MAX_ANNOUNCEMENT_CHARS, 1]);
+	}
 }

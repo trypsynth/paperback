@@ -9,6 +9,7 @@ mod buffer;
 mod handle;
 mod marker;
 mod position;
+mod slice;
 mod stats;
 mod toc;
 

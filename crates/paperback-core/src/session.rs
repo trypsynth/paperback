@@ -24,10 +24,12 @@ mod links;
 mod navigation;
 mod reading_step;
 mod search;
+mod selection;
 mod stats;
 mod window;
 
 pub use find_all::{FindAllLine, FindSpan};
+pub use selection::{ExpandOutcome, IncrementalSelection, LineBoundsFn, ReduceOutcome, SelectionStep, SelectionUnit};
 pub use window::{ParagraphFormat, PicturePlace, WHOLE_DOCUMENT_LEN, WINDOW_LEN, WindowSlice};
 
 const MAX_HISTORY_LEN: usize = 10;

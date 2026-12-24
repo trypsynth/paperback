@@ -312,6 +312,7 @@ impl DocumentManager {
 		if let Some(mark) = tab.selection_mark.get() {
 			tab.selection_mark.set(Some(outcome.shown.shift(mark.min(buffer.end()))));
 		}
+		tab.incremental_selection.borrow_mut().take();
 		refresh_after_ocr(tab, &starts, loaded_end, caret, is_active);
 		// The config's reading position, history and bookmarks are kept in the parsed text, which the edits above moved too, and with it where any hidden picture sits.
 		let mut config = self.config.lock().unwrap();

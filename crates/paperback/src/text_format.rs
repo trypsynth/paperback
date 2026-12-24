@@ -38,6 +38,18 @@ pub fn heading_point_size(base: i32, level: u8) -> i32 {
 	(f64::from(base) * heading_scale(level)).round() as i32
 }
 
+#[cfg(any(target_os = "windows", target_os = "macos", test))]
+/// How much space a heading of this level holds above itself, as a share of the text's point size: a chapter title stands well clear of the text before it, and a minor heading less so.
+#[must_use]
+pub const fn heading_space(level: u8) -> f64 {
+	match level {
+		1 => 1.5,
+		2 => 1.25,
+		3 => 1.0,
+		_ => 0.75,
+	}
+}
+
 /// wxMSW's `wxTextCtrl::SetStyle` rewrites the whole font for a range (unset fields become Arial 10pt), so overlapping markers applied one at a time reset the face and clobber each other.
 /// A sweep over +1/-1 events, because rescanning every marker at every boundary took seconds on books with tens of thousands of spans.
 /// Headings come from `paragraphs`, so a heading's text is drawn larger whatever styling runs through it.

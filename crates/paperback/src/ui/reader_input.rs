@@ -297,7 +297,15 @@ pub(super) fn build_text_ctrl(
 }
 
 const fn is_selection_command(action: ActionId) -> bool {
-	matches!(action, ActionId::SetSelectionStart | ActionId::CopyFromSelectionStart | ActionId::JumpToSelectionStart)
+	matches!(
+		action,
+		ActionId::SetSelectionStart
+			| ActionId::CopyFromSelectionStart
+			| ActionId::JumpToSelectionStart
+			| ActionId::ExpandSelection
+			| ActionId::ReduceSelection
+			| ActionId::ReadSelection
+	)
 }
 
 // Takes the key and modifiers, not a `KeyboardEvent`, so it can be tested outside a running app; Shift and Alt chords are left for the reader's own bindings.
@@ -405,7 +413,9 @@ fn try_navigate_line_by_column(
 
 fn show_reader_context_menu(text_ctrl: ReaderCtrl, dm: &Rc<Mutex<DocumentManager>>) {
 	text_ctrl.set_focus();
-	let on_image = dm.try_lock().is_ok_and(|dm| dm.image_file_name_at_caret().is_some());
+	let (on_image, has_selection) = dm.try_lock().map_or((false, false), |dm| {
+		(dm.image_file_name_at_caret().is_some(), dm.active_tab().is_some_and(|tab| tab.selection_range().is_some()))
+	});
 	let mut builder = Menu::builder();
 	if on_image {
 		// TRANSLATORS: Right-click context menu item and status text to save the picture under the caret to a file
@@ -416,6 +426,11 @@ fn show_reader_context_menu(text_ctrl: ReaderCtrl, dm: &Rc<Mutex<DocumentManager
 			&t("Read &text in picture"),
 			&t("Read the text in the picture"),
 		);
+		builder = builder.append_separator();
+	}
+	if has_selection {
+		// TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+		builder = builder.append_item(menu_ids::EXPORT_SELECTION, &t("&Export selection..."), &t("Export selection"));
 		builder = builder.append_separator();
 	}
 	let mut menu = builder

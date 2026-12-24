@@ -480,12 +480,12 @@ dependencies = [
 
 [[package]]
 name = "braille-kit"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d320438693e1f2aa4b13030d2c867a6ee5ce67ea8fac8f62ea7cd4e27b511c5"
+checksum = "0d418cdcde6ddd7a20354fb6cff5726dfa72239754f49aa1c1976db4f97a92e9"
 dependencies = [
  "encoding_rs",
- "flate2",
+ "louis-rs",
  "momors-braille-format",
  "roxmltree",
  "thiserror 2.0.21",
@@ -2600,16 +2600,26 @@ dependencies = [
 
 [[package]]
 name = "louis-rs"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a46ab00bcf18a832f97ac0d4232844a5e70911e7bcee20ef1bec87bfd6273b71"
+checksum = "d924533b2554f078bc418890595ff302568932257522fbb7cbfa2104fed73577"
 dependencies = [
  "enumset",
  "log",
+ "louis-tables",
  "rustc-hash",
  "search_path",
  "smallvec",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "louis-tables"
+version = "0.4.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "60b4c83f755dac1552a3021b55a1a10d29c192816c76934370f98042e3d585d9"
+dependencies = [
+ "miniz_oxide 0.9.1",
 ]
 
 [[package]]
@@ -3369,6 +3379,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
+name = "opus"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216"
+dependencies = [
+ "opusic-sys",
+]
+
+[[package]]
+name = "opusic-sys"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c7b752cb64088a92cecccb3de3a6f23db8c237faa3ed2191f3ba4479af91532"
+dependencies = [
+ "cmake",
+ "pkg-config",
+]
+
+[[package]]
 name = "packed_struct"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3425,9 +3454,12 @@ dependencies = [
  "native-ocr",
  "objc2",
  "objc2-app-kit",
+ "objc2-audio-toolbox",
  "objc2-avf-audio",
  "objc2-core-audio",
+ "objc2-core-audio-types",
  "objc2-foundation",
+ "opus",
  "pagescan",
  "paperback-core",
  "paperback-formats",
@@ -3441,6 +3473,7 @@ dependencies = [
  "serde_json",
  "ship-shape",
  "shipfitter",
+ "symphonia",
  "tempfile",
  "toml 1.2.3+spec-1.1.0",
  "tracing",

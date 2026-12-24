@@ -12,11 +12,10 @@ use anyhow::{Context, Result};
 use cfb::CompoundFile;
 
 use crate::{
-	document::{
-		DocLen, DocPos, Document, DocumentBuffer, Edit, Marker, MarkerType, ParserContext, ReplaceOutcome, TocItem,
-	},
+	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, ReplaceOutcome, TocItem},
 	parser::{
-		Parser, add_toc_heading_markers, align_toc_to_title_lines, rtf::rtf_to_buffer,
+		Parser, add_toc_heading_markers, align_toc_to_title_lines,
+		rtf::{drop_blank_lines, rtf_to_buffer},
 		util::path::extract_title_from_path,
 	},
 };
@@ -309,44 +308,6 @@ fn link_len(page: &str, at: usize, text: &str) -> usize {
 	} else {
 		rest.chars().take_while(|c| !c.is_whitespace()).count()
 	}
-}
-
-/// Kurzweil 1000 follows each paragraph with an empty one, which reads as a blank line between every two that the arrow keys stop on (#1523). Each blank line goes, along with its line break; the outcome says where a place in the page as read went.
-fn drop_blank_lines(page: &mut DocumentBuffer) -> ReplaceOutcome {
-	let mut edits: Vec<Edit> = Vec::new();
-	let mut line_start = 0;
-	let mut blank = true;
-	for (index, c) in page.content.chars().enumerate() {
-		if c != '\n' {
-			blank &= c.is_whitespace();
-			continue;
-		}
-		// The page's text is trimmed, so its first line is never blank, and every blank one comes after a line break that stays.
-		if blank && line_start > 0 {
-			let (start, end) = (DocPos::from_raw(line_start), DocPos::from_raw(index + 1));
-			match edits.last_mut() {
-				Some(last) if last.end == start => last.end = end,
-				_ => edits.push(Edit { start, end, text: String::new() }),
-			}
-		}
-		line_start = index + 1;
-		blank = true;
-	}
-	// Formatting can start on a blank line after another, as bold does on the heading after "Answers" ends its own; moved to the words after, rather than dropped with the lines.
-	page.markers.retain_mut(|marker| {
-		let at = edits.partition_point(|edit| edit.end <= marker.position);
-		let Some(edit) = edits.get(at).filter(|edit| edit.start < marker.position) else { return true };
-		let skipped = edit.end - marker.position;
-		if marker.length > DocLen::ZERO {
-			if marker.length <= skipped {
-				return false;
-			}
-			marker.length = marker.length - skipped;
-		}
-		marker.position = edit.end;
-		true
-	});
-	page.replace_ranges(edits)
 }
 
 /// Each bookmark goes under the nearest one before it of a lower level, so a level that skips one still lands somewhere.

@@ -98,6 +98,17 @@ fn reference_uses_the_half_open_extent() {
 }
 
 #[test]
+fn the_formula_page_holds_the_mathml_and_fits_a_phone() {
+	let session = formula_session();
+	let page = session.formula_page(9.into(), false).expect("a formula is there");
+	assert!(page.contains(MATHML) && !page.contains("aria-label"), "{page}");
+	assert!(page.contains("width=device-width") && page.contains("color-scheme: light dark"), "{page}");
+	assert!(session.formula_page(2.into(), false).is_none());
+	let named = session.formula_page(9.into(), true).expect("a formula is there");
+	assert!(named.contains("<div role=\"img\" aria-label=\"x ") && named.contains(" 1\"><math>"), "{named}");
+}
+
+#[test]
 fn missing_reference_does_not_activate() {
 	let mut buffer = DocumentBuffer::with_content("x".to_string());
 	buffer.add_marker(Marker::new(MarkerType::Formula, 0.into()).with_length(1.into()));

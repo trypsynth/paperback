@@ -245,7 +245,7 @@ impl DocumentManager {
 			.unwrap_or_default();
 		let position = clip.start;
 		// TODO(windowing): sets the caret directly rather than through a window-aware jump, so a target outside the loaded window is clamped instead of reloading.
-		let current = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let current = tab.reading_caret();
 		let moved = position != current;
 		if moved {
 			let local = tab.window.to_local(position);

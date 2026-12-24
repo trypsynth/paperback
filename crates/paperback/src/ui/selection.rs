@@ -2,12 +2,22 @@
 
 use std::{rc::Rc, sync::Mutex};
 
-use paperback_core::{config::ConfigManager, document::DocPos};
+#[cfg(target_os = "windows")]
+use paperback_core::document::DocLen;
+use paperback_core::{
+	config::ConfigManager,
+	document::DocPos,
+	session::{ExpandOutcome, IncrementalSelection, ReduceOutcome, SelectionStep, SelectionUnit},
+};
 use patois::{nt, t};
 use wxdragon::{clipboard::Clipboard, prelude::*};
 
-use super::{document_manager::DocumentManager, navigation};
-use crate::ui::navigation::announce_for_command;
+use super::{
+	document_manager::{CopySource, DocumentManager, DocumentTab, TabIncrementalSelection, copy_source},
+	navigation,
+	text_render::reload_window_around,
+};
+use crate::ui::navigation::{announce_for_command, announce_for_selection_command, announce_text_for_command};
 
 enum CopyOutcome {
 	NoMark,
@@ -123,6 +133,245 @@ pub fn handle_jump_to_selection_start(
 	navigation::persist_navigation_history(config, history_update.as_ref());
 }
 
+enum ReadSelectionOutcome {
+	Empty,
+	Document,
+	Pages(usize),
+	Text(String),
+}
+
+fn applied_ctrl_range(tab: &DocumentTab) -> (i64, i64) {
+	let (from, to) = navigation::selected_range(tab.text_ctrl);
+	(from.get(), to.get())
+}
+
+fn selected_doc_range(tab: &DocumentTab) -> (DocPos, DocPos) {
+	let doc_len = tab.session.document_len();
+	let source = copy_source(
+		tab.text_ctrl.get_selection(),
+		tab.text_ctrl.get_last_position(),
+		tab.window.is_whole_document(doc_len),
+	);
+	if source == CopySource::WholeDocument {
+		(DocPos::ZERO, doc_len.as_pos())
+	} else {
+		navigation::doc_selected_range(tab)
+	}
+}
+
+#[cfg(target_os = "windows")]
+fn visual_line_doc_bounds(tab: &DocumentTab, pos: DocPos) -> Option<(DocPos, DocPos)> {
+	if pos < tab.window.start() || pos > tab.window.end() {
+		return None;
+	}
+	let local = tab.window.to_local(pos);
+	let (local_start, local_end) = super::reader_units::visual_line_at(tab.text_ctrl, local)?;
+	let doc_start = tab.window.to_doc(local_start);
+	let doc_end = tab.window.to_doc(local_end);
+	if doc_start >= doc_end {
+		return None;
+	}
+	let text = tab.session.text_range(doc_start, doc_end);
+	let trimmed = text.trim_end_matches(['\r', '\n']);
+	let trimmed_end = doc_start + DocLen::of(trimmed);
+	(trimmed_end > doc_start).then_some((doc_start, trimmed_end))
+}
+
+fn load_range(tab: &mut DocumentTab, start: DocPos, end: DocPos) {
+	if start < tab.window.start() || start > tab.window.end() {
+		reload_window_around(tab, start, "incremental selection");
+	}
+	while tab.window.end() < end {
+		let loaded_end = tab.window.end();
+		if !DocumentManager::extend_window_forward(tab) {
+			reload_window_around(tab, start, "append failed");
+			return;
+		}
+		if tab.window.end() <= loaded_end {
+			return;
+		}
+	}
+}
+
+fn apply_doc_selection(tab: &mut DocumentTab, start: DocPos, end: DocPos) -> (i64, i64) {
+	tab.text_ctrl.set_focus();
+	if tab.session.covers_entire_document(start, end) {
+		tab.text_ctrl.select_all();
+		return applied_ctrl_range(tab);
+	}
+	load_range(tab, start, end);
+	let last = tab.text_ctrl.get_last_position();
+	let local_start = tab.window.to_local(start).min(last);
+	let local_end = tab.window.to_local(end).min(last);
+	if local_start == local_end {
+		tab.text_ctrl.set_insertion_point(local_start);
+		tab.text_ctrl.show_position(local_start);
+	} else {
+		tab.text_ctrl.set_selection(local_start, local_end);
+	}
+	applied_ctrl_range(tab)
+}
+
+fn pages_announcement(count: usize) -> String {
+	if count > 1 {
+		nt("%d page selected.", "%d pages selected.", u64::try_from(count).unwrap_or(0)).replacen(
+			"%d",
+			&count.to_string(),
+			1,
+		)
+	} else {
+		selection_unit_announcement(SelectionUnit::Page)
+	}
+}
+
+fn step_announcement(tab: &DocumentTab, step: SelectionStep) -> String {
+	match step.unit {
+		SelectionUnit::Page => pages_announcement(tab.session.whole_pages_covered(step.start, step.end)),
+		unit => selection_unit_announcement(unit),
+	}
+}
+
+fn selection_unit_announcement(unit: SelectionUnit) -> String {
+	match unit {
+		// TRANSLATORS: Announced when incremental text selection selects a word.
+		SelectionUnit::Word => t("Word selected."),
+		// TRANSLATORS: Announced when incremental text selection selects a sentence.
+		SelectionUnit::Sentence => t("Sentence selected."),
+		// TRANSLATORS: Announced when incremental text selection selects a line.
+		SelectionUnit::Line => t("Line selected."),
+		// TRANSLATORS: Announced when incremental text selection selects a paragraph.
+		SelectionUnit::Paragraph => t("Paragraph selected."),
+		// TRANSLATORS: Announced when incremental text selection selects a page.
+		SelectionUnit::Page => t("Page selected."),
+		// TRANSLATORS: Announced when incremental text selection selects the entire document.
+		SelectionUnit::Document => t("Document selected."),
+	}
+}
+
+fn read_selection_message(outcome: ReadSelectionOutcome) -> String {
+	match outcome {
+		// TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+		ReadSelectionOutcome::Empty => t("No text selected."),
+		// TRANSLATORS: Announced when reading the selection and the entire document is selected.
+		ReadSelectionOutcome::Document => t("Document selected."),
+		ReadSelectionOutcome::Pages(count) => pages_announcement(count),
+		ReadSelectionOutcome::Text(text) => text,
+	}
+}
+
+pub fn handle_expand_selection(
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	live_region_label: StaticText,
+	from_keyboard: bool,
+) {
+	let from_cursor = config.lock().unwrap().get_app_bool("expand_selection_from_cursor", false);
+	let (message, changed_selection) = {
+		let mut dm = dm.lock().unwrap();
+		let Some(tab) = dm.active_tab_mut() else {
+			return;
+		};
+		let mut state =
+			tab.active_incremental_selection().filter(|state| state.from_cursor == from_cursor).unwrap_or_else(|| {
+				let origin = navigation::doc_caret(tab);
+				let initial_range = selected_doc_range(tab);
+				IncrementalSelection::new(origin, initial_range, from_cursor)
+			});
+		#[cfg(target_os = "windows")]
+		let outcome = state.expand(&tab.session, Some(&|pos| visual_line_doc_bounds(tab, pos)));
+		#[cfg(not(target_os = "windows"))]
+		let outcome = state.expand(&tab.session, None);
+		match outcome {
+			ExpandOutcome::Selected(step) => {
+				let applied = apply_doc_selection(tab, step.start, step.end);
+				*tab.incremental_selection.borrow_mut() =
+					Some(TabIncrementalSelection { state, applied_ctrl_range: applied });
+				(step_announcement(tab, step), true)
+			}
+			ExpandOutcome::AlreadyDocument => {
+				// TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+				(t("Entire document already selected."), false)
+			}
+			ExpandOutcome::Empty => {
+				// TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+				(t("Nothing to select."), false)
+			}
+		}
+	};
+	if changed_selection {
+		announce_for_selection_command(live_region_label, from_keyboard, message);
+	} else {
+		announce_for_command(live_region_label, from_keyboard, message);
+	}
+}
+
+pub fn handle_reduce_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+	let (message, changed_selection) = {
+		let mut dm = dm.lock().unwrap();
+		let Some(tab) = dm.active_tab_mut() else {
+			return;
+		};
+		let Some(mut state) = tab.active_incremental_selection() else {
+			tab.incremental_selection.borrow_mut().take();
+			drop(dm);
+			// TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+			announce_for_command(live_region_label, from_keyboard, t("No selection to reduce."));
+			return;
+		};
+		match state.reduce() {
+			ReduceOutcome::Selected(step) => {
+				let applied = apply_doc_selection(tab, step.start, step.end);
+				*tab.incremental_selection.borrow_mut() =
+					Some(TabIncrementalSelection { state, applied_ctrl_range: applied });
+				(step_announcement(tab, step), true)
+			}
+			ReduceOutcome::Cleared { start, end } => {
+				apply_doc_selection(tab, start, end);
+				tab.incremental_selection.borrow_mut().take();
+				// TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+				let message = if start == end { t("Selection cleared.") } else { t("Original selection restored.") };
+				(message, true)
+			}
+			ReduceOutcome::NoSelection => {
+				tab.incremental_selection.borrow_mut().take();
+				// TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+				(t("No selection to reduce."), false)
+			}
+		}
+	};
+	if changed_selection {
+		announce_for_selection_command(live_region_label, from_keyboard, message);
+	} else {
+		announce_for_command(live_region_label, from_keyboard, message);
+	}
+}
+
+fn classify_selected_range(tab: &DocumentTab, from: DocPos, to: DocPos) -> ReadSelectionOutcome {
+	if from >= to {
+		return ReadSelectionOutcome::Empty;
+	}
+	if tab.session.covers_entire_document(from, to) {
+		return ReadSelectionOutcome::Document;
+	}
+	match tab.session.whole_pages_covered(from, to) {
+		0 => ReadSelectionOutcome::Text(tab.session.text_range(from, to)),
+		count => ReadSelectionOutcome::Pages(count),
+	}
+}
+
+pub fn handle_read_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+	let outcome = {
+		let dm = dm.lock().unwrap();
+		let Some(tab) = dm.active_tab() else {
+			return;
+		};
+		let (from, to) =
+			tab.active_incremental_selection().map_or_else(|| selected_doc_range(tab), |state| state.current_range());
+		classify_selected_range(tab, from, to)
+	};
+	announce_text_for_command(live_region_label, from_keyboard, &read_selection_message(outcome));
+}
+
 #[cfg(test)]
 mod tests {
 	use super::*;
@@ -144,5 +393,14 @@ mod tests {
 	#[test]
 	fn copied_announcement_singular_for_one_character() {
 		assert_eq!(copied_announcement(1), "1 character copied.");
+	}
+
+	#[test]
+	fn read_selection_message_reports_empty_page_document_and_text() {
+		assert_eq!(read_selection_message(ReadSelectionOutcome::Empty), "No text selected.");
+		assert_eq!(read_selection_message(ReadSelectionOutcome::Pages(1)), "Page selected.");
+		assert_eq!(read_selection_message(ReadSelectionOutcome::Pages(2)), "2 pages selected.");
+		assert_eq!(read_selection_message(ReadSelectionOutcome::Document), "Document selected.");
+		assert_eq!(read_selection_message(ReadSelectionOutcome::Text("hello".to_string())), "hello");
 	}
 }

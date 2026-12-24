@@ -1,10 +1,16 @@
-use std::{fs, path::Path, rc::Rc, sync::Mutex};
+use std::{
+	fs,
+	path::{Path, PathBuf},
+	rc::Rc,
+	sync::Mutex,
+};
 
 use paperback_core::{
 	config::ConfigManager,
 	export::{
 		ExportFormat,
 		annotations::{AnnotationFormat, render_annotations},
+		render,
 	},
 	parser::is_remote_url,
 	types::BookmarkFilterType,
@@ -163,6 +169,76 @@ pub(super) fn handle_export_to_markdown(frame: &Frame, dm: &Rc<Mutex<DocumentMan
 		// TRANSLATORS: Title of the file save dialog when exporting a document to Markdown
 		&t("Export document to Markdown"),
 	);
+}
+
+pub(super) fn handle_export_selection(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>) {
+	// TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+	let caption = t("Export selection");
+	let Ok(dm_ref) = dm.try_lock() else {
+		return;
+	};
+	let Some(tab) = dm_ref.active_tab() else {
+		return;
+	};
+	let Some(extract) = tab.selection_range().and_then(|range| tab.session.extract_range(range)) else {
+		drop(dm_ref);
+		// TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+		wx_utils::show_info(frame, t("Select some text to export first."), &caption);
+		return;
+	};
+	// TRANSLATORS: Fallback file name stem used when the document's path has no file stem
+	let default_name = tab.local_path().file_stem().map_or_else(|| t("document"), |s| s.to_string_lossy().to_string());
+	drop(dm_ref);
+	// TRANSLATORS: File filter shown in the "Export selection" save dialog
+	let wildcard = t("Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md");
+	let dialog = FileDialog::builder(frame)
+		.with_message(&caption)
+		.with_default_file(&format!("{default_name}-selection.txt"))
+		.with_wildcard(&wildcard)
+		.with_style(FileDialogStyle::Save | FileDialogStyle::OverwritePrompt)
+		.build();
+	if dialog.show_modal() != ID_OK {
+		return;
+	}
+	let Some(path) = dialog.get_path() else {
+		return;
+	};
+	let typed = PathBuf::from(path);
+	let (format, path) = selection_export_target(&typed, dialog.get_filter_index());
+	if path != typed && path.exists() {
+		let name = path.file_name().unwrap_or_default().to_string_lossy();
+		if !wx_utils::confirm(frame, t("%s already exists. Replace it?").replacen("%s", &name, 1), &caption) {
+			return;
+		}
+	}
+	if let Err(e) = fs::write(&path, render(&extract, format).as_bytes()) {
+		tracing::error!(path = %path.display(), error = %e, format = ?format, "failed to export selection");
+		let dialog =
+			// TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+			MessageDialog::builder(frame, &t("Failed to export selection."), &t("Error"))
+				.with_style(MessageDialogStyle::OK | MessageDialogStyle::IconError | MessageDialogStyle::Centre)
+				.build();
+		dialog.show_modal();
+	}
+}
+
+fn selection_export_target(typed: &Path, filter_index: i32) -> (ExportFormat, PathBuf) {
+	let (picked, picked_extension) = match filter_index {
+		1 => (ExportFormat::Html, "html"),
+		2 => (ExportFormat::Markdown, "md"),
+		_ => (ExportFormat::Text, "txt"),
+	};
+	let extension = typed.extension().map(|e| e.to_string_lossy().to_ascii_lowercase());
+	match extension.as_deref() {
+		Some("html" | "htm") => (ExportFormat::Html, typed.to_path_buf()),
+		Some("md" | "markdown") => (ExportFormat::Markdown, typed.to_path_buf()),
+		Some("txt") => (picked, typed.with_extension(picked_extension)),
+		_ => {
+			let mut name = typed.file_name().unwrap_or_default().to_os_string();
+			name.push(format!(".{picked_extension}"));
+			(picked, typed.with_file_name(name))
+		}
+	}
 }
 
 pub(super) fn handle_export_document_data(
@@ -391,5 +467,26 @@ fn export_document_as(
 				.with_style(MessageDialogStyle::OK | MessageDialogStyle::IconError | MessageDialogStyle::Centre)
 				.build();
 		dialog.show_modal();
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn selection_export_follows_the_extension_and_the_picked_filter() {
+		for (typed, filter, format, saved) in [
+			("a.html", 0, ExportFormat::Html, "a.html"),
+			("a.HTM", 2, ExportFormat::Html, "a.HTM"),
+			("a.markdown", 0, ExportFormat::Markdown, "a.markdown"),
+			("a.txt", 0, ExportFormat::Text, "a.txt"),
+			("a.txt", 1, ExportFormat::Html, "a.html"),
+			("a.txt", 2, ExportFormat::Markdown, "a.md"),
+			("vol. 1", 1, ExportFormat::Html, "vol. 1.html"),
+			("a", 0, ExportFormat::Text, "a.txt"),
+		] {
+			assert_eq!(selection_export_target(Path::new(typed), filter), (format, PathBuf::from(saved)), "{typed}");
+		}
 	}
 }

@@ -16,7 +16,7 @@ use paperback_core::{
 	session::LineMarker,
 };
 
-use super::{readability_macos::reading_view, reader_ctrl::ReaderCtrl};
+use super::{link_cache_macos::keep_link_lists, readability_macos::reading_view, reader_ctrl::ReaderCtrl};
 use crate::text_window::CtrlPos;
 
 /// What every link holds. Only Paperback can follow it, so nothing else opens it.
@@ -25,6 +25,7 @@ const LINK_URL: &str = "x-paperback-link:";
 pub fn apply_link_marks(text_ctrl: ReaderCtrl, place: impl Fn(DocPos) -> CtrlPos, markers: &[LineMarker]) {
 	let Some(view) = reading_view(text_ctrl.widget()) else { return };
 	follow_clicked_links(&view);
+	keep_link_lists(&view);
 	let Some(storage) = (unsafe { view.textStorage() }) else { return };
 	let len = storage.length();
 	let Some(value) = NSURL::URLWithString(&NSString::from_str(LINK_URL)) else { return };

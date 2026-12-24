@@ -231,7 +231,7 @@ impl DocumentManager {
 		let Some(index) = self.reading_tab_index() else { return };
 		let tab = &self.tabs[index];
 		if let Some(speaker) = self.speaker.as_mut() {
-			let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let caret = tab.reading_caret();
 			let paused = speaker.is_paused();
 			speaker.read_from_caret(
 				&tab.session,
@@ -258,7 +258,7 @@ impl DocumentManager {
 		}
 		let tab = &mut self.tabs[index];
 		let Some(speaker) = self.speaker.as_mut() else { return };
-		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let caret = tab.reading_caret();
 		// `try_lock` because a dialog may have been opened with the config locked; the move is still there to read from on a later tick.
 		if let Some(moved_to) = speaker.caret_moved_to(caret)
 			&& let Ok(config) = self.config.try_lock()

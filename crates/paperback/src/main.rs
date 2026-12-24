@@ -18,7 +18,10 @@ mod links;
 mod linux_integration;
 #[cfg(target_os = "macos")]
 mod macos_audio;
+#[cfg(target_os = "macos")]
+mod macos_xhe_aac;
 mod ocr;
+mod opus_source;
 mod problem_report;
 mod read_aloud;
 #[cfg(any(target_os = "windows", test))]
@@ -36,7 +39,11 @@ mod ui;
 mod updater;
 #[cfg(target_os = "windows")]
 mod windows_audio;
+#[cfg(target_os = "windows")]
+mod windows_xhe_aac;
 mod working_copy;
+#[cfg(any(target_os = "macos", target_os = "windows"))]
+mod xhe_aac;
 
 use std::{env, fs, io};
 
