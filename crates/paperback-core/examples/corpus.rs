@@ -2,7 +2,7 @@
 //!
 //! `cargo run -p paperback-core --release --example corpus -- <folder> [<subfolder>...] [--bless] [--jobs N] [--timeout SECS] [--memory MB]`; an encrypted file reads its password from a `<file>.password` beside it. Each file is read in a child process so one bad file can't take the run down, and `<folder>/report.tsv` lists every file's outcome, time and peak memory.
 //!
-//! The documents themselves are never committed: most of them are other people's.
+//! The documents themselves are never committed: most of them are other people's. `tools/corpus` downloads them, and lists what changed in the snapshots.
 
 use std::{
 	env,
