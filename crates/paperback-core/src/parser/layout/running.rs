@@ -122,9 +122,22 @@ pub(in crate::parser) fn detect_tagged(pages: &[PageEdges]) -> RunningText {
 	RunningText { signatures, body_font_size: 0.0 }
 }
 
+/// A running head changes its page number and perhaps a section number with it; a line changing more numbers than that is a row of a table that opens or closes every page.
+const MAX_CHANGING_NUMBERS: usize = 2;
+
+/// Whether a number takes a new value often enough to be data; the format codes in a government printer's footer only switch between a few.
+const fn keeps_changing(distinct: usize, lines: usize) -> bool {
+	distinct > 2 && distinct * 3 > lines
+}
+
+fn numbers(line: &str) -> Vec<String> {
+	line.split(|ch: char| !ch.is_numeric()).filter(|number| !number.is_empty()).map(String::from).collect()
+}
+
 /// One vote per page, so a page repeating a line at both edges does not carry it on its own.
 fn edge_counts(pages: &[PageEdges]) -> HashMap<String, usize> {
 	let mut counts: HashMap<String, usize> = HashMap::new();
+	let mut values: HashMap<String, (usize, Vec<HashSet<String>>)> = HashMap::new();
 	for page in pages {
 		let mut seen = HashSet::new();
 		for line in page.first.iter().chain(page.last.iter()) {
@@ -133,11 +146,22 @@ fn edge_counts(pages: &[PageEdges]) -> HashMap<String, usize> {
 				continue;
 			}
 			let signature = signature(trimmed);
+			let numbers = numbers(trimmed);
+			let (lines, slots) = values.entry(signature.clone()).or_default();
+			*lines += 1;
+			slots.resize_with(numbers.len(), HashSet::new);
+			for (slot, number) in slots.iter_mut().zip(numbers) {
+				slot.insert(number);
+			}
 			if seen.insert(signature.clone()) {
 				*counts.entry(signature).or_default() += 1;
 			}
 		}
 	}
+	counts.retain(|signature, _| {
+		let (lines, slots) = &values[signature];
+		slots.iter().filter(|slot| keeps_changing(slot.len(), *lines)).count() <= MAX_CHANGING_NUMBERS
+	});
 	counts
 }
 
@@ -225,6 +249,31 @@ mod tests {
 		let running = detect(&pages, BODY);
 		assert!(running.contains("204", BODY));
 		assert!(!running.contains("Chapter 204", BODY));
+	}
+
+	/// The income limits in govdocs-437217, whose rows sit at the top of every page and were taken out as running heads.
+	#[test]
+	fn a_table_row_at_the_edge_of_every_page_is_not_furniture() {
+		let pages: Vec<PageEdges> = (1..=10)
+			.map(|n| {
+				let row = format!("VERY LOW INCOME {} {} {}", 15000 + n, 17000 + n, 20000 + n);
+				edges(&[&row], &[&format!("Chapter {} Section 4, 09/02/2008 Page {n}", n / 4)])
+			})
+			.collect();
+		let running = detect(&pages, BODY);
+		assert!(!running.contains("VERY LOW INCOME 15001 17001 20001", BODY));
+		assert!(running.contains("Chapter 1 Section 4, 09/02/2008 Page 7", BODY), "a chapter and a page number change");
+	}
+
+	/// The footer in govdocs-593069 changes three numbers, but two of them only switch between a few values.
+	#[test]
+	fn a_footer_whose_format_codes_vary_is_still_furniture() {
+		let pages: Vec<PageEdges> = (1..=20)
+			.map(|n| {
+				edges(&[], &[&format!("VerDate Jun 28, 2005 Frm {n:05} Fmt {} Sfmt {}", 6633 - n % 3, 6621 - n % 3)])
+			})
+			.collect();
+		assert!(detect(&pages, BODY).contains("VerDate Jun 28, 2005 Frm 00007 Fmt 6633 Sfmt 6621", BODY));
 	}
 
 	#[test]
