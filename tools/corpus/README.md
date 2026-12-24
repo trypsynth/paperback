@@ -51,6 +51,16 @@ Some files can't be had anymore, or have changed since they were listed. The scr
 
 To try one folder, give its path instead of `corpus/wild`, such as `corpus/wild/epub`.
 
+## Find text that Paperback misses
+
+`score.py` compares the snapshots with what other programs read, and lists the documents that differ the most:
+
+```
+python tools/corpus/score.py corpus/wild/epub
+```
+
+It uses whichever of these programs are on your `PATH`: [Pandoc](https://pandoc.org) for Word, OpenDocument, EPUB, FB2, HTML, Markdown and reStructuredText files, `pdftotext` from [Poppler](https://poppler.freedesktop.org) for PDFs, [calibre](https://calibre-ebook.com) for Kindle books and CHM files, and [LibreOffice](https://www.libreoffice.org) for RTF, older Word files and presentations. A low score is a reason to look, not a bug by itself, because the other program can be the one that's wrong.
+
 ## Where the documents come from
 
 | Set | Documents | Source |
