@@ -54,6 +54,7 @@ Jeśli JAWS milczy po naciśnięciu klawisza, który powinien wywołać komunika
 
 Paperback obsługuje następujące formaty i rozszerzenia:
 
+* Pliki audio (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`). Jeśli plik FLAC, Ogg lub Opus zawiera podział na rozdziały, Paperback go zachowuje.
 * Książki brajlowskie BARD z National Library Service, których wszystkie tomy są odczytywane jako jedna książka, przekształcane z brajla na tekst z użyciem kodu brajlowskiego wskazanego w pakiecie (archiwum `.zip` pobrane z BARD lub plik `.bopf` po jego rozpakowaniu)
 * Pliki BRF (Braille Ready Files), pliki `.brl` z programów Duxbury i MicroBraille oraz książki PEF (Portable Embosser Format), przekształcane z brajla na zwykły tekst przy użyciu wybranej tablicy brajlowskiej (`.brf`, `.pef`). Jeśli w Ustawieniach wybrano EBAE lub UEB, Paperback może rozpoznać w książce drugi z tych standardów i użyć go zamiast wybranego. Plik nie podaje tej informacji. Aby ręcznie ustawić standard dla jednej książki, w menu Widok wybierz Zapis brajlowski.
 * Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (`.bes`, `.bet`). Translator japońskiego brajla [MOMO](https://github.com/ji6czd/momo) przekształca je na zapis w kanie. Znaków kanji nie da się odtworzyć, bo zapis brajlowski zachowuje tylko ich wymowę. Wiersze oznaczone przez osobę przygotowującą zapis brajlowski jako nagłówki są też nagłówkami w Paperbacku i tworzą spis treści.
@@ -179,6 +180,9 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 * `Alt+F9` (macOS: `Cmd+F9`): Ustaw początek zaznaczenia, aby później skopiować za jednym razem tekst od tego miejsca do pozycji, do której przejdziesz.
 * `Alt+F10` (macOS: `Cmd+F10`): Skopiuj tekst od ustawionego początku zaznaczenia do bieżącej pozycji.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Wróć do początku zaznaczenia, nie usuwając jego znacznika.
+* `F6`: Rozszerz zaznaczenie do kolejnego poziomu: słowo, zdanie, wiersz, akapit, strona, cały dokument. Na macOS i Linuksie etap zaznaczania wiersza jest pomijany, bo dałby ten sam wynik co zaznaczenie akapitu.
+* `Shift+F6`: Zmniejsz zaznaczenie o jeden poziom, przywracając jego poprzednie granice.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Odczytaj zaznaczony tekst. Jeśli zaznaczono jedną lub więcej pełnych stron albo cały dokument, Paperback podaje tylko zakres zaznaczenia, np. informuje, że zaznaczono stronę, 2 strony albo cały dokument.
 
 ### Menu Widok
 

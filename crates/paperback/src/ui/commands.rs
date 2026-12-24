@@ -611,6 +611,33 @@ pub static COMMANDS: &[Command] = &[
 		behavior: Behavior::Run(selection::jump_to_start),
 	},
 	Command {
+		action: ActionId::ExpandSelection,
+		// TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+		label: || t("&Expand Selection"),
+		// TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+		help: Some(|| t("Expand the selection to the next larger unit")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(selection::expand),
+	},
+	Command {
+		action: ActionId::ReduceSelection,
+		// TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+		label: || t("&Reduce Selection"),
+		// TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+		help: Some(|| t("Reduce the selection to the previous smaller unit")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(selection::reduce),
+	},
+	Command {
+		action: ActionId::ReadSelection,
+		// TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+		label: || t("Rea&d Selection"),
+		// TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+		help: Some(|| t("Read the currently selected text")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(selection::read),
+	},
+	Command {
 		action: ActionId::PlayPauseAudio,
 		// TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 		label: || t("&Play/Pause Audio"),

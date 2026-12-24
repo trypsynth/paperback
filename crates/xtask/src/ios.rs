@@ -17,6 +17,9 @@ use crate::{
 	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
 };
 
+const DEVICE_TARGET: &str = "aarch64-apple-ios";
+const SIMULATOR_TARGET: &str = "aarch64-apple-ios-sim";
+
 #[derive(Parser)]
 #[command(
 	name = "ios",
@@ -90,7 +93,8 @@ pub fn ios() -> Result<(), Box<dyn Error>> {
 		}
 		None => {}
 	}
-	prepare(args.release)?;
+	// Xcode can build for either, and fails with "no library for this platform was found" if its slice is missing.
+	prepare(args.release, &[DEVICE_TARGET, SIMULATOR_TARGET])?;
 	println!("iOS build complete.");
 	println!("  XCFramework: ios/paperbackFFI.xcframework");
 	println!("  Swift bindings: ios/Paperback/Generated/paperback.swift");
@@ -99,8 +103,8 @@ pub fn ios() -> Result<(), Box<dyn Error>> {
 	Ok(())
 }
 
-/// Builds the Rust libraries and generates bindings, translations, help, and the local signing config.
-fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
+/// Builds the Rust libraries for `targets` and generates bindings, translations, help, and the local signing config.
+fn prepare(release: bool, targets: &[&str]) -> Result<(), Box<dyn Error>> {
 	let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
 	let root = project_root();
 	fs::write(
@@ -112,8 +116,7 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 			mac_signing_file().display()
 		),
 	)?;
-	let status =
-		Command::new("rustup").args(["target", "add", "aarch64-apple-ios", "aarch64-apple-ios-sim"]).status()?;
+	let status = Command::new("rustup").args(["target", "add"]).args(targets).status()?;
 	if !status.success() {
 		return Err("rustup couldn't add the iOS targets".into());
 	}
@@ -156,9 +159,8 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		build_args.extend(QUICK_PROFILE);
 	}
 	let rustc_args: &[&str] = if quick { &QUICK_RUSTC } else { &[] };
-	// Without the simulator slice xcodebuild fails with "no library for this platform was found".
-	for (target, label) in [("aarch64-apple-ios", "device"), ("aarch64-apple-ios-sim", "simulator")] {
-		println!("Building for {target} ({label})...");
+	for target in targets {
+		println!("Building for {target}...");
 		let status = Command::new(&cargo)
 			.current_dir(&root)
 			.args(&build_args)
@@ -170,27 +172,21 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		}
 	}
 	let headers_dir = root.join("ios/Paperback/Generated");
-	let device_lib = root.join(format!("target/aarch64-apple-ios/{profile}/libpaperback_core.a"));
-	let simulator_lib = root.join(format!("target/aarch64-apple-ios-sim/{profile}/libpaperback_core.a"));
 	let xcframework_out = root.join("ios/paperbackFFI.xcframework");
 	if xcframework_out.exists() {
 		fs::remove_dir_all(&xcframework_out)?;
 	}
 	println!("Creating paperbackFFI.xcframework...");
-	let status = Command::new("xcodebuild")
-		.args(["-create-xcframework"])
-		.arg("-library")
-		.arg(&device_lib)
-		.arg("-headers")
-		.arg(&headers_dir)
-		.arg("-library")
-		.arg(&simulator_lib)
-		.arg("-headers")
-		.arg(&headers_dir)
-		.arg("-output")
-		.arg(&xcframework_out)
-		.status()?;
-	if !status.success() {
+	let mut create = Command::new("xcodebuild");
+	create.arg("-create-xcframework");
+	for target in targets {
+		create
+			.arg("-library")
+			.arg(root.join(format!("target/{target}/{profile}/libpaperback_core.a")))
+			.arg("-headers")
+			.arg(&headers_dir);
+	}
+	if !create.arg("-output").arg(&xcframework_out).status()?.success() {
 		return Err("xcodebuild -create-xcframework failed".into());
 	}
 	let po_dir = root.join("po");
@@ -312,7 +308,11 @@ fn run(args: RunArgs) -> Result<(), Box<dyn Error>> {
 		}
 		Destination::Simulator(name) => RunTarget::Simulator(find_simulator(name.as_deref())?),
 	};
-	prepare(release)?;
+	let rust_target = match &target {
+		RunTarget::Device(_) => DEVICE_TARGET,
+		RunTarget::Simulator(_) => SIMULATOR_TARGET,
+	};
+	prepare(release, &[rust_target])?;
 	let configuration = if release { "Release" } else { "Debug" };
 	let (name, udid, platform) = match &target {
 		RunTarget::Device(device) => (device.properties.name.clone(), device.hardware.udid.clone(), "iphoneos"),

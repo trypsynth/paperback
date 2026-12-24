@@ -28,6 +28,7 @@ const DOCUMENT_DEPENDENT_IDS: &[i32] = &[
 	menu_ids::EXPORT_NOTES_AND_BOOKMARKS,
 	menu_ids::BATCH_OCR,
 	menu_ids::RECOGNIZE_CURRENT_PAGE,
+	menu_ids::EXPORT_SELECTION,
 ];
 
 /// Needs a document but has no menu item, so it is never enabled or disabled; only its shortcut can reach it.

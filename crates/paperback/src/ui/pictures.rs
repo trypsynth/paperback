@@ -13,11 +13,11 @@ use paperback_core::{
 	ocr::picture_size,
 	session::{DocumentSession, PicturePlace, WindowSlice},
 };
-#[cfg(any(target_os = "windows", target_os = "macos"))]
-use wxdragon::prelude::*;
 #[cfg(target_os = "macos")]
-use wxdragon::widgets::textctrl::TextAttr;
+use wxdragon::{prelude::*, widgets::textctrl::TextAttr};
 
+#[cfg(target_os = "macos")]
+use crate::text_format::heading_space;
 use crate::{
 	text_window::{CtrlPos, TextWindow},
 	ui::reader_ctrl::ReaderCtrl,
@@ -74,7 +74,7 @@ pub fn show(
 	}
 	let started = Instant::now();
 	let place = |offset: DocPos| window.to_local(slice.start + offset.from_start());
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	#[cfg(target_os = "macos")]
 	space_above_headings(text_ctrl, slice, &place);
 	let sources: Vec<&str> = slice.pictures.iter().map(|picture| picture.source.as_str()).collect();
 	let held: Vec<Held> = slice
@@ -119,19 +119,8 @@ pub fn show(
 	let _ = (placed, appended);
 }
 
-#[cfg(any(target_os = "windows", target_os = "macos"))]
-/// How much space a heading of this level holds above itself, as a share of the text's point size: a chapter title stands well clear of the text before it, and a minor heading less so.
-fn heading_space(level: u8) -> f64 {
-	match level {
-		1 => 1.5,
-		2 => 1.25,
-		3 => 1.0,
-		_ => 0.75,
-	}
-}
-
-#[cfg(any(target_os = "windows", target_os = "macos"))]
-/// Headings were drawn only larger and bold, which a sighted reader could take for a line of the text. This goes with the pictures because both hold space above a paragraph, and setting the spacing or alignment of the whole text takes that space back, after which both are laid out again.
+#[cfg(target_os = "macos")]
+/// Headings were drawn only larger and bold, which a sighted reader could take for a line of the text. This goes with the pictures because both hold space above a paragraph, and setting the spacing or alignment of the whole text takes that space back, after which both are laid out again. Windows writes the space into the RTF it fills the control with (`rtf::build_rtf`).
 fn space_above_headings(text_ctrl: ReaderCtrl, slice: &WindowSlice, place: &impl Fn(DocPos) -> CtrlPos) {
 	let base = f64::from(text_ctrl.get_font().map_or(12, |font| font.get_point_size()));
 	let headings: Vec<(CtrlPos, CtrlPos, f64)> = slice
@@ -141,12 +130,6 @@ fn space_above_headings(text_ctrl: ReaderCtrl, slice: &WindowSlice, place: &impl
 			Some((place(paragraph.start), place(paragraph.end), base * heading_space(paragraph.heading_level?)))
 		})
 		.collect();
-	if headings.is_empty() {
-		return;
-	}
-	#[cfg(target_os = "windows")]
-	super::paragraph_format::space_above(text_ctrl, &headings);
-	#[cfg(target_os = "macos")]
 	for &(start, end, points) in &headings {
 		super::readability_macos::hold_space_above(text_ctrl.widget(), start.get(), end.get(), points, None, false);
 	}

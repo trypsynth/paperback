@@ -69,5 +69,10 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 		&[ActionId::SetSelectionStart, ActionId::CopyFromSelectionStart, ActionId::JumpToSelectionStart],
 		config,
 	));
+	entries.push(MenuEntry::Separator);
+	entries.extend(commands::menu_entries(
+		&[ActionId::ExpandSelection, ActionId::ReduceSelection, ActionId::ReadSelection],
+		config,
+	));
 	entries
 }

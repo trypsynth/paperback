@@ -232,6 +232,9 @@ mod tests {
 			| A::SetSelectionStart
 			| A::CopyFromSelectionStart
 			| A::JumpToSelectionStart
+			| A::ExpandSelection
+			| A::ReduceSelection
+			| A::ReadSelection
 			| A::PlayPauseAudio
 			| A::GoToAudioTime
 			| A::AnnounceChapterProgress
@@ -248,7 +251,8 @@ mod tests {
 			| A::ExportNotesAndBookmarks
 			| A::ExportToPlainText
 			| A::ExportToHtml
-			| A::ExportToMarkdown => Enable::HasDocument,
+			| A::ExportToMarkdown
+			| A::ExportSelection => Enable::HasDocument,
 		}
 	}
 
