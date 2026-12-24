@@ -439,6 +439,9 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 * Save Scan As also saves a scan as JPEG images or a PDF. These keep the pictures only, not the recognized text.
 * On Windows, Scan Document works with document cameras, such as Freedom Scientific's PEARL. Each press of Scan Next Page takes one picture, and the picture is brightened for OCR.
 
+##### Read Aloud
+* On Windows, 32-bit voices read aloud too. SAPI 4 synthesizers, such as Microsoft Sam, Mary and Mike, TruVoice, and IBM ViaVoice, have an engine of their own in the Audio tab of Settings once one is installed, and 32-bit SAPI 5 voices are listed with the others under SAPI 5. If an old synthesizer crashes, your book stays open and reading goes on.
+
 ##### New Formats
 * Japanese braille files from BES and the editors that write it (`.bes`, `.bet`), back-translated to kana, with the headings the transcriber marked.
 

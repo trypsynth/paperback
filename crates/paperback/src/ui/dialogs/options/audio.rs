@@ -266,6 +266,9 @@ impl SpeechSection {
 		let voice_label_text = t("&Voice:");
 		let voice_label = StaticText::builder(&group).with_label(&voice_label_text).build();
 		let voice = Choice::builder(&group).build();
+		// Opening Settings is when voices installed since are looked for.
+		#[cfg(windows)]
+		read_aloud::forget_voices();
 		let voice_ids = Rc::new(RefCell::new(fill_voices(voice, voices(&settings.engine), settings.voice.as_deref())));
 		// TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 		let rate_label = StaticText::builder(&group).with_label(&t("&Rate:")).build();

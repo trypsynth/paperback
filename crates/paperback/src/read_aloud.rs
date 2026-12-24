@@ -8,7 +8,11 @@ pub mod avspeech;
 #[cfg(windows)]
 pub mod onecore;
 #[cfg(windows)]
+pub mod sapi4;
+#[cfg(windows)]
 pub mod sapi5;
+#[cfg(windows)]
+mod tts32;
 #[cfg(windows)]
 mod wav;
 
@@ -378,14 +382,27 @@ impl Speaker {
 }
 
 /// The speech engines this system has, as `(id, name)`, the first being the default.
+#[cfg(windows)]
+#[must_use]
+pub fn engines() -> &'static [(&'static str, &'static str)] {
+	const ALL: &[(&str, &str)] = &[("onecore", "OneCore"), ("sapi5", "SAPI 5"), ("sapi4", "SAPI 4")];
+	if sapi4::is_installed() { ALL } else { &ALL[..2] }
+}
+
+/// The speech engines this system has, as `(id, name)`, the first being the default.
+#[cfg(not(windows))]
 #[must_use]
 pub const fn engines() -> &'static [(&'static str, &'static str)] {
-	#[cfg(windows)]
-	return &[("onecore", "OneCore"), ("sapi5", "SAPI 5")];
 	#[cfg(target_os = "macos")]
 	return &[("avspeech", "macOS")];
-	#[cfg(not(any(windows, target_os = "macos")))]
+	#[cfg(not(target_os = "macos"))]
 	return &[];
+}
+
+/// Lists the 32-bit voices afresh the next time they're asked for, rather than remembering them, so ones installed since are found.
+#[cfg(windows)]
+pub fn forget_voices() {
+	tts32::forget_voices();
 }
 
 /// The voices of the engine called `id`, without opening an output device for it, so Settings can list them before anything speaks.
@@ -401,7 +418,11 @@ pub fn voices(id: &str) -> Result<Vec<Voice>> {
 #[cfg(windows)]
 #[expect(clippy::unnecessary_wraps, reason = "other systems have no engine yet, so callers handle failure")]
 fn engine(id: &str) -> Result<Arc<dyn SpeechEngine>> {
-	Ok(if id == "sapi5" { Arc::new(sapi5::Sapi5) } else { Arc::new(onecore::OneCore) })
+	Ok(match id {
+		"sapi5" => Arc::new(sapi5::Sapi5),
+		"sapi4" if sapi4::is_installed() => Arc::new(sapi4::Sapi4),
+		_ => Arc::new(onecore::OneCore),
+	})
 }
 
 /// macOS has the one engine.
