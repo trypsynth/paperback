@@ -491,6 +491,20 @@ msgstr ""
 msgid "1 hour"
 msgstr ""
 
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+msgid "No document is open."
+msgstr ""
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+msgid "No recently closed documents."
+msgstr ""
+
+#. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
+#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
+#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
+msgid "No recent documents."
+msgstr ""
+
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
 msgstr ""
@@ -565,11 +579,6 @@ msgstr ""
 #. TRANSLATORS: Title of the window that shows documents being downloaded from links
 #. TRANSLATORS: Title of the error listing the links that could not be opened
 msgid "Open from URL"
-msgstr ""
-
-#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-msgid "No recent documents."
 msgstr ""
 
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
@@ -2469,12 +2478,6 @@ msgstr ""
 
 #. TRANSLATORS: "Details" label prefix in the document-load error dialog; {} is the underlying error message
 msgid "Details: {}"
-msgstr ""
-
-#. TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-#. TRANSLATORS: Announced when batch OCR is triggered with no document open
-#. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-msgid "No document open."
 msgstr ""
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running

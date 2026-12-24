@@ -11,7 +11,7 @@ use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{
 	translation_manager::TranslationManager,
-	ui::{navigation::announce_for_command, readability, text_render},
+	ui::{availability, navigation::announce_for_command, readability, text_render},
 };
 
 pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
@@ -63,8 +63,7 @@ pub(super) fn handle_batch_ocr(
 	let (max_page, running) = {
 		let dm_ref = dm.lock().unwrap();
 		let Some(tab) = dm_ref.active_tab() else {
-			// TRANSLATORS: Announced when Batch OCR is chosen with no document open
-			announce_for_command(live_region_label, from_keyboard, t("No document open."));
+			announce_for_command(live_region_label, from_keyboard, availability::no_document());
 			return;
 		};
 		(i32::try_from(tab.session.page_count()).unwrap_or(i32::MAX), dm_ref.batch_ocr_running())

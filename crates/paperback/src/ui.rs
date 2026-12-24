@@ -1,5 +1,6 @@
 mod app;
 mod audio;
+mod availability;
 mod background;
 mod bookmark_sounds;
 mod bookmarks;
