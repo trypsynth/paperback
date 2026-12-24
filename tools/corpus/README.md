@@ -31,6 +31,26 @@ Add `--dry-run` to see how much a command would download. If you stop the script
 
 Some files can't be had anymore, or have changed since they were listed. The script names them at the end and carries on without them.
 
+## See what a parser change does
+
+1. Before the change, record how Paperback reads the documents:
+
+   ```
+   cargo run -p paperback-core --release --example corpus -- corpus corpus/wild
+   ```
+
+2. Make the change, and run the same command again. A document that reads differently gets a `.new` file beside its snapshot in `corpus/snapshots`.
+
+3. List the words that each document lost and gained:
+
+   ```
+   python tools/corpus/compare.py
+   ```
+
+4. If the differences are what you wanted, run the first command with `--bless` to make them the new snapshots.
+
+To try one folder, give its path instead of `corpus/wild`, such as `corpus/wild/epub`.
+
 ## Where the documents come from
 
 | Set | Documents | Source |
