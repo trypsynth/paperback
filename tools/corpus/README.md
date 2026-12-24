@@ -5,13 +5,13 @@ Paperback reads formats that real programs have written badly for forty years, a
 The documents themselves aren't in this repository, because most of them belong to other people. The lists in `manifests` say where each one comes from and what its SHA-256 is. Everything goes into `corpus`, which Git ignores.
 
 > [!WARNING]
-> These files come from old shareware discs and public sites. Paperback only reads them, but don't open them in the programs they were made for. Antivirus software can delete a few of them.
+> These files come from old shareware discs and the open web. Paperback only reads them, but don't open them in the programs they were made for. Antivirus software can delete a few of them.
 
 ## Download documents
 
 You need Python 3.12 or later. The Ubuntu manual pages need Python 3.14, and the files from CDs need [7-Zip](https://7-zip.org).
 
-To download a small set with some of each format, run the following command:
+To download a small set of about 230 MB, with some of almost every format, run the following command:
 
 ```
 python tools/corpus/fetch.py
@@ -39,6 +39,7 @@ Some files can't be had anymore, or have changed since they were listed. The scr
 | `archive` | Comics and audiobooks | Public domain comics and [LibriVox](https://librivox.org) recordings, on the Internet Archive |
 | `archive` | DAISY books | The [DAISY Consortium](https://daisy.org)'s samples and [Pipeline](https://github.com/daisy/pipeline-modules) tests |
 | `braille` | BRF, PEF and eBraille books | [Bristol Braille](https://github.com/Bristol-Braille/canute-ui) and [SBS](https://github.com/sbsdev/ebraille-sample-books) |
+| `commoncrawl` | Office documents, e-books, help files and more | Web pages' files that [Common Crawl](https://commoncrawl.org) recorded in 2017, 2021 and 2026 |
 | `epub` | EPUB books | The [IDPF's EPUB 3 samples](https://github.com/IDPF/epub3-samples) |
 | `office` | Word, PowerPoint, RTF, PDF, HTML and text files | [Govdocs1](https://digitalcorpora.org/corpora/file-corpora/files/), a collection of files from US government sites |
 | `office` | Word, PowerPoint, RTF and OpenDocument files | Files attached to [LibreOffice bug reports](https://bugs.documentfoundation.org) |
@@ -56,7 +57,7 @@ Add a line to a manifest, with the following columns separated by tabs:
 
 - `path`: where the file goes in `corpus/wild`.
 - `url`: a link that keeps giving the same file. On GitHub, use a commit rather than a branch.
-- `member`: for a file inside a zip, a Debian package or a CD, its path there, with `!/` between the path of an archive and a path inside it. Otherwise, nothing.
+- `member`: for a file inside a zip, a Debian package or a CD, its path there, with `!/` between the path of an archive and a path inside it. For Common Crawl, the record's offset and length, with `+` between them. Otherwise, nothing.
 - `sha256` and `bytes`: the file's hash and size. Leave the hash empty for a file that its site rebuilds, as Project Gutenberg does with most of its books.
 
 To make a document part of the small set, add its path to `starter.txt` too. Don't add a document that someone sent you privately or attached to a bug report, unless they agreed to that.

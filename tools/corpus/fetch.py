@@ -31,8 +31,8 @@ MANIFESTS = HERE / "manifests"
 DESTINATION = HERE.parents[1] / "corpus" / "wild"
 HEADERS = {"User-Agent": "corpus-fetch/1.0"}
 ATTEMPTS = 6
-# Connections at once, and seconds between requests. This one turns clients away when asked for more.
-LIMITS = {"bugs.documentfoundation.org": (2, 2.0)}
+# Connections at once, and seconds between requests. These two turn clients away when asked for more.
+LIMITS = {"data.commoncrawl.org": (4, 0.35), "bugs.documentfoundation.org": (2, 2.0)}
 DEFAULT_LIMIT = (4, 0.1)
 NOT_FOUND = "it isn't in the archive"
 SZDD = b"SZDD\x88\xf0\x27\x33"
@@ -90,7 +90,8 @@ def request(url, handle, headers=None, method="GET"):
 			with urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS | extra, method=method), timeout=60) as response:
 				return handle(response)
 		except urllib.error.HTTPError as error:
-			is_busy = error.code in (408, 429) or error.code >= 500
+			# Common Crawl says 403 when asked too fast; elsewhere that is an answer.
+			is_busy = error.code in (408, 429) or error.code >= 500 or (error.code == 403 and "commoncrawl" in url)
 			if not is_busy or attempt == ATTEMPTS:
 				raise Unavailable(f"HTTP {error.code}") from error
 			delay = error.headers.get("Retry-After", "")
@@ -262,8 +263,20 @@ def seven_zip():
 	return found
 
 
+def from_crawl(url, entry):
+	"""One record of a Common Crawl archive: the crawler's headers, the site's, and then the document."""
+	start, length = map(int, entry.member.split("+"))
+	record = gzip.decompress(download_range(url, start, length))
+	crawl_headers, _, response = record.partition(b"\r\n\r\n")
+	size = next(int(line.split(b":")[1]) for line in crawl_headers.split(b"\r\n") if line.lower().startswith(b"content-length:"))
+	return response[:size].partition(b"\r\n\r\n")[2]
+
+
 def documents(url, entries, scratch):
-	if not entries[0].member:
+	if url.endswith(".warc.gz"):
+		for entry in entries:
+			yield entry, from_crawl(url, entry)
+	elif not entries[0].member:
 		body = download(url)
 		for entry in entries:
 			yield entry, body
