@@ -14,7 +14,7 @@ use std::{
 	time::Duration,
 };
 
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Error, Result, bail, ensure};
 use paperback_core::speech::{AudioChunk, SpeechRequest, Synthesis, Voice, WholeSynthesis, WordBoundary};
 pub use paperback_tts32::protocol::EngineKind;
 use paperback_tts32::protocol::{AudioPayload, Request, Response, VoiceInfo, read_response, write_request};
@@ -30,6 +30,28 @@ const SPEAK_TIMEOUT: Duration = Duration::from_secs(60);
 const PIECE_CHARS: usize = 1000;
 
 static HELPER: Mutex<Option<HelperProcess>> = Mutex::new(None);
+static VOICES: Mutex<VoiceCache> = Mutex::new(VoiceCache::new());
+
+/// The voices each engine listed, or why it couldn't, so a setup that hangs is only waited for once.
+struct VoiceCache {
+	sapi4: Option<Result<Vec<Voice>, String>>,
+	sapi5: Option<Result<Vec<Voice>, String>>,
+}
+
+impl VoiceCache {
+	const fn new() -> Self {
+		Self { sapi4: None, sapi5: None }
+	}
+
+	/// What `engine` listed before, or else what `list` returns now.
+	fn get(&mut self, engine: EngineKind, list: impl FnOnce() -> Result<Vec<Voice>>) -> Result<Vec<Voice>> {
+		let slot = match engine {
+			EngineKind::Sapi4 => &mut self.sapi4,
+			EngineKind::Sapi5 => &mut self.sapi5,
+		};
+		slot.get_or_insert_with(|| list().map_err(|error| format!("{error:#}"))).clone().map_err(Error::msg)
+	}
+}
 
 struct HelperProcess {
 	child: Child,
@@ -98,10 +120,18 @@ impl Drop for HelperProcess {
 	}
 }
 
-/// Lists voices for `engine` from the 32-bit helper.
-///
-/// Reading lists them on the UI thread whenever it starts or skips, so while the helper is busy speaking a helper of its own lists them rather than keeping the window waiting.
+/// The voices of `engine` in the 32-bit helper, listed once and remembered, even if listing fails, until [`forget_voices`]. Reading asks for them on the UI thread whenever it starts or skips.
 pub fn list_voices(engine: EngineKind) -> Result<Vec<Voice>> {
+	VOICES.lock().unwrap_or_else(PoisonError::into_inner).get(engine, || list_voices_now(engine))
+}
+
+/// Lists the voices afresh the next time they're asked for, so ones installed since are found.
+pub fn forget_voices() {
+	*VOICES.lock().unwrap_or_else(PoisonError::into_inner) = VoiceCache::new();
+}
+
+/// While the helper is busy speaking, a helper of its own lists them rather than keeping the window waiting.
+fn list_voices_now(engine: EngineKind) -> Result<Vec<Voice>> {
 	let request = Request::ListVoices(engine);
 	let response = match HELPER.try_lock() {
 		Ok(mut helper) => call(&mut helper, &request),
@@ -296,6 +326,17 @@ mod tests {
 		assert!(append(&mut spoken, piece(11_025, 5), 300).is_err());
 	}
 
+	#[test]
+	fn voices_are_listed_once_for_each_engine_even_if_that_fails() {
+		let mut cache = VoiceCache::new();
+		let sam = Voice { id: "sam".into(), name: "Sam".into(), language: "en-US".into() };
+		assert_eq!(cache.get(EngineKind::Sapi4, || Ok(vec![sam.clone()])).unwrap(), vec![sam.clone()]);
+		assert_eq!(cache.get(EngineKind::Sapi4, || panic!("listed again")).unwrap(), vec![sam]);
+		assert!(cache.get(EngineKind::Sapi5, || bail!("it hung")).is_err());
+		let error = cache.get(EngineKind::Sapi5, || panic!("tried again")).unwrap_err();
+		assert_eq!(error.to_string(), "it hung");
+	}
+
 	/// Needs the 32-bit helper to have been built, which a plain `cargo test` doesn't do.
 	#[test]
 	fn a_helper_that_died_is_replaced() {
@@ -347,7 +388,7 @@ mod tests {
 		}
 		let busy = HELPER.lock().unwrap_or_else(PoisonError::into_inner);
 		let (sender, listed) = mpsc::channel();
-		thread::spawn(move || sender.send(list_voices(EngineKind::Sapi5).is_ok()));
+		thread::spawn(move || sender.send(list_voices_now(EngineKind::Sapi5).is_ok()));
 		assert_eq!(listed.recv_timeout(LIST_TIMEOUT), Ok(true));
 		drop(busy);
 	}

@@ -399,6 +399,12 @@ pub const fn engines() -> &'static [(&'static str, &'static str)] {
 	return &[];
 }
 
+/// Lists the 32-bit voices afresh the next time they're asked for, rather than remembering them, so ones installed since are found.
+#[cfg(windows)]
+pub fn forget_voices() {
+	tts32::forget_voices();
+}
+
 /// The voices of the engine called `id`, without opening an output device for it, so Settings can list them before anything speaks.
 ///
 /// # Errors
