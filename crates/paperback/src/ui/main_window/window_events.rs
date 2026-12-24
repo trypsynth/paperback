@@ -13,6 +13,8 @@ use super::{
 	DocumentManager, close_active_document_announced, display_title, menu, tab_index_for_key,
 	update_title_from_manager, window_geometry,
 };
+#[cfg(not(target_os = "windows"))]
+use crate::ui::availability;
 use crate::{
 	problem_report,
 	ui::{navigation::announce, scan_session},
@@ -217,8 +219,8 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 			return;
 		}
 		// Ahead of the lock below, since this key never reaches `menu_events::bind_key_source`: the handler bound last runs first, and this one spends the key.
-		if let Some(missing) = crate::ui::availability::missing_document(&dm) {
-			crate::ui::availability::announce(missing, live_region_label);
+		if let Some(missing) = availability::missing_document(&dm) {
+			availability::announce(missing, live_region_label);
 			event.skip(false);
 			return;
 		}
