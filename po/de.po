@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-21 20:52-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-12-16 09:32+0100\n"
 "Last-Translator: Steffen Schultz <steffenschultz@mailbox.org>\n"
 "Language-Team: Steffen Schultz <steffenschultz@mailbox.org>\n"
@@ -957,6 +957,36 @@ msgstr "Zum Auswahlanfang &springen"
 msgid "Go back to the beginning of the selection"
 msgstr "Gehe zum Anfang der Auswahl zurück"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "Auswahl &erweitern"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "Erweitert die Auswahl auf die nächstgrößere Einheit"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "Auswahl &verkleinern"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Verkleinert die Auswahl auf die vorherige kleinere Einheit"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "Auswahl &vorlesen"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "Liest den aktuell ausgewählten Text vor"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
 msgstr "Audio &wiedergeben/pausieren"
@@ -1871,6 +1901,11 @@ msgstr "Zum Zeilen&anfang springen"
 msgid "&Highlight found text"
 msgstr "&Gefundenen Text hervorheben"
 
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
+msgid "&Expand selection from original cursor position"
+msgstr "Auswahl von &ursprünglicher Cursorposition aus erweitern"
+
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
 msgstr "&Lesegeschwindigkeit (Wörter pro Minute):"
@@ -2696,9 +2731,29 @@ msgstr "Markdown-Dateien (*.md)|*.md|Alle Dateien (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Dokument als Markdown exportieren"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Auswahl exportieren"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Zuerst Text zum Exportieren auswählen."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
 msgstr "Dokument"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Textdateien (*.txt)|*.txt|HTML-Dateien (*.html)|*.html|Markdown-Dateien (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "Die Auswahl konnte nicht exportiert werden."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3127,6 +3182,16 @@ msgstr "Dokument&info…"
 msgid "Show document information"
 msgstr "Dokumentinformation anzeigen"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "Auswahl &exportieren..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "Exportiert den ausgewählten Text"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 msgid "Sleep &Timer..."
 msgstr "Ein&schlaftimer..."
@@ -3483,6 +3548,11 @@ msgstr "&Text im Bild lesen"
 msgid "Read the text in the picture"
 msgstr "Text im Bild lesen"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "Auswahl &exportieren..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr "&Lesezeichen erstellen"
@@ -3680,6 +3750,72 @@ msgstr "Springen nicht möglich; lege zuerst den Beginn der Auswahl fest."
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
 msgstr "Zum Anfang der Auswahl gesprungen."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "%d Seite ausgewählt."
+msgstr[1] "%d Seiten ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Wort ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Satz ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Zeile ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Absatz ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Seite ausgewählt."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Dokument ausgewählt."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Kein Text ausgewählt."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "Gesamtes Dokument bereits ausgewählt."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Nichts auszuwählen."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "Keine Auswahl zum Verkleinern."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Auswahl aufgehoben."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Ursprüngliche Auswahl wiederhergestellt."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -3983,6 +4119,21 @@ msgid "Jump to Selection Start"
 msgstr "Zum Auswahlanfang springen"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Expand Selection"
+msgstr "Auswahl erweitern"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Auswahl verkleinern"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Auswahl vorlesen"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
 msgstr "Wortumbruch umschalten"
 
@@ -4033,6 +4184,11 @@ msgstr "Audioausgabe leiser"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Full Screen"
 msgstr "Vollbild"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Auswahl exportieren..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Settings..."
