@@ -16,7 +16,7 @@ pub(in crate::parser) use paragraphs::split_lines;
 use paragraphs::{join_column_paragraphs, join_paragraphs};
 pub(crate) use paragraphs::{join_wrapped_lines, join_wrapped_runs};
 pub(in crate::parser) use running::RunningText;
-use running::{EDGE_LINES, PageEdges};
+use running::{PageEdges, edge_lines};
 pub(in crate::parser) use toc::build_toc_tree;
 
 use crate::{
@@ -32,11 +32,11 @@ pub(in crate::parser) fn page_paragraphs(
 ) -> (Vec<Line>, Vec<(String, bool, usize)>) {
 	// Measured before the running headers come out: they sit at or below body size, so dropping them would pull the median up past a heading only just above it.
 	let body_size = median_line_font_size(&lines);
-	strip_running_text(&mut lines, running_text);
+	strip_running_text(&mut lines, running_text, layout.reads_by_columns());
 	let paragraphs = match layout {
 		PageLayout::Automatic => join_paragraphs(&lines, body_size),
 		PageLayout::Columns => join_column_paragraphs(&lines, body_size),
-		PageLayout::Lines => split_lines(&lines, body_size),
+		PageLayout::Lines | PageLayout::DrawnLines => split_lines(&lines, body_size),
 	};
 	(lines, paragraphs)
 }
@@ -45,8 +45,9 @@ pub(in crate::parser) fn page_paragraphs(
 pub(in crate::parser) fn survey_running_text<'a>(
 	pages: impl Iterator<Item = &'a [Line]> + Clone,
 	strip: bool,
+	by_position: bool,
 ) -> RunningText {
-	let edges: Vec<PageEdges> = pages.clone().map(PageEdges::of).collect();
+	let edges: Vec<PageEdges> = pages.clone().map(|lines| PageEdges::of(lines, by_position)).collect();
 	// Taken over the whole document because a chapter opening is mostly heading.
 	let body_font_size = median_line_font_size(pages.flatten());
 	let running_text = running::detect(&edges, body_font_size);
@@ -59,12 +60,11 @@ pub(in crate::parser) fn survey_running_text<'a>(
 }
 
 /// Only edge lines are considered, so a body line reading like a running head stays, and a page whose every line matches (a part title repeating the book's name) is never emptied.
-fn strip_running_text(lines: &mut Vec<Line>, running_text: &RunningText) {
-	let is_running = |index: usize, lines: &Vec<Line>| {
-		let at_an_edge = index < EDGE_LINES || index + EDGE_LINES >= lines.len();
-		at_an_edge && running_text.contains(&lines[index].text, lines[index].size)
-	};
-	let doomed: Vec<usize> = (0..lines.len()).filter(|index| is_running(*index, lines)).collect();
+fn strip_running_text(lines: &mut Vec<Line>, running_text: &RunningText, by_position: bool) {
+	let doomed: Vec<usize> = edge_lines(lines, by_position)
+		.into_iter()
+		.filter(|&index| running_text.contains(&lines[index].text, lines[index].size))
+		.collect();
 	if doomed.len() == lines.iter().filter(|line| !line.text.trim().is_empty()).count() {
 		return;
 	}
