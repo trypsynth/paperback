@@ -69,7 +69,7 @@ pub(super) fn show_speech_dictionary(
 		let (rules, voices, show) = (Rc::clone(&rules), Rc::clone(&voices), Rc::clone(&show));
 		add.on_click(move |_| {
 			if let Some(rule) = edit_rule(dialog, &SpeechRule::default(), &voices, true) {
-				let index = current().map_or(rules.borrow().len(), |current| current + 1);
+				let index = current().map_or_else(|| rules.borrow().len(), |current| current + 1);
 				rules.borrow_mut().insert(index, rule);
 				show(index);
 			}
