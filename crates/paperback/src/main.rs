@@ -3,7 +3,7 @@
 use doorbell::Ring;
 #[cfg(target_os = "macos")]
 use homeport::InstallKind;
-use paperback_core::tls;
+use paperback_core::{panics, tls};
 
 patois::embed_domain!();
 patois::embed_wx_translations!();
@@ -18,7 +18,10 @@ mod links;
 mod linux_integration;
 #[cfg(target_os = "macos")]
 mod macos_audio;
+#[cfg(target_os = "macos")]
+mod macos_xhe_aac;
 mod ocr;
+mod opus_source;
 mod problem_report;
 mod read_aloud;
 #[cfg(any(target_os = "windows", test))]
@@ -36,7 +39,11 @@ mod ui;
 mod updater;
 #[cfg(target_os = "windows")]
 mod windows_audio;
+#[cfg(target_os = "windows")]
+mod windows_xhe_aac;
 mod working_copy;
+#[cfg(any(target_os = "macos", target_os = "windows"))]
+mod xhe_aac;
 
 use std::{env, fs, io};
 
@@ -56,6 +63,7 @@ fn main() {
 	let _log_guard = Logkeeper::new(config_ext::config_dir(), "paperback")
 		.with_crates(["paperback", "paperback_core", "ship_shape", "wx_utils"])
 		.init(config_ext::log_level_from_disk());
+	panics::end_process_unless_caught();
 	tracing::info!(version = env!("CARGO_PKG_VERSION"), commit = version::COMMIT_HASH, "starting");
 	// The updater's client takes rustls's process-wide provider when there is one, so this gives update checks the same post-quantum key exchange as downloads and Scribe.
 	tls::install_default();

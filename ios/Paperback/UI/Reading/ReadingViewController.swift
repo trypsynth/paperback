@@ -39,6 +39,9 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 		bookView.onFollowLink = { [weak self] unit, link in
 			self?.followLink(link, inUnit: unit)
 		}
+		bookView.onShowFormula = { [weak self] position in
+			self?.showFormula(at: position)
+		}
 		bookView.onPageScroll = { [weak self] forward in
 			self?.turnPage(forward: forward) ?? false
 		}
@@ -145,6 +148,12 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 		}
 	}
 
+	private func showFormula(at position: Int64) {
+		guard let page = model.session.formulaPage(position: position, inWords: false) else { return }
+		let viewer = UINavigationController(rootViewController: FormulaViewController(page: page))
+		present(viewer, animated: true)
+	}
+
 	// MARK: Pages
 
 	/// What the three-finger tap speaks.
@@ -207,8 +216,13 @@ final class ReadingViewController: UIViewController, UIScrollViewAccessibilityDe
 	/// A link follows; elsewhere, the outer quarters of the page turn it.
 	@objc private func handleTap(_ gesture: UITapGestureRecognizer) {
 		let point = gesture.location(in: bookView)
-		if let hit = bookView.hit(point), let link = hit.link {
+		let hit = bookView.hit(point)
+		if let hit, let link = hit.link {
 			followLink(link, inUnit: hit.unit)
+			return
+		}
+		if let formula = hit?.formula {
+			showFormula(at: formula)
 			return
 		}
 		let width = bookView.bounds.width

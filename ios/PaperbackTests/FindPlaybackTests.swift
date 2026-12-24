@@ -23,7 +23,8 @@ private final class FindPlaybackSession: DocumentSession, @unchecked Sendable {
 		guard let landed else { return ReadingStepFfi(found: false, position: position, text: "") }
 		return ReadingStepFfi(found: true, position: landed, text: paragraphs[Int(landed / 10)])
 	}
-	override func readingAhead(position: Int64) -> ReadingAheadFfi {
+	override func spokenText(position: Int64, text: String, voiceLanguage: String) -> String { text }
+	override func readingAhead(position: Int64, voiceLanguage: String) -> ReadingAheadFfi {
 		let index = Int(position / 10)
 		func text(_ i: Int) -> String { paragraphs.indices.contains(i) ? paragraphs[i] : "" }
 		return ReadingAheadFfi(next: text(index + 1), afterNext: text(index + 2), previous: text(index - 1))

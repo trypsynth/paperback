@@ -42,10 +42,17 @@ jobs:
       with:
         toolchain: stable
         components: rustfmt, clippy
+    # A changed profile compiles wxdragon-sys again without running its build script again, and the
+    # libraries that built are the part rust-cache leaves out, so it needs a cache of its own.
+    - name: Hash the release profile
+      id: profile
+      shell: bash
+      run: echo "hash=$(tr -d '\r' < Cargo.toml | awk '/^\[/ { p = /^\[profile/ } p' | git hash-object --stdin | cut -c1-8)" >> "$GITHUB_OUTPUT"
     - name: Cache Rust build artifacts
       uses: Swatinem/rust-cache@v2
       with:
         # Why only master saves, and only some jobs have a cache: see the top of ci.yml.
+        key: ${{ steps.profile.outputs.hash }}
         save-if: ${{ github.ref == 'refs/heads/master' }}
     # rust-cache keeps only build/, deps/ and .fingerprint/ under target/release, so wxWidgets'
     # compiled catalogs are dropped while wxdragon-sys still counts as built, and the app then
@@ -141,10 +148,16 @@ jobs:
       with:
         toolchain: stable
         components: rustfmt, clippy
+    # Why the profile is in the key: see build-windows.
+    - name: Hash the release profile
+      id: profile
+      shell: bash
+      run: echo "hash=$(tr -d '\r' < Cargo.toml | awk '/^\[/ { p = /^\[profile/ } p' | git hash-object --stdin | cut -c1-8)" >> "$GITHUB_OUTPUT"
     - name: Cache Rust build artifacts
       uses: Swatinem/rust-cache@v2
       with:
         # Why only master saves, and only some jobs have a cache: see the top of ci.yml.
+        key: ${{ steps.profile.outputs.hash }}
         save-if: ${{ github.ref == 'refs/heads/master' }}
     # Why these two steps exist: see build-windows.
     - name: Cache wxWidgets translations
@@ -462,10 +475,16 @@ jobs:
       uses: dtolnay/rust-toolchain@stable
       with:
         targets: aarch64-apple-darwin,x86_64-apple-darwin
+    # Why the profile is in the key: see build-windows.
+    - name: Hash the release profile
+      id: profile
+      shell: bash
+      run: echo "hash=$(tr -d '\r' < Cargo.toml | awk '/^\[/ { p = /^\[profile/ } p' | git hash-object --stdin | cut -c1-8)" >> "$GITHUB_OUTPUT"
     - name: Cache Rust build artifacts
       uses: Swatinem/rust-cache@v2
       with:
         # Why only master saves, and only some jobs have a cache: see the top of ci.yml.
+        key: ${{ steps.profile.outputs.hash }}
         save-if: ${{ github.ref == 'refs/heads/master' }}
     # Why these two steps exist: see build-windows.
     - name: Cache wxWidgets translations

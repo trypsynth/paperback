@@ -4,7 +4,7 @@ use std::{cell::Cell, mem, ptr, ptr::NonNull, rc::Rc, sync::Mutex};
 
 use block2::RcBlock;
 use objc2::{MainThreadMarker, rc::Retained, runtime::Sel, sel};
-use objc2_app_kit::{NSApplication, NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSView, NSWindow};
+use objc2_app_kit::{NSApplication, NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSText, NSView, NSWindow};
 use paperback_core::config::{ActionId, ConfigManager, KeyChord};
 use wxdragon::prelude::*;
 
@@ -69,6 +69,7 @@ pub fn install(
 	from_keyboard: Rc<Cell<bool>>,
 	reader_has_focus: impl Fn() -> bool + 'static,
 	before_key: impl Fn() + 'static,
+	announce_unavailable: impl Fn(i32) -> bool + 'static,
 ) {
 	let Some(main_thread) = MainThreadMarker::new() else { return };
 	let monitor = RcBlock::new(move |event_ptr: NonNull<NSEvent>| -> *mut NSEvent {
@@ -92,11 +93,27 @@ pub fn install(
 		let Some((modifiers, key)) = event_key(event) else { return unchanged };
 		let action =
 			config.try_lock().ok().and_then(|cfg| cfg.find_shortcut(|chord| chord_matches(chord, key, modifiers)));
+		// Cocoa drops the key for a disabled item without a word, so a command that can't run says why here, once, and the key is spent.
+		if let Some(action) = action
+			&& announce_unavailable(menu_ids::action_to_menu_id(action))
+		{
+			return ptr::null_mut();
+		}
 		// Percentage announcements have no menu item and already run in the reader's key handler.
 		if action == Some(ActionId::AnnouncePercent) {
 			return unchanged;
 		}
-		let copy_key = key == 'C' as i32 && modifiers & (COMMAND | CONTROL | OPTION | SHIFT) == COMMAND;
+		let command_only = modifiers & (COMMAND | CONTROL | OPTION | SHIFT) == COMMAND;
+		// Command+C and Command+A are the native Edit menu's, and with no document there is nothing to copy or select. Never when the key lands in a field being edited, which the Edit menu serves as it always has.
+		if action.is_none()
+			&& command_only
+			&& (key == 'C' as i32 || key == 'A' as i32)
+			&& !editing_text(event, main_thread)
+			&& announce_unavailable(if key == 'C' as i32 { menu_ids::COPY } else { menu_ids::SELECT_ALL })
+		{
+			return ptr::null_mut();
+		}
+		let copy_key = key == 'C' as i32 && command_only;
 		let id = if let Some(action) = action {
 			if action == ActionId::Options { menu_ids::PREFERENCES } else { menu_ids::action_to_menu_id(action) }
 		} else if copy_key && reader_has_focus() {
@@ -131,6 +148,14 @@ pub fn install(
 		}
 		event.skip(true);
 	});
+}
+
+/// Whether the key went to a field being edited; the reader is a read-only text view, so it is not one.
+fn editing_text(event: &NSEvent, main_thread: MainThreadMarker) -> bool {
+	event
+		.window(main_thread)
+		.and_then(|window| window.firstResponder())
+		.is_some_and(|responder| responder.downcast_ref::<NSText>().is_some_and(NSText::isEditable))
 }
 
 /// The action a standard editing shortcut sends to the focused control: Command+A, C, V or X, in lowercase as `AppKit` spells a button's key equivalent.

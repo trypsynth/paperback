@@ -11,7 +11,6 @@ use crate::{
 	links,
 	ui::{
 		dialogs,
-		document_manager::DocumentManager,
 		main_window::{
 			close_active_document_announced, download_again, ensure_parser_ready_for_path, open_links,
 			rebuild_menu_bar, resolve_zip_path, update_title_from_manager,
@@ -118,7 +117,6 @@ pub fn reopen_last_closed(ctx: &Ctx) {
 	}
 }
 
-// `try_lock`, because `reload_tab` can raise a password prompt whose event loop re-enters the menu handlers.
 pub fn reload(ctx: &Ctx) {
 	let Ok(mut dm) = ctx.dm.try_lock() else {
 		return;
@@ -131,24 +129,10 @@ pub fn reload(ctx: &Ctx) {
 		dm.active_tab().filter(|tab| tab.working_copy.is_some()).map(|tab| tab.file_path.to_string_lossy().into_owned())
 	{
 		drop(dm);
-		let (frame, label, from_keyboard) = (*ctx.frame, ctx.live_region_label, ctx.from_keyboard);
-		download_again(ctx.frame, ctx.dm, link, move |dm| {
-			announce_reloaded(&frame, dm, label, from_keyboard);
-		});
+		download_again(ctx.frame, ctx.dm, link, ctx.from_keyboard);
 		return;
 	}
-	if !dm.reload_tab(index, true) {
-		return;
-	}
-	announce_reloaded(ctx.frame, &dm, ctx.live_region_label, ctx.from_keyboard);
-}
-
-fn announce_reloaded(frame: &Frame, dm: &DocumentManager, live_region_label: StaticText, from_keyboard: bool) {
-	update_title_from_manager(frame, dm);
-	dm.update_status_bar();
-	// High, unlike the automatic reload's Medium, since the reader asked; `announce_for_command` adds the delay that lets it land after a closing menu's chain.
-	// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-	announce_for_command(live_region_label, from_keyboard, t("Document reloaded."));
+	dm.reload_tab(index, ctx.from_keyboard);
 }
 
 pub fn clear_recent_documents(ctx: &Ctx) {

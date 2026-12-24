@@ -14,7 +14,10 @@ use crate::{
 	parser::{
 		add_converter_markers,
 		convert::xml_to_text::XmlToText,
-		util::{path::extract_title_from_path, toc::build_toc_from_headings},
+		util::{
+			path::{extract_title_from_path, join_local},
+			toc::build_toc_from_headings,
+		},
 	},
 	t,
 	util::encoding::decode_html,
@@ -36,14 +39,8 @@ pub(super) fn parse(context: &ParserContext, path: &Path) -> Result<Document> {
 	}
 	let base_dir = path.parent().unwrap_or_else(|| Path::new(""));
 	{
-		let mut read_text = |href: &str| -> Result<String> {
-			let full_path = base_dir.join(href);
-			Ok(decode_html(
-				&fs::read(&full_path).with_context(|| format!("Failed to read file at {}", full_path.display()))?,
-				None,
-			))
-		};
-		let resolve_audio = |href: &str| AudioLocation::File(base_dir.join(href).to_string_lossy().to_string());
+		let mut read_text = |href: &str| read_beside(base_dir, href);
+		let resolve_audio = |href: &str| audio_beside(base_dir, href);
 		if let Some(document) = build_daisy_document(
 			&package,
 			title.clone(),
@@ -58,12 +55,7 @@ pub(super) fn parse(context: &ParserContext, path: &Path) -> Result<Document> {
 	let dtbook_href = find_single_dtbook_href(&package);
 	let dtbook_found = dtbook_href.is_some();
 	if let Some(dtbook_path) = dtbook_href {
-		let xml_full_path = base_dir.join(&dtbook_path);
-		let xml_content = decode_html(
-			&fs::read(&xml_full_path)
-				.with_context(|| format!("Failed to read DTBook XML file at {}", xml_full_path.display()))?,
-			None,
-		);
+		let xml_content = read_beside(base_dir, &dtbook_path)?;
 		let mut converter = XmlToText::with_render_tables_inline(context.render_tables_inline);
 		if converter.convert(&xml_content) {
 			let mut buffer = DocumentBuffer::with_content(converter.take_text());
@@ -120,6 +112,17 @@ pub(super) fn parse(context: &ParserContext, path: &Path) -> Result<Document> {
 	anyhow::bail!(t("Invalid DAISY .opf file or could not find DTBook XML in manifest"));
 }
 
+fn read_beside(base_dir: &Path, href: &str) -> Result<String> {
+	let path = join_local(base_dir, href).with_context(|| format!("The book keeps '{href}' on another computer"))?;
+	let bytes = fs::read(&path).with_context(|| format!("Failed to read file at {}", path.display()))?;
+	Ok(decode_html(&bytes, None))
+}
+
+/// Audio on a share the book isn't on is given no path, so it fails to play as a missing file does.
+fn audio_beside(base_dir: &Path, href: &str) -> AudioLocation {
+	AudioLocation::File(join_local(base_dir, href).unwrap_or_default().to_string_lossy().into_owned())
+}
+
 fn parse_daisy2(context: &ParserContext, path: &Path, mut title: String) -> Result<Document> {
 	let ncc_content = decode_html(&fs::read(path)?, None);
 	let mut author = String::new();
@@ -132,14 +135,8 @@ fn parse_daisy2(context: &ParserContext, path: &Path, mut title: String) -> Resu
 	}
 	let base_dir = path.parent().unwrap_or_else(|| Path::new(""));
 	let ncc_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("ncc.html");
-	let mut read_text = |href: &str| -> Result<String> {
-		let full_path = base_dir.join(href);
-		Ok(decode_html(
-			&fs::read(&full_path).with_context(|| format!("Failed to read file at {}", full_path.display()))?,
-			None,
-		))
-	};
-	let resolve_audio = |href: &str| AudioLocation::File(base_dir.join(href).to_string_lossy().to_string());
+	let mut read_text = |href: &str| read_beside(base_dir, href);
+	let resolve_audio = |href: &str| audio_beside(base_dir, href);
 	if let Some(document) = build_daisy2_document(
 		&ncc_content,
 		ncc_name,

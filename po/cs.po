@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-10-02 23:55+0200\n"
 "Last-Translator: 4Sense Gaming <lukas@4sensegaming.cz>\n"
 "Language-Team: Lukáš Hosnedl <lukas@4sensegaming.cz>\n"
@@ -138,7 +138,10 @@ msgid ""
 "%s\n"
 "\n"
 "Would you like to save the report to a file, so you can send it another way?"
-msgstr "%s\n\nChcete hlášení uložit do souboru, abyste je mohli odeslat jinak?"
+msgstr ""
+"%s\n"
+"\n"
+"Chcete hlášení uložit do souboru, abyste je mohli odeslat jinak?"
 
 #. TRANSLATORS: Title of the dialog for saving a problem report to a file
 #, fuzzy
@@ -669,10 +672,6 @@ msgstr "Otevřít dokument"
 msgid "Open from URL"
 msgstr "Otevřít z URL"
 
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-msgid "Document reloaded."
-msgstr "Dokument obnoven."
-
 #. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 #. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
 msgid "No recent documents."
@@ -1060,6 +1059,36 @@ msgstr "&Přejít na začátek výběru"
 msgid "Go back to the beginning of the selection"
 msgstr "Přejde zpět na začátek výběru"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "&Rozšířit výběr"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "Rozšířit výběr na další větší jednotku"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "&Zmenšit výběr"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Zmenšit výběr na předchozí menší jednotku"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "&Přečíst výběr"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "Přečíst aktuálně vybraný text"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
 msgstr "&Přehrát/Pozastavit zvukovou stopu"
@@ -1207,6 +1236,7 @@ msgid "Missing"
 msgstr "Chybí"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Otevřít"
@@ -1440,16 +1470,12 @@ msgstr "Seznamy"
 msgid "Untitled"
 msgstr "Bez názvu"
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
-msgstr "OK"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Go"
+msgstr "Přejít"
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
 #. TRANSLATORS: Title of the file save dialog when exporting a document's notes and bookmarks
@@ -1491,11 +1517,6 @@ msgstr "&Číslovat položky"
 #, fuzzy
 msgid "Export"
 msgstr "Exportovat"
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Go"
-msgstr "Přejít"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1573,6 +1594,10 @@ msgstr "Vyberte, jak nastavit Paperback:"
 #. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Nastavit"
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+msgid "Save"
+msgstr "Uložit"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1656,6 +1681,16 @@ msgstr "Trace"
 msgid "&Word wrap"
 msgstr "Zalamovat &řádky"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "&Omezit délku řádku"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Znaků na řádek:"
+
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
 msgstr "Font"
@@ -1679,6 +1714,11 @@ msgstr "Vybrat barvu &pozadí..."
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
 msgstr "Obnovit na výchozí barvu &pozadí"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "Použít &barvu papíru"
 
 msgid "&Line spacing:"
 msgstr "&Velikost řádkování:"
@@ -1831,6 +1871,26 @@ msgstr "Podle sloupců, bez ohledu na pořadí dokumentu"
 msgid "By columns, keeping every line apart"
 msgstr "Podle sloupců, každý řádek zvlášť"
 
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+#, fuzzy
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+#, fuzzy
+msgid "Plain words"
+msgstr "Běžná slova"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+#, fuzzy
+msgid "Nemeth braille"
+msgstr "Nemethova braillova soustava"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+#, fuzzy
+msgid "Unified English Braille"
+msgstr "Unified English Braille"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
@@ -1864,6 +1924,26 @@ msgstr "&Brailleovo písmo knih BRF a PEF:"
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Ponechat braillovské knihy v braillu pro čtení na braillském řádku"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+#, fuzzy
+msgid "Show ma&th as:"
+msgstr "Zobrazit &matematiku jako:"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Skrýt &obrázky a ilustrace"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+#, fuzzy
+msgid "Mark li&nks in the text"
+msgstr "Označovat &odkazy v textu"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Pozadí: papír"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1931,7 +2011,7 @@ msgstr "Při spuštění kontrolovat &aktualizace"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
 #, fuzzy
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Když odmítnu aktualizaci, &zeptat se znovu:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -1942,17 +2022,17 @@ msgstr "&Jazyk:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Nastavit &klávesové zkratky..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Při příštím spuštění Paperbacku"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "After 1 day"
 msgstr "Po 1 dni"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
@@ -1976,6 +2056,11 @@ msgstr "Při pohybu přecházet na &začátek řádku"
 #, fuzzy
 msgid "&Highlight found text"
 msgstr "&Zvýraznit nalezený text"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
+msgid "&Expand selection from original cursor position"
+msgstr "&Rozšiřovat výběr od původní pozice kurzoru"
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
@@ -2180,6 +2265,12 @@ msgstr "&Upravit..."
 #, fuzzy
 msgid "Re&move"
 msgstr "O&debrat"
+
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr "OK"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 #, fuzzy
@@ -2561,6 +2652,10 @@ msgstr "Časovač spánku"
 msgid "&Minutes:"
 msgstr "&Minuty:"
 
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+msgid "Start"
+msgstr "Spustit"
+
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
 msgstr "Zobrazení obsahu"
@@ -2650,9 +2745,19 @@ msgstr "Importovat data dokumentu"
 msgid "Password is required."
 msgstr "Je vyžadováno heslo."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Otevírání dokumentu"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Otevírá se {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Heslo:"
+msgid "Password:"
+msgstr "Heslo:"
 
 msgid "Document Password"
 msgstr "Heslo dokumentu"
@@ -2749,6 +2854,10 @@ msgstr "Toto je ukázka aktuálního nastavení hlasu a rychlosti."
 #, fuzzy
 msgid "Read aloud isn't available on this system yet."
 msgstr "Předčítání zatím není v tomto systému k dispozici."
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+msgid "Document reloaded."
+msgstr "Dokument obnoven."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -2905,9 +3014,29 @@ msgstr "Soubory Markdown (*.md)|*.md|Všechny soubory (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Export dokumentu do Markdown"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Exportovat výběr"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Nejprve vyberte text, který chcete exportovat."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
 msgstr "dokument"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Textové soubory (*.txt)|*.txt|Soubory HTML (*.html)|*.html|Soubory Markdown (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "Export výběru se nezdařil."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3357,6 +3486,16 @@ msgstr "&Informace o dokumentu"
 msgid "Show document information"
 msgstr "Zobrazí informace o dokumentu"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "&Exportovat výběr..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "Exportovat vybraný text"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 msgid "Sleep &Timer..."
 msgstr "&Časovač spánku..."
@@ -3446,6 +3585,36 @@ msgstr "Podle sloupců, &každý řádek zvlášť"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Najít sloupce každé stránky a ponechat každý řádek zvlášť"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Stejně jako ostatní knihy"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Číst tuto knihu s braillským kódem nastaveným v Nastavení, nebo s anglickým kódem, ve kterém je napsána"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Číst tuto knihu jako anglický braille, americké vydání"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Číst tuto knihu jako sjednocený anglický braille"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3454,6 +3623,15 @@ msgstr "&Rozložení stránek"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Jak se čtou stránky tohoto dokumentu"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "&Braillský kód"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Braillský kód, ve kterém se tato kniha čte"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -3692,6 +3870,11 @@ msgstr "Přečíst &text na obrázku"
 msgid "Read the text in the picture"
 msgstr "Přečíst text na obrázku"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "&Exportovat výběr..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr "Vytvořit &záložku"
@@ -3925,6 +4108,73 @@ msgstr "Nelze přejít; nejprve nastavte začátek výběru."
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
 msgstr "Přesunuto na začátek výběru."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "Vybrána %d stránka."
+msgstr[1] "Vybrány %d stránky."
+msgstr[2] "Vybráno %d stránek."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Vybráno slovo."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Vybrána věta."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Vybrán řádek."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Vybrán odstavec."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Vybrána stránka."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Vybrán dokument."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Není vybrán žádný text."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "Celý dokument je již vybrán."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Není co vybrat."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "Není žádný výběr ke zmenšení."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Výběr zrušen."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Původní výběr obnoven."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -4235,6 +4485,21 @@ msgid "Jump to Selection Start"
 msgstr "Přejít na začátek výběru"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Expand Selection"
+msgstr "Rozšířit výběr"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Zmenšit výběr"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Přečíst výběr"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
 msgstr "Přepnout zalamování řádků"
 
@@ -4289,6 +4554,11 @@ msgstr "Snížit hlasitost zvuku"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Full Screen"
 msgstr "Na celou obrazovku"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Exportovat výběr..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Settings..."
@@ -5271,16 +5541,6 @@ msgstr "Data dokumentu"
 msgid "More options"
 msgstr "Další možnosti"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to TTS Mode"
-msgstr "Přepnout do režimu TTS"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to Text Mode"
-msgstr "Přepnout do režimu textu"
-
 #: kt swift
 msgid "Recent Documents"
 msgstr "Nedávné dokumenty"
@@ -5561,11 +5821,6 @@ msgstr "Hlasy"
 msgid "New Rule"
 msgstr "Nové pravidlo"
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt swift
-msgid "Save"
-msgstr "Uložit"
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 msgid "Apply To"
@@ -5670,7 +5925,7 @@ msgid "Next {}"
 msgstr "Následující {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 msgid "Press play to start listening."
 msgstr "Stiskněte přehrát a začněte poslouchat."
 
@@ -5728,11 +5983,6 @@ msgstr "Hledaný výraz"
 msgid "Search History"
 msgstr "Historie vyhledávání"
 
-#. TRANSLATORS: Label for the password input field
-#: kt
-msgid "Password:"
-msgstr "Heslo:"
-
 #: kt
 msgid "All Files Access Required"
 msgstr "Je vyžadován přístup ke všem souborům"
@@ -5781,11 +6031,6 @@ msgstr "Vlastní časovač"
 #: kt
 msgid "Back"
 msgstr "Zpět"
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-msgid "Start"
-msgstr "Spustit"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
@@ -5859,11 +6104,6 @@ msgstr "Nepodařilo se exportovat dokument"
 #: kt
 msgid "No document open. Please open a book."
 msgstr "Není otevřen žádný dokument. Otevřete prosím některou knihu."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-msgid "No Documents"
-msgstr "Žádné dokumenty"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -6130,7 +6370,7 @@ msgstr "Umožňuje používat volitelný vestavěný prohlížeč souborů, tak�
 msgid "File Manager"
 msgstr "Správce souborů"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 msgid "{}% through"
 msgstr "{}% přečteno"
@@ -6214,7 +6454,7 @@ msgid "No matches."
 msgstr "Žádné shody."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 msgid "System"
 msgstr "Podle systému"
 
@@ -6694,19 +6934,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Pomocí Přidat pravidlo změníte, jak se slovo nebo vzor čte nahlas."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Navigate"
 msgstr "Navigace"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 #, fuzzy
 msgid "This Book"
 msgstr "Tato kniha"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read or listen to any book"
 msgstr "Čtěte nebo poslouchejte jakoukoli knihu"
@@ -6718,19 +6958,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "Otevřete EPUB, PDF, Word a mnoho dalších formátů ze složky Soubory, iCloud Drive nebo z jakékoli aplikace, která je sdílí."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Open a Book"
 msgstr "Otevřít knihu"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Try a Sample Book"
 msgstr "Vyzkoušet ukázkovou knihu"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Otevře Alenku v říši divů s ilustracemi."
@@ -6742,34 +6982,82 @@ msgid "Reading mode"
 msgstr "Režim čtení"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Listen"
 msgstr "Poslech"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read"
 msgstr "Čtení"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Serif"
 msgstr "Patkové"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Paper Page"
 msgstr "Papírová stránka"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Book progress"
 msgstr "Průběh knihy"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Otevírejte EPUB, PDF, Word a mnoho dalších formátů z telefonu, Disku Google nebo z jakékoli aplikace, která je sdílí."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Kapitola: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Skrýt obrázky a ilustrace"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt swift
+#, fuzzy
+msgid "Show math as"
+msgstr "Zobrazit matematiku jako"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt swift
+#, fuzzy
+msgid "Show Formula"
+msgstr "Zobrazit vzorec"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt swift
+#, fuzzy
+msgid "Show Formula: {}"
+msgstr "Zobrazit vzorec: {}"
+
+#~ msgid "&Password:"
+#~ msgstr "&Heslo:"
+
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Přepnout do režimu TTS"
+
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Přepnout do režimu textu"
+
+#~ msgid "No Documents"
+#~ msgstr "Žádné dokumenty"
 
 #~ msgid "ZIP Archives (.zip)"
 #~ msgstr "ZIP archivy (.zip)"

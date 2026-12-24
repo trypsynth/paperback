@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 07:59-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -491,6 +491,20 @@ msgstr ""
 msgid "1 hour"
 msgstr ""
 
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+msgid "No document is open."
+msgstr ""
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+msgid "No recently closed documents."
+msgstr ""
+
+#. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
+#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
+#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
+msgid "No recent documents."
+msgstr ""
+
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
 msgstr ""
@@ -565,15 +579,6 @@ msgstr ""
 #. TRANSLATORS: Title of the window that shows documents being downloaded from links
 #. TRANSLATORS: Title of the error listing the links that could not be opened
 msgid "Open from URL"
-msgstr ""
-
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-msgid "Document reloaded."
-msgstr ""
-
-#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-msgid "No recent documents."
 msgstr ""
 
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
@@ -948,6 +953,30 @@ msgstr ""
 msgid "Go back to the beginning of the selection"
 msgstr ""
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+msgid "&Expand Selection"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+msgid "Expand the selection to the next larger unit"
+msgstr ""
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+msgid "&Reduce Selection"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+msgid "Reduce the selection to the previous smaller unit"
+msgstr ""
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+msgid "Rea&d Selection"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+msgid "Read the currently selected text"
+msgstr ""
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
 msgstr ""
@@ -1087,6 +1116,7 @@ msgid "Missing"
 msgstr ""
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr ""
@@ -1317,15 +1347,11 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Go"
 msgstr ""
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
@@ -1360,11 +1386,6 @@ msgstr ""
 
 #. TRANSLATORS: Label for the button that continues to the save dialog
 msgid "Export"
-msgstr ""
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Go"
 msgstr ""
 
 #. TRANSLATORS: Title of the Go to Line dialog
@@ -1436,6 +1457,10 @@ msgstr ""
 
 #. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
+msgstr ""
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+msgid "Save"
 msgstr ""
 
 #. TRANSLATORS: Title of the Open As dialog
@@ -1687,6 +1712,26 @@ msgstr ""
 msgid "By columns, keeping every line apart"
 msgstr ""
 
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+msgid "In the document's own order, keeping every line apart"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+msgid "AsciiMath"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+msgid "Plain words"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+msgid "Nemeth braille"
+msgstr ""
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+msgid "Unified English Braille"
+msgstr ""
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr ""
@@ -1715,8 +1760,16 @@ msgstr ""
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr ""
 
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+msgid "Show ma&th as:"
+msgstr ""
+
 #. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 msgid "Hide im&ages and figures"
+msgstr ""
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+msgid "Mark li&nks in the text"
 msgstr ""
 
 #. TRANSLATORS: Description text shown when the background color is set to the color of paper
@@ -1788,7 +1841,7 @@ msgid "Check for &updates on startup"
 msgstr ""
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr ""
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -1799,15 +1852,15 @@ msgstr ""
 msgid "Customize &Keyboard Shortcuts..."
 msgstr ""
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
 msgstr ""
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr ""
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] ""
@@ -1827,6 +1880,10 @@ msgstr ""
 
 #. TRANSLATORS: Option to select the text Find matches; turned off, Find only moves the caret to the match
 msgid "&Highlight found text"
+msgstr ""
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+msgid "&Expand selection from original cursor position"
 msgstr ""
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
@@ -1991,6 +2048,12 @@ msgstr ""
 
 #. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
 msgid "Re&move"
+msgstr ""
+
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
 msgstr ""
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
@@ -2303,6 +2366,10 @@ msgstr ""
 msgid "&Minutes:"
 msgstr ""
 
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+msgid "Start"
+msgstr ""
+
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
 msgstr ""
@@ -2413,12 +2480,6 @@ msgstr ""
 msgid "Details: {}"
 msgstr ""
 
-#. TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-#. TRANSLATORS: Announced when batch OCR is triggered with no document open
-#. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-msgid "No document open."
-msgstr ""
-
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
 msgid "OCR already in progress."
@@ -2486,6 +2547,10 @@ msgstr ""
 
 #. TRANSLATORS: Announced when read aloud is asked for on a system Paperback has no speech engine for yet
 msgid "Read aloud isn't available on this system yet."
+msgstr ""
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+msgid "Document reloaded."
 msgstr ""
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
@@ -2638,8 +2703,24 @@ msgstr ""
 msgid "Export document to Markdown"
 msgstr ""
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+msgid "Export selection"
+msgstr ""
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+msgid "Select some text to export first."
+msgstr ""
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
+msgstr ""
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr ""
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+msgid "Failed to export selection."
 msgstr ""
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
@@ -3069,6 +3150,14 @@ msgstr ""
 msgid "Show document information"
 msgstr ""
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+msgid "&Export Selection..."
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+msgid "Export the selected text"
+msgstr ""
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 msgid "Sleep &Timer..."
 msgstr ""
@@ -3147,6 +3236,14 @@ msgstr ""
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 msgid "Find the columns of each page and keep every line separate"
+msgstr ""
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+msgid "Every &Line Apart, in the Document's Order"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+msgid "Read this document in its own order, keeping every line separate"
 msgstr ""
 
 #. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
@@ -3417,6 +3514,10 @@ msgstr ""
 msgid "Read the text in the picture"
 msgstr ""
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+msgid "&Export selection..."
+msgstr ""
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr ""
@@ -3613,6 +3714,59 @@ msgstr ""
 
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
+msgstr ""
+
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+msgid "Word selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+msgid "Sentence selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+msgid "Line selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+msgid "Paragraph selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+msgid "Page selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+msgid "Document selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+msgid "No text selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+msgid "Entire document already selected."
+msgstr ""
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+msgid "Nothing to select."
+msgstr ""
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+msgid "No selection to reduce."
+msgstr ""
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+msgid "Selection cleared."
+msgstr ""
+
+msgid "Original selection restored."
 msgstr ""
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
@@ -3917,6 +4071,18 @@ msgid "Jump to Selection Start"
 msgstr ""
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Expand Selection"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Reduce Selection"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Read Selection"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
 msgstr ""
 
@@ -3966,6 +4132,10 @@ msgstr ""
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Full Screen"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Export Selection..."
 msgstr ""
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
@@ -5169,12 +5339,6 @@ msgstr ""
 msgid "New Rule"
 msgstr ""
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt
-#: swift
-msgid "Save"
-msgstr ""
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 msgid "Apply To"
@@ -5396,11 +5560,6 @@ msgstr ""
 #. TRANSLATORS: Button to return from the custom-minutes entry view to the main sleep timer view
 #: kt
 msgid "Back"
-msgstr ""
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-msgid "Start"
 msgstr ""
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
@@ -6385,4 +6544,28 @@ msgstr ""
 #: kt
 #: swift
 msgid "Hide images and figures"
+msgstr ""
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt
+#: swift
+msgid "Show math as"
+msgstr ""
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt
+#: swift
+msgid "Show Formula"
+msgstr ""
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt
+#: swift
+msgid "Show Formula: {}"
+msgstr ""
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt
+#: swift
+msgid "Every Line Apart, in the Document's Order"
 msgstr ""

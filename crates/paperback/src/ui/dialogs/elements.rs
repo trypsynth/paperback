@@ -138,6 +138,8 @@ fn build_elements_dialog_ui_dv(dialog: Dialog, flat_labels: Rc<RefCell<Vec<Strin
 	choice_sizer.add(&view_choice, 1, SizerFlag::Expand, 0);
 	content_sizer.add_sizer(&choice_sizer, 0, SizerFlag::Expand | SizerFlag::All, padding);
 	let headings_tree = DataViewTreeCtrl::builder(&dialog).with_size(dialog.from_dip(Size::new(400, 500))).build();
+	#[cfg(target_os = "macos")]
+	super::make_read_only(headings_tree);
 	content_sizer.add(
 		&headings_tree,
 		1,
@@ -586,8 +588,8 @@ fn bind_elements_ok_action(
 }
 
 fn build_elements_buttons(dialog: Dialog) -> (Button, Button) {
-	// TRANSLATORS: Label for the confirmation button
-	super::build_ok_cancel_buttons(&dialog, &t("OK"))
+	// TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+	super::build_ok_cancel_buttons(&dialog, &t("Go"))
 }
 
 fn finalize_elements_layout(dialog: Dialog, content_sizer: BoxSizer, ok_button: Button, cancel_button: Button) {

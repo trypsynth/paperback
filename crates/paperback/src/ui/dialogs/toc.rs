@@ -25,7 +25,12 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 	let dialog = Dialog::builder(parent, &dialog_title).build();
 	let _destroy = super::DestroyOnDrop(dialog);
 	let selected_offset = Rc::new(Cell::new(-1i32));
+	#[cfg(target_os = "macos")]
+	// Without a second element in the window, VoiceOver opens inside a cell rather than on the table, and then loses track of the arrow keys. Created before the tree, which takes its name from it.
+	let label = StaticText::builder(&dialog).with_label(&dialog_title).build();
 	let tree = DataViewTreeCtrl::builder(&dialog).with_size(dialog.from_dip(Size::new(400, 500))).build();
+	#[cfg(target_os = "macos")]
+	super::make_read_only(tree);
 	let mut item_offsets: HashMap<usize, i32> = HashMap::new();
 	populate_toc_tree_dv(tree, &DataViewItem::default(), toc_items, &mut item_offsets);
 	if current_offset != -1 {
@@ -34,8 +39,7 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 	let item_offsets = Rc::new(item_offsets);
 	bind_toc_selection_dv(tree, Rc::clone(&item_offsets), Rc::clone(&selected_offset));
 	bind_toc_activation_dv(dialog, tree, Rc::clone(&item_offsets), Rc::clone(&selected_offset));
-	let (ok_button, cancel_button) = build_toc_buttons(dialog);
-	// The preselected entry is set before the selection listener is attached, so OK reads the live selection rather than a cached offset.
+	// The preselected entry is set before the selection listener is attached, so Go or Return reads the live selection rather than a cached offset.
 	let resolve_selected: Rc<dyn Fn() -> Option<i32>> = {
 		let tree_for_ok = tree;
 		let offsets_for_ok = Rc::clone(&item_offsets);
@@ -45,10 +49,25 @@ fn show_toc_dialog_dv(parent: &Frame, toc_items: &[TocItem], current_offset: i32
 			offsets_for_ok.get(&(id_ptr as usize)).copied()
 		})
 	};
-	bind_toc_ok(dialog, ok_button, Rc::clone(&selected_offset), resolve_selected);
+	// On macOS, Return goes to the selected entry and Escape or the close button cancels, so the dialog has no buttons.
 	#[cfg(target_os = "macos")]
-	super::bind_enter_button(dialog, ok_button);
-	bind_toc_layout_dv(dialog, tree, ok_button, cancel_button);
+	{
+		let selected_for_enter = Rc::clone(&selected_offset);
+		super::bind_enter(dialog, move || {
+			let Some(offset) = resolve_selected() else { return false };
+			selected_for_enter.set(offset);
+			dialog.end_modal(ID_OK);
+			true
+		});
+		super::bind_escape_closes(dialog);
+		bind_toc_layout_dv(dialog, tree, Some(label), None);
+	}
+	#[cfg(not(target_os = "macos"))]
+	{
+		let (ok_button, cancel_button) = build_toc_buttons(dialog);
+		bind_toc_ok(dialog, ok_button, Rc::clone(&selected_offset), resolve_selected);
+		bind_toc_layout_dv(dialog, tree, None, Some((ok_button, cancel_button)));
+	}
 	tree.set_focus();
 	if dialog.show_modal() == ID_OK {
 		let offset = selected_offset.get();
@@ -120,24 +139,25 @@ fn bind_toc_activation_dv(
 }
 
 #[cfg(not(target_os = "windows"))]
-fn bind_toc_layout_dv(dialog: Dialog, tree: DataViewTreeCtrl, ok_button: Button, cancel_button: Button) {
+fn bind_toc_layout_dv(
+	dialog: Dialog,
+	tree: DataViewTreeCtrl,
+	label: Option<StaticText>,
+	buttons: Option<(Button, Button)>,
+) {
 	let padding = super::dialog_padding(&dialog);
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
+	if let Some(label) = label {
+		content_sizer.add(&label, 0, SizerFlag::Left | SizerFlag::Right | SizerFlag::Top, padding);
+	}
 	content_sizer.add(&tree, 1, SizerFlag::Expand | SizerFlag::All, padding);
-	let button_sizer = BoxSizer::builder(Orientation::Horizontal).build();
-	button_sizer.add_stretch_spacer(1);
-	// macOS HIG puts the default action rightmost; Linux keeps OK first.
-	#[cfg(target_os = "macos")]
-	{
-		button_sizer.add(&cancel_button, 0, SizerFlag::Right, padding);
-		button_sizer.add(&ok_button, 0, SizerFlag::Right, padding);
-	}
-	#[cfg(not(target_os = "macos"))]
-	{
+	if let Some((ok_button, cancel_button)) = buttons {
+		let button_sizer = BoxSizer::builder(Orientation::Horizontal).build();
+		button_sizer.add_stretch_spacer(1);
 		button_sizer.add(&ok_button, 0, SizerFlag::Right, padding);
 		button_sizer.add(&cancel_button, 0, SizerFlag::Right, padding);
+		content_sizer.add_sizer(&button_sizer, 0, SizerFlag::Expand | SizerFlag::Bottom | SizerFlag::Right, padding);
 	}
-	content_sizer.add_sizer(&button_sizer, 0, SizerFlag::Expand | SizerFlag::Bottom | SizerFlag::Right, padding);
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();
 }
@@ -323,15 +343,17 @@ fn find_and_select_item(tree: TreeCtrl, parent: &TreeItemId, offset: i32) -> boo
 	false
 }
 
+#[cfg(not(target_os = "macos"))]
 fn build_toc_buttons(dialog: Dialog) -> (Button, Button) {
 	// Not `ID_OK`, so the custom handler can keep the dialog open until something is selected.
-	// TRANSLATORS: Label for the confirmation button
-	let ok_button = Button::builder(&dialog).with_label(&t("OK")).build();
+	// TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+	let ok_button = Button::builder(&dialog).with_label(&t("Go")).build();
 	// TRANSLATORS: Label for the cancellation button
 	let cancel_button = Button::builder(&dialog).with_id(ID_CANCEL).with_label(&t("Cancel")).build();
 	(ok_button, cancel_button)
 }
 
+#[cfg(not(target_os = "macos"))]
 fn bind_toc_ok(
 	dialog: Dialog,
 	ok_button: Button,

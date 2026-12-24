@@ -4,6 +4,7 @@ import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -30,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
@@ -41,6 +44,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import dev.paperback.android.t
+import dev.paperback.android.ui.dialogs.FormulaDialog
 import dev.paperback.android.ui.state.DocumentTabState
 import dev.paperback.android.ui.state.lineIndexFor
 import kotlinx.coroutines.CancellationException
@@ -84,6 +88,9 @@ fun DocumentTextView(
 			onLineIndexChange(targetIndex)
 		}
 	}
+	var formulaPage by remember { mutableStateOf<String?>(null) }
+	formulaPage?.let { page -> FormulaDialog(page) { formulaPage = null } }
+	val showFormula: (Long) -> Unit = { position -> formulaPage = docState.session.formulaPage(position, true) }
 	val maxWidthPx = LocalWindowInfo.current.containerSize.width
 	// Built off the main thread, since it walks every marker in the book; text shows straight away and pictures join it once this is ready.
 	val pictures by produceState<ReadingPictures?>(null, docState.session) {
@@ -258,7 +265,35 @@ fun DocumentTextView(
 				} else {
 					emptyList()
 				}
-				val allActions = searchActions + lineActions(pos)
+				val formulas = markers.filter { it.mtype == MarkerType.FORMULA && it.reference.isNotEmpty() }.map { marker ->
+					val start = lineText.utf16Index((marker.position - pos).toInt())
+					val end = lineText.utf16Index((marker.position - pos + marker.length).toInt())
+					marker.position to (start until end)
+				}
+				val formulaActions = formulas.map { (position, span) ->
+					val name = if (formulas.size == 1) {
+						// TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+						t("Show Formula")
+					} else {
+						// TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+						t("Show Formula: {}", lineText.substring(span.first, span.last + 1))
+					}
+					CustomAccessibilityAction(name) {
+						showFormula(position)
+						true
+					}
+				}
+				var textLayout by remember { mutableStateOf<TextLayoutResult?>(null) }
+				// A line with links leaves taps to them, and its formulas to the TalkBack action.
+				if (formulas.isNotEmpty() && markers.none { it.mtype == MarkerType.LINK }) {
+					textModifier = textModifier.pointerInput(formulas) {
+						detectTapGestures { offset ->
+							val at = textLayout?.getOffsetForPosition(offset) ?: return@detectTapGestures
+							formulas.firstOrNull { at in it.second }?.let { showFormula(it.first) }
+						}
+					}
+				}
+				val allActions = formulaActions + searchActions + lineActions(pos)
 				if (allActions.isNotEmpty()) {
 					textModifier = textModifier.semantics { customActions = allActions }
 				}
@@ -278,7 +313,8 @@ fun DocumentTextView(
 				Text(
 					text = annotatedString,
 					style = textStyle,
-					modifier = textModifier
+					modifier = textModifier,
+					onTextLayout = { textLayout = it }
 				)
 				if (isTemporaryFocusTarget) {
 					LaunchedEffect(Unit) {

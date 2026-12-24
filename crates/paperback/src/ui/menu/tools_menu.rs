@@ -13,6 +13,10 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 	let doc_info_label = format_menu_label(&t("Document &Info..."), ActionId::DocumentInfo, config);
 	// TRANSLATORS: Status-bar help text for the Document Info menu item.
 	let doc_info_help = t("Show document information");
+	// TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+	let export_selection_label = format_menu_label(&t("&Export Selection..."), ActionId::ExportSelection, config);
+	// TRANSLATORS: Status-bar help text for the Export Selection menu item.
+	let export_selection_help = t("Export the selected text");
 	// TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 	let sleep_label = format_menu_label(&t("Sleep &Timer..."), ActionId::SleepTimer, config);
 	// TRANSLATORS: Menu item in the Tools menu to open the dialog for customizing keyboard shortcuts.
@@ -24,6 +28,7 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 	let mut entries = vec![
 		item_with_help(menu_ids::WORD_COUNT, word_count_label, word_count_help),
 		item_with_help(menu_ids::DOCUMENT_INFO, doc_info_label, doc_info_help),
+		item_with_help(menu_ids::EXPORT_SELECTION, export_selection_label, export_selection_help),
 		MenuEntry::Separator,
 	];
 	// TRANSLATORS: Tools menu item that opens the Batch OCR dialog for image-only PDF pages

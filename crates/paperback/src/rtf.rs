@@ -4,7 +4,7 @@ use std::{borrow::Cow, fmt::Write as _};
 
 use paperback_core::{document::DocPos, session::ParagraphFormat};
 
-use crate::text_format::{FormatSegment, heading_point_size};
+use crate::text_format::{FormatSegment, heading_point_size, heading_space};
 
 /// `RichEdit` silently drops U+FFF9..=U+FFFF (found by sweeping the whole BMP through `EM_STREAMIN`), shifting every offset after them; a space is what `wxTextCtrl::SetValue` substitutes.
 /// U+FFFD from malformed input is the common one: it used to fail the round-trip check on every load and fall back to per-span `SetStyle`, taking seconds.
@@ -94,6 +94,12 @@ const STYLESHEET: &str = "{\\stylesheet{\\s0 Normal;}{\\s1 heading 1;}{\\s2 head
 /// Encoded as `RichEdit`'s own writer does a list item with no drawn bullet, since Paperback's bullets are already in the text.
 const LIST_ITEM_WITHOUT_MARKER: &str = "{\\*\\pn\\pnlvlcont\\pnindent0{\\pntxtb\\'B7}}";
 
+/// Written into the fill rather than set on the text afterwards: every change after it makes `RichEdit` update each range a screen reader holds, which with NVDA running made each window reload slower than the last (#1529).
+#[expect(clippy::cast_possible_truncation, reason = "a heading's space in twips is small")]
+fn space_before_twips(point_size: i32, level: u8) -> i32 {
+	(f64::from(point_size.max(1)) * heading_space(level) * 20.0).round() as i32
+}
+
 /// Both slices are walked with one forward cursor, so they must be sorted and non-overlapping or entries shadow each other instead of combining.
 #[must_use]
 pub fn build_rtf(content: &str, segments: &[FormatSegment], paragraphs: &[ParagraphFormat], font: &RtfBase) -> String {
@@ -135,7 +141,7 @@ pub fn build_rtf(content: &str, segments: &[FormatSegment], paragraphs: &[Paragr
 				out.push_str("\\pard");
 				out.push_str(&look);
 				if let Some(level) = heading_level {
-					let _ = write!(out, "\\s{level}");
+					let _ = write!(out, "\\s{level}\\sb{}", space_before_twips(font.point_size, level));
 				}
 				if list_item {
 					out.push_str(LIST_ITEM_WITHOUT_MARKER);
@@ -398,7 +404,7 @@ mod tests {
 	#[test]
 	fn heading_paragraph_gets_its_style_and_the_next_paragraph_resets() {
 		let rtf = build_rtf("Intro\nTitle\nBody", &[], &[paragraph(6, 12, Some(2), false)], &font());
-		assert!(rtf.contains("Intro\\par\n\\pard\\s2 Title\\par\n\\pard Body"));
+		assert!(rtf.contains("Intro\\par\n\\pard\\s2\\sb250 Title\\par\n\\pard Body"));
 	}
 
 	#[test]
@@ -441,7 +447,7 @@ mod tests {
 			&[paragraph(0, 11, Some(1), false)],
 			&font(),
 		);
-		assert!(rtf.contains("\\pard\\s1 \\b Bold\\b0  title\\par\n\\pard Body"));
+		assert!(rtf.contains("\\pard\\s1\\sb300 \\b Bold\\b0  title\\par\n\\pard Body"));
 	}
 
 	/// Paragraph formatting must never add or drop text: every offset into the control depends on it.

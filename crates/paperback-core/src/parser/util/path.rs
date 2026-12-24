@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Component, Path, PathBuf, Prefix};
 
 /// Inputs are native local paths, so on unix a backslash is an ordinary filename character.
 #[must_use]
@@ -31,6 +31,24 @@ pub fn resolve_relative_path(base_dir: &str, path: &str) -> String {
 	parts.join("/")
 }
 
+/// Where `reference`, as a document writes it, leads from the folder `base`, or `None` for a network share or device that `base` isn't on. Windows offers the user's sign-in to any server a path names, so a document mustn't choose one.
+#[must_use]
+pub fn join_local(base: &Path, reference: impl AsRef<Path>) -> Option<PathBuf> {
+	let joined = base.join(reference);
+	let is_local = match prefix(&joined) {
+		None | Some(Prefix::Disk(_) | Prefix::VerbatimDisk(_)) => true,
+		other => other == prefix(base),
+	};
+	is_local.then_some(joined)
+}
+
+fn prefix(path: &Path) -> Option<Prefix<'_>> {
+	match path.components().next()? {
+		Component::Prefix(prefix) => Some(prefix.kind()),
+		_ => None,
+	}
+}
+
 #[cfg(test)]
 mod tests {
 	use rstest::rstest;
@@ -58,6 +76,28 @@ mod tests {
 	#[case("C:\\path\\with\\trailing\\slash\\", "Untitled")]
 	fn extracts_title_from_windows_path(#[case] input: &str, #[case] expected: &str) {
 		assert_eq!(extract_title_from_path(input), expected);
+	}
+
+	#[cfg(windows)]
+	#[rstest]
+	#[case(r"C:\books", "img/a.png", Some(r"C:\books\img/a.png"))]
+	#[case(r"C:\books", "../a.png", Some(r"C:\books\../a.png"))]
+	#[case(r"C:\books", r"D:\a.png", Some(r"D:\a.png"))]
+	#[case(r"C:\books", "//host/share/a.png", None)]
+	#[case(r"C:\books", r"\\host\share\a.png", None)]
+	#[case(r"C:\books", r"\/host\share/a.png", None)]
+	#[case(r"C:\books", r"\\?\UNC\host\share\a.png", None)]
+	#[case(r"C:\books", r"\\?\GLOBALROOT\Device\Mup\host\share\a.png", None)]
+	#[case(r"C:\books", r"\\.\pipe\a", None)]
+	#[case(r"\\nas\books\one", "img/a.png", Some(r"\\nas\books\one\img/a.png"))]
+	#[case(r"\\nas\books\one", "//nas/books/one/a.png", Some("//nas/books/one/a.png"))]
+	#[case(r"\\nas\books\one", r"\\host\share\a.png", None)]
+	fn a_reference_only_reaches_the_share_its_document_is_on(
+		#[case] base: &str,
+		#[case] reference: &str,
+		#[case] expected: Option<&str>,
+	) {
+		assert_eq!(join_local(Path::new(base), reference).as_deref(), expected.map(Path::new));
 	}
 
 	#[cfg(not(windows))]

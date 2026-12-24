@@ -1902,7 +1902,7 @@ msgid "Check for &updates on startup"
 msgstr "Proveri ažu&riranja pri pokretanju"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Nakon što &odbijem ažuriranje, pitaj ponovo:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -1913,16 +1913,16 @@ msgstr "&Jezik:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Prilagodi ta&sterske prečice..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #| msgid "Set Up Paperback"
 msgid "Next time Paperback starts"
 msgstr "Naredni put kada se Paperback pokrene"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr "Nakon jednog dana"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #| msgid "%d hour"
 #| msgid_plural "%d hours"
 msgid "After %d hour"

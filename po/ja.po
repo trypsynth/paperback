@@ -1844,7 +1844,7 @@ msgid "Check for &updates on startup"
 msgstr "起動時に更新を確認(&U)"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "更新の通知で「いいえ」を選んだ後の再確認(&N):"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -1855,15 +1855,15 @@ msgstr "言語(&L):"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "キーボードショートカットのカスタマイズ(&K)..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
 msgstr "次回の起動時"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr "1日後"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "%d時間後"

@@ -480,12 +480,12 @@ dependencies = [
 
 [[package]]
 name = "braille-kit"
-version = "0.1.2"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3d320438693e1f2aa4b13030d2c867a6ee5ce67ea8fac8f62ea7cd4e27b511c5"
+checksum = "0d418cdcde6ddd7a20354fb6cff5726dfa72239754f49aa1c1976db4f97a92e9"
 dependencies = [
  "encoding_rs",
- "flate2",
+ "louis-rs",
  "momors-braille-format",
  "roxmltree",
  "thiserror 2.0.21",
@@ -1181,15 +1181,6 @@ dependencies = [
 
 [[package]]
 name = "dirs"
-version = "6.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3e8aa94d75141228480295a7d0e7feb620b1a5ad9f12bc40be62411e38cce4e"
-dependencies = [
- "dirs-sys",
-]
-
-[[package]]
-name = "dirs"
 version = "7.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8d57d423b3c82e89b9a24ca3091fee61f456a26edbd28d26c65906f4bc1dcd8f"
@@ -1875,14 +1866,14 @@ version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2bf4118cd58fd23a3f2b529027ddf92759d500df2bffbdd5ab610d1f14d0a75a"
 dependencies = [
- "dirs 7.0.0",
+ "dirs",
 ]
 
 [[package]]
 name = "html-escape"
-version = "0.2.15"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c9356095b4b41197bba32173600e1582792cda618f65d12f68e2e77d273413c5"
+checksum = "d45ed4d99334da2a2f221504e8ffc8ad09baf2a452b154465a976bfde697b004"
 
 [[package]]
 name = "html5ever"
@@ -2402,6 +2393,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "lazy-regex"
+version = "3.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f0a2cce8a22920a29fdcc8c9170aa5d29edd9fbcf8bea856e24c2cb1c2419f67"
+dependencies = [
+ "lazy-regex-proc_macros",
+ "once_cell",
+ "regex",
+]
+
+[[package]]
+name = "lazy-regex-proc_macros"
+version = "3.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6f1e4b1f1d8c71edb4ff2b2150ec4606445fd2ddf67ddc097655daf59286baa6"
+dependencies = [
+ "proc-macro2 1.0.107",
+ "quote 1.0.47",
+ "regex",
+ "syn 3.0.10",
+]
+
+[[package]]
 name = "lazy_static"
 version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2586,16 +2600,26 @@ dependencies = [
 
 [[package]]
 name = "louis-rs"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a46ab00bcf18a832f97ac0d4232844a5e70911e7bcee20ef1bec87bfd6273b71"
+checksum = "d924533b2554f078bc418890595ff302568932257522fbb7cbfa2104fed73577"
 dependencies = [
  "enumset",
  "log",
+ "louis-tables",
  "rustc-hash",
  "search_path",
  "smallvec",
  "thiserror 2.0.21",
+]
+
+[[package]]
+name = "louis-tables"
+version = "0.4.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "60b4c83f755dac1552a3021b55a1a10d29c192816c76934370f98042e3d585d9"
+dependencies = [
+ "miniz_oxide 0.9.1",
 ]
 
 [[package]]
@@ -2707,21 +2731,21 @@ dependencies = [
 
 [[package]]
 name = "mathcat"
-version = "0.7.8"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd34f341d56a2fea252eee523fffdbdcd11d59cd7c2270b0682ae4154e5f6fa9"
+version = "0.7.9-rc.1"
+source = "git+https://github.com/daisy/MathCAT?rev=2f298a8c484698db6f290681c0e17c8ab4faa660#2f298a8c484698db6f290681c0e17c8ab4faa660"
 dependencies = [
  "anyhow",
  "bitflags 2.13.2",
  "cfg-if",
  "clap",
- "dirs 6.0.0",
+ "dirs",
  "elements_rs",
  "env_logger",
  "fastrand",
  "html-escape",
+ "lazy-regex",
  "log",
- "phf 0.13.1",
+ "phf 0.14.0",
  "radix_fmt",
  "regex",
  "roman-numerals-rs",
@@ -3355,6 +3379,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "04744f49eae99ab78e0d5c0b603ab218f515ea8cfe5a456d7629ad883a3b6e7d"
 
 [[package]]
+name = "opus"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "33718946cc77d4032911d4efe03a66dbcbfbd2bb16c3da06aaeadcc637c32216"
+dependencies = [
+ "opusic-sys",
+]
+
+[[package]]
+name = "opusic-sys"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "7c7b752cb64088a92cecccb3de3a6f23db8c237faa3ed2191f3ba4479af91532"
+dependencies = [
+ "cmake",
+ "pkg-config",
+]
+
+[[package]]
 name = "packed_struct"
 version = "0.10.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3411,9 +3454,12 @@ dependencies = [
  "native-ocr",
  "objc2",
  "objc2-app-kit",
+ "objc2-audio-toolbox",
  "objc2-avf-audio",
  "objc2-core-audio",
+ "objc2-core-audio-types",
  "objc2-foundation",
+ "opus",
  "pagescan",
  "paperback-core",
  "paperback-formats",
@@ -3427,6 +3473,7 @@ dependencies = [
  "serde_json",
  "ship-shape",
  "shipfitter",
+ "symphonia",
  "tempfile",
  "toml 1.2.3+spec-1.1.0",
  "tracing",
@@ -3443,6 +3490,7 @@ dependencies = [
 name = "paperback-core"
 version = "1.3.0"
 dependencies = [
+ "aho-corasick",
  "anyhow",
  "base64 0.23.1",
  "bitflags 2.13.2",
@@ -3682,7 +3730,6 @@ checksum = "c1562dc717473dbaa4c1f85a36410e03c047b2e7df7f45ee938fbef64ae7fadf"
 dependencies = [
  "phf_macros 0.13.1",
  "phf_shared 0.13.1",
- "serde",
 ]
 
 [[package]]

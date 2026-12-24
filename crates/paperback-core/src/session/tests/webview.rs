@@ -267,6 +267,45 @@ fn webview_target_path_extracts_sibling_image_resources() {
 	assert!(image_path.exists(), "expected image extracted at {}", image_path.display());
 }
 
+/// A backslash separates folders only on Windows, where a section named `..\..\x` was written above the temp folder.
+#[test]
+fn webview_target_path_keeps_a_section_inside_the_temp_folder() {
+	let dir = TempDir::new("webview_escape");
+	let epub_path = dir.join("escape.epub");
+	let mut writer = ZipWriter::new(File::create(&epub_path).unwrap());
+	let opts = FileOptions::<()>::default();
+	writer.start_file("META-INF/container.xml", opts).unwrap();
+	writer
+		.write_all(
+			br#"<?xml version="1.0"?>
+<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" version="1.0">
+	<rootfiles><rootfile full-path="content.opf" media-type="application/oebps-package+xml"/></rootfiles>
+</container>"#,
+		)
+		.unwrap();
+	writer.start_file("content.opf", opts).unwrap();
+	writer
+		.write_all(
+			br#"<?xml version="1.0"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0">
+	<manifest><item id="chapter1" href="..\..\escaped.xhtml" media-type="application/xhtml+xml"/></manifest>
+	<spine><itemref idref="chapter1"/></spine>
+</package>"#,
+		)
+		.unwrap();
+	writer.start_file(r"..\..\escaped.xhtml", opts).unwrap();
+	writer
+		.write_all(br#"<html xmlns="http://www.w3.org/1999/xhtml"><body><p>Chapter text.</p></body></html>"#)
+		.unwrap();
+	writer.finish().unwrap();
+	let session =
+		DocumentSession::new(&epub_path.to_string_lossy(), "", "", ParseSettings::default()).expect("parse test epub");
+	let temp_dir = dir.join("temp");
+	let target = session.webview_target_path(0.into(), &temp_dir.to_string_lossy()).expect("webview target");
+	assert!(!dir.join("escaped.xhtml").exists(), "the section was written outside the temp folder");
+	assert!(fs::read_to_string(&target.path).unwrap().contains("Chapter text."), "the section still shows");
+}
+
 fn build_epub_with_linked_sections(dir: &Path) -> PathBuf {
 	let epub_path = dir.join("linked.epub");
 	let file = fs::File::create(&epub_path).unwrap();

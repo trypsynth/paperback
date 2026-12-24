@@ -162,6 +162,21 @@ fn links_sit_where_their_text_is_in_the_unit() {
 }
 
 #[test]
+fn formulas_sit_where_their_text_is_in_the_unit_and_open_as_a_page() {
+	let layout = html(
+		"<p>Intro.</p><p>So <math><msup><mi>x</mi><mn>2</mn></msup></math> and <math><mi>y</mi></math>.</p><table><tr><td>A <math><mi>z</mi></math></td><td>B</td></tr><tr><td>C</td><td>D</td></tr></table>",
+	);
+	let units = all_units(&layout);
+	assert!(units[0].formulas.is_empty());
+	assert_eq!(units[1].text, "So x^2 and y.");
+	let spans: Vec<(i64, i64)> = units[1].formulas.iter().map(|formula| (formula.start, formula.length)).collect();
+	assert_eq!(spans, vec![(3, 3), (11, 1)]);
+	let page = layout.session.formula_page(units[1].formulas[0].position, false).expect("the first formula's page");
+	assert!(page.contains("<msup>"), "{page}");
+	assert!(units.iter().filter(|unit| unit.kind == ReadingUnitKind::TableRow).all(|unit| unit.formulas.is_empty()));
+}
+
+#[test]
 fn link_stops_walk_every_link_in_order_and_back() {
 	let layout = html(
 		"<p><a href=\"#a\">one</a> and <a href=\"#b\">two</a></p><p>none</p><p id=\"a\"><a href=\"#b\">three</a></p><p id=\"b\">end</p>",

@@ -195,6 +195,18 @@ impl<'de> Deserialize<'de> for DocPos {
 	}
 }
 
+impl Serialize for DocLen {
+	fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+		self.as_pos().serialize(serializer)
+	}
+}
+
+impl<'de> Deserialize<'de> for DocLen {
+	fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+		DocPos::deserialize(deserializer).map(DocPos::from_start)
+	}
+}
+
 // `i64` so the apps' bindings don't change; a negative value lifts to the start, since iOS's Go to page can pass back the -1 of a missing page.
 #[cfg(feature = "uniffi")]
 uniffi::custom_type!(DocPos, i64, { lower: |pos| i64::try_from(pos).unwrap_or(i64::MAX), try_lift: |raw| Ok(DocPos(saturating_usize(raw))) });

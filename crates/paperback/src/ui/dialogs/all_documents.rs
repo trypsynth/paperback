@@ -563,6 +563,8 @@ fn bind_all_documents_layout(dialog: Dialog, layout: AllDocumentsLayout) {
 	ok_sizer.add_stretch_spacer(1);
 	ok_sizer.add(&ok_button, 0, SizerFlag::All, padding);
 	content_sizer.add_sizer(&ok_sizer, 0, SizerFlag::Expand, 0);
+	#[cfg(target_os = "macos")]
+	super::hide_close_button(dialog, ok_button);
 	content_sizer.add(
 		&status_bar,
 		0,

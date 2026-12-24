@@ -11,7 +11,7 @@ use super::{DocumentManager, dialogs, menu, update_title_from_manager};
 use super::{HotkeyHandle, re_register_hotkey};
 use crate::{
 	translation_manager::TranslationManager,
-	ui::{navigation::announce_for_command, readability},
+	ui::{availability, navigation::announce_for_command, readability, text_render},
 };
 
 pub(super) fn handle_word_count(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
@@ -63,8 +63,7 @@ pub(super) fn handle_batch_ocr(
 	let (max_page, running) = {
 		let dm_ref = dm.lock().unwrap();
 		let Some(tab) = dm_ref.active_tab() else {
-			// TRANSLATORS: Announced when Batch OCR is chosen with no document open
-			announce_for_command(live_region_label, from_keyboard, t("No document open."));
+			announce_for_command(live_region_label, from_keyboard, availability::no_document());
 			return;
 		};
 		(i32::try_from(tab.session.page_count()).unwrap_or(i32::MAX), dm_ref.batch_ocr_running())
@@ -156,8 +155,11 @@ fn apply_settings(
 	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
 	// headings, bold, and links lose their formatting.
 	// A new background is set by refilling too: a picture's hidden placeholder is drawn in the background's colour, and whether a line drawing is drawn light depends on it.
-	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed;
+	// Link marks are put on as the text is filled in, so turning them on or off refills it too.
+	let link_marks_changed = old.documents.mark_links != options.documents.mark_links;
+	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed || link_marks_changed;
 	readability::set_line_length(look.line_length, look.word_wrap);
+	text_render::set_link_marking(options.documents.mark_links);
 	if needs_rebuild {
 		let dm_for_wrap = Rc::clone(dm);
 		let mut dm_ref = dm.lock().unwrap();
@@ -181,11 +183,8 @@ fn apply_settings(
 			dm_ref.apply_paragraph_spacing(look.paragraph_spacing);
 		}
 	}
-	// A re-read shows the documents with the new display settings too, so only a change to those alone takes the quicker path.
 	if old.documents.reads_differently(&options.documents) {
 		dm.lock().unwrap().apply_parse_settings();
-	} else if old.documents != options.documents {
-		dm.lock().unwrap().apply_display_settings();
 	}
 	let language_changed = current_language != options.general.language;
 	if language_changed || old.reading.compact_go_menu != options.reading.compact_go_menu {
@@ -194,6 +193,10 @@ fn apply_settings(
 		}
 		let dm_ref = dm.lock().unwrap();
 		update_title_from_manager(frame, &dm_ref);
+	}
+	// After the language, which formulas in words follow. Those being read again are included, as reading can fail or turn out not to be needed.
+	if language_changed || old.documents != options.documents {
+		dm.lock().unwrap().apply_display_settings();
 	}
 	let mut engine_changed = false;
 	if let (Some(was), Some(now)) = (&old.audio.speech, &options.audio.speech)

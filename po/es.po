@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-02-28 00:00-0700\n"
 "Last-Translator: Quin Gillespie <trypsynth@gmail.com>\n"
 "Language-Team: Español <es@example.com>\n"
@@ -682,11 +682,6 @@ msgstr "Abrir documento"
 msgid "Open from URL"
 msgstr "Abrir desde URL"
 
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-#, fuzzy
-msgid "Document reloaded."
-msgstr "Documento recargado."
-
 #. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 #. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
 msgid "No recent documents."
@@ -1138,6 +1133,36 @@ msgstr "&Ir al inicio de la selección"
 msgid "Go back to the beginning of the selection"
 msgstr "Volver al inicio de la selección"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "&Expandir selección"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "Expandir la selección a la siguiente unidad mayor"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "&Reducir selección"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Reducir la selección a la unidad menor anterior"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "Lee&r selección"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "Leer el texto seleccionado actualmente"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 #, fuzzy
 msgid "&Play/Pause Audio"
@@ -1301,6 +1326,7 @@ msgid "Missing"
 msgstr "Faltante"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Abrir"
@@ -1553,16 +1579,13 @@ msgstr "Listas"
 msgid "Untitled"
 msgstr "Sin título"
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
-msgstr "Aceptar"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+#, fuzzy
+msgid "Go"
+msgstr "Ir"
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
 #. TRANSLATORS: Title of the file save dialog when exporting a document's notes and bookmarks
@@ -1604,12 +1627,6 @@ msgstr "&Numerar las entradas"
 #, fuzzy
 msgid "Export"
 msgstr "Exportar"
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-#, fuzzy
-msgid "Go"
-msgstr "Ir"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1694,6 +1711,11 @@ msgstr "Elige cómo configurar Paperback:"
 #, fuzzy
 msgid "Set Up"
 msgstr "Configurar"
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+#, fuzzy
+msgid "Save"
+msgstr "Guardar"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1784,6 +1806,16 @@ msgstr "Traza"
 msgid "&Word wrap"
 msgstr "&Ajuste de texto"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "&Limitar longitud de línea"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Caracteres por línea:"
+
 #. TRANSLATORS: Label/header for the Font options section
 #, fuzzy
 msgid "Font"
@@ -1813,6 +1845,11 @@ msgstr "Elegir color de &fondo..."
 #, fuzzy
 msgid "Reset to &Default Background"
 msgstr "Restablecer fondo &predeterminado"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "&Usar color de papel"
 
 #, fuzzy
 msgid "&Line spacing:"
@@ -1984,6 +2021,26 @@ msgstr "Por columnas, ignorando el orden del documento"
 msgid "By columns, keeping every line apart"
 msgstr "Por columnas, manteniendo cada línea separada"
 
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+#, fuzzy
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+#, fuzzy
+msgid "Plain words"
+msgstr "Palabras simples"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+#, fuzzy
+msgid "Nemeth braille"
+msgstr "Braille Nemeth"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+#, fuzzy
+msgid "Unified English Braille"
+msgstr "Braille inglés unificado"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
@@ -2018,6 +2075,26 @@ msgstr "&Código braille de libros BRF y PEF:"
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Mantener libros braille en braille, para leer en una pantalla braille"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+#, fuzzy
+msgid "Show ma&th as:"
+msgstr "Mostrar &matemáticas como:"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Ocultar &imágenes y figuras"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+#, fuzzy
+msgid "Mark li&nks in the text"
+msgstr "Marcar e&nlaces en el texto"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Fondo: papel"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 #, fuzzy
@@ -2096,7 +2173,7 @@ msgstr "Buscar &actualizaciones al iniciar"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
 #, fuzzy
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Después de decir &no a una actualización, volver a preguntar:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -2108,17 +2185,17 @@ msgstr "&Idioma:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Personalizar atajos de &teclado..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "Next time Paperback starts"
 msgstr "La próxima vez que se inicie Paperback"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "After 1 day"
 msgstr "Después de 1 día"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
@@ -2142,6 +2219,11 @@ msgstr "Ir al &inicio de la línea"
 #, fuzzy
 msgid "&Highlight found text"
 msgstr "&Resaltar texto encontrado"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
+msgid "&Expand selection from original cursor position"
+msgstr "&Expandir selección desde la posición original del cursor"
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 #, fuzzy
@@ -2347,6 +2429,12 @@ msgstr "&Editar..."
 #, fuzzy
 msgid "Re&move"
 msgstr "&Eliminar"
+
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr "Aceptar"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 #, fuzzy
@@ -2731,6 +2819,11 @@ msgstr "Temporizador de suspensión"
 msgid "&Minutes:"
 msgstr "&Minutos:"
 
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+#, fuzzy
+msgid "Start"
+msgstr "Iniciar"
+
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
 msgstr "Tabla de contenidos"
@@ -2827,9 +2920,20 @@ msgstr "Importar datos del documento"
 msgid "Password is required."
 msgstr "Se requiere contraseña."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Abriendo documento"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Abriendo {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Contraseña:"
+#, fuzzy
+msgid "Password:"
+msgstr "Contraseña:"
 
 msgid "Document Password"
 msgstr "Contraseña del documento"
@@ -2939,6 +3043,11 @@ msgstr "Esta es una muestra de la configuración actual de voz y velocidad."
 #, fuzzy
 msgid "Read aloud isn't available on this system yet."
 msgstr "La lectura en voz alta aún no está disponible en este sistema."
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+#, fuzzy
+msgid "Document reloaded."
+msgstr "Documento recargado."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -3108,9 +3217,29 @@ msgstr "Archivos Markdown (*.md)|*.md|Todos los archivos (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Exportar documento a Markdown"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Exportar selección"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Selecciona primero el texto que quieres exportar."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
 msgstr "documento"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Archivos de texto plano (*.txt)|*.txt|Archivos HTML (*.html)|*.html|Archivos Markdown (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "No se pudo exportar la selección."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3596,6 +3725,16 @@ msgstr "&Información del documento..."
 msgid "Show document information"
 msgstr "Mostrar información del documento"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "&Exportar selección..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "Exportar el texto seleccionado"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 #, fuzzy
 msgid "Sleep &Timer..."
@@ -3695,6 +3834,36 @@ msgstr "Por columnas, &cada línea por separado"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Buscar las columnas de cada página y mantener cada línea separada"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Igual que otros libros"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Leer este libro con el código braille de Configuración, o con el código inglés en que está"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Leer este libro como braille inglés, edición estadounidense"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Leer este libro como braille inglés unificado"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3703,6 +3872,15 @@ msgstr "&Disposición de página"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Cómo se leen las páginas de este documento"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "&Código braille"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Código braille en que se lee este libro"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -3958,6 +4136,11 @@ msgstr "Leer &texto de la imagen"
 msgid "Read the text in the picture"
 msgstr "Leer el texto de la imagen"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "&Exportar selección..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr "Crear &marcador"
@@ -4191,6 +4374,72 @@ msgstr "No se puede ir; establece primero el inicio de la selección."
 #, fuzzy
 msgid "Jumped to beginning of selection."
 msgstr "Se fue al inicio de la selección."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "%d página seleccionada."
+msgstr[1] "%d páginas seleccionadas."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Palabra seleccionada."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Oración seleccionada."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Línea seleccionada."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Párrafo seleccionado."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Página seleccionada."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Documento seleccionado."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Sin texto seleccionado."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "Todo el documento ya está seleccionado."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Nada que seleccionar."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "No hay selección que reducir."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Selección borrada."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Selección original restaurada."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -4564,6 +4813,21 @@ msgstr "Ir al inicio de la selección"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
+msgid "Expand Selection"
+msgstr "Expandir selección"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Reducir selección"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Leer selección"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
 msgid "Toggle Word Wrap"
 msgstr "Activar/desactivar el ajuste de línea"
 
@@ -4626,6 +4890,11 @@ msgstr "Reducir volumen de audio"
 #, fuzzy
 msgid "Full Screen"
 msgstr "Pantalla completa"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Exportar selección..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -5737,18 +6006,6 @@ msgstr "Datos del documento"
 msgid "More options"
 msgstr "Más opciones"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to TTS Mode"
-msgstr "Cambiar a modo TTS"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to Text Mode"
-msgstr "Cambiar a modo texto"
-
 #: kt swift
 #, fuzzy
 msgid "Recent Documents"
@@ -6086,12 +6343,6 @@ msgstr "Voces"
 msgid "New Rule"
 msgstr "Nueva regla"
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt swift
-#, fuzzy
-msgid "Save"
-msgstr "Guardar"
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 #, fuzzy
@@ -6216,7 +6467,7 @@ msgid "Next {}"
 msgstr "Siguiente {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Press play to start listening."
 msgstr "Presiona reproducir para empezar a escuchar."
@@ -6286,12 +6537,6 @@ msgstr "Término de búsqueda"
 msgid "Search History"
 msgstr "Historial de búsqueda"
 
-#. TRANSLATORS: Label for the password input field
-#: kt
-#, fuzzy
-msgid "Password:"
-msgstr "Contraseña:"
-
 #: kt
 #, fuzzy
 msgid "All Files Access Required"
@@ -6350,12 +6595,6 @@ msgstr "Temporizador personalizado"
 #, fuzzy
 msgid "Back"
 msgstr "Atrás"
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-#, fuzzy
-msgid "Start"
-msgstr "Iniciar"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
@@ -6444,12 +6683,6 @@ msgstr "No se pudo exportar el documento"
 #, fuzzy
 msgid "No document open. Please open a book."
 msgstr "Sin documento abierto. Abre un libro."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-#, fuzzy
-msgid "No Documents"
-msgstr "Sin documentos"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -6766,7 +6999,7 @@ msgstr "Habilita el explorador de archivos opcional de la aplicación, para abri
 msgid "File Manager"
 msgstr "Gestor de archivos"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 #, fuzzy
 msgid "{}% through"
@@ -6867,7 +7100,7 @@ msgid "No matches."
 msgstr "Sin coincidencias."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 #, fuzzy
 msgid "System"
 msgstr "Sistema"
@@ -7360,19 +7593,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Usa Añadir regla para cambiar cómo se lee en voz alta una palabra o un patrón."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Navigate"
 msgstr "Navegar"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 #, fuzzy
 msgid "This Book"
 msgstr "Este libro"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read or listen to any book"
 msgstr "Lee o escucha cualquier libro"
@@ -7384,19 +7617,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "Abre EPUB, PDF, Word y muchos más formatos desde Archivos, iCloud Drive o cualquier aplicación que los comparta."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Open a Book"
 msgstr "Abrir un libro"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Try a Sample Book"
 msgstr "Probar un libro de muestra"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Abre Alicia en el país de las maravillas, con sus ilustraciones."
@@ -7408,34 +7641,85 @@ msgid "Reading mode"
 msgstr "Modo de lectura"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Listen"
 msgstr "Escuchar"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read"
 msgstr "Leer"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Serif"
 msgstr "Con serifa"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Paper Page"
 msgstr "Página de papel"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Book progress"
 msgstr "Progreso del libro"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Abre EPUB, PDF, Word y muchos más formatos desde tu teléfono, Google Drive o cualquier aplicación que los comparta."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Capítulo: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Ocultar imágenes y figuras"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt swift
+#, fuzzy
+msgid "Show math as"
+msgstr "Mostrar matemáticas como"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt swift
+#, fuzzy
+msgid "Show Formula"
+msgstr "mostrar fórmula"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt swift
+#, fuzzy
+msgid "Show Formula: {}"
+msgstr "mostrar fórmula: {}"
+
+#~ msgid "&Password:"
+#~ msgstr "&Contraseña:"
+
+#, fuzzy
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Cambiar a modo TTS"
+
+#, fuzzy
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Cambiar a modo texto"
+
+#, fuzzy
+#~ msgid "No Documents"
+#~ msgstr "Sin documentos"
 
 #, fuzzy
 #~ msgid "No document open"

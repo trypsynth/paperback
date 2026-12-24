@@ -6,7 +6,13 @@ use wxdragon::prelude::{Dialog, SpinCtrl, StaticText, WxWidget};
 #[cfg(target_os = "macos")]
 mod activation;
 #[cfg(target_os = "macos")]
-use activation::bind_enter_button;
+use activation::{bind_enter, bind_enter_button, bind_escape_closes};
+#[cfg(target_os = "macos")]
+use wxdragon::prelude::Button;
+#[cfg(target_os = "macos")]
+mod read_only_tree;
+#[cfg(target_os = "macos")]
+use read_only_tree::make_read_only;
 #[cfg(target_os = "macos")]
 mod spin_label;
 
@@ -17,6 +23,13 @@ impl Drop for DestroyOnDrop {
 	fn drop(&mut self) {
 		self.0.destroy();
 	}
+}
+
+/// macOS dialogs close with Escape and the window's close button, so a lone Close button is clutter there. Hidden, it takes no room in its sizer.
+#[cfg(target_os = "macos")]
+fn hide_close_button(dialog: Dialog, button: Button) {
+	button.show(false);
+	bind_escape_closes(dialog);
 }
 
 /// NVDA counts the focused item's siblings with one cross-process message each on every tree move, so more than this under one parent are split into groups to keep arrow keys from lagging.

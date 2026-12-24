@@ -28,7 +28,7 @@ final class PlayByMarkerUnitTests: XCTestCase {
 		try html.write(to: url, atomically: true, encoding: .utf8)
 		return try DocumentSession.newFfi(
 			filePath: url.path, password: "", forcedExtension: "", renderTablesInline: false, pageLayout: .automatic,
-			display: DisplaySettings(hideImages: false))
+			display: DisplaySettings(hideImages: false, mathForm: .asciiMath, mathLanguage: ""))
 	}
 
 	private func reader(at position: (DocumentSession) -> Int64) throws -> ReadingController {

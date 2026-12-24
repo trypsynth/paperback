@@ -16,7 +16,8 @@ private final class BookmarkSession: DocumentSession, @unchecked Sendable {
 		}
 		return ReadingStepFfi(found: true, position: Int64(index * 10), text: paragraphs[index])
 	}
-	override func readingAhead(position: Int64) -> ReadingAheadFfi {
+	override func spokenText(position: Int64, text: String, voiceLanguage: String) -> String { text }
+	override func readingAhead(position: Int64, voiceLanguage: String) -> ReadingAheadFfi {
 		ReadingAheadFfi(next: "", afterNext: "", previous: "")
 	}
 	override func getTextSegment(position: Int64, segmentType: SegmentTypeFfi, direction: SegmentDirectionFfi)

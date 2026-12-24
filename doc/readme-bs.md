@@ -21,6 +21,7 @@ Paperback radi na Windowsu 10 i novijim, macOS-u 15 i novijim te na većini Linu
 * Uključuje opsežan dijalog za traženje, uključujući funkcije kao što su historija i podrška za regularne izraze.
 * Može se koristiti kao prenosivi program ili instalirati uz automatsko postavljanje pridruživanja datoteka.
 * Otvara više od dvadeset formata, navedenih pod "Trenutno podržane vrste datoteka".
+* Raspoređuje knjigu tako da se ugodno čita vidom: slike su na svom mjestu, oko naslova ima prostora, stranica po želji ima boju papira, a na kartici "Izgled" u "Postavkama" redovi se mogu ograničiti na otprilike onoliko znakova koliko odaberete, pa ih i čitač zaslona čita red po red.
 * Čita bilo koji dokument naglas glasom koji odaberete, brzinom koja vam odgovara.
 * Reprodukuje zvučne knjige, uz podesivu brzinu i oznake koje pamte tačno vrijeme.
 * Čita skenirane PDF stranice pomoću OCR-a ugrađenog u Windows i macOS ili pomoću Tesseracta na Linuxu.
@@ -51,8 +52,9 @@ Ako JAWS ništa ne izgovori kada pritisnete taster koji bi trebao nešto prijavi
 
 Paperback podržava sljedeće formate i ekstenzije:
 
+* Zvučne datoteke (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), podijeljene na poglavlja kada ih FLAC, Ogg ili Opus datoteka ima
 * BARD brajeve knjige National Library Service, koje se čitaju kao jedna knjiga od svih svojih svezaka i prevode natrag u običan tekst pomoću brajevog koda navedenog u njihovom paketu (`.zip` koji BARD preuzima ili njegov `.bopf` nakon raspakivanja)
-* Braille Ready Files i Portable Embosser Format knjige, prevedene natrag u običan tekst pomoću brajeve tabele koju odaberete (`.brf`, `.pef`)
+* Braille Ready Files i Portable Embosser Format knjige, prevedene natrag u običan tekst pomoću brajeve tabele koju odaberete (`.brf`, a `.brl` iz Duxburyja i MicroBraillea, `.pef`). Engleska knjiga čita se u kodu u kojem je napisana, EBAE ili UEB, čak i kada je vaša tabela onaj drugi, jer datoteka ne kaže koji je. "Prikaz" > "Brajev kod" ručno određuje kod za jednu knjigu.
 * Japanske brajeve datoteke iz programa BES i uređivača koji pišu taj format, prevedene natrag u kanu pomoću [MOMO](https://github.com/ji6czd/momo) prevoditelja japanske brajice (`.bes`, `.bet`). Kanji se ne može vratiti, jer brajica čuva samo čitanje teksta. Redovi koje je prepisivač označio kao naslove naslovi su i u Paperbacku te čine sadržaj.
 * Arhive stripova (`.cbz`, `.cbr`)
 * CHM datoteke pomoći (`.chm`)
@@ -62,6 +64,7 @@ Paperback podržava sljedeće formate i ekstenzije:
 * FB2 e-knjige (`.fb2`)
 * GNU Info priručnike (`.info`, komprimovane gzipom ili ne, i podijeljene priručnike otvorene iz bilo kojeg njihovog dijela)
 * HTML dokumente (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Kurzweil 1000 knjige, s njihovim oznakama kao sadržajem te njihovim poveznicama i tekstualnim bilješkama (`.kes`)
 * Stranice priručnika, u formatu `man` i BSD `mdoc` (od `.1` do `.9`, `.man`, `.roff`, kao i njihove gzip komprimovane verzije)
 * Markdown dokumente (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Microsoft Word dokumente (`.docx`, `.docm`, `.doc`)
@@ -248,7 +251,7 @@ Prečice s interpunkcijom imenovane su po tasterima američke tastature. Na drug
 * `Ctrl+Shift+.`: Ubrzava zvučnu naraciju.
 * `Ctrl+Shift+,`: Usporava zvučnu naraciju.
 * `Ctrl+'`: Pojačava zvučnu naraciju.
-* `Ctrl+;`: Utišava zvučnu naraciju.
+* `Ctrl+;`: Stišava zvučnu naraciju.
 
 ### Izbornik "Alati"
 
@@ -299,17 +302,17 @@ Aplikacije za iOS i Android koriste isti mehanizam za čitanje kao i verzija za 
 ### Otvaranje dokumenata
 
 * Koristite dugme "Otvori knjigu" ili otvorite dokument iz aplikacije Files (Datoteke) ili neke druge aplikacije i odaberite Paperback.
-* Na iOS-u, kada nijedan dokument nije otvoren, "Isprobaj oglednu knjigu" otvara ilustrovanu knjigu *Alisa u Zemlji čuda* koja dolazi s aplikacijom. Sprema se u mapu Paperbacka u aplikaciji Files, pa je tamo možete izbrisati.
+* Kada nijedan dokument nije otvoren, "Isprobaj oglednu knjigu" otvara ilustrovanu knjigu *Alisa u Zemlji čuda* koja dolazi s aplikacijom. Na iOS-u se sprema u mapu Paperbacka u aplikaciji Files, pa je tamo možete izbrisati.
 * Na Androidu umjesto toga u postavkama možete uključiti ugrađeni pretraživač datoteka. Za njega je potrebna dozvola "Pristup svim datotekama", a velike datoteke otvara odmah, bez prethodnog kopiranja.
-* Dugo pritisnite dugme "Otvori knjigu" da biste uvezli ili izvezli podatke dokumenta (`.paperback`). To su iste datoteke koje koristi i verzija za računare. Na iOS-u dugi pritisak i radnje čitača zaslona na tom dugmetu otvaraju i "Nedavne dokumente".
+* Dugo pritisnite dugme "Otvori knjigu" ili koristite njegove radnje čitača zaslona da biste uvezli ili izvezli podatke dokumenta (`.paperback`). To su iste datoteke koje koristi i verzija za računare. Na iOS-u se tako otvaraju i "Nedavni dokumenti", a na Androidu se tako otvara i dokument s web poveznice.
 
 ### Čitanje i slušanje
 
-Svaka aplikacija nudi dva načina čitanja dokumenta. U tekstualnom načinu rada tekst čitate pomoću čitača zaslona. U načinu čitanja naglas Paperback vam čita tekst glasom koji odaberete u postavkama i nastavlja čitati u pozadini i na zaključanom zaslonu. Na iOS-u se između njih prebacujete prekidačem "Slušanje" i "Čitanje" ispod kartica. Na Androidu se prebacujete iz izbornika "Više opcija".
+Svaka aplikacija nudi dva načina čitanja dokumenta. U tekstualnom načinu rada tekst čitate pomoću čitača zaslona. U načinu čitanja naglas Paperback vam čita tekst glasom koji odaberete u postavkama i nastavlja čitati u pozadini i na zaključanom zaslonu. Između njih se prebacujete prekidačem "Slušanje" i "Čitanje" ispod kartica.
 
 Zvučne knjige, poput DAISY, M4B i MP3 knjiga, umjesto toga reprodukuju vlastiti snimak.
 
-U načinu čitanja naglas zaslon pokazuje koliko ste odmakli kroz knjigu. Na iOS-u je to klizač: kliznite po njemu prema gore ili dolje, ili ga povucite, da biste se kretali kroz knjigu postotak po postotak, odnosno kroz snimak u zvučnoj knjizi, a poglavlje u kojem se nalazite navedeno je na vrhu zaslona. Na Androidu ga dodirnite da biste umjesto toga vidjeli poglavlje: njegov naziv, koliko ste odmakli kroz njega i koliko je u njemu riječi preostalo, npr. "Poglavlje 3, 42%, 1.850 riječi je preostalo". U zvučnoj knjizi prikazuje vrijeme, npr. "Poglavlje 3, 4:10 od 12:00, preostalo: 7:50". Ponovo dodirnite da se vratite na cijelu knjigu.
+U načinu čitanja naglas poglavlje u kojem se nalazite navedeno je na vrhu zaslona, a klizač "Napredak kroz knjigu" pokazuje koliko ste odmakli kroz knjigu. Kliznite po njemu prema gore ili dolje, ili ga povucite, da biste se kretali kroz knjigu postotak po postotak, odnosno kroz snimak u zvučnoj knjizi. Na Androidu "Prikaži napredak poglavlja" ispod klizača pokazuje koliko ste odmakli kroz poglavlje i koliko je u njemu riječi preostalo, npr. "Poglavlje 3, 42%, 1.850 riječi je preostalo". U zvučnoj knjizi prikazuje vrijeme, npr. "Poglavlje 3, 4:10 od 12:00, preostalo: 7:50". Ponovo dodirnite da ga sakrijete.
 
 ### Traka za čitanje
 
@@ -337,24 +340,23 @@ Oznake i bilješke iste su kao na računaru, pa se prenose između uređaja u `.
 
 ### Više opcija
 
-U izborniku "Više opcija" nalazi se sve ostalo. Neke stavke rade malo drugačije u svakoj od aplikacija.
+U izborniku "Više opcija" nalazi se sve ostalo, razvrstano u "Kretanje" i "Ova knjiga". Neke stavke rade malo drugačije u svakoj od aplikacija.
 
-* **Prebaci na čitanje naglas ili Prebaci na tekstualni način (Android):** prebacuje između načina čitanja naglas i tekstualnog načina rada, opisanih iznad. U tekstualnom načinu rada stavka "Čitaj naglas" pokreće i pauzira čitanje naglas bez napuštanja tekstualnog načina rada.
+* **Čitaj naglas (Android, u načinu "Čitanje"):** pokreće i pauzira čitanje naglas bez napuštanja načina "Čitanje".
 * **Sadržaj:** poglavlja knjige, otvorena na poglavlju koje trenutno čitate. Odaberite poglavlje da biste odmah prešli na njega. Stavke koje sadrže podređena poglavlja mogu se proširiti i sažeti pomoću radnji čitača zaslona.
 * **Oznake:** vaše oznake i bilješke u ovom dokumentu, opisane iznad.
 * **Elementi:** popis naslova ili poveznica u dokumentu. Između njih se prebacujete biračem "Vrsta" na iOS-u ili karticama na Androidu, a zatim odaberete stavku da biste prešli na nju.
 * **Traži:** upišite šta tražite ili odaberite raniju pretragu iz historije pretraživanja te odaberite želite li razlikovati velika i mala slova, tražiti samo cijele riječi ili koristiti regularni izraz. "Traži prethodno" i "Traži sljedeće" prelaze na rezultat i izgovaraju gdje ste se našli, a pretraga ostaje otvorena kako biste mogli nastaviti. U načinu čitanja naglas traženje se pojavljuje i kao jedinica kretanja na traci za čitanje, pa se i odatle možete kretati kroz rezultate. Opcija **Zaustavi čitanje nakon rezultata pretrage** u postavkama, pod "Tekst u govor", podrazumijevano je uključena i zaustavlja čitanje nakon odlomka koji sadrži rezultat. Isključite je ako želite da se čitanje nastavi od rezultata, a da se kontrolama za prethodno i sljedeće na traci za čitanje i dalje krećete po pretrazi.
 * **Idi na:** prelazi na red, stranicu ili postotak dokumenta. Šta od toga želite, birate biračem "Način".
-* **Nedavni dokumenti** (na iOS-u dugim pritiskom na dugme "Otvori knjigu")**:** svi dokumenti koje ste otvorili, pri čemu svaki ima status "Trenutno otvoreno", "Zatvoreno" ili "Datoteka nedostaje". Svaki od njih ima dvije radnje čitača zaslona: "Ukloni" ga uklanja s popisa, a "Pronađi" vam omogućava da pronađete dokument čija je datoteka premještena. "Očisti nedavne dokumente" prazni popis bez brisanja ijednog dokumenta.
+* **Nedavni dokumenti** (na iOS-u dugim pritiskom na dugme "Otvori knjigu"; kada nijedan dokument nije otvoren, posljednjih nekoliko nalazi se i na glavnom zaslonu)**:** svi dokumenti koje ste otvorili, pri čemu svaki ima status "Trenutno otvoreno", "Zatvoreno" ili "Datoteka nedostaje". Svaki od njih ima dvije radnje čitača zaslona: "Ukloni" ga uklanja s popisa, a "Pronađi" vam omogućava da pronađete dokument čija je datoteka premještena. "Očisti nedavne dokumente" prazni popis bez brisanja ijednog dokumenta.
 * **Zatvori sve** (na iOS-u dugim pritiskom ili radnjom čitača zaslona na bilo kojoj kartici, kada ih je otvoreno više od jedne)**:** zatvara sve otvorene dokumente.
-* **Broj riječi (Android):** broj riječi u dokumentu. Na iOS-u ga prikazuju "Informacije o dokumentu".
 * **Informacije o dokumentu:** naslov, autor, naziv datoteke, koliko ste odmakli kroz dokument te broj riječi, redova i znakova. Za zvučnu knjigu prikazuje i broj datoteka te, kada Paperback to može utvrditi, njihovo ukupno i prosječno trajanje.
 * **Izvoz:** sprema dokument kao običan tekst, HTML ili Markdown.
 * **Odbrojavanje za spavanje:** zaustavlja čitanje nakon 5, 10, 15, 30, 45 ili 60 minuta ili nakon vremena koje sami odredite. Ako ga ponovo otvorite dok radi, možete vidjeti koliko je vremena preostalo ili ga otkazati.
 * **Pomoć:** otvara ovaj dokument s uputama.
 * **Postavke:**
     * **Tekst u govor:** glas, brzina govora i visina glasa, dugme "Reprodukuj uzorak" za preslušavanje te pauza između odlomaka. Na Androidu možete odabrati i govorni mehanizam. Na iOS-u se ovdje nalazi i govorni rječnik: pravila koja mijenjaju način na koji se riječi izgovaraju, za sve glasove ili samo za neke.
-    * **Čitljivost:** veličina teksta, prored, razmak između odlomaka, poravnanje i tekst visokog kontrasta. Na iOS-u možete birati i između svijetlog i tamnog izgleda, serifni font i toplu "Papirnu stranicu", koja je podrazumijevano uključena, a u načinu "Čitanje" prikazuju se slike iz knjige, čije opise VoiceOver i dalje čita.
+    * **Čitljivost:** veličina teksta, prored, razmak između odlomaka, poravnanje, tekst visokog kontrasta, serifni font i topla "Papirna stranica", koja je podrazumijevano uključena. Na iOS-u možete birati i između svijetlog i tamnog izgleda. Obje aplikacije u načinu "Čitanje" prikazuju slike iz knjige, čije opise čitač zaslona i dalje čita.
     * **Ponašanje:** da li se vaši dokumenti ponovo otvaraju pri pokretanju aplikacije, u kojem smjeru klizanje po dugmetu za reprodukciju pomjera i da li se dugmad za prethodno i sljedeće skrivaju. Na Androidu se ovdje nalazi i ugrađeni pretraživač datoteka.
 
 ### Tastature i slušalice

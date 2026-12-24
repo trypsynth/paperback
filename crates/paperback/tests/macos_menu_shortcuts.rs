@@ -17,6 +17,10 @@ pub mod activation;
 pub mod dialog_activation;
 
 #[cfg(target_os = "macos")]
+#[path = "../src/ui/dialogs/read_only_tree.rs"]
+pub mod read_only_tree;
+
+#[cfg(target_os = "macos")]
 #[expect(dead_code, reason = "the test includes the app's module and uses only part of it")]
 #[path = "../src/ui/mac_shortcuts.rs"]
 mod mac_shortcuts;
@@ -86,7 +90,9 @@ mod native {
 	use std::{cell::RefCell, rc::Rc};
 
 	use objc2::MainThreadMarker;
-	use objc2_app_kit::{NSApplication, NSEvent, NSEventModifierFlags, NSEventType, NSView};
+	use objc2_app_kit::{
+		NSApplication, NSCell, NSEvent, NSEventModifierFlags, NSEventType, NSScrollView, NSTableView, NSView,
+	};
 	use objc2_foundation::{NSPoint, NSString};
 	use wxdragon::prelude::*;
 
@@ -117,6 +123,16 @@ mod native {
 		NSApplication::sharedApplication(main_thread).sendEvent(&event);
 	}
 
+	/// Whether the tree's column and its cell can be edited.
+	pub fn editable(tree: DataViewTreeCtrl) -> (bool, bool) {
+		// wxWidgets owns the tree's view while the test runs.
+		let scroll_view = unsafe { &*tree.get_handle().cast::<NSScrollView>() };
+		let table = scroll_view.documentView().unwrap().downcast::<NSTableView>().unwrap();
+		let column = table.tableColumns().objectAtIndex(0);
+		let cell = column.dataCell().downcast::<NSCell>().unwrap();
+		(column.isEditable(), cell.isEditable())
+	}
+
 	pub fn expect_command(
 		received: &Rc<RefCell<Vec<(i32, bool)>>>,
 		frame: Frame,
@@ -140,7 +156,7 @@ fn main() {
 		sync::Mutex,
 	};
 
-	use native::{COMMAND, CONTROL, OPTION, SHIFT, expect_command, send_key};
+	use native::{COMMAND, CONTROL, OPTION, SHIFT, editable, expect_command, send_key};
 	use paperback_core::config::{ActionId, ConfigManager, KeyChord};
 	use wxdragon::prelude::*;
 
@@ -226,12 +242,22 @@ fn main() {
 			.build();
 		frame.set_menu_bar(MenuBar::builder().append(menu, "Commands").build());
 		let reader_focused_for_shortcuts = Rc::clone(&reader_focused);
+		let has_document = Rc::new(Cell::new(true));
+		let has_document_for_shortcuts = Rc::clone(&has_document);
+		let announced = Rc::new(RefCell::new(Vec::new()));
+		let announced_for_shortcuts = Rc::clone(&announced);
 		mac_shortcuts::install(
 			frame,
 			Rc::clone(&config),
 			Rc::clone(&from_keyboard),
 			move || reader_focused_for_shortcuts.get(),
 			|| {},
+			move |id| {
+				if !has_document_for_shortcuts.get() {
+					announced_for_shortcuts.borrow_mut().push(id);
+				}
+				!has_document_for_shortcuts.get()
+			},
 		);
 		frame.show(true);
 		text.set_focus();
@@ -301,6 +327,12 @@ fn main() {
 		received.borrow_mut().clear();
 		send_key(frame, "h", 0, 4);
 		assert!(received.borrow().is_empty(), "disabled commands must not run");
+		assert!(announced.borrow().is_empty(), "nothing is missing while a document is open");
+		has_document.set(false);
+		send_key(frame, "h", 0, 4);
+		assert_eq!(*announced.borrow(), [menu_ids::NEXT_HEADING], "a command missing its document must say so once");
+		assert!(received.borrow().is_empty(), "a command missing its document must not run");
+		has_document.set(true);
 		bar.enable_item(menu_ids::NEXT_HEADING, true);
 		send_key(frame, "h", CONTROL | OPTION, 4);
 		assert!(received.borrow().is_empty(), "VoiceOver chords must pass through");
@@ -347,6 +379,42 @@ fn main() {
 		send_key(element_dialog, "\u{3}", 0, 76);
 		assert_eq!(activated_rows.get(), 4, "keypad Enter must confirm the list through the default OK button");
 		element_dialog.destroy();
+		// A buttonless dialog, like the Table of Contents: Return goes only where there is something to go to, and Escape cancels.
+		let toc_dialog = Dialog::builder(&other, "Buttonless dialog checks").build();
+		let toc_tree = DataViewTreeCtrl::builder(&toc_dialog).build();
+		toc_tree.append_item(&DataViewItem::default(), "Chapter", -1);
+		read_only_tree::make_read_only(toc_tree);
+		assert_eq!(editable(toc_tree), (false, false), "entries must not be editable through VoiceOver");
+		let can_go = Rc::new(Cell::new(false));
+		let gone = Rc::new(Cell::new(0));
+		let can_go_for_enter = Rc::clone(&can_go);
+		let gone_for_enter = Rc::clone(&gone);
+		dialog_activation::bind_enter(toc_dialog, move || {
+			if can_go_for_enter.get() {
+				gone_for_enter.set(gone_for_enter.get() + 1);
+			}
+			can_go_for_enter.get()
+		});
+		dialog_activation::bind_escape_closes(toc_dialog);
+		// The keys go in once the modal loop runs; `call_after` would need the counters to be `Send`.
+		let key_timer = Timer::new(&toc_dialog);
+		let can_go_for_keys = Rc::clone(&can_go);
+		key_timer.on_tick(move |_| {
+			toc_tree.set_focus();
+			send_key(toc_dialog, "\r", 0, 36);
+			can_go_for_keys.set(true);
+			send_key(toc_dialog, "\r", 0, 36);
+			send_key(toc_dialog, "\u{3}", 0, 76);
+			send_key(toc_dialog, "\u{1b}", 0, 53);
+			// Without this, a broken Escape would hang the test instead of failing it.
+			if toc_dialog.is_shown() {
+				toc_dialog.end_modal(ID_OK);
+			}
+		});
+		key_timer.start(10, true);
+		assert_eq!(toc_dialog.show_modal(), ID_CANCEL, "Escape must cancel a dialog with no Cancel button");
+		assert_eq!(gone.get(), 2, "Return and keypad Enter must go only once there is somewhere to go");
+		toc_dialog.destroy();
 		received.borrow_mut().clear();
 		other.raise();
 		other_text.set_focus();

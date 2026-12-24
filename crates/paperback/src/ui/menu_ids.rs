@@ -80,7 +80,7 @@ seq_ids!(BASE + 400 =>
 	REVEAL_FILE_IN_FOLDER, OPEN_IN_WEB_VIEW, VIEW_SOURCE,
 );
 
-seq_ids!(BASE + 410 => IMPORT_DOCUMENT_DATA, EXPORT_DOCUMENT_DATA, EXPORT_TO_PLAIN_TEXT, EXPORT_TO_HTML, EXPORT_TO_MARKDOWN, EXPORT_NOTES_AND_BOOKMARKS);
+seq_ids!(BASE + 410 => IMPORT_DOCUMENT_DATA, EXPORT_DOCUMENT_DATA, EXPORT_TO_PLAIN_TEXT, EXPORT_TO_HTML, EXPORT_TO_MARKDOWN, EXPORT_NOTES_AND_BOOKMARKS, EXPORT_SELECTION);
 
 seq_ids!(BASE + 420 => TOGGLE_BOOKMARK, BOOKMARK_WITH_NOTE);
 
@@ -96,7 +96,7 @@ seq_ids!(BASE + 450 =>
 
 seq_ids!(BASE + 460 => BATCH_OCR, RECOGNIZE_CURRENT_PAGE);
 
-seq_ids!(BASE + 470 => SET_SELECTION_START, COPY_FROM_SELECTION_START, JUMP_TO_SELECTION_START);
+seq_ids!(BASE + 470 => SET_SELECTION_START, COPY_FROM_SELECTION_START, JUMP_TO_SELECTION_START, EXPAND_SELECTION, REDUCE_SELECTION, READ_SELECTION);
 
 seq_ids!(BASE + 480 => SAVE_IMAGE, READ_IMAGE_TEXT);
 
@@ -104,7 +104,7 @@ seq_ids!(BASE + 490 => ANNOUNCE_CHAPTER_PROGRESS);
 
 seq_ids!(BASE + 500 => VIEW_HELP_BROWSER, VIEW_HELP_PAPERBACK, CHECK_FOR_UPDATES, DONATE, REPORT_PROBLEM);
 
-seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES);
+seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_COLUMNS, PAGE_LAYOUT_LINES, PAGE_LAYOUT_DRAWN_LINES);
 
 seq_ids!(BASE + 530 => BRAILLE_CODE_SHARED, BRAILLE_CODE_EBAE, BRAILLE_CODE_UEB);
 
@@ -114,13 +114,14 @@ pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 pub const MY_SCRIBE_DOCUMENTS: i32 = BASE + 521;
 
 /// The View menu's page layout items and what each gives the open document, `None` following the app's own.
-pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 4] = {
+pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 5] = {
 	use paperback_core::document::PageLayout;
 	[
 		(PAGE_LAYOUT_SHARED, None),
 		(PAGE_LAYOUT_AUTOMATIC, Some(PageLayout::Automatic)),
 		(PAGE_LAYOUT_COLUMNS, Some(PageLayout::Columns)),
 		(PAGE_LAYOUT_LINES, Some(PageLayout::Lines)),
+		(PAGE_LAYOUT_DRAWN_LINES, Some(PageLayout::DrawnLines)),
 	]
 };
 
@@ -207,6 +208,9 @@ pub const fn action_to_menu_id(action: ActionId) -> i32 {
 		ActionId::SetSelectionStart => SET_SELECTION_START,
 		ActionId::CopyFromSelectionStart => COPY_FROM_SELECTION_START,
 		ActionId::JumpToSelectionStart => JUMP_TO_SELECTION_START,
+		ActionId::ExpandSelection => EXPAND_SELECTION,
+		ActionId::ReduceSelection => REDUCE_SELECTION,
+		ActionId::ReadSelection => READ_SELECTION,
 		ActionId::ToggleWordWrap => TOGGLE_WORD_WRAP,
 		ActionId::PlayPauseAudio => PLAY_PAUSE_AUDIO,
 		ActionId::GoToAudioTime => GO_TO_AUDIO_TIME,
@@ -233,6 +237,7 @@ pub const fn action_to_menu_id(action: ActionId) -> i32 {
 		ActionId::ExportToPlainText => EXPORT_TO_PLAIN_TEXT,
 		ActionId::ExportToHtml => EXPORT_TO_HTML,
 		ActionId::ExportToMarkdown => EXPORT_TO_MARKDOWN,
+		ActionId::ExportSelection => EXPORT_SELECTION,
 		ActionId::About => ABOUT,
 		ActionId::ViewHelpBrowser => VIEW_HELP_BROWSER,
 		ActionId::ViewHelpPaperback => VIEW_HELP_PAPERBACK,

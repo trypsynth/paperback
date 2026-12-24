@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -569,10 +569,6 @@ msgstr "Dokumentum megnyitása"
 msgid "Open from URL"
 msgstr "Megnyitás webcímről"
 
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-msgid "Document reloaded."
-msgstr "Dokumentum újratöltve."
-
 #. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 #. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
 msgid "No recent documents."
@@ -950,6 +946,36 @@ msgstr "&Ugrás a kijelölés elejére"
 msgid "Go back to the beginning of the selection"
 msgstr "Visszaugrás a kijelölés elejére"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "Kijelölés &bővítése"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "A kijelölés bővítése a következő nagyobb egységre"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "Kijelölés &szűkítése"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "A kijelölés szűkítése az előző kisebb egységre"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "Kijelölés &felolvasása"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "A kijelölt szöveg felolvasása"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
 msgstr "&Lejátszás/szüneteltetés"
@@ -1089,6 +1115,7 @@ msgid "Missing"
 msgstr "Hiányzik"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Megnyitás"
@@ -1319,16 +1346,12 @@ msgstr "Listák"
 msgid "Untitled"
 msgstr "Névtelen"
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
-msgstr "OK"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Go"
+msgstr "Ugrás"
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
 #. TRANSLATORS: Title of the file save dialog when exporting a document's notes and bookmarks
@@ -1363,11 +1386,6 @@ msgstr "&Bejegyzések sorszámozása"
 #. TRANSLATORS: Label for the button that continues to the save dialog
 msgid "Export"
 msgstr "Exportálás"
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Go"
-msgstr "Ugrás"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1439,6 +1457,10 @@ msgstr "Válassza ki, hogyan szeretné beállítani a Paperbacket:"
 #. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Beállítás"
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+msgid "Save"
+msgstr "Mentés"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1520,6 +1542,16 @@ msgstr "Nyomkövetés"
 msgid "&Word wrap"
 msgstr "&Sortörés"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "Sorhossz &korlátozása"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Karakter soronként:"
+
 #. TRANSLATORS: Label/header for the Font options section
 msgid "Font"
 msgstr "Betűtípus"
@@ -1543,6 +1575,11 @@ msgstr "&Háttérszín kiválasztása..."
 #. TRANSLATORS: Button label to restore background color to default values
 msgid "Reset to &Default Background"
 msgstr "Alapértelmezett hát&tér visszaállítása"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "&Papírszín használata"
 
 msgid "&Line spacing:"
 msgstr "S&orköz:"
@@ -1679,6 +1716,26 @@ msgstr "Hasábok szerint, a dokumentum saját sorrendje nélkül"
 msgid "By columns, keeping every line apart"
 msgstr "Hasábok szerint, minden sor külön"
 
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+#, fuzzy
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+#, fuzzy
+msgid "Plain words"
+msgstr "Egyszerű szavak"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+#, fuzzy
+msgid "Nemeth braille"
+msgstr "Nemeth-braille"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+#, fuzzy
+msgid "Unified English Braille"
+msgstr "Unified English Braille"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr "Ha ezeket módosítja, az OK gomb megnyomásakor a program újra beolvassa a megnyitott dokumentumokat."
@@ -1706,6 +1763,26 @@ msgstr "A BRF- és PEF-könyvek &braille-kódja:"
 #. TRANSLATORS: Option to show BRF, PEF, eBraille and BARD braille books as their braille, in Unicode braille, instead of turning them into print. It suits reading on a braille display, where the screen reader would otherwise turn the print back into braille; speech reads the cells as braille patterns. The braille code above still says which braille the books are written in.
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "A braille-könyvek &olvasása braille-írásban, braille-kijelzőhöz"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+#, fuzzy
+msgid "Show ma&th as:"
+msgstr "Matematikai képletek me&gjelenítése:"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "&Képek és ábrák elrejtése"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+#, fuzzy
+msgid "Mark li&nks in the text"
+msgstr "&Hivatkozások megjelölése a szövegben"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Háttér: Papír"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 msgid "Background: Default"
@@ -1772,7 +1849,7 @@ msgid "Check for &updates on startup"
 msgstr "&Frissítések keresése indításkor"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "&Ha nemet mondok egy frissítésre, kérdezzen újra:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -1783,15 +1860,15 @@ msgstr "&Nyelv:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Billentyű&parancsok testreszabása..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
 msgstr "A Paperback következő indításakor"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr "1 nap múlva"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "%d óra múlva"
@@ -1812,6 +1889,10 @@ msgstr "Ugrás a sor &elejére"
 #. TRANSLATORS: Option to select the text Find matches; turned off, Find only moves the caret to the match
 msgid "&Highlight found text"
 msgstr "&Talált szöveg kiemelése"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+msgid "&Expand selection from original cursor position"
+msgstr ""
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
@@ -1976,6 +2057,12 @@ msgstr "Sz&erkesztés..."
 #. TRANSLATORS: Button in the speech dictionary dialog that removes the current rule
 msgid "Re&move"
 msgstr "&Törlés"
+
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr "OK"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 msgid "removed"
@@ -2287,6 +2374,10 @@ msgstr "Elalvási időzítő"
 msgid "&Minutes:"
 msgstr "&Perc:"
 
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+msgid "Start"
+msgstr "Indítás"
+
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
 msgstr "Tartalomjegyzék"
@@ -2369,9 +2460,19 @@ msgstr "Dokumentumadatok importálása"
 msgid "Password is required."
 msgstr "A jelszó megadása kötelező."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Dokumentum megnyitása"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "{} megnyitása..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Jelszó:"
+msgid "Password:"
+msgstr "Jelszó:"
 
 msgid "Document Password"
 msgstr "Dokumentum jelszava"
@@ -2463,6 +2564,10 @@ msgstr "Ez egy minta a jelenlegi beszédhanggal és sebességgel."
 #. TRANSLATORS: Announced when read aloud is asked for on a system Paperback has no speech engine for yet
 msgid "Read aloud isn't available on this system yet."
 msgstr "A felolvasás ezen a rendszeren még nem érhető el."
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+msgid "Document reloaded."
+msgstr "Dokumentum újratöltve."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -2614,9 +2719,29 @@ msgstr "Markdown-fájlok (*.md)|*.md|Minden fájl (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Dokumentum exportálása Markdownként"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Kijelölés exportálása"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Előbb jelöljön ki szöveget az exportáláshoz."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
 msgstr "dokumentum"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Egyszerű szövegfájlok (*.txt)|*.txt|HTML-fájlok (*.html)|*.html|Markdown-fájlok (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "Nem sikerült exportálni a kijelölést."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3045,6 +3170,16 @@ msgstr "Dokumentum&információ..."
 msgid "Show document information"
 msgstr "A dokumentuminformációk megjelenítése"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "Kijelölés &exportálása..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "A kijelölt szöveg exportálása"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 msgid "Sleep &Timer..."
 msgstr "Elalvási idő&zítő..."
@@ -3125,12 +3260,51 @@ msgstr "Hasábok szerint, &minden sor külön"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Az oldalak hasábjainak felismerése, minden sor külön"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Mint a többi könyv"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "A könyv olvasása a Beállításokban megadott braille-kóddal, vagy a könyv angol kódjával"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "A könyv olvasása amerikai angol braille-ként (EBAE)"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "A könyv olvasása egységes angol braille-ként (UEB)"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
 msgstr "Oldal&elrendezés"
 
 msgid "How this document's pages are read"
 msgstr "A dokumentum oldalainak olvasási módja"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "&Braille-kód"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Melyik braille-kóddal olvasható a könyv"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 msgid "&Services"
@@ -3362,6 +3536,11 @@ msgstr "Kép szövegének &felismerése"
 msgid "Read the text in the picture"
 msgstr "A képen lévő szöveg felismerése és megjelenítése"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "Kijelölés &exportálása..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr "Könyvjelző &létrehozása"
@@ -3559,6 +3738,72 @@ msgstr "Nem lehet ugrani; előbb állítsa be a kijelölés elejét."
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
 msgstr "Ugrás a kijelölés elejére."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "%d oldal kijelölve."
+msgstr[1] "%d oldal kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Szó kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Mondat kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Sor kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Bekezdés kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Oldal kijelölve."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Dokumentum kijelölve."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Nincs kijelölt szöveg."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "A teljes dokumentum már ki van jelölve."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Nincs mit kijelölni."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "Nincs szűkíthető kijelölés."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Kijelölés megszüntetve."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Eredeti kijelölés visszaállítva."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -3862,6 +4107,21 @@ msgid "Jump to Selection Start"
 msgstr "Ugrás a kijelölés elejére"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Expand Selection"
+msgstr "Kijelölés bővítése"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Kijelölés szűkítése"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Kijelölés felolvasása"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
 msgstr "Sortörés be- és kikapcsolása"
 
@@ -3912,6 +4172,11 @@ msgstr "Hangerő csökkentése"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Full Screen"
 msgstr "Teljes képernyő"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Kijelölés exportálása..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Settings..."
@@ -4798,16 +5063,6 @@ msgstr "Dokumentumadatok"
 msgid "More options"
 msgstr "További lehetőségek"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to TTS Mode"
-msgstr "Váltás felolvasási módra"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-msgid "Switch to Text Mode"
-msgstr "Váltás szöveges módra"
-
 #: kt swift
 msgid "Recent Documents"
 msgstr "Legutóbbi dokumentumok"
@@ -5088,11 +5343,6 @@ msgstr "Beszédhangok"
 msgid "New Rule"
 msgstr "Új szabály"
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt swift
-msgid "Save"
-msgstr "Mentés"
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 msgid "Apply To"
@@ -5197,7 +5447,7 @@ msgid "Next {}"
 msgstr "Előre: {}"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 msgid "Press play to start listening."
 msgstr "A hallgatás megkezdéséhez koppintson a Lejátszás gombra."
 
@@ -5255,11 +5505,6 @@ msgstr "Keresett kifejezés"
 msgid "Search History"
 msgstr "Keresési előzmények"
 
-#. TRANSLATORS: Label for the password input field
-#: kt
-msgid "Password:"
-msgstr "Jelszó:"
-
 #: kt
 msgid "All Files Access Required"
 msgstr "Hozzáférés szükséges az összes fájlhoz"
@@ -5308,11 +5553,6 @@ msgstr "Egyéni időzítő"
 #: kt
 msgid "Back"
 msgstr "Vissza"
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-msgid "Start"
-msgstr "Indítás"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
@@ -5386,11 +5626,6 @@ msgstr "Nem sikerült exportálni a dokumentumot"
 #: kt
 msgid "No document open. Please open a book."
 msgstr "Nincs megnyitott dokumentum. Nyisson meg egy könyvet."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-msgid "No Documents"
-msgstr "Nincsenek dokumentumok"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -5657,7 +5892,7 @@ msgstr "Ez működteti a választható beépített fájlböngészőt, így a ké
 msgid "File Manager"
 msgstr "Fájlkezelő"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 msgid "{}% through"
 msgstr "{}%-nál tart"
@@ -5741,7 +5976,7 @@ msgid "No matches."
 msgstr "Nincs találat."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 msgid "System"
 msgstr "Rendszer"
 
@@ -6151,17 +6386,17 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "A Szabály hozzáadása gombbal megadhatja, hogyan hangozzon el egy szó vagy minta felolvasáskor."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 msgid "Navigate"
 msgstr "Navigálás"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 msgid "This Book"
 msgstr "Ez a könyv"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 msgid "Read or listen to any book"
 msgstr "Olvasson el vagy hallgasson meg bármilyen könyvet"
 
@@ -6171,17 +6406,17 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "EPUB-, PDF-, Word- és sok más formátumú fájlt nyithat meg a Fájlok alkalmazásból, az iCloud Drive-ból vagy bármely alkalmazásból, amely meg tudja osztani őket."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 msgid "Open a Book"
 msgstr "Könyv megnyitása"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 msgid "Try a Sample Book"
 msgstr "Mintakönyv kipróbálása"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Megnyitja az Alice Csodaországban című könyvet angolul, az illusztrációival együtt."
 
@@ -6191,29 +6426,77 @@ msgid "Reading mode"
 msgstr "Olvasási mód"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 msgid "Listen"
 msgstr "Felolvasás"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 msgid "Read"
 msgstr "Olvasás"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 msgid "Serif"
 msgstr "Talpas"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 msgid "Paper Page"
 msgstr "Papírszerű oldal"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 msgid "Book progress"
 msgstr "Haladás a könyvben"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "EPUB, PDF, Word és még sok más formátum megnyitása a telefonról, a Google Drive-ból vagy bármely alkalmazásból, amely megosztja őket."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Fejezet: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Képek és ábrák elrejtése"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt swift
+#, fuzzy
+msgid "Show math as"
+msgstr "Matematikai képletek megjelenítése"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt swift
+#, fuzzy
+msgid "Show Formula"
+msgstr "Képlet megjelenítése"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt swift
+#, fuzzy
+msgid "Show Formula: {}"
+msgstr "Képlet megjelenítése: {}"
+
+#~ msgid "&Password:"
+#~ msgstr "&Jelszó:"
+
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Váltás felolvasási módra"
+
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Váltás szöveges módra"
+
+#~ msgid "No Documents"
+#~ msgstr "Nincsenek dokumentumok"
 
 #~ msgid "No document open"
 #~ msgstr "Nincs megnyitott dokumentum"

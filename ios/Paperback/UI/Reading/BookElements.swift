@@ -12,13 +12,46 @@ extension ReadingUnitFfi {
 		links.count == 1 && links[0].start == 0 && Int(links[0].length) == text.unicodeScalars.count
 	}
 
+	/// A unit that is nothing but one formula, which double-tap opens.
+	var isWholeFormula: Bool {
+		formulas.count == 1 && formulas[0].start == 0 && Int(formulas[0].length) == text.unicodeScalars.count
+	}
+
 	/// Where a link sits in the unit's text, which counts in Unicode scalars.
 	func range(of link: ReadingLinkFfi) -> Range<String.Index>? {
+		range(start: link.start, length: link.length)
+	}
+
+	func range(of formula: ReadingFormulaFfi) -> Range<String.Index>? {
+		range(start: formula.start, length: formula.length)
+	}
+
+	private func range(start: Int64, length: Int64) -> Range<String.Index>? {
 		let scalars = text.unicodeScalars
-		guard let start = scalars.index(scalars.startIndex, offsetBy: Int(link.start), limitedBy: scalars.endIndex),
-			let end = scalars.index(start, offsetBy: Int(link.length), limitedBy: scalars.endIndex)
+		guard let first = scalars.index(scalars.startIndex, offsetBy: Int(start), limitedBy: scalars.endIndex),
+			let end = scalars.index(first, offsetBy: Int(length), limitedBy: scalars.endIndex)
 		else { return nil }
-		return start..<end
+		return first..<end
+	}
+
+	/// One per formula, named by the formula itself when there are several to tell apart.
+	@MainActor
+	func formulaActions(_ show: @escaping (Int64) -> Void) -> [UIAccessibilityCustomAction] {
+		formulas.map { formula in
+			let name: String
+			if formulas.count == 1 {
+				// TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+				name = t("Show Formula")
+			} else {
+				let shown = range(of: formula).map { String(text[$0]) } ?? ""
+				// TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+				name = t("Show Formula: {}").replacingOccurrences(of: "{}", with: shown)
+			}
+			return UIAccessibilityCustomAction(name: name) { _ in
+				show(formula.position)
+				return true
+			}
+		}
 	}
 }
 
@@ -28,6 +61,7 @@ final class ParagraphElement: UIAccessibilityElement, BookElement {
 	let unit: Int
 	weak var bookView: BookView?
 	private let isWholeLink: Bool
+	private let wholeFormula: Int64?
 	/// UIKit holds an element's container weakly, and the book view may let a list go while VoiceOver is still in it.
 	private let list: ListElement?
 
@@ -35,6 +69,7 @@ final class ParagraphElement: UIAccessibilityElement, BookElement {
 		self.unit = index
 		self.bookView = bookView
 		isWholeLink = unit.isWholeLink
+		wholeFormula = unit.isWholeFormula ? unit.formulas[0].position : nil
 		list = container as? ListElement
 		super.init(accessibilityContainer: container)
 		switch unit.kind {
@@ -79,13 +114,21 @@ final class ParagraphElement: UIAccessibilityElement, BookElement {
 	}
 
 	override var accessibilityCustomActions: [UIAccessibilityCustomAction]? {
-		get { bookView?.bookmarkActions?(unit) }
+		get {
+			guard let bookView else { return nil }
+			let formulas = bookView.onShowFormula.map { bookView.model.unit(unit).formulaActions($0) } ?? []
+			return formulas + (bookView.bookmarkActions?(unit) ?? [])
+		}
 		set {}
 	}
 
 	/// Handled even when there is nothing to do, or VoiceOver taps the middle of the paragraph and may land on a link in it.
 	override func accessibilityActivate() -> Bool {
-		if isWholeLink { bookView?.onFollowLink?(unit, 0) }
+		if isWholeLink {
+			bookView?.onFollowLink?(unit, 0)
+		} else if let wholeFormula {
+			bookView?.onShowFormula?(wholeFormula)
+		}
 		return true
 	}
 }

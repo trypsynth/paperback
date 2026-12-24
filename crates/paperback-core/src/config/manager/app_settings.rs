@@ -2,7 +2,7 @@
 use toml::Value;
 
 use super::ConfigManager;
-use crate::document::PageLayout;
+use crate::{display::DisplaySettings, document::PageLayout, math::MathForm};
 
 /// What the page layout setting replaced: off kept every line apart.
 const OLD_JOIN_KEY: &str = "join_pdf_paragraphs";
@@ -112,7 +112,7 @@ impl ConfigManager {
 		let data = &self.data;
 		data.app.page_layout.unwrap_or_else(|| {
 			let joined = data.app.extra.get(OLD_JOIN_KEY).and_then(Value::as_bool).unwrap_or(true);
-			if joined { PageLayout::Automatic } else { PageLayout::Lines }
+			if joined { PageLayout::Automatic } else { PageLayout::DrawnLines }
 		})
 	}
 
@@ -124,6 +124,26 @@ impl ConfigManager {
 		data.app.page_layout = Some(layout);
 		data.app.extra.remove(OLD_JOIN_KEY);
 		self.dirty = true;
+	}
+
+	#[must_use]
+	pub fn get_math_form(&self) -> MathForm {
+		MathForm::from_key(&self.get_app_string("math_form", ""))
+	}
+
+	pub fn set_math_form(&mut self, form: MathForm) {
+		self.set_app_string("math_form", form.key());
+	}
+
+	/// How every document is shown, with formulas in words in the app's language.
+	#[must_use]
+	pub fn display_settings(&self) -> DisplaySettings {
+		let math_form = self.get_math_form();
+		DisplaySettings {
+			hide_images: self.get_app_bool("hide_images", false),
+			math_form,
+			math_language: if math_form == MathForm::Words { patois::locale() } else { String::new() },
+		}
 	}
 
 	pub fn set_app_int(&mut self, key: &str, value: i32) {
@@ -164,11 +184,11 @@ mod tests {
 	}
 
 	#[test]
-	fn turning_off_joined_paragraphs_carries_over_as_keeping_every_line() {
+	fn turning_off_joined_paragraphs_carries_over_as_keeping_every_line_as_drawn() {
 		let mut config = ConfigManager::new();
 		config.initialized = true;
 		config.set_app_bool(OLD_JOIN_KEY, false);
-		assert_eq!(config.get_page_layout(), PageLayout::Lines);
+		assert_eq!(config.get_page_layout(), PageLayout::DrawnLines);
 		config.set_page_layout(PageLayout::Automatic);
 		assert!(config.get_app_bool(OLD_JOIN_KEY, true), "the old key goes once the new one is set");
 	}

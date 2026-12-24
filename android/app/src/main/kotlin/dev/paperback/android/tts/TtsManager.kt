@@ -198,6 +198,10 @@ class TtsManager(private val context: Context, private val config: ConfigManager
 		precache(text)
 	}
 
+	/** Empty until the engine is ready, which has core use the app's language. */
+	val voiceLanguage: String
+		get() = voiceForRules()?.locale?.toLanguageTag().orEmpty()
+
 	fun precache(text: String) {
 		if (text.isBlank() || text == precachedText) return
 		currentPrecacheUtteranceId?.let { playback.remove(it) }

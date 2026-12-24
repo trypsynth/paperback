@@ -12,6 +12,7 @@ pub struct ReadingSettings {
 	pub navigation_wrap: bool,
 	pub line_start_navigation: bool,
 	pub highlight_found_text: bool,
+	pub expand_selection_from_cursor: bool,
 	pub reading_speed_wpm: i32,
 }
 
@@ -22,6 +23,7 @@ impl ReadingSettings {
 			navigation_wrap: config.get_app_bool("navigation_wrap", false),
 			line_start_navigation: config.get_app_bool("line_start_navigation", false),
 			highlight_found_text: config.get_app_bool("highlight_found_text", true),
+			expand_selection_from_cursor: config.get_app_bool("expand_selection_from_cursor", false),
 			reading_speed_wpm: config.get_app_int("reading_speed_wpm", 150).clamp(1, 2000),
 		}
 	}
@@ -32,6 +34,7 @@ impl ReadingSettings {
 		config.set_app_bool("line_start_navigation", self.line_start_navigation);
 		// Read at the next Find, so a match already selected isn't cleared out from under the reader as the dialog closes.
 		config.set_app_bool("highlight_found_text", self.highlight_found_text);
+		config.set_app_bool("expand_selection_from_cursor", self.expand_selection_from_cursor);
 		config.set_app_int("reading_speed_wpm", self.reading_speed_wpm);
 	}
 }
@@ -41,6 +44,7 @@ pub(super) struct ReadingTab {
 	navigation_wrap: CheckBox,
 	line_start_navigation: CheckBox,
 	highlight_found_text: CheckBox,
+	expand_selection_from_cursor: CheckBox,
 	reading_speed: SpinCtrl,
 }
 
@@ -57,6 +61,10 @@ impl ReadingTab {
 			// TRANSLATORS: Option to select the text Find matches; turned off, Find only moves the caret to the match
 			.with_label(&t("&Highlight found text"))
 			.build();
+		let expand_selection_from_cursor = CheckBox::builder(&panel)
+			// TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+			.with_label(&t("&Expand selection from original cursor position"))
+			.build();
 		let reading_speed_label =
 			// TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 			StaticText::builder(&panel).with_label(&t("&Reading speed (words per minute):")).build();
@@ -70,14 +78,23 @@ impl ReadingTab {
 		#[cfg(not(target_os = "windows"))]
 		line_start_navigation.show(false);
 		sizer.add(&highlight_found_text, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add(&expand_selection_from_cursor, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(reading_speed_label, &reading_speed, padding), 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
 		compact_go_menu.set_value(settings.compact_go_menu);
 		navigation_wrap.set_value(settings.navigation_wrap);
 		line_start_navigation.set_value(settings.line_start_navigation);
 		highlight_found_text.set_value(settings.highlight_found_text);
+		expand_selection_from_cursor.set_value(settings.expand_selection_from_cursor);
 		reading_speed.set_value(settings.reading_speed_wpm);
-		Self { compact_go_menu, navigation_wrap, line_start_navigation, highlight_found_text, reading_speed }
+		Self {
+			compact_go_menu,
+			navigation_wrap,
+			line_start_navigation,
+			highlight_found_text,
+			expand_selection_from_cursor,
+			reading_speed,
+		}
 	}
 
 	pub(super) fn values(&self) -> ReadingSettings {
@@ -86,6 +103,7 @@ impl ReadingTab {
 			navigation_wrap: self.navigation_wrap.is_checked(),
 			line_start_navigation: self.line_start_navigation.is_checked(),
 			highlight_found_text: self.highlight_found_text.is_checked(),
+			expand_selection_from_cursor: self.expand_selection_from_cursor.is_checked(),
 			reading_speed_wpm: self.reading_speed.value(),
 		}
 	}

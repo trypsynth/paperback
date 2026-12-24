@@ -40,8 +40,8 @@ use windows::{
 			},
 			Input::KeyboardAndMouse::{
 				INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
-				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DOWN,
-				VK_ESCAPE, VK_F4, VK_F5, VK_MENU, VK_OEM_1, VK_OEM_COMMA, VK_RETURN, VK_SHIFT,
+				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DELETE,
+				VK_DOWN, VK_ESCAPE, VK_F4, VK_F5, VK_MENU, VK_OEM_1, VK_OEM_COMMA, VK_RETURN, VK_SHIFT, VK_TAB,
 			},
 		},
 	},
@@ -100,6 +100,18 @@ impl Drop for App {
 
 pub fn launch(test_name: &str) -> App {
 	launch_with(test_name, |_| {})
+}
+
+/// Started with nothing to open, so the window comes up empty.
+pub fn launch_without_document(test_name: &str) -> App {
+	launch_without_document_with(test_name, |_| {})
+}
+
+pub fn launch_without_document_with(test_name: &str, configure: impl FnOnce(&mut ConfigData)) -> App {
+	let (base, _) = prepare(test_name, configure);
+	let child = spawn(&base.join("config"), None);
+	let pid = child.id();
+	App { child, pid, base }
 }
 
 pub fn launch_with(test_name: &str, configure: impl FnOnce(&mut ConfigData)) -> App {
@@ -400,6 +412,14 @@ pub fn ctrl_f4() {
 	chord(&[VK_CONTROL], VK_F4);
 }
 
+pub fn ctrl_tab() {
+	chord(&[VK_CONTROL], VK_TAB);
+}
+
+pub fn delete_key() {
+	send_key(VK_DELETE, KEYBD_EVENT_FLAGS(0));
+}
+
 pub fn enter() {
 	send_key(VK_RETURN, KEYBD_EVENT_FLAGS(0));
 }
@@ -519,6 +539,13 @@ impl Notifications {
 }
 
 impl Notifications {
+	/// How many times `text` has been announced since the last call that matched something, after giving a late duplicate `settle` to arrive.
+	pub fn count_after(&self, text: &str, settle: Duration) -> usize {
+		thread::sleep(settle);
+		let received = self.received.lock().expect("notification log").clone();
+		received[self.consumed.get()..].iter().filter(|(t, _)| t == text).count()
+	}
+
 	/// The first unread notification starting with `prefix`, however it is to be spoken; for text that depends on what was scanned.
 	pub fn wait_for_prefix(&self, prefix: &str, timeout: Duration) -> String {
 		let deadline = Instant::now() + timeout;

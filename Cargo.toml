@@ -64,7 +64,8 @@ too_many_lines = "allow"
 strip = true
 opt-level = "z"
 lto = true
-panic = "abort"
+# Not "abort": a document that panics its parser fails to open instead of closing the app, and MathCAT relies on catching its own. `paperback_core::panics` still ends the process on any other.
+panic = "unwind"
 codegen-units = 1
 
 # These are where reading and converting a document spends its time; size stays the goal for the GUI toolkit and everything else.

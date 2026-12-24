@@ -1,5 +1,5 @@
 use std::{
-	cell::Cell,
+	cell::{Cell, RefCell},
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
 	sync::Mutex,
@@ -18,9 +18,10 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
 	background::{Parsed, Window, parse_off_ui, when_free},
-	display_settings,
 	ocr::{joins_recognized_text, restore_recognized},
-	parse_settings, read_fingerprint, reading_path, title_or_filename,
+	parse_settings, read_fingerprint, reading_path,
+	reread::Request,
+	title_or_filename,
 };
 use crate::{
 	audio_player,
@@ -36,7 +37,7 @@ use crate::{
 			build_font_from_readability, set_line_length,
 		},
 		reader_input, scan_session,
-		text_render::load_window_into_ctrl,
+		text_render::{load_window_into_ctrl, set_link_marking},
 	},
 	working_copy::WorkingCopy,
 };
@@ -272,11 +273,16 @@ impl DocumentManager {
 			&local_path,
 			joins_recognized_text(&local_path, &path.to_string_lossy(), &config),
 		);
-		session.set_display_settings(display_settings(&config));
-		// Before any position is read or saved, since the config keeps them in the parsed text and converts through this.
-		config.set_display_map(&path.to_string_lossy(), session.display_map());
+		session.set_display_settings(config.display_settings());
+		// Before any position is read or saved, since the config keeps them in the parsed text, and moves them if that has changed since. A source view of a text file has the file's own entry, as they have the same content, but not its text.
+		if track {
+			config.follow_text(&path.to_string_lossy(), &session);
+		} else {
+			config.set_display_map(&path.to_string_lossy(), session.display_map());
+		}
 		let word_wrap = config.get_app_bool("word_wrap", true);
 		set_line_length(config.get_app_int("max_line_length", 0), word_wrap);
+		set_link_marking(config.get_app_bool("mark_links", true));
 		let text_ctrl =
 			reader_input::build_text_ctrl(panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
 		let rf = config.get_readability_font();
@@ -296,6 +302,7 @@ impl DocumentManager {
 		if let Some(start) = session.start_position() {
 			config.seed_document_position(&path_str, start);
 		}
+		config.seed_document_notes(&path_str, session.document_notes());
 		let doc_len = session.document_len();
 		let initial_pos = config.get_validated_document_position(&path_str, doc_len.as_pos()).unwrap_or_default();
 		let look = ParagraphLook {
@@ -336,9 +343,12 @@ impl DocumentManager {
 				disk_fingerprint: read_fingerprint(&local_path),
 				preferred_column: Cell::new(None),
 				selection_mark: Cell::new(None),
+				incremental_selection: RefCell::new(None),
 				window,
 				look: Cell::new(look),
 				ocr_job: None,
+				reading: None,
+				read_next: None,
 			},
 		);
 		if !password.is_empty() {
@@ -399,7 +409,7 @@ impl DocumentManager {
 			wx_utils::show_info(&self.notebook, messages::still_reading(), &title);
 			return false;
 		}
-		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let position = tab.reading_caret();
 		match ask_to_save_scan(&self.notebook, &title) {
 			CloseChoice::Cancel => false,
 			CloseChoice::Save => {
@@ -472,7 +482,7 @@ impl DocumentManager {
 			let path_str = tab.file_path.to_string_lossy();
 			let mut config = self.config.lock().unwrap();
 			if save_state && tab.track {
-				let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+				let position = tab.reading_caret();
 				config.set_document_position(&path_str, position);
 				config.set_document_audio_time(
 					&path_str,
@@ -481,6 +491,9 @@ impl DocumentManager {
 				let (history, history_index) = tab.session.get_history();
 				config.set_navigation_history(&path_str, history, history_index);
 				config.set_document_opened(&path_str, false);
+			}
+			if tab.track {
+				config.anchor_places(&path_str, &tab.session);
 			}
 			config.remove_opened_document(&path_str);
 			config.set_display_map(&path_str, &DisplayMap::default());
@@ -545,12 +558,13 @@ impl DocumentManager {
 			if !tab.track {
 				continue;
 			}
-			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let position = tab.reading_caret();
 			let path_str = tab.file_path.to_string_lossy();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
 			let (history, history_index) = tab.session.get_history();
 			config.set_navigation_history(&path_str, history, history_index);
+			config.anchor_places(&path_str, &tab.session);
 		}
 		config.flush();
 	}
@@ -572,11 +586,12 @@ impl DocumentManager {
 		if let Some(tab) = self.active_tab()
 			&& tab.track
 		{
-			let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+			let position = tab.reading_caret();
 			let path_str = tab.file_path.to_string_lossy();
 			let mut config = self.config.lock().unwrap();
 			config.set_document_position(&path_str, position);
 			config.set_document_audio_time(&path_str, tab.audio_player.as_ref().and_then(AudioPlayer::resume_point_ms));
+			config.anchor_places(&path_str, &tab.session);
 			config.flush();
 		}
 		self.last_position_save.set(Some(now));
@@ -650,7 +665,13 @@ fn finish_open(dm: &Rc<Mutex<DocumentManager>>, mut request: OpenRequest, parsed
 			let mut manager = dm.lock().unwrap();
 			manager.opening.retain(|opening| *opening != request.path);
 			let OpenRequest { path, password, track, then, .. } = &request;
-			manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select)
+			let opened =
+				manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select);
+			// A setting changed while it was opening.
+			if let Some(index) = manager.find_tab_by_path(path) {
+				manager.read_again(index, Request::settings());
+			}
+			opened
 		}
 		Parsed::Ready(Err(err)) if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) && !request.retried => {
 			let config = Rc::clone(&dm.lock().unwrap().config);

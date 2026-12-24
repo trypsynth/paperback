@@ -9,6 +9,7 @@ mod buffer;
 mod handle;
 mod marker;
 mod position;
+mod slice;
 mod stats;
 mod toc;
 
@@ -35,6 +36,8 @@ pub struct Document {
 	pub audio_only: bool,
 	/// Where the file says reading left off, as QRead's books keep it; used only until Paperback has a position of its own for the document.
 	pub start_position: Option<DocPos>,
+	/// Notes the reader made in the program the file comes from, as Kurzweil 1000's books keep them, each on the place it was made; taken into Paperback's own notes the first time the document is opened.
+	pub notes: Vec<(DocPos, String)>,
 }
 
 impl Document {
@@ -52,6 +55,7 @@ impl Document {
 			audio: None,
 			audio_only: false,
 			start_position: None,
+			notes: Vec::new(),
 		}
 	}
 
@@ -67,7 +71,7 @@ impl Document {
 		self
 	}
 
-	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position as well as the markers, which are sorted again afterwards.
+	/// The one way to edit a document's text: everything holding a position into it moves along, the table of contents, the link targets, a recording's clips and the file's own reading position and notes as well as the markers, which are sorted again afterwards.
 	pub fn replace_ranges(&mut self, edits: Vec<Edit>) -> ReplaceOutcome {
 		let outcome = self.buffer.replace_ranges(edits);
 		if outcome.is_empty() {
@@ -80,6 +84,9 @@ impl Document {
 			audio.shift_positions(|position| outcome.shift(position));
 		}
 		self.start_position = self.start_position.map(|position| outcome.shift(position));
+		for (position, _) in &mut self.notes {
+			*position = outcome.shift(*position);
+		}
 		// Left behind, every entry after a recognized page pointed into the text before it.
 		let mut toc: Vec<&mut TocItem> = self.toc_items.iter_mut().collect();
 		while let Some(item) = toc.pop() {
@@ -132,19 +139,22 @@ pub enum PageLayout {
 	Columns,
 	/// As `Columns`, but every line kept apart, for code listings, poetry and clauses whose line breaks are the content.
 	Lines,
+	/// As `Automatic`, but every line kept apart: no columns are looked for, so a table whose cells wrap keeps each cell together,
+	/// where reading by columns took its lines across the row and mixed the cells.
+	DrawnLines,
 }
 
 impl PageLayout {
-	pub const ALL: [Self; 3] = [Self::Automatic, Self::Columns, Self::Lines];
+	pub const ALL: [Self; 4] = [Self::Automatic, Self::Columns, Self::Lines, Self::DrawnLines];
 
 	#[must_use]
 	pub const fn joins_lines(self) -> bool {
-		!matches!(self, Self::Lines)
+		matches!(self, Self::Automatic | Self::Columns)
 	}
 
 	#[must_use]
 	pub const fn reads_by_columns(self) -> bool {
-		!matches!(self, Self::Automatic)
+		matches!(self, Self::Columns | Self::Lines)
 	}
 
 	/// Whether the document at `path` is of a format read off laid-out pages, the only ones a page layout changes.
@@ -157,7 +167,7 @@ impl PageLayout {
 	}
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ParseSettings {
 	pub render_tables_inline: bool,
 	pub page_layout: PageLayout,

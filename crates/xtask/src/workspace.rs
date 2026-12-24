@@ -60,9 +60,6 @@ pub const QUICK_PROFILE: [&str; 8] = [
 ];
 pub const QUICK_RUSTC: [&str; 3] = ["--", "-C", "lto=thin"];
 
-/// The desktop aborts on a panic, but the mobile core must unwind: uniffi can only turn a panic into a Swift or Kotlin error it catches, and a worker thread's panic only ends that thread, where abort took the whole app down with no message.
-pub const MOBILE_UNWIND: [&str; 2] = ["--config", "profile.release.panic=\"unwind\""];
-
 pub fn build_host_ffi_library(cargo: &str) -> Result<PathBuf, Box<dyn Error>> {
 	let status = Command::new(cargo)
 		.current_dir(project_root())

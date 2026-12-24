@@ -1,14 +1,26 @@
 //! The display step of #1425. Settings that change only how a document is shown, such as hiding its images, make the shown text from the parsed text without parsing the file again, and a [`DisplayMap`] converts positions between the two. Saved positions stay in the parsed text, so no display setting moves a bookmark, a note or the last position.
 
-use std::{collections::HashSet, ops::Range};
+use std::{
+	collections::{HashMap, HashSet},
+	ops::Range,
+};
 
-use crate::document::{DocLen, DocPos, Document, Edit, MarkerType};
+use rayon::prelude::*;
+
+use crate::{
+	document::{DocLen, DocPos, Document, Edit, Marker, MarkerType},
+	math::{self, MathForm},
+};
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
-#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct DisplaySettings {
 	/// Pictures and figures leave the text with their descriptions, so reading and G don't stop at them (#1357). Scanned and comic pages keep theirs, since there the picture is the page and OCR reads it.
 	pub hide_images: bool,
+	/// Formulas are parsed to `AsciiMath`, so any other form replaces their text (#854).
+	pub math_form: MathForm,
+	/// The language of formulas shown in words, a tag such as `pt-BR`; empty with any other form, where it would only make equal settings differ.
+	pub math_language: String,
 }
 
 /// One stretch of the parsed text that the shown text has differently: `parsed_start..parsed_end` is shown as `shown_len` characters from `shown_start`.
@@ -38,14 +50,14 @@ impl DisplayMap {
 		self.spans.is_empty()
 	}
 
-	/// A position inside a stretch the shown text leaves out, such as a hidden picture, is shown where the text after it starts.
+	/// A position inside a stretch the shown text leaves out, such as a hidden picture, is shown where the text after it starts, and one inside a formula shown another way at its start, as nothing in one form says where that is in the other.
 	#[must_use]
 	pub fn to_shown(&self, parsed: DocPos) -> DocPos {
 		let after = self.spans.partition_point(|span| span.parsed_end <= parsed);
 		if let Some(span) = self.spans.get(after)
 			&& span.parsed_start <= parsed
 		{
-			return span.shown_start + (parsed - span.parsed_start).min(span.shown_len);
+			return span.shown_start;
 		}
 		after.checked_sub(1).map_or(parsed, |before| {
 			let span = &self.spans[before];
@@ -60,7 +72,7 @@ impl DisplayMap {
 		if let Some(span) = self.spans.get(after)
 			&& span.shown_start <= shown
 		{
-			return span.parsed_start + (shown - span.shown_start).min(span.parsed_end - span.parsed_start);
+			return span.parsed_start;
 		}
 		after.checked_sub(1).map_or(shown, |before| {
 			let span = &self.spans[before];
@@ -71,11 +83,11 @@ impl DisplayMap {
 	/// Like [`Self::to_parsed`], except that where stretches were left out it is the parsed text before them, so an edit starting there takes them in too.
 	#[must_use]
 	pub fn to_parsed_start(&self, shown: DocPos) -> DocPos {
-		let at = self.spans.partition_point(|span| span.shown_end() < shown);
+		let at = self.spans.partition_point(|span| {
+			span.shown_end() < shown || (span.shown_end() == shown && span.shown_len > DocLen::ZERO)
+		});
 		match self.spans.get(at) {
-			Some(span) if span.shown_start <= shown => {
-				span.parsed_start + (shown - span.shown_start).min(span.parsed_end - span.parsed_start)
-			}
+			Some(span) if span.shown_start <= shown => span.parsed_start,
 			_ => self.to_parsed(shown),
 		}
 	}
@@ -106,10 +118,7 @@ fn shifted(position: DocPos, delta: i64) -> DocPos {
 
 /// The shown text for `parsed` under `settings`, with the map between the two; `None` when the settings leave the document as it is.
 #[must_use]
-pub fn build(parsed: &Document, settings: DisplaySettings) -> Option<(Document, DisplayMap)> {
-	if !settings.hide_images {
-		return None;
-	}
+pub fn build(parsed: &Document, settings: &DisplaySettings) -> Option<(Document, DisplayMap)> {
 	let pages: HashSet<DocPos> = parsed
 		.buffer
 		.markers
@@ -118,25 +127,88 @@ pub fn build(parsed: &Document, settings: DisplaySettings) -> Option<(Document, 
 		.map(|marker| marker.position)
 		.collect();
 	let is_hidden = |mtype: MarkerType, position: DocPos| {
-		matches!(mtype, MarkerType::Image | MarkerType::Figure) && !pages.contains(&position)
+		settings.hide_images && matches!(mtype, MarkerType::Image | MarkerType::Figure) && !pages.contains(&position)
 	};
-	if !parsed.buffer.markers.iter().any(|marker| is_hidden(marker.mtype, marker.position)) {
+	let any_hidden = parsed.buffer.markers.iter().any(|marker| is_hidden(marker.mtype, marker.position));
+	let pictures = if any_hidden { picture_edits(parsed, &is_hidden) } else { Vec::new() };
+	let formulas = formula_edits(parsed, settings, &pictures);
+	if !any_hidden && formulas.is_empty() {
 		return None;
 	}
-	let edits = picture_edits(parsed, &is_hidden);
 	let mut shown = parsed.clone();
 	shown.buffer.markers.retain(|marker| {
 		let end = marker.position + marker.length;
-		let consumed = edits.iter().any(|edit| {
+		let consumed = pictures.get(pictures.partition_point(|edit| edit.end < end)).is_some_and(|edit| {
 			marker.position >= edit.start
 				&& end <= edit.end
 				&& (marker.length > DocLen::ZERO || marker.position > edit.start)
 		});
 		!is_hidden(marker.mtype, marker.position) && !consumed
 	});
+	rewrite_marker_texts(&mut shown.buffer.markers, parsed, &formulas);
+	let mut edits = pictures;
+	edits.extend(formulas);
+	edits.sort_by_key(|edit| edit.start);
 	let map = DisplayMap::of_edits(&edits);
 	shown.replace_ranges(edits);
 	Some((shown, map))
+}
+
+/// Each formula outside `pictures`, which are sorted, in the form asked for. One that can't be written that way keeps its text.
+fn formula_edits(parsed: &Document, settings: &DisplaySettings, pictures: &[Edit]) -> Vec<Edit> {
+	if settings.math_form == MathForm::AsciiMath {
+		return Vec::new();
+	}
+	let buffer = &parsed.buffer;
+	let mut formulas: Vec<&Marker> = buffer
+		.markers
+		.iter()
+		.filter(|marker| marker.mtype == MarkerType::Formula && marker.length > DocLen::ZERO)
+		.filter(|marker| {
+			let next = pictures.partition_point(|edit| edit.end <= marker.position);
+			pictures.get(next).is_none_or(|edit| edit.start >= marker.position + marker.length)
+		})
+		.collect();
+	formulas.sort_by_key(|marker| marker.position);
+	formulas.dedup_by(|next, kept| next.position < kept.position + kept.length);
+	let mut sources: Vec<&str> = formulas.iter().map(|marker| marker.reference.as_str()).collect();
+	sources.sort_unstable();
+	sources.dedup();
+	// Each thread first spends some 50 ms starting MathCAT, so a few formulas stay on one.
+	let written: HashMap<&str, String> = sources
+		.par_iter()
+		.with_min_len(64)
+		.filter_map(|mathml| Some((*mathml, math::shown(mathml, settings.math_form, &settings.math_language)?)))
+		.collect();
+	formulas
+		.into_iter()
+		.filter_map(|marker| {
+			let text = written.get(marker.reference.as_str())?.clone();
+			let end = (marker.position + marker.length).min(buffer.end());
+			Some(Edit { start: marker.position, end, text })
+		})
+		.collect()
+}
+
+/// What a formula, or a heading or link holding one, is announced as follows the text.
+fn rewrite_marker_texts(markers: &mut [Marker], parsed: &Document, formulas: &[Edit]) {
+	for marker in markers.iter_mut().filter(|marker| !marker.text.is_empty() && marker.length > DocLen::ZERO) {
+		let end = marker.position + marker.length;
+		let inside = &formulas[formulas.partition_point(|edit| edit.start < marker.position)..];
+		let inside = &inside[..inside.partition_point(|edit| edit.end <= end)];
+		if inside.is_empty() || marker.text != parsed.buffer.text(marker.position..end).trim() {
+			continue;
+		}
+		let mut text = String::new();
+		let mut copied_to = marker.position;
+		for edit in inside {
+			text.push_str(parsed.buffer.text(copied_to..edit.start));
+			text.push_str(&edit.text);
+			copied_to = edit.end;
+		}
+		text.push_str(parsed.buffer.text(copied_to..end));
+		marker.text = text.trim().to_string();
+	}
 }
 
 /// Each run of hidden pictures, with the line break of a line they have to themselves (and a blank line, where one each side would leave two), or one of the spaces either side of them in a sentence, so no blank line or double space is left.

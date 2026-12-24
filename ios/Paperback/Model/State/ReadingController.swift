@@ -140,8 +140,7 @@ final class ReadingController {
 	func playCurrentSegment() {
 		let text = textToStartReadingFrom
 		guard !text.isEmpty else { return }
-		ttsManager.speak(text)
-		prefetchAdjacentSegments(around: ttsPosition)
+		speakShown(text)
 	}
 
 	/// A heading or page found from a position is the next one, and there is none past the last, so reading by one starts with the paragraph here instead; otherwise Play spoke the next marker's title, or nothing at all (#1363).
@@ -189,8 +188,7 @@ final class ReadingController {
 		guard step.found else { return false }
 		land(on: step)
 		if speak {
-			ttsManager.speak(step.text)
-			prefetchAdjacentSegments(around: step.position)
+			speakShown(step.text)
 		} else {
 			// Discard any paused buffer so pressing play starts at the new position.
 			if ttsManager.isPaused { ttsManager.stop() }
@@ -221,8 +219,7 @@ final class ReadingController {
 		let step = session.readingStep(position: ttsPosition, unit: .segment(segmentType: .paragraph), direction: .next)
 		guard step.found else { return }
 		land(on: step)
-		ttsManager.speak(step.text, isAutoAdvance: isAutoAdvance)
-		prefetchAdjacentSegments(around: step.position)
+		speakShown(step.text, isAutoAdvance: isAutoAdvance)
 	}
 
 	func announceNavigationCue(_ text: String) {
@@ -238,9 +235,17 @@ final class ReadingController {
 		}
 	}
 
-	func prefetchAdjacentSegments(around position: Int64) {
+	/// `text` is what's shown at the reading position; a formula in it is spoken in words, however it's shown.
+	func speakShown(_ text: String, isAutoAdvance: Bool = false) {
+		let spoken = activeSession?.spokenText(
+			position: ttsPosition, text: text, voiceLanguage: ttsManager.voiceLanguage)
+		ttsManager.speak(spoken ?? text, isAutoAdvance: isAutoAdvance)
+		prefetchAdjacentSegments(around: ttsPosition)
+	}
+
+	private func prefetchAdjacentSegments(around position: Int64) {
 		guard let session = activeSession else { return }
-		let ahead = session.readingAhead(position: position)
+		let ahead = session.readingAhead(position: position, voiceLanguage: ttsManager.voiceLanguage)
 		ttsManager.prefetch(upcoming: [ahead.next, ahead.afterNext].filter { !$0.isEmpty })
 		if !ahead.previous.isEmpty {
 			ttsManager.prefetchPrev(ahead.previous)
@@ -262,8 +267,7 @@ final class ReadingController {
 		guard step.found else { return }
 		land(on: step)
 		if ttsManager.isSpeaking {
-			ttsManager.speak(step.text)
-			prefetchAdjacentSegments(around: step.position)
+			speakShown(step.text)
 		} else {
 			if ttsManager.isPaused { ttsManager.stop() }
 			announceNavigationCue(step.text)
@@ -390,8 +394,7 @@ final class ReadingController {
 			return true
 		}
 		if speak {
-			ttsManager.speak(currentSegmentText)
-			prefetchAdjacentSegments(around: ttsPosition)
+			speakShown(currentSegmentText)
 		} else {
 			// Discard any paused buffer so pressing play starts at the new position.
 			if ttsManager.isPaused { ttsManager.stop() }
@@ -497,8 +500,7 @@ final class ReadingController {
 		if seekAudioToPercent(percent) { return }
 		goToPercent(percent)
 		if ttsManager.isSpeaking {
-			ttsManager.speak(currentSegmentText)
-			prefetchAdjacentSegments(around: ttsPosition)
+			speakShown(currentSegmentText)
 		} else if ttsManager.isPaused {
 			// A paused buffer holds the old place's speech.
 			ttsManager.stop()
@@ -523,8 +525,7 @@ final class ReadingController {
 		}
 		guard shouldAnnounce else { return }
 		if ttsManager.isSpeaking {
-			ttsManager.speak(currentSegmentText)
-			prefetchAdjacentSegments(around: position)
+			speakShown(currentSegmentText)
 		} else {
 			if ttsManager.isPaused { ttsManager.stop() }
 			announceNavigationCue(currentSegmentText)

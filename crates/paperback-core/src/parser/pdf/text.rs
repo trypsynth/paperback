@@ -1,7 +1,7 @@
 use std::{
 	cell::Cell,
 	collections::{HashMap, HashSet},
-	iter,
+	iter, mem,
 };
 
 use smallvec::SmallVec;
@@ -344,7 +344,7 @@ fn measure_line(text_page: &TextPage, chars: &[(char, usize)]) -> Line {
 
 pub(super) fn extract_text_lines(text_page: &TextPage, evidence: &mut PageEvidence, by_columns: bool) -> Vec<Line> {
 	let char_count = text_page.char_count();
-	let mut result: Vec<Line> = Vec::new();
+	let mut runs: Vec<Vec<(char, usize)>> = Vec::new();
 	// Kept with their pdfium index so each line can be reordered visual to logical before paragraph joining.
 	let mut current_chars: Vec<(char, usize)> = Vec::new();
 	let mut previous_char = None;
@@ -355,9 +355,7 @@ pub(super) fn extract_text_lines(text_page: &TextPage, evidence: &mut PageEviden
 	for (at, (i, &ch)) in (0..char_count).zip(page.iter()).enumerate() {
 		let Some(ch) = ch else { continue };
 		if ends_line(ch, previous_char) {
-			let line = measure_line(text_page, &current_chars);
-			current_chars.clear();
-			result.push(line);
+			runs.push(mem::take(&mut current_chars));
 		} else if ch == LINE_END_HYPHEN {
 			if evidence.keeps_line_end_hyphen(&context, at) {
 				current_chars.push(('-', i));
@@ -370,9 +368,108 @@ pub(super) fn extract_text_lines(text_page: &TextPage, evidence: &mut PageEviden
 		previous_char = Some(ch);
 	}
 	if !current_chars.is_empty() {
-		result.push(measure_line(text_page, &current_chars));
+		runs.push(current_chars);
 	}
+	let stitched = stitch_raised_runs(runs, |run| run_ends(text_page, run));
+	let result: Vec<Line> = stitched.iter().map(|run| measure_line(text_page, run)).collect();
 	if by_columns { read_by_columns(result) } else { restore_reading_order(result) }
+}
+
+/// Where a run's text sits: its baseline and size where it starts and ends, and how far right it reaches.
+struct RunEnds {
+	first_left: f64,
+	first_baseline: f64,
+	first_size: f64,
+	last_right: f64,
+	last_baseline: f64,
+	last_size: f64,
+}
+
+fn run_ends(text_page: &TextPage, run: &[(char, usize)]) -> Option<RunEnds> {
+	let mut printing =
+		run.iter().filter(|(c, _)| !c.is_whitespace()).filter_map(|&(_, i)| Some((text_page.char(i)?, i)));
+	let (first, first_index) = printing.next()?;
+	let (last, last_index) = printing.next_back().unwrap_or((first, first_index));
+	Some(RunEnds {
+		first_left: first.bounds().left,
+		first_baseline: first.origin().y,
+		first_size: effective_font_size(text_page, first_index),
+		last_right: last.bounds().right,
+		last_baseline: last.origin().y,
+		last_size: effective_font_size(text_page, last_index),
+	})
+}
+
+/// pdfium ends a line wherever the baseline moves, so "O(n²) time" came as "O(n", a raised "2" and ") time", three lines that the
+/// column and line layouts then sorted by height, putting the end of the sentence before its start. A run that picks up where the one
+/// before it stops, near its baseline, is joined back on. A smaller raised or lowered run of digits and signs is written as
+/// superscript or subscript characters, so it reads as an exponent or an index rather than as a number run into the word.
+fn stitch_raised_runs(
+	runs: Vec<Vec<(char, usize)>>,
+	measure: impl Fn(&[(char, usize)]) -> Option<RunEnds>,
+) -> Vec<Vec<(char, usize)>> {
+	let mut stitched: Vec<Vec<(char, usize)>> = Vec::with_capacity(runs.len());
+	// The baseline and size of the text that raised and lowered runs sit beside, for as long as runs keep being joined.
+	let mut base: Option<(f64, f64)> = None;
+	let mut previous: Option<RunEnds> = None;
+	for mut run in runs {
+		let ends = measure(&run);
+		let joint = previous
+			.as_ref()
+			.zip(ends.as_ref())
+			.zip(base)
+			.and_then(|((before, after), base)| continues(before, after, base));
+		if let (Some((shift, gap)), Some(line), Some((_, size)), Some(after)) =
+			(joint, stitched.last_mut(), base, ends.as_ref())
+		{
+			if after.first_size < size * 0.9 && shift.abs() > size * 0.15 {
+				write_as_script(&mut run, shift > 0.0);
+			} else {
+				base = Some((after.last_baseline, after.last_size));
+			}
+			// pdfium leaves out the space at a break it made itself, which ran "O(n²) log n" together.
+			// Never inside brackets or before punctuation, where a glyph's own side bearing makes a gap that is no space.
+			let spaced =
+				|c: Option<&(char, usize)>, or: &str| c.is_some_and(|&(c, _)| c.is_whitespace() || or.contains(c));
+			if gap > size * 0.15
+				&& !spaced(line.last(), "([{")
+				&& !spaced(run.first(), ")]},.;:!?")
+				&& let Some(&(_, index)) = run.first()
+			{
+				line.push((' ', index));
+			}
+			line.extend(run);
+		} else {
+			base = ends.as_ref().map(|ends| (ends.last_baseline, ends.last_size));
+			stitched.push(run);
+		}
+		if ends.is_some() {
+			previous = ends;
+		}
+	}
+	stitched
+}
+
+/// How far above the base text's baseline `after` starts, and how far right of `before`, if it picks up within an em of where `before` stops and near its line.
+fn continues(before: &RunEnds, after: &RunEnds, (baseline, size): (f64, f64)) -> Option<(f64, f64)> {
+	let gap = after.first_left - before.last_right;
+	let shift = after.first_baseline - baseline;
+	(size > 0.0 && (-COORDINATE_EPSILON..=size).contains(&gap) && shift.abs() <= size * 0.6).then_some((shift, gap))
+}
+
+const DIGITS: &str = "0123456789+-=()";
+const SUPERSCRIPTS: &str = "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾";
+const SUBSCRIPTS: &str = "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎";
+
+/// Only when every printing character has a superscript or subscript form, so a raised word stays as it was written.
+fn write_as_script(run: &mut [(char, usize)], raised: bool) {
+	let forms = if raised { SUPERSCRIPTS } else { SUBSCRIPTS };
+	let form = |c: char| DIGITS.chars().position(|digit| digit == c).and_then(|at| forms.chars().nth(at));
+	if run.iter().all(|&(c, _)| c.is_whitespace() || form(c).is_some()) {
+		for (c, _) in run.iter_mut() {
+			*c = form(*c).unwrap_or(*c);
+		}
+	}
 }
 
 struct LineEdges {
@@ -477,9 +574,94 @@ mod tests {
 	use std::slice;
 
 	use super::{
-		PageEvidence, Rect, WordPages, confirms, covering_hides, ends_line, looks_monospaced, sanitize_pdf_text,
-		space_is_invisible,
+		PageEvidence, Rect, RunEnds, WordPages, confirms, covering_hides, ends_line, looks_monospaced,
+		sanitize_pdf_text, space_is_invisible, stitch_raised_runs,
 	};
+
+	/// A run of text as pdfium broke it off: its text, where it starts and stops across the page, its baseline and its size.
+	type Run = (&'static str, f64, f64, f64, f64);
+
+	/// Stitches runs placed as given, each character numbered by its place in the page's text.
+	fn stitched(runs: &[Run]) -> Vec<String> {
+		let mut next = 0;
+		let numbered: Vec<Vec<(char, usize)>> = runs
+			.iter()
+			.map(|(text, ..)| {
+				text.chars()
+					.map(|c| {
+						next += 1;
+						(c, next - 1)
+					})
+					.collect()
+			})
+			.collect();
+		let measure = |run: &[(char, usize)]| {
+			let start = run.iter().find(|(c, _)| *c != ' ')?.1;
+			let mut first = 0;
+			let &(_, left, right, baseline, size) = runs.iter().find(|(text, ..)| {
+				first += text.chars().count();
+				start < first
+			})?;
+			Some(RunEnds {
+				first_left: left,
+				first_baseline: baseline,
+				first_size: size,
+				last_right: right,
+				last_baseline: baseline,
+				last_size: size,
+			})
+		};
+		stitch_raised_runs(numbered, measure).iter().map(|run| run.iter().map(|(c, _)| c).collect()).collect()
+	}
+
+	/// The algorithms book that brought this in, page 357: pdfium gave "O(n", the raised "2" and ") implementation" as three lines,
+	/// which reading by columns put in order of height, the "2" first.
+	#[test]
+	fn a_superscript_split_off_by_pdfium_rejoins_its_line() {
+		assert_eq!(
+			stitched(&[
+				("Compare this to the O(n", 72.0, 190.6, 500.0, 10.0),
+				("2", 190.7, 194.2, 503.6, 7.0),
+				(") implementation.", 194.4, 260.0, 500.0, 10.0),
+			]),
+			["Compare this to the O(n²) implementation."]
+		);
+	}
+
+	/// pdfium leaves out the space where it broke the line, and keeps none where a bracket's side bearing leaves a gap.
+	#[test]
+	fn a_rejoined_superscript_gets_back_the_space_after_it_and_no_other() {
+		assert_eq!(
+			stitched(&[
+				("is O(n", 72.0, 100.0, 500.0, 10.0),
+				("2", 100.1, 103.6, 503.6, 7.0),
+				("log n)", 106.2, 130.0, 500.0, 10.0)
+			]),
+			["is O(n² log n)"]
+		);
+	}
+
+	/// Only digits and signs have superscript forms; letters raised on a line are joined back but left as they are.
+	#[test]
+	fn a_raised_word_rejoins_its_line_unchanged() {
+		assert_eq!(
+			stitched(&[
+				("the 4", 72.0, 95.0, 500.0, 10.0),
+				("th", 95.1, 100.0, 503.6, 7.0),
+				("edition", 102.5, 130.0, 500.0, 10.0)
+			]),
+			["the 4th edition"]
+		);
+	}
+
+	/// The next line of a paragraph starts back at the margin, below, and is never joined on.
+	#[test]
+	fn the_next_line_down_stays_a_line_of_its_own() {
+		assert_eq!(
+			stitched(&[("the end of one line", 72.0, 300.0, 500.0, 10.0), ("and the next", 72.0, 140.0, 488.0, 10.0)]),
+			["the end of one line", "and the next"]
+		);
+	}
 
 	/// The SELVAS NFB-NEWSLINE guide and the Mantis Q40 conformance report both lost real hyphens here.
 	#[test]

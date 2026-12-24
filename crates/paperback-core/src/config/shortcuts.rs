@@ -86,8 +86,14 @@ impl ShortcutsConfig {
 				None => None,
 			}
 		} else {
-			action.default_chord()
+			action.default_chord().filter(|chord| !self.is_bound_to_another(action, chord))
 		}
+	}
+
+	fn is_bound_to_another(&self, action: ActionId, chord: &KeyChord) -> bool {
+		self.bindings.iter().any(|(&other, bound)| {
+			other != action && bound.as_deref().and_then(KeyChord::parse).is_some_and(|bound| bound == *chord)
+		})
 	}
 
 	pub fn chords(&self) -> Vec<(ActionId, KeyChord)> {
@@ -132,6 +138,16 @@ impl ShortcutsConfig {
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	#[test]
+	fn a_custom_binding_wins_over_another_actions_default() {
+		let mut config = ShortcutsConfig::default();
+		config.set_chord(ActionId::ToggleWordWrap, KeyChord::parse("F6"));
+		assert_eq!(config.get_chord(ActionId::ExpandSelection), None);
+		assert_eq!(config.get_chord(ActionId::ToggleWordWrap), KeyChord::parse("F6"));
+		config.reset_action(ActionId::ToggleWordWrap);
+		assert_eq!(config.get_chord(ActionId::ExpandSelection), KeyChord::parse("F6"));
+	}
 
 	#[test]
 	fn a_binding_for_an_action_that_no_longer_exists_is_dropped() {
@@ -285,12 +301,13 @@ mod tests {
 	}
 
 	#[test]
-	fn tools_category_holds_the_remaining_seven() {
+	fn tools_category_holds_the_tools_actions() {
 		assert_eq!(
 			ShortcutCategory::Tools.actions(),
 			[
 				ActionId::WordCount,
 				ActionId::DocumentInfo,
+				ActionId::ExportSelection,
 				ActionId::Options,
 				ActionId::SleepTimer,
 				ActionId::BatchOcr,
@@ -317,8 +334,20 @@ mod tests {
 				ActionId::SetSelectionStart,
 				ActionId::CopyFromSelectionStart,
 				ActionId::JumpToSelectionStart,
+				ActionId::ExpandSelection,
+				ActionId::ReduceSelection,
+				ActionId::ReadSelection,
 			]
 		);
+	}
+
+	/// 345 is `WXK_F6`, the key code the text control reports.
+	#[test]
+	fn incremental_selection_shortcuts_are_f6_shift_f6_and_ctrl_f6() {
+		let sc = ShortcutsConfig::default();
+		assert_eq!(sc.find_action(345, false, false, false), Some(ActionId::ExpandSelection));
+		assert_eq!(sc.find_action(345, false, false, true), Some(ActionId::ReduceSelection));
+		assert_eq!(sc.find_action(345, true, false, false), Some(ActionId::ReadSelection));
 	}
 
 	#[test]

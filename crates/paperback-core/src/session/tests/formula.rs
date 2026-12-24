@@ -4,7 +4,7 @@ use rstest::{fixture, rstest};
 use scraper::{Html, Selector};
 
 use super::*;
-use crate::{document::DocLen, util::test_support::TempDir};
+use crate::{display::DisplaySettings, document::DocLen, math::MathForm, util::test_support::TempDir};
 
 const MATHML: &str = "<math><mi>x</mi><mo>=</mo><mn>1</mn></math>";
 
@@ -98,6 +98,17 @@ fn reference_uses_the_half_open_extent() {
 }
 
 #[test]
+fn the_formula_page_holds_the_mathml_and_fits_a_phone() {
+	let session = formula_session();
+	let page = session.formula_page(9.into(), false).expect("a formula is there");
+	assert!(page.contains(MATHML) && !page.contains("aria-label"), "{page}");
+	assert!(page.contains("width=device-width") && page.contains("color-scheme: light dark"), "{page}");
+	assert!(session.formula_page(2.into(), false).is_none());
+	let named = session.formula_page(9.into(), true).expect("a formula is there");
+	assert!(named.contains("<div role=\"img\" aria-label=\"x ") && named.contains(" 1\"><math>"), "{named}");
+}
+
+#[test]
 fn missing_reference_does_not_activate() {
 	let mut buffer = DocumentBuffer::with_content("x".to_string());
 	buffer.add_marker(Marker::new(MarkerType::Formula, 0.into()).with_length(1.into()));
@@ -133,4 +144,46 @@ fn text_segment_navigates_formulas() {
 	assert_eq!(segment.start_pos, 7);
 	assert_eq!(segment.end_pos, 12);
 	assert_eq!(segment.text, "x = 1");
+}
+
+#[rstest]
+fn a_place_survives_math_being_shown_another_way(mut markdown: MarkdownSession) {
+	let after = |session: &DocumentSession| DocLen::of(session.content().split("After").next().unwrap()).as_pos();
+	let parsed = after(&markdown.session);
+	let words =
+		DisplaySettings { math_form: MathForm::Words, math_language: "en".to_string(), ..DisplaySettings::default() };
+	markdown.session.set_display_settings(words);
+	assert!(markdown.session.content().starts_with("Before x squared."), "{}", markdown.session.content());
+	assert_eq!(markdown.session.to_shown(parsed), after(&markdown.session));
+	assert_eq!(markdown.session.navigate_formula(0.into(), false, true).marker_text, "x squared");
+	let view = markdown.session.get_formula_at_position(10.into()).expect("the formula view");
+	assert!(view.contains("<msup>"), "{view}");
+	markdown.session.set_display_settings(DisplaySettings::default());
+	assert_eq!(after(&markdown.session), parsed);
+}
+
+#[rstest]
+#[case(MathForm::AsciiMath)]
+#[case(MathForm::Nemeth)]
+fn a_formula_is_spoken_in_words_whatever_it_is_shown_as(mut markdown: MarkdownSession, #[case] form: MathForm) {
+	markdown.session.set_display_settings(DisplaySettings { math_form: form, ..DisplaySettings::default() });
+	let session = &markdown.session;
+	let spoken = |step: ReadingStepFfi| session.spoken_text(step.position, step.text, "en-US".to_string());
+	let step = |unit, direction| session.reading_step(0.into(), unit, direction);
+	let by = |segment_type| StepUnitFfi::Segment { segment_type };
+	let paragraph = step(by(SegmentTypeFfi::Paragraph), SegmentDirectionFfi::Current);
+	assert!(!paragraph.text.contains("squared"), "{}", paragraph.text);
+	assert_eq!(spoken(paragraph), "Before x squared.");
+	assert_eq!(spoken(step(by(SegmentTypeFfi::Formula), SegmentDirectionFfi::Next)), "x squared");
+	// A match past the paragraph's start is read with the whole paragraph.
+	let find = StepUnitFfi::Find {
+		query: "fore".to_string(),
+		options: SearchOptionsFfi { forward: true, match_case: false, whole_word: false, regex: false },
+	};
+	let found = step(find, SegmentDirectionFfi::Current);
+	assert_eq!(found.position, 2);
+	assert_eq!(spoken(found), "Before x squared.");
+	let after = session.reading_step(0.into(), by(SegmentTypeFfi::Paragraph), SegmentDirectionFfi::Next);
+	assert_eq!(session.reading_ahead(after.position, "en".to_string()).previous, "Before x squared.");
+	assert_eq!(session.spoken_text(0.into(), "Not here.".to_string(), "en".to_string()), "Not here.");
 }

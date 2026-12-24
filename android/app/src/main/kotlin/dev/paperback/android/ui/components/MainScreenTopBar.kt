@@ -105,7 +105,9 @@ private fun pageLayoutChoices(): List<Pair<PageLayout?, String>> = listOf(
 	// TRANSLATORS: Choice in the Page Layout menu: the open document's own reading order is ignored and the columns of each page are found from where the text sits, for documents read out of order
 	PageLayout.COLUMNS to t("By Columns"),
 	// TRANSLATORS: Choice in the Page Layout menu: like By Columns, but every line is kept apart instead of joined into paragraphs, for code, poetry and lists of clauses
-	PageLayout.LINES to t("By Columns, Every Line Apart")
+	PageLayout.LINES to t("By Columns, Every Line Apart"),
+	// TRANSLATORS: Choice in the Page Layout menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+	PageLayout.DRAWN_LINES to t("Every Line Apart, in the Document's Order")
 )
 
 @OptIn(ExperimentalMaterial3Api::class)

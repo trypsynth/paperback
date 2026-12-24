@@ -14,11 +14,11 @@ use serde::Deserialize;
 
 use crate::{
 	app_store, docs,
-	workspace::{
-		MOBILE_CORE_FEATURES, MOBILE_UNWIND, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root,
-		quick_build,
-	},
+	workspace::{MOBILE_CORE_FEATURES, QUICK_PROFILE, QUICK_RUSTC, build_host_ffi_library, project_root, quick_build},
 };
+
+const DEVICE_TARGET: &str = "aarch64-apple-ios";
+const SIMULATOR_TARGET: &str = "aarch64-apple-ios-sim";
 
 #[derive(Parser)]
 #[command(
@@ -93,7 +93,8 @@ pub fn ios() -> Result<(), Box<dyn Error>> {
 		}
 		None => {}
 	}
-	prepare(args.release)?;
+	// Xcode can build for either, and fails with "no library for this platform was found" if its slice is missing.
+	prepare(args.release, &[DEVICE_TARGET, SIMULATOR_TARGET])?;
 	println!("iOS build complete.");
 	println!("  XCFramework: ios/paperbackFFI.xcframework");
 	println!("  Swift bindings: ios/Paperback/Generated/paperback.swift");
@@ -102,8 +103,8 @@ pub fn ios() -> Result<(), Box<dyn Error>> {
 	Ok(())
 }
 
-/// Builds the Rust libraries and generates bindings, translations, help, and the local signing config.
-fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
+/// Builds the Rust libraries for `targets` and generates bindings, translations, help, and the local signing config.
+fn prepare(release: bool, targets: &[&str]) -> Result<(), Box<dyn Error>> {
 	let cargo = env::var("CARGO").unwrap_or_else(|_| "cargo".to_string());
 	let root = project_root();
 	fs::write(
@@ -115,8 +116,7 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 			mac_signing_file().display()
 		),
 	)?;
-	let status =
-		Command::new("rustup").args(["target", "add", "aarch64-apple-ios", "aarch64-apple-ios-sim"]).status()?;
+	let status = Command::new("rustup").args(["target", "add"]).args(targets).status()?;
 	if !status.success() {
 		return Err("rustup couldn't add the iOS targets".into());
 	}
@@ -153,16 +153,14 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		vec!["rustc", "-p", "paperback-core", "--features", MOBILE_CORE_FEATURES, "--lib", "--crate-type", "staticlib"];
 	if release {
 		build_args.push("--release");
-		build_args.extend(MOBILE_UNWIND);
 	}
 	let quick = release && quick_build();
 	if quick {
 		build_args.extend(QUICK_PROFILE);
 	}
 	let rustc_args: &[&str] = if quick { &QUICK_RUSTC } else { &[] };
-	// Without the simulator slice xcodebuild fails with "no library for this platform was found".
-	for (target, label) in [("aarch64-apple-ios", "device"), ("aarch64-apple-ios-sim", "simulator")] {
-		println!("Building for {target} ({label})...");
+	for target in targets {
+		println!("Building for {target}...");
 		let status = Command::new(&cargo)
 			.current_dir(&root)
 			.args(&build_args)
@@ -174,27 +172,21 @@ fn prepare(release: bool) -> Result<(), Box<dyn Error>> {
 		}
 	}
 	let headers_dir = root.join("ios/Paperback/Generated");
-	let device_lib = root.join(format!("target/aarch64-apple-ios/{profile}/libpaperback_core.a"));
-	let simulator_lib = root.join(format!("target/aarch64-apple-ios-sim/{profile}/libpaperback_core.a"));
 	let xcframework_out = root.join("ios/paperbackFFI.xcframework");
 	if xcframework_out.exists() {
 		fs::remove_dir_all(&xcframework_out)?;
 	}
 	println!("Creating paperbackFFI.xcframework...");
-	let status = Command::new("xcodebuild")
-		.args(["-create-xcframework"])
-		.arg("-library")
-		.arg(&device_lib)
-		.arg("-headers")
-		.arg(&headers_dir)
-		.arg("-library")
-		.arg(&simulator_lib)
-		.arg("-headers")
-		.arg(&headers_dir)
-		.arg("-output")
-		.arg(&xcframework_out)
-		.status()?;
-	if !status.success() {
+	let mut create = Command::new("xcodebuild");
+	create.arg("-create-xcframework");
+	for target in targets {
+		create
+			.arg("-library")
+			.arg(root.join(format!("target/{target}/{profile}/libpaperback_core.a")))
+			.arg("-headers")
+			.arg(&headers_dir);
+	}
+	if !create.arg("-output").arg(&xcframework_out).status()?.success() {
 		return Err("xcodebuild -create-xcframework failed".into());
 	}
 	let po_dir = root.join("po");
@@ -316,7 +308,11 @@ fn run(args: RunArgs) -> Result<(), Box<dyn Error>> {
 		}
 		Destination::Simulator(name) => RunTarget::Simulator(find_simulator(name.as_deref())?),
 	};
-	prepare(release)?;
+	let rust_target = match &target {
+		RunTarget::Device(_) => DEVICE_TARGET,
+		RunTarget::Simulator(_) => SIMULATOR_TARGET,
+	};
+	prepare(release, &[rust_target])?;
 	let configuration = if release { "Release" } else { "Debug" };
 	let (name, udid, platform) = match &target {
 		RunTarget::Device(device) => (device.properties.name.clone(), device.hardware.udid.clone(), "iphoneos"),
@@ -532,9 +528,12 @@ fn find_simulator(name: Option<&str>) -> Result<Simulator, Box<dyn Error>> {
 /// It stays outside `dev.paperback.ios`, which Apple only registers IDs under for the maintainer's team.
 fn set_up_signing(root: &Path, team: Option<&str>) -> Result<(), Box<dyn Error>> {
 	let mac_file = mac_signing_file();
-	// Files from before the move out of `dev.paperback.ios` hold an ID that can never register, so redo them.
+	// Redo files from before the move out of `dev.paperback.ios`, which hold an ID that can never register,
+	// and files from before dev builds got their own name.
 	let saved = fs::read_to_string(&mac_file).ok();
-	let usable = saved.is_some_and(|saved| !saved.contains("PAPERBACK_BUNDLE_ID = dev.paperback.ios."));
+	let usable = saved.is_some_and(|saved| {
+		!saved.contains("PAPERBACK_BUNDLE_ID = dev.paperback.ios.") && saved.contains("PAPERBACK_DISPLAY_NAME = ")
+	});
 	if team.is_none() && usable {
 		return Ok(());
 	}
@@ -577,8 +576,10 @@ fn set_up_signing(root: &Path, team: Option<&str>) -> Result<(), Box<dyn Error>>
 		format!(
 			"// Generated by cargo ios run --device. Shared across Paperback checkouts.\n\
 			 // Reuse one bundle ID per team to stay within the free account's App ID limit.\n\
+			 // The name tells this build apart from an App Store copy on the same device.\n\
 			 DEVELOPMENT_TEAM = {team}\n\
-			 PAPERBACK_BUNDLE_ID = {bundle_id}\n"
+			 PAPERBACK_BUNDLE_ID = {bundle_id}\n\
+			 PAPERBACK_DISPLAY_NAME = PaperBackDev\n"
 		),
 	)?;
 	println!("Signing as team {team} with bundle ID {bundle_id}, saved in {}", mac_file.display());
@@ -638,9 +639,10 @@ pub fn ios_release() -> Result<(), Box<dyn Error>> {
 	if !export_options.exists() {
 		return Err("ios/ExportOptions.plist not found".into());
 	}
-	// Command-line settings override local signing config so App Store builds use the project's team and bundle ID.
+	// Command-line settings override local signing config so App Store builds use the project's team, bundle ID and name.
 	let team = checked_in_signing_value(&root, "DEVELOPMENT_TEAM")?;
 	let bundle_id = checked_in_signing_value(&root, "PAPERBACK_BUNDLE_ID")?;
+	let display_name = checked_in_signing_value(&root, "PAPERBACK_DISPLAY_NAME")?;
 	println!("Archiving Paperback.xcodeproj...");
 	let status = Command::new("xcodebuild")
 		.args([
@@ -655,6 +657,7 @@ pub fn ios_release() -> Result<(), Box<dyn Error>> {
 			&archive_path.to_string_lossy(),
 			&format!("DEVELOPMENT_TEAM={team}"),
 			&format!("PAPERBACK_BUNDLE_ID={bundle_id}"),
+			&format!("PAPERBACK_DISPLAY_NAME={display_name}"),
 		])
 		.status()?;
 	if !status.success() {

@@ -226,6 +226,23 @@ impl DocumentManager {
 		}
 	}
 
+	/// Goes on reading from the caret in a document whose text has just been replaced, as the paragraphs prepared are places in the old one.
+	pub(super) fn read_aloud_from_caret(&mut self) {
+		let Some(index) = self.reading_tab_index() else { return };
+		let tab = &self.tabs[index];
+		if let Some(speaker) = self.speaker.as_mut() {
+			let caret = tab.reading_caret();
+			let paused = speaker.is_paused();
+			speaker.read_from_caret(
+				&tab.session,
+				caret,
+				&self.config.lock().unwrap(),
+				&tab.file_path.to_string_lossy(),
+				paused,
+			);
+		}
+	}
+
 	/// Moves the caret to each word as it's spoken, and past the last paragraph once it's read, so starting again doesn't repeat it. When the user moves the caret while reading, reading goes on from there. Called on its own short timer.
 	pub fn pump_read_aloud(&mut self) {
 		// Not `reading_tab_index`, since that stops counting the document once reading has finished, and finishing is what this has to notice.
@@ -241,7 +258,7 @@ impl DocumentManager {
 		}
 		let tab = &mut self.tabs[index];
 		let Some(speaker) = self.speaker.as_mut() else { return };
-		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let caret = tab.reading_caret();
 		// `try_lock` because a dialog may have been opened with the config locked; the move is still there to read from on a later tick.
 		if let Some(moved_to) = speaker.caret_moved_to(caret)
 			&& let Ok(config) = self.config.try_lock()

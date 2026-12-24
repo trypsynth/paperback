@@ -1,10 +1,8 @@
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use std::cell::RefCell;
-use std::{cell::Cell, rc::Rc, sync::Mutex};
+use std::{rc::Rc, sync::Mutex};
 
-use live_region::Priority;
 use paperback_core::config::ConfigManager;
-use patois::t;
 #[cfg(target_os = "macos")]
 use wxdragon::utils;
 use wxdragon::{prelude::*, timer::Timer};
@@ -15,6 +13,8 @@ use super::{
 	DocumentManager, close_active_document_announced, display_title, menu, tab_index_for_key,
 	update_title_from_manager, window_geometry,
 };
+#[cfg(not(target_os = "windows"))]
+use crate::ui::availability;
 use crate::{
 	problem_report,
 	ui::{navigation::announce, scan_session},
@@ -39,22 +39,14 @@ pub(super) fn bind_document_events(
 			announce(live_region_label, display_title(tab));
 		}
 	});
-	let reload_guard = Rc::new(Cell::new(false));
 	let dm = Rc::clone(doc_manager);
-	let page_reload_guard = Rc::clone(&reload_guard);
 	notebook.on_page_changed(move |_event| {
 		let Ok(mut dm_ref) = dm.try_lock() else {
 			return;
 		};
-		let check_disk = !page_reload_guard.replace(true);
-		dm_ref.finish_page_change(check_disk);
-		if check_disk {
-			page_reload_guard.set(false);
-		}
+		dm_ref.finish_page_change(true);
 	});
 	let dm_for_activate = Rc::clone(doc_manager);
-	let activate_reload_guard = Rc::clone(&reload_guard);
-	let frame_for_activate = frame;
 	frame.on_activate(move |event| {
 		event.skip(true);
 		if let WindowEventData::Activate(activate) = &event {
@@ -75,19 +67,10 @@ pub(super) fn bind_document_events(
 		}
 		if let WindowEventData::Activate(activate) = &event
 			&& activate.is_active()
-			&& !activate_reload_guard.get()
 			&& let Ok(mut dm_ref) = dm_for_activate.try_lock()
 			&& let Some(index) = dm_ref.active_tab_index()
 		{
-			activate_reload_guard.set(true);
-			if dm_ref.reload_tab_if_changed(index) {
-				update_title_from_manager(&frame_for_activate, &dm_ref);
-				dm_ref.update_status_bar();
-				// Medium rather than the default high, for the same reason as the reload announcement on the page change path.
-				// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-				live_region::announce_with_priority(live_region_label, &t("Document reloaded."), Priority::Medium);
-			}
-			activate_reload_guard.set(false);
+			dm_ref.reload_tab_if_changed(index);
 		}
 	});
 	// Coming back from Win+D can restore the window in front with focus on nothing and no activation event to put it back, so screen readers hear only the title.
@@ -224,7 +207,7 @@ pub(super) fn bind_teardown(
 
 /// The Windows tab control handles Ctrl+Tab itself; macOS and GTK don't. On the char hook so it works from the book and tab strip before Tab moves focus.
 #[cfg(not(target_os = "windows"))]
-pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>) {
+pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText) {
 	let dm = Rc::clone(doc_manager);
 	frame.bind_internal(EventType::CHAR_HOOK, move |event| {
 		// wxWidgets reports Command as Control on macOS, so the physical Control key is read directly.
@@ -233,6 +216,12 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 		#[cfg(not(target_os = "macos"))]
 		let control = event.control_down();
 		if event.get_key_code() != Some(WXK_TAB) || !control || event.alt_down() {
+			return;
+		}
+		// Ahead of the lock below, since this key never reaches `menu_events::bind_key_source`: the handler bound last runs first, and this one spends the key.
+		if let Some(missing) = availability::missing_document(&dm) {
+			availability::announce(missing, live_region_label);
+			event.skip(false);
 			return;
 		}
 		let Ok(mut dm) = dm.try_lock() else { return };

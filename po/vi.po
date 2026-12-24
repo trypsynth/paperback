@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 18:53-0700\n"
+"POT-Creation-Date: 2026-12-23 23:19+0000\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -673,11 +673,6 @@ msgstr "Mở tài liệu"
 msgid "Open from URL"
 msgstr "Mở từ URL"
 
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-#, fuzzy
-msgid "Document reloaded."
-msgstr "Đã tải lại tài liệu."
-
 #. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 #. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
 msgid "No recent documents."
@@ -1145,6 +1140,36 @@ msgstr "&Nhảy đến đầu vùng chọn"
 msgid "Go back to the beginning of the selection"
 msgstr "Quay lại đầu vùng chọn"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#, fuzzy
+msgid "&Expand Selection"
+msgstr "&Mở rộng vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+#, fuzzy
+msgid "Expand the selection to the next larger unit"
+msgstr "Mở rộng vùng chọn đến đơn vị lớn hơn tiếp theo"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#, fuzzy
+msgid "&Reduce Selection"
+msgstr "&Thu nhỏ vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+#, fuzzy
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Thu nhỏ vùng chọn về đơn vị nhỏ hơn trước đó"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#, fuzzy
+msgid "Rea&d Selection"
+msgstr "Đọc &to vùng chọn"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+#, fuzzy
+msgid "Read the currently selected text"
+msgstr "Đọc to văn bản đang chọn"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 #, fuzzy
 msgid "&Play/Pause Audio"
@@ -1309,6 +1334,7 @@ msgid "Missing"
 msgstr "Thất lạc"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Mở"
@@ -1567,17 +1593,13 @@ msgstr "Danh sách"
 msgid "Untitled"
 msgstr "Chưa đặt tên"
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
 #, fuzzy
-msgid "OK"
-msgstr "OK"
+msgid "Go"
+msgstr "Đi"
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
 #. TRANSLATORS: Title of the file save dialog when exporting a document's notes and bookmarks
@@ -1619,12 +1641,6 @@ msgstr "Đánh &số các mục"
 #, fuzzy
 msgid "Export"
 msgstr "Xuất"
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-#, fuzzy
-msgid "Go"
-msgstr "Đi"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1710,6 +1726,11 @@ msgstr "Chọn cách thiết lập Paperback:"
 #, fuzzy
 msgid "Set Up"
 msgstr "Thiết lập"
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+#, fuzzy
+msgid "Save"
+msgstr "Lưu"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1804,6 +1825,16 @@ msgstr "Theo dõi chi tiết"
 msgid "&Word wrap"
 msgstr "&Tự động ngắt dòng"
 
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+#, fuzzy
+msgid "Li&mit line length"
+msgstr "Giới &hạn độ dài dòng"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+#, fuzzy
+msgid "C&haracters per line:"
+msgstr "&Số ký tự mỗi dòng:"
+
 #. TRANSLATORS: Label/header for the Font options section
 #, fuzzy
 msgid "Font"
@@ -1833,6 +1864,11 @@ msgstr "Chọn &màu nền..."
 #, fuzzy
 msgid "Reset to &Default Background"
 msgstr "Đặt lại &nền mặc định"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+#, fuzzy
+msgid "&Use Paper Color"
+msgstr "&Dùng màu giấy"
 
 #, fuzzy
 msgid "&Line spacing:"
@@ -2004,6 +2040,26 @@ msgstr "Theo cột, bỏ qua thứ tự của tài liệu"
 msgid "By columns, keeping every line apart"
 msgstr "Theo cột, giữ riêng từng dòng"
 
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+#, fuzzy
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+#, fuzzy
+msgid "Plain words"
+msgstr "Chữ thường"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+#, fuzzy
+msgid "Nemeth braille"
+msgstr "Braille Nemeth"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+#, fuzzy
+msgid "Unified English Braille"
+msgstr "Unified English Braille"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
@@ -2038,6 +2094,26 @@ msgstr "Mã &Braille của sách BRF và PEF:"
 #, fuzzy
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Giữ sách Braille ở dạng Braille để đọc trên màn hình Braille"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+#, fuzzy
+msgid "Show ma&th as:"
+msgstr "Hiển thị công &thức toán dưới dạng:"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#, fuzzy
+msgid "Hide im&ages and figures"
+msgstr "Ẩn &hình ảnh và hình minh họa"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+#, fuzzy
+msgid "Mark li&nks in the text"
+msgstr "Đánh dấu &liên kết trong văn bản"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+#, fuzzy
+msgid "Background: Paper"
+msgstr "Nền: Giấy"
 
 #. TRANSLATORS: Description text shown when the background color is set to default
 #, fuzzy
@@ -2116,7 +2192,7 @@ msgstr "&Kiểm tra cập nhật khi khởi động"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
 #, fuzzy
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Sau khi tôi chọn &không cập nhật, hỏi lại:"
 
 #. TRANSLATORS: Label for the language selection dropdown
@@ -2128,17 +2204,17 @@ msgstr "&Ngôn ngữ:"
 msgid "Customize &Keyboard Shortcuts..."
 msgstr "Tùy chỉnh &phím tắt..."
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "Next time Paperback starts"
 msgstr "Lần tiếp theo Paperback khởi động"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 #, fuzzy
 msgid "After 1 day"
 msgstr "Sau 1 ngày"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, fuzzy
 msgid "After %d hour"
 msgid_plural "After %d hours"
@@ -2161,6 +2237,11 @@ msgstr "Chuyển đến &đầu dòng"
 #, fuzzy
 msgid "&Highlight found text"
 msgstr "&Đánh dấu văn bản tìm thấy"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
+msgid "&Expand selection from original cursor position"
+msgstr "&Mở rộng vùng chọn từ vị trí con trỏ ban đầu"
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 #, fuzzy
@@ -2365,6 +2446,13 @@ msgstr "&Chỉnh sửa..."
 #, fuzzy
 msgid "Re&move"
 msgstr "&Xóa"
+
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+#, fuzzy
+msgid "OK"
+msgstr "OK"
 
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 #, fuzzy
@@ -2745,6 +2833,11 @@ msgstr "Hẹn giờ ngủ"
 msgid "&Minutes:"
 msgstr "&Phút:"
 
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+#, fuzzy
+msgid "Start"
+msgstr "Bắt đầu"
+
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
 msgstr "Mục lục"
@@ -2839,10 +2932,20 @@ msgstr "Nhập dữ liệu tài liệu"
 msgid "Password is required."
 msgstr "Yêu cầu mật khẩu."
 
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+#, fuzzy
+msgid "Opening Document"
+msgstr "Đang mở tài liệu"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+#, fuzzy
+msgid "Opening {}..."
+msgstr "Đang mở {}..."
+
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
 #, fuzzy
-msgid "&Password:"
-msgstr "&Mật khẩu:"
+msgid "Password:"
+msgstr "Mật khẩu:"
 
 msgid "Document Password"
 msgstr "Mật khẩu tài liệu"
@@ -2950,6 +3053,11 @@ msgstr "Đây là mẫu của giọng nói và tốc độ hiện tại."
 #, fuzzy
 msgid "Read aloud isn't available on this system yet."
 msgstr "Chức năng đọc to chưa khả dụng trên hệ thống này."
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+#, fuzzy
+msgid "Document reloaded."
+msgstr "Đã tải lại tài liệu."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -3120,10 +3228,30 @@ msgstr "Tệp Markdown (*.md)|*.md|Tất cả tệp (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Xuất tài liệu sang Markdown"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#, fuzzy
+msgid "Export selection"
+msgstr "Xuất vùng chọn"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+#, fuzzy
+msgid "Select some text to export first."
+msgstr "Hãy chọn một đoạn văn bản để xuất trước."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 #, fuzzy
 msgid "document"
 msgstr "tài liệu"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#, fuzzy
+msgid "Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files (*.md)|*.md"
+msgstr "Tệp văn bản thuần túy (*.txt)|*.txt|Tệp HTML (*.html)|*.html|Tệp Markdown (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#, fuzzy
+msgid "Failed to export selection."
+msgstr "Không thể xuất vùng chọn."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -3643,6 +3771,16 @@ msgstr "&Thông tin tài liệu..."
 msgid "Show document information"
 msgstr "Hiển thị thông tin tài liệu"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#, fuzzy
+msgid "&Export Selection..."
+msgstr "&Xuất vùng chọn..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#, fuzzy
+msgid "Export the selected text"
+msgstr "Xuất văn bản đang chọn"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 #, fuzzy
 msgid "Sleep &Timer..."
@@ -3743,6 +3881,36 @@ msgstr "Theo cột, &từng dòng riêng"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Tìm các cột của mỗi trang và giữ từng dòng riêng biệt"
 
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+#, fuzzy
+msgid "&Same as Other Books"
+msgstr "&Giống các sách khác"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+#, fuzzy
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Đọc sách này bằng mã Braille đặt trong Cài đặt, hoặc mã tiếng Anh của sách"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+#, fuzzy
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+#, fuzzy
+msgid "Read this book as English Braille, American Edition"
+msgstr "Đọc sách này dưới dạng Braille tiếng Anh, bản Mỹ"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+#, fuzzy
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+#, fuzzy
+msgid "Read this book as Unified English Braille"
+msgstr "Đọc sách này dưới dạng Braille tiếng Anh thống nhất"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
 msgid "Page &Layout"
@@ -3751,6 +3919,15 @@ msgstr "&Bố cục trang"
 #, fuzzy
 msgid "How this document's pages are read"
 msgstr "Cách đọc các trang của tài liệu này"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+#, fuzzy
+msgid "&Braille Code"
+msgstr "Mã &Braille"
+
+#, fuzzy
+msgid "Which braille code this book is read in"
+msgstr "Mã Braille dùng để đọc sách này"
 
 #. TRANSLATORS: Top-level "Services" menu label in the menu bar, for online services such as Scribe for Documents
 #, fuzzy
@@ -4018,6 +4195,11 @@ msgstr "Đọc &văn bản trong hình ảnh"
 msgid "Read the text in the picture"
 msgstr "Đọc văn bản trong hình ảnh"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#, fuzzy
+msgid "&Export selection..."
+msgstr "&Xuất vùng chọn..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 #, fuzzy
 msgid "Create &bookmark"
@@ -4262,6 +4444,71 @@ msgstr "Không thể nhảy; hãy đặt đầu vùng chọn trước."
 #, fuzzy
 msgid "Jumped to beginning of selection."
 msgstr "Đã nhảy đến đầu vùng chọn."
+
+#, fuzzy
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "Đã chọn %d trang."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#, fuzzy
+msgid "Word selected."
+msgstr "Đã chọn từ."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#, fuzzy
+msgid "Sentence selected."
+msgstr "Đã chọn câu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#, fuzzy
+msgid "Line selected."
+msgstr "Đã chọn dòng."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#, fuzzy
+msgid "Paragraph selected."
+msgstr "Đã chọn đoạn văn."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#, fuzzy
+msgid "Page selected."
+msgstr "Đã chọn trang."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#, fuzzy
+msgid "Document selected."
+msgstr "Đã chọn tài liệu."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#, fuzzy
+msgid "No text selected."
+msgstr "Không có văn bản được chọn."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#, fuzzy
+msgid "Entire document already selected."
+msgstr "Đã chọn toàn bộ tài liệu."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#, fuzzy
+msgid "Nothing to select."
+msgstr "Không có gì để chọn."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#, fuzzy
+msgid "No selection to reduce."
+msgstr "Không có vùng chọn để thu nhỏ."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#, fuzzy
+msgid "Selection cleared."
+msgstr "Đã xóa vùng chọn."
+
+#, fuzzy
+msgid "Original selection restored."
+msgstr "Đã khôi phục vùng chọn ban đầu."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 #, fuzzy
@@ -4639,6 +4886,21 @@ msgstr "Nhảy đến đầu vùng chọn"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
+msgid "Expand Selection"
+msgstr "Mở rộng vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Reduce Selection"
+msgstr "Thu nhỏ vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Read Selection"
+msgstr "Đọc to vùng chọn"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
 msgid "Toggle Word Wrap"
 msgstr "Bật/tắt tự động ngắt dòng"
 
@@ -4701,6 +4963,11 @@ msgstr "Giảm âm lượng âm thanh"
 #, fuzzy
 msgid "Full Screen"
 msgstr "Toàn màn hình"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Export Selection..."
+msgstr "Xuất vùng chọn..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -5814,18 +6081,6 @@ msgstr "Dữ liệu tài liệu"
 msgid "More options"
 msgstr "Tùy chọn khác"
 
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to TTS Mode"
-msgstr "Chuyển sang chế độ TTS"
-
-#. TRANSLATORS: Menu item / accessibility action toggling between the read-aloud view and the plain text view; label names the mode that tapping it switches TO
-#: kt
-#, fuzzy
-msgid "Switch to Text Mode"
-msgstr "Chuyển sang chế độ văn bản"
-
 #: kt swift
 #, fuzzy
 msgid "Recent Documents"
@@ -6163,12 +6418,6 @@ msgstr "Giọng nói"
 msgid "New Rule"
 msgstr "Quy tắc mới"
 
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt swift
-#, fuzzy
-msgid "Save"
-msgstr "Lưu"
-
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
 #, fuzzy
@@ -6293,7 +6542,7 @@ msgid "Next {}"
 msgstr "{} tiếp theo"
 
 #. TRANSLATORS: Placeholder shown in the read-aloud view before the user has started playback
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Press play to start listening."
 msgstr "Nhấn phát để bắt đầu nghe."
@@ -6363,12 +6612,6 @@ msgstr "Cụm từ tìm kiếm"
 msgid "Search History"
 msgstr "Lịch sử tìm kiếm"
 
-#. TRANSLATORS: Label for the password input field
-#: kt
-#, fuzzy
-msgid "Password:"
-msgstr "Mật khẩu:"
-
 #: kt
 #, fuzzy
 msgid "All Files Access Required"
@@ -6427,12 +6670,6 @@ msgstr "Hẹn giờ tùy chỉnh"
 #, fuzzy
 msgid "Back"
 msgstr "Quay lại"
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-#, fuzzy
-msgid "Start"
-msgstr "Bắt đầu"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
@@ -6521,12 +6758,6 @@ msgstr "Không thể xuất tài liệu"
 #, fuzzy
 msgid "No document open. Please open a book."
 msgstr "Chưa mở tài liệu nào. Vui lòng mở một cuốn sách."
-
-#. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
-#: kt
-#, fuzzy
-msgid "No Documents"
-msgstr "Không có tài liệu"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -6843,7 +7074,7 @@ msgstr "Hỗ trợ trình duyệt tệp trong ứng dụng tùy chọn, để b�
 msgid "File Manager"
 msgstr "Trình quản lý tệp"
 
-#. TRANSLATORS: How far through the document the reader has got, shown under the read-aloud progress bar; {} is a whole-number percentage
+#. TRANSLATORS: Label in the Document Information dialog for how far through the document the reader has got
 #: swift kt
 #, fuzzy
 msgid "{}% through"
@@ -6944,7 +7175,7 @@ msgid "No matches."
 msgstr "Không có kết quả khớp."
 
 #. TRANSLATORS: Font option using the phone's own sans-serif typeface
-#: swift
+#: kt swift
 #, fuzzy
 msgid "System"
 msgstr "Hệ thống"
@@ -7437,19 +7668,19 @@ msgid "Use Add Rule to change how a word or pattern is read aloud."
 msgstr "Dùng Thêm quy tắc để thay đổi cách đọc to một từ hoặc mẫu."
 
 #. TRANSLATORS: Heading over the document actions menu's group of ways to move around the book: contents, elements, bookmarks, find and go to
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Navigate"
 msgstr "Điều hướng"
 
 #. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
-#: swift
+#: kt swift
 #, fuzzy
 msgid "This Book"
 msgstr "Cuốn sách này"
 
 #. TRANSLATORS: Heading in the main reading area when no document is open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read or listen to any book"
 msgstr "Đọc hoặc nghe bất kỳ cuốn sách nào"
@@ -7461,19 +7692,19 @@ msgid "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or a
 msgstr "Mở EPUB, PDF, Word và nhiều định dạng khác từ Files, iCloud Drive hoặc bất kỳ ứng dụng nào chia sẻ chúng."
 
 #. TRANSLATORS: Main button shown when no document is open, choosing a book to open
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Open a Book"
 msgstr "Mở sách"
 
 #. TRANSLATORS: Button shown when no document is open, opening the illustrated Alice's Adventures in Wonderland that comes with the app
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Try a Sample Book"
 msgstr "Thử một cuốn sách mẫu"
 
 #. TRANSLATORS: VoiceOver hint on the Try a Sample Book button
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Opens Alice's Adventures in Wonderland, with its illustrations."
 msgstr "Mở Alice's Adventures in Wonderland, kèm hình minh họa."
@@ -7485,34 +7716,86 @@ msgid "Reading mode"
 msgstr "Chế độ đọc"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: hear the book read aloud a passage at a time, with playback controls
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Listen"
 msgstr "Nghe"
 
 #. TRANSLATORS: One side of the switch at the top of the reading screen: see the book's whole text and scroll through it
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Read"
 msgstr "Đọc"
 
 #. TRANSLATORS: Font option using a serif typeface, as printed books do
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Serif"
 msgstr "Serif"
 
 #. TRANSLATORS: Toggle that gives the reading page a warm, paper-like tone in place of plain white or black
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Paper Page"
 msgstr "Trang giấy"
 
 #. TRANSLATORS: VoiceOver label for the Listen screen's slider showing, and moving, how far through the book the reader is
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Book progress"
 msgstr "Tiến độ đọc sách"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+#, fuzzy
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Mở EPUB, PDF, Word và nhiều định dạng khác từ điện thoại, Google Drive hoặc bất kỳ ứng dụng nào chia sẻ chúng."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+#, fuzzy
+msgid "Chapter: {}"
+msgstr "Chương: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt swift
+#, fuzzy
+msgid "Hide images and figures"
+msgstr "Ẩn hình ảnh và hình minh họa"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt swift
+#, fuzzy
+msgid "Show math as"
+msgstr "Hiển thị công thức toán dưới dạng"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt swift
+#, fuzzy
+msgid "Show Formula"
+msgstr "Hiển thị công thức"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt swift
+#, fuzzy
+msgid "Show Formula: {}"
+msgstr "Hiển thị công thức: {}"
+
+#, fuzzy
+#~ msgid "&Password:"
+#~ msgstr "&Mật khẩu:"
+
+#, fuzzy
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Chuyển sang chế độ TTS"
+
+#, fuzzy
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Chuyển sang chế độ văn bản"
+
+#, fuzzy
+#~ msgid "No Documents"
+#~ msgstr "Không có tài liệu"
 
 #, fuzzy
 #~ msgid "No document open"

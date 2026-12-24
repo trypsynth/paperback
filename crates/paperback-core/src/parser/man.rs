@@ -11,7 +11,10 @@ use flate2::read::GzDecoder;
 
 use crate::{
 	document::{Document, DocumentBuffer, ParserContext, TocItem},
-	parser::{Parser, util::path::extract_title_from_path},
+	parser::{
+		Parser,
+		util::path::{extract_title_from_path, join_local},
+	},
 	util::{
 		encoding::convert_to_utf8,
 		text::{normalize_line_endings, remove_soft_hyphens},
@@ -94,13 +97,15 @@ fn resolve_redirect(page: &Path, target: &str) -> Option<PathBuf> {
 	let section = page.parent()?;
 	let roots = [section.parent(), Some(section)];
 	let names = [Some(Path::new(target)), Path::new(target).file_name().map(Path::new)];
-	roots.into_iter().flatten().flat_map(|root| names.into_iter().flatten().map(move |name| root.join(name))).find_map(
-		|candidate| {
+	roots
+		.into_iter()
+		.flatten()
+		.flat_map(|root| names.into_iter().flatten().filter_map(move |name| join_local(root, name)))
+		.find_map(|candidate| {
 			let mut gzipped = candidate.clone().into_os_string();
 			gzipped.push(".gz");
 			[candidate, PathBuf::from(gzipped)].into_iter().find(|path| path.is_file())
-		},
-	)
+		})
 }
 
 /// The longest licence header seen before a page's `.TH` runs to about forty lines.

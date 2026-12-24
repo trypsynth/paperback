@@ -5,7 +5,10 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, dialogs, navigation};
-use crate::ui::navigation::{announce, announce_for_command};
+use crate::ui::{
+	document_manager::TextHold,
+	navigation::{announce, announce_for_command},
+};
 
 pub(super) fn handle_go_to_line(
 	frame: &Frame,
@@ -13,6 +16,7 @@ pub(super) fn handle_go_to_line(
 	config: &Rc<Mutex<ConfigManager>>,
 	live_region_label: StaticText,
 ) {
+	let _hold = TextHold::new();
 	let (current_line, max_lines) = {
 		let mut dm_guard = dm.lock().unwrap();
 		let (current_line, max_lines) = {
@@ -163,6 +167,7 @@ pub(super) fn handle_table_of_contents(
 	live_region_label: StaticText,
 	from_keyboard: bool,
 ) {
+	let _hold = TextHold::new();
 	let Some((path, toc_items, current_toc_offset)) = dm.lock().unwrap().active_tab().map(|tab| {
 		let handle = tab.session.handle();
 		(
@@ -215,6 +220,7 @@ pub(super) fn handle_elements_list(
 	config: &Rc<Mutex<ConfigManager>>,
 	live_region_label: StaticText,
 ) {
+	let _hold = TextHold::new();
 	let Some((path, data)) =
 		dm.lock().unwrap().active_tab().map(|tab| {
 			(tab.file_path.clone(), dialogs::ElementsData::gather(&tab.session, navigation::doc_caret(tab)))

@@ -48,6 +48,16 @@ pub struct ReadingLinkFfi {
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ReadingFormulaFfi {
+	/// What `formula_page` opens.
+	pub position: DocPos,
+	/// In chars of the unit's text.
+	pub start: i64,
+	pub length: i64,
+}
+
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ReadingUnitFfi {
 	pub kind: ReadingUnitKind,
 	/// A heading's level, else 0.
@@ -61,6 +71,7 @@ pub struct ReadingUnitFfi {
 	pub table: i64,
 	pub row: i64,
 	pub links: Vec<ReadingLinkFfi>,
+	pub formulas: Vec<ReadingFormulaFfi>,
 }
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
@@ -136,6 +147,8 @@ pub struct ReadingLayout {
 	images: Vec<usize>,
 	/// Link markers outside tables, whose rows carry no links.
 	links: Vec<usize>,
+	/// Formula markers outside tables, as for links.
+	formulas: Vec<usize>,
 	/// The outermost lists' spans, nested ones included in them.
 	lists: Vec<(DocPos, DocPos)>,
 	/// Every table marker's span, including those read as plain lines.
@@ -184,6 +197,7 @@ impl ReadingLayout {
 		let mut headings = Vec::new();
 		let mut images = Vec::new();
 		let mut links = Vec::new();
+		let mut formulas = Vec::new();
 		let mut lists: Vec<(DocPos, DocPos)> = Vec::new();
 		let mut table_markers: Vec<(DocPos, DocPos, usize)> = Vec::new();
 		for (index, marker) in buf.markers.iter().enumerate() {
@@ -195,6 +209,7 @@ impl ReadingLayout {
 			match marker.mtype {
 				MarkerType::Image | MarkerType::Figure => images.push(index),
 				MarkerType::Link => links.push(index),
+				MarkerType::Formula => formulas.push(index),
 				MarkerType::List => match lists.last_mut() {
 					Some(last) if marker.position < last.1 => last.1 = last.1.max(end),
 					_ => lists.push((marker.position, end)),
@@ -205,11 +220,13 @@ impl ReadingLayout {
 				_ => {}
 			}
 		}
-		links.retain(|&index| {
+		let outside_tables = |&index: &usize| {
 			let position = buf.markers[index].position;
 			let after = table_markers.partition_point(|span| span.0 <= position);
 			after == 0 || position >= table_markers[after - 1].1
-		});
+		};
+		links.retain(outside_tables);
+		formulas.retain(outside_tables);
 		let line_count = buf.newline_positions().len() + 1;
 		let mut lines = Vec::new();
 		let mut tables = Vec::new();
@@ -288,7 +305,7 @@ impl ReadingLayout {
 		}
 		let block_count = lines.len() - collapsed;
 		let table_spans = table_markers.iter().map(|&(start, end, _)| (start, end)).collect();
-		Self { session, lines, tables, groups, block_count, headings, images, links, lists, table_spans }
+		Self { session, lines, tables, groups, block_count, headings, images, links, formulas, lists, table_spans }
 	}
 
 	fn buffer(&self) -> &DocumentBuffer {
@@ -372,6 +389,7 @@ impl ReadingLayout {
 				table,
 				row,
 				links: Vec::new(),
+				formulas: Vec::new(),
 			};
 		}
 		let buf = self.buffer();
@@ -425,7 +443,32 @@ impl ReadingLayout {
 				})
 			})
 			.collect();
-		ReadingUnitFfi { kind, level, text: text.to_string(), description, position, block, table: -1, row: -1, links }
+		let first_formula = self.formulas.partition_point(|&index| buf.markers[index].position < start);
+		let formulas = self.formulas[first_formula..]
+			.iter()
+			.map(|&index| &buf.markers[index])
+			.take_while(|marker| marker.position < end)
+			.filter_map(|marker| {
+				let offset = marker.position.get().checked_sub(content_start.get())?;
+				(offset < text_len && !marker.length.is_zero()).then(|| ReadingFormulaFfi {
+					position: marker.position,
+					start: to_i64(offset),
+					length: to_i64(marker.length.get().min(text_len - offset)),
+				})
+			})
+			.collect();
+		ReadingUnitFfi {
+			kind,
+			level,
+			text: text.to_string(),
+			description,
+			position,
+			block,
+			table: -1,
+			row: -1,
+			links,
+			formulas,
+		}
 	}
 
 	/// An image marker that is the whole of its line, since the buffer also writes a picture into running text where it stands.

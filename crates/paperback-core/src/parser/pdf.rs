@@ -6,6 +6,7 @@ use rayon::prelude::*;
 use crate::{
 	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, PageLayout, ParserContext},
 	ocr::image_only_placeholder,
+	panics,
 	parser::{
 		Parser,
 		layout::{
@@ -200,9 +201,9 @@ fn untagged_page_lines(page: &PageContent, running_text: &RunningText, layout: P
 }
 
 /// Tagged lines are only taken out here, so `strip` has to be honoured here rather than by ignoring the returned survey.
-fn strip_tagged_running_text(pages: &mut [PageContent], strip: bool) -> RunningText {
+fn strip_tagged_running_text(pages: &mut [PageContent], strip: bool, layout: PageLayout) -> RunningText {
 	let untagged = pages.iter().filter(|page| page.tagged.is_none()).map(|page| page.lines.as_slice());
-	let running_text = survey_running_text(untagged, strip);
+	let running_text = survey_running_text(untagged, strip, layout.reads_by_columns());
 	// Most tagged PDFs mark running headers as artifacts, but some tag them as ordinary paragraphs.
 	let tagged_edges: Vec<PageEdges> = pages
 		.iter()
@@ -254,26 +255,28 @@ fn read_pages(
 		let handles: Vec<_> = (0..threads)
 			.map(|thread| {
 				scope.spawn(move || {
-					let cache = document.page_cache();
-					let mut words = WordPages::default();
-					let mut pages = Vec::new();
-					for run in (thread..runs).step_by(threads) {
-						let start = run * RUN_LENGTH;
-						for index in start..(start + RUN_LENGTH).min(page_count) {
-							let mut evidence = PageEvidence::new(index, slice::from_ref(&words));
-							let content = read_page(
-								document.page_with(index, &cache),
-								index,
-								render_tables_inline,
-								layout,
-								&mut evidence,
-							);
-							let (own, judgements) = evidence.finish();
-							words.add(index, own);
-							pages.push((index, content, judgements));
+					panics::passed_on(|| {
+						let cache = document.page_cache();
+						let mut words = WordPages::default();
+						let mut pages = Vec::new();
+						for run in (thread..runs).step_by(threads) {
+							let start = run * RUN_LENGTH;
+							for index in start..(start + RUN_LENGTH).min(page_count) {
+								let mut evidence = PageEvidence::new(index, slice::from_ref(&words));
+								let content = read_page(
+									document.page_with(index, &cache),
+									index,
+									render_tables_inline,
+									layout,
+									&mut evidence,
+								);
+								let (own, judgements) = evidence.finish();
+								words.add(index, own);
+								pages.push((index, content, judgements));
+							}
 						}
-					}
-					(pages, words)
+						(pages, words)
+					})
 				})
 			})
 			.collect();
@@ -327,7 +330,7 @@ impl Parser for PdfParser {
 		let mut has_any_images = false;
 		let mut detected_heading_positions: Vec<(DocPos, String)> = Vec::new();
 		let mut pages = read_pages(&document, page_count, render_tables_inline, context.page_layout);
-		let running_text = strip_tagged_running_text(&mut pages, context.strip_running_text);
+		let running_text = strip_tagged_running_text(&mut pages, context.strip_running_text, context.page_layout);
 		// Laying out an untagged page is what putting the document together spends its time on, and it needs only the page and the survey, so every page is laid out at once.
 		let untagged: Vec<Vec<UntaggedLine>> = pages
 			.par_iter()
@@ -483,7 +486,7 @@ mod tests {
 	}
 
 	fn running(pages: &[PageContent]) -> super::RunningText {
-		let edges: Vec<PageEdges> = pages.iter().map(|page| PageEdges::of(&page.lines)).collect();
+		let edges: Vec<PageEdges> = pages.iter().map(|page| PageEdges::of(&page.lines, false)).collect();
 		detect(&edges, BODY)
 	}
 
@@ -529,7 +532,7 @@ mod tests {
 				.collect::<Vec<_>>()
 		};
 		let mut stripped = make();
-		super::strip_tagged_running_text(&mut stripped, true);
+		super::strip_tagged_running_text(&mut stripped, true, super::PageLayout::Automatic);
 		let kept = tagged_texts(&stripped);
 		assert!(
 			kept.iter().all(|text| !text.contains("BOOK TITLE")),
@@ -537,7 +540,7 @@ mod tests {
 		);
 
 		let mut untouched = make();
-		super::strip_tagged_running_text(&mut untouched, false);
+		super::strip_tagged_running_text(&mut untouched, false, super::PageLayout::Automatic);
 		assert!(
 			tagged_texts(&untouched).iter().all(|text| text.contains("BOOK TITLE")),
 			"a document converted as it is should keep every line"

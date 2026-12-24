@@ -296,6 +296,23 @@ struct SettingsView: View {
 					Text(t("By columns, ignoring the document's own order")).tag(PageLayout.columns)
 					// TRANSLATORS: Page layout choice in Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 					Text(t("By columns, keeping every line apart")).tag(PageLayout.lines)
+					// TRANSLATORS: Page layout choice in Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+					Text(t("In the document's own order, keeping every line apart")).tag(PageLayout.drawnLines)
+				}
+				.menuPickerTraits()
+				// TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+				Picker(
+					t("Show math as"),
+					selection: Binding(get: { viewModel.mathForm }, set: { viewModel.mathForm = $0 })
+				) {
+					// TRANSLATORS: Choice for "Show math as": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+					Text(t("AsciiMath")).tag(MathForm.asciiMath)
+					// TRANSLATORS: Choice for "Show math as": formulas are written out in words, such as "x squared plus one half"
+					Text(t("Plain words")).tag(MathForm.words)
+					// TRANSLATORS: Choice for "Show math as": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+					Text(t("Nemeth braille")).tag(MathForm.nemeth)
+					// TRANSLATORS: Choice for "Show math as": formulas are written in Unified English Braille, in Unicode braille
+					Text(t("Unified English Braille")).tag(MathForm.ueb)
 				}
 				.menuPickerTraits()
 				// TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.

@@ -162,7 +162,7 @@ fn with_range(captures: regex::Captures<'_>) -> (Range<usize>, regex::Captures<'
 }
 
 /// Replaces each of `matches`, which are in order and don't overlap, writing its replacement with `write`, and records the replacements in `map`. `None` when there are none, so the text isn't copied for a rule that doesn't touch it.
-fn replace<M>(
+pub(super) fn replace<M>(
 	text: &str,
 	matches: impl Iterator<Item = (Range<usize>, M)>,
 	write: impl Fn(&M, &mut String),

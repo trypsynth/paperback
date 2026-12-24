@@ -1,10 +1,16 @@
-use std::{collections::HashMap, iter};
+use std::{
+	collections::HashMap,
+	env, iter,
+	process::{self, Command},
+	thread,
+};
 
 use rstest::rstest;
 use scraper::{ElementRef, Html, Selector};
 
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer},
+	panics,
 	parser::convert::{
 		html_to_text::{HtmlSourceMode, HtmlToText},
 		xml_to_text::XmlToText,
@@ -257,7 +263,7 @@ fn formula_entities_survive_conversion_and_html_view(#[values(Source::Html, Sour
 		&format!(r#"<math alttext="a{space}&lt;{space}&quot;b&quot;" xml:lang="en"><mtext>a{space}b</mtext></math>"#),
 		source,
 	);
-	assert_eq!(converted.text, r#""a\b""#);
+	assert_eq!(converted.text, "text(a b)");
 	assert_eq!(converted.formulas.len(), 1);
 	let view = formula_view(&converted.formulas[0]);
 	let selector = Selector::parse("body > math").unwrap();
@@ -405,4 +411,27 @@ fn reusing_a_converter_clears_formula_markers(#[values(Source::Html, Source::Xml
 			assert!(converter.get_formulas().is_empty());
 		}
 	}
+}
+
+#[test]
+fn a_panic_after_reading_a_formula_still_ends_the_process() {
+	const CHILD: &str = "PAPERBACK_TEST_PANIC_AFTER_FORMULA";
+	if env::var_os(CHILD).is_some() {
+		panics::end_process_unless_caught();
+		assert_eq!(super::formula_text("<math><mi>x</mi></math>", None, String::new).as_deref(), Some("x"));
+		let _ = thread::spawn(|| panic!("not MathCAT's")).join();
+		process::exit(0);
+	}
+	let ended = Command::new(env::current_exe().unwrap())
+		.args([
+			"--exact",
+			"parser::convert::formula::tests::a_panic_after_reading_a_formula_still_ends_the_process",
+			"--nocapture",
+		])
+		.env(CHILD, "1")
+		.output()
+		.unwrap();
+	let said = String::from_utf8_lossy(&ended.stderr);
+	assert!(!ended.status.success());
+	assert!(said.contains("not MathCAT's"), "{said}");
 }

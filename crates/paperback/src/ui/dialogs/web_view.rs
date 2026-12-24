@@ -84,6 +84,9 @@ pub fn show_web_view_dialog(parent: &Frame, title: &str, url_or_content: &str, i
 	button_sizer.add_stretch_spacer(1);
 	button_sizer.add(&close_button, 0, SizerFlag::All, 5);
 	sizer.add_sizer(&button_sizer, 0, SizerFlag::Expand, 0);
+	// Not `hide_close_button`: Escape inside the page closes through the script above, and a second close would assert.
+	#[cfg(target_os = "macos")]
+	close_button.show(false);
 	dialog.set_sizer(sizer, true);
 	dialog.centre();
 	dialog.show_modal();

@@ -519,6 +519,38 @@ fn lines_stay_apart_when_joining_is_off() {
 	assert_eq!(unstructured_with(&[unstructured_page()], &context).buffer.content.lines().count(), 4);
 }
 
+/// A row of a table whose two cells wrap, drawn cell by cell, as in an incident log whose event and notes each ran over lines. The cells
+/// are closer than a gutter, so reading by columns took the row across, line by line, and mixed the two.
+fn wrapped_table_row() -> String {
+	let cell = |text: &str, x: f64, y: f64| {
+		format!(r#"<Glyphs OriginX="{x}" OriginY="{y}" FontRenderingEmSize="16" UnicodeString="{text}"/>"#)
+	};
+	format!(
+		"<FixedPage Height=\"1000\">{}{}{}{}</FixedPage>",
+		cell("Cameras 3b, 4a,", 72.0, 100.0),
+		cell("4c, 5b view a child.", 72.0, 118.0),
+		cell("Child appeared", 230.0, 100.0),
+		cell("on footage.", 230.0, 118.0)
+	)
+}
+
+#[test]
+fn lines_as_drawn_keep_a_wrapped_table_cell_together() {
+	let mut context = context();
+	context.page_layout = PageLayout::DrawnLines;
+	assert_eq!(
+		unstructured_with(&[wrapped_table_row()], &context).buffer.content,
+		"Cameras 3b, 4a,\n4c, 5b view a child.\nChild appeared\non footage.\n"
+	);
+}
+
+#[test]
+fn lines_as_drawn_keep_every_line_apart() {
+	let mut context = context();
+	context.page_layout = PageLayout::DrawnLines;
+	assert_eq!(unstructured_with(&[unstructured_page()], &context).buffer.content.lines().count(), 4);
+}
+
 #[test]
 fn a_line_repeated_at_the_top_of_every_page_is_running_text() {
 	let page = |word: &str| {

@@ -457,7 +457,7 @@ fn a_book_left_at_its_start_or_on_a_missing_page_has_no_start_position() {
 }
 
 #[test]
-fn text_notes_go_after_the_text_each_linking_back_to_its_word() {
+fn text_notes_are_the_documents_own_notes_each_on_its_word() {
 	let file = write_kes(
 		&[("Page 1", page_rtf("Shift+F11 lowers volume.")), ("Page 2", page_rtf("Second page here."))],
 		&[
@@ -475,27 +475,93 @@ fn text_notes_go_after_the_text_each_linking_back_to_its_word() {
 	);
 	let document = parse(&file);
 	let text = &document.buffer.content;
-	assert!(text.ends_with("\nNotes\nTEST NOTE ONE\nOn page two\n"), "{text:?}");
+	assert_eq!(text, "Shift+F11 lowers volume.\nSecond page here.", "the notes are no part of the text");
 	let at = |needle: &str| DocPos::from_raw(text[..text.find(needle).unwrap()].chars().count());
-	assert_eq!(document.id_positions.get("note-1"), Some(&at("lowers")), "on the word, in book order");
-	assert_eq!(document.id_positions.get("note-2"), Some(&at("page here")));
-	let links: Vec<_> = document
-		.buffer
-		.markers
-		.iter()
-		.filter(|marker| marker.mtype == MarkerType::Link)
-		.map(|marker| (marker.text.as_str(), marker.reference.as_str()))
-		.collect();
-	assert_eq!(links, [("TEST NOTE ONE", "#note-1"), ("On page two", "#note-2")]);
-	assert!(
-		document.buffer.markers.iter().any(|marker| marker.mtype == MarkerType::Heading1 && marker.text == "Notes")
+	assert_eq!(
+		document.notes,
+		[(at("lowers"), "TEST NOTE ONE".to_string()), (at("page here"), "On page two".to_string())],
+		"on the word, in book order, and none on a deleted page"
 	);
+	assert!(!document.buffer.markers.iter().any(|marker| marker.mtype == MarkerType::Link));
 }
 
 #[test]
-fn a_book_without_notes_has_no_notes_heading() {
-	let file = write_kes(&[("Page 1", page_rtf("Text"))], &[("Num TextNotes", Value::Int(0))]);
-	assert_eq!(parse(&file).buffer.content, "Text");
+fn the_empty_paragraph_after_each_one_is_no_blank_line() {
+	// As Kurzweil 1000 writes a page: `\par \par` between every two paragraphs, some empty ones carrying only formatting, and a run of them before a new section.
+	let file = write_kes(
+		&[
+			(
+				"Page 1",
+				page_rtf(r"First paragraph.\par \fi240 \par Second {\i paragraph.}\par \i0 \par \par  \par Third."),
+			),
+			("Page 2", page_rtf(r"Next page.\par \par Last.")),
+		],
+		&[("Main Page Count", Value::Int(2))],
+	);
+	let document = parse(&file);
+	assert_eq!(document.buffer.content, "First paragraph.\nSecond paragraph.\nThird.\nNext page.\nLast.");
+	let italic: Vec<_> = document
+		.buffer
+		.markers
+		.iter()
+		.filter(|marker| marker.mtype == MarkerType::Italic)
+		.map(|marker| document.buffer.text(marker.position..marker.position + marker.length))
+		.collect();
+	assert_eq!(italic, ["paragraph."]);
+}
+
+#[test]
+fn formatting_starting_among_dropped_blank_lines_moves_to_the_words_after() {
+	// As in #1523's book, where bold starts again on the blank line after the one "Answers" ends its own on.
+	let file = write_kes(
+		&[("Page 1", page_rtf(r"Quiz.\par {\b Answers}\par \par {\b \par Evaluation}"))],
+		&[("Main Page Count", Value::Int(1))],
+	);
+	let document = parse(&file);
+	assert_eq!(document.buffer.content, "Quiz.\nAnswers\nEvaluation");
+	let bold: Vec<_> = document
+		.buffer
+		.markers
+		.iter()
+		.filter(|marker| marker.mtype == MarkerType::Bold)
+		.map(|marker| document.buffer.text(marker.position..marker.position + marker.length))
+		.collect();
+	assert_eq!(bold, ["Answers", "Evaluation"]);
+}
+
+#[test]
+fn kurzweils_places_count_the_blank_lines_the_text_drops() {
+	// Kurzweil counts "Intro.\r\n\r\nSecond paragraph here." with its empty paragraph, so "here" is at 27, which is 24 in the text without it.
+	let file = write_kes(
+		&[("Page 1", page_rtf(r"Intro.\par \par Second paragraph here."))],
+		&[
+			("Bookmark 0 Description", Value::Text("*7;1* \"\"".into())),
+			("Bookmark 0 Page Num", Value::Int(0)),
+			("Bookmark 0 Position", Value::Int(27)),
+			("Num TextNotes", Value::Int(1)),
+			("TextNote 1 Description", Value::Text("A note".into())),
+			("TextNote 1 Page Num", Value::Int(0)),
+			("TextNote 1 Position", Value::Int(10)),
+			("Num Bookmarks", Value::Int(1)),
+			("Bookmark 1 Description", Value::Text("Second".into())),
+			("Bookmark 1 Page Num", Value::Int(0)),
+			("Bookmark 1 Position", Value::Int(10)),
+			("Num LinkSources", Value::Int(1)),
+			("LinkSource 1 Description", Value::Text("Second paragraph".into())),
+			("LinkSource 1 Destination", Value::Text("www.example.com".into())),
+			("LinkSource 1 Page Num", Value::Int(0)),
+			("LinkSource 1 Position", Value::Int(10)),
+		],
+	);
+	let document = parse(&file);
+	let text = &document.buffer.content;
+	assert_eq!(text, "Intro.\nSecond paragraph here.");
+	let at = |needle: &str| DocPos::from_raw(text.find(needle).unwrap());
+	assert_eq!(document.start_position, Some(at("here")));
+	assert_eq!(document.notes, [(at("Second"), "A note".to_string())]);
+	assert_eq!(document.toc_items[0].offset, at("Second"));
+	let link = document.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Link).unwrap();
+	assert_eq!((link.position, link.link_len().get()), (at("Second"), 16));
 }
 
 #[test]

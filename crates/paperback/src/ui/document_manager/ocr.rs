@@ -24,7 +24,7 @@ use super::{DocumentManager, DocumentTab};
 use crate::{
 	ocr::{self, OcrError},
 	ui::{
-		app,
+		app, availability,
 		navigation::{announce, announce_for_command, announce_waiting_for_command},
 		text_render::reload_window_around,
 	},
@@ -155,8 +155,7 @@ impl DocumentManager {
 	pub fn recognize_current_page(&mut self, from_keyboard: bool) {
 		let label = self.live_region_label;
 		let Some(tab) = self.active_tab() else {
-			// TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-			announce_for_command(label, from_keyboard, t("No document open."));
+			announce_for_command(label, from_keyboard, availability::no_document());
 			return;
 		};
 		if tab.ocr_job.is_some() {
@@ -179,8 +178,7 @@ impl DocumentManager {
 	pub fn start_batch_ocr(&mut self, start: i32, end: i32, include_text_pages: bool) {
 		let label = self.live_region_label;
 		let Some(tab) = self.active_tab() else {
-			// TRANSLATORS: Announced when batch OCR is triggered with no document open
-			announce(label, t("No document open."));
+			announce(label, availability::no_document());
 			return;
 		};
 		if tab.ocr_job.is_some() {
@@ -297,6 +295,9 @@ impl DocumentManager {
 		let caret = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let loaded_end = tab.window.end();
 		let outcome = tab.session.replace_ocr_pages(&pages);
+		if let Some(reading) = tab.reading.as_mut() {
+			reading.recognized = true;
+		}
 		if let Some(job) = tab.ocr_job.as_mut() {
 			job.recognized += pages.len();
 			if let Err(error) = save_pages(&job.saved_as, &read) {
@@ -309,6 +310,7 @@ impl DocumentManager {
 		if let Some(mark) = tab.selection_mark.get() {
 			tab.selection_mark.set(Some(outcome.shown.shift(mark.min(buffer.end()))));
 		}
+		tab.incremental_selection.borrow_mut().take();
 		refresh_after_ocr(tab, &starts, loaded_end, caret, is_active);
 		// The config's reading position, history and bookmarks are kept in the parsed text, which the edits above moved too, and with it where any hidden picture sits.
 		let mut config = self.config.lock().unwrap();

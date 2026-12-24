@@ -42,6 +42,11 @@
       "allowedVersions": "<0.23.0"
     },
     {
+      "description": "Reads Ogg Opus with the copy of Symphonia rodio already brings, so it moves when rodio's does.",
+      "matchPackageNames": ["symphonia"],
+      "allowedVersions": "<0.6.0"
+    },
+    {
       "description": "hayro's PDF interpreter is built on skrifa 0.46, and the XPS parser shares that copy. A newer skrifa here alone adds another copy of skrifa and read-fonts to the binary, so lift this together with hayro.",
       "matchPackageNames": ["skrifa"],
       "allowedVersions": "<0.47.0"

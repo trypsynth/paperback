@@ -3,6 +3,7 @@ use std::mem;
 #[cfg(feature = "uniffi")]
 use crate::document::PageLayout;
 use crate::{
+	anchor::{self, Anchor},
 	audio::AudioTimeline,
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
@@ -23,10 +24,12 @@ mod links;
 mod navigation;
 mod reading_step;
 mod search;
+mod selection;
 mod stats;
 mod window;
 
 pub use find_all::{FindAllLine, FindSpan};
+pub use selection::{ExpandOutcome, IncrementalSelection, LineBoundsFn, ReduceOutcome, SelectionStep, SelectionUnit};
 pub use window::{ParagraphFormat, PicturePlace, WHOLE_DOCUMENT_LEN, WINDOW_LEN, WindowSlice};
 
 const MAX_HISTORY_LEN: usize = 10;
@@ -411,6 +414,12 @@ impl DocumentSession {
 	pub fn to_shown(&self, parsed: DocPos) -> DocPos {
 		self.display.map.to_shown(parsed)
 	}
+
+	/// Where a position in `old`, the same document read before, is in this session; none when the words there are gone. The start stays the start, whatever is added before its words.
+	#[must_use]
+	pub fn place_from(&self, old: &Self, position: DocPos) -> Option<DocPos> {
+		if position == DocPos::ZERO { Some(position) } else { self.places_from(old, &[position])[0] }
+	}
 }
 
 impl DocumentSession {
@@ -458,7 +467,7 @@ impl DocumentSession {
 	}
 
 	fn show(&mut self, parsed: Document) {
-		if let Some((shown, map)) = display::build(&parsed, self.display.settings) {
+		if let Some((shown, map)) = display::build(&parsed, &self.display.settings) {
 			self.handle = DocumentHandle::new(shown);
 			self.display.parsed = Some(parsed);
 			self.display.map = map;
@@ -469,14 +478,40 @@ impl DocumentSession {
 	}
 
 	#[must_use]
-	pub const fn display_settings(&self) -> DisplaySettings {
-		self.display.settings
+	pub const fn display_settings(&self) -> &DisplaySettings {
+		&self.display.settings
 	}
 
 	/// What saved positions convert through; [`crate::config::ConfigManager::set_display_map`] takes it.
 	#[must_use]
 	pub const fn display_map(&self) -> &DisplayMap {
 		&self.display.map
+	}
+
+	/// The file's own notes, in the text as parsed; [`crate::config::ConfigManager::seed_document_notes`] takes them.
+	#[must_use]
+	pub fn document_notes(&self) -> &[(DocPos, String)] {
+		&self.parsed().notes
+	}
+
+	#[must_use]
+	pub const fn parse_settings(&self) -> ParseSettings {
+		self.parse_settings
+	}
+
+	/// The document as read, before any display setting.
+	#[must_use]
+	pub fn parsed(&self) -> &Document {
+		self.display.parsed.as_ref().unwrap_or_else(|| self.handle.document())
+	}
+
+	/// Where `positions` in `old`'s text as shown are in this session's, as when a document is read again; `None` for one whose words are gone.
+	#[must_use]
+	pub fn places_from(&self, old: &Self, positions: &[DocPos]) -> Vec<Option<DocPos>> {
+		let (was, now) = (old.handle.document(), self.handle.document());
+		let anchors: Vec<Anchor> = positions.iter().map(|position| Anchor::at(was, *position)).collect();
+		let places: Vec<(DocPos, &Anchor)> = positions.iter().copied().zip(&anchors).collect();
+		anchor::find(&places, was.buffer.len(), now).into_iter().map(|landing| Some(landing?.start)).collect()
 	}
 
 	#[must_use]
@@ -645,6 +680,10 @@ mod tests;
 impl DocumentSession {
 	/// A session over plain `text`, for tests outside this module.
 	pub(crate) fn from_text(text: &str) -> Self {
-		tests::session_from_buffer(document::DocumentBuffer::with_content(text.to_string()))
+		Self::from_buffer(document::DocumentBuffer::with_content(text.to_string()))
+	}
+
+	pub(crate) fn from_buffer(buffer: document::DocumentBuffer) -> Self {
+		tests::session_from_buffer(buffer)
 	}
 }

@@ -2,7 +2,7 @@ use std::{
 	fs::{self, File},
 	io::{self, BufReader},
 	ops::Range,
-	path::{Path, PathBuf},
+	path::{Component, Path, PathBuf},
 };
 
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
@@ -14,7 +14,7 @@ use super::{
 };
 use crate::{
 	config::compute_document_hash,
-	document::{DocLen, DocPos, MarkerType},
+	document::{DocLen, DocPos, DocumentHandle, MarkerType},
 	export::{ExportFormat, html as export_html, render},
 	parser,
 	reader_core::{encode_url_fragment, nearest_fragment_before},
@@ -43,7 +43,11 @@ impl DocumentSession {
 impl DocumentSession {
 	#[must_use]
 	pub fn webview_target_path(&self, position: DocPos, temp_dir: &str) -> Option<WebviewTarget> {
-		let section_path = self.get_current_section_path(position).filter(|path| !path.is_empty());
+		// The book chooses this name, and on Windows a backslash or a drive letter in it could lead out of the temp folder.
+		let section_path = self
+			.get_current_section_path(position)
+			.filter(|path| !path.is_empty())
+			.filter(|path| Path::new(path).components().all(|part| matches!(part, Component::Normal(_))));
 		if let Some(section_path) = section_path
 			&& let Some(doc_temp_dir) = self.document_temp_dir(temp_dir)
 		{
@@ -234,6 +238,11 @@ impl DocumentSession {
 		} else {
 			Ok(false)
 		}
+	}
+
+	#[must_use]
+	pub fn extract_range(&self, range: Range<DocPos>) -> Option<DocumentHandle> {
+		self.handle.document().extract_ranges(&[range]).map(DocumentHandle::new)
 	}
 
 	pub fn export_as(&self, output_path: &str, format: ExportFormat) -> io::Result<()> {

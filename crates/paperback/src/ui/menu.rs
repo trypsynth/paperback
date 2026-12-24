@@ -23,7 +23,7 @@ mod view_menu;
 pub use builder::{MenuEntry, format_menu_label, item_with_help};
 use builder::{build_menu, claim_access_key, deduplicate_access_keys};
 pub use file_menu::recent_documents_for_menu;
-pub use state::{update_menu_item_states, update_reopen_state};
+pub use state::{requirement, update_menu_item_states, update_reopen_state};
 
 /// `category` is `None` for a menu whose items have no shortcuts of their own, as the Services menu's don't yet.
 pub struct TopMenu {

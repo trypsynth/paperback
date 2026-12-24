@@ -215,8 +215,7 @@ extension ReadingController {
 		}
 		guard !hasAudio else { return }
 		if speak {
-			ttsManager.speak(currentSegmentText)
-			prefetchAdjacentSegments(around: start)
+			speakShown(currentSegmentText)
 		} else if ttsManager.isPaused {
 			// A paused buffer holds the old spot's speech.
 			ttsManager.stop()

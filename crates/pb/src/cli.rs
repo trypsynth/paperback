@@ -40,8 +40,14 @@ pub struct Cli {
 	#[arg(short, long)]
 	pub password: Option<String>,
 	/// Convert only these pages of every input, as ranges: 5-10, 55, 80-end (comma or semicolon separated)
-	#[arg(long)]
+	#[arg(long, conflicts_with_all = ["lines", "percent"])]
 	pub pages: Option<String>,
+	/// Convert only these lines of every input, as ranges: 1-50, 120, 200-end (comma or semicolon separated)
+	#[arg(long, conflicts_with_all = ["pages", "percent"])]
+	pub lines: Option<String>,
+	/// Convert only these percentages of every input, as ranges: 0-25, 50-end (comma or semicolon separated)
+	#[arg(long, conflicts_with_all = ["pages", "lines"])]
+	pub percent: Option<String>,
 	/// Keep the headers and footers a document repeats from page to page, which are taken out by default as the app does
 	#[arg(long)]
 	pub keep_repeated: bool,
@@ -49,7 +55,7 @@ pub struct Cli {
 	#[arg(long)]
 	pub ocr_image_pages: bool,
 	/// Read the text off pages that already have text, for a text layer worth replacing
-	#[arg(long)]
+	#[arg(long, conflicts_with_all = ["lines", "percent"])]
 	pub ocr_text_pages: bool,
 	/// Print document metadata instead of content
 	#[arg(short, long)]
@@ -60,10 +66,10 @@ pub struct Cli {
 	/// The largest document to download from a link, in MB
 	#[arg(long, value_name = "MB", default_value_t = 512)]
 	pub max_download_size: u64,
-	/// How PDF and XPS pages are put in reading order: automatic follows the document's tags where it has them and joins wrapped lines into paragraphs; columns finds the columns from where the text sits, for documents read out of order; lines does the same but keeps every line separate (for code listings, poetry and clauses)
+	/// How PDF and XPS pages are put in reading order: automatic follows the document's tags where it has them and joins wrapped lines into paragraphs; columns finds the columns from where the text sits, for documents read out of order; lines does the same but keeps every line separate (for code listings, poetry and clauses); drawn-lines keeps every line separate in the document's own order, without looking for columns, which keeps a table's wrapped cells together
 	#[arg(long, value_enum, default_value_t = Layout::Automatic)]
 	pub layout: Layout,
-	/// The same as --layout lines, from before there was --layout
+	/// The same as --layout drawn-lines, from before there was --layout
 	#[arg(long, hide = true, conflicts_with = "layout")]
 	pub no_join_paragraphs: bool,
 	/// Print paperback-core's parser log output to stderr (set `RUST_LOG` for finer control)
@@ -79,16 +85,18 @@ pub enum Layout {
 	Automatic,
 	Columns,
 	Lines,
+	DrawnLines,
 }
 
 impl Cli {
 	#[must_use]
 	pub const fn page_layout(&self) -> PageLayout {
 		match self.layout {
-			_ if self.no_join_paragraphs => PageLayout::Lines,
+			_ if self.no_join_paragraphs => PageLayout::DrawnLines,
 			Layout::Automatic => PageLayout::Automatic,
 			Layout::Columns => PageLayout::Columns,
 			Layout::Lines => PageLayout::Lines,
+			Layout::DrawnLines => PageLayout::DrawnLines,
 		}
 	}
 }
@@ -241,7 +249,8 @@ mod tests {
 	#[test]
 	fn reads_the_page_layout() {
 		assert_eq!(parse(&["pb", "b.pdf", "--layout", "columns"]).page_layout(), PageLayout::Columns);
-		assert_eq!(parse(&["pb", "b.pdf", "--no-join-paragraphs"]).page_layout(), PageLayout::Lines);
+		assert_eq!(parse(&["pb", "b.pdf", "--no-join-paragraphs"]).page_layout(), PageLayout::DrawnLines);
+		assert_eq!(parse(&["pb", "b.pdf", "--layout", "drawn-lines"]).page_layout(), PageLayout::DrawnLines);
 	}
 
 	/// Parsed later, so a bad one gets its error from the code that knows what a page is.
@@ -249,6 +258,22 @@ mod tests {
 	fn the_pages_flag_is_handed_over_whole() {
 		assert_eq!(parse(&["pb", "b.pdf", "--pages", "5-10,80-end"]).pages.as_deref(), Some("5-10,80-end"));
 		assert_eq!(parse(&["pb", "b.pdf"]).pages, None);
+	}
+
+	#[test]
+	fn rereading_text_pages_is_refused_for_parts_of_pages() {
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--lines", "1-5", "--ocr-text-pages"]).is_err());
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--percent", "0-10", "--ocr-text-pages"]).is_err());
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--pages", "1-2", "--ocr-text-pages"]).is_ok());
+	}
+
+	#[test]
+	fn the_lines_and_percent_flags_are_handed_over_whole() {
+		assert_eq!(parse(&["pb", "b.txt", "--lines", "1-10,50-end"]).lines.as_deref(), Some("1-10,50-end"));
+		assert_eq!(parse(&["pb", "b.txt", "--percent", "10-25,80-end"]).percent.as_deref(), Some("10-25,80-end"));
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--pages", "1-2", "--lines", "1-5"]).is_err());
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--pages", "1-2", "--percent", "0-10"]).is_err());
+		assert!(Cli::try_parse_from(["pb", "b.pdf", "--lines", "1-5", "--percent", "0-10"]).is_err());
 	}
 
 	/// pb has always taken running heads out as the app does, so scripts written against it keep getting the same text.

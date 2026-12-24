@@ -15,7 +15,7 @@ use zip::ZipArchive;
 use super::DocumentSession;
 use crate::{
 	document::{DocPos, MarkerType},
-	parser::{cbz, fb2, ipf, is_data_uri, is_external_url, mobi, qch},
+	parser::{cbz, fb2, ipf, is_data_uri, is_external_url, mobi, qch, util::path::join_local},
 	pdf_engine::Document,
 	t,
 	util::{
@@ -151,23 +151,19 @@ impl DocumentSession {
 				read_zip_entry_bytes_with_password(&mut archive, source, password)
 			}
 			_ => {
-				let path = local_image_path(&self.file_path, source);
+				let path = local_image_path(&self.file_path, source).context("the picture is on another computer")?;
 				fs::read(&path).with_context(|| format!("failed to read '{}'", path.display()))
 			}
 		}
 	}
 }
 
-/// Resolved relative to the document, as a browser would.
-fn local_image_path(document_path: &str, source: &str) -> PathBuf {
+/// Resolved relative to the document, as a browser would, or `None` for a network share the document isn't on.
+fn local_image_path(document_path: &str, source: &str) -> Option<PathBuf> {
 	let source = source.split(['#', '?']).next().unwrap_or_default();
 	let source = url_decode(source);
 	let source = source.strip_prefix("file:///").or_else(|| source.strip_prefix("file://")).unwrap_or(&source);
-	let source = Path::new(source);
-	if source.is_absolute() {
-		return source.to_path_buf();
-	}
-	Path::new(document_path).parent().unwrap_or_else(|| Path::new("")).join(source)
+	join_local(Path::new(document_path).parent().unwrap_or_else(|| Path::new("")), source)
 }
 
 /// The parser writes these as `pdf:<page>:<path>`.
@@ -264,6 +260,15 @@ mod tests {
 	#[test]
 	fn a_local_picture_resolves_against_the_document_folder() {
 		let path = local_image_path("/books/guide/index.html", "img/fig%201.png#x");
-		assert_eq!(path, Path::new("/books/guide").join("img/fig 1.png"));
+		assert_eq!(path, Some(Path::new("/books/guide").join("img/fig 1.png")));
+	}
+
+	#[cfg(windows)]
+	#[rstest]
+	#[case("//host/share/a.png")]
+	#[case("%5C%5Chost%5Cshare%5Ca.png")]
+	#[case("file://///host/share/a.png")]
+	fn a_picture_on_a_share_the_document_names_is_refused(#[case] source: &str) {
+		assert_eq!(local_image_path(r"C:\books\page.html", source), None);
 	}
 }

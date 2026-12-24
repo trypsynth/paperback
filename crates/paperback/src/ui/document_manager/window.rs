@@ -38,6 +38,9 @@ impl DocumentManager {
 		let Some(tab) = self.active_tab_mut() else {
 			return;
 		};
+		if tab.active_incremental_selection().is_some() {
+			return;
+		}
 		let doc_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let doc_len = tab.session.document_len();
 		if !tab.window.needs_compaction_for(doc_pos, doc_len) {
@@ -51,6 +54,9 @@ impl DocumentManager {
 
 	pub fn text_to_copy(&self) -> Option<String> {
 		let tab = self.active_tab()?;
+		if tab.active_incremental_selection().is_some() {
+			return Some(tab.selected_text()).filter(|text| !text.is_empty());
+		}
 		let doc_len = tab.session.document_len();
 		let source = copy_source(
 			tab.text_ctrl.get_selection(),
@@ -82,14 +88,14 @@ impl DocumentManager {
 		if tab.window.loaded_len() <= text_window::compaction_threshold() {
 			return;
 		}
-		let doc_pos = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
+		let doc_pos = tab.reading_caret();
 		reload_window_around(tab, doc_pos, "resize");
 		let local = tab.window.to_local(doc_pos);
 		tab.text_ctrl.set_insertion_point(local);
 		tab.text_ctrl.show_position(local);
 	}
 
-	fn extend_window_forward(tab: &mut DocumentTab) -> bool {
+	pub fn extend_window_forward(tab: &mut DocumentTab) -> bool {
 		let doc_len = tab.session.document_len();
 		let (from, to) = tab.window.extend_bounds(doc_len);
 		if to <= from {

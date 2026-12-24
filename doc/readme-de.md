@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: b40764ba5cc88c41; sections: dac496c9,18e87931,7468e0be,0b64cf2d,1387e8b7,ac729ee3,b8d2b5fb,6b2a4712,cc050e36,9cb7f76f,dc2dc951,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
 
 # Paperback – Version 1.3
 
@@ -23,6 +23,7 @@ Paperback läuft unter Windows 10 und neuer, macOS 15 und neuer sowie auf den me
 * Enthält einen robusten Suchdialog mit Funktionen wie Verlauf und Unterstützung für reguläre Ausdrücke.
 * Kann vollständig portabel ausgeführt oder mit automatisch eingerichteten Dateizuordnungen installiert werden.
 * Öffnet mehr als zwanzig Formate, aufgelistet unter „Aktuell unterstützte Dateitypen“.
+* Richtet ein Buch so ein, dass es sich angenehm mit den Augen lesen lässt: Bilder an ihrer Stelle, Abstand um Überschriften, eine optionale papierfarbene Seite und, unter Einstellungen > Darstellung, Zeilen, die auf etwa so viele Zeichen begrenzt werden, wie du möchtest, und die ein Bildschirmleser dann ebenfalls Zeile für Zeile liest.
 * Liest jedes Dokument laut vor, mit der Stimme deiner Wahl, so schnell oder langsam, wie du möchtest.
 * Spielt Hörbücher mit verstellbarer Geschwindigkeit ab, und Lesezeichen merken sich die genaue Zeit.
 * Liest eingescannte PDF-Seiten mit der in Windows und macOS integrierten Texterkennung oder mit Tesseract unter Linux.
@@ -53,8 +54,9 @@ Wenn JAWS nichts sagt, wenn du eine Taste drückst, die etwas mitteilen sollte, 
 
 Paperback unterstützt die folgenden Formate und Dateitypen:
 
+* Audiodateien (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), in Kapitel unterteilt, wenn eine FLAC-, Ogg- oder Opus-Datei welche enthält
 * BARD-Braille-Bücher aus der National Library Service, gelesen als ein Buch aller ihrer Bände, rückübersetzt mit dem im Paket benannten Braille-Code (die `.zip`-Datei, die BARD herunterlädt, oder deren `.bopf` nach dem Entpacken)
-* Braille Ready Files und Portable Embosser Format-Bücher, rückübersetzt in Druck mit der von dir gewählten Braille-Tabelle (`.brf`, `.pef`)
+* Braille Ready Files und Portable Embosser Format-Bücher, rückübersetzt in Druck mit der von dir gewählten Braille-Tabelle (`.brf`, und `.brl` von Duxbury und MicroBraille, `.pef`). Ein englisches Buch wird in dem Code gelesen, in dem es vorliegt, EBAE oder UEB, auch wenn deine Tabelle der andere ist, da die Datei nicht angibt, welcher es ist. Mit Ansicht > Brailleschrift wird der Code für ein einzelnes Buch von Hand festgelegt.
 * Japanische Braille-Dateien von BES und den Editoren, die es schreiben, rückübersetzt in Kana mit dem japanischen Braille-Übersetzer von [MOMO](https://github.com/ji6czd/momo) (`.bes`, `.bet`). Kanji können nicht zurückgewonnen werden, da beim Übertragen eines Textes in Braille nur seine Lesung erhalten bleibt. Zeilen, die der Übertragende als Überschriften markiert hat, sind auch in Paperback Überschriften und bilden das Inhaltsverzeichnis.
 * Comic-Book-Archive (`.cbz`, `.cbr`)
 * CHM-Hilfedateien (`.chm`)
@@ -64,6 +66,7 @@ Paperback unterstützt die folgenden Formate und Dateitypen:
 * FB2-eBooks (`.fb2`)
 * GNU Info-Manuale (`.info`, gezippt oder nicht, und geteilte Manuale, die von einem ihrer Teile aus geöffnet werden)
 * HTML-Dokumente (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Kurzweil 1000-Bücher, mit ihren Lesezeichen als Inhaltsverzeichnis, ihren Links und ihren Textnotizen (`.kes`)
 * Handbuchseiten, sowohl `man` als auch BSD `mdoc` (`.1` bis `.9`, `.man`, `.roff` und die gezippten Varianten von jedem)
 * Markdown-Dokumente (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
 * Microsoft Word-Dokumente (`.docx`, `.docm`, `.doc`)
@@ -177,6 +180,9 @@ Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt.
 * `Alt+F9` (macOS: `Cmd+F9`): Markiert den Anfang einer Auswahl, sodass alles von hier bis dahin, wo du hinkommst, auf einmal kopiert werden kann.
 * `Alt+F10` (macOS: `Cmd+F10`): Kopiert alles von der markierten Anfangsposition der Auswahl bis zur aktuellen Position.
 * `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Springt zurück zur markierten Anfangsposition der Auswahl und behält die Markierung bei.
+* `F6`: Erweitert die Auswahl schrittweise um Wort, Satz, Zeile, Absatz, Seite und das gesamte Dokument. Unter macOS und Linux wird der Zeilenschritt übersprungen, da er denselben Text wie der Absatzschritt auswählen würde.
+* `Shift+F6`: Verkleinert die schrittweise Auswahl um eine Stufe und stellt die vorherigen Auswahlgrenzen wieder her.
+* `Ctrl+F6` (macOS: `Cmd+F6`): Liest den aktuell ausgewählten Text vor (angekündigt wird nur, was ausgewählt ist, etwa „Seite ausgewählt.“, „2 Seiten ausgewählt.“ oder „Dokument ausgewählt.“, wenn die Auswahl aus ganzen Seiten oder dem gesamten Dokument besteht).
 
 ### Menü „Ansicht“
 
@@ -301,17 +307,17 @@ Die iOS- und Android-Apps verwenden dasselbe Lesemodul wie die Desktop-Version, 
 ### Öffnen von Dokumenten
 
 * Nutze die Schaltfläche „Buch öffnen“, oder öffne ein Dokument aus der Files-App oder einer anderen App und wähle Paperback.
-* Auf iOS öffnet „Beispielbuch ausprobieren“, solange kein Dokument geöffnet ist, das illustrierte Buch *Alice's Adventures in Wonderland*, das mit der App geliefert wird. Es ist im Ordner von Paperback in der Dateien-App gespeichert, sodass du es dort löschen kannst.
+* Solange kein Dokument geöffnet ist, öffnet „Beispielbuch ausprobieren“ das illustrierte Buch *Alice's Adventures in Wonderland*, das mit der App geliefert wird. Auf iOS ist es im Ordner von Paperback in der Dateien-App gespeichert, sodass du es dort löschen kannst.
 * Auf Android kannst du stattdessen den integrierten Dateimanager in den Einstellungen aktivieren. Er benötigt die Berechtigung „Zugriff auf alle Dateien“ und öffnet große Dateien direkt, statt sie vorher zu kopieren.
-* Halte die Schaltfläche „Buch öffnen“ lange gedrückt, um die Daten eines Dokuments (`.paperback`) zu importieren oder zu exportieren – dieselben Dateien, die die Desktop-App nutzt. Auf iOS öffnen das lange Drücken und die Bildschirmleser-Aktionen der Schaltfläche außerdem „Zuletzt geöffnete Dokumente“.
+* Halte die Schaltfläche „Buch öffnen“ lange gedrückt, oder verwende ihre Bildschirmleser-Aktionen, um die Daten eines Dokuments (`.paperback`) zu importieren oder zu exportieren – dieselben Dateien, die die Desktop-App nutzt. Auf iOS öffnen sie außerdem „Zuletzt geöffnete Dokumente“, und auf Android öffnen sie außerdem ein Dokument über einen Weblink.
 
 ### Lesen und Hören
 
-Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Auf iOS wechselst du zwischen ihnen mit dem Schalter „Hören“ und „Lesen“ unter den Registerkarten. Auf Android wechselst du über das Menü „Weitere Optionen“.
+Jede App hat zwei Arten, ein Dokument zu lesen. Im Textmodus liest dein Bildschirmleser den Text vor. Im Vorlesen-Modus liest Paperback den Text mit der Stimme vor, die du in den Einstellungen wählst, und läuft im Hintergrund und vom Sperrbildschirm weiter. Der Schalter „Hören“ und „Lesen“ unter den Registerkarten wechselt zwischen ihnen.
 
 Hörbücher wie DAISY, M4B und MP3-Bücher spielen stattdessen ihre eigene Aufnahme ab.
 
-Im Vorlesen-Modus zeigt der Bildschirm, wie weit du im Buch vorangekommen bist. Auf iOS ist das ein Schieberegler: Wische darauf nach oben oder unten, oder ziehe ihn, um dich in Prozentschritten durch das Buch zu bewegen, bei einem Hörbuch durch die Aufnahme, und das Kapitel, in dem du dich befindest, wird oben auf dem Bildschirm genannt. Auf Android tippst du darauf, um stattdessen das Kapitel zu sehen: seinen Namen, wie weit du darin vorangekommen bist, und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig“. In einem Hörbuch wird die Zeit angezeigt, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig“. Tippe erneut darauf, um zur Gesamtansicht des Buches zurückzukehren.
+Im Vorlesen-Modus wird das Kapitel, in dem du dich befindest, oben auf dem Bildschirm genannt, und ein Schieberegler „Buchfortschritt“ zeigt, wie weit du im Buch vorangekommen bist. Wische darauf nach oben oder unten, oder ziehe ihn, um dich in Prozentschritten durch das Buch zu bewegen, bei einem Hörbuch durch die Aufnahme. Auf Android zeigt „Kapitelfortschritt anzeigen“ unter dem Schieberegler, wie weit du im Kapitel vorangekommen bist und wie viele Worte noch übrig sind, z. B. „Kapitel 3, 42 %, 1.850 Worte übrig“. In einem Hörbuch wird die Zeit angegeben, z. B. „Kapitel 3, 4:10 von 12:00, 7:50 übrig“. Tippe erneut darauf, um es auszublenden.
 
 ### Die Leiste zum Lesen
 
@@ -339,24 +345,23 @@ Lesezeichen und Notizen sind dieselben, die der Desktop verwendet, daher wandern
 
 ### Weitere Optionen
 
-Das Menü „Weitere Optionen“ enthält alles Übrige. Einige Einträge funktionieren auf jeder App etwas anders.
+Das Menü „Weitere Optionen“ enthält alles Übrige, gruppiert in „Navigieren“ und „Dieses Buch“. Einige Einträge funktionieren auf jeder App etwas anders.
 
-* **In den TTS-Modus wechseln oder In den Textmodus wechseln (Android):** wechselt zwischen dem Vorlesen-Modus und dem Textmodus, die oben beschrieben sind. Im Textmodus startet und pausiert ein Eintrag „Vorlesen“ das Vorlesen, ohne den Textmodus zu verlassen.
+* **Vorlesen (Android, im Modus „Lesen“):** startet und pausiert das Vorlesen, ohne den Modus „Lesen“ zu verlassen.
 * **Inhaltsverzeichnis:** die Kapitel des Buches, geöffnet beim aktuellen Kapitel. Wähle eines aus, um direkt dorthin zu gehen. Einträge mit Kapiteln darunter können mit den Aktionen des Bildschirmlesers ein- und ausgeklappt werden.
 * **Lesezeichen:** deine Lesezeichen und Notizen in diesem Dokument, oben beschrieben.
 * **Elemente:** eine Liste der Überschriften oder Links des Dokuments. Wechsle zwischen den beiden mit dem Typ-Picker auf iOS oder den Registerkarten auf Android, wähle dann eines aus, um dorthin zu gehen.
 * **Suchen:** gib ein, was du suchen möchtest, oder wähle eine frühere Suche aus dem Suchverlauf, und entscheide, ob Groß-/Kleinschreibung beachtet werden soll, nur ganze Wörter gefunden werden sollen oder ein regulärer Ausdruck verwendet werden soll. Vorheriges finden und Nächstes finden springen zu einer Übereinstimmung und sagen, wo sie gelandet ist, und Suchen bleibt offen, damit du weitermachen kannst. Im Vorlesen-Modus erscheint Suchen auch als Navigationseinheit in der Leseleiste, damit du die Übereinstimmungen von dort aus durchlaufen kannst. **Nach Suchergebnissen stoppen** in Einstellungen unter Sprachausgabe ist standardmäßig aktiviert und stoppt nach dem Vorlesen des Absatzes, der eine Übereinstimmung enthält. Deaktiviere es, um vom Suchergebnis aus weiterzulesen, während die Steuerelemente der Leseleiste zum Navigieren weiterhin Suchen verwenden.
 * **Gehe zu:** springe zu einer Zeile, einer Seite oder einem Prozentsatz durch das Dokument. Wähle mit dem Modus-Picker, was.
-* **Zuletzt geöffnete Dokumente** (auf iOS durch langes Drücken der Schaltfläche „Buch öffnen“)**:** jedes Dokument, das du geöffnet hast, jeweils als aktuell geöffnet, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: „Entfernen“ nimmt es aus der Liste, und „Finden“ lässt dich ein Dokument finden, dessen Datei verschoben wurde. „Zuletzt geöffnete Dokumente aufräumen“ leert die Liste, ohne Dokumente zu löschen.
+* **Zuletzt geöffnete Dokumente** (auf iOS durch langes Drücken der Schaltfläche „Buch öffnen“; solange kein Dokument geöffnet ist, stehen die letzten paar auch auf dem Hauptbildschirm)**:** jedes Dokument, das du geöffnet hast, jeweils als aktuell geöffnet, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: „Entfernen“ nimmt es aus der Liste, und „Finden“ lässt dich ein Dokument finden, dessen Datei verschoben wurde. „Zuletzt geöffnete Dokumente aufräumen“ leert die Liste, ohne Dokumente zu löschen.
 * **Alle schließen** (auf iOS durch langes Drücken oder eine Bildschirmleser-Aktion auf einer beliebigen Registerkarte, wenn mehr als ein Dokument geöffnet ist)**:** schließt jedes geöffnete Dokument.
-* **Wortanzahl (Android):** die Anzahl der Wörter im Dokument. Auf iOS enthält „Dokumentinfo“ sie.
 * **Dokumentinfo:** der Titel, der Autor, der Dateiname, wie weit du durch das Dokument gekommen bist, und die Anzahl der Wörter, Zeilen und Zeichen. Für ein Hörbuch zeigt es auch, wie viele Dateien es hat und, wenn Paperback es erkennen kann, wie lange sie insgesamt und im Durchschnitt laufen.
 * **Exportieren:** speichert das Dokument als reinen Text, HTML oder Markdown.
 * **Einschlaftimer:** stoppt das Vorlesen nach 5, 10, 15, 30, 45 oder 60 Minuten oder einer eigenen Zeit. Öffne es erneut, während es läuft, um zu sehen, wie lange noch bleibt, oder um es zu beenden.
 * **Hilfe:** öffnet diese Readme.
 * **Einstellungen:**
     * **Sprachausgabe:** die Stimme, die Sprechgeschwindigkeit und die Tonhöhe, eine Schaltfläche „Beispiel abspielen“, um sie zu hören, und die Pause zwischen Absätzen. Android lässt dich auch die Sprachausgabe-Engine wählen. Auf iOS ist dies auch der Ort, wo das Sprachwörterbuch ist: Regeln, die ändern, wie Wörter gesprochen werden, für jede Stimme oder nur für einige.
-* **Lesbarkeit:** Textgröße, Zeilenabstand, Absatzabstand, Ausrichtung und hochkontrastiger Text. iOS hat auch eine helle und dunkle Darstellung, eine Serifenschrift und eine warme „Papierseite“, standardmäßig aktiviert, und zeigt die Bilder eines Buches im Modus „Lesen“ an, wo VoiceOver weiterhin ihre Beschreibungen vorliest.
+* **Lesbarkeit:** Textgröße, Zeilenabstand, Absatzabstand, Ausrichtung, hochkontrastiger Text, eine Serifenschrift und eine warme „Papierseite“, standardmäßig aktiviert. iOS hat auch eine helle und dunkle Darstellung. Beide Apps zeigen die Bilder eines Buches im Modus „Lesen“ an, wo dein Bildschirmleser weiterhin ihre Beschreibungen vorliest.
     * **Verhalten:** ob deine Dokumente erneut geöffnet werden sollen, wenn die App startet, in welche Richtung eine Wischgeste auf der Abspielen-Schaltfläche bewegt, und ob die Schaltflächen „Zurück“ und „Weiter“ ausgeblendet werden sollen. Android hat auch den In-App-Dateibrowser hier.
 
 ### Tastaturen und Headsets

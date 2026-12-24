@@ -1408,8 +1408,8 @@ msgid "%s, page %d"
 msgstr "%s, strona %d"
 
 #. TRANSLATORS: Label for the password entry field in the "Document Password" prompt dialog
-msgid "&Password:"
-msgstr "&Hasło:"
+#~ msgid "&Password:"
+#~ msgstr "&Hasło:"
 
 msgid "Document Password"
 msgstr "Hasło dokumentu"
@@ -3169,13 +3169,13 @@ msgstr "Więcej opcji"
 
 #. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
 #: swift
-msgid "Switch to TTS Mode"
-msgstr "Przełącz na tryb mowy"
+#~ msgid "Switch to TTS Mode"
+#~ msgstr "Przełącz na tryb mowy"
 
 #. TRANSLATORS: VoiceOver custom action name for toggling between TTS and text reading mode; same strings as the menu item above
 #: swift
-msgid "Switch to Text Mode"
-msgstr "Przełącz na tryb tekstowy"
+#~ msgid "Switch to Text Mode"
+#~ msgstr "Przełącz na tryb tekstowy"
 
 #. TRANSLATORS: Navigation bar title of the recent documents screen
 #: swift
@@ -3824,8 +3824,8 @@ msgstr "Nie otwarto żadnego dokumentu. Otwórz książkę."
 
 #. TRANSLATORS: Shown on the main screen when no document is open and there are no recent documents to list
 #: kt
-msgid "No Documents"
-msgstr "Brak dokumentów"
+#~ msgid "No Documents"
+#~ msgstr "Brak dokumentów"
 
 #. TRANSLATORS: Countdown shown while the reading sleep timer is active; {} is the remaining time as minutes:seconds
 #: kt
@@ -5634,7 +5634,7 @@ msgstr "pokazać postęp w książce"
 #: kt
 #: swift
 msgid "Show chapter progress"
-msgstr "pokazać postęp w rozdziale"
+msgstr "Pokaż postęp w rozdziale"
 
 #. TRANSLATORS: Name of the "Bookmark" navigation unit, which moves between the reader's bookmarks and notes
 #: kt
@@ -6630,18 +6630,18 @@ msgid "Choose how to set up Paperback:"
 msgstr "Wybierz, jak skonfigurować Paperbacka:"
 
 #. TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-msgid "After I say &no to an update, ask again:"
+msgid "Update remi&nder:"
 msgstr "Po odrzuceniu aktualizacji zapytaj pono&wnie:"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
 msgstr "Przy następnym uruchomieniu Paperbacka"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
 msgstr "Po 1 dniu"
 
-#. TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+#. TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 #, c-format
 msgid "After %d hour"
 msgid_plural "After %d hours"
@@ -6741,3 +6741,120 @@ msgstr "Papierowe tło"
 #: swift
 msgid "Book progress"
 msgstr "Postęp w książce"
+
+#. TRANSLATORS: Option to keep wrapped lines to about a set number of characters, in a column in the middle of the window, rather than as wide as the window
+msgid "Li&mit line length"
+msgstr "Ogra&nicz długość wiersza"
+
+#. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
+msgid "C&haracters per line:"
+msgstr "L&iczba znaków w wierszu:"
+
+#. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
+msgid "&Use Paper Color"
+msgstr "U&staw papierowe tło"
+
+#. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+msgid "Hide im&ages and figures"
+msgstr "Ukrywaj obrazy i &ilustracje"
+
+#. TRANSLATORS: Description text shown when the background color is set to the color of paper
+msgid "Background: Paper"
+msgstr "Tło: papierowe"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
+msgid "&Same as Other Books"
+msgstr "&Jak w innych książkach"
+
+#. TRANSLATORS: Status-bar help text for the Same as Other Books braille code item
+msgid "Read this book with the braille code set in Settings, or the English code it's in"
+msgstr "Czytaj tę książkę w zapisie brajlowskim wybranym w Ustawieniach. Jeśli wybrano EBAE lub UEB, Paperback użyje standardu rozpoznanego w książce."
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. EBAE is English Braille, American Edition, the code most American braille was in before UEB; keep the abbreviation
+msgid "&EBAE"
+msgstr "&EBAE"
+
+#. TRANSLATORS: Status-bar help text for the EBAE braille code item
+msgid "Read this book as English Braille, American Edition"
+msgstr "Czytaj tę książkę w amerykańskim standardzie brajla angielskiego"
+
+#. TRANSLATORS: Item in the View menu's Braille Code submenu. UEB is Unified English Braille; keep the abbreviation
+msgid "&UEB"
+msgstr "&UEB"
+
+#. TRANSLATORS: Status-bar help text for the UEB braille code item
+msgid "Read this book as Unified English Braille"
+msgstr "Czytaj tę książkę w ujednoliconym brajlu angielskim"
+
+#. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
+msgid "&Braille Code"
+msgstr "Zapis &brajlowski"
+
+msgid "Which braille code this book is read in"
+msgstr "Wybierz zapis brajlowski używany do odczytu tej książki"
+
+#. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
+#: kt
+msgid "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or any app that shares them."
+msgstr "Książki w formatach EPUB, PDF, Word i wielu innych możesz otwierać z telefonu, z Dysku Google lub z dowolnej aplikacji, która je udostępnia."
+
+#. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
+#: swift
+msgid "Chapter: {}"
+msgstr "Rozdział: {}"
+
+#. TRANSLATORS: Settings switch that leaves the pictures and figures of a document, and their descriptions, out of the text, so reading doesn't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
+#: kt
+#: swift
+msgid "Hide images and figures"
+msgstr "Ukrywaj obrazy i ilustracje"
+
+#. TRANSLATORS: Title of the window shown while a document that takes a while is opened
+msgid "Opening Document"
+msgstr "Otwieranie dokumentu"
+
+#. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
+msgid "Opening {}..."
+msgstr "Otwieranie pliku „{}”..."
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+msgid "AsciiMath"
+msgstr "AsciiMath"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+msgid "Plain words"
+msgstr "Zapis słowny"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+msgid "Nemeth braille"
+msgstr "Brajlowski kod Nemetha"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+msgid "Unified English Braille"
+msgstr "Ujednolicony brajl angielski (UEB)"
+
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+msgid "Show ma&th as:"
+msgstr "Zapis &wzorów matematycznych:"
+
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+msgid "Mark li&nks in the text"
+msgstr "Oznaczaj od&nośniki w tekście"
+
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt
+#: swift
+msgid "Show math as"
+msgstr "Zapis wzorów matematycznych"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt
+#: swift
+msgid "Show Formula"
+msgstr "Pokaż wzór"
+
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt
+#: swift
+msgid "Show Formula: {}"
+msgstr "Pokaż wzór: {}"

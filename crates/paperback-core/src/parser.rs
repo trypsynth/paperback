@@ -13,7 +13,7 @@ use crate::{
 		DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, ParserFlags, TocItem,
 		is_heading_marker,
 	},
-	t,
+	panics, t,
 	types::{
 		BlockInfo, FormatInfo, FormulaInfo, HeadingInfo, ImageInfo, LinkInfo, ListInfo, ListItemInfo, SeparatorInfo,
 		TableInfo,
@@ -241,7 +241,7 @@ pub fn parse_document(context: &ParserContext) -> Result<Document> {
 	tracing::debug!(path = %context.file_path, extension, candidates = parsers.len(), "parsing document");
 	let mut last_error = None;
 	for parser in parsers {
-		match parser.parse(context) {
+		match panics::catch(|| parser.parse(context)).unwrap_or_else(|message| Err(anyhow::anyhow!(message))) {
 			Ok(doc) => {
 				tracing::debug!(path = %context.file_path, parser = parser.name(), "parsed document");
 				return Ok(doc);

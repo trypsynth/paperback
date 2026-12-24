@@ -68,6 +68,8 @@ pub fn show_document_info_dialog(parent: &Frame, path: &Path, title: &str, autho
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
 	content_sizer.add(&info_ctrl, 1, SizerFlag::Expand | SizerFlag::All, padding);
 	add_single_button_footer(content_sizer, ok_button);
+	#[cfg(target_os = "macos")]
+	super::hide_close_button(dialog, ok_button);
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();
 	dialog.show_modal();

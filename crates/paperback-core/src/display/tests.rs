@@ -1,7 +1,8 @@
 use super::*;
 use crate::document::{DocumentBuffer, Marker, TocItem};
 
-const HIDE: DisplaySettings = DisplaySettings { hide_images: true };
+const HIDE: DisplaySettings =
+	DisplaySettings { hide_images: true, math_form: MathForm::AsciiMath, math_language: String::new() };
 
 fn pos(raw: usize) -> DocPos {
 	DocPos::from_raw(raw)
@@ -31,7 +32,7 @@ fn document(content: &str, heading: Option<&str>) -> Document {
 }
 
 fn shown(content: &str) -> String {
-	build(&document(content, None), HIDE).map_or_else(|| content.to_string(), |(doc, _)| doc.buffer.content)
+	build(&document(content, None), &HIDE).map_or_else(|| content.to_string(), |(doc, _)| doc.buffer.content)
 }
 
 #[test]
@@ -60,7 +61,7 @@ fn a_table_ending_in_a_hidden_picture_ends_where_its_text_does() {
 	let mut doc = document(content, None);
 	doc.buffer.add_marker(Marker::new(MarkerType::Table, DocPos::ZERO).with_length(DocLen::of("Cell [Image: x]")));
 	doc.buffer.markers.sort_by_key(|marker| marker.position);
-	let (shown, _) = build(&doc, HIDE).unwrap();
+	let (shown, _) = build(&doc, &HIDE).unwrap();
 	assert_eq!(shown.buffer.content, "Cell\nAfter.\n");
 	let table = shown.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Table).unwrap();
 	assert_eq!(table.length, DocLen::of("Cell"));
@@ -92,13 +93,13 @@ fn pictures_back_to_back_all_go() {
 fn a_scanned_page_keeps_its_picture() {
 	let mut doc = document("[Image: page 1]\n", None);
 	doc.buffer.add_marker(Marker::new(MarkerType::ImageOnlyPage, DocPos::ZERO));
-	assert!(build(&doc, HIDE).is_none());
+	assert!(build(&doc, &HIDE).is_none());
 }
 
 #[test]
 fn nothing_is_built_without_pictures_or_with_them_shown() {
-	assert!(build(&document("No pictures here.\n", None), HIDE).is_none());
-	assert!(build(&document("One.\n[Image: a]\n", None), DisplaySettings::default()).is_none());
+	assert!(build(&document("No pictures here.\n", None), &HIDE).is_none());
+	assert!(build(&document("One.\n[Image: a]\n", None), &DisplaySettings::default()).is_none());
 }
 
 #[test]
@@ -106,7 +107,7 @@ fn the_picture_markers_go_and_everything_after_moves_back() {
 	let mut doc = document("One.\n[Image: a cat]\nTwo.\n", Some("Two."));
 	doc.toc_items.push(TocItem::new("Two".to_string(), String::new(), pos(20)));
 	doc.id_positions.insert("two".to_string(), pos(20));
-	let (shown, _) = build(&doc, HIDE).unwrap();
+	let (shown, _) = build(&doc, &HIDE).unwrap();
 	assert!(shown.buffer.markers.iter().all(|marker| marker.mtype == MarkerType::Heading1));
 	assert_eq!(shown.buffer.markers[0].position, pos(5));
 	assert_eq!(shown.toc_items[0].offset, pos(5));
@@ -119,14 +120,14 @@ fn a_list_around_an_inline_picture_gets_shorter() {
 	let mut doc = document(content, None);
 	doc.buffer.add_marker(Marker::new(MarkerType::List, DocPos::ZERO).with_length(DocLen::of(content)));
 	doc.buffer.markers.sort_by_key(|marker| marker.position);
-	let (shown, _) = build(&doc, HIDE).unwrap();
+	let (shown, _) = build(&doc, &HIDE).unwrap();
 	let list = shown.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::List).unwrap();
 	assert_eq!(list.length, DocLen::of("A b.\n"));
 }
 
 #[test]
 fn positions_outside_pictures_go_there_and_back() {
-	let (_, map) = build(&document("One.\n[Image: a cat]\nTwo.\n", None), HIDE).unwrap();
+	let (_, map) = build(&document("One.\n[Image: a cat]\nTwo.\n", None), &HIDE).unwrap();
 	for parsed in [0, 3, 5 + DocLen::of("[Image: a cat]\n").get(), 25] {
 		assert_eq!(map.to_parsed(map.to_shown(pos(parsed))), pos(parsed), "{parsed}");
 	}
@@ -134,8 +135,68 @@ fn positions_outside_pictures_go_there_and_back() {
 
 #[test]
 fn a_position_on_a_hidden_picture_is_shown_where_it_was() {
-	let (_, map) = build(&document("One.\n[Image: a cat]\nTwo.\n", None), HIDE).unwrap();
+	let (_, map) = build(&document("One.\n[Image: a cat]\nTwo.\n", None), &HIDE).unwrap();
 	assert_eq!(map.to_shown(pos(9)), pos(5));
 	assert_eq!(map.to_parsed(pos(5)), pos(20));
 	assert_eq!(map.to_parsed_start(pos(5)), pos(5));
+}
+
+const SQUARE: &str = "<math><msup><mi>x</mi><mn>2</mn></msup></math>";
+
+fn words() -> DisplaySettings {
+	DisplaySettings { math_form: MathForm::Words, math_language: "en".to_string(), ..DisplaySettings::default() }
+}
+
+/// `content` with a formula over each `x^2`, and pictures and a heading as [`document`] puts them.
+fn math_document(content: &str, heading: Option<&str>) -> Document {
+	let mut doc = document(content, heading);
+	for (byte, found) in content.match_indices("x^2") {
+		let marker = Marker::new(MarkerType::Formula, DocLen::of(&content[..byte]).as_pos());
+		doc.buffer.add_marker(
+			marker.with_text(found.to_string()).with_reference(SQUARE.to_string()).with_length(DocLen::of(found)),
+		);
+	}
+	doc.buffer.markers.sort_by_key(|marker| marker.position);
+	doc
+}
+
+#[test]
+fn formulas_are_shown_in_words_with_their_markers_over_them() {
+	let (doc, map) = build(&math_document("If x^2 is y, x^2 ends.\n", None), &words()).unwrap();
+	assert_eq!(doc.buffer.content, "If x squared is y, x squared ends.\n");
+	for marker in &doc.buffer.markers {
+		assert_eq!(doc.buffer.text(marker.position..marker.position + marker.length), "x squared");
+		assert_eq!((marker.text.as_str(), marker.reference.as_str()), ("x squared", SQUARE));
+	}
+	assert_eq!(map.to_shown(pos(7)), 13, "is");
+	assert_eq!(map.to_parsed(pos(13)), 7);
+	assert_eq!(map.to_parsed(pos(8)), 3, "inside the formula is at its start");
+	assert_eq!(map.to_shown(pos(5)), 3);
+	assert_eq!(map.to_parsed_start(pos(12)), 6, "text put in after a formula doesn't take it in");
+}
+
+#[test]
+fn a_heading_is_announced_with_its_formula_as_shown() {
+	let mut doc = math_document("About x^2\nText.\n", Some("About x^2"));
+	doc.buffer.markers.iter_mut().find(|marker| marker.mtype == MarkerType::Heading1).unwrap().text =
+		"About x^2".to_string();
+	let (doc, _) = build(&doc, &words()).unwrap();
+	let heading = doc.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Heading1).unwrap();
+	assert_eq!(heading.text, "About x squared");
+	assert_eq!(heading.length, DocLen::of("About x squared"));
+}
+
+#[test]
+fn a_formula_in_a_hidden_picture_goes_with_it() {
+	let settings = DisplaySettings { hide_images: true, ..words() };
+	let (doc, _) = build(&math_document("One.\n[Image: x^2]\nThen x^2.\n", None), &settings).unwrap();
+	assert_eq!(doc.buffer.content, "One.\nThen x squared.\n");
+	assert_eq!(doc.buffer.markers.len(), 1);
+}
+
+#[test]
+fn a_formula_that_cannot_be_written_another_way_keeps_its_text() {
+	let mut doc = math_document("If x^2 is y.\n", None);
+	doc.buffer.markers[0].reference = "not MathML".to_string();
+	assert!(build(&doc, &words()).is_none());
 }

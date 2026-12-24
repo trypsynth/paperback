@@ -97,7 +97,7 @@ impl GeneralTab {
 			// TRANSLATORS: Option to check for app updates automatically on startup
 			CheckBox::builder(&panel).with_label(&t("Check for &updates on startup")).build();
 		// TRANSLATORS: Label for the dropdown choosing how long Paperback waits, after someone says no to an update, before it offers one again at startup
-		let update_wait_label_text = t("After I say &no to an update, ask again:");
+		let update_wait_label_text = t("Update remi&nder:");
 		let update_wait_label = StaticText::builder(&panel).with_label(&update_wait_label_text).build();
 		let update_wait = Choice::builder(&panel).build();
 		for hours in UPDATE_WAITS {
@@ -191,12 +191,12 @@ impl GeneralTab {
 
 fn update_wait_name(hours: i32) -> String {
 	match hours {
-		// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+		// TRANSLATORS: Choice in the dropdown "Update reminder:"
 		0 => t("Next time Paperback starts"),
-		// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"
+		// TRANSLATORS: Choice in the dropdown "Update reminder:"
 		24 => t("After 1 day"),
 		hours => {
-			// TRANSLATORS: Choice in the dropdown "After I say no to an update, ask again:"; %d is the number of hours
+			// TRANSLATORS: Choice in the dropdown "Update reminder:"; %d is the number of hours
 			nt("After %d hour", "After %d hours", u64::try_from(hours).unwrap_or_default()).replacen(
 				"%d",
 				&hours.to_string(),
