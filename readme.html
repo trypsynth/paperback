@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Open current content in Web View.</li>
 <li><code>Ctrl+U</code>: View the document source in a new tab.</li>
 </ul>
+<p>If the letters in a plain text, HTML, Markdown, or reStructuredText document come out wrong, choose the character encoding it was written in from View &gt; Reopen with Encoding. Paperback reads the document again in that encoding, and remembers it for that document. Detect Automatically goes back to letting Paperback work it out.</p>
 <h3 id="go-menu">Go menu</h3>
 <ul>
 <li><code>Ctrl+T</code>: Show table of contents.</li>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Go To:</strong> jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.</li>
 <li><strong>Recent Documents</strong> (on iOS, on the Open Book button’s long press; with no document open, the last few are also on the main screen)<strong>:</strong> every document you’ve opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.</li>
 <li><strong>Close All</strong> (on iOS, a long press or screen reader action on any tab, with more than one open)<strong>:</strong> closes every open document.</li>
+<li><strong>Reopen with Encoding</strong> (Android, in plain text, HTML, Markdown, and reStructuredText documents)<strong>:</strong> reads the document again in the character encoding you pick, for one whose letters come out wrong, and remembers it for that document.</li>
 <li><strong>Document Info:</strong> the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.</li>
 <li><strong>Export:</strong> saves the document as plain text, HTML, or Markdown.</li>
 <li><strong>Sleep Timer:</strong> stops reading after 5, 10, 15, 30, 45, or 60 minutes, or a time of your own. Open it again while it’s running to see how long is left, or to cancel it.</li>
@@ -527,9 +529,11 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>On macOS, VoiceOver says “link” on the links in a document and lists them in its Links rotor, and clicking a link follows it, as <code>Enter</code> does.</li>
 <li>Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they’re protected by DRM instead of failing as if they were broken.</li>
 <li>A page layout that keeps every line apart in the PDF’s own order, without looking for columns, so a table whose cells wrap over several lines keeps each cell together. It’s in the Documents tab of Settings and in View &gt; Page Layout, and the old setting that kept lines apart now carries over to it. <code>pb --layout drawn-lines</code> does the same.</li>
+<li>Reopen with Encoding, in the View menu, and in More options on Android, sets the character encoding of one text, HTML, Markdown, or reStructuredText document whose letters come out wrong. <code>pb --encoding</code> does the same, and <code>pb --list-encodings</code> lists the encodings.</li>
 </ul>
 <h4 id="changed">Changed</h4>
 <ul>
+<li>Text files in an older encoding, such as Windows-1250 or Windows-1251, are recognized more often when they’re in the language Paperback or your system is set to.</li>
 <li>The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.</li>
 <li>After you say No to an update, Paperback waits 12 hours before it asks again, instead of asking at every start. Choose 1 hour, 1 day, or the next start in the General tab of Settings. Check for Updates still always checks.</li>
 <li>iOS: More options is grouped, Recent Documents is in Open Book, Close All is in the tabs, and Word Count is gone from the menu. Document Info still shows the words.</li>
