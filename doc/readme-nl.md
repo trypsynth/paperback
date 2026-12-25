@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback - versie 1.3
 
@@ -154,7 +154,7 @@ Paperback is ontworpen voor toetsenbordgericht gebruik. Hieronder staan de huidi
 
 De sneltoetsen hieronder gelden voor Windows. Waar macOS afwijkt, staat het equivalent tussen haakjes — vooral omdat Ctrl+G, Ctrl+W en Alt+Links/Rechts op dat platform al bezet zijn door andere systeem- of appconventies.
 
-Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toetsenbord. Op een andere toetsenbordindeling druk je op de toets op dezelfde plek, wat er ook op staat: op een Hongaars toetsenbord werkt de toets met `é` als `;` en die met `á` als `'`, dus `Ctrl+'` betekent Ctrl en de `á`-toets. Menu's tonen nog steeds de Amerikaanse namen. Op macOS tonen menu's in plaats daarvan de toetsen die je eigen indeling gebruikt.
+Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toetsenbord. Op een andere toetsenbordindeling druk je op de toets op dezelfde plek, wat er ook op staat: op een Hongaars toetsenbord werkt de toets met `é` als `;` en die met `á` als `'`, dus `Ctrl+'` betekent Ctrl en de `á`-toets. Op Windows en macOS tonen menu's in plaats daarvan de toetsen die je eigen indeling gebruikt, en op Windows doet Toetsenbordsneltoetsen aanpassen dat ook.
 
 ### Menu Bestand
 
@@ -191,6 +191,8 @@ Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toets
 * `F11` (macOS: `Control+Cmd+F`, oftewel Control+Command+F): Volledig scherm in-/uitschakelen.
 * `Ctrl+Shift+V`: De huidige inhoud openen in webweergave.
 * `Ctrl+U`: De documentbron in een nieuw tabblad weergeven.
+
+Als de letters in een document in platte tekst, HTML, Markdown of reStructuredText verkeerd worden weergegeven, kies je via Beeld > Heropenen met codering de tekencodering waarin het is geschreven. Paperback leest het document opnieuw in die codering en onthoudt die voor dat document. Met Automatisch detecteren laat je Paperback het weer zelf bepalen.
 
 ### Menu Ga
 
@@ -295,10 +297,10 @@ Scribe for Documents is de onlinedienst van Pneuma Solutions die documenten toeg
 
 * **Aanmelden:** op het tabblad Scribe van Instellingen opent Aanmelden je browser. Meld je daar aan en kom dan terug naar Paperback. Het tabblad toont dan je account en hoeveel pagina's je nog hebt, en Account beheren opent je account op de Scribe-website. Paperback bewaart de aanmelding in Referentiebeheer op Windows en in de sleutelhanger op macOS, en Afmelden wist ze weer.
 * **Standaardinstellingen voor conversie:** op het tabblad Scribe stel je ook de standaardinstellingen van je account voor nieuwe conversies in: de taal en het dialect, de stem, het stemgeslacht en de spraaksnelheid, en de brailletabel en het aantal cellen per regel. De Scribe-website en -apps delen ze. Ze worden opgeslagen als je OK kiest.
-* **Diensten > Scribe > Document converteren** converteert het geopende document, of een ander document dat je kiest. Voordat het begint, meldt Paperback hoeveel pagina's het gebruikt en hoeveel je er nog hebt. Als je er niet genoeg hebt, converteert Scribe een gratis voorbeeld van de eerste pagina's. De conversie groeit naarmate Scribe de pagina's stuurt, zodat je kunt beginnen met lezen voordat deze klaar is. Een conversie van het geopende document verschijnt in het tabblad van dat document.
-* **Diensten > Scribe > Mijn documenten** toont de documenten in je Scribe-account, zodat je er een opnieuw kunt openen of naar de prullenbak kunt verplaatsen. Scribe verwijdert een document in de prullenbak na 7 dagen permanent.
+* **Diensten > Scribe > Document converteren** converteert het geopende document, of een ander document dat je kiest. Voordat het begint, meldt Paperback hoeveel pagina's het gebruikt en hoeveel je er nog hebt. Als je er niet genoeg hebt, converteert Scribe een gratis voorbeeld van de eerste pagina's. De conversie groeit naarmate Scribe de pagina's stuurt, zodat je kunt beginnen met lezen voordat deze klaar is. Bij een PDF toont de statusbalk hoeveel er is geconverteerd. Een conversie van het geopende document verschijnt in het tabblad van dat document.
+* **Diensten > Scribe > Mijn documenten** toont de documenten in je Scribe-account, zodat je er een opnieuw kunt openen, naar een bestand kunt opslaan of naar de prullenbak kunt verplaatsen. "Opslaan als" slaat op als EPUB-boek, Word-document, PDF, webpagina, braillebestand, DAISY-luisterboek, MP3-audio of MOBI-boek, en biedt daarna aan het te openen. Het maken van het bestand kan even duren. Als je annuleert, gaat Scribe door, en als je opnieuw "Opslaan als" kiest, gaat het vanaf daar verder. Scribe verwijdert een document in de prullenbak na 7 dagen permanent.
 
-Paperback bewaart geen kopie van een conversie: deze blijft in je Scribe-account.
+Paperback bewaart geen kopie van een conversie: deze blijft in je Scribe-account. Om je plek en bladwijzers in een conversie te behouden, sla je deze op als bestand en lees je dat.
 
 ## iOS en Android
 
@@ -355,6 +357,7 @@ In het menu Meer opties vind je al het andere, gegroepeerd in Navigeren en Dit b
 * **Ga naar:** spring naar een regel, een pagina of een percentage van het document. Kies welke met de keuzelijst Modus.
 * **Recente documenten** (op iOS: houd de knop Boek openen lang ingedrukt; als er geen document open is, staan de laatste paar ook op het hoofdscherm)**:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
 * **Alles sluiten** (op iOS: houd een tabblad lang ingedrukt of gebruik de schermlezeractie ervan, als er meer dan één document open is)**:** sluit elk geopend document.
+* **Heropenen met codering** (Android, in documenten met platte tekst, HTML, Markdown en reStructuredText)**:** leest het document opnieuw in de tekencodering die je kiest, voor een document waarvan de letters verkeerd worden weergegeven, en onthoudt die keuze voor dat document.
 * **Documentinformatie:** de titel, de auteur, de bestandsnaam, hoe ver je in het document bent, en het aantal woorden, regels en tekens. Bij een audioboek zie je ook hoeveel bestanden het bevat en, als Paperback dat kan bepalen, hoe lang ze in totaal en gemiddeld duren.
 * **Exporteren:** slaat het document op als platte tekst, HTML of Markdown.
 * **Slaaptimer:** stopt het lezen na 5, 10, 15, 30, 45 of 60 minuten, of na een tijd die je zelf opgeeft. Open hem opnieuw terwijl hij loopt om te zien hoeveel tijd er nog over is, of om hem te annuleren.
@@ -438,6 +441,9 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Die bevatten alleen de afbeeldingen, niet de herkende tekst.
 * Op Windows werkt Document scannen met documentcamera's, zoals de PEARL van Freedom Scientific. Elke druk op Volgende pagina scannen maakt één foto, die voor OCR lichter wordt gemaakt.
 
+##### Voorlezen
+* Op Windows lezen ook 32-bits stemmen voor. SAPI 4-synthesizers, zoals Microsoft Sam, Mary en Mike, TruVoice en IBM ViaVoice, hebben, zodra er een is geïnstalleerd, een eigen engine op het tabblad Audio van Instellingen, en 32-bits SAPI 5-stemmen staan samen met de andere onder SAPI 5. De naam van elke SAPI 5-stem zegt of hij 32-bits of 64-bits is, en met een selectievakje verberg je de 32-bits stemmen die ook een 64-bits versie hebben. Als een oude synthesizer crasht, blijft je boek open en gaat het voorlezen door.
+
 ##### Nieuwe formaten
 * Japanse braillebestanden van BES en andere editors die dit formaat schrijven (`.bes`, `.bet`), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.
 
@@ -445,8 +451,11 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * Op Windows en macOS worden afbeeldingen in de tekst getoond, onder de alinea waarbij ze horen.
 * Op macOS zegt VoiceOver "link" bij de links in een document en staan ze in het rotoronderdeel Links. Met een klik volg je een link, net als met `Enter`.
 * Bij Kindle-boeken die bij Amazon zijn gekocht en EPUB-boeken die met Adobe, Apple of Readium LCP zijn vergrendeld, meldt Paperback dat ze met DRM beveiligd zijn, in plaats van een foutmelding te geven alsof ze beschadigd zijn.
+* Een pagina-indeling die elke regel apart houdt in de eigen volgorde van de PDF, zonder naar kolommen te zoeken, zodat een tabel waarvan de cellen over meerdere regels lopen elke cel bij elkaar houdt. Die staat op het tabblad Documenten van Instellingen en in Beeld > Pagina-indeling, en de oude instelling die regels apart hield, wordt daarnaar overgenomen. `pb --layout drawn-lines` doet hetzelfde.
+* Heropenen met codering, in het menu Beeld en in Meer opties op Android, stelt de tekencodering in van één tekst-, HTML-, Markdown- of reStructuredText-document waarvan de letters verkeerd uitkomen. `pb --encoding` doet hetzelfde, en `pb --list-encodings` somt de coderingen op.
 
 #### Gewijzigd
+* Tekstbestanden in een oudere codering, zoals Windows-1250 of Windows-1251, worden vaker herkend als ze in de taal zijn waarop Paperback of je systeem is ingesteld.
 * De leesweergave heeft een nieuw standaarduiterlijk: automatische terugloop, een groter lettertype, vette koppen, marges en ruimte tussen alinea's.
 * Nadat je Nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van het bij elke start te vragen. Op het tabblad Algemeen van Instellingen kies je 1 uur, 1 dag of de volgende start. Controleren op updates werkt nog steeds altijd.
 * iOS: het menu Meer opties is in groepen ingedeeld, Recente documenten zit onder Boek openen, Alles sluiten zit bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds het aantal woorden.
@@ -460,6 +469,7 @@ Let op: een openbare GitHub-sponsor beschouw ik als grond voor automatische opna
 * iOS: het vergrendelscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.
 * iOS: boeken die bij het starten worden heropend, staan als geopend in Recente documenten, elk boek staat er maar één keer in, en Paperback vindt een boek in zijn eigen map na een herinstallatie weer terug.
 * Linux: regel- en alinea-afstand werken.
+* PDF-pagina's die per kolom worden gelezen: een superscript, zoals de 2 in O(n²), blijft in zijn regel staan in plaats van op een eigen regel te worden gelezen, en een paginanummer naast de laatste tekstregel wordt eruit gehaald in plaats van midden in een zin te worden gelezen.
 
 ### Versie 1.2
 

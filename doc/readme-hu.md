@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback – 1.3-as verzió
 
@@ -154,7 +154,7 @@ A Paperback elsősorban billentyűzetes használatra készült. Az alábbiakban 
 
 Az alábbi billentyűparancsok a Windowsra vonatkoznak. Ahol a macOS eltér, a megfelelő billentyűparancs zárójelben szerepel – főleg azért, mert ezen a platformon a Ctrl+G, a Ctrl+W és az Alt+Balra/Jobbra nyíl már más rendszer- vagy alkalmazáskonvenciókhoz tartozik. macOS-en a Ctrl helyett a Cmd billentyűt kell használni ott is, ahol nincs külön macOS-billentyűparancs feltüntetve: a `Ctrl+R` például `Cmd+R`.
 
-Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billentyűiről kapták a nevüket. Más billentyűzetkiosztás esetén nyomja meg az ugyanazon helyen lévő billentyűt, függetlenül annak feliratától: magyar billentyűzeten az `é` feliratú billentyű `;` szerepét tölti be, az `á` feliratú pedig `'` szerepét, így a `Ctrl+'` a Ctrl billentyűt és az `á` billentyűt jelenti. A menükben továbbra is az amerikai nevek láthatók. macOS-en a menükben a saját kiosztásának megfelelő billentyűk jelennek meg helyette.
+Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billentyűiről kapták a nevüket. Más billentyűzetkiosztás esetén nyomja meg az ugyanazon helyen lévő billentyűt, függetlenül annak feliratától: magyar billentyűzeten az `é` feliratú billentyű `;` szerepét tölti be, az `á` feliratú pedig `'` szerepét, így a `Ctrl+'` a Ctrl billentyűt és az `á` billentyűt jelenti. Windowson és macOS-en a menükben a saját kiosztásának megfelelő billentyűk jelennek meg, Windowson pedig a Billentyűparancsok testreszabása ablakban is.
 
 ### Fájl menü
 
@@ -191,6 +191,8 @@ Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billen
 * `F11` (macOS: `Control+Cmd+F`, azaz Control+Command+F): Teljes képernyő be- és kikapcsolása.
 * `Ctrl+Shift+V`: Az aktuális tartalom megnyitása webes nézetben.
 * `Ctrl+U`: A dokumentum forrásának megtekintése új lapon.
+
+Ha egy egyszerű szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum betűi hibásan jelennek meg, válassza ki a dokumentum eredeti karakterkódolását a Nézet > Újranyitás kódolással menüpontban. A Paperback ebben a kódolásban olvassa be újra a dokumentumot, és megjegyzi azt az adott dokumentumhoz. Az Automatikus felismerés visszaadja a kódolás megállapítását a Paperbacknek.
 
 ### Ugrás menü
 
@@ -295,10 +297,10 @@ A Scribe for Documents a Pneuma Solutions online szolgáltatása, amely akadály
 
 * **Bejelentkezés:** a Beállítások Scribe lapján a Bejelentkezés gomb megnyitja a böngészőt. Jelentkezzen be ott, majd térjen vissza a Paperbackhez. A lap ezután megjeleníti a fiókot és azt, hány oldala maradt, a Fiók kezelése gomb pedig megnyitja a fiókot a Scribe webhelyén. A Paperback a bejelentkezést Windowson a Hitelesítőadat-kezelőben, macOS-en a Kulcskarikában tárolja, a Kijelentkezés pedig törli.
 * **A konvertálás alapértelmezései:** a Scribe lapon a fiók alapértelmezéseit is beállíthatja az új konvertálásokhoz: a nyelvet és a dialektust, a beszédhangot, annak nemét és beszédsebességét, valamint a braille-táblát és a soronkénti cellák számát. Ezek az alapértelmezések közösek a Scribe webhelyével és alkalmazásaival. Az OK gomb megnyomásakor mentődnek.
-* **Szolgáltatások > Scribe > Dokumentum konvertálása:** konvertálja a megnyitott dokumentumot, vagy egy másikat, amelyet kiválaszt. Indítás előtt a Paperback bejelenti, hány oldalt használ fel, és hány marad. Ha nincs elég oldala, a Scribe az első oldalakat konvertálja, ingyenes előnézetként. A dokumentum az oldalak érkezésével együtt telik meg, így már a konvertálás vége előtt elkezdheti olvasni. A megnyitott dokumentum konvertálása a dokumentum saját lapján jelenik meg.
-* **Szolgáltatások > Scribe > Saját dokumentumok:** felsorolja a Scribe-fiók dokumentumait, így újra megnyithat egyet, vagy áthelyezheti a kukába. A kukába helyezett dokumentumot a Scribe 7 nap múlva véglegesen törli.
+* **Szolgáltatások > Scribe > Dokumentum konvertálása:** konvertálja a megnyitott dokumentumot, vagy egy másikat, amelyet kiválaszt. Indítás előtt a Paperback bejelenti, hány oldalt használ fel, és hány marad. Ha nincs elég oldala, a Scribe az első oldalakat konvertálja, ingyenes előnézetként. A dokumentum az oldalak érkezésével együtt telik meg, így már a konvertálás vége előtt elkezdheti olvasni. PDF esetén az állapotsor megjeleníti, mennyi van már konvertálva. A megnyitott dokumentum konvertálása a dokumentum saját lapján jelenik meg.
+* **Szolgáltatások > Scribe > Saját dokumentumok:** felsorolja a Scribe-fiók dokumentumait, így újra megnyithat egyet, fájlba mentheti, vagy áthelyezheti a kukába. A „Mentés másként” EPUB-könyvként, Word-dokumentumként, PDF-fájlként, weboldalként, braille-fájlként, DAISY hangoskönyvként, MP3 hangfájlként vagy MOBI-könyvként menti a dokumentumot, majd felajánlja a megnyitását. A fájl elkészítése eltarthat egy ideig. Ha megszakítja, a Scribe folytatja, és a „Mentés másként” ismételt választásakor onnan folytatódik. A kukába helyezett dokumentumot a Scribe 7 nap múlva véglegesen törli.
 
-A Paperback nem tárol másolatot a konvertálásokról: azok a Scribe-fiókban maradnak.
+A Paperback nem tárol másolatot a konvertálásokról: azok a Scribe-fiókban maradnak. Ha meg szeretné őrizni az olvasási pozíciót és a könyvjelzőket, mentse a konvertált dokumentumot fájlként, és azt olvassa.
 
 ## iOS és Android
 
@@ -355,6 +357,7 @@ A További lehetőségek menüben található minden más, Navigálás és Ez a 
 * **Ugrás:** ugrás egy sorra, egy oldalra vagy a dokumentum adott százalékára. Hogy melyikre, azt a Mód választóval adhatja meg.
 * **Legutóbbi dokumentumok** (iOS-en a Könyv megnyitása gomb hosszú megnyomásával; ha nincs megnyitott dokumentum, az utolsó néhány a főképernyőn is látható)**:** az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.
 * **Összes bezárása** (iOS-en bármelyik lap hosszú megnyomásával vagy képernyőolvasó-műveletével, ha egynél több dokumentum van megnyitva)**:** az összes megnyitott dokumentum bezárása.
+* **Újranyitás kódolással** (Androidon, egyszerű szöveges, HTML-, Markdown- és reStructuredText-dokumentumoknál)**:** a dokumentumot újra beolvassa a kiválasztott karakterkódolással, ha a betűk hibásan jelennek meg, és megjegyzi a beállítást az adott dokumentumhoz.
 * **Dokumentuminformáció:** a cím, a szerző, a fájlnév, az, hogy hol tart a dokumentumban, valamint a szavak, a sorok és a karakterek száma. Hangoskönyvnél azt is mutatja, hány fájlból áll, és ha a Paperback meg tudja állapítani, a fájlok teljes és átlagos lejátszási idejét.
 * **Exportálás:** a dokumentum mentése egyszerű szövegként, HTML-ként vagy Markdownként.
 * **Elalvási időzítő:** 5, 10, 15, 30, 45 vagy 60 perc, illetve egy saját maga által megadott idő elteltével leállítja a felolvasást. Ha futás közben újra megnyitja, láthatja, mennyi idő van hátra, és le is állíthatja.
@@ -438,6 +441,9 @@ Megjegyzés: a nyilvános GitHub-támogatást (GitHub Sponsors) elegendő oknak 
 * A Szkennelés mentése másként JPEG-képekként és PDF-ként is menti a szkennelést. Ezek csak a képeket őrzik meg, a felismert szöveget nem.
 * Windowson a Dokumentum szkennelése dokumentumkamerákkal, például a Freedom Scientific PEARL készülékével is működik. A Következő oldal szkennelése minden megnyomásakor egy kép készül, amelyet a Paperback a szövegfelismeréshez világosabbá tesz.
 
+##### Felolvasás
+* Windowson a 32 bites beszédhangok is felolvasnak. A SAPI 4 szintetizátorok, például a Microsoft Sam, a Mary és a Mike, a TruVoice és az IBM ViaVoice a telepítésük után saját motort kapnak a Beállítások Hang lapján, a 32 bites SAPI 5 beszédhangok pedig a többivel együtt szerepelnek a SAPI 5 alatt. Minden SAPI 5 beszédhang neve megmondja, hogy 32 bites vagy 64 bites, és egy jelölőnégyzettel elrejthetők azok a 32 bites beszédhangok, amelyeknek van 64 bites változatuk is. Ha egy régi szintetizátor összeomlik, a könyv nyitva marad, és a felolvasás folytatódik.
+
 ##### Új formátumok
 * Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből (`.bes`, `.bet`), kanára visszafordítva, az átíró által megjelölt címsorokkal.
 
@@ -445,8 +451,11 @@ Megjegyzés: a nyilvános GitHub-támogatást (GitHub Sponsors) elegendő oknak 
 * Windowson és macOS-en a képek a szövegben jelennek meg, az alatt a bekezdés alatt, amelyhez tartoznak.
 * macOS-en a VoiceOver bemondja, ha a dokumentumban hivatkozáshoz ér, a hivatkozásokat a saját rotorjában is felsorolja, és egy hivatkozásra kattintva a Paperback követi azt, ugyanúgy, mint az `Enter` lenyomásakor.
 * Az Amazonon vásárolt Kindle-könyveknél, valamint az Adobe, az Apple vagy a Readium LCP védelmével zárolt EPUB-könyveknél a Paperback közli, hogy DRM védi őket, és nem úgy jelez hibát, mintha sérültek lennének.
+* Oldalelrendezés, amely minden sort külön tart a PDF saját sorrendjében, hasábokat keresés nélkül, így az a táblázat, amelynek cellái több sorba törnek, minden cellát egyben tart. A Beállítások Dokumentumok lapján és a Nézet > Oldalelrendezés menüben található, és a sorokat külön tartó régi beállítás most erre az elrendezésre vonatkozik át. A `pb --layout drawn-lines` ugyanezt teszi.
+* Az Újranyitás kódolással a Nézet menüben, Androidon pedig a További lehetőségekben egyetlen szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum karakterkódolását állítja be, ha a betűi hibásan jelennek meg. A `pb --encoding` ugyanezt teszi, a `pb --list-encodings` pedig felsorolja a kódolásokat.
 
 #### Módosítások
+* A régebbi kódolású szövegfájlokat, például a Windows-1250 vagy Windows-1251 kódolásúakat a program gyakrabban ismeri fel, ha azon a nyelven vannak, amelyre a Paperback vagy a rendszer be van állítva.
 * Az olvasónézet új alapértelmezett megjelenést kapott: sortörés, nagyobb betűméret, félkövér címsorok, margók és térköz a bekezdések között.
 * Ha nemet mond egy frissítésre, a Paperback 12 órát vár, mielőtt újra rákérdez, és nem minden indításkor kérdez. A Beállítások Általános lapján 1 óra, 1 nap vagy a következő indítás is választható. A Frissítések keresése továbbra is mindig keres.
 * iOS: a További lehetőségek menü csoportokra oszlik, a Legutóbbi dokumentumok a Könyv megnyitása gombhoz, az Összes bezárása a lapokhoz került, a Szavak száma pedig kikerült a menüből. A szavak számát a Dokumentuminformáció továbbra is mutatja.
@@ -460,6 +469,7 @@ Megjegyzés: a nyilvános GitHub-támogatást (GitHub Sponsors) elegendő oknak 
 * iOS: a zárolási képernyő mutatja, hol tart a hangoskönyvben, és milyen hosszú a felvétel.
 * iOS: az indításkor újra megnyitott könyvek a Legutóbbi dokumentumokban is megnyitottként szerepelnek, minden könyv csak egyszer van a listában, a Paperback saját mappájában lévő könyvet pedig az alkalmazás újratelepítés után is megtalálja.
 * Linux: működik a sorköz és a bekezdésköz.
+* A hasábok szerint olvasott PDF-oldalak: a felső index, például a 2 az O(n²) kifejezésben, a sorában marad, és nem külön sorban hangzik el, a szöveg utolsó sora mellett álló oldalszámot pedig a program kiveszi, és nem olvassa fel mondat közben.
 
 ### 1.2-es verzió
 

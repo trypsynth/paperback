@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:19+0000\n"
+"POT-Creation-Date: 2026-12-25 19:54+0000\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -206,6 +206,16 @@ msgstr "Nincs telepítve szövegfelismerési nyelv. Adjon hozzá egyet a rendsze
 #. TRANSLATORS: Announced on Linux when Tesseract is installed but has no language data for OCR
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
 msgstr "Nincs telepítve szövegfelismerési nyelv. Telepítsen egy Tesseract-nyelvcsomagot a csomagkezelővel."
+
+#. TRANSLATORS: The 64-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+#, fuzzy
+msgid "%s (64-bit)"
+msgstr "%s (64 bites)"
+
+#. TRANSLATORS: The 32-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+#, fuzzy
+msgid "%s (32-bit)"
+msgstr "%s (32 bites)"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 msgid "Flatbed"
@@ -493,6 +503,22 @@ msgstr "30 perc"
 msgid "1 hour"
 msgstr "1 óra"
 
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+#, fuzzy
+msgid "No document is open."
+msgstr "Nincs megnyitott dokumentum."
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+#, fuzzy
+msgid "No recently closed documents."
+msgstr "Nincs nemrég bezárt dokumentum."
+
+#. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
+#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
+#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
+msgid "No recent documents."
+msgstr "Nincsenek legutóbbi dokumentumok."
+
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
 msgstr "Vissza az elejére. "
@@ -568,11 +594,6 @@ msgstr "Dokumentum megnyitása"
 #. TRANSLATORS: Title of the error listing the links that could not be opened
 msgid "Open from URL"
 msgstr "Megnyitás webcímről"
-
-#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-msgid "No recent documents."
-msgstr "Nincsenek legutóbbi dokumentumok."
 
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
 msgid "Recent documents cleared."
@@ -1677,6 +1698,11 @@ msgstr "&Motor:"
 msgid "&Voice:"
 msgstr "&Beszédhang:"
 
+#. TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
+#, fuzzy
+msgid "&Hide 32-bit voices that also have a 64-bit version"
+msgstr "A &32 bites beszédhangok elrejtése, ha 64 bites változatuk is van"
+
 #. TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 msgid "&Rate:"
 msgstr "Beszéd&sebesség:"
@@ -1715,6 +1741,11 @@ msgstr "Hasábok szerint, a dokumentum saját sorrendje nélkül"
 #. TRANSLATORS: Page layout choice in the Documents tab of Settings: like reading by columns, but every line is kept apart instead of joined into paragraphs, which suits code, poetry and lists of clauses whose line breaks are the content
 msgid "By columns, keeping every line apart"
 msgstr "Hasábok szerint, minden sor külön"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+#, fuzzy
+msgid "In the document's own order, keeping every line apart"
+msgstr "A dokumentum saját sorrendjében, minden sort külön tartva"
 
 #. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
 #, fuzzy
@@ -1891,8 +1922,9 @@ msgid "&Highlight found text"
 msgstr "&Talált szöveg kiemelése"
 
 #. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+#, fuzzy
 msgid "&Expand selection from original cursor position"
-msgstr ""
+msgstr "&Kijelölés bővítése az eredeti kurzorpozícióból"
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
@@ -2349,6 +2381,11 @@ msgstr "Cím"
 msgid "Added"
 msgstr "Hozzáadva"
 
+#. TRANSLATORS: Button of the My Scribe Documents dialog, which saves the document to a file, such as an EPUB
+#, fuzzy
+msgid "Save &As..."
+msgstr "Mentés &másként..."
+
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 msgid "Move to &Trash"
 msgstr "Áthelyezés a &kukába"
@@ -2489,12 +2526,6 @@ msgstr "Fájl: {}"
 #. TRANSLATORS: "Details" label prefix in the document-load error dialog; {} is the underlying error message
 msgid "Details: {}"
 msgstr "Részletek: {}"
-
-#. TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-#. TRANSLATORS: Announced when batch OCR is triggered with no document open
-#. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-msgid "No document open."
-msgstr "Nincs megnyitott dokumentum."
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
@@ -3260,6 +3291,16 @@ msgstr "Hasábok szerint, &minden sor külön"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Az oldalak hasábjainak felismerése, minden sor külön"
 
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#, fuzzy
+msgid "Every &Line Apart, in the Document's Order"
+msgstr "&Minden sor külön, a dokumentum sorrendjében"
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+#, fuzzy
+msgid "Read this document in its own order, keeping every line separate"
+msgstr "A dokumentum olvasása a saját sorrendjében, minden sort külön tartva"
+
 #. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
 #, fuzzy
 msgid "&Same as Other Books"
@@ -3289,6 +3330,25 @@ msgstr "&UEB"
 #, fuzzy
 msgid "Read this book as Unified English Braille"
 msgstr "A könyv olvasása egységes angol braille-ként (UEB)"
+
+#. TRANSLATORS: First item in the View menu's Reopen with Encoding submenu: Paperback works out the open text document's character encoding itself
+#, fuzzy
+msgid "&Detect Automatically"
+msgstr "&Automatikus felismerés"
+
+#. TRANSLATORS: Status-bar help text for the items of the Reopen with Encoding submenu
+#, fuzzy
+msgid "Read this document again in this encoding"
+msgstr "A dokumentum ismételt beolvasása ezzel a kódolással"
+
+#. TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#, fuzzy
+msgid "Reopen with &Encoding"
+msgstr "Újranyitás &kódolással"
+
+#, fuzzy
+msgid "Which character encoding this document is read in"
+msgstr "Melyik karakterkódolással olvasható ez a dokumentum"
 
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
@@ -3716,6 +3776,56 @@ msgstr "Jelentkezzen be újra a Scribe-ba a Beállítások Scribe lapján."
 #. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
 msgid "Scribe couldn't convert the document."
 msgstr "A Scribe nem tudta konvertálni a dokumentumot."
+
+#. TRANSLATORS: Title of the file picker, and of the messages after it, for saving a document from the reader's Scribe for Documents account
+#, fuzzy
+msgid "Save Scribe Document As"
+msgstr "Scribe-dokumentum mentése másként"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.epub) and the |*.epub after it as they are
+#, fuzzy
+msgid "EPUB books (*.epub)|*.epub"
+msgstr "EPUB-könyvek (*.epub)|*.epub"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.docx) and the |*.docx after it as they are
+#, fuzzy
+msgid "Word documents (*.docx)|*.docx"
+msgstr "Word-dokumentumok (*.docx)|*.docx"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.html) and the |*.html after it as they are
+#, fuzzy
+msgid "Web pages (*.html)|*.html"
+msgstr "Weboldalak (*.html)|*.html"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.brf) and the |*.brf after it as they are
+#, fuzzy
+msgid "Braille files (*.brf)|*.brf"
+msgstr "Braille-fájlok (*.brf)|*.brf"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document, a DAISY talking book in a zip file; keep the (*.zip) and the |*.zip after it as they are
+#, fuzzy
+msgid "DAISY talking books (*.zip)|*.zip"
+msgstr "DAISY hangoskönyvek (*.zip)|*.zip"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mp3) and the |*.mp3 after it as they are
+#, fuzzy
+msgid "MP3 audio (*.mp3)|*.mp3"
+msgstr "MP3 hang (*.mp3)|*.mp3"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mobi) and the |*.mobi after it as they are
+#, fuzzy
+msgid "MOBI books (*.mobi)|*.mobi"
+msgstr "MOBI-könyvek (*.mobi)|*.mobi"
+
+#. TRANSLATORS: Asked once a document from the reader's Scribe account is saved to a file. %s is the file's name.
+#, fuzzy
+msgid "Saved %s. Open it now?"
+msgstr "Mentve: %s. Megnyitja most?"
+
+#. TRANSLATORS: Shown when a document from the reader's Scribe account can't be written to the file chosen for it. %s is the reason.
+#, fuzzy
+msgid "Paperback couldn't save the document: %s"
+msgstr "Paperback nem tudta menteni a dokumentumot: %s"
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
@@ -4693,6 +4803,111 @@ msgstr[1] "%d szó van hátra"
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 msgid "image"
 msgstr "kép"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Western European (Windows-1252)"
+msgstr "Nyugat-európai (Windows-1252)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Central European (Windows-1250)"
+msgstr "Közép-európai (Windows-1250)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Central European (ISO-8859-2)"
+msgstr "Közép-európai (ISO-8859-2)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cirill (Windows-1251)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Russian (KOI8-R)"
+msgstr "Orosz (KOI8-R)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Ukrainian (KOI8-U)"
+msgstr "Ukrán (KOI8-U)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+#, fuzzy
+msgid "Cyrillic, DOS (CP866)"
+msgstr "Cirill, DOS (CP866)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Greek (Windows-1253)"
+msgstr "Görög (Windows-1253)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Turkish (Windows-1254)"
+msgstr "Török (Windows-1254)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Baltic (Windows-1257)"
+msgstr "Balti (Windows-1257)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Hebrew (Windows-1255)"
+msgstr "Héber (Windows-1255)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Arabic (Windows-1256)"
+msgstr "Arab (Windows-1256)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Thai (Windows-874)"
+msgstr "Thai (Windows-874)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnami (Windows-1258)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Japanese (Shift_JIS)"
+msgstr "Japán (Shift_JIS)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Japanese (EUC-JP)"
+msgstr "Japán (EUC-JP)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Simplified Chinese (GB18030, GBK)"
+msgstr "Egyszerűsített kínai (GB18030, GBK)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Traditional Chinese (Big5)"
+msgstr "Hagyományos kínai (Big5)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Korean (EUC-KR)"
+msgstr "Koreai (EUC-KR)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Western European (ISO-8859-15)"
+msgstr "Nyugat-európai (ISO-8859-15)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+#, fuzzy
+msgid "Western European, DOS (CP437)"
+msgstr "Nyugat-európai, DOS (CP437)"
 
 msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
 msgstr "A Paperback nem tudja megnyitni a több részre osztott RAR-archívumot. Az olvasásához egyesítse a részeket egyetlen archívumba."
@@ -6485,6 +6700,27 @@ msgstr "Képlet megjelenítése"
 #, fuzzy
 msgid "Show Formula: {}"
 msgstr "Képlet megjelenítése: {}"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt swift
+#, fuzzy
+msgid "Every Line Apart, in the Document's Order"
+msgstr "Minden sor külön, a dokumentum sorrendjében"
+
+#. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#: kt
+#, fuzzy
+msgid "Reopen with Encoding"
+msgstr "Újranyitás kódolással"
+
+#. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+#: kt
+#, fuzzy
+msgid "Detect Automatically"
+msgstr "Automatikus felismerés"
+
+#~ msgid "No document open."
+#~ msgstr "Nincs megnyitott dokumentum."
 
 #~ msgid "&Password:"
 #~ msgstr "&Jelszó:"
