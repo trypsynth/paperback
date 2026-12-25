@@ -10,28 +10,30 @@ use windows::{
 		UI::{
 			Input::KeyboardAndMouse::{GetKeyboardLayout, HKL, KLF_NOTELLSHELL, LoadKeyboardLayoutW},
 			WindowsAndMessaging::{
-				FindWindowExW, GetMenu, GetMenuItemCount, GetMenuStringW, GetSubMenu, GetWindowThreadProcessId, HMENU,
-				MF_BYPOSITION, PostMessageW, WM_INPUTLANGCHANGEREQUEST,
+				FindWindowExW, GUITHREADINFO, GetGUIThreadInfo, GetMenu, GetMenuItemCount, GetMenuStringW, GetSubMenu,
+				GetWindowThreadProcessId, HMENU, MF_BYPOSITION, PostMessageW, WM_INPUTLANGCHANGEREQUEST,
 			},
 		},
 	},
-	core::{HSTRING, PCWSTR, w},
+	core::{PCWSTR, w},
 };
 
-/// The app's window called `title`, or its first with a menu bar.
-fn window(pid: u32, title: Option<&str>) -> Option<HWND> {
-	let title = title.map(HSTRING::from);
-	let name = title.as_ref().map_or(PCWSTR::null(), |title| PCWSTR(title.as_ptr()));
+/// The app's window with a menu bar.
+fn main_window(pid: u32) -> Option<HWND> {
 	let mut after = None;
-	while let Ok(hwnd) = unsafe { FindWindowExW(None, after, PCWSTR::null(), name) } {
+	while let Ok(hwnd) = unsafe { FindWindowExW(None, after, PCWSTR::null(), PCWSTR::null()) } {
 		let mut owner = 0;
 		unsafe { GetWindowThreadProcessId(hwnd, Some(&raw mut owner)) };
-		if owner == pid && (title.is_some() || !unsafe { GetMenu(hwnd) }.is_invalid()) {
+		if owner == pid && !unsafe { GetMenu(hwnd) }.is_invalid() {
 			return Some(hwnd);
 		}
 		after = Some(hwnd);
 	}
 	None
+}
+
+fn ui_thread(pid: u32) -> u32 {
+	main_window(pid).map_or(0, |hwnd| unsafe { GetWindowThreadProcessId(hwnd, None) })
 }
 
 fn labels(menu: HMENU, found: &mut Vec<String>) {
@@ -49,7 +51,7 @@ fn labels(menu: HMENU, found: &mut Vec<String>) {
 fn wait_for_shortcut(pid: u32, shortcut: &str) {
 	let menus = || {
 		let mut found = Vec::new();
-		if let Some(hwnd) = window(pid, None) {
+		if let Some(hwnd) = main_window(pid) {
 			labels(unsafe { GetMenu(hwnd) }, &mut found);
 		}
 		found
@@ -58,17 +60,20 @@ fn wait_for_shortcut(pid: u32, shortcut: &str) {
 		Duration::from_secs(10),
 		|| menus().iter().any(|label| label.trim_end_matches('\u{a0}').ends_with(&format!("\t{shortcut}"))),
 		|| {
-			let thread = window(pid, None).map_or(0, |hwnd| unsafe { GetWindowThreadProcessId(hwnd, None) });
-			let layout = unsafe { GetKeyboardLayout(thread) };
+			let layout = unsafe { GetKeyboardLayout(ui_thread(pid)) };
 			let volume: Vec<_> = menus().into_iter().filter(|label| label.contains("Volume")).collect();
 			format!("no menu item with {shortcut} while the app's layout is {layout:?}: {volume:?}")
 		},
 	);
 }
 
-/// As Windows does when the reader picks another layout.
-fn switch_layout(hwnd: HWND, layout: HKL) {
-	unsafe { PostMessageW(Some(hwnd), WM_INPUTLANGCHANGEREQUEST, WPARAM(0), LPARAM(layout.0 as isize)) }.unwrap();
+/// As Windows does when the reader picks another layout: it asks the control with the focus.
+fn switch_layout(pid: u32, layout: HKL) {
+	let mut gui = GUITHREADINFO { cbSize: size_of::<GUITHREADINFO>().try_into().unwrap(), ..Default::default() };
+	unsafe { GetGUIThreadInfo(ui_thread(pid), &raw mut gui) }.unwrap();
+	assert!(!gui.hwndFocus.is_invalid(), "nothing in the app has the focus");
+	unsafe { PostMessageW(Some(gui.hwndFocus), WM_INPUTLANGCHANGEREQUEST, WPARAM(0), LPARAM(layout.0 as isize)) }
+		.unwrap();
 }
 
 /// The key a US keyboard labels `'` is `Ä` on a German one (#1544).
@@ -80,11 +85,11 @@ fn menus_name_shortcuts_after_the_layout_in_use() {
 	let app = common::launch("menus-follow-layout");
 	common::wait_for_reader_focus(app.pid);
 	wait_for_shortcut(app.pid, "Ctrl+'");
-	switch_layout(window(app.pid, None).unwrap(), german);
+	switch_layout(app.pid, german);
 	wait_for_shortcut(app.pid, "Ctrl+Ä");
 	common::press_ctrl_punctuation(',');
 	assert!(common::window_appears(app.pid, "Settings", Duration::from_secs(10)), "Ctrl+, did not open Settings");
-	switch_layout(window(app.pid, Some("Settings")).unwrap(), us);
-	common::escape();
+	common::wait_for_focus(app.pid, Duration::from_secs(10), |control, name| !common::is_reader(control, name));
+	switch_layout(app.pid, us);
 	wait_for_shortcut(app.pid, "Ctrl+'");
 }
