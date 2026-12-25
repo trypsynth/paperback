@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:19+0000\n"
+"POT-Creation-Date: 2026-12-25 19:54+0000\n"
 "PO-Revision-Date: 2026-02-28 00:00-0700\n"
 "Last-Translator: Quin Gillespie <trypsynth@gmail.com>\n"
 "Language-Team: Español <es@example.com>\n"
@@ -255,6 +255,16 @@ msgstr "No hay ningún idioma de OCR instalado. Añade uno en la configuración 
 #, fuzzy
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
 msgstr "No hay ningún idioma de OCR instalado. Instala un paquete de idioma de Tesseract desde tu gestor de paquetes."
+
+#. TRANSLATORS: The 64-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+#, fuzzy
+msgid "%s (64-bit)"
+msgstr "%s (64 bits)"
+
+#. TRANSLATORS: The 32-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+#, fuzzy
+msgid "%s (32-bit)"
+msgstr "%s (32 bits)"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 #, fuzzy
@@ -605,6 +615,22 @@ msgstr "30 minutos"
 msgid "1 hour"
 msgstr "1 hora"
 
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+#, fuzzy
+msgid "No document is open."
+msgstr "No hay ningún documento abierto."
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+#, fuzzy
+msgid "No recently closed documents."
+msgstr "Sin documentos cerrados recientemente."
+
+#. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
+#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
+#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
+msgid "No recent documents."
+msgstr "Sin documentos recientes."
+
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
 msgstr "Volviendo al inicio. "
@@ -681,11 +707,6 @@ msgstr "Abrir documento"
 #, fuzzy
 msgid "Open from URL"
 msgstr "Abrir desde URL"
-
-#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-msgid "No recent documents."
-msgstr "Sin documentos recientes."
 
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
 #, fuzzy
@@ -1972,6 +1993,11 @@ msgstr "&Motor:"
 msgid "&Voice:"
 msgstr "&Voz:"
 
+#. TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
+#, fuzzy
+msgid "&Hide 32-bit voices that also have a 64-bit version"
+msgstr "&Ocultar voces de 32 bits que también tienen versión de 64 bits"
+
 #. TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 #, fuzzy
 msgid "&Rate:"
@@ -2020,6 +2046,11 @@ msgstr "Por columnas, ignorando el orden del documento"
 #, fuzzy
 msgid "By columns, keeping every line apart"
 msgstr "Por columnas, manteniendo cada línea separada"
+
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+#, fuzzy
+msgid "In the document's own order, keeping every line apart"
+msgstr "En el orden propio del documento, manteniendo cada línea separada"
 
 #. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
 #, fuzzy
@@ -2789,6 +2820,11 @@ msgstr "Título"
 msgid "Added"
 msgstr "Añadido"
 
+#. TRANSLATORS: Button of the My Scribe Documents dialog, which saves the document to a file, such as an EPUB
+#, fuzzy
+msgid "Save &As..."
+msgstr "Guardar &como..."
+
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 #, fuzzy
 msgid "Move to &Trash"
@@ -2952,13 +2988,6 @@ msgstr "Archivo: {}"
 #, fuzzy
 msgid "Details: {}"
 msgstr "Detalles: {}"
-
-#. TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-#. TRANSLATORS: Announced when batch OCR is triggered with no document open
-#. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-#, fuzzy
-msgid "No document open."
-msgstr "Sin documento abierto."
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
@@ -3834,6 +3863,16 @@ msgstr "Por columnas, &cada línea por separado"
 msgid "Find the columns of each page and keep every line separate"
 msgstr "Buscar las columnas de cada página y mantener cada línea separada"
 
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#, fuzzy
+msgid "Every &Line Apart, in the Document's Order"
+msgstr "Cada &línea separada, en el orden del documento"
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+#, fuzzy
+msgid "Read this document in its own order, keeping every line separate"
+msgstr "Leer este documento en su propio orden, manteniendo cada línea separada"
+
 #. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
 #, fuzzy
 msgid "&Same as Other Books"
@@ -3863,6 +3902,25 @@ msgstr "&UEB"
 #, fuzzy
 msgid "Read this book as Unified English Braille"
 msgstr "Leer este libro como braille inglés unificado"
+
+#. TRANSLATORS: First item in the View menu's Reopen with Encoding submenu: Paperback works out the open text document's character encoding itself
+#, fuzzy
+msgid "&Detect Automatically"
+msgstr "&Detectar automáticamente"
+
+#. TRANSLATORS: Status-bar help text for the items of the Reopen with Encoding submenu
+#, fuzzy
+msgid "Read this document again in this encoding"
+msgstr "Volver a leer este documento con esta codificación"
+
+#. TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#, fuzzy
+msgid "Reopen with &Encoding"
+msgstr "Reabrir con &codificación"
+
+#, fuzzy
+msgid "Which character encoding this document is read in"
+msgstr "Codificación de caracteres con la que se lee este documento"
 
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 #, fuzzy
@@ -4347,6 +4405,56 @@ msgstr "Inicia sesión de nuevo en Scribe, en la pestaña Scribe de Configuraci�
 #, fuzzy
 msgid "Scribe couldn't convert the document."
 msgstr "Scribe no pudo convertir el documento."
+
+#. TRANSLATORS: Title of the file picker, and of the messages after it, for saving a document from the reader's Scribe for Documents account
+#, fuzzy
+msgid "Save Scribe Document As"
+msgstr "Guardar documento de Scribe como"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.epub) and the |*.epub after it as they are
+#, fuzzy
+msgid "EPUB books (*.epub)|*.epub"
+msgstr "Libros EPUB (*.epub)|*.epub"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.docx) and the |*.docx after it as they are
+#, fuzzy
+msgid "Word documents (*.docx)|*.docx"
+msgstr "Documentos de Word (*.docx)|*.docx"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.html) and the |*.html after it as they are
+#, fuzzy
+msgid "Web pages (*.html)|*.html"
+msgstr "Páginas web (*.html)|*.html"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.brf) and the |*.brf after it as they are
+#, fuzzy
+msgid "Braille files (*.brf)|*.brf"
+msgstr "Archivos braille (*.brf)|*.brf"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document, a DAISY talking book in a zip file; keep the (*.zip) and the |*.zip after it as they are
+#, fuzzy
+msgid "DAISY talking books (*.zip)|*.zip"
+msgstr "Libros hablados DAISY (*.zip)|*.zip"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mp3) and the |*.mp3 after it as they are
+#, fuzzy
+msgid "MP3 audio (*.mp3)|*.mp3"
+msgstr "Audio MP3 (*.mp3)|*.mp3"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mobi) and the |*.mobi after it as they are
+#, fuzzy
+msgid "MOBI books (*.mobi)|*.mobi"
+msgstr "Libros MOBI (*.mobi)|*.mobi"
+
+#. TRANSLATORS: Asked once a document from the reader's Scribe account is saved to a file. %s is the file's name.
+#, fuzzy
+msgid "Saved %s. Open it now?"
+msgstr "%s guardado. ¿Abrirlo ahora?"
+
+#. TRANSLATORS: Shown when a document from the reader's Scribe account can't be written to the file chosen for it. %s is the reason.
+#, fuzzy
+msgid "Paperback couldn't save the document: %s"
+msgstr "Paperback no pudo guardar el documento: %s"
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 #, fuzzy
@@ -5538,6 +5646,111 @@ msgstr[1] "%d palabras restantes"
 #, fuzzy
 msgid "image"
 msgstr "imagen"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Western European (Windows-1252)"
+msgstr "Europeo occidental (Windows-1252)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Central European (Windows-1250)"
+msgstr "Europeo central (Windows-1250)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Central European (ISO-8859-2)"
+msgstr "Europeo central (ISO-8859-2)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Cyrillic (Windows-1251)"
+msgstr "Cirílico (Windows-1251)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Russian (KOI8-R)"
+msgstr "Ruso (KOI8-R)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Ukrainian (KOI8-U)"
+msgstr "Ucraniano (KOI8-U)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+#, fuzzy
+msgid "Cyrillic, DOS (CP866)"
+msgstr "Cirílico, DOS (CP866)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Greek (Windows-1253)"
+msgstr "Griego (Windows-1253)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Turkish (Windows-1254)"
+msgstr "Turco (Windows-1254)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Baltic (Windows-1257)"
+msgstr "Báltico (Windows-1257)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Hebrew (Windows-1255)"
+msgstr "Hebreo (Windows-1255)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Arabic (Windows-1256)"
+msgstr "Árabe (Windows-1256)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Thai (Windows-874)"
+msgstr "Tailandés (Windows-874)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnamita (Windows-1258)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Japanese (Shift_JIS)"
+msgstr "Japonés (Shift_JIS)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Japanese (EUC-JP)"
+msgstr "Japonés (EUC-JP)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Simplified Chinese (GB18030, GBK)"
+msgstr "Chino simplificado (GB18030, GBK)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Traditional Chinese (Big5)"
+msgstr "Chino tradicional (Big5)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Korean (EUC-KR)"
+msgstr "Coreano (EUC-KR)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+#, fuzzy
+msgid "Western European (ISO-8859-15)"
+msgstr "Europeo occidental (ISO-8859-15)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+#, fuzzy
+msgid "Western European, DOS (CP437)"
+msgstr "Europeo occidental, DOS (CP437)"
 
 #, fuzzy
 msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
@@ -7705,6 +7918,28 @@ msgstr "mostrar fórmula"
 #, fuzzy
 msgid "Show Formula: {}"
 msgstr "mostrar fórmula: {}"
+
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt swift
+#, fuzzy
+msgid "Every Line Apart, in the Document's Order"
+msgstr "Cada línea separada, en el orden del documento"
+
+#. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#: kt
+#, fuzzy
+msgid "Reopen with Encoding"
+msgstr "Reabrir con codificación"
+
+#. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+#: kt
+#, fuzzy
+msgid "Detect Automatically"
+msgstr "Detectar automáticamente"
+
+#, fuzzy
+#~ msgid "No document open."
+#~ msgstr "Sin documento abierto."
 
 #~ msgid "&Password:"
 #~ msgstr "&Contraseña:"
