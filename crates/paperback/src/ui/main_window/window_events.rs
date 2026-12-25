@@ -229,3 +229,41 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 		dm.cycle_tab(!event.shift_down());
 	});
 }
+
+/// Rebuilds the menu bar when the user switches keyboard layout so displayed shortcut keys stay in step.
+#[cfg(target_os = "windows")]
+pub(super) fn bind_input_lang_change(frame: Frame) {
+	use windows::Win32::{
+		Foundation::{HWND, LPARAM, LRESULT, WPARAM},
+		UI::{
+			Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
+			WindowsAndMessaging::{WM_INPUTLANGCHANGE, WM_NCDESTROY},
+		},
+	};
+	const SUBCLASS_ID: usize = 0x5042_4B4C;
+	unsafe extern "system" fn input_lang_proc(
+		hwnd: HWND,
+		message: u32,
+		wparam: WPARAM,
+		lparam: LPARAM,
+		id: usize,
+		_data: usize,
+	) -> LRESULT {
+		if message == WM_INPUTLANGCHANGE {
+			wx_utils::post_to_ui(|| {
+				let Some(window) = super::super::app::main_window_from_ptr() else {
+					return;
+				};
+				if window.locks_held() || !window.frame().is_valid() {
+					return;
+				}
+				super::rebuild_menu_bar(window.frame(), window.document_manager(), &window.config);
+			});
+		} else if message == WM_NCDESTROY {
+			let _ = unsafe { RemoveWindowSubclass(hwnd, Some(input_lang_proc), id) };
+		}
+		unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
+	}
+	let hwnd = HWND(frame.get_handle());
+	let _ = unsafe { SetWindowSubclass(hwnd, Some(input_lang_proc), SUBCLASS_ID, 0) };
+}

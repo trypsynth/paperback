@@ -1,6 +1,6 @@
-#[cfg(target_os = "windows")]
-use paperback_core::config::KeyChord;
 use paperback_core::config::{ActionId, ConfigManager};
+#[cfg(not(target_os = "macos"))]
+use wx_utils::shortcuts;
 use wxdragon::prelude::*;
 
 pub struct MenuItemSpec {
@@ -137,12 +137,20 @@ fn fold(c: char) -> char {
 }
 
 pub fn format_menu_label(base: &str, action: ActionId, config: &ConfigManager) -> String {
+	// wxOSX needs `Ctrl`/`Alt`/`RawCtrl` so AppKit installs native equivalents and maps them to the active layout itself.
+	#[cfg(target_os = "macos")]
 	let shortcut = config.get_shortcut_menu_str(action);
-	// A trailing no-break space keeps the shortcut on show but stops wxWidgets parsing it into an accelerator, as it is one character too many for a key.
-	#[cfg(target_os = "windows")]
-	let shortcut = if KeyChord::parse(&shortcut).is_some_and(|chord| super::is_punctuation_chord(&chord)) {
-		format!("{shortcut}\u{a0}")
-	} else {
+	#[cfg(not(target_os = "macos"))]
+	let shortcut = {
+		let chord = config.get_shortcut_chord(action);
+		let shortcut = chord.as_ref().map_or_else(String::new, shortcuts::display_chord);
+		// A trailing no-break space keeps the shortcut on show but stops wxWidgets parsing it into an accelerator, as it is one character too many for a key.
+		#[cfg(target_os = "windows")]
+		let shortcut = if chord.as_ref().is_some_and(super::is_punctuation_chord) {
+			format!("{shortcut}\u{a0}")
+		} else {
+			shortcut
+		};
 		shortcut
 	};
 	wx_utils::menu_label(base, &shortcut)
