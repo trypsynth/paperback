@@ -192,6 +192,8 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 * `Ctrl+Shift+V`: Otwórz bieżącą treść w Widoku WWW.
 * `Ctrl+U`: Wyświetl źródło dokumentu w nowej karcie.
 
+Jeśli w pliku tekstowym lub w dokumencie HTML, Markdown albo reStructuredText znaki wyświetlają się niepoprawnie, wybierz Widok > Reopen with Encoding i wskaż kodowanie użyte przy zapisie pliku. Paperback wczyta dokument ponownie i zapamięta wybrane kodowanie dla tego dokumentu. Opcja Detect Automatically przywraca automatyczne rozpoznawanie kodowania.
+
 ### Menu Przejdź
 
 * `Ctrl+T`: Pokaż Spis treści.
@@ -355,6 +357,7 @@ Menu Więcej opcji zawiera pozostałe funkcje. Polecenia dotyczące otwartej ksi
 * **Przejdź do:** przenosi do wybranego wiersza, strony lub pozycji wyrażonej procentowo. Rodzaj pozycji wybiera się w polu Tryb.
 * **Ostatnie dokumenty:** lista wszystkich otwieranych dokumentów. W iOS otworzysz ją po przytrzymaniu przycisku Otwórz książkę. Gdy nie ma otwartego dokumentu, kilka ostatnich pozycji znajdziesz też na ekranie głównym. Na pełnej liście przy każdym dokumencie podany jest stan: obecnie otwarty, zamknięty lub brak pliku. Każdy dokument ma dwie akcje czytnika ekranu: Usuń usuwa go z listy, a Zlokalizuj pozwala wskazać plik po jego przeniesieniu. Polecenie Wyczyść listę ostatnich dokumentów opróżnia listę, ale nie usuwa samych dokumentów.
 * **Zamknij wszystkie** (w iOS przy co najmniej dwóch otwartych kartach przytrzymaj dowolną z nich lub użyj akcji czytnika ekranu na tej karcie)**:** zamyka wszystkie otwarte dokumenty.
+* **Reopen with Encoding (Android, w plikach tekstowych oraz dokumentach HTML, Markdown i reStructuredText):** jeśli znaki wyświetlają się niepoprawnie, wybierz właściwe kodowanie. Paperback wczyta dokument ponownie i zapamięta dla niego wybrane kodowanie.
 * **Informacje o dokumencie:** tytuł, autor, nazwa pliku, postęp czytania oraz liczba słów, wierszy i znaków. W przypadku audiobooka podawana jest też liczba plików, a jeśli Paperback potrafi to ustalić, również całkowity i średni czas ich trwania.
 * **Eksport (Eksport dokumentu w iOS, Eksportuj jako w Androidzie):** zapisuje dokument jako zwykły tekst, HTML lub Markdown.
 * **Wyłącznik czasowy:** zatrzymuje czytanie po 5, 10, 15, 30, 45 lub 60 minutach albo po podanym przez Ciebie czasie. Otwórz go ponownie, gdy jest włączony, aby sprawdzić pozostały czas lub go anulować.
@@ -438,6 +441,9 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * Polecenie Zapisz skan jako... pozwala też zapisać skan w postaci obrazów JPEG lub pliku PDF. W obu przypadkach zapisywane są tylko obrazy, bez rozpoznanego tekstu.
 * W systemie Windows polecenie Skanuj dokument... obsługuje kamery do dokumentów, takie jak PEARL firmy Freedom Scientific. Po każdym naciśnięciu przycisku Skanuj następną stronę kamera robi jedno zdjęcie. Paperback rozjaśnia je przed rozpoznaniem tekstu.
 
+##### Czytanie na głos
+* W systemie Windows można teraz czytać na głos także przy użyciu głosów 32-bitowych. Po zainstalowaniu środowiska SAPI 4 na karcie Dźwięk w Ustawieniach pojawia się osobny silnik SAPI 4, obsługujący m.in. głosy Microsoft Sam, Mary i Mike oraz syntezatory TruVoice i IBM ViaVoice. Głosy 32-bitowe SAPI 5 są dostępne razem z pozostałymi głosami SAPI 5. Jeśli starszy syntezator ulegnie awarii, książka pozostanie otwarta. Paperback pominie akapit, którego nie udało się odczytać, i spróbuje czytać dalej.
+
 ##### Nowe formaty
 * Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (`.bes`, `.bet`). Paperback przekształca tekst na zapis w kanie i zachowuje nagłówki oznaczone przez osobę przygotowującą zapis brajlowski.
 
@@ -445,8 +451,11 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * W systemach Windows i macOS obrazy są wyświetlane w tekście pod akapitami, do których należą.
 * W macOS VoiceOver rozpoznaje odnośniki w dokumencie jako łącza i wymienia je na liście łączy na pokrętle. Kliknięcie odnośnika otwiera go tak samo jak naciśnięcie klawisza `Enter`.
 * Przy próbie otwarcia książki Kindle kupionej w sklepie Amazon lub książki EPUB z zabezpieczeniem Adobe, Apple lub Readium LCP Paperback informuje o ochronie DRM. Wcześniej komunikat sugerował uszkodzenie pliku.
+* Nowy układ stron PDF i XPS zachowuje kolejność zapisaną w dokumencie oraz podział na wiersze. W PDF nie wykrywa kolumn, dzięki czemu kolejne wiersze tej samej komórki tabeli pozostają razem. Opcję znajdziesz na karcie Dokumenty w Ustawieniach oraz w menu Widok > Układ strony. Paperback przenosi do tego trybu dotychczasowe ustawienie wyłączające scalanie wierszy. W wierszu poleceń ten sam układ wybiera `pb --layout drawn-lines`.
+* Polecenie Reopen with Encoding pozwala ponownie wczytać plik tekstowy lub dokument HTML, Markdown albo reStructuredText z wybranym kodowaniem znaków, bez zmieniania pliku. Jest dostępne w menu Widok, a na Androidzie w menu Więcej opcji. W wierszu poleceń `pb --encoding` pozwala wskazać kodowanie przy wczytywaniu pliku, a `pb --list-encodings` wypisuje nazwy dostępnych kodowań.
 
 #### Zmieniono
+* Paperback częściej poprawnie rozpoznaje starsze kodowania plików tekstowych, np. Windows-1250 i Windows-1251, gdy tekst jest w języku ustawionym w aplikacji. Jeśli Paperback działa po angielsku, przy rozpoznawaniu kodowania bierze pod uwagę język systemu.
 * W widoku czytania domyślnie włączono zawijanie wierszy, powiększono czcionkę, pogrubiono nagłówki oraz dodano marginesy i odstępy między akapitami.
 * Gdy odmówisz zainstalowania aktualizacji, Paperback domyślnie zapyta o nią ponownie po 12 godzinach, a nie przy każdym uruchomieniu. Na karcie Ogólne w oknie Ustawienia możesz wybrać inny termin: po godzinie, po jednym dniu lub przy następnym uruchomieniu. Polecenie Sprawdź aktualizacje zawsze działa od razu.
 * iOS: polecenia w menu Więcej opcji podzielono na grupy. Ostatnie dokumenty są teraz dostępne po przytrzymaniu przycisku Otwórz książkę, a polecenie Zamknij wszystkie przeniesiono na karty. Z menu usunięto polecenie Liczba słów. Liczbę słów nadal można sprawdzić w oknie Informacje o dokumencie.
@@ -460,6 +469,7 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * iOS: na ekranie blokady widać bieżącą pozycję w audiobooku i całkowity czas nagrania.
 * iOS: na liście Ostatnie dokumenty książki ponownie otwarte przy uruchomieniu aplikacji są oznaczone jako otwarte. Każda książka pojawia się na liście tylko raz. Po ponownej instalacji Paperback odnajduje książki ze swojego folderu.
 * Linux: działają ustawienia odstępów między wierszami i akapitami.
+* Przy czytaniu stron PDF według kolumn znak w indeksie górnym, np. 2 w O(n²), pozostaje w swoim wierszu. Gdy włączone jest usuwanie powtarzających się nagłówków i stopek, Paperback może teraz rozpoznać numer strony obok ostatniego wiersza tekstu jako stopkę i pominąć go zamiast odczytywać w środku zdania.
 
 ### Wersja 1.2
 
