@@ -59,18 +59,6 @@ pub fn list_voices() -> Result<Vec<VoiceInfo>> {
 	}
 }
 
-/// Whether the voice called `id` is among those this process can load.
-#[must_use]
-pub fn has_voice(id: &str) -> bool {
-	join_apartment();
-	unsafe {
-		let Ok(token): WinResult<ISpObjectToken> = CoCreateInstance(&SpObjectToken, None, CLSCTX_ALL) else {
-			return false;
-		};
-		token.SetId(PCWSTR::null(), &HSTRING::from(id), false).is_ok()
-	}
-}
-
 /// Speaks `text` with the voice called `voice_id`, or SAPI's default.
 ///
 /// # Errors

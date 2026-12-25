@@ -12,12 +12,18 @@ use wxdragon::prelude::*;
 use super::{
 	super::link_spin_label, OPTION_PADDING, labeled_choice, labeled_row, speech_dictionary::show_speech_dictionary,
 };
-use crate::{read_aloud, ui::bookmark_sounds::BookmarkSoundMode};
+use crate::{
+	read_aloud::{self, version_64_bit},
+	ui::bookmark_sounds::BookmarkSoundMode,
+};
 
 /// Indexed by the seek amount choice's selection and also stepped through by `audio::handle_change_seek_amount`, so it must match the choices in the tab.
 pub(crate) const AUDIO_SEEK_AMOUNTS_SECONDS: [i32; 9] = [5, 10, 30, 60, 120, 300, 600, 1800, 3600];
 
 const DEFAULT_SEEK_AMOUNT_SECONDS: i32 = 10;
+
+/// The id of the one engine whose voices can be installed in both a 32-bit and a 64-bit version.
+const SAPI5: &str = "sapi5";
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct AudioSettings {
@@ -63,6 +69,8 @@ pub struct SpeechSettings {
 	pub rate: i32,
 	pub pitch: i32,
 	pub paragraph_pause_ms: i32,
+	/// Leaves 32-bit SAPI 5 voices out of the list if their 64-bit version is there.
+	pub hide_32_bit_duplicates: bool,
 	/// Voice, rate and pitch belong to the open book alone, rather than to every book.
 	pub this_book_only: bool,
 	/// The speech dictionary, which every book and voice share.
@@ -83,6 +91,7 @@ impl SpeechSettings {
 			rate: own.rate_percent.unwrap_or_else(|| config.get_app_int(&rate_key, 50)),
 			pitch: own.pitch_percent.unwrap_or_else(|| config.get_app_int(&pitch_key, 50)),
 			paragraph_pause_ms: config.get_app_int("tts_paragraph_pause_ms", 0),
+			hide_32_bit_duplicates: config.get_app_bool("tts_hide_32_bit_duplicates", false),
 			rules: config.get_speech_rules(),
 			engine,
 		})
@@ -92,6 +101,7 @@ impl SpeechSettings {
 		let (voice_key, rate_key, pitch_key) = keys(&self.engine);
 		config.set_app_string("tts_engine", &self.engine);
 		config.set_app_int("tts_paragraph_pause_ms", self.paragraph_pause_ms);
+		config.set_app_bool("tts_hide_32_bit_duplicates", self.hide_32_bit_duplicates);
 		config.set_speech_rules(self.rules.clone());
 		if let Some(path) = book
 			&& self.this_book_only
@@ -233,6 +243,7 @@ struct SpeechSection {
 	voice: Choice,
 	/// The ids of the voices listed after "System default", in that order.
 	voice_ids: Rc<RefCell<Vec<String>>>,
+	hide_32_bit_duplicates: CheckBox,
 	rate: Slider,
 	pitch: Slider,
 	pause: SpinCtrl,
@@ -269,7 +280,20 @@ impl SpeechSection {
 		// Opening Settings is when voices installed since are looked for.
 		#[cfg(windows)]
 		read_aloud::forget_voices();
-		let voice_ids = Rc::new(RefCell::new(fill_voices(voice, voices(&settings.engine), settings.voice.as_deref())));
+		let voice_ids = Rc::new(RefCell::new(fill_voices(
+			voice,
+			voices(&settings.engine),
+			settings.voice.as_deref(),
+			settings.hide_32_bit_duplicates,
+		)));
+		let hide_32_bit_duplicates = CheckBox::builder(&group)
+			// TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
+			.with_label(&t("&Hide 32-bit voices that also have a 64-bit version"))
+			.build();
+		hide_32_bit_duplicates.set_value(settings.hide_32_bit_duplicates);
+		hide_32_bit_duplicates.enable(settings.engine == SAPI5);
+		// Only Windows has voices of two kinds.
+		hide_32_bit_duplicates.show(cfg!(windows));
 		// TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 		let rate_label = StaticText::builder(&group).with_label(&t("&Rate:")).build();
 		let rate = slider(&group, settings.rate);
@@ -293,6 +317,9 @@ impl SpeechSection {
 		let dictionary = Button::builder(&group).with_label(&t("Speech &Dictionary...")).build();
 		sizer.add_sizer(&labeled_row(engine_label, &engine, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(voice_label, &voice, padding), 0, SizerFlag::All, OPTION_PADDING);
+		if cfg!(windows) {
+			sizer.add(&hide_32_bit_duplicates, 0, SizerFlag::All, OPTION_PADDING);
+		}
 		sizer.add_sizer(&labeled_row(rate_label, &rate, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(pitch_label, &pitch, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(pause_label, &pause, padding), 0, SizerFlag::All, OPTION_PADDING);
@@ -300,8 +327,18 @@ impl SpeechSection {
 		sizer.add(&sample, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&dictionary, 0, SizerFlag::All, OPTION_PADDING);
 		let rules = Rc::new(RefCell::new(settings.rules.clone()));
-		let section =
-			Self { engine, voice, voice_ids, rate, pitch, pause, this_book_only, has_book, rules: Rc::clone(&rules) };
+		let section = Self {
+			engine,
+			voice,
+			voice_ids,
+			hide_32_bit_duplicates,
+			rate,
+			pitch,
+			pause,
+			this_book_only,
+			has_book,
+			rules: Rc::clone(&rules),
+		};
 		dictionary.on_click(move |_| {
 			let edited = show_speech_dictionary(&panel, &rules.borrow(), &voices(&chosen_engine(engine)));
 			if let Some(edited) = edited {
@@ -312,7 +349,15 @@ impl SpeechSection {
 		let reload_ids = Rc::clone(&section.voice_ids);
 		// Each engine has voices of its own, so changing it lists them, starting from the system's default.
 		engine.on_selection_changed(move |_| {
-			*reload_ids.borrow_mut() = fill_voices(voice, voices(&chosen_engine(engine)), None);
+			let id = chosen_engine(engine);
+			hide_32_bit_duplicates.enable(id == SAPI5);
+			*reload_ids.borrow_mut() = fill_voices(voice, voices(&id), None, hide_32_bit_duplicates.is_checked());
+		});
+		let filtered_ids = Rc::clone(&section.voice_ids);
+		hide_32_bit_duplicates.on_toggled(move |_| {
+			let chosen = chosen_voice(voice, &filtered_ids.borrow());
+			let hide = hide_32_bit_duplicates.is_checked();
+			*filtered_ids.borrow_mut() = fill_voices(voice, voices(&chosen_engine(engine)), chosen.as_deref(), hide);
 		});
 		let sample_ids = Rc::clone(&section.voice_ids);
 		sample.on_click(move |_| {
@@ -329,6 +374,7 @@ impl SpeechSection {
 			rate: self.rate.get_value(),
 			pitch: self.pitch.get_value(),
 			paragraph_pause_ms: self.pause.value(),
+			hide_32_bit_duplicates: self.hide_32_bit_duplicates.is_checked(),
 			this_book_only: self.has_book && self.this_book_only.is_checked(),
 			rules: self.rules.borrow().clone(),
 		}
@@ -364,8 +410,18 @@ fn voices(engine: &str) -> Vec<Voice> {
 	})
 }
 
-/// Lists "System default" then `voices` by language, selects `selected` if it's among them, and returns the voice ids in the order listed after "System default".
-fn fill_voices(choice: Choice, mut voices: Vec<Voice>, selected: Option<&str>) -> Vec<String> {
+/// Lists "System default" then `voices` by language, without 32-bit duplicates if `hide_32_bit_duplicates`, selects `selected` if it's among them, and returns the voice ids in the order listed after "System default".
+fn fill_voices(
+	choice: Choice,
+	mut voices: Vec<Voice>,
+	selected: Option<&str>,
+	hide_32_bit_duplicates: bool,
+) -> Vec<String> {
+	let mut selected = selected.map(str::to_owned);
+	if hide_32_bit_duplicates {
+		selected = selected.map(|id| version_64_bit(&voices, &id).map_or(id, |voice| voice.id.clone()));
+		voices = without_32_bit_duplicates(&voices);
+	}
 	voices.sort_by_cached_key(|voice| (language_label(&voice.language), voice.name.clone()));
 	choice.clear();
 	// TRANSLATORS: First choice in the voice list on the Audio tab of Settings, which leaves the choice of voice to the system
@@ -378,8 +434,29 @@ fn fill_voices(choice: Choice, mut voices: Vec<Voice>, selected: Option<&str>) -
 	voices.into_iter().map(|voice| voice.id).collect()
 }
 
+fn without_32_bit_duplicates(voices: &[Voice]) -> Vec<Voice> {
+	voices.iter().filter(|voice| version_64_bit(voices, &voice.id).is_none()).cloned().collect()
+}
+
 /// A voice's language as people know it, with its tag after it, since one language can have voices for several countries.
 pub(super) fn language_label(tag: &str) -> String {
 	let base = tag.split(['-', '_']).next().unwrap_or(tag);
 	format!("{} ({tag})", patois::language_name(base))
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn only_32_bit_voices_with_a_64_bit_version_are_hidden() {
+		let voices = ["hklm/Mikko", "32-bit:HKLM/Mikko", "32-bit:HKLM/Old"].map(|id| Voice {
+			id: id.into(),
+			name: id.into(),
+			language: "fi-FI".into(),
+		});
+		assert_eq!(version_64_bit(&voices, "32-bit:HKLM/Mikko"), Some(&voices[0]));
+		assert_eq!(version_64_bit(&voices, "hklm/Mikko"), None);
+		assert_eq!(without_32_bit_duplicates(&voices), [voices[0].clone(), voices[2].clone()]);
+	}
 }
