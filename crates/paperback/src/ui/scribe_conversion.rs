@@ -26,6 +26,7 @@ use super::{
 	dialogs::show_scribe_documents,
 	document_manager::{DocumentManager, prompt_for_password},
 	main_window::update_title_from_manager,
+	menu,
 };
 use crate::{scribe, working_copy::WorkingCopy};
 
@@ -212,11 +213,14 @@ async fn start(
 	if !dm.lock().unwrap().open_untracked_copy(&dm, copy, &tab_title, at) {
 		return;
 	}
-	{
+	let has_reopen = {
 		let dm_ref = dm.lock().unwrap();
 		update_title_from_manager(&frame, &dm_ref);
 		dm_ref.focus_document_text();
-	}
+		dm_ref.has_recently_closed()
+	};
+	menu::update_menu_item_states(&frame, true);
+	menu::update_reopen_state(&frame, has_reopen);
 	convert(frame, dm, live_region, source, output, name).await;
 }
 
