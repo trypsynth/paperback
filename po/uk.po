@@ -2818,7 +2818,7 @@ msgstr "Експорт успішний"
 
 #. TRANSLATORS: File filter shown in the "Export notes and bookmarks" save dialog
 msgid "Text files (*.txt)|*.txt|HTML files (*.html)|*.html"
-msgstr "Текстові файли (*.txt)|*.txt|HTML-файли (*.html)|*.htmlЗвичайні текстові файли (*.txt)|*.txt|Усі файли (*.*)|*.*"
+msgstr "Текстові файли (*.txt)|*.txt|HTML-файли (*.html)|*.html"
 
 #. TRANSLATORS: Error dialog shown when exporting notes and bookmarks as text or HTML fails
 msgid "Failed to export notes and bookmarks."
