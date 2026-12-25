@@ -230,48 +230,48 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 	});
 }
 
-/// Rebuilds the menu bar once the keyboard layout is another, as its shortcuts are named after the layout's keys. Windows tells only the window in front, so a layout switched in a dialog is noticed on coming back from it.
+/// Rebuilds the menu bar once the keyboard layout is another, as its shortcuts are named after the layout's keys. Windows tells only the control with the focus, so this watches the messages of every window on the UI thread.
 #[cfg(target_os = "windows")]
-pub(super) fn bind_input_lang_change(frame: Frame) {
+pub(super) fn bind_input_lang_change() {
 	use std::sync::atomic::{AtomicIsize, Ordering};
 
 	use windows::Win32::{
-		Foundation::{HWND, LPARAM, LRESULT, WPARAM},
+		Foundation::{LPARAM, LRESULT, WPARAM},
+		System::Threading::GetCurrentThreadId,
 		UI::{
 			Input::KeyboardAndMouse::GetKeyboardLayout,
-			Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
-			WindowsAndMessaging::{WA_INACTIVE, WM_ACTIVATE, WM_INPUTLANGCHANGE, WM_NCDESTROY},
+			WindowsAndMessaging::{
+				CWPSTRUCT, CallNextHookEx, HC_ACTION, SetWindowsHookExW, WH_CALLWNDPROC, WM_ACTIVATE,
+				WM_INPUTLANGCHANGE,
+			},
 		},
 	};
 
 	use crate::ui::app;
-	const SUBCLASS_ID: usize = 0x5042_4B4C;
 	static MENU_LAYOUT: AtomicIsize = AtomicIsize::new(0);
 	fn layout() -> isize {
 		unsafe { GetKeyboardLayout(0) }.0 as isize
 	}
-	unsafe extern "system" fn input_lang_proc(
-		hwnd: HWND,
-		message: u32,
-		wparam: WPARAM,
-		lparam: LPARAM,
-		id: usize,
-		_data: usize,
-	) -> LRESULT {
-		if message == WM_NCDESTROY {
-			let _ = unsafe { RemoveWindowSubclass(hwnd, Some(input_lang_proc), id) };
-		}
-		let in_front = message == WM_ACTIVATE && wparam.0 & 0xFFFF != WA_INACTIVE as usize;
-		if (message == WM_INPUTLANGCHANGE || in_front) && MENU_LAYOUT.swap(layout(), Ordering::Relaxed) != layout() {
-			app::when_unlocked(|window| {
-				if window.frame().is_valid() {
-					super::rebuild_menu_bar(window.frame(), window.document_manager(), &window.config);
+	unsafe extern "system" fn watch(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+		if code == HC_ACTION.cast_signed() {
+			let message = unsafe { (*(lparam.0 as *const CWPSTRUCT)).message };
+			// A layout switched in another program can be in use here before any control has the focus to be told.
+			if matches!(message, WM_INPUTLANGCHANGE | WM_ACTIVATE) {
+				let layout = layout();
+				if MENU_LAYOUT.swap(layout, Ordering::Relaxed) != layout {
+					app::when_unlocked(|window| {
+						if window.frame().is_valid() {
+							super::rebuild_menu_bar(window.frame(), window.document_manager(), &window.config);
+						}
+					});
 				}
-			});
+			}
 		}
-		unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
+		unsafe { CallNextHookEx(None, code, wparam, lparam) }
 	}
 	MENU_LAYOUT.store(layout(), Ordering::Relaxed);
-	let hwnd = HWND(frame.get_handle());
-	let _ = unsafe { SetWindowSubclass(hwnd, Some(input_lang_proc), SUBCLASS_ID, 0) };
+	// Windows takes the hook away when the thread ends.
+	if let Err(error) = unsafe { SetWindowsHookExW(WH_CALLWNDPROC, Some(watch), None, GetCurrentThreadId()) } {
+		tracing::warn!(%error, "the menus won't follow the keyboard layout");
+	}
 }

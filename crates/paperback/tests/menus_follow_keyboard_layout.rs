@@ -8,7 +8,7 @@ use windows::{
 	Win32::{
 		Foundation::{HWND, LPARAM, WPARAM},
 		UI::{
-			Input::KeyboardAndMouse::{HKL, KLF_NOTELLSHELL, LoadKeyboardLayoutW},
+			Input::KeyboardAndMouse::{GetKeyboardLayout, HKL, KLF_NOTELLSHELL, LoadKeyboardLayoutW},
 			WindowsAndMessaging::{
 				FindWindowExW, GetMenu, GetMenuItemCount, GetMenuStringW, GetSubMenu, GetWindowThreadProcessId, HMENU,
 				MF_BYPOSITION, PostMessageW, WM_INPUTLANGCHANGEREQUEST,
@@ -57,7 +57,12 @@ fn wait_for_shortcut(pid: u32, shortcut: &str) {
 	common::wait_until(
 		Duration::from_secs(10),
 		|| menus().iter().any(|label| label.trim_end_matches('\u{a0}').ends_with(&format!("\t{shortcut}"))),
-		|| format!("no menu item with {shortcut} among {:?}", menus()),
+		|| {
+			let thread = window(pid, None).map_or(0, |hwnd| unsafe { GetWindowThreadProcessId(hwnd, None) });
+			let layout = unsafe { GetKeyboardLayout(thread) };
+			let volume: Vec<_> = menus().into_iter().filter(|label| label.contains("Volume")).collect();
+			format!("no menu item with {shortcut} while the app's layout is {layout:?}: {volume:?}")
+		},
 	);
 }
 

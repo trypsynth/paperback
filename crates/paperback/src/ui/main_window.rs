@@ -172,7 +172,7 @@ impl MainWindow {
 		#[cfg(target_os = "windows")]
 		tray::bind_tray_events(frame, &visibility, &doc_manager, &config, &tray);
 		#[cfg(target_os = "windows")]
-		window_events::bind_input_lang_change(frame);
+		window_events::bind_input_lang_change();
 		window_events::bind_teardown(
 			frame,
 			&doc_manager,
