@@ -9,6 +9,10 @@ use patois::LanguageManager;
 /// One letter Windows-1252 lacks can be another language's: a lone `ñ` reads as the Polish `ń`.
 const LETTERS_NEEDED: usize = 2;
 
+/// With this many letters to go by, the detector knows another script by itself, while the hint still turns Greek into Cyrillic.
+const LETTERS_NEEDING_NO_HINT: usize = 100;
+
+#[derive(PartialEq, Eq)]
 enum Letters {
 	/// The letters a language written in the Latin alphabet adds to it, in lower case.
 	Latin(&'static str),
@@ -57,13 +61,19 @@ fn primary(language: &str) -> String {
 	language.split(['-', '_', '.']).next().unwrap_or_default().to_ascii_lowercase()
 }
 
-/// The single-byte encoding `sample` reads as `language` in, if any. Only a hint, so a text in another language, which `language`'s letters wouldn't spell, is left to be detected without it.
+/// The single-byte encoding `sample` reads as `language` in, if any. Only a hint, so a long text in another script is read in that, and any other text `language`'s letters wouldn't spell is left to be detected without it.
 pub(super) fn encoding_in(sample: &[u8], is_whole: bool, is_dos: bool, language: &str) -> Option<&'static Encoding> {
 	let code = primary(language);
-	let mut languages = LANGUAGES.iter().filter(|language| language.codes.contains(&code.as_str())).peekable();
-	languages.peek()?;
+	let mut languages = LANGUAGES.iter().filter(|language| language.codes.contains(&code.as_str()));
 	let mut detector = EncodingDetector::new(Iso2022JpDetection::Deny);
 	detector.feed(sample, is_whole);
+	let unhinted = detector.guess(None, Utf8Detection::Deny);
+	let unhinted_text = unhinted.decode_without_bom_handling(sample).0;
+	let script = LANGUAGES.iter().map(|language| &language.letters).find(|letters| letters.fill(&unhinted_text));
+	// Box drawing reads as line upon line of Cyrillic letters.
+	if !is_dos && script.is_some_and(|script| languages.clone().all(|language| language.letters != *script)) {
+		return Some(unhinted);
+	}
 	languages.find_map(|language| {
 		// Code page 866 draws its boxes with the same bytes as 437, which the detector takes for letters of another encoding.
 		let encoding = if is_dos { IBM866 } else { detector.guess(Some(language.domain), Utf8Detection::Deny) };
@@ -83,6 +93,13 @@ impl Letters {
 			// Thai no longer uses this letter, but Chinese punctuation read as Thai is full of it.
 			Self::Script(range) => range.contains(&letter) && letter != '\u{E03}',
 		}
+	}
+
+	/// Whether `text` is plainly in this script, however it was detected.
+	fn fill(&self, text: &str) -> bool {
+		matches!(self, Self::Script(_))
+			&& text.chars().filter(|&letter| self.contains(letter)).nth(LETTERS_NEEDING_NO_HINT - 1).is_some()
+			&& self.spell(text)
 	}
 
 	fn spell(&self, text: &str) -> bool {
@@ -134,7 +151,7 @@ const fn is_word_punctuation(symbol: char) -> bool {
 mod tests {
 	use encoding_rs::{
 		BIG5, EUC_JP, EUC_KR, GBK, ISO_8859_2, KOI8_R, SHIFT_JIS, WINDOWS_1250, WINDOWS_1251, WINDOWS_1253,
-		WINDOWS_1254,
+		WINDOWS_1254, WINDOWS_1255,
 	};
 	use rstest::rstest;
 
@@ -198,6 +215,27 @@ mod tests {
 		assert_eq!(read(encoding, text, language), text);
 	}
 
+	#[rstest]
+	#[case(
+		WINDOWS_1255,
+		"בראשית ברא אלהים את השמים ואת הארץ. והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים. ויאמר אלהים יהי אור ויהי אור. וירא אלהים את האור כי טוב."
+	)]
+	#[case(
+		WINDOWS_1253,
+		"Όλοι οι άνθρωποι γεννιούνται ελεύθεροι και ίσοι στην αξιοπρέπεια και τα δικαιώματα. Είναι προικισμένοι με λογική και συνείδηση, και οφείλουν να συμπεριφέρονται μεταξύ τους με πνεύμα αδελφοσύνης."
+	)]
+	#[case(
+		KOI8_R,
+		"Все люди рождаются свободными и равными в своем достоинстве и правах. Они наделены разумом и совестью и должны поступать в отношении друг друга в духе братства."
+	)]
+	fn a_long_text_is_read_in_its_own_script_whatever_the_reader_reads(
+		#[case] encoding: &'static Encoding,
+		#[case] text: &str,
+		#[values("en", "ru", "sr", "el", "he", "ar", "th", "pl", "tr")] language: &str,
+	) {
+		assert_eq!(read(encoding, text, language), text);
+	}
+
 	#[test]
 	fn russian_dos_text_with_box_drawing_is_not_taken_for_western_dos_text() {
 		let text = "╔════════╗\r\nПривет, это справка программы.";
@@ -213,5 +251,11 @@ mod tests {
 	fn western_dos_text_is_still_read_as_such_for_a_russian_reader() {
 		let bytes = b"\xC9\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xCD\xBB\r\nHilfetext f\x81r FILEMAN";
 		assert!(convert_for(bytes, || "ru".to_string()).ends_with("für FILEMAN"));
+	}
+
+	#[test]
+	fn much_box_drawing_is_not_taken_for_a_long_text_in_another_script() {
+		let bytes = [b"\xC9".as_slice(), &[0xCD; 60], b"T S", &[0xCD; 60], b"\xBB\r\n\xBA Menu \xBA"].concat();
+		assert!(convert_for(&bytes, || "en".to_string()).ends_with("╗\r\n║ Menu ║"));
 	}
 }
