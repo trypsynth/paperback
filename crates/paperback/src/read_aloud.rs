@@ -399,6 +399,16 @@ pub const fn engines() -> &'static [(&'static str, &'static str)] {
 	return &[];
 }
 
+/// Starts the id of a SAPI 5 voice's 32-bit version. The rest is SAPI's own id, which the 64-bit version has too.
+const ID_PREFIX_32_BIT: &str = "32-bit:";
+
+/// The voice in `voices` that is the 64-bit version of the 32-bit one called `id`.
+#[must_use]
+pub fn version_64_bit<'a>(voices: &'a [Voice], id: &str) -> Option<&'a Voice> {
+	let id = id.strip_prefix(ID_PREFIX_32_BIT)?;
+	voices.iter().find(|voice| voice.id.eq_ignore_ascii_case(id))
+}
+
 /// Lists the 32-bit voices afresh the next time they're asked for, rather than remembering them, so ones installed since are found.
 #[cfg(windows)]
 pub fn forget_voices() {
