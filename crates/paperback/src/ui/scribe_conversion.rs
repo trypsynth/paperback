@@ -50,11 +50,13 @@ pub fn convert_with_scribe(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_
 	spawn_for(&frame, async move {
 		let Some(mut source) = open.clone().or_else(|| choose(frame, None)) else { return };
 		loop {
-			match confirm(frame, &source).await {
+			let (answer, pages) = confirm(frame, &source).await;
+			match answer {
 				ID_YES => {
 					let replacing = (open.as_deref() == Some(source.as_path())).then(|| source.clone());
 					let name = source.file_stem().map(|stem| stem.to_string_lossy().into_owned()).unwrap_or_default();
-					return start(frame, dm, live_region, Source::Upload(source), name, replacing).await;
+					return start(frame, dm, live_region, Source::Upload { path: source, pages }, name, replacing)
+						.await;
 				}
 				ID_NO => match choose(frame, source.parent()) {
 					Some(chosen) => source = chosen,
@@ -66,8 +68,8 @@ pub fn convert_with_scribe(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_
 	});
 }
 
-/// Yes converts `path`, No chooses another file, and Cancel does neither.
-async fn confirm(frame: Frame, path: &Path) -> i32 {
+/// Yes converts `path`, No chooses another file, and Cancel does neither. Also how many pages will come back, where that is known.
+async fn confirm(frame: Frame, path: &Path) -> (i32, Option<usize>) {
 	let scribe = scribe::shared();
 	let left = background(async move { scribe.pages_remaining().await });
 	let counted = path.to_path_buf();
@@ -81,10 +83,15 @@ async fn confirm(frame: Frame, path: &Path) -> i32 {
 		.build();
 	// TRANSLATORS: Buttons of the question whether to convert a document with Scribe
 	dialog.set_yes_no_labels(&t("&Convert"), &t("C&hoose Another File..."));
-	dialog.show_modal()
+	(dialog.show_modal(), pages.filter(|&pages| !is_preview(pages, left)))
 }
 
-/// What converting takes of the reader's pages, from the document's `pages` where Paperback can count them and the pages `left` where Scribe said. Scribe converts only a free preview of a document longer than the pages left.
+/// Scribe converts only the first pages of a document longer than the pages `left`.
+fn is_preview(pages: usize, left: Option<i64>) -> bool {
+	left.is_some_and(|left| i64::try_from(pages).unwrap_or(i64::MAX) > left)
+}
+
+/// What converting takes of the reader's pages, from the document's `pages` where Paperback can count them and the pages `left` where Scribe said.
 fn cost(pages: Option<usize>, left: Option<i64>) -> String {
 	// TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many pages the reader can still convert. Plural form is chosen by that number.
 	let have = |left: i64| {
@@ -95,7 +102,7 @@ fn cost(pages: Option<usize>, left: Option<i64>) -> String {
 		)
 	};
 	match (pages, left) {
-		(Some(pages), Some(left)) if i64::try_from(pages).unwrap_or(i64::MAX) > left => [
+		(Some(pages), Some(left)) if is_preview(pages, Some(left)) => [
 			// TRANSLATORS: Part of the question whether to convert a document with Scribe, when the reader has fewer pages left than it takes. %d is how many pages converting it all takes. Plural form is chosen by that number.
 			nt("Converting it all takes %d page.", "Converting it all takes %d pages.", pages as u64).replacen(
 				"%d",
@@ -163,7 +170,10 @@ pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region:
 
 /// What a tab reads from: a file to upload, or a document already in the reader's account.
 enum Source {
-	Upload(PathBuf),
+	Upload {
+		path: PathBuf,
+		pages: Option<usize>,
+	},
 	/// Boxed, as a conversion is far larger than a path.
 	Reopen(Box<Conversion>),
 }
@@ -181,7 +191,7 @@ async fn start(
 	let tab_title = t("%s (Scribe)").replacen("%s", &name, 1);
 	let first = match &source {
 		// TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
-		Source::Upload(_) => t("Uploading to Scribe..."),
+		Source::Upload { .. } => t("Uploading to Scribe..."),
 		// TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
 		Source::Reopen(_) => t("Opening from Scribe..."),
 	};
@@ -247,15 +257,15 @@ async fn convert(
 	name: String,
 ) {
 	let scribe = scribe::shared();
-	let mut conversion = match source {
-		Source::Upload(path) => {
+	let (mut conversion, pages) = match source {
+		Source::Upload { path, pages } => {
 			let scribe = Arc::clone(&scribe);
 			match background(async move { scribe.upload(&path).await }).await {
-				Ok(conversion) => conversion,
+				Ok(conversion) => (conversion, pages),
 				Err(error) => return failed(&frame, &dm, &output, &name, &error, false),
 			}
 		}
-		Source::Reopen(conversion) => *conversion,
+		Source::Reopen(conversion) => (*conversion, None),
 	};
 	let mut shown = String::new();
 	let mut reloaded: Option<Instant> = None;
@@ -280,6 +290,11 @@ async fn convert(
 			}
 			Ok(Update::Stage { .. }) => {}
 			Ok(Update::Pages) => {
+				// Scribe gives no progress for pages it streams.
+				if let Some(pages) = pages {
+					let progress = conversion.pages_arrived() as f64 / pages.max(1) as f64;
+					show_activity(&dm, &output, Some(stage_message(Stage::Convert, progress)));
+				}
 				if reloaded.is_none_or(|reloaded| reloaded.elapsed() >= RELOAD_INTERVAL) {
 					write_and_reload(&dm, &output, &conversion.html());
 					if reloaded.is_none() {
@@ -315,6 +330,7 @@ async fn convert(
 				}
 			}
 			Ok(Update::Complete) => {
+				show_activity(&dm, &output, None);
 				write_and_reload(&dm, &output, &conversion.html());
 				// TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
 				announce_with_priority(live_region, &t("%s is ready.").replacen("%s", &name, 1), Priority::Low);
@@ -345,19 +361,31 @@ fn write_and_reload(dm: &Rc<Mutex<DocumentManager>>, output: &Path, html: &str) 
 		tracing::warn!(%error, path = %output.display(), "couldn't write the Scribe conversion");
 		return;
 	}
-	// A modal dialog's opener may hold the lock; the reload then waits for it, since after the last update nothing else would catch the tab up.
+	with_tab(dm, output, DocumentManager::refresh_tab);
+}
+
+fn show_activity(dm: &Rc<Mutex<DocumentManager>>, output: &Path, activity: Option<String>) {
+	with_tab(dm, output, move |dm, index| dm.set_activity(index, activity));
+}
+
+/// A modal dialog's opener may hold the lock; `action` then waits for it, since after the last update nothing else would catch the tab up.
+fn with_tab(
+	dm: &Rc<Mutex<DocumentManager>>,
+	output: &Path,
+	action: impl FnOnce(&mut DocumentManager, usize) + Send + 'static,
+) {
 	let Ok(mut dm) = dm.try_lock() else {
 		let output = output.to_path_buf();
 		app::when_unlocked(move |window| {
 			let mut dm = window.document_manager().lock().unwrap();
 			if let Some(index) = dm.find_tab_by_path(&output) {
-				dm.refresh_tab(index);
+				action(&mut dm, index);
 			}
 		});
 		return;
 	};
 	if let Some(index) = dm.find_tab_by_path(output) {
-		dm.refresh_tab(index);
+		action(&mut dm, index);
 	}
 }
 
@@ -365,6 +393,7 @@ fn write_and_reload(dm: &Rc<Mutex<DocumentManager>>, output: &Path, html: &str) 
 fn failed(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, output: &Path, name: &str, error: &Error, has_pages: bool) {
 	let reason = describe(error);
 	tracing::warn!(%error, "the Scribe conversion failed");
+	show_activity(dm, output, None);
 	if !has_pages {
 		write_and_reload(dm, output, &status_page(name, &reason));
 	}
@@ -396,6 +425,8 @@ mod tests {
 		let cost = cost(Some(30), Some(5));
 		assert!(cost.starts_with("Converting it all takes 30 pages. You have 5 pages left."), "{cost}");
 		assert!(cost.contains("preview"), "{cost}");
+		assert!(is_preview(30, Some(5)));
+		assert!(!is_preview(5, Some(5)) && !is_preview(5, None));
 	}
 
 	#[test]

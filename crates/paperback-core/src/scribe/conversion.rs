@@ -233,6 +233,12 @@ impl Conversion {
 		!self.chunks.is_empty() || self.html.is_some()
 	}
 
+	/// How many pages have streamed in. Scribe sends a PDF a page at a time, but other documents in pieces of its own choosing.
+	#[must_use]
+	pub fn pages_arrived(&self) -> usize {
+		self.chunks.len()
+	}
+
 	/// Every page from the first, with none missing, as a reopened document has when the server sent them all again.
 	fn has_every_page(&self) -> bool {
 		!self.chunks.is_empty() && self.chunks.keys().copied().eq(0..self.chunks.len() as u64)
@@ -298,6 +304,7 @@ mod tests {
 		assert_eq!(conversion.apply(chunk(Some(1), "<p>two</p>")).unwrap(), Some(Update::Pages));
 		assert_eq!(conversion.apply(chunk(Some(0), "<p>one</p>")).unwrap(), Some(Update::Pages));
 		assert_eq!(conversion.apply(chunk(Some(0), "<p>one</p>")).unwrap(), None);
+		assert_eq!(conversion.pages_arrived(), 2);
 		assert!(conversion.html().contains("<body><p>one</p><p>two</p></body>"), "{}", conversion.html());
 	}
 

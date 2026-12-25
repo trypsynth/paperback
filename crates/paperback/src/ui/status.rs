@@ -38,6 +38,13 @@ pub fn format_sleep_timer_status(base_status: &str, remaining_seconds: i32) -> S
 	format!("{base_status} | {sleep_label}: {minutes:02}:{seconds:02}")
 }
 
+pub fn with_activity(status_text: String, activity: Option<&str>) -> String {
+	match activity {
+		Some(activity) => format!("{status_text} | {activity}"),
+		None => status_text,
+	}
+}
+
 pub fn with_sleep_timer(status_text: String) -> String {
 	let start_ms = sleep_timer::start_ms();
 	if start_ms <= 0 {
@@ -45,4 +52,15 @@ pub fn with_sleep_timer(status_text: String) -> String {
 	}
 	let remaining = calculate_sleep_timer_remaining(start_ms, sleep_timer::duration_minutes());
 	if remaining > 0 { format_sleep_timer_status(&status_text, remaining) } else { status_text }
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn what_a_document_is_busy_with_follows_the_place_in_it() {
+		assert_eq!(with_activity("Line 5".to_string(), Some("Converting: 40%")), "Line 5 | Converting: 40%");
+		assert_eq!(with_activity("Line 5".to_string(), None), "Line 5");
+	}
 }

@@ -349,6 +349,7 @@ impl DocumentManager {
 				ocr_job: None,
 				reading: None,
 				read_next: None,
+				activity: None,
 			},
 		);
 		if !password.is_empty() {

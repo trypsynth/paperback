@@ -34,12 +34,20 @@ impl DocumentManager {
 				if let Some(percent) = navigation::audio_percent(tab) {
 					info.percentage = percent;
 				}
-				status::format_status_text(&info)
+				status::with_activity(status::format_status_text(&info), tab.activity.as_deref())
 			}
 			// TRANSLATORS: Default status bar text when no document is open
 			None => t("Ready"),
 		};
 		self.frame.set_status_text(&status::with_sleep_timer(status_text), 0);
+	}
+
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	pub fn set_activity(&mut self, index: usize, activity: Option<String>) {
+		if let Some(tab) = self.tabs.get_mut(index) {
+			tab.activity = activity;
+			self.update_status_bar();
+		}
 	}
 
 	pub fn announce_current_percent(&self, from_keyboard: bool) {
