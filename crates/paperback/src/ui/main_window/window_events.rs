@@ -230,17 +230,26 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 	});
 }
 
-/// Rebuilds the menu bar when the user switches keyboard layout so displayed shortcut keys stay in step.
+/// Rebuilds the menu bar once the keyboard layout is another, as its shortcuts are named after the layout's keys. Windows tells only the window in front, so a layout switched in a dialog is noticed on coming back from it.
 #[cfg(target_os = "windows")]
 pub(super) fn bind_input_lang_change(frame: Frame) {
+	use std::sync::atomic::{AtomicIsize, Ordering};
+
 	use windows::Win32::{
 		Foundation::{HWND, LPARAM, LRESULT, WPARAM},
 		UI::{
+			Input::KeyboardAndMouse::GetKeyboardLayout,
 			Shell::{DefSubclassProc, RemoveWindowSubclass, SetWindowSubclass},
-			WindowsAndMessaging::{WM_INPUTLANGCHANGE, WM_NCDESTROY},
+			WindowsAndMessaging::{WA_INACTIVE, WM_ACTIVATE, WM_INPUTLANGCHANGE, WM_NCDESTROY},
 		},
 	};
+
+	use crate::ui::app;
 	const SUBCLASS_ID: usize = 0x5042_4B4C;
+	static MENU_LAYOUT: AtomicIsize = AtomicIsize::new(0);
+	fn layout() -> isize {
+		unsafe { GetKeyboardLayout(0) }.0 as isize
+	}
 	unsafe extern "system" fn input_lang_proc(
 		hwnd: HWND,
 		message: u32,
@@ -249,21 +258,20 @@ pub(super) fn bind_input_lang_change(frame: Frame) {
 		id: usize,
 		_data: usize,
 	) -> LRESULT {
-		if message == WM_INPUTLANGCHANGE {
-			wx_utils::post_to_ui(|| {
-				let Some(window) = super::super::app::main_window_from_ptr() else {
-					return;
-				};
-				if window.locks_held() || !window.frame().is_valid() {
-					return;
-				}
-				super::rebuild_menu_bar(window.frame(), window.document_manager(), &window.config);
-			});
-		} else if message == WM_NCDESTROY {
+		if message == WM_NCDESTROY {
 			let _ = unsafe { RemoveWindowSubclass(hwnd, Some(input_lang_proc), id) };
+		}
+		let in_front = message == WM_ACTIVATE && wparam.0 & 0xFFFF != WA_INACTIVE as usize;
+		if (message == WM_INPUTLANGCHANGE || in_front) && MENU_LAYOUT.swap(layout(), Ordering::Relaxed) != layout() {
+			app::when_unlocked(|window| {
+				if window.frame().is_valid() {
+					super::rebuild_menu_bar(window.frame(), window.document_manager(), &window.config);
+				}
+			});
 		}
 		unsafe { DefSubclassProc(hwnd, message, wparam, lparam) }
 	}
+	MENU_LAYOUT.store(layout(), Ordering::Relaxed);
 	let hwnd = HWND(frame.get_handle());
 	let _ = unsafe { SetWindowSubclass(hwnd, Some(input_lang_proc), SUBCLASS_ID, 0) };
 }
