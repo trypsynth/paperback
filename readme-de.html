@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="tastenkombinationen">Tastenkombinationen</h2>
 <p>Paperback ist für die Bedienung mit der Tastatur ausgelegt. Hier sind die aktuellen Tastenkombinationen.</p>
 <p>Die folgenden Tastenkombinationen gelten für Windows. Wo macOS abweicht, wird das Äquivalent in Klammern angegeben — hauptsächlich, weil Ctrl+G, Ctrl+W und Alt+Left/Right auf dieser Plattform bereits durch andere System- oder App-Konventionen belegt sind.</p>
-<p>Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt. Auf einem anderen Tastaturlayout drückst du die Taste an der gleichen Stelle, egal wie sie beschriftet ist: Auf einer ungarischen Tastatur funktioniert die mit <code>é</code> beschriftete Taste wie <code>;</code> und die mit <code>á</code> beschriftete Taste wie <code>’</code>, also bedeutet <code>Ctrl+’</code> Ctrl und die <code>á</code>-Taste. In Menüs werden weiterhin die US-Namen angezeigt. Auf macOS zeigen Menüs stattdessen die Tasten an, die dein eigenes Tastaturlayout verwendet.</p>
+<p>Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt. Auf einem anderen Tastaturlayout drückst du die Taste an der gleichen Stelle, egal wie sie beschriftet ist: Auf einer ungarischen Tastatur funktioniert die mit <code>é</code> beschriftete Taste wie <code>;</code> und die mit <code>á</code> beschriftete Taste wie <code>'</code>, also bedeutet <code>Ctrl+'</code> Ctrl und die <code>á</code>-Taste. Auf Windows und macOS zeigen Menüs stattdessen die Tasten an, die dein eigenes Tastaturlayout verwendet, und auf Windows tut dies auch Tastenkombinationen anpassen.</p>
 <h3 id="menü-datei">Menü „Datei“</h3>
 <ul>
 <li><code>Ctrl+O</code>: Ein Dokument öffnen.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Aktuellen Inhalt in Webansicht öffnen.</li>
 <li><code>Ctrl+U</code>: Dokumentquelle in einem neuen Tab ansehen.</li>
 </ul>
+<p>Werden die Buchstaben in einem Dokument aus reinem Text, HTML, Markdown oder reStructuredText falsch dargestellt, wähle unter Ansicht &gt; Mit Zeichenkodierung erneut öffnen die Zeichenkodierung, in der es geschrieben wurde. Paperback liest das Dokument in dieser Kodierung erneut ein und merkt sie sich für dieses Dokument. Automatisch erkennen überlässt es wieder Paperback, die Kodierung selbst zu ermitteln.</p>
 <h3 id="menü-gehe-zu">Menü „Gehe zu“</h3>
 <ul>
 <li><code>Ctrl+T</code>: Inhaltsverzeichnis anzeigen.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Anmeldung:</strong> Auf der Scribe-Registerkarte unter „Einstellungen“ öffnet „Anmelden“ deinen Browser. Melde dich dort an und kehre dann zu Paperback zurück. Die Registerkarte zeigt dann dein Konto und wie viele Seiten dir noch zur Verfügung stehen. „Konto verwalten“ öffnet dein Konto auf der Scribe-Website. Paperback speichert die Anmeldung im Credential Manager auf Windows und in der Keychain auf macOS. „Abmelden“ löscht sie.</li>
 <li><strong>Konvertierungsvorgaben:</strong> Die Scribe-Registerkarte legt auch die Standardeinstellungen deines Kontos für neue Konvertierungen fest: die Sprache und der Dialekt, die Stimme, ihr Geschlecht und die Sprechgeschwindigkeit sowie die Braille-Tabelle und Zellen pro Zeile. Die Scribe-Website und Apps teilen diese Vorgaben. Sie werden gespeichert, wenn du „OK“ wählst.</li>
-<li><strong>Services &gt; Scribe &gt; Dokument konvertieren</strong> konvertiert das offene Dokument oder ein anderes, das du wählst. Bevor es beginnt, teilt Paperback dir mit, wie viele Seiten es verwendet und wie viele dir noch zur Verfügung stehen. Wenn du nicht genug hast, konvertiert Scribe eine kostenlose Vorschau der ersten Seiten. Die Konvertierung wird gefüllt, während Scribe die Seiten sendet, sodass du mit dem Lesen beginnen kannst, bevor sie abgeschlossen ist. Eine Konvertierung des offenen Dokuments wird auf der Registerkarte dieses Dokuments angezeigt.</li>
-<li><strong>Services &gt; Scribe &gt; Meine Dokumente</strong> listet die Dokumente in deinem Scribe-Konto auf, um eines erneut zu öffnen oder in den Papierkorb zu verschieben. Scribe löscht ein Dokument im Papierkorb nach 7 Tagen endgültig.</li>
+<li><strong>Services &gt; Scribe &gt; Dokument konvertieren</strong> konvertiert das offene Dokument oder ein anderes, das du wählst. Bevor es beginnt, teilt Paperback dir mit, wie viele Seiten es verwendet und wie viele dir noch zur Verfügung stehen. Wenn du nicht genug hast, konvertiert Scribe eine kostenlose Vorschau der ersten Seiten. Die Konvertierung wird gefüllt, während Scribe die Seiten sendet, sodass du mit dem Lesen beginnen kannst, bevor sie abgeschlossen ist. Bei einer PDF-Datei zeigt die Statusleiste an, wie viel bereits konvertiert wurde. Eine Konvertierung des offenen Dokuments wird auf der Registerkarte dieses Dokuments angezeigt.</li>
+<li><strong>Services &gt; Scribe &gt; Meine Dokumente</strong> listet die Dokumente in deinem Scribe-Konto auf, um eines erneut zu öffnen, in einer Datei zu speichern oder in den Papierkorb zu verschieben. „Speichern unter“ speichert ein EPUB-Buch, ein Word-Dokument, eine PDF-Datei, eine Webseite, eine Braille-Datei, ein DAISY-Hörbuch, MP3-Audio oder ein MOBI-Buch und bietet anschließend an, die Datei zu öffnen. Das Erstellen der Datei kann eine Weile dauern. Wenn du abbrichst, arbeitet Scribe weiter, und wenn du erneut „Speichern unter“ wählst, wird dort fortgesetzt. Scribe löscht ein Dokument im Papierkorb nach 7 Tagen endgültig.</li>
 </ul>
-<p>Paperback speichert keine Kopie einer Konvertierung: Sie bleibt in deinem Scribe-Konto.</p>
+<p>Paperback speichert keine Kopie einer Konvertierung: Sie bleibt in deinem Scribe-Konto. Um deine Leseposition und Lesezeichen darin zu behalten, speichere sie als Datei und lies diese.</p>
 <h2 id="ios-und-android">iOS und Android</h2>
 <p>Die iOS- und Android-Apps verwenden dasselbe Lesemodul wie die Desktop-Version, öffnen also die gleichen Formate und speichern deine Leseposition auf die gleiche Weise. Sie sind für die Verwendung mit VoiceOver unter iOS und TalkBack unter Android konzipiert.</p>
 <h3 id="öffnen-von-dokumenten">Öffnen von Dokumenten</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Gehe zu:</strong> springe zu einer Zeile, einer Seite oder einem Prozentsatz durch das Dokument. Wähle mit dem Modus-Picker, was.</li>
 <li><strong>Zuletzt geöffnete Dokumente</strong> (auf iOS durch langes Drücken der Schaltfläche „Buch öffnen“; solange kein Dokument geöffnet ist, stehen die letzten paar auch auf dem Hauptbildschirm)<strong>:</strong> jedes Dokument, das du geöffnet hast, jeweils als aktuell geöffnet, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: „Entfernen“ nimmt es aus der Liste, und „Finden“ lässt dich ein Dokument finden, dessen Datei verschoben wurde. „Zuletzt geöffnete Dokumente aufräumen“ leert die Liste, ohne Dokumente zu löschen.</li>
 <li><strong>Alle schließen</strong> (auf iOS durch langes Drücken oder eine Bildschirmleser-Aktion auf einer beliebigen Registerkarte, wenn mehr als ein Dokument geöffnet ist)<strong>:</strong> schließt jedes geöffnete Dokument.</li>
+<li><strong>Mit Zeichenkodierung erneut öffnen</strong> (Android, bei Dokumenten in reinem Text, HTML, Markdown und reStructuredText)<strong>:</strong> liest das Dokument erneut in der gewählten Zeichenkodierung ein, für ein Dokument, dessen Buchstaben falsch dargestellt werden, und merkt sich diese Auswahl für dieses Dokument.</li>
 <li><strong>Dokumentinfo:</strong> der Titel, der Autor, der Dateiname, wie weit du durch das Dokument gekommen bist, und die Anzahl der Wörter, Zeilen und Zeichen. Für ein Hörbuch zeigt es auch, wie viele Dateien es hat und, wenn Paperback es erkennen kann, wie lange sie insgesamt und im Durchschnitt laufen.</li>
 <li><strong>Exportieren:</strong> speichert das Dokument als reinen Text, HTML oder Markdown.</li>
 <li><strong>Einschlaftimer:</strong> stoppt das Vorlesen nach 5, 10, 15, 30, 45 oder 60 Minuten oder einer eigenen Zeit. Öffne es erneut, während es läuft, um zu sehen, wie lange noch bleibt, oder um es zu beenden.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Scan speichern unter speichert einen Scan auch als JPEG-Bilder oder als PDF. Diese behalten nur die Bilder, nicht den erkannten Text.</li>
 <li>Unter Windows funktioniert Dokument scannen mit Dokumentenkameras, wie dem PEARL von Freedom Scientific. Jedes Drücken von Nächste Seite scannen nimmt ein Bild auf, und das Bild wird für die Texterkennung aufgehellt.</li>
 </ul>
+<h5 id="vorlesen">Vorlesen</h5>
+<ul>
+<li>Unter Windows werden auch 32-Bit-Stimmen vorgelesen. SAPI-4-Synthesizer, wie Microsoft Sam, Mary und Mike, TruVoice und IBM ViaVoice, haben im Audio-Reiter der Einstellungen eine eigene Engine, sobald einer installiert ist, und 32-Bit-SAPI-5-Stimmen werden mit den anderen unter SAPI 5 aufgelistet. Der Name jeder SAPI-5-Stimme gibt an, ob sie 32-Bit oder 64-Bit ist, und ein Kontrollkästchen blendet die 32-Bit-Stimmen aus, die auch eine 64-Bit-Version haben. Stürzt ein alter Synthesizer ab, bleibt dein Buch geöffnet und das Vorlesen geht weiter.</li>
+</ul>
 <h5 id="neue-formate">Neue Formate</h5>
 <ul>
 <li>Japanische Braille-Dateien von BES und den Editoren, die sie schreiben (<code>.bes</code>, <code>.bet</code>), zurückübersetzt in Kana, mit den Überschriften, die der Transkribent markiert hat.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Unter Windows und macOS werden Bilder im Text dargestellt, unter dem Absatz, zu dem sie gehören.</li>
 <li>Unter macOS sagt VoiceOver „Link“ bei Links in einem Dokument und listet sie in seinem Rotor „Links“ auf, und das Klicken auf einen Link folgt ihm, wie <code>Enter</code> es tut.</li>
 <li>Bei Kindle-Büchern, die bei Amazon gekauft wurden, und EPUB-Büchern, die durch Adobe, Apple oder Readium LCP gesperrt sind, wird angesagt, dass sie durch DRM geschützt sind, statt als beschädigt zu scheitern.</li>
+<li>Ein Seitenlayout, das jede Zeile in der eigenen Reihenfolge des PDFs getrennt hält, ohne nach Spalten zu suchen, sodass eine Tabelle, deren Zellen sich über mehrere Zeilen umbrechen, jede Zelle zusammenhält. Es befindet sich im Reiter „Dokumente“ der Einstellungen und unter „Ansicht“ &gt; „Seitenlayout“, und die alte Einstellung, die Zeilen auseinander hielt, wird darauf übertragen. <code>pb --layout drawn-lines</code> tut dasselbe.</li>
+<li>Mit Zeichenkodierung erneut öffnen im Menü „Ansicht“ und unter „Weitere Optionen“ auf Android legt die Zeichenkodierung eines Text-, HTML-, Markdown- oder reStructuredText-Dokuments fest, dessen Buchstaben falsch angezeigt werden. <code>pb --encoding</code> tut dasselbe, und <code>pb --list-encodings</code> listet die Kodierungen auf.</li>
 </ul>
 <h4 id="geändert">Geändert</h4>
 <ul>
+<li>Textdateien in einer älteren Kodierung wie Windows-1250 oder Windows-1251 werden häufiger erkannt, wenn sie in der Sprache vorliegen, auf die Paperback oder dein System eingestellt ist.</li>
 <li>Die Leseansicht hat ein neues Standardaussehen: Wortumbruch, eine größere Schrift, fette Überschriften, Ränder und einen Abstand zwischen Absätzen.</li>
 <li>Nachdem du bei einem Update „Nein“ gesagt hast, wartet Paperback 12 Stunden, bevor es erneut fragt, statt bei jedem Start zu fragen. Wähle 1 Stunde, 1 Tag oder den nächsten Start im Reiter „Allgemein“ der Einstellungen. Auf Updates prüfen prüft weiterhin immer.</li>
 <li>iOS: Weitere Optionen ist gruppiert, Zuletzt geöffnete Dokumente befindet sich in Buch öffnen, Alle schließen ist in den Tabs, und Wortanzahl ist aus dem Menü verschwunden. Dokumentinfo zeigt die Wörter weiterhin an.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: Der Sperrbildschirm zeigt an, wie weit du in einem Hörbuch bist und wie lange es dauert.</li>
 <li>iOS: Die beim Start erneut geöffneten Bücher werden in Zuletzt geöffnete Dokumente als geöffnet angezeigt, jedes Buch wird nur einmal aufgelistet, und ein Buch im eigenen Ordner von Paperback wird nach einer Neuinstallation wieder gefunden.</li>
 <li>Linux: Zeilen- und Absatzabstand funktionieren.</li>
+<li>PDF-Seiten, die spaltenweise gelesen werden: Ein Hochgestelltes, wie die 2 in O(n²), bleibt in seiner Zeile, statt in einer eigenen Zeile gelesen zu werden, und eine Seitenzahl neben der letzten Textzeile wird entfernt, statt mitten im Satz gelesen zu werden.</li>
 </ul>
 <h3 id="version-12">Version 1.2</h3>
 <h4 id="hinzugefügt-1">Hinzugefügt</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Menü „Datei“ &gt; Dokument scannen scannt Papier aus einem Flachbettscanner oder Dokumenteneinzug, eine oder beide Seiten, über die Scanunterstützung des Systems, einschließlich Netzwerkscannern. Paperback sagt jeden Schritt an, liest jede Seite mit Texterkennung, sobald sie ankommt, dreht Seiten, die verkehrt herum oder seitwärts eingezogen wurden, und öffnet den Scan als Dokument, das du lesen, durchsuchen und exportieren kannst.</li>
 <li>Erneut scannen ersetzt eine Seite, die schlecht herauskam, leere Seiten können aus doppelseitigen Scans weggelassen werden, und Scan speichern unter bewahrt den Scan mit seinem Text dort auf, wo du es wählst. Ein Scan, der durch einen Absturz unterbrochen wurde, wird bis zu seiner letzten vollständigen Seite wiederhergestellt.</li>
 </ul>
-<h5 id="vorlesen">Vorlesen</h5>
+<h5 id="vorlesen-1">Vorlesen</h5>
 <ul>
 <li>Lies jedes Dokument vor, mit OneCore- oder SAPI-5-Stimmen unter Windows und den Systemstimmen unter macOS. <code>Ctrl+Space</code> startet und stoppt das Vorlesen, die Sprungfunktionstasten überspringen Absätze, und die Geschwindigkeits- und Lautstärketasten funktionieren wie bei Hörbüchern.</li>
 <li>Wähle die Stimme, Geschwindigkeit, Tonhöhe und Absatzpause im Audio-Reiter der Einstellungen, probiere sie mit einer Beispielschaltfläche aus, und gib einem Buch eine eigene Stimme.</li>

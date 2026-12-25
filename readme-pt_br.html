@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="atalhos-do-teclado">Atalhos do Teclado</h2>
 <p>Paperback foi projetado para uso com teclado em primeiro lugar. Aqui estão os atalhos atuais.</p>
 <p>Os atalhos abaixo são para Windows. Onde o macOS difere, o equivalente é indicado entre parênteses — principalmente porque Ctrl+G, Ctrl+W e Alt+Left/Right já são utilizados por outras convenções do sistema ou do aplicativo nessa plataforma.</p>
-<p>Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado dos EUA. Em outro layout, pressione a tecla no mesmo lugar, qualquer que seja o seu rótulo: em um teclado húngaro, a tecla rotulada <code>é</code> funciona como <code>;</code> e a rotulada <code>á</code> como <code>'</code>, então <code>Ctrl+'</code> significa Ctrl e a tecla <code>á</code>. Os menus ainda mostram os nomes dos EUA. No macOS, os menus mostram as teclas que seu próprio layout usa.</p>
+<p>Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado dos EUA. Em outro layout, pressione a tecla no mesmo lugar, qualquer que seja o seu rótulo: em um teclado húngaro, a tecla rotulada <code>é</code> funciona como <code>;</code> e a rotulada <code>á</code> como <code>'</code>, então <code>Ctrl+'</code> significa Ctrl e a tecla <code>á</code>. No Windows e no macOS, os menus mostram as teclas que seu próprio layout usa, e no Windows Personalizar atalhos de teclado também.</p>
 <h3 id="menu-arquivo">Menu Arquivo</h3>
 <ul>
 <li><code>Ctrl+O</code>: Abrir um documento.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Abre o conteúdo atual na Visualização Web.</li>
 <li><code>Ctrl+U</code>: Exibe a fonte do documento em uma nova aba.</li>
 </ul>
+<p>Se as letras de um documento de texto simples, HTML, Markdown ou reStructuredText aparecerem erradas, escolha a codificação de caracteres em que ele foi escrito em Exibição &gt; Reabrir com codificação. O Paperback lê o documento novamente nessa codificação e a memoriza para esse documento. Detectar automaticamente volta a deixar o Paperback descobrir sozinho.</p>
 <h3 id="menu-ir">Menu Ir</h3>
 <ul>
 <li><code>Ctrl+T</code>: Mostrar índice.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Conectando:</strong> na aba Scribe de Configurações, Conectar abre seu navegador. Conecte-se lá e depois volte ao Paperback. A aba então mostra sua conta e quantas páginas você tem restantes, e Gerenciar Conta abre sua conta no site da Scribe. O Paperback mantém a conexão no Credential Manager no Windows e no Keychain no macOS, e Sair a esquece.</li>
 <li><strong>Padrões de conversão:</strong> a aba Scribe também define os padrões de sua conta para novas conversões: o idioma e dialeto, a voz, seu gênero e velocidade de fala, e a tabela braille e células por linha. O site e os aplicativos da Scribe compartilham esses padrões. Eles são salvos quando você escolhe OK.</li>
-<li><strong>Serviços &gt; Scribe &gt; Converter Documento</strong> converte o documento aberto ou outro que você escolha. Antes de começar, o Paperback informa quantas páginas usará e quantas você tem restantes. Se você não tiver o suficiente, o Scribe converte uma visualização gratuita das primeiras páginas. A conversão é preenchida conforme o Scribe envia as páginas, para que você possa começar a ler antes de terminar. Uma conversão do documento aberto aparece na aba daquele documento.</li>
-<li><strong>Serviços &gt; Scribe &gt; Meus Documentos</strong> lista os documentos em sua conta Scribe, para abrir um novamente ou movê-lo para a lixeira. O Scribe exclui um documento na lixeira permanentemente após 7 dias.</li>
+<li><strong>Serviços &gt; Scribe &gt; Converter documento</strong> converte o documento aberto ou outro que você escolha. Antes de começar, o Paperback informa quantas páginas usará e quantas você tem restantes. Se você não tiver o suficiente, o Scribe converte uma prévia gratuita das primeiras páginas. A conversão é preenchida conforme o Scribe envia as páginas, para que você possa começar a ler antes de terminar. Para um PDF, a barra de status mostra quanto já foi convertido. Uma conversão do documento aberto aparece na aba daquele documento.</li>
+<li><strong>Serviços &gt; Scribe &gt; Meus documentos</strong> lista os documentos em sua conta Scribe, para abrir um novamente, salvá-lo em um arquivo ou movê-lo para a lixeira. “Salvar como” salva um livro EPUB, um documento Word, um PDF, uma página web, um arquivo braille, um audiolivro DAISY, um áudio MP3 ou um livro MOBI, e depois oferece para abri-lo. Criar o arquivo pode levar um tempo. Se você cancelar, o Scribe continua, e escolher “Salvar como” novamente retoma de onde parou. O Scribe exclui um documento na lixeira permanentemente após 7 dias.</li>
 </ul>
-<p>O Paperback não mantém cópia de uma conversão: ela permanece em sua conta Scribe.</p>
+<p>O Paperback não mantém cópia de uma conversão: ela permanece em sua conta Scribe. Para manter sua posição e seus marcadores em uma conversão, salve-a como arquivo e leia esse arquivo.</p>
 <h2 id="ios-e-android">iOS e Android</h2>
 <p>Os aplicativos iOS e Android usam o mesmo mecanismo de leitura do desktop, então abrem os mesmos formatos e memorizam seu lugar da mesma forma. Foram desenvolvidos para serem usados com VoiceOver no iOS e TalkBack no Android.</p>
 <h3 id="abrindo-documentos">Abrindo documentos</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Ir para:</strong> pule para uma linha, uma página ou uma porcentagem através do documento. Escolha qual com o seletor Mode.</li>
 <li><strong>Documentos recentes</strong> (no iOS, no toque longo do botão Abrir livro; sem nenhum documento aberto, os últimos também ficam na tela principal)<strong>:</strong> todos os documentos que você abriu, cada um marcado como aberto no momento, fechado ou arquivo ausente. Cada um tem duas ações de leitor de tela: Remover o tira da lista, e Localizar permite encontrar um documento cujo arquivo foi movido. Limpar documentos recentes esvazia a lista sem excluir nenhum documento.</li>
 <li><strong>Fechar todos</strong> (no iOS, um toque longo ou ação de leitor de tela em qualquer aba, com mais de um documento aberto)<strong>:</strong> fecha todos os documentos abertos.</li>
+<li><strong>Reabrir com codificação</strong> (Android, em documentos de texto simples, HTML, Markdown e reStructuredText)<strong>:</strong> lê o documento novamente na codificação de caracteres que você escolher, para um documento cujas letras aparecem erradas, e a memoriza para esse documento.</li>
 <li><strong>Informações do Documento:</strong> o título, o autor, o nome do arquivo, quanto você avançou no documento e as contagens de palavras, linhas e caracteres. Para um audiolivro, também mostra quantos arquivos ele tem e, quando o Paperback consegue saber, quanto tempo eles executam no total e em média.</li>
 <li><strong>Exportar:</strong> salva o documento como texto simples, HTML ou Markdown.</li>
 <li><strong>Temporizador de Dormir:</strong> para a leitura após 5, 10, 15, 30, 45 ou 60 minutos, ou um tempo seu. Abra-o novamente enquanto está em execução para ver quanto tempo falta, ou para cancelá-lo.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Salvar digitalização como também salva uma digitalização como imagens JPEG ou um PDF. Estes mantêm apenas as imagens, não o texto reconhecido.</li>
 <li>No Windows, Digitalizar documento funciona com câmeras de documentos, como a PEARL da Freedom Scientific. Cada vez que você pressiona Digitalizar próxima página, uma foto é tirada, e a imagem é clareada para o OCR.</li>
 </ul>
+<h5 id="leitura-em-voz-alta">Leitura em voz alta</h5>
+<ul>
+<li>No Windows, vozes de 32 bits também leem em voz alta. Sintetizadores SAPI 4, como Microsoft Sam, Mary e Mike, TruVoice e IBM ViaVoice, têm um mecanismo próprio na aba Áudio das Configurações depois de instalados, e as vozes SAPI 5 de 32 bits são listadas com as demais em SAPI 5. O nome de cada voz SAPI 5 informa se ela é de 32 ou de 64 bits, e uma caixa de seleção oculta as vozes de 32 bits que também têm uma versão de 64 bits. Se um sintetizador antigo falhar, seu livro continua aberto e a leitura prossegue.</li>
+</ul>
 <h5 id="novos-formatos">Novos formatos</h5>
 <ul>
 <li>Arquivos braille japoneses do BES e dos editores que o gravam (<code>.bes</code>, <code>.bet</code>), retrotraduzidos para kana, com os títulos marcados pelo transcritor.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>No Windows e no macOS, as imagens são desenhadas no texto, sob o parágrafo a que pertencem.</li>
 <li>No macOS, o VoiceOver diz “link” nos links de um documento e os lista em seu rotor Links, e selecionar um link o segue, como <code>Enter</code> faz.</li>
 <li>Livros Kindle comprados na Amazon e livros EPUB bloqueados pela Adobe, pela Apple ou pelo Readium LCP informam que são protegidos por DRM, em vez de falhar como se estivessem corrompidos.</li>
+<li>Uma disposição de página que mantém cada linha separada na ordem própria do PDF, sem procurar colunas, para que uma tabela cujas células se estendem por várias linhas mantenha cada célula unida. Está na aba Documentos das Configurações e em Exibição &gt; Layout de página, e a configuração antiga que mantinha as linhas separadas agora é transferida para ela. <code>pb --layout drawn-lines</code> faz o mesmo.</li>
+<li>Reabrir com codificação, no menu Exibição, e em Mais opções no Android, define a codificação de caracteres de um documento de texto, HTML, Markdown ou reStructuredText cujas letras aparecem erradas. <code>pb --encoding</code> faz o mesmo, e <code>pb --list-encodings</code> lista as codificações.</li>
 </ul>
 <h4 id="alterado">Alterado</h4>
 <ul>
+<li>Arquivos de texto em uma codificação mais antiga, como Windows-1250 ou Windows-1251, são reconhecidos com mais frequência quando estão no idioma em que o Paperback ou seu sistema está configurado.</li>
 <li>A visualização de leitura tem uma nova aparência padrão: quebra automática de linha, fonte maior, títulos em negrito, margens e um espaço entre parágrafos.</li>
 <li>Depois que você diz Não a uma atualização, o Paperback espera 12 horas antes de perguntar novamente, em vez de perguntar a cada inicialização. Escolha 1 hora, 1 dia ou a próxima inicialização na aba Geral das Configurações. Verificar atualizações continua sempre verificando.</li>
 <li>iOS: Mais opções está agrupado, Documentos recentes está em Abrir livro, Fechar todos está nas abas, e Contagem de palavras saiu do menu. Informação do documento continua mostrando as palavras.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: a tela de bloqueio mostra quanto você já avançou em um audiolivro e quanto tempo ele dura.</li>
 <li>iOS: os livros reabertos na inicialização aparecem como abertos em Documentos recentes, cada livro é listado uma só vez, e um livro na pasta do próprio Paperback é encontrado novamente após uma reinstalação.</li>
 <li>Linux: o espaçamento entre linhas e entre parágrafos funciona.</li>
+<li>Páginas de PDF lidas por colunas: um sobrescrito, como o 2 em O(n²), permanece em sua linha em vez de ser lido em uma linha própria, e um número de página colocado ao lado da última linha de texto é removido em vez de ser lido no meio de uma frase.</li>
 </ul>
 <h3 id="versão-12">Versão 1.2</h3>
 <h4 id="adicionado-1">Adicionado</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Arquivo &gt; Digitalizar documento digitaliza papel de um scanner de mesa ou com alimentador de documentos, um lado ou ambos, por meio do suporte de digitalização do próprio sistema, incluindo scanners de rede. O Paperback anuncia cada etapa em voz alta, lê cada página com OCR conforme ela chega, gira páginas que entraram de cabeça para baixo ou de lado e abre a digitalização como um documento que você pode ler, procurar e exportar.</li>
 <li>Redigitalizar substitui uma página que saiu ruim, páginas em branco podem ser deixadas de fora de digitalizações de dois lados, e Salvar Digitalização Como mantém a digitalização, com seu texto, onde você escolher. Uma digitalização interrompida por uma falha é recuperada até sua última página completa.</li>
 </ul>
-<h5 id="leitura-em-voz-alta">Leitura em voz alta</h5>
+<h5 id="leitura-em-voz-alta-1">Leitura em voz alta</h5>
 <ul>
 <li>Leia qualquer documento em voz alta, com vozes OneCore ou SAPI 5 no Windows e as vozes próprias do sistema no macOS. <code>Ctrl+Space</code> inicia e interrompe a leitura, as teclas de busca pulam parágrafos, e as teclas de velocidade e volume funcionam como fazem para livros de áudio.</li>
 <li>Escolha a voz, taxa, tom e pausa entre parágrafos na aba Áudio das Configurações, teste-as com um botão de amostra e dê a um livro sua própria voz.</li>

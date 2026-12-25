@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="atajos-de-teclado">Atajos de teclado</h2>
 <p>Paperback está diseñado para su uso primero por teclado. Aquí se encuentran los atajos actuales.</p>
 <p>Los atajos siguientes son para Windows. Donde macOS difiere, el equivalente se indica entre paréntesis — principalmente porque Ctrl+G, Ctrl+W, y Alt+Left/Right ya están reclamados por otras convenciones del sistema u otras aplicaciones en esa plataforma.</p>
-<p>Los atajos de puntuación se nombran según las teclas de un teclado estadounidense. En otro diseño, presiona la tecla en el mismo lugar, sea cual sea su etiqueta: en un teclado húngaro, la tecla etiquetada <code>é</code> funciona como <code>;</code> y la etiquetada <code>á</code> como <code>'</code>, así que <code>Ctrl+'</code> significa Ctrl y la tecla <code>á</code>. Los menús aún muestran los nombres estadounidenses. En macOS, los menús muestran las teclas que tu propio diseño utiliza en su lugar.</p>
+<p>Los atajos de puntuación se nombran según las teclas de un teclado estadounidense. En otro diseño, presiona la tecla en el mismo lugar, sea cual sea su etiqueta: en un teclado húngaro, la tecla etiquetada <code>é</code> funciona como <code>;</code> y la etiquetada <code>á</code> como <code>'</code>, así que <code>Ctrl+'</code> significa Ctrl y la tecla <code>á</code>. En Windows y macOS, los menús muestran en su lugar las teclas que usa tu propio diseño, y en Windows Personalizar atajos de teclado también.</p>
 <h3 id="menú-archivo">Menú Archivo</h3>
 <ul>
 <li><code>Ctrl+O</code>: Abrir un documento.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Abre el contenido actual en Vista web.</li>
 <li><code>Ctrl+U</code>: Ver el origen del documento en una pestaña nueva.</li>
 </ul>
+<p>Si las letras de un documento de texto plano, HTML, Markdown o reStructuredText se ven mal, elige la codificación de caracteres en la que se escribió desde Ver &gt; Reabrir con codificación. Paperback vuelve a leer el documento con esa codificación y la recuerda para ese documento. Detectar automáticamente vuelve a dejar que Paperback la determine.</p>
 <h3 id="menú-ir">Menú Ir</h3>
 <ul>
 <li><code>Ctrl+T</code>: Mostrar tabla de contenidos.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Iniciando sesión:</strong> en la pestaña Scribe de Configuración, Iniciar sesión abre su navegador. Inicie sesión allí y luego vuelva a Paperback. La pestaña muestra entonces su cuenta y cuántas páginas le quedan, y Administrar cuenta abre su cuenta en el sitio web de Scribe. Paperback guarda el inicio de sesión en Administrador de credenciales en Windows y en Keychain en macOS, y Cerrar sesión lo olvida.</li>
 <li><strong>Valores predeterminados de conversión:</strong> la pestaña Scribe también establece los valores predeterminados de su cuenta para las nuevas conversiones: el idioma y dialecto, la voz, su género y velocidad de locución, y la tabla braille y celdas por línea. El sitio web y las aplicaciones de Scribe comparten estos valores predeterminados. Se guardan cuando elige Aceptar.</li>
-<li><strong>Servicios &gt; Scribe &gt; Convertir documento</strong> convierte el documento abierto u otro que elija. Antes de comenzar, Paperback le indica cuántas páginas usará y cuántas le quedan. Si no tiene suficientes, Scribe convierte una vista previa gratuita de las primeras páginas. La conversión se rellena a medida que Scribe envía las páginas, por lo que puede comenzar a leer antes de que termine. Una conversión del documento abierto aparece en la pestaña de ese documento.</li>
-<li><strong>Servicios &gt; Scribe &gt; Mis documentos</strong> lista los documentos en su cuenta de Scribe, para abrir uno de nuevo o moverlo a la papelera. Scribe elimina un documento de la papelera definitivamente después de 7 días.</li>
+<li><strong>Servicios &gt; Scribe &gt; Convertir documento</strong> convierte el documento abierto u otro que elijas. Antes de comenzar, Paperback indica cuántas páginas usará y cuántas te quedan. Si no tienes suficientes, Scribe convierte una vista previa gratuita de las primeras páginas. La conversión se rellena a medida que Scribe envía las páginas, por lo que puedes comenzar a leer antes de que termine. En un PDF, la barra de estado muestra cuánto se ha convertido. Una conversión del documento abierto aparece en la pestaña de ese documento.</li>
+<li><strong>Servicios &gt; Scribe &gt; Mis documentos</strong> lista los documentos de tu cuenta de Scribe, para abrir uno de nuevo, guardarlo en un archivo o moverlo a la papelera. “Guardar como” guarda un libro EPUB, un documento de Word, un PDF, una página web, un archivo braille, un libro hablado DAISY, un audio MP3 o un libro MOBI, y después ofrece abrirlo. Crear el archivo puede tardar un poco. Si cancelas, Scribe continúa, y al elegir “Guardar como” de nuevo se retoma desde ese punto. Scribe elimina un documento de la papelera definitivamente después de 7 días.</li>
 </ul>
-<p>Paperback no guarda ninguna copia de una conversión: permanece en su cuenta de Scribe.</p>
+<p>Paperback no guarda ninguna copia de una conversión: permanece en tu cuenta de Scribe. Para conservar la posición de lectura y los marcadores en una conversión, guárdala como archivo y lee ese archivo.</p>
 <h2 id="ios-y-android">iOS y Android</h2>
 <p>Las aplicaciones de iOS y Android utilizan el mismo motor de lectura que la versión de escritorio, por lo que abren los mismos formatos y recuerdan tu lugar de la misma manera. Están diseñadas para usarse con VoiceOver en iOS y TalkBack en Android.</p>
 <h3 id="abriendo-documentos">Abriendo documentos</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Ir a:</strong> salta a una línea, una página, o un porcentaje a través del documento. Elige cuál con el selector de Modo.</li>
 <li><strong>Documentos recientes</strong> (en iOS, con una pulsación larga en el botón Abrir libro; sin ningún documento abierto, los últimos también aparecen en la pantalla principal)<strong>:</strong> cada documento que has abierto, cada uno marcado como actualmente abierto, cerrado o archivo faltante. Cada uno tiene dos acciones del lector de pantalla: Eliminar lo quita de la lista y Localizar te permite encontrar un documento cuyo archivo se ha movido. Borrar documentos recientes vacía la lista sin eliminar ningún documento.</li>
 <li><strong>Cerrar todo</strong> (en iOS, con una pulsación larga o una acción del lector de pantalla en cualquier pestaña, si hay más de una abierta)<strong>:</strong> cierra todos los documentos abiertos.</li>
+<li><strong>Reabrir con codificación</strong> (Android, en documentos de texto plano, HTML, Markdown y reStructuredText)<strong>:</strong> vuelve a leer el documento con la codificación de caracteres que elijas, para uno cuyas letras se ven mal, y la recuerda para ese documento.</li>
 <li><strong>Información del Documento:</strong> el título, el autor, el nombre del archivo, qué tan lejos estás en el documento, y los recuentos de palabras, líneas y caracteres. Para un audiolibro, también muestra cuántos archivos tiene y, cuando Paperback puede determinarlo, cuánto tiempo se ejecutan en total y en promedio.</li>
 <li><strong>Exportar:</strong> guarda el documento como texto sin formato, HTML, o Markdown.</li>
 <li><strong>Temporizador de Reposo:</strong> detiene la lectura después de 5, 10, 15, 30, 45, o 60 minutos, o un tiempo propio. Ábrelo de nuevo mientras se está ejecutando para ver cuánto tiempo queda, o para cancelarlo.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Guardar escaneo como también guarda un escaneo como imágenes JPEG o como PDF. Estos conservan solo las imágenes, no el texto reconocido.</li>
 <li>En Windows, Escanear documento funciona con cámaras de documentos, como PEARL de Freedom Scientific. Cada pulsación de Escanear siguiente página toma una foto, y la imagen se aclara para el OCR.</li>
 </ul>
+<h5 id="leer-en-voz-alta">Leer en voz alta</h5>
+<ul>
+<li>En Windows, las voces de 32 bits también leen en voz alta. Los sintetizadores SAPI 4, como Microsoft Sam, Mary y Mike, TruVoice e IBM ViaVoice, tienen su propio motor en la pestaña Audio de Configuración una vez instalados, y las voces SAPI 5 de 32 bits aparecen junto con las demás en SAPI 5. El nombre de cada voz SAPI 5 indica si es de 32 o de 64 bits, y una casilla de verificación oculta las voces de 32 bits que también tienen una versión de 64 bits. Si un sintetizador antiguo se bloquea, tu libro sigue abierto y la lectura continúa.</li>
+</ul>
 <h5 id="nuevos-formatos">Nuevos Formatos</h5>
 <ul>
 <li>Archivos braille japoneses de BES y de los editores que lo escriben (<code>.bes</code>, <code>.bet</code>), retrotraducidos a kana, con los encabezados que marcó el transcriptor.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>En Windows y macOS, las imágenes se dibujan en el texto, bajo el párrafo al que pertenecen.</li>
 <li>En macOS, VoiceOver dice “link” en los enlaces de un documento y los enumera en su rotor Enlaces, y hacer clic en un enlace lo sigue, como lo hace <code>Enter</code>.</li>
 <li>Los libros de Kindle comprados en Amazon y los libros EPUB bloqueados por Adobe, Apple o Readium LCP indican que están protegidos por DRM, en lugar de fallar como si estuvieran dañados.</li>
+<li>Una disposición de página que mantiene cada línea separada en el orden propio del PDF, sin buscar columnas, de modo que una tabla cuyas celdas se ajustan en varias líneas mantiene cada celda unida. Está en la pestaña Documentos de Configuración y en Ver &gt; Disposición de página, y el antiguo ajuste que mantenía las líneas separadas ahora se transfiere a ella. <code>pb --layout drawn-lines</code> hace lo mismo.</li>
+<li>Reabrir con codificación, en el menú Ver y en Más opciones en Android, establece la codificación de caracteres de un documento de texto, HTML, Markdown o reStructuredText cuyas letras salen mal. <code>pb --encoding</code> hace lo mismo, y <code>pb --list-encodings</code> enumera las codificaciones.</li>
 </ul>
 <h4 id="cambiado">Cambiado</h4>
 <ul>
+<li>Los archivos de texto en una codificación antigua, como Windows-1250 o Windows-1251, se reconocen con más frecuencia cuando están en el idioma que tienen configurado Paperback o tu sistema.</li>
 <li>La vista de lectura tiene un nuevo aspecto predeterminado: ajuste de línea, una fuente más grande, encabezados en negrita, márgenes y un espacio entre párrafos.</li>
 <li>Después de responder No a una actualización, Paperback espera 12 horas antes de volver a preguntar, en lugar de preguntar en cada inicio. Elige 1 hora, 1 día o el siguiente inicio en la pestaña General de Configuración. Buscar actualizaciones sigue comprobando siempre.</li>
 <li>iOS: Más opciones está agrupado, Documentos recientes está en Abrir libro, Cerrar todo está en las pestañas y Recuento de palabras ya no está en el menú. Información del documento sigue mostrando las palabras.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: la pantalla de bloqueo muestra cuánto has avanzado en un audiolibro y cuánto dura.</li>
 <li>iOS: los libros reabiertos al iniciar aparecen como abiertos en Documentos recientes, cada libro aparece una sola vez, y un libro en la carpeta propia de Paperback se vuelve a encontrar tras una reinstalación.</li>
 <li>Linux: el espaciado de línea y de párrafo funciona.</li>
+<li>Páginas PDF leídas por columnas: un superíndice, como el 2 en O(n²), permanece en su línea en lugar de leerse en una línea aparte, y un número de página situado junto a la última línea de texto se elimina en lugar de leerse en mitad de una frase.</li>
 </ul>
 <h3 id="versión-12">Versión 1.2</h3>
 <h4 id="añadido-1">Añadido</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Archivo &gt; Escanear documento escanea papel desde un escáner de cristal o con alimentador de documentos, por una cara o por ambas, a través del soporte de escaneo propio del sistema, incluidos los escáneres de red. Paperback anuncia cada paso en voz alta, lee todas las páginas con OCR a medida que llegan, gira las páginas que se insertaron al revés o de lado, y abre el escaneo como un documento que puedes leer, buscar y exportar.</li>
 <li>Escanear de nuevo reemplaza una página que salió mal, los lados en blanco se pueden omitir en escaneos de dos caras, y Guardar escaneo como mantiene el escaneo, con su texto, donde elijas. Un escaneo interrumpido por un fallo se recupera hasta su última página completa.</li>
 </ul>
-<h5 id="leer-en-voz-alta">Leer en voz alta</h5>
+<h5 id="leer-en-voz-alta-1">Leer en voz alta</h5>
 <ul>
 <li>Leer cualquier documento en voz alta, con voces de OneCore o SAPI 5 en Windows y con las voces propias del sistema en macOS. <code>Ctrl+Space</code> inicia y detiene la lectura, las teclas de búsqueda saltan párrafos, y las teclas de velocidad y volumen funcionan como lo hacen para los libros de audio.</li>
 <li>Elige la voz, velocidad, tono y pausa entre párrafos en la pestaña Audio de Configuración, pruébalos con un botón de muestra y asigna a un libro su propia voz.</li>

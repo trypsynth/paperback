@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="billentyűparancsok">Billentyűparancsok</h2>
 <p>A Paperback elsősorban billentyűzetes használatra készült. Az alábbiakban a jelenlegi billentyűparancsok olvashatók.</p>
 <p>Az alábbi billentyűparancsok a Windowsra vonatkoznak. Ahol a macOS eltér, a megfelelő billentyűparancs zárójelben szerepel – főleg azért, mert ezen a platformon a Ctrl+G, a Ctrl+W és az Alt+Balra/Jobbra nyíl már más rendszer- vagy alkalmazáskonvenciókhoz tartozik. macOS-en a Ctrl helyett a Cmd billentyűt kell használni ott is, ahol nincs külön macOS-billentyűparancs feltüntetve: a <code>Ctrl+R</code> például <code>Cmd+R</code>.</p>
-<p>Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billentyűiről kapták a nevüket. Más billentyűzetkiosztás esetén nyomja meg az ugyanazon helyen lévő billentyűt, függetlenül annak feliratától: magyar billentyűzeten az <code>é</code> feliratú billentyű <code>;</code> szerepét tölti be, az <code>á</code> feliratú pedig <code>'</code> szerepét, így a <code>Ctrl+'</code> a Ctrl billentyűt és az <code>á</code> billentyűt jelenti. A menükben továbbra is az amerikai nevek láthatók. macOS-en a menükben a saját kiosztásának megfelelő billentyűk jelennek meg helyette.</p>
+<p>Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billentyűiről kapták a nevüket. Más billentyűzetkiosztás esetén nyomja meg az ugyanazon helyen lévő billentyűt, függetlenül annak feliratától: magyar billentyűzeten az <code>é</code> feliratú billentyű <code>;</code> szerepét tölti be, az <code>á</code> feliratú pedig <code>'</code> szerepét, így a <code>Ctrl+'</code> a Ctrl billentyűt és az <code>á</code> billentyűt jelenti. Windowson és macOS-en a menükben a saját kiosztásának megfelelő billentyűk jelennek meg, Windowson pedig a Billentyűparancsok testreszabása ablakban is.</p>
 <h3 id="fájl-menü">Fájl menü</h3>
 <ul>
 <li><code>Ctrl+O</code>: Dokumentum megnyitása.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Az aktuális tartalom megnyitása webes nézetben.</li>
 <li><code>Ctrl+U</code>: A dokumentum forrásának megtekintése új lapon.</li>
 </ul>
+<p>Ha egy egyszerű szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum betűi hibásan jelennek meg, válassza ki a dokumentum eredeti karakterkódolását a Nézet &gt; Újranyitás kódolással menüpontban. A Paperback ebben a kódolásban olvassa be újra a dokumentumot, és megjegyzi azt az adott dokumentumhoz. Az Automatikus felismerés visszaadja a kódolás megállapítását a Paperbacknek.</p>
 <h3 id="ugrás-menü">Ugrás menü</h3>
 <ul>
 <li><code>Ctrl+T</code>: A tartalomjegyzék megjelenítése.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Bejelentkezés:</strong> a Beállítások Scribe lapján a Bejelentkezés gomb megnyitja a böngészőt. Jelentkezzen be ott, majd térjen vissza a Paperbackhez. A lap ezután megjeleníti a fiókot és azt, hány oldala maradt, a Fiók kezelése gomb pedig megnyitja a fiókot a Scribe webhelyén. A Paperback a bejelentkezést Windowson a Hitelesítőadat-kezelőben, macOS-en a Kulcskarikában tárolja, a Kijelentkezés pedig törli.</li>
 <li><strong>A konvertálás alapértelmezései:</strong> a Scribe lapon a fiók alapértelmezéseit is beállíthatja az új konvertálásokhoz: a nyelvet és a dialektust, a beszédhangot, annak nemét és beszédsebességét, valamint a braille-táblát és a soronkénti cellák számát. Ezek az alapértelmezések közösek a Scribe webhelyével és alkalmazásaival. Az OK gomb megnyomásakor mentődnek.</li>
-<li><strong>Szolgáltatások &gt; Scribe &gt; Dokumentum konvertálása:</strong> konvertálja a megnyitott dokumentumot, vagy egy másikat, amelyet kiválaszt. Indítás előtt a Paperback bejelenti, hány oldalt használ fel, és hány marad. Ha nincs elég oldala, a Scribe az első oldalakat konvertálja, ingyenes előnézetként. A dokumentum az oldalak érkezésével együtt telik meg, így már a konvertálás vége előtt elkezdheti olvasni. A megnyitott dokumentum konvertálása a dokumentum saját lapján jelenik meg.</li>
-<li><strong>Szolgáltatások &gt; Scribe &gt; Saját dokumentumok:</strong> felsorolja a Scribe-fiók dokumentumait, így újra megnyithat egyet, vagy áthelyezheti a kukába. A kukába helyezett dokumentumot a Scribe 7 nap múlva véglegesen törli.</li>
+<li><strong>Szolgáltatások &gt; Scribe &gt; Dokumentum konvertálása:</strong> konvertálja a megnyitott dokumentumot, vagy egy másikat, amelyet kiválaszt. Indítás előtt a Paperback bejelenti, hány oldalt használ fel, és hány marad. Ha nincs elég oldala, a Scribe az első oldalakat konvertálja, ingyenes előnézetként. A dokumentum az oldalak érkezésével együtt telik meg, így már a konvertálás vége előtt elkezdheti olvasni. PDF esetén az állapotsor megjeleníti, mennyi van már konvertálva. A megnyitott dokumentum konvertálása a dokumentum saját lapján jelenik meg.</li>
+<li><strong>Szolgáltatások &gt; Scribe &gt; Saját dokumentumok:</strong> felsorolja a Scribe-fiók dokumentumait, így újra megnyithat egyet, fájlba mentheti, vagy áthelyezheti a kukába. A „Mentés másként” EPUB-könyvként, Word-dokumentumként, PDF-fájlként, weboldalként, braille-fájlként, DAISY hangoskönyvként, MP3 hangfájlként vagy MOBI-könyvként menti a dokumentumot, majd felajánlja a megnyitását. A fájl elkészítése eltarthat egy ideig. Ha megszakítja, a Scribe folytatja, és a „Mentés másként” ismételt választásakor onnan folytatódik. A kukába helyezett dokumentumot a Scribe 7 nap múlva véglegesen törli.</li>
 </ul>
-<p>A Paperback nem tárol másolatot a konvertálásokról: azok a Scribe-fiókban maradnak.</p>
+<p>A Paperback nem tárol másolatot a konvertálásokról: azok a Scribe-fiókban maradnak. Ha meg szeretné őrizni az olvasási pozíciót és a könyvjelzőket, mentse a konvertált dokumentumot fájlként, és azt olvassa.</p>
 <h2 id="ios-és-android">iOS és Android</h2>
 <p>Az iOS- és az Android-alkalmazás ugyanazt az olvasómotort használja, mint az asztali változat, így ugyanazokat a formátumokat nyitja meg, és ugyanúgy jegyzi meg, hol tart. Úgy készültek, hogy iOS-en a VoiceOverrel, Androidon a TalkBackkel lehessen használni őket.</p>
 <h3 id="dokumentumok-megnyitása">Dokumentumok megnyitása</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Ugrás:</strong> ugrás egy sorra, egy oldalra vagy a dokumentum adott százalékára. Hogy melyikre, azt a Mód választóval adhatja meg.</li>
 <li><strong>Legutóbbi dokumentumok</strong> (iOS-en a Könyv megnyitása gomb hosszú megnyomásával; ha nincs megnyitott dokumentum, az utolsó néhány a főképernyőn is látható)<strong>:</strong> az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.</li>
 <li><strong>Összes bezárása</strong> (iOS-en bármelyik lap hosszú megnyomásával vagy képernyőolvasó-műveletével, ha egynél több dokumentum van megnyitva)<strong>:</strong> az összes megnyitott dokumentum bezárása.</li>
+<li><strong>Újranyitás kódolással</strong> (Androidon, egyszerű szöveges, HTML-, Markdown- és reStructuredText-dokumentumoknál)<strong>:</strong> a dokumentumot újra beolvassa a kiválasztott karakterkódolással, ha a betűk hibásan jelennek meg, és megjegyzi a beállítást az adott dokumentumhoz.</li>
 <li><strong>Dokumentuminformáció:</strong> a cím, a szerző, a fájlnév, az, hogy hol tart a dokumentumban, valamint a szavak, a sorok és a karakterek száma. Hangoskönyvnél azt is mutatja, hány fájlból áll, és ha a Paperback meg tudja állapítani, a fájlok teljes és átlagos lejátszási idejét.</li>
 <li><strong>Exportálás:</strong> a dokumentum mentése egyszerű szövegként, HTML-ként vagy Markdownként.</li>
 <li><strong>Elalvási időzítő:</strong> 5, 10, 15, 30, 45 vagy 60 perc, illetve egy saját maga által megadott idő elteltével leállítja a felolvasást. Ha futás közben újra megnyitja, láthatja, mennyi idő van hátra, és le is állíthatja.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A Szkennelés mentése másként JPEG-képekként és PDF-ként is menti a szkennelést. Ezek csak a képeket őrzik meg, a felismert szöveget nem.</li>
 <li>Windowson a Dokumentum szkennelése dokumentumkamerákkal, például a Freedom Scientific PEARL készülékével is működik. A Következő oldal szkennelése minden megnyomásakor egy kép készül, amelyet a Paperback a szövegfelismeréshez világosabbá tesz.</li>
 </ul>
+<h5 id="felolvasás">Felolvasás</h5>
+<ul>
+<li>Windowson a 32 bites beszédhangok is felolvasnak. A SAPI 4 szintetizátorok, például a Microsoft Sam, a Mary és a Mike, a TruVoice és az IBM ViaVoice a telepítésük után saját motort kapnak a Beállítások Hang lapján, a 32 bites SAPI 5 beszédhangok pedig a többivel együtt szerepelnek a SAPI 5 alatt. Minden SAPI 5 beszédhang neve megmondja, hogy 32 bites vagy 64 bites, és egy jelölőnégyzettel elrejthetők azok a 32 bites beszédhangok, amelyeknek van 64 bites változatuk is. Ha egy régi szintetizátor összeomlik, a könyv nyitva marad, és a felolvasás folytatódik.</li>
+</ul>
 <h5 id="új-formátumok">Új formátumok</h5>
 <ul>
 <li>Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből (<code>.bes</code>, <code>.bet</code>), kanára visszafordítva, az átíró által megjelölt címsorokkal.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Windowson és macOS-en a képek a szövegben jelennek meg, az alatt a bekezdés alatt, amelyhez tartoznak.</li>
 <li>macOS-en a VoiceOver bemondja, ha a dokumentumban hivatkozáshoz ér, a hivatkozásokat a saját rotorjában is felsorolja, és egy hivatkozásra kattintva a Paperback követi azt, ugyanúgy, mint az <code>Enter</code> lenyomásakor.</li>
 <li>Az Amazonon vásárolt Kindle-könyveknél, valamint az Adobe, az Apple vagy a Readium LCP védelmével zárolt EPUB-könyveknél a Paperback közli, hogy DRM védi őket, és nem úgy jelez hibát, mintha sérültek lennének.</li>
+<li>Oldalelrendezés, amely minden sort külön tart a PDF saját sorrendjében, hasábokat keresés nélkül, így az a táblázat, amelynek cellái több sorba törnek, minden cellát egyben tart. A Beállítások Dokumentumok lapján és a Nézet &gt; Oldalelrendezés menüben található, és a sorokat külön tartó régi beállítás most erre az elrendezésre vonatkozik át. A <code>pb --layout drawn-lines</code> ugyanezt teszi.</li>
+<li>Az Újranyitás kódolással a Nézet menüben, Androidon pedig a További lehetőségekben egyetlen szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum karakterkódolását állítja be, ha a betűi hibásan jelennek meg. A <code>pb --encoding</code> ugyanezt teszi, a <code>pb --list-encodings</code> pedig felsorolja a kódolásokat.</li>
 </ul>
 <h4 id="módosítások">Módosítások</h4>
 <ul>
+<li>A régebbi kódolású szövegfájlokat, például a Windows-1250 vagy Windows-1251 kódolásúakat a program gyakrabban ismeri fel, ha azon a nyelven vannak, amelyre a Paperback vagy a rendszer be van állítva.</li>
 <li>Az olvasónézet új alapértelmezett megjelenést kapott: sortörés, nagyobb betűméret, félkövér címsorok, margók és térköz a bekezdések között.</li>
 <li>Ha nemet mond egy frissítésre, a Paperback 12 órát vár, mielőtt újra rákérdez, és nem minden indításkor kérdez. A Beállítások Általános lapján 1 óra, 1 nap vagy a következő indítás is választható. A Frissítések keresése továbbra is mindig keres.</li>
 <li>iOS: a További lehetőségek menü csoportokra oszlik, a Legutóbbi dokumentumok a Könyv megnyitása gombhoz, az Összes bezárása a lapokhoz került, a Szavak száma pedig kikerült a menüből. A szavak számát a Dokumentuminformáció továbbra is mutatja.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: a zárolási képernyő mutatja, hol tart a hangoskönyvben, és milyen hosszú a felvétel.</li>
 <li>iOS: az indításkor újra megnyitott könyvek a Legutóbbi dokumentumokban is megnyitottként szerepelnek, minden könyv csak egyszer van a listában, a Paperback saját mappájában lévő könyvet pedig az alkalmazás újratelepítés után is megtalálja.</li>
 <li>Linux: működik a sorköz és a bekezdésköz.</li>
+<li>A hasábok szerint olvasott PDF-oldalak: a felső index, például a 2 az O(n²) kifejezésben, a sorában marad, és nem külön sorban hangzik el, a szöveg utolsó sora mellett álló oldalszámot pedig a program kiveszi, és nem olvassa fel mondat közben.</li>
 </ul>
 <h3 id="12-es-verzió">1.2-es verzió</h3>
 <h4 id="újdonságok-1">Újdonságok</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>A Fájl &gt; Dokumentum szkennelése paranccsal papírt szkennelhet síkágyas vagy lapadagolós szkennerről, egy- vagy kétoldalasan, a rendszer saját szkennelési támogatásával, hálózati szkennerekkel is. A Paperback minden lépést hangosan bejelent, minden oldalt már az érkezésekor szövegfelismeréssel elolvas, a fejjel lefelé álló vagy 90 fokkal elfordult oldalakat a helyes állásba forgatja, és a szkennelést olyan dokumentumként nyitja meg, amelyet olvashat, kereshet benne és exportálhat.</li>
 <li>Az Újraszkennelés lecseréli a rosszul sikerült oldalt, a kétoldalas szkennelésből kihagyhatók a lapok üres oldalai, a Szkennelés mentése másként pedig a szöveggel együtt oda menti a szkennelést, ahová szeretné. Az összeomlás miatt megszakadt szkennelés az utolsó teljes oldaláig helyreáll.</li>
 </ul>
-<h5 id="felolvasás">Felolvasás</h5>
+<h5 id="felolvasás-1">Felolvasás</h5>
 <ul>
 <li>Bármely dokumentum felolvasása, Windowson a OneCore és a SAPI 5 beszédhangjaival, macOS-en a rendszer saját beszédhangjaival. A <code>Ctrl+Space</code> elindítja és leállítja a felolvasást, a léptetőbillentyűk bekezdéseket ugranak át, a sebesség és a hangerő billentyűi pedig ugyanúgy működnek, mint a hangoskönyveknél.</li>
 <li>A beszédhang, a beszédsebesség, a hangmagasság és a bekezdések közötti szünet a Beállítások Hang lapján választható ki, egy mintagombbal kipróbálható, és egy könyvnek saját beszédhang is adható.</li>

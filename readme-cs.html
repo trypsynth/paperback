@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="klávesové-zkratky">Klávesové zkratky</h2>
 <p>Paperback je navržen především pro ovládání z klávesnice. Zde jsou aktuální zkratky.</p>
 <p>Níže uvedené zkratky platí pro Windows. Pokud se na macOS liší, je ekvivalent uveden v závorce — hlavně proto, že <code>Ctrl+G</code>, <code>Ctrl+W</code> a <code>Alt+Left</code>/<code>Right</code> jsou na této platformě již obsazeny jinými systémovými nebo aplikačními konvencemi.</p>
-<p>Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké klávesnice. Na jiném rozložení stiskněte klávesu na stejném místě, ať je popsána jakkoli: na maďarské klávesnici funguje klávesa s popiskem <code>é</code> jako <code>;</code> a klávesa s popiskem <code>á</code> jako <code>'</code>, takže <code>Ctrl+'</code> znamená Ctrl a klávesu <code>á</code>. Nabídky stále zobrazují americké názvy. Na macOS nabídky místo toho zobrazují klávesy podle vašeho vlastního rozložení.</p>
+<p>Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké klávesnice. Na jiném rozložení stiskněte klávesu na stejném místě, ať je popsána jakkoli: na maďarské klávesnici funguje klávesa s popiskem <code>é</code> jako <code>;</code> a klávesa s popiskem <code>á</code> jako <code>'</code>, takže <code>Ctrl+'</code> znamená Ctrl a klávesu <code>á</code>. Ve Windows a macOS nabídky místo toho zobrazují klávesy podle vašeho vlastního rozložení a ve Windows to platí i pro Nastavení klávesových zkratek.</p>
 <h3 id="nabídka-soubor">Nabídka Soubor</h3>
 <ul>
 <li><code>Ctrl+O</code>: Otevře dokument.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Otevře aktuální obsah ve Webovém zobrazení.</li>
 <li><code>Ctrl+U</code>: Zobrazí zdroj dokumentu na nové kartě.</li>
 </ul>
+<p>Pokud se písmena v dokumentu ve formátu prostého textu, HTML, Markdown nebo reStructuredText zobrazují nesprávně, vyberte v nabídce Zobrazit &gt; Znovu otevřít s kódováním znakovou sadu, ve které byl dokument napsán. Paperback dokument v tomto kódování načte znovu a zapamatuje si ho pro daný dokument. Volba Zjistit automaticky vrátí určení kódování zpět na Paperback.</p>
 <h3 id="menu-přejít">Menu Přejít</h3>
 <ul>
 <li><code>Ctrl+T</code>: Zobrazí obsah (osnovu) dokumentu.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Přihlašování:</strong> na kartě Scribe v části Nastavení tlačítko Přihlásit se otevře váš prohlížeč. Přihlaste se tam a pak se vraťte do Paperbacku. Karta poté zobrazí váš účet a počet zbývajících stránek a Spravovat účet otevře váš účet na webu Scribe. Paperback ukládá přihlášení do Správce přihlašovacích údajů ve Windows a do Klíčenky v macOS a Odhlásit se jej zapomene.</li>
 <li><strong>Výchozí nastavení převodu:</strong> karta Scribe také určuje výchozí nastavení vašeho účtu pro nové převody: jazyk a dialekt, hlas, jeho pohlaví a rychlost řeči a také tabulku braillského písma a počet buněk na řádek. Web Scribe a aplikace sdílejí tato výchozí nastavení. Uloží se, když zvolíte OK.</li>
-<li><strong>Služby &gt; Scribe &gt; Převést dokument</strong> převede otevřený dokument nebo jiný, který vyberete. Před zahájením Paperback oznámí, kolik stránek se spotřebuje a kolik vám jich zbývá. Pokud jich nemáte dost, Scribe převede bezplatný náhled prvních stránek. Převedený dokument se postupně doplňuje, jak Scribe odesílá stránky, takže můžete začít číst ještě před dokončením. Převod otevřeného dokumentu se zobrazí na kartě tohoto dokumentu.</li>
-<li><strong>Služby &gt; Scribe &gt; Moje dokumenty</strong> zobrazí dokumenty ve vašem účtu Scribe, abyste některý mohli znovu otevřít nebo přesunout do koše. Scribe dokument v koši trvale smaže po 7 dnech.</li>
+<li><strong>Služby &gt; Scribe &gt; Převést dokument</strong> převede otevřený dokument nebo jiný, který vyberete. Před zahájením Paperback oznámí, kolik stránek se spotřebuje a kolik vám jich zbývá. Pokud jich nemáte dost, Scribe převede bezplatný náhled prvních stránek. Převedený dokument se postupně doplňuje, jak Scribe odesílá stránky, takže můžete začít číst ještě před dokončením. U PDF stavový řádek ukazuje, kolik už je převedeno. Převod otevřeného dokumentu se zobrazí na kartě tohoto dokumentu.</li>
+<li><strong>Služby &gt; Scribe &gt; Moje dokumenty</strong> zobrazí dokumenty ve vašem účtu Scribe, abyste některý mohli znovu otevřít, uložit do souboru nebo přesunout do koše. Uložit jako uloží knihu EPUB, dokument Word, PDF, webovou stránku, soubor v braillově písmu, mluvenou knihu DAISY, zvuk MP3 nebo knihu MOBI a poté nabídne její otevření. Vytvoření souboru může chvíli trvat. Pokud akci zrušíte, Scribe pokračuje a když znovu zvolíte Uložit jako, naváže se tam, kde skončil. Scribe dokument v koši trvale smaže po 7 dnech.</li>
 </ul>
-<p>Paperback si kopii převodu neuchovává: zůstává ve vašem účtu Scribe.</p>
+<p>Paperback si kopii převodu neuchovává: zůstává ve vašem účtu Scribe. Chcete-li zachovat své místo a záložky, uložte ji jako soubor a čtěte ten.</p>
 <h2 id="ios-a-android">iOS a Android</h2>
 <p>Aplikace pro iOS a Android používají stejný čtecí modul jako desktopová verze, takže otevírají stejné formáty a stejným způsobem si pamatují, kde jste skončili. Jsou vytvořeny pro použití s VoiceOver v iOS a TalkBack v Androidu.</p>
 <h3 id="otevírání-dokumentů">Otevírání dokumentů</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Přejít na:</strong> přeskočte na řádek, stránku nebo procentuální pozici v dokumentu. Co z toho použijete, vyberete pomocí výběru Režim.</li>
 <li><strong>Nedávné dokumenty</strong> (na iOS dlouhým stisknutím tlačítka Otevřít knihu; když není otevřený žádný dokument, je posledních několik také na hlavní obrazovce)<strong>:</strong> všechny dokumenty, které jste otevřeli, každý označený jako aktuálně otevřený, zavřený nebo s chybějícím souborem. Každý má dvě akce odečítače obrazovky: Odstranit jej odebere ze seznamu a Dohledat umožňuje najít dokument, jehož soubor byl přesunut. Vymazat nedávné dokumenty vyprázdní seznam, aniž by se smazaly jakékoli dokumenty.</li>
 <li><strong>Zavřít všechny</strong> (na iOS dlouhým stisknutím nebo akcí odečítače obrazovky na libovolné kartě, pokud je otevřeno více dokumentů)<strong>:</strong> zavře všechny otevřené dokumenty.</li>
+<li><strong>Znovu otevřít s kódováním</strong> (Android, u dokumentů v prostém textu, HTML, Markdown a reStructuredText)<strong>:</strong> načte dokument znovu v kódování znaků, které vyberete, pro dokument, jehož písmena se zobrazují špatně, a zapamatuje si je pro daný dokument.</li>
 <li><strong>Informace o dokumentu:</strong> název, autor, název souboru, kolik z dokumentu jste již prošli a počet slov, řádků a znaků. U audioknihy zobrazuje také počet souborů a, pokud to Paperback dokáže zjistit, jejich celkovou a průměrnou délku.</li>
 <li><strong>Exportovat:</strong> uloží dokument jako prostý text, HTML nebo Markdown.</li>
 <li><strong>Časovač spánku:</strong> zastaví čtení po 5, 10, 15, 30, 45 nebo 60 minutách, nebo v čase, který si sami zvolíte. Když běží, otevřete jej znovu a zjistíte, kolik času zbývá, nebo jej můžete zrušit.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Možnost Uložit sken jako také uloží sken jako obrázky JPEG nebo jako PDF. Zachovají se pouze obrázky, nikoli rozpoznaný text.</li>
 <li>Ve Windows funguje Skenovat dokument s dokumentovými kamerami, například s přístrojem PEARL od společnosti Freedom Scientific. Každé stisknutí Skenovat následující stranu pořídí jeden snímek, který se pro OCR zesvětlí.</li>
 </ul>
+<h5 id="číst-nahlas">Číst nahlas</h5>
+<ul>
+<li>Ve Windows se nahlas čtou i 32bitové hlasy. Syntezátory SAPI 4, například Microsoft Sam, Mary a Mike, TruVoice a IBM ViaVoice, mají po instalaci vlastní engine na kartě Zvuk v Nastavení a 32bitové hlasy SAPI 5 jsou uvedeny spolu s ostatními v části SAPI 5. Název každého hlasu SAPI 5 uvádí, zda jde o 32bitový, nebo 64bitový hlas, a zaškrtávací políčko skryje 32bitové hlasy, které mají i 64bitovou verzi. Pokud starý syntezátor spadne, kniha zůstane otevřená a čtení pokračuje.</li>
+</ul>
 <h5 id="nové-formáty">Nové formáty</h5>
 <ul>
 <li>Soubory japonského braillu z BES a z editorů, které jej zapisují (<code>.bes</code>, <code>.bet</code>), zpětně převedené do kany, včetně nadpisů, které přepisovatel označil.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Ve Windows a macOS se obrázky vykreslují přímo v textu, pod odstavcem, ke kterému patří.</li>
 <li>V macOS VoiceOver u odkazů v dokumentu říká „odkaz“ a vypisuje je v rotoru Odkazy a kliknutím na odkaz se přejde na jeho cíl, stejně jako klávesou <code>Enter</code>.</li>
 <li>Knihy pro Kindle zakoupené na Amazonu a knihy EPUB zamčené systémem Adobe, Apple nebo Readium LCP nyní hlásí, že jsou chráněné pomocí DRM, místo aby selhaly, jako by byly poškozené.</li>
+<li>Rozvržení stránky, které ponechává každý řádek zvlášť v původním pořadí PDF, bez hledání sloupců, takže tabulka, jejíž buňky se zalamují na více řádků, zachová každou buňku pohromadě. Najdete je na kartě Dokumenty v Nastavení a v Zobrazit &gt; Rozvržení stránky a staré nastavení, které ponechávalo řádky zvlášť, se na ně nyní převádí. Totéž dělá <code>pb --layout drawn-lines</code>.</li>
+<li>Znovu otevřít s kódováním v nabídce Zobrazit a v Další možnosti v Androidu nastaví kódování znaků jednoho textového dokumentu, dokumentu HTML, Markdown nebo reStructuredText, jehož písmena vycházejí špatně. Totéž dělá <code>pb --encoding</code> a <code>pb --list-encodings</code> vypíše dostupná kódování.</li>
 </ul>
 <h4 id="změněno">Změněno</h4>
 <ul>
+<li>Textové soubory ve starším kódování, například Windows-1250 nebo Windows-1251, se rozpoznávají častěji, pokud jsou v jazyce, na který je nastaven Paperback nebo váš systém.</li>
 <li>Zobrazení čtení má nový výchozí vzhled: zalamování řádků, větší font, tučné nadpisy, okraje a mezery mezi odstavci.</li>
 <li>Poté, co u aktualizace odpovíte Ne, se Paperback znovu zeptá až za 12 hodin, místo aby se ptal při každém spuštění. V záložce Obecné v Nastavení můžete zvolit 1 hodina, 1 den nebo příští spuštění. Vyhledat aktualizace stále kontroluje vždy.</li>
 <li>iOS: Další možnosti jsou seskupeny, Nedávné dokumenty jsou v Otevřít knihu, Zavřít všechny je v záložkách a Počet slov z nabídky zmizel. Informace o dokumentu stále zobrazují počet slov.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: na zamykací obrazovce se zobrazuje, jak daleko v audioknize jste a jak dlouhá je.</li>
 <li>iOS: knihy znovu otevřené při spuštění se v seznamu Nedávné dokumenty zobrazují jako otevřené, každá kniha je uvedena jen jednou a kniha ve vlastní složce Paperbacku se po přeinstalaci znovu najde.</li>
 <li>Linux: řádkování a mezery mezi odstavci fungují.</li>
+<li>Stránky PDF čtené podle sloupců: horní index, například 2 v O(n²), zůstane na svém řádku, místo aby se četl na samostatném řádku, a číslo stránky umístěné vedle posledního řádku textu se odstraní, místo aby se četlo uprostřed věty.</li>
 </ul>
 <h3 id="verze-12">Verze 1.2</h3>
 <h4 id="přidáno-1">Přidáno</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Soubor &gt; Skenovat dokument skenuje papír z plochého skeneru nebo skeneru s podavačem dokumentů, jednostranně i oboustranně, prostřednictvím vlastní podpory skenování v systému, včetně síťových skenerů. Paperback každý krok oznamuje nahlas, každou stránku hned po načtení přečte pomocí OCR, otočí stránky, které byly vloženy obráceně nebo na šířku, a sken otevře jako dokument, který můžete číst, prohledávat a exportovat.</li>
 <li>Skenovat znovu nahradí stránku, která se nepovedla, prázdné strany lze u oboustranných skenů vynechat a Uložit sken jako uloží sken i s textem na místo, které si zvolíte. Sken přerušený pádem aplikace se obnoví až po poslední úplnou stránku.</li>
 </ul>
-<h5 id="číst-nahlas">Číst nahlas</h5>
+<h5 id="číst-nahlas-1">Číst nahlas</h5>
 <ul>
 <li>Přečtěte libovolný dokument nahlas pomocí hlasů OneCore nebo SAPI 5 ve Windows a vlastních systémových hlasů v macOS. <code>Ctrl+Space</code> spouští a zastavuje čtení, klávesy pro posun přeskakují odstavce a klávesy pro rychlost a hlasitost fungují stejně jako u audioknih.</li>
 <li>Hlas, rychlost, výšku hlasu a pauzu mezi odstavci vyberete na kartě Zvuk v okně Nastavení, vyzkoušet je můžete tlačítkem s ukázkou a jednotlivé knize můžete přiřadit její vlastní hlas.</li>

@@ -252,7 +252,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h2 id="các-phím-tắt">Các phím tắt</h2>
 <p>Paperback được thiết kế để sử dụng ưu tiên bàn phím. Dưới đây là các phím tắt hiện tại.</p>
 <p>Các phím tắt dưới đây dành cho Windows. Nơi macOS khác, phím tương đương được ghi chú trong dấu ngoặc — chủ yếu vì Ctrl+G, Ctrl+W, và Alt+Left/Right đã được tính trên các quy ước hệ thống hoặc ứng dụng khác trên nền tảng đó.</p>
-<p>Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn <code>é</code> hoạt động như <code>;</code> và phím được ghi nhãn <code>á</code> như <code>'</code>, vì vậy <code>Ctrl+'</code> có nghĩa là Ctrl và phím <code>á</code>. Các menu vẫn hiển thị tên US. Trên macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế.</p>
+<p>Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn <code>é</code> hoạt động như <code>;</code> và phím được ghi nhãn <code>á</code> như <code>'</code>, vì vậy <code>Ctrl+'</code> có nghĩa là Ctrl và phím <code>á</code>. Trên Windows và macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế, và trên Windows, Tùy chỉnh phím tắt cũng vậy.</p>
 <h3 id="menu-tệp">Menu Tệp</h3>
 <ul>
 <li><code>Ctrl+O</code>: Mở một tài liệu.</li>
@@ -289,6 +289,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><code>Ctrl+Shift+V</code>: Mở nội dung hiện tại trong Chế độ xem web.</li>
 <li><code>Ctrl+U</code>: Xem nguồn tài liệu trong một tab mới.</li>
 </ul>
+<p>Nếu các chữ cái trong tài liệu văn bản thuần túy, HTML, Markdown hoặc reStructuredText hiển thị sai, hãy chọn bảng mã ký tự mà tài liệu được viết bằng trong Xem &gt; Mở lại với bảng mã. Paperback sẽ đọc lại tài liệu theo bảng mã đó và ghi nhớ bảng mã cho tài liệu đó. Tự động phát hiện sẽ trở lại để Paperback tự xác định.</p>
 <h3 id="trình-đơn-điều-hướng">Trình đơn Điều hướng</h3>
 <ul>
 <li><code>Ctrl+T</code>: Hiển thị mục lục.</li>
@@ -389,10 +390,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <ul>
 <li><strong>Đang đăng nhập:</strong> trên tab Scribe của Cài đặt, Đăng nhập mở trình duyệt của bạn. Đăng nhập ở đó, sau đó quay lại Paperback. Tab sau đó hiển thị tài khoản của bạn và bạn còn lại bao nhiêu trang, và Quản lý tài khoản mở tài khoản của bạn trên trang web Scribe. Paperback giữ lại thông tin đăng nhập trong Credential Manager trên Windows và trong Keychain trên macOS, và Đăng xuất sẽ xóa nó.</li>
 <li><strong>Giá trị mặc định chuyển đổi:</strong> tab Scribe cũng đặt giá trị mặc định của tài khoản bạn cho các chuyển đổi mới: ngôn ngữ và phương ngữ, giọng nói, giới tính và tốc độ nói của nó, và bảng braille và số ô trên mỗi dòng. Trang web và ứng dụng Scribe chia sẻ các giá trị mặc định này. Chúng được lưu khi bạn chọn Được rồi.</li>
-<li><strong>Dịch vụ &gt; Scribe &gt; Chuyển đổi tài liệu</strong> chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Việc chuyển đổi được điền khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Một chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.</li>
-<li><strong>Dịch vụ &gt; Scribe &gt; Tài liệu của tôi</strong> liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu hoặc di chuyển nó vào thùng rác. Scribe xóa một tài liệu trong thùng rác vĩnh viễn sau 7 ngày.</li>
+<li><strong>Dịch vụ &gt; Scribe &gt; Chuyển đổi tài liệu</strong> chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Bản chuyển đổi được điền dần khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Với tệp PDF, thanh trạng thái hiển thị mức đã chuyển đổi được bao nhiêu. Bản chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.</li>
+<li><strong>Dịch vụ &gt; Scribe &gt; Tài liệu của tôi</strong> liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu, lưu nó thành tệp, hoặc di chuyển nó vào thùng rác. “Lưu thành” lưu dưới dạng sách EPUB, tài liệu Word, tệp PDF, trang web, tệp Braille, sách nói DAISY, âm thanh MP3 hoặc sách MOBI, rồi đề nghị mở tệp đó. Việc tạo tệp có thể mất một lúc. Nếu bạn hủy, Scribe vẫn tiếp tục, và khi chọn “Lưu thành” lần nữa, quá trình sẽ được tiếp tục từ chỗ đó. Scribe xóa vĩnh viễn một tài liệu trong thùng rác sau 7 ngày.</li>
 </ul>
-<p>Paperback không giữ bản sao của chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn.</p>
+<p>Paperback không giữ bản sao của bản chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn. Để giữ vị trí đọc và dấu trang trong đó, hãy lưu nó thành tệp và đọc tệp đó.</p>
 <h2 id="ios-và-android">iOS và Android</h2>
 <p>Các ứng dụng iOS và Android sử dụng cùng một công cụ đọc như phiên bản desktop, vì vậy chúng có thể mở các định dạng tương tự và ghi nhớ vị trí của bạn theo cách tương tự. Chúng được xây dựng để sử dụng với VoiceOver trên iOS và TalkBack trên Android.</p>
 <h3 id="mở-tài-liệu">Mở tài liệu</h3>
@@ -437,6 +438,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><strong>Chuyển đến:</strong> nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.</li>
 <li><strong>Tài liệu gần đây</strong> (trên iOS, khi nhấn giữ nút Open Book; khi chưa mở tài liệu nào, một vài tài liệu gần nhất cũng có trên màn hình chính)<strong>:</strong> mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Xóa loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.</li>
 <li><strong>Đóng tất cả</strong> (trên iOS, nhấn giữ hoặc dùng hành động trình đọc màn hình trên bất kỳ tab nào, khi có nhiều hơn một tài liệu đang mở)<strong>:</strong> đóng mọi tài liệu đang mở.</li>
+<li><strong>Reopen with Encoding</strong> (Android, trong tài liệu văn bản thuần túy, HTML, Markdown và reStructuredText)<strong>:</strong> đọc lại tài liệu bằng bảng mã ký tự bạn chọn, dành cho tài liệu có chữ bị hiển thị sai, và ghi nhớ lựa chọn đó cho tài liệu ấy.</li>
 <li><strong>Thông tin tài liệu:</strong> tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.</li>
 <li><strong>Xuất:</strong> lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.</li>
 <li><strong>Hẹn giờ ngủ:</strong> dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.</li>
@@ -520,6 +522,10 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Lưu bản quét thành cũng lưu một bản quét dưới dạng hình ảnh JPEG hoặc tệp PDF. Các định dạng này chỉ giữ lại hình ảnh, không giữ văn bản đã nhận dạng.</li>
 <li>Trên Windows, Quét tài liệu hoạt động với camera tài liệu, chẳng hạn như PEARL của Freedom Scientific. Mỗi lần nhấn Quét trang tiếp theo chụp một ảnh, và ảnh được làm sáng lên cho OCR.</li>
 </ul>
+<h5 id="đọc-to">Đọc to</h5>
+<ul>
+<li>Trên Windows, các giọng 32-bit cũng đọc to được. Các bộ tổng hợp giọng nói SAPI 4, chẳng hạn như Microsoft Sam, Mary và Mike, TruVoice, và IBM ViaVoice, có một công cụ đọc riêng trong tab Âm Thanh của Cài đặt sau khi được cài đặt, và các giọng SAPI 5 32-bit được liệt kê cùng với các giọng khác trong SAPI 5. Tên của mỗi giọng SAPI 5 cho biết đó là giọng 32-bit hay 64-bit, và một hộp kiểm ẩn các giọng 32-bit vốn cũng có phiên bản 64-bit. Nếu một bộ tổng hợp giọng nói cũ gặp sự cố, sách của bạn vẫn mở và việc đọc vẫn tiếp tục.</li>
+</ul>
 <h5 id="các-định-dạng-mới">Các định dạng mới</h5>
 <ul>
 <li>Các tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này (<code>.bes</code>, <code>.bet</code>), được dịch ngược sang kana, cùng với các tiêu đề mà người chuyển soạn đã đánh dấu.</li>
@@ -529,9 +535,12 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Trên Windows và macOS, hình ảnh được vẽ trong văn bản, bên dưới đoạn văn mà chúng thuộc về.</li>
 <li>Trên macOS, VoiceOver nói “link” trên các liên kết trong tài liệu và liệt kê chúng trong rotor Liên kết của nó, và nhấp vào một liên kết sẽ đi theo liên kết đó, giống như <code>Enter</code>.</li>
 <li>Sách Kindle mua từ Amazon, và sách EPUB bị khóa bởi Adobe, Apple hoặc Readium LCP, cho biết chúng được bảo vệ bằng DRM thay vì báo lỗi như thể chúng bị hỏng.</li>
+<li>Một bố cục trang giữ mọi dòng riêng biệt theo đúng thứ tự của PDF, không tìm các cột, để một bảng có các ô ngắt qua nhiều dòng vẫn giữ mỗi ô liền nhau. Bố cục này nằm trong tab Tài liệu của Cài đặt và trong Xem &gt; Bố cục trang, và cài đặt cũ giữ các dòng riêng biệt nay được chuyển sang nó. <code>pb --layout drawn-lines</code> làm điều tương tự.</li>
+<li>Mở lại với bảng mã, trong menu Xem, và trong Tùy chọn khác trên Android, đặt bảng mã ký tự cho một tài liệu văn bản, HTML, Markdown hoặc reStructuredText có chữ hiển thị sai. <code>pb --encoding</code> làm điều tương tự, và <code>pb --list-encodings</code> liệt kê các bảng mã.</li>
 </ul>
 <h4 id="đã-thay-đổi">Đã thay đổi</h4>
 <ul>
+<li>Các tệp văn bản trong bảng mã cũ hơn, chẳng hạn như Windows-1250 hoặc Windows-1251, được nhận dạng thường xuyên hơn khi chúng ở ngôn ngữ mà Paperback hoặc hệ thống của bạn được đặt.</li>
 <li>Chế độ xem đọc có giao diện mặc định mới: tự động ngắt dòng, phông chữ lớn hơn, tiêu đề in đậm, lề, và khoảng cách giữa các đoạn văn.</li>
 <li>Sau khi bạn chọn Không cho một bản cập nhật, Paperback chờ 12 giờ trước khi hỏi lại, thay vì hỏi ở mỗi lần khởi động. Chọn 1 giờ, 1 ngày, hoặc lần khởi động tiếp theo trong tab Chung của Cài đặt. Kiểm tra cập nhật vẫn luôn kiểm tra.</li>
 <li>iOS: Tùy chọn khác được nhóm lại, Tài liệu gần đây nằm trong Mở sách, Đóng tất cả nằm trong các tab, và Số từ không còn trong menu. Thông tin tài liệu vẫn hiển thị số từ.</li>
@@ -546,6 +555,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>iOS: màn hình khóa hiển thị bạn đã nghe đến đâu trong sách nói và sách chạy bao lâu.</li>
 <li>iOS: các sách được mở lại khi khởi chạy hiển thị là đang mở trong Tài liệu gần đây, mỗi cuốn sách chỉ được liệt kê một lần, và một cuốn sách trong thư mục riêng của Paperback được tìm thấy lại sau khi cài đặt lại.</li>
 <li>Linux: khoảng cách dòng và khoảng cách đoạn văn hoạt động.</li>
+<li>Các trang PDF đọc theo cột: một chỉ số trên, chẳng hạn như số 2 trong O(n²), vẫn nằm trong dòng của nó thay vì được đọc trên một dòng riêng, và số trang đặt cạnh dòng văn bản cuối cùng được loại bỏ thay vì bị đọc giữa câu.</li>
 </ul>
 <h3 id="phiên-bản-12">Phiên bản 1.2</h3>
 <h4 id="được-thêm-1">Được thêm</h4>
@@ -554,7 +564,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Tệp &gt; Quét tài liệu quét giấy từ máy quét phẳng hoặc máy quét có khay nạp tài liệu, một mặt hoặc cả hai mặt, thông qua hỗ trợ quét riêng của hệ thống, bao gồm cả máy quét mạng. Paperback thông báo to từng bước, đọc mỗi trang bằng OCR ngay khi trang đến, xoay các trang bị đưa vào ngược hoặc nghiêng, và mở bản quét dưới dạng một tài liệu mà bạn có thể đọc, tìm kiếm và xuất.</li>
 <li>Rescan thay thế một trang bị lỗi, các mặt trống có thể được loại bỏ khỏi các bản quét hai mặt, và Save Scan As giữ lại bản quét, với văn bản của nó, nơi bạn chọn. Một bản quét bị gián đoạn do sự cố được khôi phục lên đến trang hoàn chỉnh cuối cùng của nó.</li>
 </ul>
-<h5 id="đọc-to">Đọc to</h5>
+<h5 id="đọc-to-1">Đọc to</h5>
 <ul>
 <li>Đọc bất kỳ tài liệu nào to lên, với các giọng OneCore hoặc SAPI 5 trên Windows và các giọng của hệ thống trên macOS. <code>Ctrl+Space</code> bắt đầu và dừng đọc, các phím seek bỏ qua các đoạn, và các phím tốc độ và âm lượng hoạt động giống như đối với sách nói.</li>
 <li>Chọn giọng, tốc độ, cao độ và tạm dừng giữa các đoạn trong tab Âm Thanh của Cài đặt, thử chúng bằng nút mẫu và gán một giọng riêng cho một cuốn sách.</li>
