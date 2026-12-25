@@ -1,0 +1,19 @@
+[package]
+name = "paperback-tts32"
+description = "32-bit speech helper for SAPI 4 and 32-bit SAPI 5 voices on Windows"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+anyhow = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = ["Win32_Foundation", "Win32_Globalization", "Win32_Media_Audio", "Win32_Media_Speech", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Console", "Win32_System_Diagnostics_Debug", "Win32_System_Ole", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+windows-core = { workspace = true }
+
+[lints]
+workspace = true

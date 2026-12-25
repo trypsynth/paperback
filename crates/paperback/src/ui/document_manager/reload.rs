@@ -6,6 +6,7 @@ use paperback_core::{
 	document::{DocPos, PageLayout, ParseSettings},
 	parser::braille,
 	session::DocumentSession,
+	util::encoding::TextEncoding,
 };
 use wxdragon::prelude::*;
 
@@ -144,6 +145,25 @@ impl DocumentManager {
 		self.read_again(index, Request::settings());
 	}
 
+	/// The open document's key in the config, when it is bare text whose encoding the reader can choose.
+	pub fn active_text_document(&self) -> Option<String> {
+		let tab = self.active_tab()?;
+		tab.session.takes_text_encoding().then(|| tab.file_path.to_string_lossy().into_owned())
+	}
+
+	/// `None` goes back to detecting the open document's encoding.
+	pub fn set_active_encoding(&mut self, encoding: Option<TextEncoding>) {
+		let (Some(index), Some(path)) = (self.active_tab_index(), self.active_text_document()) else {
+			return;
+		};
+		{
+			let mut cfg = self.config.lock().unwrap();
+			cfg.set_document_encoding(&path, encoding);
+			cfg.flush();
+		}
+		self.read_again(index, Request::settings());
+	}
+
 	/// Reads a link's document again from a new download. The old one stays if the new one can't be read.
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy, from_keyboard: bool) {
 		self.stop_ocr_at(index, true);
@@ -231,6 +251,7 @@ pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 			.unwrap_or_else(|| braille::chosen_table(&cfg.get_app_string("braille_table", braille::DEFAULT_TABLE))),
 		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
+		encoding: cfg.get_document_encoding(path),
 	}
 }
 

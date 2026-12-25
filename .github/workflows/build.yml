@@ -41,6 +41,7 @@ jobs:
       uses: dtolnay/rust-toolchain@stable
       with:
         toolchain: stable
+        targets: i686-pc-windows-msvc
         components: rustfmt, clippy
     # A changed profile compiles wxdragon-sys again without running its build script again, and the
     # libraries that built are the part rust-cache leaves out, so it needs a cache of its own.
@@ -147,6 +148,7 @@ jobs:
       uses: dtolnay/rust-toolchain@stable
       with:
         toolchain: stable
+        targets: i686-pc-windows-msvc
         components: rustfmt, clippy
     # Why the profile is in the key: see build-windows.
     - name: Hash the release profile

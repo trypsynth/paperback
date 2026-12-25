@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback - version 1.3
 
@@ -154,7 +154,7 @@ Paperback est conçu pour une utilisation en priorité au clavier. Voici les rac
 
 Les raccourcis ci-dessous sont pour Windows. Là où macOS diffère, l'équivalent est noté entre parenthèses — principalement parce que Ctrl+G, Ctrl+W, et Alt+Left/Right sont déjà utilisés par d'autres conventions système ou d'application sur cette plateforme.
 
-Les raccourcis de ponctuation sont nommés d'après les touches d'un clavier US. Sur une autre disposition, appuyez sur la touche au même endroit, quel que soit son libellé : sur un clavier hongrois, la touche libellée `é` fonctionne comme `;` et celle libellée `á` comme `'`, donc `Ctrl+'` signifie Ctrl et la touche `á`. Les menus affichent toujours les noms US. Sur macOS, les menus affichent plutôt les touches que votre propre disposition utilise.
+Les raccourcis de ponctuation sont nommés d'après les touches d'un clavier US. Sur une autre disposition, appuyez sur la touche au même endroit, quel que soit son libellé : sur un clavier hongrois, la touche libellée `é` fonctionne comme `;` et celle libellée `á` comme `'`, donc `Ctrl+'` signifie Ctrl et la touche `á`. Sur Windows et macOS, les menus affichent plutôt les touches que votre propre disposition utilise, et sur Windows, Personnaliser les raccourcis clavier fait de même.
 
 ### Menu Fichier
 
@@ -191,6 +191,8 @@ Les raccourcis de ponctuation sont nommés d'après les touches d'un clavier US.
 * `F11` (macOS: `Control+Cmd+F`, soit Control+Command+F): Activer/désactiver le mode plein écran.
 * `Ctrl+Shift+V`: Ouvrir le contenu actuel dans Vue web.
 * `Ctrl+U`: Afficher la source du document dans un nouvel onglet.
+
+Si les lettres d'un document en texte brut, HTML, Markdown ou reStructuredText s'affichent de travers, choisissez l'encodage de caractères dans lequel il a été écrit depuis Affichage > Rouvrir avec un encodage. Paperback relit le document dans cet encodage et s'en souvient pour ce document. Détecter automatiquement permet de revenir à la détection par Paperback.
 
 ### Menu Aller
 
@@ -295,10 +297,10 @@ Scribe for Documents est le service en ligne de Pneuma Solutions pour rendre les
 
 * **Connexion en cours :** sur l'onglet Scribe de Paramètres, Se connecter ouvre votre navigateur. Connectez-vous là, puis retournez à Paperback. L'onglet affiche alors votre compte et combien de pages vous avez restantes, et Gérer le compte ouvre votre compte sur le site Scribe. Paperback conserve la connexion dans Credential Manager sous Windows et dans le Keychain sur macOS, et Se déconnecter l'oublie.
 * **Paramètres de conversion :** l'onglet Scribe définit également les paramètres par défaut de votre compte pour les nouvelles conversions : la langue et le dialecte, la voix, son sexe et sa vitesse d'élocution, et la table braille et les cellules par ligne. Le site Scribe et les applications partagent ces paramètres. Ils sont enregistrés quand vous choisissez OK.
-* **Services > Scribe > Convertir un document** convertit le document ouvert, ou un autre que vous choisissez. Avant de commencer, Paperback indique combien de pages il utilisera et combien vous avez restantes. Si vous n'en avez pas assez, Scribe convertit un aperçu gratuit des premières pages. La conversion se remplit à mesure que Scribe envoie les pages, vous pouvez donc commencer à lire avant qu'elle soit terminée. Une conversion du document ouvert apparaît dans l'onglet de ce document.
-* **Services > Scribe > Mes documents** liste les documents de votre compte Scribe, pour en ouvrir un à nouveau ou le déplacer à la corbeille. Scribe supprime définitivement un document de la corbeille après 7 jours.
+* **Services > Scribe > Convertir le document** convertit le document ouvert, ou un autre que vous choisissez. Avant de commencer, Paperback indique combien de pages il utilisera et combien vous avez restantes. Si vous n'en avez pas assez, Scribe convertit un aperçu gratuit des premières pages. La conversion se remplit à mesure que Scribe envoie les pages, vous pouvez donc commencer à lire avant qu'elle soit terminée. Pour un PDF, la barre d'état indique la progression de la conversion. Une conversion du document ouvert apparaît dans l'onglet de ce document.
+* **Services > Scribe > Mes documents** liste les documents de votre compte Scribe, pour en ouvrir un à nouveau, l'enregistrer dans un fichier ou le déplacer à la corbeille. « Enregistrer sous » enregistre un livre EPUB, un document Word, un PDF, une page web, un fichier braille, un livre parlé DAISY, un audio MP3 ou un livre MOBI, puis propose de l'ouvrir. La création du fichier peut prendre un certain temps. Si vous annulez, Scribe continue, et choisir de nouveau « Enregistrer sous » reprend à partir de là. Scribe supprime définitivement un document de la corbeille après 7 jours.
 
-Paperback ne garde aucune copie d'une conversion : elle reste dans votre compte Scribe.
+Paperback ne garde aucune copie d'une conversion : elle reste dans votre compte Scribe. Pour conserver votre position et vos signets dans une conversion, enregistrez-la dans un fichier et lisez ce fichier.
 
 ## iOS et Android
 
@@ -355,6 +357,7 @@ Le menu Plus d'options contient tout le reste, regroupé sous Naviguer et Ce liv
 * **Aller à :** accédez à une ligne, une page, ou un pourcentage dans le document. Choisissez lequel avec le sélecteur Mode.
 * **Documents récents** (sur iOS, par l'appui long sur le bouton Ouvrir un livre ; quand aucun document n'est ouvert, les derniers figurent aussi sur l'écran principal) **:** chaque document que vous avez ouvert, marqué comme actuellement ouvert, fermé, ou fichier manquant. Chacun a deux actions de lecteur d'écran : Retirer l'enlève de la liste, et Localiser vous permet de trouver un document dont le fichier a été déplacé. Effacer les documents récents vide la liste sans supprimer aucun document.
 * **Fermer tout** (sur iOS, un appui long ou une action de lecteur d'écran sur n'importe quel onglet, lorsque plusieurs documents sont ouverts) **:** ferme tous les documents ouverts.
+* **Rouvrir avec un encodage** (Android, dans les documents en texte brut, HTML, Markdown et reStructuredText) **:** relit le document avec l'encodage de caractères que vous choisissez, pour un document dont les lettres s'affichent mal, et le mémorise pour ce document.
 * **Informations sur le document :** le titre, l'auteur, le nom du fichier, votre progression dans le document, et le nombre de mots, de lignes et de caractères. Pour un livre audio, il affiche aussi le nombre de fichiers qu'il contient et, quand Paperback peut le déterminer, la durée totale et moyenne de leur lecture.
 * **Exporter :** enregistre le document en texte brut, HTML, ou Markdown.
 * **Minuterie de veille :** arrête la lecture après 5, 10, 15, 30, 45, ou 60 minutes, ou un délai de votre choix. Ouvrez-la à nouveau pendant qu'elle s'exécute pour voir le temps restant, ou pour l'annuler.
@@ -439,6 +442,9 @@ Note : Je considère un sponsor public GitHub comme une raison automatique d'inc
 * Enregistrer la numérisation sous enregistre aussi une numérisation sous forme d'images JPEG ou de PDF. Ceux-ci conservent uniquement les images, pas le texte reconnu.
 * Sur Windows, Numériser un document fonctionne avec les caméras de documents, comme le PEARL de Freedom Scientific. Chaque appui sur Numériser la page suivante prend une image, et l'image est éclaircie pour l'OCR.
 
+##### Lecture à voix haute
+* Sur Windows, les voix 32 bits lisent aussi à voix haute. Les synthétiseurs SAPI 4, comme Microsoft Sam, Mary et Mike, TruVoice et IBM ViaVoice, ont leur propre moteur dans l'onglet Audio des Paramètres une fois l'un d'eux installé, et les voix SAPI 5 32 bits sont répertoriées avec les autres sous SAPI 5. Le nom de chaque voix SAPI 5 indique si elle est en 32 bits ou en 64 bits, et une case à cocher masque les voix 32 bits qui existent aussi en version 64 bits. Si un ancien synthétiseur plante, votre livre reste ouvert et la lecture continue.
+
 ##### Nouveaux formats
 * Fichiers braille japonais de BES et des éditeurs qui l'écrivent (`.bes`, `.bet`), rétro-traduits en kana, avec les titres marqués par le transcripteur.
 
@@ -446,8 +452,11 @@ Note : Je considère un sponsor public GitHub comme une raison automatique d'inc
 * Sur Windows et macOS, les images sont affichées dans le texte, sous le paragraphe auquel elles appartiennent.
 * Sur macOS, VoiceOver dit « lien » sur les liens d'un document et les répertorie dans son rotor Liens, et cliquer sur un lien le suit, tout comme `Enter` le fait.
 * Les livres Kindle achetés sur Amazon, et les livres EPUB verrouillés par Adobe, Apple ou Readium LCP, indiquent qu'ils sont protégés par DRM au lieu d'échouer comme s'ils étaient endommagés.
+* Une mise en page qui garde chaque ligne séparée dans l'ordre propre au PDF, sans chercher de colonnes, de sorte qu'un tableau dont les cellules s'étendent sur plusieurs lignes garde chaque cellule d'un seul bloc. Elle se trouve dans l'onglet Documents des Paramètres et dans Affichage > Mise en page, et l'ancien paramètre qui gardait les lignes séparées est maintenant reporté sur elle. `pb --layout drawn-lines` fait la même chose.
+* Rouvrir avec un encodage, dans le menu Affichage, et dans Plus d'options sur Android, définit l'encodage des caractères d'un document texte, HTML, Markdown ou reStructuredText dont les lettres s'affichent mal. `pb --encoding` fait la même chose, et `pb --list-encodings` liste les encodages.
 
 #### Modifié
+* Les fichiers texte dans un ancien encodage, comme Windows-1250 ou Windows-1251, sont reconnus plus souvent quand ils sont dans la langue de Paperback ou de votre système.
 * La vue de lecture a un nouvel aspect par défaut : retour à la ligne automatique, une police plus grande, des titres en gras, des marges et un espace entre les paragraphes.
 * Après que vous avez répondu Non à une mise à jour, Paperback attend 12 heures avant de redemander, au lieu de demander à chaque démarrage. Choisissez 1 heure, 1 jour ou le prochain démarrage dans l'onglet Général des Paramètres. Rechercher des mises à jour vérifie toujours.
 * iOS : Plus d'options est regroupé, Documents récents se trouve dans Ouvrir un livre, Fermer tout se trouve dans les onglets, et Nombre de mots a disparu du menu. Informations sur le document affiche toujours les mots.
@@ -461,6 +470,7 @@ Note : Je considère un sponsor public GitHub comme une raison automatique d'inc
 * iOS : l'écran de verrouillage indique votre progression dans un livre audio et sa durée.
 * iOS : les livres rouverts au lancement apparaissent comme ouverts dans Documents récents, chaque livre n'est listé qu'une fois, et un livre dans le dossier propre à Paperback est retrouvé après une réinstallation.
 * Linux : l'interligne et l'espacement des paragraphes fonctionnent.
+* Pages PDF lues par colonnes : un exposant, comme le 2 dans O(n²), reste dans sa ligne au lieu d'être lu sur une ligne à part, et un numéro de page placé à côté de la dernière ligne de texte est retiré au lieu d'être lu au milieu d'une phrase.
 
 ### Version 1.2
 

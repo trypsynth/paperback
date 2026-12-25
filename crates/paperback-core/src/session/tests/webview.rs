@@ -5,10 +5,14 @@ use std::{
 	path::{Path, PathBuf},
 };
 
+use rstest::rstest;
 use zip::{ZipWriter, write::FileOptions};
 
 use super::*;
-use crate::{export::html, util::test_support::TempDir};
+use crate::{
+	export::html,
+	util::{encoding::TextEncoding, test_support::TempDir},
+};
 
 #[test]
 fn webview_target_path_returns_none_for_missing_markdown_file() {
@@ -182,6 +186,42 @@ fn view_source_for_markdown_maps_caret_to_current_block() {
 	assert_eq!(fs::read_to_string(&view.path).unwrap(), md);
 	let tail: String = md.chars().skip(view.caret.get()).collect();
 	assert!(tail.starts_with("Second paragraph."), "caret should be at the current block: {tail}");
+}
+
+#[test]
+fn a_document_and_its_source_are_read_in_the_encoding_chosen() {
+	let dir = TempDir::new("webview");
+	let src = dir.join("notes.md");
+	// "café" in Windows-1252, whose last byte is a Cyrillic letter in Windows-1251.
+	fs::write(&src, b"caf\xE9\n").unwrap();
+	let settings = ParseSettings { encoding: TextEncoding::for_name("windows-1251"), ..ParseSettings::default() };
+	let session = DocumentSession::new(&src.to_string_lossy(), "", "", settings).expect("open markdown");
+	assert!(session.content().contains("cafй"));
+	let view = session.view_source(0.into(), &dir.to_string_lossy()).expect("markdown source");
+	assert_eq!(fs::read_to_string(&view.path).unwrap(), "cafй\n");
+	let target = session.webview_target_path(0.into(), &dir.to_string_lossy()).expect("a web view target");
+	assert!(fs::read_to_string(&target.path).unwrap().contains("cafй"));
+}
+
+#[rstest]
+#[case("page.html", "<p>caf\u{E9}</p>")]
+#[case("notes.rst", "caf\u{E9}")]
+#[case("notes.txt", "caf\u{E9}")]
+fn every_bare_text_format_takes_an_encoding(#[case] name: &str, #[case] text: &str) {
+	let dir = TempDir::new("text-encoding");
+	let src = dir.join(name);
+	fs::write(&src, text.as_bytes()).unwrap();
+	let settings = ParseSettings { encoding: TextEncoding::for_name("windows-1252"), ..ParseSettings::default() };
+	let session = DocumentSession::new(&src.to_string_lossy(), "", "", settings).expect("open text");
+	assert!(session.takes_text_encoding());
+	assert!(session.content().contains("cafÃ©"), "{}", session.content());
+}
+
+#[test]
+fn a_zip_of_pages_takes_no_encoding() {
+	let mut session = session_with_path("newspaper.ZIP");
+	session.parser_flags = ParserFlags::SUPPORTS_TEXT_ENCODING;
+	assert!(!session.takes_text_encoding());
 }
 
 #[test]

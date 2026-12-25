@@ -683,7 +683,7 @@ fn update_open_button_for_index(list: DocumentList, open_button: Button, index: 
 fn update_locate_button(list: DocumentList, locate_button: Button) {
 	let indices = get_selected_indices(list);
 	// TRANSLATORS: Status of a document whose file could not be found on disk. Compared against the selected row's displayed status to decide whether the Locate button is enabled.
-	let enabled = if indices.len() == 1 { get_document_list_text(list, indices[0], 1) == t("Missing") } else { false };
+	let enabled = indices.len() == 1 && get_document_list_text(list, indices[0], 1) == t("Missing");
 	locate_button.enable(enabled);
 }
 

@@ -297,6 +297,9 @@ pub struct DocumentConfig {
 	/// Overrides the app's braille table for this braille book alone, and whatever the book says or looks to be in.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub braille_table: Option<String>,
+	/// What the reader said this text document is in, where detecting its encoding got it wrong.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub encoding: Option<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub text: Option<SavedText>,
 }

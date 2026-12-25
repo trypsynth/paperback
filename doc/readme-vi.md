@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback - version 1.3
 
@@ -154,7 +154,7 @@ Paperback được thiết kế để sử dụng ưu tiên bàn phím. Dưới 
 
 Các phím tắt dưới đây dành cho Windows. Nơi macOS khác, phím tương đương được ghi chú trong dấu ngoặc — chủ yếu vì Ctrl+G, Ctrl+W, và Alt+Left/Right đã được tính trên các quy ước hệ thống hoặc ứng dụng khác trên nền tảng đó.
 
-Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn `é` hoạt động như `;` và phím được ghi nhãn `á` như `'`, vì vậy `Ctrl+'` có nghĩa là Ctrl và phím `á`. Các menu vẫn hiển thị tên US. Trên macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế.
+Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn `é` hoạt động như `;` và phím được ghi nhãn `á` như `'`, vì vậy `Ctrl+'` có nghĩa là Ctrl và phím `á`. Trên Windows và macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế, và trên Windows, Tùy chỉnh phím tắt cũng vậy.
 
 ### Menu Tệp
 
@@ -191,6 +191,8 @@ Các phím tắt dấu câu được đặt tên theo các phím của bàn phí
 * `F11` (macOS: `Control+Cmd+F`, tức là Control+Command+F): Bật/tắt toàn màn hình.
 * `Ctrl+Shift+V`: Mở nội dung hiện tại trong Chế độ xem web.
 * `Ctrl+U`: Xem nguồn tài liệu trong một tab mới.
+
+Nếu các chữ cái trong tài liệu văn bản thuần túy, HTML, Markdown hoặc reStructuredText hiển thị sai, hãy chọn bảng mã ký tự mà tài liệu được viết bằng trong Xem > Mở lại với bảng mã. Paperback sẽ đọc lại tài liệu theo bảng mã đó và ghi nhớ bảng mã cho tài liệu đó. Tự động phát hiện sẽ trở lại để Paperback tự xác định.
 
 ### Trình đơn Điều hướng
 
@@ -295,10 +297,10 @@ Scribe for Documents là dịch vụ trực tuyến của Pneuma Solutions để
 
 * **Đang đăng nhập:** trên tab Scribe của Cài đặt, Đăng nhập mở trình duyệt của bạn. Đăng nhập ở đó, sau đó quay lại Paperback. Tab sau đó hiển thị tài khoản của bạn và bạn còn lại bao nhiêu trang, và Quản lý tài khoản mở tài khoản của bạn trên trang web Scribe. Paperback giữ lại thông tin đăng nhập trong Credential Manager trên Windows và trong Keychain trên macOS, và Đăng xuất sẽ xóa nó.
 * **Giá trị mặc định chuyển đổi:** tab Scribe cũng đặt giá trị mặc định của tài khoản bạn cho các chuyển đổi mới: ngôn ngữ và phương ngữ, giọng nói, giới tính và tốc độ nói của nó, và bảng braille và số ô trên mỗi dòng. Trang web và ứng dụng Scribe chia sẻ các giá trị mặc định này. Chúng được lưu khi bạn chọn Được rồi.
-* **Dịch vụ > Scribe > Chuyển đổi tài liệu** chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Việc chuyển đổi được điền khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Một chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.
-* **Dịch vụ > Scribe > Tài liệu của tôi** liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu hoặc di chuyển nó vào thùng rác. Scribe xóa một tài liệu trong thùng rác vĩnh viễn sau 7 ngày.
+* **Dịch vụ > Scribe > Chuyển đổi tài liệu** chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Bản chuyển đổi được điền dần khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Với tệp PDF, thanh trạng thái hiển thị mức đã chuyển đổi được bao nhiêu. Bản chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.
+* **Dịch vụ > Scribe > Tài liệu của tôi** liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu, lưu nó thành tệp, hoặc di chuyển nó vào thùng rác. "Lưu thành" lưu dưới dạng sách EPUB, tài liệu Word, tệp PDF, trang web, tệp Braille, sách nói DAISY, âm thanh MP3 hoặc sách MOBI, rồi đề nghị mở tệp đó. Việc tạo tệp có thể mất một lúc. Nếu bạn hủy, Scribe vẫn tiếp tục, và khi chọn "Lưu thành" lần nữa, quá trình sẽ được tiếp tục từ chỗ đó. Scribe xóa vĩnh viễn một tài liệu trong thùng rác sau 7 ngày.
 
-Paperback không giữ bản sao của chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn.
+Paperback không giữ bản sao của bản chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn. Để giữ vị trí đọc và dấu trang trong đó, hãy lưu nó thành tệp và đọc tệp đó.
 
 ## iOS và Android
 
@@ -355,6 +357,7 @@ Menu Thêm tùy chọn là nơi chứa mọi thứ khác, được nhóm thành 
 * **Chuyển đến:** nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.
 * **Tài liệu gần đây** (trên iOS, khi nhấn giữ nút Open Book; khi chưa mở tài liệu nào, một vài tài liệu gần nhất cũng có trên màn hình chính)**:** mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Xóa loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.
 * **Đóng tất cả** (trên iOS, nhấn giữ hoặc dùng hành động trình đọc màn hình trên bất kỳ tab nào, khi có nhiều hơn một tài liệu đang mở)**:** đóng mọi tài liệu đang mở.
+* **Reopen with Encoding** (Android, trong tài liệu văn bản thuần túy, HTML, Markdown và reStructuredText)**:** đọc lại tài liệu bằng bảng mã ký tự bạn chọn, dành cho tài liệu có chữ bị hiển thị sai, và ghi nhớ lựa chọn đó cho tài liệu ấy.
 * **Thông tin tài liệu:** tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.
 * **Xuất:** lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.
 * **Hẹn giờ ngủ:** dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.
@@ -439,6 +442,9 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * Lưu bản quét thành cũng lưu một bản quét dưới dạng hình ảnh JPEG hoặc tệp PDF. Các định dạng này chỉ giữ lại hình ảnh, không giữ văn bản đã nhận dạng.
 * Trên Windows, Quét tài liệu hoạt động với camera tài liệu, chẳng hạn như PEARL của Freedom Scientific. Mỗi lần nhấn Quét trang tiếp theo chụp một ảnh, và ảnh được làm sáng lên cho OCR.
 
+##### Đọc to
+* Trên Windows, các giọng 32-bit cũng đọc to được. Các bộ tổng hợp giọng nói SAPI 4, chẳng hạn như Microsoft Sam, Mary và Mike, TruVoice, và IBM ViaVoice, có một công cụ đọc riêng trong tab Âm Thanh của Cài đặt sau khi được cài đặt, và các giọng SAPI 5 32-bit được liệt kê cùng với các giọng khác trong SAPI 5. Tên của mỗi giọng SAPI 5 cho biết đó là giọng 32-bit hay 64-bit, và một hộp kiểm ẩn các giọng 32-bit vốn cũng có phiên bản 64-bit. Nếu một bộ tổng hợp giọng nói cũ gặp sự cố, sách của bạn vẫn mở và việc đọc vẫn tiếp tục.
+
 ##### Các định dạng mới
 * Các tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này (`.bes`, `.bet`), được dịch ngược sang kana, cùng với các tiêu đề mà người chuyển soạn đã đánh dấu.
 
@@ -446,8 +452,11 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * Trên Windows và macOS, hình ảnh được vẽ trong văn bản, bên dưới đoạn văn mà chúng thuộc về.
 * Trên macOS, VoiceOver nói "link" trên các liên kết trong tài liệu và liệt kê chúng trong rotor Liên kết của nó, và nhấp vào một liên kết sẽ đi theo liên kết đó, giống như `Enter`.
 * Sách Kindle mua từ Amazon, và sách EPUB bị khóa bởi Adobe, Apple hoặc Readium LCP, cho biết chúng được bảo vệ bằng DRM thay vì báo lỗi như thể chúng bị hỏng.
+* Một bố cục trang giữ mọi dòng riêng biệt theo đúng thứ tự của PDF, không tìm các cột, để một bảng có các ô ngắt qua nhiều dòng vẫn giữ mỗi ô liền nhau. Bố cục này nằm trong tab Tài liệu của Cài đặt và trong Xem > Bố cục trang, và cài đặt cũ giữ các dòng riêng biệt nay được chuyển sang nó. `pb --layout drawn-lines` làm điều tương tự.
+* Mở lại với bảng mã, trong menu Xem, và trong Tùy chọn khác trên Android, đặt bảng mã ký tự cho một tài liệu văn bản, HTML, Markdown hoặc reStructuredText có chữ hiển thị sai. `pb --encoding` làm điều tương tự, và `pb --list-encodings` liệt kê các bảng mã.
 
 #### Đã thay đổi
+* Các tệp văn bản trong bảng mã cũ hơn, chẳng hạn như Windows-1250 hoặc Windows-1251, được nhận dạng thường xuyên hơn khi chúng ở ngôn ngữ mà Paperback hoặc hệ thống của bạn được đặt.
 * Chế độ xem đọc có giao diện mặc định mới: tự động ngắt dòng, phông chữ lớn hơn, tiêu đề in đậm, lề, và khoảng cách giữa các đoạn văn.
 * Sau khi bạn chọn Không cho một bản cập nhật, Paperback chờ 12 giờ trước khi hỏi lại, thay vì hỏi ở mỗi lần khởi động. Chọn 1 giờ, 1 ngày, hoặc lần khởi động tiếp theo trong tab Chung của Cài đặt. Kiểm tra cập nhật vẫn luôn kiểm tra.
 * iOS: Tùy chọn khác được nhóm lại, Tài liệu gần đây nằm trong Mở sách, Đóng tất cả nằm trong các tab, và Số từ không còn trong menu. Thông tin tài liệu vẫn hiển thị số từ.
@@ -461,6 +470,7 @@ Ghi chú: Tôi coi một người bảo trợ công khai trên GitHub là điề
 * iOS: màn hình khóa hiển thị bạn đã nghe đến đâu trong sách nói và sách chạy bao lâu.
 * iOS: các sách được mở lại khi khởi chạy hiển thị là đang mở trong Tài liệu gần đây, mỗi cuốn sách chỉ được liệt kê một lần, và một cuốn sách trong thư mục riêng của Paperback được tìm thấy lại sau khi cài đặt lại.
 * Linux: khoảng cách dòng và khoảng cách đoạn văn hoạt động.
+* Các trang PDF đọc theo cột: một chỉ số trên, chẳng hạn như số 2 trong O(n²), vẫn nằm trong dòng của nó thay vì được đọc trên một dòng riêng, và số trang đặt cạnh dòng văn bản cuối cùng được loại bỏ thay vì bị đọc giữa câu.
 
 ### Phiên bản 1.2
 

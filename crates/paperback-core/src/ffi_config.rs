@@ -12,7 +12,8 @@ use crate::{
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
 	session::DocumentSession,
 	speech::{RuleProblem, SpeechRule, Voice, apply_rules},
-	types::{BookmarkFfi, BookmarkStepFfi},
+	types::{BookmarkFfi, BookmarkStepFfi, TextEncodingFfi},
+	util::encoding::TextEncoding,
 };
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Object))]
@@ -202,6 +203,24 @@ impl ConfigManagerFfi {
 	/// Only PDF and XPS documents have a page layout to choose, so the choice is offered for nothing else.
 	pub fn page_layout_applies_to(&self, path: String) -> bool {
 		PageLayout::applies_to(&path)
+	}
+
+	/// What a text document can be said to be in, in the order to list them, named in the app's language.
+	pub fn text_encodings(&self) -> Vec<TextEncodingFfi> {
+		TextEncoding::ALL
+			.iter()
+			.map(|encoding| TextEncodingFfi { name: encoding.name().to_string(), label: encoding.label() })
+			.collect()
+	}
+
+	/// The name of the encoding chosen for the document; `None` detects it.
+	pub fn get_document_encoding(&self, path: String) -> Option<String> {
+		self.inner.lock().unwrap().get_document_encoding(&path).map(|encoding| encoding.name().to_string())
+	}
+
+	pub fn set_document_encoding(&self, path: String, encoding: Option<String>) {
+		let encoding = encoding.as_deref().and_then(TextEncoding::for_name);
+		self.inner.lock().unwrap().set_document_encoding(&path, encoding);
 	}
 
 	pub fn get_math_form(&self) -> MathForm {

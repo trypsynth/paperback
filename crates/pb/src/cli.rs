@@ -7,7 +7,7 @@ use paperback_core::document::PageLayout;
 #[command(name = "pb", version = env!("PB_DISPLAY_VERSION"), about = "Convert any document to text, HTML, or Markdown")]
 pub struct Cli {
 	/// Input document files, patterns or http(s) links. `*` and `?` are expanded, so the same command line works on Windows. Quote a link that holds ? or &
-	#[arg(required_unless_present_any = ["list_formats", "list_braille_tables", "files_from"], num_args = 1..)]
+	#[arg(required_unless_present_any = ["list_formats", "list_braille_tables", "list_encodings", "files_from"], num_args = 1..)]
 	pub input: Vec<PathBuf>,
 	/// Also convert the documents listed in this file, one path per line; `-` reads the list from stdin. Spaces around a name are removed, blank lines and lines starting with # are skipped, and patterns are not expanded
 	#[arg(long, value_name = "FILE")]
@@ -24,6 +24,12 @@ pub struct Cli {
 	/// Keep braille books in braille, as Unicode braille, instead of back-translating them to print. --braille-table still says which braille a BRF is written in
 	#[arg(long)]
 	pub keep_braille: bool,
+	/// List the encodings text files can be read in, for --encoding
+	#[arg(long)]
+	pub list_encodings: bool,
+	/// The character encoding to read plain text, HTML, Markdown and reStructuredText files in, such as windows-1250, instead of detecting it
+	#[arg(long, value_name = "ENCODING")]
+	pub encoding: Option<String>,
 	/// Output format
 	#[arg(short, long, default_value = "text")]
 	pub format: Format,
@@ -234,6 +240,12 @@ mod tests {
 		assert_eq!(cli.password.as_deref(), Some("hunter2"));
 		assert!(cli.metadata);
 		assert!(cli.no_prompt);
+	}
+
+	#[test]
+	fn accepts_an_encoding() {
+		assert_eq!(parse(&["pb", "old.txt", "--encoding", "windows-1250"]).encoding.as_deref(), Some("windows-1250"));
+		assert!(parse(&["pb", "--list-encodings"]).list_encodings);
 	}
 
 	#[test]

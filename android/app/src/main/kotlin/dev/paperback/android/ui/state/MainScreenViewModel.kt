@@ -37,6 +37,7 @@ import uniffi.paperback.HeadingTreeFfi
 import uniffi.paperback.LinkListFfi
 import uniffi.paperback.MathForm
 import uniffi.paperback.PageLayout
+import uniffi.paperback.TextEncodingFfi
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
@@ -449,7 +450,8 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			val docKey = config.getDocKey(uriString)
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
 			val layout = config.pageLayoutFor(uriString)
-			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, config.displaySettings())
+			val encoding = config.getDocumentEncoding(uriString)
+			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, encoding, config.displaySettings())
 			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
@@ -479,7 +481,9 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 				isAudioOnly = session.isAudioOnlyFfi(),
 				localPath = absolutePath,
 				hasPageLayout = config.pageLayoutAppliesTo(absolutePath),
-				ownPageLayout = config.getDocumentPageLayout(uriString)
+				ownPageLayout = config.getDocumentPageLayout(uriString),
+				takesTextEncoding = session.takesTextEncoding(),
+				ownEncoding = encoding
 			)
 		} catch (e: Exception) {
 			val msg = e.message.orEmpty()
@@ -579,6 +583,20 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		if (config.pageLayoutFor(tab.documentUri) != before) rereadTabs(listOf(updated))
 	}
 
+	/** Asked for each time, as the labels follow the app's language. */
+	val textEncodings: List<TextEncodingFfi> get() = config.textEncodings()
+
+	fun setDocumentEncoding(encoding: String?) {
+		val tab = currentTabs.getOrNull(currentActiveIndex) ?: return
+		if (!tab.takesTextEncoding || encoding == tab.ownEncoding) return
+		config.setDocumentEncoding(tab.documentUri, encoding)
+		config.saveSoon()
+		val updated = tab.copy(ownEncoding = encoding)
+		currentTabs[currentActiveIndex] = updated
+		emitTabsState()
+		rereadTabs(listOf(updated))
+	}
+
 	/**
 	 * Read again from the copy already parsed, so each tab stays where it is and keeps its reader's place.
 	 * [sameText] is for a display setting, which leaves the parsed text alone, so the place carries over exactly rather than in proportion.
@@ -589,18 +607,20 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			for (tab in tabs) {
 				val uri = tab.documentUri
 				val layout = config.pageLayoutFor(uri)
+				val encoding = config.getDocumentEncoding(uri)
 				val display = config.displaySettings()
 				val session = try {
-					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout, display)
+					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout, encoding, display)
 				} catch (_: Exception) {
 					continue
 				}
 				withContext(Dispatchers.Main) {
 					val index = currentTabs.indexOfFirst { it.docKey == tab.docKey }
 					// Closed meanwhile, or changed again and so read by a later pass.
-					if (index == -1 || config.pageLayoutFor(uri) != layout || config.displaySettings() != display) {
-						return@withContext
-					}
+					val isStale = config.pageLayoutFor(uri) != layout ||
+						config.getDocumentEncoding(uri) != encoding ||
+						config.displaySettings() != display
+					if (index == -1 || isStale) return@withContext
 					val current = currentTabs[index]
 					val isActive = index == currentActiveIndex
 					val oldPosition = if (isActive) reading.ttsPosition.value else config.getDocumentPosition(uri)

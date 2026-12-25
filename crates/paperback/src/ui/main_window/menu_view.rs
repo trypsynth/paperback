@@ -26,6 +26,32 @@ pub(super) fn handle_braille_code(dm: &Rc<Mutex<DocumentManager>>, id: i32) -> b
 	true
 }
 
+pub(super) fn handle_encoding(dm: &Rc<Mutex<DocumentManager>>, id: i32) -> bool {
+	let Some((_, encoding)) = menu_ids::encodings().find(|(item, _)| *item == id) else {
+		return false;
+	};
+	let mut dm_ref = dm.lock().unwrap();
+	dm_ref.set_active_encoding(encoding);
+	dm_ref.restore_focus();
+	true
+}
+
+/// Run as a menu opens, as the page layout items are, for the text document in front.
+pub(super) fn sync_encoding_items(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, config: &Rc<Mutex<ConfigManager>>) {
+	let (Some(menu_bar), Ok(dm_ref)) = (frame.get_menu_bar(), dm.try_lock()) else {
+		return;
+	};
+	let own = dm_ref
+		.active_text_document()
+		.and_then(|path| config.try_lock().ok().map(|cfg| cfg.get_document_encoding(&path)));
+	for (id, encoding) in menu_ids::encodings() {
+		menu_bar.enable_item(id, own.is_some());
+		if own == Some(encoding) {
+			menu_bar.check_item(id, true);
+		}
+	}
+}
+
 /// Run as a menu opens, as the page layout items are, for the braille book in front.
 pub(super) fn sync_braille_code_items(
 	frame: &Frame,

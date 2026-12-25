@@ -38,5 +38,6 @@ web/_includes/formats.liquid
 
 # Third-party documents and their snapshots for the corpus example; never committed.
 /corpus/
+__pycache__/
 # The sample book that comes with the iOS app.
 !ios/Paperback/App/SampleBook/*.epub

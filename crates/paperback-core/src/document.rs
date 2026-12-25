@@ -3,7 +3,7 @@ use std::{collections::HashMap, path::Path, sync::OnceLock};
 pub use paperback_formats::ParserFlags;
 use serde::{Deserialize, Serialize};
 
-use crate::{audio::AudioTimeline, parser::braille};
+use crate::{audio::AudioTimeline, parser::braille, util::encoding::TextEncoding};
 
 mod buffer;
 mod handle;
@@ -179,6 +179,8 @@ pub struct ParseSettings {
 	pub braille_table_fixed: bool,
 	/// Braille books keep their braille, as Unicode braille, for a reader on a braille display, whose screen reader would otherwise translate the print back into braille.
 	pub keep_braille: bool,
+	/// What the reader said this text document is in; `None` detects it.
+	pub encoding: Option<TextEncoding>,
 }
 
 impl Default for ParseSettings {
@@ -191,6 +193,7 @@ impl Default for ParseSettings {
 			braille_table: braille::DEFAULT_TABLE,
 			braille_table_fixed: false,
 			keep_braille: false,
+			encoding: None,
 		}
 	}
 }
@@ -210,6 +213,7 @@ pub struct ParserContext {
 	pub braille_table: &'static str,
 	pub braille_table_fixed: bool,
 	pub keep_braille: bool,
+	pub encoding: Option<TextEncoding>,
 }
 
 impl ParserContext {
@@ -226,6 +230,7 @@ impl ParserContext {
 			braille_table: braille::DEFAULT_TABLE,
 			braille_table_fixed: false,
 			keep_braille: false,
+			encoding: None,
 		}
 	}
 
@@ -279,6 +284,12 @@ impl ParserContext {
 	}
 
 	#[must_use]
+	pub const fn with_encoding(mut self, encoding: Option<TextEncoding>) -> Self {
+		self.encoding = encoding;
+		self
+	}
+
+	#[must_use]
 	pub const fn with_parse_settings(mut self, settings: ParseSettings) -> Self {
 		self.render_tables_inline = settings.render_tables_inline;
 		self.page_layout = settings.page_layout;
@@ -287,6 +298,7 @@ impl ParserContext {
 		self.braille_table = settings.braille_table;
 		self.braille_table_fixed = settings.braille_table_fixed;
 		self.keep_braille = settings.keep_braille;
+		self.encoding = settings.encoding;
 		self
 	}
 }

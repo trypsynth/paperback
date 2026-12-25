@@ -17,10 +17,12 @@ use serde_json::Value;
 use crate::tls;
 
 mod conversion;
+mod output;
 
 pub use conversion::{Conversion, Update, pages_to_convert, status_page};
+pub use output::Making;
 pub use scribe_client::{
-	AccountInfo, BrailleTable, Dialect, DocumentSummary, Language, Settings, SettingsUpdate, Stage, Voice,
+	AccountInfo, BrailleTable, Dialect, DocumentSummary, Language, OutputFormat, Settings, SettingsUpdate, Stage, Voice,
 };
 use scribe_client::{
 	AuthClient, DELETE_ACCOUNT_PATH, PkceChallenge, ScribeClient, ScribeError, TokenSet, Url, reqwest,

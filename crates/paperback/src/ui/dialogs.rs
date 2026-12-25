@@ -86,7 +86,7 @@ pub use options::{OptionsContext, OptionsDialogResult, PlaySample, show_options_
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_documents;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
-pub use scribe_documents::show_scribe_documents;
+pub use scribe_documents::{Chosen, show_scribe_documents};
 mod shortcuts;
 pub use shortcuts::{Keymap, prompt_for_shortcuts};
 mod sleep_timer;

@@ -74,6 +74,8 @@ pub struct DocumentTab {
 	reading: Option<reread::Reading>,
 	/// Asked for, and waiting for its turn.
 	read_next: Option<reread::Request>,
+	/// What is still going on with the document, such as a conversion, for the status bar.
+	activity: Option<String>,
 }
 
 /// Pairs the document-level incremental selection stack with the range last applied to the text control so external caret moves invalidate it.

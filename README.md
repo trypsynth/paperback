@@ -41,7 +41,14 @@ cargo build --release
 
 The app is `target/release/paperback`. To keep your own settings safe while you test, set `PAPERBACK_CONFIG_DIR` to another directory, and the app keeps its configuration there instead.
 
-To build the packages a release ships, such as the Windows installer, the macOS disk image, and the Linux AppImage, run the following command:
+On Windows, SAPI 4 and 32-bit SAPI 5 voices speak through a 32-bit helper, which needs its own build. The app finds it under `target`:
+
+```
+rustup target add i686-pc-windows-msvc
+cargo build --release -p paperback-tts32 --target i686-pc-windows-msvc
+```
+
+To build the packages a release ships, such as the Windows installer, the macOS disk image, and the Linux AppImage, run the following command. On Windows it builds the helper too, so it needs the same target:
 
 ```
 cargo release

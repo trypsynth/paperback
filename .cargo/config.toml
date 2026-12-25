@@ -9,3 +9,6 @@ gen-pot = "run -p xtask --release -- gen-pot"
 rustflags = ["-C", "target-feature=+crt-static"]
 [target.aarch64-pc-windows-msvc]
 rustflags = ["-C", "target-feature=+crt-static"]
+# The speech helper, which would otherwise need the 32-bit Visual C++ runtime installed.
+[target.i686-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

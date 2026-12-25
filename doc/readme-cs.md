@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback - verze 1.3
 
@@ -154,7 +154,7 @@ Paperback je navržen především pro ovládání z klávesnice. Zde jsou aktu�
 
 Níže uvedené zkratky platí pro Windows. Pokud se na macOS liší, je ekvivalent uveden v závorce — hlavně proto, že `Ctrl+G`, `Ctrl+W` a `Alt+Left`/`Right` jsou na této platformě již obsazeny jinými systémovými nebo aplikačními konvencemi.
 
-Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké klávesnice. Na jiném rozložení stiskněte klávesu na stejném místě, ať je popsána jakkoli: na maďarské klávesnici funguje klávesa s popiskem `é` jako `;` a klávesa s popiskem `á` jako `'`, takže `Ctrl+'` znamená Ctrl a klávesu `á`. Nabídky stále zobrazují americké názvy. Na macOS nabídky místo toho zobrazují klávesy podle vašeho vlastního rozložení.
+Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké klávesnice. Na jiném rozložení stiskněte klávesu na stejném místě, ať je popsána jakkoli: na maďarské klávesnici funguje klávesa s popiskem `é` jako `;` a klávesa s popiskem `á` jako `'`, takže `Ctrl+'` znamená Ctrl a klávesu `á`. Ve Windows a macOS nabídky místo toho zobrazují klávesy podle vašeho vlastního rozložení a ve Windows to platí i pro Nastavení klávesových zkratek.
 
 ### Nabídka Soubor
 
@@ -191,6 +191,8 @@ Zkratky s interpunkčními znaky jsou pojmenovány podle kláves americké kláv
 * `F11` (macOS: `Control+Cmd+F`, tedy Control+Command+F): Přepíná režim celé obrazovky.
 * `Ctrl+Shift+V`: Otevře aktuální obsah ve Webovém zobrazení.
 * `Ctrl+U`: Zobrazí zdroj dokumentu na nové kartě.
+
+Pokud se písmena v dokumentu ve formátu prostého textu, HTML, Markdown nebo reStructuredText zobrazují nesprávně, vyberte v nabídce Zobrazit > Znovu otevřít s kódováním znakovou sadu, ve které byl dokument napsán. Paperback dokument v tomto kódování načte znovu a zapamatuje si ho pro daný dokument. Volba Zjistit automaticky vrátí určení kódování zpět na Paperback.
 
 ### Menu Přejít
 
@@ -295,10 +297,10 @@ Scribe pro dokumenty je online služba společnosti Pneuma Solutions, která zp�
 
 * **Přihlašování:** na kartě Scribe v části Nastavení tlačítko Přihlásit se otevře váš prohlížeč. Přihlaste se tam a pak se vraťte do Paperbacku. Karta poté zobrazí váš účet a počet zbývajících stránek a Spravovat účet otevře váš účet na webu Scribe. Paperback ukládá přihlášení do Správce přihlašovacích údajů ve Windows a do Klíčenky v macOS a Odhlásit se jej zapomene.
 * **Výchozí nastavení převodu:** karta Scribe také určuje výchozí nastavení vašeho účtu pro nové převody: jazyk a dialekt, hlas, jeho pohlaví a rychlost řeči a také tabulku braillského písma a počet buněk na řádek. Web Scribe a aplikace sdílejí tato výchozí nastavení. Uloží se, když zvolíte OK.
-* **Služby > Scribe > Převést dokument** převede otevřený dokument nebo jiný, který vyberete. Před zahájením Paperback oznámí, kolik stránek se spotřebuje a kolik vám jich zbývá. Pokud jich nemáte dost, Scribe převede bezplatný náhled prvních stránek. Převedený dokument se postupně doplňuje, jak Scribe odesílá stránky, takže můžete začít číst ještě před dokončením. Převod otevřeného dokumentu se zobrazí na kartě tohoto dokumentu.
-* **Služby > Scribe > Moje dokumenty** zobrazí dokumenty ve vašem účtu Scribe, abyste některý mohli znovu otevřít nebo přesunout do koše. Scribe dokument v koši trvale smaže po 7 dnech.
+* **Služby > Scribe > Převést dokument** převede otevřený dokument nebo jiný, který vyberete. Před zahájením Paperback oznámí, kolik stránek se spotřebuje a kolik vám jich zbývá. Pokud jich nemáte dost, Scribe převede bezplatný náhled prvních stránek. Převedený dokument se postupně doplňuje, jak Scribe odesílá stránky, takže můžete začít číst ještě před dokončením. U PDF stavový řádek ukazuje, kolik už je převedeno. Převod otevřeného dokumentu se zobrazí na kartě tohoto dokumentu.
+* **Služby > Scribe > Moje dokumenty** zobrazí dokumenty ve vašem účtu Scribe, abyste některý mohli znovu otevřít, uložit do souboru nebo přesunout do koše. Uložit jako uloží knihu EPUB, dokument Word, PDF, webovou stránku, soubor v braillově písmu, mluvenou knihu DAISY, zvuk MP3 nebo knihu MOBI a poté nabídne její otevření. Vytvoření souboru může chvíli trvat. Pokud akci zrušíte, Scribe pokračuje a když znovu zvolíte Uložit jako, naváže se tam, kde skončil. Scribe dokument v koši trvale smaže po 7 dnech.
 
-Paperback si kopii převodu neuchovává: zůstává ve vašem účtu Scribe.
+Paperback si kopii převodu neuchovává: zůstává ve vašem účtu Scribe. Chcete-li zachovat své místo a záložky, uložte ji jako soubor a čtěte ten.
 
 ## iOS a Android
 
@@ -355,6 +357,7 @@ V nabídce Další možnosti najdete všechno ostatní, rozdělené do částí 
 * **Přejít na:** přeskočte na řádek, stránku nebo procentuální pozici v dokumentu. Co z toho použijete, vyberete pomocí výběru Režim.
 * **Nedávné dokumenty** (na iOS dlouhým stisknutím tlačítka Otevřít knihu; když není otevřený žádný dokument, je posledních několik také na hlavní obrazovce)**:** všechny dokumenty, které jste otevřeli, každý označený jako aktuálně otevřený, zavřený nebo s chybějícím souborem. Každý má dvě akce odečítače obrazovky: Odstranit jej odebere ze seznamu a Dohledat umožňuje najít dokument, jehož soubor byl přesunut. Vymazat nedávné dokumenty vyprázdní seznam, aniž by se smazaly jakékoli dokumenty.
 * **Zavřít všechny** (na iOS dlouhým stisknutím nebo akcí odečítače obrazovky na libovolné kartě, pokud je otevřeno více dokumentů)**:** zavře všechny otevřené dokumenty.
+* **Znovu otevřít s kódováním** (Android, u dokumentů v prostém textu, HTML, Markdown a reStructuredText)**:** načte dokument znovu v kódování znaků, které vyberete, pro dokument, jehož písmena se zobrazují špatně, a zapamatuje si je pro daný dokument.
 * **Informace o dokumentu:** název, autor, název souboru, kolik z dokumentu jste již prošli a počet slov, řádků a znaků. U audioknihy zobrazuje také počet souborů a, pokud to Paperback dokáže zjistit, jejich celkovou a průměrnou délku.
 * **Exportovat:** uloží dokument jako prostý text, HTML nebo Markdown.
 * **Časovač spánku:** zastaví čtení po 5, 10, 15, 30, 45 nebo 60 minutách, nebo v čase, který si sami zvolíte. Když běží, otevřete jej znovu a zjistíte, kolik času zbývá, nebo jej můžete zrušit.
@@ -439,6 +442,9 @@ Poznámka: Veřejného sponzora na GitHubu považuji za důvod k automatickému 
 * Možnost Uložit sken jako také uloží sken jako obrázky JPEG nebo jako PDF. Zachovají se pouze obrázky, nikoli rozpoznaný text.
 * Ve Windows funguje Skenovat dokument s dokumentovými kamerami, například s přístrojem PEARL od společnosti Freedom Scientific. Každé stisknutí Skenovat následující stranu pořídí jeden snímek, který se pro OCR zesvětlí.
 
+##### Číst nahlas
+* Ve Windows se nahlas čtou i 32bitové hlasy. Syntezátory SAPI 4, například Microsoft Sam, Mary a Mike, TruVoice a IBM ViaVoice, mají po instalaci vlastní engine na kartě Zvuk v Nastavení a 32bitové hlasy SAPI 5 jsou uvedeny spolu s ostatními v části SAPI 5. Název každého hlasu SAPI 5 uvádí, zda jde o 32bitový, nebo 64bitový hlas, a zaškrtávací políčko skryje 32bitové hlasy, které mají i 64bitovou verzi. Pokud starý syntezátor spadne, kniha zůstane otevřená a čtení pokračuje.
+
 ##### Nové formáty
 * Soubory japonského braillu z BES a z editorů, které jej zapisují (`.bes`, `.bet`), zpětně převedené do kany, včetně nadpisů, které přepisovatel označil.
 
@@ -446,8 +452,11 @@ Poznámka: Veřejného sponzora na GitHubu považuji za důvod k automatickému 
 * Ve Windows a macOS se obrázky vykreslují přímo v textu, pod odstavcem, ke kterému patří.
 * V macOS VoiceOver u odkazů v dokumentu říká „odkaz“ a vypisuje je v rotoru Odkazy a kliknutím na odkaz se přejde na jeho cíl, stejně jako klávesou `Enter`.
 * Knihy pro Kindle zakoupené na Amazonu a knihy EPUB zamčené systémem Adobe, Apple nebo Readium LCP nyní hlásí, že jsou chráněné pomocí DRM, místo aby selhaly, jako by byly poškozené.
+* Rozvržení stránky, které ponechává každý řádek zvlášť v původním pořadí PDF, bez hledání sloupců, takže tabulka, jejíž buňky se zalamují na více řádků, zachová každou buňku pohromadě. Najdete je na kartě Dokumenty v Nastavení a v Zobrazit > Rozvržení stránky a staré nastavení, které ponechávalo řádky zvlášť, se na ně nyní převádí. Totéž dělá `pb --layout drawn-lines`.
+* Znovu otevřít s kódováním v nabídce Zobrazit a v Další možnosti v Androidu nastaví kódování znaků jednoho textového dokumentu, dokumentu HTML, Markdown nebo reStructuredText, jehož písmena vycházejí špatně. Totéž dělá `pb --encoding` a `pb --list-encodings` vypíše dostupná kódování.
 
 #### Změněno
+* Textové soubory ve starším kódování, například Windows-1250 nebo Windows-1251, se rozpoznávají častěji, pokud jsou v jazyce, na který je nastaven Paperback nebo váš systém.
 * Zobrazení čtení má nový výchozí vzhled: zalamování řádků, větší font, tučné nadpisy, okraje a mezery mezi odstavci.
 * Poté, co u aktualizace odpovíte Ne, se Paperback znovu zeptá až za 12 hodin, místo aby se ptal při každém spuštění. V záložce Obecné v Nastavení můžete zvolit 1 hodina, 1 den nebo příští spuštění. Vyhledat aktualizace stále kontroluje vždy.
 * iOS: Další možnosti jsou seskupeny, Nedávné dokumenty jsou v Otevřít knihu, Zavřít všechny je v záložkách a Počet slov z nabídky zmizel. Informace o dokumentu stále zobrazují počet slov.
@@ -461,6 +470,7 @@ Poznámka: Veřejného sponzora na GitHubu považuji za důvod k automatickému 
 * iOS: na zamykací obrazovce se zobrazuje, jak daleko v audioknize jste a jak dlouhá je.
 * iOS: knihy znovu otevřené při spuštění se v seznamu Nedávné dokumenty zobrazují jako otevřené, každá kniha je uvedena jen jednou a kniha ve vlastní složce Paperbacku se po přeinstalaci znovu najde.
 * Linux: řádkování a mezery mezi odstavci fungují.
+* Stránky PDF čtené podle sloupců: horní index, například 2 v O(n²), zůstane na svém řádku, místo aby se četl na samostatném řádku, a číslo stránky umístěné vedle posledního řádku textu se odstraní, místo aby se četlo uprostřed věty.
 
 ### Verze 1.2
 

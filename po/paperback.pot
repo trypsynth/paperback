@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-23 23:19+0000\n"
+"POT-Creation-Date: 2026-12-25 19:54+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -203,6 +203,14 @@ msgstr ""
 
 #. TRANSLATORS: Announced on Linux when Tesseract is installed but has no language data for OCR
 msgid "No OCR language is installed. Install a Tesseract language package from your package manager."
+msgstr ""
+
+#. TRANSLATORS: The 64-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+msgid "%s (64-bit)"
+msgstr ""
+
+#. TRANSLATORS: The 32-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+msgid "%s (32-bit)"
 msgstr ""
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
@@ -1673,6 +1681,10 @@ msgstr ""
 msgid "&Voice:"
 msgstr ""
 
+#. TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
+msgid "&Hide 32-bit voices that also have a 64-bit version"
+msgstr ""
+
 #. TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 msgid "&Rate:"
 msgstr ""
@@ -2339,6 +2351,10 @@ msgstr ""
 
 #. TRANSLATORS: Column of the My Scribe Documents list: the date the document was uploaded
 msgid "Added"
+msgstr ""
+
+#. TRANSLATORS: Button of the My Scribe Documents dialog, which saves the document to a file, such as an EPUB
+msgid "Save &As..."
 msgstr ""
 
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
@@ -3270,6 +3286,21 @@ msgstr ""
 msgid "Read this book as Unified English Braille"
 msgstr ""
 
+#. TRANSLATORS: First item in the View menu's Reopen with Encoding submenu: Paperback works out the open text document's character encoding itself
+msgid "&Detect Automatically"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the items of the Reopen with Encoding submenu
+msgid "Read this document again in this encoding"
+msgstr ""
+
+#. TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+msgid "Reopen with &Encoding"
+msgstr ""
+
+msgid "Which character encoding this document is read in"
+msgstr ""
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
 msgstr ""
@@ -3692,6 +3723,46 @@ msgstr ""
 
 #. TRANSLATORS: Shown when a Scribe conversion fails and Scribe gives no reason
 msgid "Scribe couldn't convert the document."
+msgstr ""
+
+#. TRANSLATORS: Title of the file picker, and of the messages after it, for saving a document from the reader's Scribe for Documents account
+msgid "Save Scribe Document As"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.epub) and the |*.epub after it as they are
+msgid "EPUB books (*.epub)|*.epub"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.docx) and the |*.docx after it as they are
+msgid "Word documents (*.docx)|*.docx"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.html) and the |*.html after it as they are
+msgid "Web pages (*.html)|*.html"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.brf) and the |*.brf after it as they are
+msgid "Braille files (*.brf)|*.brf"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document, a DAISY talking book in a zip file; keep the (*.zip) and the |*.zip after it as they are
+msgid "DAISY talking books (*.zip)|*.zip"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mp3) and the |*.mp3 after it as they are
+msgid "MP3 audio (*.mp3)|*.mp3"
+msgstr ""
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mobi) and the |*.mobi after it as they are
+msgid "MOBI books (*.mobi)|*.mobi"
+msgstr ""
+
+#. TRANSLATORS: Asked once a document from the reader's Scribe account is saved to a file. %s is the file's name.
+msgid "Saved %s. Open it now?"
+msgstr ""
+
+#. TRANSLATORS: Shown when a document from the reader's Scribe account can't be written to the file chosen for it. %s is the reason.
+msgid "Paperback couldn't save the document: %s"
 msgstr ""
 
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
@@ -4652,6 +4723,90 @@ msgstr[1] ""
 
 #. TRANSLATORS: File name stem offered when saving a picture that has no file name of its own
 msgid "image"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Western European (Windows-1252)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Central European (Windows-1250)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Central European (ISO-8859-2)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Cyrillic (Windows-1251)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Russian (KOI8-R)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Ukrainian (KOI8-U)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+msgid "Cyrillic, DOS (CP866)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Greek (Windows-1253)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Turkish (Windows-1254)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Baltic (Windows-1257)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Hebrew (Windows-1255)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Arabic (Windows-1256)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Thai (Windows-874)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Vietnamese (Windows-1258)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Japanese (Shift_JIS)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Japanese (EUC-JP)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Simplified Chinese (GB18030, GBK)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Traditional Chinese (Big5)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Korean (EUC-KR)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Western European (ISO-8859-15)"
+msgstr ""
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+msgid "Western European, DOS (CP437)"
 msgstr ""
 
 msgid "Paperback can't open a RAR archive split into parts. Join the parts into one archive to read it here."
@@ -6568,4 +6723,14 @@ msgstr ""
 #: kt
 #: swift
 msgid "Every Line Apart, in the Document's Order"
+msgstr ""
+
+#. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#: kt
+msgid "Reopen with Encoding"
+msgstr ""
+
+#. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+#: kt
+msgid "Detect Automatically"
 msgstr ""

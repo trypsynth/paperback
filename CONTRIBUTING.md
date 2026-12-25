@@ -86,6 +86,8 @@ cargo test --workspace
 
 Add a test for a bug you fix, where you can. For a parsing bug, the test usually takes the shape of the document that triggered it.
 
+To see what a parser change does to thousands of real documents, use [the corpus tools](tools/corpus/README.md). They download the documents and list the words that each one lost and gained.
+
 ### Pull requests
 
 In your pull request, explain what changed and why, and say how you tested it, including which platforms you ran it on. Paperback runs on five platforms, and few people can test on all of them, so saying what you didn't test helps as much as saying what you did.

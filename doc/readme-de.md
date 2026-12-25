@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: c824b266f2e4b867; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,c3df1542,cc050e36,9cb7f76f,410053fb,d3762a01,e9860ee8,614b06ad); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,f997a1b8); please review and edit as needed -->
 
 # Paperback – Version 1.3
 
@@ -154,7 +154,7 @@ Paperback ist für die Bedienung mit der Tastatur ausgelegt. Hier sind die aktue
 
 Die folgenden Tastenkombinationen gelten für Windows. Wo macOS abweicht, wird das Äquivalent in Klammern angegeben — hauptsächlich, weil Ctrl+G, Ctrl+W und Alt+Left/Right auf dieser Plattform bereits durch andere System- oder App-Konventionen belegt sind.
 
-Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt. Auf einem anderen Tastaturlayout drückst du die Taste an der gleichen Stelle, egal wie sie beschriftet ist: Auf einer ungarischen Tastatur funktioniert die mit `é` beschriftete Taste wie `;` und die mit `á` beschriftete Taste wie `’`, also bedeutet `Ctrl+’` Ctrl und die `á`-Taste. In Menüs werden weiterhin die US-Namen angezeigt. Auf macOS zeigen Menüs stattdessen die Tasten an, die dein eigenes Tastaturlayout verwendet.
+Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt. Auf einem anderen Tastaturlayout drückst du die Taste an der gleichen Stelle, egal wie sie beschriftet ist: Auf einer ungarischen Tastatur funktioniert die mit `é` beschriftete Taste wie `;` und die mit `á` beschriftete Taste wie `'`, also bedeutet `Ctrl+'` Ctrl und die `á`-Taste. Auf Windows und macOS zeigen Menüs stattdessen die Tasten an, die dein eigenes Tastaturlayout verwendet, und auf Windows tut dies auch Tastenkombinationen anpassen.
 
 ### Menü „Datei“
 
@@ -191,6 +191,8 @@ Sonderzeichentastenkombinationen sind nach den Tasten einer US-Tastatur benannt.
 * `F11` (macOS: `Control+Cmd+F`, also Control+Command+F): Vollbild umschalten.
 * `Ctrl+Shift+V`: Aktuellen Inhalt in Webansicht öffnen.
 * `Ctrl+U`: Dokumentquelle in einem neuen Tab ansehen.
+
+Werden die Buchstaben in einem Dokument aus reinem Text, HTML, Markdown oder reStructuredText falsch dargestellt, wähle unter Ansicht > Mit Zeichenkodierung erneut öffnen die Zeichenkodierung, in der es geschrieben wurde. Paperback liest das Dokument in dieser Kodierung erneut ein und merkt sie sich für dieses Dokument. Automatisch erkennen überlässt es wieder Paperback, die Kodierung selbst zu ermitteln.
 
 ### Menü „Gehe zu“
 
@@ -295,10 +297,10 @@ Scribe for Documents ist der Online-Service von Pneuma Solutions zur Barrierefre
 
 * **Anmeldung:** Auf der Scribe-Registerkarte unter „Einstellungen“ öffnet „Anmelden“ deinen Browser. Melde dich dort an und kehre dann zu Paperback zurück. Die Registerkarte zeigt dann dein Konto und wie viele Seiten dir noch zur Verfügung stehen. „Konto verwalten“ öffnet dein Konto auf der Scribe-Website. Paperback speichert die Anmeldung im Credential Manager auf Windows und in der Keychain auf macOS. „Abmelden“ löscht sie.
 * **Konvertierungsvorgaben:** Die Scribe-Registerkarte legt auch die Standardeinstellungen deines Kontos für neue Konvertierungen fest: die Sprache und der Dialekt, die Stimme, ihr Geschlecht und die Sprechgeschwindigkeit sowie die Braille-Tabelle und Zellen pro Zeile. Die Scribe-Website und Apps teilen diese Vorgaben. Sie werden gespeichert, wenn du „OK“ wählst.
-* **Services > Scribe > Dokument konvertieren** konvertiert das offene Dokument oder ein anderes, das du wählst. Bevor es beginnt, teilt Paperback dir mit, wie viele Seiten es verwendet und wie viele dir noch zur Verfügung stehen. Wenn du nicht genug hast, konvertiert Scribe eine kostenlose Vorschau der ersten Seiten. Die Konvertierung wird gefüllt, während Scribe die Seiten sendet, sodass du mit dem Lesen beginnen kannst, bevor sie abgeschlossen ist. Eine Konvertierung des offenen Dokuments wird auf der Registerkarte dieses Dokuments angezeigt.
-* **Services > Scribe > Meine Dokumente** listet die Dokumente in deinem Scribe-Konto auf, um eines erneut zu öffnen oder in den Papierkorb zu verschieben. Scribe löscht ein Dokument im Papierkorb nach 7 Tagen endgültig.
+* **Services > Scribe > Dokument konvertieren** konvertiert das offene Dokument oder ein anderes, das du wählst. Bevor es beginnt, teilt Paperback dir mit, wie viele Seiten es verwendet und wie viele dir noch zur Verfügung stehen. Wenn du nicht genug hast, konvertiert Scribe eine kostenlose Vorschau der ersten Seiten. Die Konvertierung wird gefüllt, während Scribe die Seiten sendet, sodass du mit dem Lesen beginnen kannst, bevor sie abgeschlossen ist. Bei einer PDF-Datei zeigt die Statusleiste an, wie viel bereits konvertiert wurde. Eine Konvertierung des offenen Dokuments wird auf der Registerkarte dieses Dokuments angezeigt.
+* **Services > Scribe > Meine Dokumente** listet die Dokumente in deinem Scribe-Konto auf, um eines erneut zu öffnen, in einer Datei zu speichern oder in den Papierkorb zu verschieben. „Speichern unter“ speichert ein EPUB-Buch, ein Word-Dokument, eine PDF-Datei, eine Webseite, eine Braille-Datei, ein DAISY-Hörbuch, MP3-Audio oder ein MOBI-Buch und bietet anschließend an, die Datei zu öffnen. Das Erstellen der Datei kann eine Weile dauern. Wenn du abbrichst, arbeitet Scribe weiter, und wenn du erneut „Speichern unter“ wählst, wird dort fortgesetzt. Scribe löscht ein Dokument im Papierkorb nach 7 Tagen endgültig.
 
-Paperback speichert keine Kopie einer Konvertierung: Sie bleibt in deinem Scribe-Konto.
+Paperback speichert keine Kopie einer Konvertierung: Sie bleibt in deinem Scribe-Konto. Um deine Leseposition und Lesezeichen darin zu behalten, speichere sie als Datei und lies diese.
 
 ## iOS und Android
 
@@ -355,6 +357,7 @@ Das Menü „Weitere Optionen“ enthält alles Übrige, gruppiert in „Navigie
 * **Gehe zu:** springe zu einer Zeile, einer Seite oder einem Prozentsatz durch das Dokument. Wähle mit dem Modus-Picker, was.
 * **Zuletzt geöffnete Dokumente** (auf iOS durch langes Drücken der Schaltfläche „Buch öffnen“; solange kein Dokument geöffnet ist, stehen die letzten paar auch auf dem Hauptbildschirm)**:** jedes Dokument, das du geöffnet hast, jeweils als aktuell geöffnet, geschlossen oder Datei fehlt gekennzeichnet. Jedes hat zwei Aktionen für den Bildschirmleser: „Entfernen“ nimmt es aus der Liste, und „Finden“ lässt dich ein Dokument finden, dessen Datei verschoben wurde. „Zuletzt geöffnete Dokumente aufräumen“ leert die Liste, ohne Dokumente zu löschen.
 * **Alle schließen** (auf iOS durch langes Drücken oder eine Bildschirmleser-Aktion auf einer beliebigen Registerkarte, wenn mehr als ein Dokument geöffnet ist)**:** schließt jedes geöffnete Dokument.
+* **Mit Zeichenkodierung erneut öffnen** (Android, bei Dokumenten in reinem Text, HTML, Markdown und reStructuredText)**:** liest das Dokument erneut in der gewählten Zeichenkodierung ein, für ein Dokument, dessen Buchstaben falsch dargestellt werden, und merkt sich diese Auswahl für dieses Dokument.
 * **Dokumentinfo:** der Titel, der Autor, der Dateiname, wie weit du durch das Dokument gekommen bist, und die Anzahl der Wörter, Zeilen und Zeichen. Für ein Hörbuch zeigt es auch, wie viele Dateien es hat und, wenn Paperback es erkennen kann, wie lange sie insgesamt und im Durchschnitt laufen.
 * **Exportieren:** speichert das Dokument als reinen Text, HTML oder Markdown.
 * **Einschlaftimer:** stoppt das Vorlesen nach 5, 10, 15, 30, 45 oder 60 Minuten oder einer eigenen Zeit. Öffne es erneut, während es läuft, um zu sehen, wie lange noch bleibt, oder um es zu beenden.
@@ -439,6 +442,9 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Scan speichern unter speichert einen Scan auch als JPEG-Bilder oder als PDF. Diese behalten nur die Bilder, nicht den erkannten Text.
 * Unter Windows funktioniert Dokument scannen mit Dokumentenkameras, wie dem PEARL von Freedom Scientific. Jedes Drücken von Nächste Seite scannen nimmt ein Bild auf, und das Bild wird für die Texterkennung aufgehellt.
 
+##### Vorlesen
+* Unter Windows werden auch 32-Bit-Stimmen vorgelesen. SAPI-4-Synthesizer, wie Microsoft Sam, Mary und Mike, TruVoice und IBM ViaVoice, haben im Audio-Reiter der Einstellungen eine eigene Engine, sobald einer installiert ist, und 32-Bit-SAPI-5-Stimmen werden mit den anderen unter SAPI 5 aufgelistet. Der Name jeder SAPI-5-Stimme gibt an, ob sie 32-Bit oder 64-Bit ist, und ein Kontrollkästchen blendet die 32-Bit-Stimmen aus, die auch eine 64-Bit-Version haben. Stürzt ein alter Synthesizer ab, bleibt dein Buch geöffnet und das Vorlesen geht weiter.
+
 ##### Neue Formate
 * Japanische Braille-Dateien von BES und den Editoren, die sie schreiben (`.bes`, `.bet`), zurückübersetzt in Kana, mit den Überschriften, die der Transkribent markiert hat.
 
@@ -446,8 +452,11 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * Unter Windows und macOS werden Bilder im Text dargestellt, unter dem Absatz, zu dem sie gehören.
 * Unter macOS sagt VoiceOver „Link" bei Links in einem Dokument und listet sie in seinem Rotor „Links" auf, und das Klicken auf einen Link folgt ihm, wie `Enter` es tut.
 * Bei Kindle-Büchern, die bei Amazon gekauft wurden, und EPUB-Büchern, die durch Adobe, Apple oder Readium LCP gesperrt sind, wird angesagt, dass sie durch DRM geschützt sind, statt als beschädigt zu scheitern.
+* Ein Seitenlayout, das jede Zeile in der eigenen Reihenfolge des PDFs getrennt hält, ohne nach Spalten zu suchen, sodass eine Tabelle, deren Zellen sich über mehrere Zeilen umbrechen, jede Zelle zusammenhält. Es befindet sich im Reiter „Dokumente“ der Einstellungen und unter „Ansicht“ > „Seitenlayout“, und die alte Einstellung, die Zeilen auseinander hielt, wird darauf übertragen. `pb --layout drawn-lines` tut dasselbe.
+* Mit Zeichenkodierung erneut öffnen im Menü „Ansicht“ und unter „Weitere Optionen“ auf Android legt die Zeichenkodierung eines Text-, HTML-, Markdown- oder reStructuredText-Dokuments fest, dessen Buchstaben falsch angezeigt werden. `pb --encoding` tut dasselbe, und `pb --list-encodings` listet die Kodierungen auf.
 
 #### Geändert
+* Textdateien in einer älteren Kodierung wie Windows-1250 oder Windows-1251 werden häufiger erkannt, wenn sie in der Sprache vorliegen, auf die Paperback oder dein System eingestellt ist.
 * Die Leseansicht hat ein neues Standardaussehen: Wortumbruch, eine größere Schrift, fette Überschriften, Ränder und einen Abstand zwischen Absätzen.
 * Nachdem du bei einem Update „Nein" gesagt hast, wartet Paperback 12 Stunden, bevor es erneut fragt, statt bei jedem Start zu fragen. Wähle 1 Stunde, 1 Tag oder den nächsten Start im Reiter „Allgemein" der Einstellungen. Auf Updates prüfen prüft weiterhin immer.
 * iOS: Weitere Optionen ist gruppiert, Zuletzt geöffnete Dokumente befindet sich in Buch öffnen, Alle schließen ist in den Tabs, und Wortanzahl ist aus dem Menü verschwunden. Dokumentinfo zeigt die Wörter weiterhin an.
@@ -461,6 +470,7 @@ Hinweis: Ich betrachte einen öffentlichen GitHub-Sponsor als Grund für die aut
 * iOS: Der Sperrbildschirm zeigt an, wie weit du in einem Hörbuch bist und wie lange es dauert.
 * iOS: Die beim Start erneut geöffneten Bücher werden in Zuletzt geöffnete Dokumente als geöffnet angezeigt, jedes Buch wird nur einmal aufgelistet, und ein Buch im eigenen Ordner von Paperback wird nach einer Neuinstallation wieder gefunden.
 * Linux: Zeilen- und Absatzabstand funktionieren.
+* PDF-Seiten, die spaltenweise gelesen werden: Ein Hochgestelltes, wie die 2 in O(n²), bleibt in seiner Zeile, statt in einer eigenen Zeile gelesen zu werden, und eine Seitenzahl neben der letzten Textzeile wird entfernt, statt mitten im Satz gelesen zu werden.
 
 ### Version 1.2
 

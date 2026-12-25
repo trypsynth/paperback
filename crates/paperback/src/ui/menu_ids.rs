@@ -1,4 +1,6 @@
-use paperback_core::{config::ActionId, document::PageLayout};
+use std::iter;
+
+use paperback_core::{config::ActionId, document::PageLayout, util::encoding::TextEncoding};
 use wx_utils::seq_ids;
 use wxdragon::{
 	ffi::{WXD_ID_COPY, WXD_ID_PREFERENCES, WXD_ID_SELECTALL},
@@ -108,6 +110,9 @@ seq_ids!(BASE + 510 => PAGE_LAYOUT_SHARED, PAGE_LAYOUT_AUTOMATIC, PAGE_LAYOUT_CO
 
 seq_ids!(BASE + 530 => BRAILLE_CODE_SHARED, BRAILLE_CODE_EBAE, BRAILLE_CODE_UEB);
 
+/// Detecting the encoding; the ids after it are [`TextEncoding::ALL`] in order.
+pub const ENCODING_DETECTED: i32 = BASE + 540;
+
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
@@ -128,6 +133,11 @@ pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 5] = {
 /// The View menu's braille code items and the table each gives the open braille book, `None` following the app's own and telling EBAE from UEB.
 pub const BRAILLE_CODES: [(i32, Option<&str>); 3] =
 	[(BRAILLE_CODE_SHARED, None), (BRAILLE_CODE_EBAE, Some("en-us-g2.ctb")), (BRAILLE_CODE_UEB, Some("en-ueb-g2.ctb"))];
+
+/// The View menu's encoding items and what each reads the open text document in, `None` detecting it.
+pub fn encodings() -> impl Iterator<Item = (i32, Option<TextEncoding>)> {
+	(ENCODING_DETECTED..).zip(iter::once(None).chain(TextEncoding::ALL.into_iter().map(Some)))
+}
 
 pub const fn action_to_menu_id(action: ActionId) -> i32 {
 	use paperback_core::config::ActionId;

@@ -1,6 +1,8 @@
 use std::{env, error::Error, path::Path, process::Command};
+#[cfg(windows)]
+use std::{fs, path::PathBuf};
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(windows)]
 use shipfitter::package::{self, Zip};
 
 use crate::workspace::{QUICK_PROFILE, QUICK_RUSTC, project_root, quick_build};
@@ -23,10 +25,14 @@ pub fn release() -> Result<(), Box<dyn Error>> {
 			return Err("Executable not found".into());
 		}
 		println!("Packaging binary...");
-		if cfg!(windows) {
-			build_zip_package(&target_dir, &exe_path, &pb_exe_path)?;
+		#[cfg(windows)]
+		{
+			let helper_path = build_tts32_helper(&project_root(), &target_dir)?;
+			build_zip_package(&target_dir, &exe_path, &pb_exe_path, &helper_path)?;
 			package::inno_setup(&target_dir.join("paperback.iss"))?;
-		} else {
+		}
+		#[cfg(not(windows))]
+		{
 			build_linux_packages(&target_dir, &exe_path, &pb_exe_path)?;
 		}
 		Ok(())
@@ -94,8 +100,25 @@ fn run(command: &mut Command) -> Result<(), Box<dyn Error>> {
 	if command.status()?.success() { Ok(()) } else { Err(format!("{command:?} failed").into()) }
 }
 
-#[cfg(not(target_os = "macos"))]
-fn build_zip_package(target_dir: &Path, exe_path: &Path, pb_exe_path: &Path) -> Result<(), Box<dyn Error>> {
+#[cfg(windows)]
+fn build_tts32_helper(root: &Path, target_dir: &Path) -> Result<PathBuf, Box<dyn Error>> {
+	let dest = target_dir.join("paperback-tts32.exe");
+	let built = root.join("target/i686-pc-windows-msvc/release/paperback-tts32.exe");
+	build(root, "paperback-tts32", Some("i686-pc-windows-msvc"))?;
+	if !built.exists() {
+		return Err("paperback-tts32.exe not found after build".into());
+	}
+	fs::copy(&built, &dest)?;
+	Ok(dest)
+}
+
+#[cfg(windows)]
+fn build_zip_package(
+	target_dir: &Path,
+	exe_path: &Path,
+	pb_exe_path: &Path,
+	helper_path: &Path,
+) -> Result<(), Box<dyn Error>> {
 	let package_path = target_dir.join("paperback.zip");
 	let mut zip = Zip::create(&package_path)?;
 	zip.file(exe_path, "paperback.exe")?;
@@ -104,12 +127,13 @@ fn build_zip_package(target_dir: &Path, exe_path: &Path, pb_exe_path: &Path) -> 
 	} else {
 		println!("Warning: pb binary not found, skipping.");
 	}
+	zip.file(helper_path, "paperback-tts32.exe")?;
 	zip.finish()?;
 	println!("Created zip: {}", package_path.display());
 	Ok(())
 }
 
-#[cfg(not(target_os = "macos"))]
+#[cfg(not(any(target_os = "macos", windows)))]
 fn build_linux_packages(target_dir: &Path, exe_path: &Path, pb_exe_path: &Path) -> Result<(), Box<dyn Error>> {
 	use shipfitter::package::{AppImage, TarGz};
 

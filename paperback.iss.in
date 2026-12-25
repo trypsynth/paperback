@@ -31,6 +31,7 @@
 [Files]
 	Source: "paperback.exe"; DestDir: "{app}"; Flags: ignoreversion
 	Source: "pb.exe"; DestDir: "{app}"; Flags: ignoreversion
+	Source: "paperback-tts32.exe"; DestDir: "{app}"; Flags: ignoreversion
 
 [InstallDelete]
 	Type: files; Name: "{app}\nvdaControllerClient64.dll"

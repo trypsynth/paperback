@@ -3,6 +3,7 @@ use crate::{
 	config::settings::{DocumentSpeech, NavigationHistory, NavigationUnit, StoredBookmark},
 	document::{DocPos, PageLayout, ReplaceOutcome},
 	parser::braille,
+	util::encoding::TextEncoding,
 };
 
 impl ConfigManager {
@@ -269,6 +270,23 @@ impl ConfigManager {
 		self.doc(path).and_then(|d| d.braille_table.as_deref().and_then(braille::table_name))
 	}
 
+	/// `None` goes back to detecting the encoding.
+	pub fn set_document_encoding(&mut self, path: &str, encoding: Option<TextEncoding>) {
+		if !self.initialized {
+			return;
+		}
+		self.doc_mut(path).encoding = encoding.map(|encoding| encoding.name().to_owned());
+		self.dirty = true;
+	}
+
+	#[must_use]
+	pub fn get_document_encoding(&self, path: &str) -> Option<TextEncoding> {
+		if !self.initialized {
+			return None;
+		}
+		self.doc(path).and_then(|d| d.encoding.as_deref().and_then(TextEncoding::for_name))
+	}
+
 	pub fn set_document_password(&mut self, path: &str, password: &str) {
 		if !self.initialized {
 			return;
@@ -407,6 +425,17 @@ mod tests {
 		assert_eq!(config.get_document_braille_table("old.brf"), None);
 		config.set_document_braille_table("old.brf", Some("no-such-table.ctb"));
 		assert_eq!(config.get_document_braille_table("old.brf"), None);
+	}
+
+	#[test]
+	fn a_document_keeps_the_encoding_chosen_for_it_until_cleared() {
+		let mut config = ConfigManager::in_memory();
+		let polish = TextEncoding::for_name("windows-1250");
+		config.set_document_encoding("old.txt", polish);
+		assert_eq!(config.get_document_encoding("old.txt"), polish);
+		assert_eq!(config.get_document_encoding("new.txt"), None);
+		config.set_document_encoding("old.txt", None);
+		assert_eq!(config.get_document_encoding("old.txt"), None);
 	}
 
 	#[test]

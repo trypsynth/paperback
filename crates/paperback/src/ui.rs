@@ -46,6 +46,8 @@ mod rtf_stream;
 mod scan_session;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_conversion;
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+mod scribe_saving;
 mod selection;
 mod sleep_timer;
 mod sounds;

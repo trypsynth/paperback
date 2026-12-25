@@ -347,6 +347,8 @@ fun MainScreen(
 					onImportSettings = importSettings,
 					onOpenFromUrl = { viewModel.links.prompt() },
 					onPageLayoutChange = { viewModel.setDocumentPageLayout(it) },
+					encodings = viewModel.textEncodings,
+					onEncodingChange = { viewModel.setDocumentEncoding(it) },
 					onHelpOpen = {
 						viewModel.openHelpDocument()
 					},
