@@ -1,4 +1,4 @@
-//! Services > Scribe > My Documents: the documents in the reader's Scribe account, to open one again or move it to the trash.
+//! Services > Scribe > My Documents: the documents in the reader's Scribe account, to open one again, save it to a file or move it to the trash.
 
 use std::{cell::RefCell, rc::Rc};
 
@@ -12,18 +12,30 @@ use wx_utils::{
 use wxdragon::prelude::*;
 
 use super::{add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding};
-use crate::{scribe, ui::scribe_conversion::describe};
+use crate::{
+	scribe,
+	ui::{
+		scribe_conversion::{describe, title_of},
+		scribe_saving::{Destination, choose_destination},
+	},
+};
 
 const LIST_WIDTH: i32 = 560;
 const LIST_HEIGHT: i32 = 300;
 const COLUMN_WIDTHS: [i32; 3] = [320, 90, 130];
 
-/// The document to open, or `None`. Documents moved to the trash here are gone from the list at once.
+/// What to do with a document in the reader's account.
+pub enum Chosen {
+	Open(DocumentSummary),
+	Save(DocumentSummary, Destination),
+}
+
+/// `None` when the reader closes it. Documents moved to the trash here are gone from the list at once.
 pub fn show_scribe_documents(
 	parent: &Frame,
 	documents: Vec<DocumentSummary>,
 	live_region: StaticText,
-) -> Option<DocumentSummary> {
+) -> Option<Chosen> {
 	// TRANSLATORS: Title of the dialog listing the documents in the reader's Scribe for Documents account
 	let title = t("My Scribe Documents");
 	if documents.is_empty() {
@@ -52,8 +64,7 @@ pub fn show_scribe_documents(
 		list.insert_column(index, heading, ListColumnFormat::Left, dialog.from_dip_int(width));
 	}
 	for (index, document) in (0..).zip(&documents) {
-		let name = document.title.clone().filter(|title| !title.trim().is_empty()).unwrap_or_else(|| t("Untitled"));
-		list.insert_item(index, &name, None);
+		list.insert_item(index, &title_of(document), None);
 		let pages = document
 			.page_count
 			// TRANSLATORS: How many pages a document in the My Scribe Documents list has. Plural form is chosen by that number.
@@ -65,15 +76,36 @@ pub fn show_scribe_documents(
 	}
 	select(list, 0);
 	let documents = Rc::new(RefCell::new(documents));
-	// Made before Open and Close so it comes after the list in the tab order, as it does on screen.
+	// These are made before Open and Close so they come after the list in the tab order, as they do on screen.
+	// TRANSLATORS: Button of the My Scribe Documents dialog, which saves the document to a file, such as an EPUB
+	let save_button = Button::builder(&dialog).with_label(&t("Save &As...")).build();
 	// TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 	let trash_button = Button::builder(&dialog).with_label(&t("Move to &Trash")).build();
 	let (open_button, close_button) = build_ok_cancel_buttons(&dialog, &t("&Open"));
 	let sizer = BoxSizer::builder(Orientation::Vertical).build();
 	sizer.add(&list_label, 0, SizerFlag::All, padding / 2);
 	sizer.add(&list, 1, SizerFlag::Expand | SizerFlag::All, padding / 2);
-	sizer.add(&trash_button, 0, SizerFlag::All, padding / 2);
+	let actions = BoxSizer::builder(Orientation::Horizontal).build();
+	actions.add(&save_button, 0, SizerFlag::All, padding / 2);
+	actions.add(&trash_button, 0, SizerFlag::All, padding / 2);
+	sizer.add_sizer(&actions, 0, SizerFlag::All, 0);
 	add_ok_cancel_footer(sizer, open_button, close_button);
+	let saving = Rc::new(RefCell::new(None));
+	{
+		let (documents, saving) = (Rc::clone(&documents), Rc::clone(&saving));
+		save_button.on_click(move |_| {
+			// Taken before the picker shows, as a document on its way to the trash may leave the list meanwhile.
+			let Some(document) =
+				usize::try_from(selected(list)).ok().and_then(|index| documents.borrow().get(index).cloned())
+			else {
+				return;
+			};
+			if let Some(destination) = choose_destination(&dialog, &title_of(&document)) {
+				*saving.borrow_mut() = Some(Chosen::Save(document, destination));
+				dialog.end_modal(ID_OK);
+			}
+		});
+	}
 	let trash = {
 		let documents = Rc::clone(&documents);
 		move || trash_selected(dialog, list, &documents, live_region)
@@ -98,8 +130,10 @@ pub fn show_scribe_documents(
 	if dialog.show_modal() != ID_OK {
 		return None;
 	}
-	let index = usize::try_from(selected(list)).ok()?;
-	documents.borrow().get(index).cloned()
+	saving.take().or_else(|| {
+		let index = usize::try_from(selected(list)).ok()?;
+		documents.borrow().get(index).cloned().map(Chosen::Open)
+	})
 }
 
 fn selected(list: ListCtrl) -> i32 {

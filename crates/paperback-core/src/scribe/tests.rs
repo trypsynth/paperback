@@ -33,6 +33,14 @@ fn offline(store: &MemoryStore) -> Scribe {
 
 /// A signed-in Scribe whose server answers each API path as `answer` says, with a status and a body.
 fn served(answer: impl Fn(&str) -> (u16, String) + Send + 'static) -> Scribe {
+	served_with_channel(answer, |_| unreachable!("no channel is opened"))
+}
+
+/// As [`served`], with a document channel that answers a request to convert as `convert` says: its reply, then the events that follow.
+fn served_with_channel(
+	answer: impl Fn(&str) -> (u16, String) + Send + 'static,
+	convert: impl Fn(&str) -> (Value, Vec<(&'static str, Value)>) + Send + 'static,
+) -> Scribe {
 	let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
 	let url = Url::parse(&format!("http://{}", listener.local_addr().unwrap())).unwrap();
 	thread::spawn(move || {
@@ -40,6 +48,11 @@ fn served(answer: impl Fn(&str) -> (u16, String) + Send + 'static) -> Scribe {
 			let mut stream = stream.unwrap();
 			let mut request = Vec::new();
 			let mut buffer = [0; 1024];
+			let start = stream.peek(&mut buffer).unwrap();
+			if buffer[..start].starts_with(b"GET /socket/") {
+				channel(stream, &convert);
+				continue;
+			}
 			while !request.windows(4).any(|end| end == b"\r\n\r\n") {
 				match stream.read(&mut buffer) {
 					Ok(read) if read > 0 => request.extend_from_slice(&buffer[..read]),
@@ -63,6 +76,25 @@ fn served(answer: impl Fn(&str) -> (u16, String) + Send + 'static) -> Scribe {
 	let store = MemoryStore::default();
 	store.save("saved");
 	Scribe::with_base_url(Box::new(store), "en", url)
+}
+
+fn channel(stream: TcpStream, convert: &impl Fn(&str) -> (Value, Vec<(&'static str, Value)>)) {
+	let mut socket = tungstenite::accept(stream).unwrap();
+	while let Ok(tungstenite::Message::Text(text)) = socket.read() {
+		let (join, id, topic, event, payload): (Value, Value, String, String, Value) =
+			serde_json::from_str(&text).unwrap();
+		let (reply, events) = match event.as_str() {
+			"start_conversion" => convert(payload["format"].as_str().unwrap()),
+			_ => (serde_json::json!({"status": "ok", "response": {}}), Vec::new()),
+		};
+		let mut send = |id: Value, event: &str, payload: Value| {
+			socket.send(serde_json::json!([join, id, topic, event, payload]).to_string().into()).unwrap();
+		};
+		send(id, "phx_reply", reply);
+		for (event, payload) in events {
+			send(Value::Null, event, payload);
+		}
+	}
 }
 
 fn document(is_password_needed: bool) -> DocumentSummary {
@@ -290,4 +322,78 @@ async fn a_document_scribe_no_longer_has_gives_its_reason() {
 	let scribe = served(|_| (404, error("not_found")));
 	let error = Conversion::reopen(&document(false)).next(&scribe).await.unwrap_err();
 	assert_eq!(error.to_string(), "The server says not_found.");
+}
+
+const EPUB_DOWNLOAD: &str = "/api/documents/doc/outputs/epub/download";
+
+#[tokio::test]
+async fn a_format_scribe_has_is_only_downloaded() {
+	let scribe =
+		served(|path| if path == EPUB_DOWNLOAD { (200, "book".to_string()) } else { (500, error("unexpected")) });
+	assert_eq!(scribe.output("doc", OutputFormat::Epub, |_| {}).await.unwrap(), b"book");
+}
+
+#[tokio::test]
+async fn a_format_scribe_has_not_made_is_converted_first() {
+	let made = Arc::new(AtomicBool::new(false));
+	let make = Arc::clone(&made);
+	let scribe = served_with_channel(
+		move |_| if made.load(Ordering::SeqCst) { (200, "book".to_string()) } else { (404, error("not_found")) },
+		move |format| {
+			make.store(true, Ordering::SeqCst);
+			let status = |format: &str, stage: &str, progress: f64| {
+				("status", serde_json::json!({"format": format, "stage": stage, "progress": progress}))
+			};
+			let events = vec![
+				status("html", "convert", 0.5),
+				status("html", "complete", 1.0),
+				status(format, "convert", 0.25),
+				("conversion_complete", serde_json::json!({"format": format, "output_id": "o"})),
+			];
+			(serde_json::json!({"status": "ok", "response": {"output_id": "o"}}), events)
+		},
+	);
+	let steps = Mutex::new(Vec::new());
+	let book = scribe.output("doc", OutputFormat::Epub, |step| steps.lock().unwrap().push(step)).await.unwrap();
+	assert_eq!(book, b"book");
+	let steps = steps.into_inner().unwrap();
+	assert_eq!(steps[0], Making::Converting { stage: Stage::Convert, progress: 0.5 });
+	assert_eq!(steps[1], Making::Converting { stage: Stage::Convert, progress: 0.25 });
+	assert_eq!(steps.last(), Some(&Making::Downloading { done: 4, total: Some(4) }));
+}
+
+#[tokio::test]
+async fn a_format_waits_for_the_one_being_made() {
+	let asked = Arc::new(Mutex::new(0));
+	let asking = Arc::clone(&asked);
+	let scribe = served_with_channel(
+		move |path| match path {
+			EPUB_DOWNLOAD if *asked.lock().unwrap() == 2 => (200, "book".to_string()),
+			"/api/documents/doc/outputs" => (200, r#"{"outputs": [], "is_password_needed": false}"#.to_string()),
+			_ => (409, error("conversion_not_complete")),
+		},
+		move |format| {
+			*asking.lock().unwrap() += 1;
+			if *asking.lock().unwrap() == 1 {
+				let busy = serde_json::json!({"status": "error", "response": {"reason": "conversion_in_progress"}});
+				return (busy, Vec::new());
+			}
+			let done = ("conversion_complete", serde_json::json!({"format": format, "output_id": "o"}));
+			(serde_json::json!({"status": "ok", "response": {"output_id": "o"}}), vec![done])
+		},
+	);
+	assert_eq!(scribe.output("doc", OutputFormat::Epub, |_| {}).await.unwrap(), b"book");
+}
+
+#[tokio::test]
+async fn a_format_that_needs_more_pages_gives_scribes_reason() {
+	let scribe = served_with_channel(
+		|_| (404, error("not_found")),
+		|_| {
+			let refused = serde_json::json!({"reason": "needs_purchase", "message": "Buy more pages."});
+			(serde_json::json!({"status": "error", "response": refused}), Vec::new())
+		},
+	);
+	let error = scribe.output("doc", OutputFormat::Epub, |_| {}).await.unwrap_err();
+	assert_eq!(error.to_string(), "Buy more pages.");
 }

@@ -13,7 +13,7 @@ use std::{
 };
 
 use live_region::{Priority, announce_with_priority};
-use paperback_core::scribe::{Conversion, Error, Stage, Update, pages_to_convert, status_page};
+use paperback_core::scribe::{Conversion, DocumentSummary, Error, Stage, Update, pages_to_convert, status_page};
 use patois::{nt, t};
 use wx_utils::{
 	show_error,
@@ -23,10 +23,10 @@ use wxdragon::prelude::*;
 
 use super::{
 	app,
-	dialogs::show_scribe_documents,
+	dialogs::{Chosen, show_scribe_documents},
 	document_manager::{DocumentManager, prompt_for_password},
 	main_window::update_title_from_manager,
-	menu,
+	menu, scribe_saving,
 };
 use crate::{scribe, working_copy::WorkingCopy};
 
@@ -92,7 +92,7 @@ fn is_preview(pages: usize, left: Option<i64>) -> bool {
 }
 
 /// What converting takes of the reader's pages, from the document's `pages` where Paperback can count them and the pages `left` where Scribe said.
-fn cost(pages: Option<usize>, left: Option<i64>) -> String {
+pub(super) fn cost(pages: Option<usize>, left: Option<i64>) -> String {
 	// TRANSLATORS: Part of the question whether to convert a document with Scribe. %d is how many pages the reader can still convert. Plural form is chosen by that number.
 	let have = |left: i64| {
 		nt("You have %d page left.", "You have %d pages left.", left.unsigned_abs()).replacen(
@@ -149,7 +149,7 @@ fn choose(frame: Frame, folder: Option<&Path>) -> Option<PathBuf> {
 	(picker.show_modal() == ID_OK).then(|| picker.get_path()).flatten().map(PathBuf::from)
 }
 
-/// Services > Scribe > My Documents: the documents in the reader's account, to open one again or move it to the trash.
+/// Services > Scribe > My Documents: the documents in the reader's account, to open one again, save it to a file or move it to the trash.
 pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: StaticText) {
 	if !scribe::shared().is_signed_in() {
 		show_error(frame, t("Sign in to Scribe first, on the Scribe tab of Settings."), &title());
@@ -162,9 +162,18 @@ pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region:
 			Ok(documents) => documents,
 			Err(error) => return show_error(&frame, describe(&error), &title()),
 		};
-		let Some(document) = show_scribe_documents(&frame, documents, live_region) else { return };
-		let name = document.title.clone().filter(|title| !title.trim().is_empty()).unwrap_or_else(untitled);
-		start(frame, dm, live_region, Source::Reopen(Box::new(Conversion::reopen(&document))), name, None).await;
+		match show_scribe_documents(&frame, documents, live_region) {
+			Some(Chosen::Open(document)) => {
+				let name = title_of(&document);
+				start(frame, dm, live_region, Source::Reopen(Box::new(Conversion::reopen(&document))), name, None)
+					.await;
+			}
+			Some(Chosen::Save(document, destination)) => {
+				let name = title_of(&document);
+				scribe_saving::save(frame, document, name, destination).await;
+			}
+			None => {}
+		}
 	});
 }
 
@@ -235,16 +244,16 @@ async fn start(
 }
 
 /// A Scribe title, such as "Q3: Sales/Costs", made fit to name the temporary copy.
-fn file_name(name: &str) -> String {
+pub(super) fn file_name(name: &str) -> String {
 	let name: String =
 		name.chars().map(|c| if c.is_control() || r#"<>:"/\|?*"#.contains(c) { '_' } else { c }).collect();
 	let name = name.trim().trim_end_matches('.');
 	if name.is_empty() { "Scribe".to_string() } else { name.to_string() }
 }
 
-fn untitled() -> String {
+pub(super) fn title_of(document: &DocumentSummary) -> String {
 	// TRANSLATORS: Name of a document in the reader's Scribe account that has no title yet
-	t("Untitled")
+	document.title.clone().filter(|title| !title.trim().is_empty()).unwrap_or_else(|| t("Untitled"))
 }
 
 /// Stops watching once the tab is closed, since the copy it writes goes with the tab; the conversion carries on in the reader's account. Its announcements wait behind what the screen reader is saying, as they matter less than the reading they would cut off.
@@ -341,7 +350,7 @@ async fn convert(
 	}
 }
 
-fn stage_message(stage: Stage, progress: f64) -> String {
+pub(super) fn stage_message(stage: Stage, progress: f64) -> String {
 	#[expect(clippy::cast_possible_truncation, clippy::cast_sign_loss, reason = "clamped to 0 to 100 first")]
 	let percent = ((progress * 100.0).round().clamp(0.0, 100.0) as u32).to_string();
 	match stage {

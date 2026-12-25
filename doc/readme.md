@@ -295,10 +295,10 @@ Scribe for Documents is Pneuma Solutions' online service for making documents ac
 
 * **Signing in:** on the Scribe tab of Settings, Sign In opens your browser. Sign in there, then come back to Paperback. The tab then shows your account and how many pages you have left, and Manage Account opens your account on the Scribe website. Paperback keeps the sign-in in Credential Manager on Windows and in the Keychain on macOS, and Sign Out forgets it.
 * **Conversion defaults:** the Scribe tab also sets your account's defaults for new conversions: the language and dialect, the voice, its gender and speaking rate, and the braille table and cells per line. The Scribe website and apps share these defaults. They're saved when you choose OK.
-* **Services > Scribe > Convert Document** converts the open document, or another one you choose. Before it starts, Paperback says how many pages it will use and how many you have left. If you don't have enough, Scribe converts a free preview of the first pages. The conversion fills in as Scribe sends the pages, so you can start reading before it's done. A conversion of the open document appears in that document's tab.
-* **Services > Scribe > My Documents** lists the documents in your Scribe account, to open one again or move it to the trash. Scribe deletes a document in the trash for good after 7 days.
+* **Services > Scribe > Convert Document** converts the open document, or another one you choose. Before it starts, Paperback says how many pages it will use and how many you have left. If you don't have enough, Scribe converts a free preview of the first pages. The conversion fills in as Scribe sends the pages, so you can start reading before it's done. For a PDF, the status bar shows how much has been converted. A conversion of the open document appears in that document's tab.
+* **Services > Scribe > My Documents** lists the documents in your Scribe account, to open one again, save it to a file, or move it to the trash. "Save As" saves an EPUB book, a Word document, a PDF, a web page, a braille file, a DAISY talking book, MP3 audio, or a MOBI book, and then offers to open it. Making the file can take a while. If you cancel, Scribe carries on, and choosing "Save As" again picks it up from there. Scribe deletes a document in the trash for good after 7 days.
 
-Paperback keeps no copy of a conversion: it stays in your Scribe account.
+Paperback keeps no copy of a conversion: it stays in your Scribe account. To keep your place and bookmarks in one, save it as a file and read that.
 
 ## iOS and Android
 
