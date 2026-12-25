@@ -163,7 +163,7 @@ opt-level = 3
 opt-level = 3
 
 
-# Until releases log the update and its progress window (#1344).
+# Until releases log the update and its progress window (#1344), and include layout-aware shortcut display and capture (accessware/wx-utils#27).
 [patch.crates-io]
 ship-shape = { git = "https://github.com/accessware/ship-shape", rev = "24ff80b06f3c828f593dc9810a51c8a5777247b8" }
-wx-utils = { git = "https://github.com/accessware/wx-utils", rev = "0ce7b5f78e7dee99ac6598008203fd3cb0bdc877" }
+wx-utils = { git = "https://github.com/accessware/wx-utils", rev = "8ed47904a854e6891bd6d1e210645ff730fbac13" }
