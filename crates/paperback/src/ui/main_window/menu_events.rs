@@ -1,6 +1,8 @@
-#[cfg(any(target_os = "windows", target_os = "linux"))]
-use std::cell::RefCell;
-use std::{cell::Cell, rc::Rc, sync::Mutex};
+use std::{
+	cell::{Cell, RefCell},
+	rc::Rc,
+	sync::Mutex,
+};
 
 use paperback_core::config::ConfigManager;
 use patois::t;
@@ -38,6 +40,9 @@ impl MainWindow {
 		let from_keyboard = Rc::clone(from_keyboard);
 		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		let hotkey_handle_for_options = Rc::clone(hotkey_handle);
+		// Kept by the menu handler, which lasts as long as the window, since closing Settings only hides it.
+		#[cfg(target_os = "macos")]
+		let settings_window = Rc::new(RefCell::new(None));
 		let sleep_timer = sleep_timer::SleepTimer::new(frame, doc_manager, &config);
 		// Taken before the menu closure captures the SleepTimer: the returned vec is what keeps the wx timer alive.
 		let sleep_timer_handle = Rc::clone(sleep_timer.timer());
@@ -59,6 +64,12 @@ impl MainWindow {
 			if menu_view::handle_page_layout(&dm, id)
 				|| menu_view::handle_braille_code(&dm, id)
 				|| menu_view::handle_encoding(&dm, id)
+			{
+				return;
+			}
+			#[cfg(target_os = "macos")]
+			if id == menu_ids::CLOSE
+				&& settings_window.borrow().as_ref().is_some_and(dialogs::SettingsWindow::close_if_in_front)
 			{
 				return;
 			}
@@ -204,6 +215,8 @@ impl MainWindow {
 						&config,
 						#[cfg(any(target_os = "windows", target_os = "linux"))]
 						&hotkey_handle_for_options,
+						#[cfg(target_os = "macos")]
+						&settings_window,
 					);
 				}
 				menu_ids::CUSTOMIZE_SHORTCUTS => {

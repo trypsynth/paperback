@@ -4,7 +4,7 @@ use paperback_core::config::ConfigManager;
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{super::link_spin_label, OPTION_PADDING, labeled_row};
+use super::{super::link_spin_label, Changed, OPTION_PADDING, labeled_row};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ReadingSettings {
@@ -49,7 +49,7 @@ pub(super) struct ReadingTab {
 }
 
 impl ReadingTab {
-	pub(super) fn new(panel: Panel, settings: &ReadingSettings, padding: i32) -> Self {
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		// TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 		let compact_go_menu = CheckBox::builder(&panel).with_label(&t("Show compact &go menu")).build();
 		// TRANSLATORS: Option to wrap navigation around to the beginning/end when navigating elements
@@ -81,12 +81,16 @@ impl ReadingTab {
 		sizer.add(&expand_selection_from_cursor, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(reading_speed_label, &reading_speed, padding), 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
-		compact_go_menu.set_value(settings.compact_go_menu);
-		navigation_wrap.set_value(settings.navigation_wrap);
-		line_start_navigation.set_value(settings.line_start_navigation);
-		highlight_found_text.set_value(settings.highlight_found_text);
-		expand_selection_from_cursor.set_value(settings.expand_selection_from_cursor);
-		reading_speed.set_value(settings.reading_speed_wpm);
+		for check in [
+			compact_go_menu,
+			navigation_wrap,
+			line_start_navigation,
+			highlight_found_text,
+			expand_selection_from_cursor,
+		] {
+			changed.check_box(check);
+		}
+		changed.spin(reading_speed);
 		Self {
 			compact_go_menu,
 			navigation_wrap,
@@ -95,6 +99,15 @@ impl ReadingTab {
 			expand_selection_from_cursor,
 			reading_speed,
 		}
+	}
+
+	pub(super) fn show(&self, settings: &ReadingSettings) {
+		self.compact_go_menu.set_value(settings.compact_go_menu);
+		self.navigation_wrap.set_value(settings.navigation_wrap);
+		self.line_start_navigation.set_value(settings.line_start_navigation);
+		self.highlight_found_text.set_value(settings.highlight_found_text);
+		self.expand_selection_from_cursor.set_value(settings.expand_selection_from_cursor);
+		self.reading_speed.set_value(settings.reading_speed_wpm);
 	}
 
 	pub(super) fn values(&self) -> ReadingSettings {

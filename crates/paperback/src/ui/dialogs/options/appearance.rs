@@ -10,7 +10,7 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	OPTION_PADDING,
+	Changed, OPTION_PADDING,
 	font::{color_description, font_description, show_font_picker},
 	labeled_choice, labeled_row,
 };
@@ -66,8 +66,11 @@ pub(super) struct AppearanceTab {
 	word_wrap: CheckBox,
 	limit_line_length: CheckBox,
 	line_length: SpinCtrl,
+	line_length_label: StaticText,
 	font: Rc<RefCell<ReadabilityFont>>,
+	font_preview: StaticText,
 	bg_color: Rc<Cell<i32>>,
+	bg_preview: StaticText,
 	line_spacing: Choice,
 	paragraph_spacing: Choice,
 	letter_spacing: Choice,
@@ -75,8 +78,7 @@ pub(super) struct AppearanceTab {
 }
 
 impl AppearanceTab {
-	/// `dialog` is the parent of the font and colour pickers this tab opens.
-	pub(super) fn new(panel: Panel, dialog: Dialog, settings: &AppearanceSettings, padding: i32) -> Self {
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		// TRANSLATORS: Option to toggle word wrapping of text
 		let word_wrap = CheckBox::builder(&panel).with_label(&t("&Word wrap")).build();
 		let limit_line_length =
@@ -182,44 +184,38 @@ impl AppearanceTab {
 			sizer.add_sizer(&labeled_row(label, &choice, padding), 0, SizerFlag::All, OPTION_PADDING);
 		}
 		panel.set_sizer(sizer, true);
-		word_wrap.set_value(settings.word_wrap);
-		limit_line_length.set_value(settings.line_length > 0);
-		line_length.set_value(if settings.line_length > 0 { settings.line_length } else { DEFAULT_LINE_LENGTH });
-		// Lines only wrap short with word wrap on, and the number only counts with the limit on.
-		let enable_line_length = move || {
-			limit_line_length.enable(word_wrap.is_checked());
-			line_length.enable(word_wrap.is_checked() && limit_line_length.is_checked());
-			line_length_label.enable(word_wrap.is_checked() && limit_line_length.is_checked());
-		};
-		enable_line_length();
-		word_wrap.on_toggled(move |_| enable_line_length());
-		limit_line_length.on_toggled(move |_| enable_line_length());
-		line_spacing.set_selection(settings.line_spacing.clamp(0, 2).unsigned_abs());
-		paragraph_spacing.set_selection(settings.paragraph_spacing.clamp(0, 2).unsigned_abs());
-		letter_spacing.set_selection(settings.letter_spacing.clamp(0, 2).unsigned_abs());
-		text_alignment.set_selection(settings.text_alignment.clamp(0, 3).unsigned_abs());
-		font_preview.set_label(&font_description(&settings.readability_font));
-		bg_preview.set_label(&color_description(settings.bg_color));
-		let font = Rc::new(RefCell::new(settings.readability_font.clone()));
-		let bg_color = Rc::new(Cell::new(settings.bg_color));
-		let font_state = Rc::clone(&font);
+		word_wrap.on_toggled(move |_| enable_line_length(word_wrap, limit_line_length, line_length, line_length_label));
+		limit_line_length
+			.on_toggled(move |_| enable_line_length(word_wrap, limit_line_length, line_length, line_length_label));
+		for check in [word_wrap, limit_line_length] {
+			changed.check_box(check);
+		}
+		changed.spin(line_length);
+		for choice in [line_spacing, paragraph_spacing, letter_spacing, text_alignment] {
+			changed.choice(choice);
+		}
+		let font = Rc::new(RefCell::new(ReadabilityFont::default()));
+		let bg_color = Rc::new(Cell::new(-1));
+		let (font_state, font_changed) = (Rc::clone(&font), changed.clone());
 		choose_font.on_click(move |_| {
 			let current = font_state.borrow().clone();
-			if let Some(selected) = show_font_picker(dialog, &current) {
+			if let Some(selected) = show_font_picker(panel, &current) {
 				font_preview.set_label(&font_description(&selected));
 				*font_state.borrow_mut() = selected;
+				font_changed.now();
 			}
 		});
-		let font_state = Rc::clone(&font);
+		let (font_state, font_changed) = (Rc::clone(&font), changed.clone());
 		reset_font.on_click(move |_| {
 			let default_font = ReadabilityFont::default();
 			font_preview.set_label(&font_description(&default_font));
 			*font_state.borrow_mut() = default_font;
+			font_changed.now();
 		});
-		let bg_state = Rc::clone(&bg_color);
+		let (bg_state, bg_changed) = (Rc::clone(&bg_color), changed.clone());
 		choose_bg.on_click(move |_| {
 			// TRANSLATORS: Title of the system dialog for picking a background color
-			let mut picker = ColourDialog::builder(&dialog).with_title(&t("Choose a color"));
+			let mut picker = ColourDialog::builder(&panel).with_title(&t("Choose a color"));
 			if let Some(colour) = stored_colour(bg_state.get()) {
 				picker = picker.with_initial_colour(colour);
 			}
@@ -230,29 +226,46 @@ impl AppearanceTab {
 				let packed = (i32::from(c.r) << 16) | (i32::from(c.g) << 8) | i32::from(c.b);
 				bg_state.set(packed);
 				bg_preview.set_label(&color_description(packed));
+				bg_changed.now();
 			}
 		});
-		let bg_state = Rc::clone(&bg_color);
-		reset_bg.on_click(move |_| {
-			bg_state.set(-1);
-			bg_preview.set_label(&color_description(-1));
-		});
-		let bg_state = Rc::clone(&bg_color);
-		paper_bg.on_click(move |_| {
-			bg_state.set(PAPER);
-			bg_preview.set_label(&color_description(PAPER));
-		});
+		for (button, colour) in [(reset_bg, -1), (paper_bg, PAPER)] {
+			let (bg_state, bg_changed) = (Rc::clone(&bg_color), changed.clone());
+			button.on_click(move |_| {
+				bg_state.set(colour);
+				bg_preview.set_label(&color_description(colour));
+				bg_changed.now();
+			});
+		}
 		Self {
 			word_wrap,
 			limit_line_length,
 			line_length,
+			line_length_label,
 			font,
+			font_preview,
 			bg_color,
+			bg_preview,
 			line_spacing,
 			paragraph_spacing,
 			letter_spacing,
 			text_alignment,
 		}
+	}
+
+	pub(super) fn show(&self, settings: &AppearanceSettings) {
+		self.word_wrap.set_value(settings.word_wrap);
+		self.limit_line_length.set_value(settings.line_length > 0);
+		self.line_length.set_value(if settings.line_length > 0 { settings.line_length } else { DEFAULT_LINE_LENGTH });
+		enable_line_length(self.word_wrap, self.limit_line_length, self.line_length, self.line_length_label);
+		self.line_spacing.set_selection(settings.line_spacing.clamp(0, 2).unsigned_abs());
+		self.paragraph_spacing.set_selection(settings.paragraph_spacing.clamp(0, 2).unsigned_abs());
+		self.letter_spacing.set_selection(settings.letter_spacing.clamp(0, 2).unsigned_abs());
+		self.text_alignment.set_selection(settings.text_alignment.clamp(0, 3).unsigned_abs());
+		self.font_preview.set_label(&font_description(&settings.readability_font));
+		self.bg_preview.set_label(&color_description(settings.bg_color));
+		self.font.borrow_mut().clone_from(&settings.readability_font);
+		self.bg_color.set(settings.bg_color);
 	}
 
 	pub(super) fn values(&self) -> AppearanceSettings {
@@ -268,4 +281,11 @@ impl AppearanceTab {
 			text_alignment: selection(&self.text_alignment),
 		}
 	}
+}
+
+/// Lines only wrap short with word wrap on, and the number only counts with the limit on.
+fn enable_line_length(word_wrap: CheckBox, limit_line_length: CheckBox, line_length: SpinCtrl, label: StaticText) {
+	limit_line_length.enable(word_wrap.is_checked());
+	line_length.enable(word_wrap.is_checked() && limit_line_length.is_checked());
+	label.enable(word_wrap.is_checked() && limit_line_length.is_checked());
 }

@@ -4,7 +4,7 @@ use paperback_core::{config::ConfigManager, document::PageLayout, math::MathForm
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{OPTION_PADDING, labeled_row};
+use super::{Changed, OPTION_PADDING, labeled_row};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct DocumentSettings {
@@ -97,9 +97,14 @@ pub(super) struct DocumentsTab {
 }
 
 impl DocumentsTab {
-	pub(super) fn new(panel: Panel, settings: &DocumentSettings, padding: i32) -> Self {
-		// TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
-		let note_text = t("Changing these reads your open documents again when you press OK.");
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
+		let note_text = if changed.applies_each_change() {
+			// TRANSLATORS: Note at the top of the Documents page of Settings on macOS, whose options change how a file is read, and where each change applies as it's made
+			t("Changing these reads your open documents again.")
+		} else {
+			// TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
+			t("Changing these reads your open documents again when you press OK.")
+		};
 		let note = StaticText::builder(&panel).with_label(&note_text).build();
 		// A screen reader skips text that can't take focus, but reads a property page's description as focus moves into it, as NVDA's own settings panels do.
 		panel.set_accessibility_description(&note_text);
@@ -168,22 +173,14 @@ impl DocumentsTab {
 			mark_links.show(false);
 		}
 		panel.set_sizer(sizer, true);
-		render_tables_inline.set_value(settings.render_tables_inline);
-		let layout_index =
-			PageLayout::ALL.iter().position(|layout| *layout == settings.page_layout).unwrap_or_default();
-		page_layout.set_selection(u32::try_from(layout_index).unwrap_or_default());
-		strip_running_text.set_value(settings.strip_running_text);
-		markdown_dollar_math.set_value(settings.markdown_dollar_math);
-		let table_index = braille::braille_tables()
-			.iter()
-			.position(|table| table.file_name() == settings.braille_table)
-			.unwrap_or_default();
-		braille_table.set_selection(u32::try_from(table_index).unwrap_or_default());
-		keep_braille.set_value(settings.keep_braille);
-		let form_index = MathForm::ALL.iter().position(|form| *form == settings.math_form).unwrap_or_default();
-		math_form.set_selection(u32::try_from(form_index).unwrap_or_default());
-		hide_images.set_value(settings.hide_images);
-		mark_links.set_value(settings.mark_links);
+		for check in
+			[render_tables_inline, strip_running_text, markdown_dollar_math, keep_braille, hide_images, mark_links]
+		{
+			changed.check_box(check);
+		}
+		for choice in [page_layout, braille_table, math_form] {
+			changed.choice(choice);
+		}
 		Self {
 			render_tables_inline,
 			page_layout,
@@ -195,6 +192,25 @@ impl DocumentsTab {
 			hide_images,
 			mark_links,
 		}
+	}
+
+	pub(super) fn show(&self, settings: &DocumentSettings) {
+		self.render_tables_inline.set_value(settings.render_tables_inline);
+		let layout_index =
+			PageLayout::ALL.iter().position(|layout| *layout == settings.page_layout).unwrap_or_default();
+		self.page_layout.set_selection(u32::try_from(layout_index).unwrap_or_default());
+		self.strip_running_text.set_value(settings.strip_running_text);
+		self.markdown_dollar_math.set_value(settings.markdown_dollar_math);
+		let table_index = braille::braille_tables()
+			.iter()
+			.position(|table| table.file_name() == settings.braille_table)
+			.unwrap_or_default();
+		self.braille_table.set_selection(u32::try_from(table_index).unwrap_or_default());
+		self.keep_braille.set_value(settings.keep_braille);
+		let form_index = MathForm::ALL.iter().position(|form| *form == settings.math_form).unwrap_or_default();
+		self.math_form.set_selection(u32::try_from(form_index).unwrap_or_default());
+		self.hide_images.set_value(settings.hide_images);
+		self.mark_links.set_value(settings.mark_links);
 	}
 
 	pub(super) fn values(&self) -> DocumentSettings {
