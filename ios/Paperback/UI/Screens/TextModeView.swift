@@ -24,7 +24,7 @@ struct TextModeView: View {
 				}
 			}
 		} else {
-			Text("No document open.")
+			Text(t("No document is open."))
 				.padding()
 				.foregroundStyle(.secondary)
 		}
