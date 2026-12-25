@@ -31,6 +31,52 @@ fn offline(store: &MemoryStore) -> Scribe {
 	Scribe::with_base_url(Box::new(store.clone()), "en", Url::parse("http://127.0.0.1:1").unwrap())
 }
 
+/// A signed-in Scribe whose server answers each API path as `answer` says, with a status and a body.
+fn served(answer: impl Fn(&str) -> (u16, String) + Send + 'static) -> Scribe {
+	let listener = TcpListener::bind((Ipv4Addr::LOCALHOST, 0)).unwrap();
+	let url = Url::parse(&format!("http://{}", listener.local_addr().unwrap())).unwrap();
+	thread::spawn(move || {
+		for stream in listener.incoming() {
+			let mut stream = stream.unwrap();
+			let mut request = Vec::new();
+			let mut buffer = [0; 1024];
+			while !request.windows(4).any(|end| end == b"\r\n\r\n") {
+				match stream.read(&mut buffer) {
+					Ok(read) if read > 0 => request.extend_from_slice(&buffer[..read]),
+					_ => break,
+				}
+			}
+			let request = String::from_utf8_lossy(&request).into_owned();
+			let path = request.split(' ').nth(1).unwrap_or_default();
+			let (status, body) = if path.starts_with("/api/") {
+				answer(path)
+			} else {
+				(200, r#"{"access_token": "a", "refresh_token": "r", "expires_in": 3600}"#.to_string())
+			};
+			let _ = write!(
+				stream,
+				"HTTP/1.1 {status} Status\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
+				body.len()
+			);
+		}
+	});
+	let store = MemoryStore::default();
+	store.save("saved");
+	Scribe::with_base_url(Box::new(store), "en", url)
+}
+
+fn document(is_password_needed: bool) -> DocumentSummary {
+	serde_json::from_value(serde_json::json!({
+		"id": "doc", "title": "Book", "page_count": 2, "inserted_at": "2026-11-27T03:53:52Z",
+		"is_password_needed": is_password_needed, "outputs": []
+	}))
+	.unwrap()
+}
+
+fn error(code: &str) -> String {
+	serde_json::json!({"error": {"code": code, "message": format!("The server says {code}.")}}).to_string()
+}
+
 fn redirect(query: &str) -> Url {
 	Url::parse(&format!("http://127.0.0.1:5000/oauth/scribe?{query}")).unwrap()
 }
@@ -225,4 +271,23 @@ fn a_language_without_dialects_offers_none() {
 	let catalog = Catalog::default();
 	assert!(catalog.dialects_of(Some("xx")).is_empty());
 	assert!(catalog.voices_of(None).is_empty());
+}
+
+#[tokio::test]
+async fn a_finished_document_is_reopened_in_one_request() {
+	let scribe = served(|path| match path {
+		"/api/documents/doc/reading_view" => (200, "<html><body><p>All of it</p></body></html>".to_string()),
+		_ => (500, error("unexpected")),
+	});
+	let mut conversion = Conversion::reopen(&document(false));
+	assert_eq!(conversion.next(&scribe).await.unwrap(), Update::Complete);
+	assert!(conversion.has_pages());
+	assert!(conversion.html().contains("All of it"), "{}", conversion.html());
+}
+
+#[tokio::test]
+async fn a_document_scribe_no_longer_has_gives_its_reason() {
+	let scribe = served(|_| (404, error("not_found")));
+	let error = Conversion::reopen(&document(false)).next(&scribe).await.unwrap_err();
+	assert_eq!(error.to_string(), "The server says not_found.");
 }
