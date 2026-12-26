@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:54+0000\n"
+"POT-Creation-Date: 2026-12-26 00:34+0000\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2091,6 +2091,11 @@ msgstr "Braille Nemeth"
 msgid "Unified English Braille"
 msgstr "Unified English Braille"
 
+#. TRANSLATORS: Note at the top of the Documents page of Settings on macOS, whose options change how a file is read, and where each change applies as it's made
+#, fuzzy
+msgid "Changing these reads your open documents again."
+msgstr "Thay đổi các tùy chọn này sẽ đọc lại các tài liệu bạn đang mở."
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
@@ -2250,6 +2255,11 @@ msgstr "Sau 1 ngày"
 msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "Sau %d giờ"
+
+#. TRANSLATORS: Title of the Settings dialog
+#, fuzzy
+msgid "Settings"
+msgstr "Cài đặt"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2423,7 +2433,7 @@ msgstr "Đang đăng nhập..."
 msgid "Paperback couldn't load your conversion settings: %s"
 msgstr "Paperback không thể tải cài đặt chuyển đổi của bạn: %s"
 
-#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+#. TRANSLATORS: Error shown when Scribe doesn't take the changed conversion settings, after Settings closes or, on macOS, as they change. %s is the reason.
 #, fuzzy
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
 msgstr "Paperback không thể lưu cài đặt chuyển đổi Scribe của bạn: %s"
@@ -2583,11 +2593,6 @@ msgstr "Nhập một mẫu cho quy tắc."
 msgid "The regular expression isn't valid: %s"
 msgstr "Biểu thức chính quy không hợp lệ: %s"
 
-#. TRANSLATORS: Title of the Settings dialog
-#, fuzzy
-msgid "Settings"
-msgstr "Cài đặt"
-
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
 msgstr "Chung"
@@ -2613,6 +2618,7 @@ msgstr "Giao diện"
 msgid "Documents"
 msgstr "Tài liệu"
 
+#. TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
 #, fuzzy
 msgid "Scribe"
 msgstr "Scribe"
