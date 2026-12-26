@@ -11,12 +11,14 @@ use crate::{
 		convert::html_to_text::{HtmlSourceMode, HtmlToText},
 		util::{path::extract_title_from_path, toc::build_toc_from_headings},
 	},
+	t,
 	util::encoding::convert_to_utf8,
 };
 
 /// Shared by rendering and source lookup, which must agree to keep block anchors in sync.
 const fn markdown_options(dollar_math: bool) -> Options {
-	let options = Options::ENABLE_TABLES.union(Options::ENABLE_YAML_STYLE_METADATA_BLOCKS);
+	let options =
+		Options::ENABLE_TABLES.union(Options::ENABLE_YAML_STYLE_METADATA_BLOCKS).union(Options::ENABLE_TASKLISTS);
 	if dollar_math { options.union(Options::ENABLE_MATH) } else { options }
 }
 
@@ -74,6 +76,18 @@ pub fn markdown_to_html(markdown_text: &str, dollar_math: bool) -> String {
 			}
 			Event::Start(Tag::Image { .. }) => image_depth += 1,
 			Event::End(TagEnd::Image) => image_depth -= 1,
+			Event::TaskListMarker(checked) => {
+				// Words rather than an `<input>`, which the text converter drops, or a symbol, which not every voice speaks.
+				let state = if *checked {
+					// TRANSLATORS: State of a ticked item in a document's task list, shown in square brackets before its text, e.g. "[Checked] Buy milk"
+					t("Checked")
+				} else {
+					// TRANSLATORS: State of an unticked item in a document's task list, shown in square brackets before its text, e.g. "[Not checked] Buy milk"
+					t("Not checked")
+				};
+				events.push(Event::Text(format!("[{state}] ").into()));
+				continue;
+			}
 			_ => {}
 		}
 		let (latex, display, delimiter) = match &event {
@@ -345,6 +359,21 @@ mod tests {
 			"ids: {ids:?} text: {text:?}"
 		);
 		assert!(!text.contains("pb-block"), "anchors must not leak into text: {text:?}");
+	}
+
+	#[test]
+	fn task_list_items_say_whether_they_are_checked() {
+		let doc =
+			parse_markdown("- [x] Done\n- [X] Also\n- [ ] To *do*\n  1. [ ] Nested\n- Plain [x]\n\n[x] Not a list");
+		assert_eq!(
+			doc.buffer.content,
+			"• [Checked] Done\n• [Checked] Also\n• [Not checked] To do\n1. [Not checked] Nested\n• Plain [x]\n[x] Not a list"
+		);
+		let items: Vec<_> =
+			doc.buffer.markers.iter().filter(|marker| marker.mtype == MarkerType::ListItem).map(|m| &m.text).collect();
+		assert_eq!(items[0], "[Checked] Done");
+		// Loose lists wrap each item's text in a paragraph.
+		assert_eq!(parse_markdown("- [x] One\n\n- [ ] Two").buffer.content, "• [Checked] One\n• [Not checked] Two");
 	}
 
 	#[test]
