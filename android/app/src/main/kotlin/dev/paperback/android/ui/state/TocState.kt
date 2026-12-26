@@ -8,8 +8,9 @@ import uniffi.paperback.TocEntry
 /** One object rather than two flows so a recomposition can never pair a fresh active row with a stale expansion set and scroll to the wrong place. */
 data class TocUiState(val expandedIndices: Set<Int> = emptySet(), val activeIndex: Int? = null)
 
-/** Expansion survives between openings so a branch the reader opened is open again; only the active row is recomputed. */
+/** Chapters start visible; expansion choices survive reopening, and the active row's ancestors are always revealed. */
 class TocState {
+	private var preparedToc: List<TocEntry> = emptyList()
 	private val _state = MutableStateFlow(TocUiState())
 	val state: StateFlow<TocUiState> = _state.asStateFlow()
 
@@ -26,8 +27,14 @@ class TocState {
 			_state.value = _state.value.copy(activeIndex = null)
 			return
 		}
+		val initiallyExpanded = if (toc != preparedToc) {
+			toc.indices.filter { it + 1 < toc.size && toc[it + 1].level > toc[it].level }.toSet()
+		} else {
+			emptySet()
+		}
+		preparedToc = toc
 		_state.value = TocUiState(
-			expandedIndices = _state.value.expandedIndices + ancestorsOf(toc, activeIndex),
+			expandedIndices = _state.value.expandedIndices + initiallyExpanded + ancestorsOf(toc, activeIndex),
 			activeIndex = activeIndex
 		)
 	}

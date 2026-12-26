@@ -493,6 +493,47 @@ mod tests {
 		assert!(doc.buffer.content.contains("Opening line."), "{}", doc.buffer.content);
 	}
 
+	#[test]
+	fn a_zipped_book_keeps_nested_chapters_and_their_character_positions() {
+		let body = concat!(
+			"<body><title><p>Книга</p></title>",
+			"<section><title><p>Часть первая</p></title><p>Вступление.</p>",
+			"<section><title><p>Глава один</p></title><p>Первый текст.</p></section>",
+			"<section><title><p>Глава два</p></title><p>Второй текст.</p></section></section>",
+			"<section><title><p>Часть вторая</p></title><p>Конец.</p></section></body>"
+		);
+		let mut zipped = Cursor::new(Vec::new());
+		{
+			let mut writer = ZipWriter::new(&mut zipped);
+			writer.start_file("nested/book.fb2", SimpleFileOptions::default()).unwrap();
+			io::Write::write_all(&mut writer, fb2_document("", body).as_bytes()).unwrap();
+			writer.finish().unwrap();
+		}
+		let dir = TempDir::new("fb2-zip-toc");
+		let path = dir.write_str("book.fb2.zip", zipped.into_inner());
+		let doc = parser::parse_document(&ParserContext::new(path)).expect("a zipped FB2 book opens");
+		assert_eq!(doc.toc_items.len(), 1);
+		let book = &doc.toc_items[0];
+		assert_eq!(book.name, "Книга");
+		assert_eq!(book.children.len(), 2);
+		let part = &book.children[0];
+		assert_eq!(part.name, "Часть первая");
+		assert_eq!(part.children.len(), 2);
+		assert!(part.children.iter().all(|chapter| chapter.children.is_empty()));
+		assert!(book.children[1].children.is_empty());
+		let entries = [book, part, &part.children[0], &part.children[1], &book.children[1]];
+		let expected = ["Книга", "Часть первая", "Глава один", "Глава два", "Часть вторая"];
+		for (entry, title) in entries.iter().zip(expected) {
+			assert_eq!(entry.name, title);
+			let byte_offset = doc.buffer.content.find(title).expect("the chapter title is in the text");
+			assert_eq!(entry.offset.get(), doc.buffer.content[..byte_offset].chars().count());
+			let at_position: String =
+				doc.buffer.content.chars().skip(entry.offset.get()).take(title.chars().count()).collect();
+			assert_eq!(at_position, title);
+		}
+		assert!(entries.windows(2).all(|pair| pair[0].offset < pair[1].offset));
+	}
+
 	fn parse_ok(contents: &str) -> Document {
 		parse_fb2(contents).expect("parse fb2 document")
 	}

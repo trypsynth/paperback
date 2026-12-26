@@ -19,6 +19,8 @@ media3 = "1.11.1"
 jna = "5.19.1"
 
 [libraries]
+robolectric = { module = "org.robolectric:robolectric", version = "4.18.1" }
+mockito-core = { module = "org.mockito:mockito-core", version = "5.25.0" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "androidxCore" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidxActivity" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidxComposeBom" }

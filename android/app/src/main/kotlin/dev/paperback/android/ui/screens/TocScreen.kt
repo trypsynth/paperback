@@ -78,6 +78,12 @@ fun TocScreen(viewModel: MainScreenViewModel = viewModel(), onDismiss: () -> Uni
 				// Otherwise the navigation bar half covers the last row; the top bar pads itself.
 				contentPadding = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom).asPaddingValues()
 			) {
+				if (toc.isEmpty()) {
+					item {
+						// TRANSLATORS: Explanation on the contents screen when the document has no chapters
+						Text(t("No table of contents."), modifier = Modifier.padding(16.dp))
+					}
+				}
 				items(visibleTocIndices.size) { i ->
 					val originalIndex = visibleTocIndices[i]
 					val item = toc[originalIndex]
