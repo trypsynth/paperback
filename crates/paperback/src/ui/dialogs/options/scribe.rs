@@ -1,4 +1,4 @@
-//! The Scribe tab: signing in to Pneuma Solutions' Scribe for Documents, and the account's conversion defaults. Signing in and out takes effect at once, as it happens in the browser; the defaults are saved on OK.
+//! The Scribe tab: signing in to Pneuma Solutions' Scribe for Documents, and the account's conversion defaults. Signing in and out takes effect at once, as it happens in the browser; the defaults are saved on OK, or on macOS as they change.
 
 mod defaults;
 
@@ -21,7 +21,7 @@ use wxdragon::{
 	utils::{BrowserLaunchFlags, launch_default_browser},
 };
 
-use super::OPTION_PADDING;
+use super::{Changed, OPTION_PADDING};
 use crate::{scribe, translation_manager::TranslationManager};
 
 /// Long enough to make an account in the browser first.
@@ -36,6 +36,7 @@ pub(super) struct ScribeTab {
 	defaults: Defaults,
 	/// Set while the browser is out signing in, to cancel it.
 	waiting: Rc<RefCell<Option<Arc<AtomicBool>>>>,
+	changed: Changed,
 }
 
 /// Stops the sign-in listener when the wait for it is dropped, as it is when Settings closes.
@@ -48,7 +49,7 @@ impl Drop for CancelOnDrop {
 }
 
 impl ScribeTab {
-	pub(super) fn new(panel: Panel, padding: i32) -> Self {
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		let status = StaticText::builder(&panel).build();
 		let _ = live_region::set_live_region(&status);
 		let account = Button::builder(&panel).build();
@@ -58,10 +59,10 @@ impl ScribeTab {
 		sizer.add(&status, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&account, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&manage, 0, SizerFlag::All, OPTION_PADDING);
-		let defaults = Defaults::new(panel, padding);
+		let defaults = Defaults::new(panel, padding, changed);
 		sizer.add(&defaults.form, 0, SizerFlag::Expand, 0);
 		panel.set_sizer(sizer, true);
-		let tab = Self { panel, status, account, manage, defaults, waiting: Rc::default() };
+		let tab = Self { panel, status, account, manage, defaults, waiting: Rc::default(), changed: changed.clone() };
 		if scribe::shared().is_signed_in() {
 			// TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
 			tab.show(true, &t("Checking your Scribe account..."), false);
@@ -94,6 +95,7 @@ impl ScribeTab {
 			self.defaults.clear();
 		}
 		self.panel.layout();
+		self.changed.resized();
 		if announce {
 			live_region::announce(self.status, message);
 		}
@@ -192,13 +194,13 @@ impl ScribeTab {
 		});
 	}
 
-	/// Sends the conversion defaults changed on this tab, from `frame` since Settings is closing.
+	/// Sends the conversion defaults changed on this tab, from `frame`, which outlives Settings.
 	pub(super) fn save(&self, frame: Frame) {
 		let Some(update) = self.defaults.changes() else { return };
 		let scribe = scribe::shared();
 		spawn_for(&frame, async move {
 			if let Err(error) = background(async move { scribe.update_settings(update).await }).await {
-				// TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+				// TRANSLATORS: Error shown when Scribe doesn't take the changed conversion settings, after Settings closes or, on macOS, as they change. %s is the reason.
 				let message = t("Paperback couldn't save your Scribe conversion settings: %s").replacen(
 					"%s",
 					&describe(&error),

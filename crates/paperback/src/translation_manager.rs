@@ -126,6 +126,7 @@ mod tests {
 		translations.set_loader(WxStdCatalogLoader);
 		translations.set_language_str("de");
 		assert!(translations.add_std_catalog(), "add_std_catalog should load the embedded wxstd catalog");
-		assert_eq!(translations.get_string("Cancel", "wxstd-3.3").as_deref(), Some("Abbrechen"));
+		// Any domain: wxWidgets names its catalog by its own version, such as `wxstd-3.4`, which changes with each update.
+		assert_eq!(translations.get_string("Cancel", "").as_deref(), Some("Abbrechen"));
 	}
 }

@@ -1,6 +1,9 @@
 //! The Audio tab: playing audio books and narration, and the voice that reads aloud.
 
-use std::{cell::RefCell, rc::Rc};
+use std::{
+	cell::{Cell, RefCell},
+	rc::Rc,
+};
 
 use paperback_core::{
 	config::{ConfigManager, DocumentSpeech},
@@ -10,7 +13,8 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::{
-	super::link_spin_label, OPTION_PADDING, labeled_choice, labeled_row, speech_dictionary::show_speech_dictionary,
+	super::link_spin_label, Changed, OPTION_PADDING, labeled_choice, labeled_row,
+	speech_dictionary::show_speech_dictionary,
 };
 use crate::{
 	read_aloud::{self, version_64_bit},
@@ -140,13 +144,13 @@ pub(super) struct AudioTab {
 }
 
 impl AudioTab {
-	/// `has_book` enables keeping the voice to the open book.
+	/// `has_speech` is whether read aloud has an engine, which gives the tab its Read Aloud group.
 	pub(super) fn new(
 		panel: Panel,
-		settings: &AudioSettings,
 		padding: i32,
-		has_book: bool,
+		has_speech: bool,
 		play_sample: PlaySample,
+		changed: &Changed,
 	) -> Self {
 		// In the order of `BookmarkSoundMode::to_config`.
 		let mut bookmark_sound_choices = vec![
@@ -200,22 +204,33 @@ impl AudioTab {
 		sizer.add(&sync_caret_to_audio, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(seek_amount_label, &seek_amount, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&seek_continues_into_next_file, 0, SizerFlag::All, OPTION_PADDING);
-		let speech = settings.speech.as_ref().map(|speech| {
-			let (section, section_sizer) = SpeechSection::new(panel, speech, padding, has_book, play_sample);
+		let speech = has_speech.then(|| {
+			let (section, section_sizer) = SpeechSection::new(panel, padding, play_sample, changed);
 			sizer.add_sizer(&section_sizer, 0, SizerFlag::Expand | SizerFlag::All, OPTION_PADDING);
 			section
 		});
 		panel.set_sizer(sizer, true);
-		bookmark_sound_mode.set_selection(u32::try_from(settings.bookmark_sound_mode.to_config()).unwrap_or(1));
-		sync_caret_to_audio.set_value(settings.sync_caret_to_audio);
+		changed.choice(bookmark_sound_mode);
+		changed.choice(seek_amount);
+		changed.check_box(sync_caret_to_audio);
+		changed.check_box(seek_continues_into_next_file);
+		Self { bookmark_sound_mode, sync_caret_to_audio, seek_amount, seek_continues_into_next_file, speech }
+	}
+
+	/// `has_book` enables keeping the voice to the open book.
+	pub(super) fn show(&self, settings: &AudioSettings, has_book: bool) {
+		self.bookmark_sound_mode.set_selection(u32::try_from(settings.bookmark_sound_mode.to_config()).unwrap_or(1));
+		self.sync_caret_to_audio.set_value(settings.sync_caret_to_audio);
 		let seek_index = AUDIO_SEEK_AMOUNTS_SECONDS
 			.iter()
 			.position(|&seconds| seconds == settings.audio_seek_amount_seconds)
 			.or_else(|| AUDIO_SEEK_AMOUNTS_SECONDS.iter().position(|&seconds| seconds == DEFAULT_SEEK_AMOUNT_SECONDS))
 			.unwrap_or(1);
-		seek_amount.set_selection(u32::try_from(seek_index).unwrap_or(1));
-		seek_continues_into_next_file.set_value(settings.audio_seek_continues_into_next_file);
-		Self { bookmark_sound_mode, sync_caret_to_audio, seek_amount, seek_continues_into_next_file, speech }
+		self.seek_amount.set_selection(u32::try_from(seek_index).unwrap_or(1));
+		self.seek_continues_into_next_file.set_value(settings.audio_seek_continues_into_next_file);
+		if let (Some(section), Some(speech)) = (&self.speech, &settings.speech) {
+			section.show(speech, has_book);
+		}
 	}
 
 	pub(super) fn values(&self) -> AudioSettings {
@@ -248,18 +263,14 @@ struct SpeechSection {
 	pitch: Slider,
 	pause: SpinCtrl,
 	this_book_only: CheckBox,
-	has_book: bool,
+	has_book: Rc<Cell<bool>>,
 	rules: Rc<RefCell<Vec<SpeechRule>>>,
+	/// The engine whose voices are listed, and whether 32-bit duplicates were left out, so showing the same settings again needn't ask the engine for its voices.
+	listed: Rc<RefCell<Option<(String, bool)>>>,
 }
 
 impl SpeechSection {
-	fn new(
-		panel: Panel,
-		settings: &SpeechSettings,
-		padding: i32,
-		has_book: bool,
-		play_sample: PlaySample,
-	) -> (Self, StaticBoxSizer) {
+	fn new(panel: Panel, padding: i32, play_sample: PlaySample, changed: &Changed) -> (Self, StaticBoxSizer) {
 		// TRANSLATORS: Label of the group of read aloud settings on the Audio tab of Settings: engine, voice, rate, pitch and pauses
 		let group = StaticBox::builder(&panel).with_label(&t("Read Aloud")).build();
 		let sizer = StaticBoxSizerBuilder::new_with_box(&group, Orientation::Vertical).build();
@@ -267,12 +278,9 @@ impl SpeechSection {
 		let engine_label_text = t("&Engine:");
 		let engine_label = StaticText::builder(&group).with_label(&engine_label_text).build();
 		let engine = Choice::builder(&group).build();
-		let engines = read_aloud::engines();
-		for (_, name) in engines {
+		for (_, name) in read_aloud::engines() {
 			engine.append(name);
 		}
-		let engine_index = engines.iter().position(|(id, _)| *id == settings.engine).unwrap_or(0);
-		engine.set_selection(u32::try_from(engine_index).unwrap_or(0));
 		// TRANSLATORS: Label of the list of voices on the Audio tab of Settings
 		let voice_label_text = t("&Voice:");
 		let voice_label = StaticText::builder(&group).with_label(&voice_label_text).build();
@@ -280,37 +288,27 @@ impl SpeechSection {
 		// Opening Settings is when voices installed since are looked for.
 		#[cfg(windows)]
 		read_aloud::forget_voices();
-		let voice_ids = Rc::new(RefCell::new(fill_voices(
-			voice,
-			voices(&settings.engine),
-			settings.voice.as_deref(),
-			settings.hide_32_bit_duplicates,
-		)));
+		let voice_ids = Rc::new(RefCell::new(Vec::new()));
 		let hide_32_bit_duplicates = CheckBox::builder(&group)
 			// TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
 			.with_label(&t("&Hide 32-bit voices that also have a 64-bit version"))
 			.build();
-		hide_32_bit_duplicates.set_value(settings.hide_32_bit_duplicates);
-		hide_32_bit_duplicates.enable(settings.engine == SAPI5);
 		// Only Windows has voices of two kinds.
 		hide_32_bit_duplicates.show(cfg!(windows));
 		// TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 		let rate_label = StaticText::builder(&group).with_label(&t("&Rate:")).build();
-		let rate = slider(&group, settings.rate);
+		let rate = slider(&group);
 		// TRANSLATORS: Label of the speech pitch slider on the Audio tab of Settings
 		let pitch_label = StaticText::builder(&group).with_label(&t("Pi&tch:")).build();
-		let pitch = slider(&group, settings.pitch);
+		let pitch = slider(&group);
 		// TRANSLATORS: Label of the silence added after each paragraph read aloud, in milliseconds
 		let pause_label =
 			StaticText::builder(&group).with_label(&t("Pause after each para&graph (milliseconds):")).build();
 		let pause = SpinCtrl::builder(&group).with_range(0, 1000).build();
 		link_spin_label(pause, pause_label);
-		pause.set_value(settings.paragraph_pause_ms.clamp(0, 1000));
 		// TRANSLATORS: Check box on the Audio tab of Settings that keeps the voice, rate and pitch to the open book
 		let this_book_only =
 			CheckBox::builder(&group).with_label(&t("Use this voice, rate and pitch for this &book only")).build();
-		this_book_only.set_value(has_book && settings.this_book_only);
-		this_book_only.enable(has_book);
 		// TRANSLATORS: Button on the Audio tab of Settings that speaks a sample with the chosen voice, rate and pitch
 		let sample = Button::builder(&group).with_label(&t("Play Sa&mple")).build();
 		// TRANSLATORS: Button on the Audio tab of Settings that opens the speech dictionary, which changes how words are read aloud
@@ -326,7 +324,8 @@ impl SpeechSection {
 		sizer.add(&this_book_only, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&sample, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&dictionary, 0, SizerFlag::All, OPTION_PADDING);
-		let rules = Rc::new(RefCell::new(settings.rules.clone()));
+		let rules = Rc::new(RefCell::new(Vec::new()));
+		let listed = Rc::new(RefCell::new(None));
 		let section = Self {
 			engine,
 			voice,
@@ -336,35 +335,77 @@ impl SpeechSection {
 			pitch,
 			pause,
 			this_book_only,
-			has_book,
+			has_book: Rc::default(),
 			rules: Rc::clone(&rules),
+			listed: Rc::clone(&listed),
 		};
+		let dictionary_changed = changed.clone();
 		dictionary.on_click(move |_| {
 			let edited = show_speech_dictionary(&panel, &rules.borrow(), &voices(&chosen_engine(engine)));
 			if let Some(edited) = edited {
 				*rules.borrow_mut() = edited;
+				dictionary_changed.now();
 			}
 			dictionary.set_focus();
 		});
-		let reload_ids = Rc::clone(&section.voice_ids);
+		let (reload_ids, reload_listed, engine_changed) =
+			(Rc::clone(&section.voice_ids), Rc::clone(&listed), changed.clone());
 		// Each engine has voices of its own, so changing it lists them, starting from the system's default.
 		engine.on_selection_changed(move |_| {
 			let id = chosen_engine(engine);
+			let hide = hide_32_bit_duplicates.is_checked();
 			hide_32_bit_duplicates.enable(id == SAPI5);
-			*reload_ids.borrow_mut() = fill_voices(voice, voices(&id), None, hide_32_bit_duplicates.is_checked());
+			*reload_ids.borrow_mut() = fill_voices(voice, voices(&id), None, hide);
+			*reload_listed.borrow_mut() = Some((id, hide));
+			// After the voices, which the change reads.
+			engine_changed.now();
 		});
-		let filtered_ids = Rc::clone(&section.voice_ids);
+		let (filtered_ids, filtered_listed, filter_changed) =
+			(Rc::clone(&section.voice_ids), Rc::clone(&listed), changed.clone());
 		hide_32_bit_duplicates.on_toggled(move |_| {
 			let chosen = chosen_voice(voice, &filtered_ids.borrow());
-			let hide = hide_32_bit_duplicates.is_checked();
-			*filtered_ids.borrow_mut() = fill_voices(voice, voices(&chosen_engine(engine)), chosen.as_deref(), hide);
+			let (id, hide) = (chosen_engine(engine), hide_32_bit_duplicates.is_checked());
+			*filtered_ids.borrow_mut() = fill_voices(voice, voices(&id), chosen.as_deref(), hide);
+			*filtered_listed.borrow_mut() = Some((id, hide));
+			filter_changed.now();
 		});
+		changed.choice(voice);
+		changed.slider(rate);
+		changed.slider(pitch);
+		changed.spin(pause);
+		changed.check_box(this_book_only);
 		let sample_ids = Rc::clone(&section.voice_ids);
 		sample.on_click(move |_| {
 			let chosen = chosen_voice(voice, &sample_ids.borrow());
 			play_sample(&chosen_engine(engine), chosen, rate.get_value(), pitch.get_value());
 		});
 		(section, sizer)
+	}
+
+	fn show(&self, settings: &SpeechSettings, has_book: bool) {
+		let engine_index = read_aloud::engines().iter().position(|(id, _)| *id == settings.engine).unwrap_or(0);
+		self.engine.set_selection(u32::try_from(engine_index).unwrap_or(0));
+		self.hide_32_bit_duplicates.set_value(settings.hide_32_bit_duplicates);
+		self.hide_32_bit_duplicates.enable(settings.engine == SAPI5);
+		let listing = (settings.engine.clone(), settings.hide_32_bit_duplicates);
+		if self.listed.borrow().as_ref() == Some(&listing) {
+			select_voice(self.voice, &self.voice_ids.borrow(), settings.voice.as_deref());
+		} else {
+			*self.voice_ids.borrow_mut() = fill_voices(
+				self.voice,
+				voices(&settings.engine),
+				settings.voice.as_deref(),
+				settings.hide_32_bit_duplicates,
+			);
+			*self.listed.borrow_mut() = Some(listing);
+		}
+		self.rate.set_value(settings.rate.clamp(0, 100));
+		self.pitch.set_value(settings.pitch.clamp(0, 100));
+		self.pause.set_value(settings.paragraph_pause_ms.clamp(0, 1000));
+		self.this_book_only.set_value(has_book && settings.this_book_only);
+		self.this_book_only.enable(has_book);
+		self.has_book.set(has_book);
+		self.rules.borrow_mut().clone_from(&settings.rules);
 	}
 
 	fn values(&self) -> SpeechSettings {
@@ -375,20 +416,15 @@ impl SpeechSection {
 			pitch: self.pitch.get_value(),
 			paragraph_pause_ms: self.pause.value(),
 			hide_32_bit_duplicates: self.hide_32_bit_duplicates.is_checked(),
-			this_book_only: self.has_book && self.this_book_only.is_checked(),
+			this_book_only: self.has_book.get() && self.this_book_only.is_checked(),
 			rules: self.rules.borrow().clone(),
 		}
 	}
 }
 
 /// Up and Page Up raise the value, which a native Windows slider would lower (#1273).
-fn slider(parent: &dyn WxWidget, value: i32) -> Slider {
-	Slider::builder(parent)
-		.with_value(value.clamp(0, 100))
-		.with_min_value(0)
-		.with_max_value(100)
-		.with_natural_keys(true)
-		.build()
+fn slider(parent: &dyn WxWidget) -> Slider {
+	Slider::builder(parent).with_value(50).with_min_value(0).with_max_value(100).with_natural_keys(true).build()
 }
 
 fn chosen_engine(engine: Choice) -> String {
@@ -429,9 +465,15 @@ fn fill_voices(
 	for voice in &voices {
 		choice.append(&format!("{}, {}", voice.name, language_label(&voice.language)));
 	}
-	let index = selected.and_then(|id| voices.iter().position(|voice| voice.id == id)).map_or(0, |index| index + 1);
+	let ids = voices.into_iter().map(|voice| voice.id).collect::<Vec<_>>();
+	select_voice(choice, &ids, selected.as_deref());
+	ids
+}
+
+/// Selects the voice `selected` among `voice_ids`, the ids listed after "System default", or "System default" if it isn't there.
+fn select_voice(choice: Choice, voice_ids: &[String], selected: Option<&str>) {
+	let index = selected.and_then(|id| voice_ids.iter().position(|voice| voice == id)).map_or(0, |index| index + 1);
 	choice.set_selection(u32::try_from(index).unwrap_or(0));
-	voices.into_iter().map(|voice| voice.id).collect()
 }
 
 fn without_32_bit_duplicates(voices: &[Voice]) -> Vec<Voice> {
