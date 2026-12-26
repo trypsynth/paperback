@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:54+0000\n"
+"POT-Creation-Date: 2026-12-26 00:34+0000\n"
 "PO-Revision-Date: 2026-04-19 15:24-0300\n"
 "Last-Translator: Marco Paulinelli <mpaulinelli@gmail.com>\n"
 "Language-Team: \n"
@@ -2066,6 +2066,11 @@ msgstr "Braille Nemeth"
 msgid "Unified English Braille"
 msgstr "Unified English Braille"
 
+#. TRANSLATORS: Note at the top of the Documents page of Settings on macOS, whose options change how a file is read, and where each change applies as it's made
+#, fuzzy
+msgid "Changing these reads your open documents again."
+msgstr "Alterar estas opções recarrega seus documentos abertos."
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 #, fuzzy
 msgid "Changing these reads your open documents again when you press OK."
@@ -2226,6 +2231,11 @@ msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "Após %d hora"
 msgstr[1] "Após %d horas"
+
+#. TRANSLATORS: Title of the Settings dialog
+#, fuzzy
+msgid "Settings"
+msgstr "Configurações"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2400,7 +2410,7 @@ msgstr "Conectando..."
 msgid "Paperback couldn't load your conversion settings: %s"
 msgstr "O Paperback não conseguiu carregar suas configurações de conversão: %s"
 
-#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+#. TRANSLATORS: Error shown when Scribe doesn't take the changed conversion settings, after Settings closes or, on macOS, as they change. %s is the reason.
 #, fuzzy
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
 msgstr "O Paperback não conseguiu salvar suas configurações de conversão do Scribe: %s"
@@ -2560,11 +2570,6 @@ msgstr "Digite um padrão para a regra."
 msgid "The regular expression isn't valid: %s"
 msgstr "A expressão regular não é válida: %s"
 
-#. TRANSLATORS: Title of the Settings dialog
-#, fuzzy
-msgid "Settings"
-msgstr "Configurações"
-
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
 msgstr "Geral"
@@ -2589,6 +2594,7 @@ msgstr "Aparência"
 msgid "Documents"
 msgstr "Documentos"
 
+#. TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
 #, fuzzy
 msgid "Scribe"
 msgstr "Scribe"

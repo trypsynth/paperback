@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:54+0000\n"
+"POT-Creation-Date: 2026-12-26 00:34+0000\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -1767,6 +1767,11 @@ msgstr "Nemeth-braille"
 msgid "Unified English Braille"
 msgstr "Unified English Braille"
 
+#. TRANSLATORS: Note at the top of the Documents page of Settings on macOS, whose options change how a file is read, and where each change applies as it's made
+#, fuzzy
+msgid "Changing these reads your open documents again."
+msgstr "A módosítás hatására a megnyitott dokumentumok újra be lesznek olvasva."
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr "Ha ezeket módosítja, az OK gomb megnyomásakor a program újra beolvassa a megnyitott dokumentumokat."
@@ -1904,6 +1909,10 @@ msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] "%d óra múlva"
 msgstr[1] "%d óra múlva"
+
+#. TRANSLATORS: Title of the Settings dialog
+msgid "Settings"
+msgstr "Beállítások"
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2045,7 +2054,7 @@ msgstr "Bejelentkezés..."
 msgid "Paperback couldn't load your conversion settings: %s"
 msgstr "A Paperback nem tudta betölteni a konvertálási beállításokat: %s"
 
-#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+#. TRANSLATORS: Error shown when Scribe doesn't take the changed conversion settings, after Settings closes or, on macOS, as they change. %s is the reason.
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
 msgstr "A Paperback nem tudta menteni a Scribe konvertálási beállításait: %s"
 
@@ -2174,10 +2183,6 @@ msgstr "Adjon meg egy mintát a szabályhoz."
 msgid "The regular expression isn't valid: %s"
 msgstr "A reguláris kifejezés nem érvényes: %s"
 
-#. TRANSLATORS: Title of the Settings dialog
-msgid "Settings"
-msgstr "Beállítások"
-
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
 msgstr "Általános"
@@ -2199,6 +2204,7 @@ msgstr "Megjelenés"
 msgid "Documents"
 msgstr "Dokumentumok"
 
+#. TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
 msgid "Scribe"
 msgstr "Scribe"
 

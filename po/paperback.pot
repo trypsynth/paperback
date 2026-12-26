@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 19:54+0000\n"
+"POT-Creation-Date: 2026-12-26 00:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1744,6 +1744,10 @@ msgstr ""
 msgid "Unified English Braille"
 msgstr ""
 
+#. TRANSLATORS: Note at the top of the Documents page of Settings on macOS, whose options change how a file is read, and where each change applies as it's made
+msgid "Changing these reads your open documents again."
+msgstr ""
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr ""
@@ -1877,6 +1881,10 @@ msgid "After %d hour"
 msgid_plural "After %d hours"
 msgstr[0] ""
 msgstr[1] ""
+
+#. TRANSLATORS: Title of the Settings dialog
+msgid "Settings"
+msgstr ""
 
 #. TRANSLATORS: Option to show a compact Go navigation menu in the menu bar
 msgid "Show compact &go menu"
@@ -2017,7 +2025,7 @@ msgstr ""
 msgid "Paperback couldn't load your conversion settings: %s"
 msgstr ""
 
-#. TRANSLATORS: Error shown after Settings closes when Scribe doesn't take the changed conversion settings. %s is the reason.
+#. TRANSLATORS: Error shown when Scribe doesn't take the changed conversion settings, after Settings closes or, on macOS, as they change. %s is the reason.
 msgid "Paperback couldn't save your Scribe conversion settings: %s"
 msgstr ""
 
@@ -2146,10 +2154,6 @@ msgstr ""
 msgid "The regular expression isn't valid: %s"
 msgstr ""
 
-#. TRANSLATORS: Title of the Settings dialog
-msgid "Settings"
-msgstr ""
-
 #. TRANSLATORS: Tab label for the General options panel
 msgid "General"
 msgstr ""
@@ -2171,6 +2175,7 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
+#. TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
 msgid "Scribe"
 msgstr ""
 
