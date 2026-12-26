@@ -258,6 +258,17 @@ fun MainScreenTopBar(
 		if (activeTab != null && !isAudioOnly) {
 			ReadingModeSwitch(isTextMode, onTextModeChange)
 		}
+		if (activeTab != null) {
+			TextButton(
+				onClick = onTocOpen,
+				modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+			) {
+				Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
+				Spacer(modifier = Modifier.width(8.dp))
+				// TRANSLATORS: Button on the main reading screen that opens the current book's chapters
+				Text(t("Table of Contents"))
+			}
+		}
 	}
 }
 

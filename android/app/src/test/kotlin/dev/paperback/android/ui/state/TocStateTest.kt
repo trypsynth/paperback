@@ -74,6 +74,33 @@ class TocStateTest {
 	}
 
 	@Test
+	fun `opening at the book title exposes nested chapters in every branch`() {
+		val state = TocState()
+		val toc = toc(0L to 0, 10L to 1, 20L to 2, 30L to 1, 40L to 2)
+		state.pointAt(toc, 0)
+		assertEquals(0, state.state.value.activeIndex)
+		assertEquals(setOf(0, 1, 3), state.state.value.expandedIndices)
+	}
+
+	@Test
+	fun `reopening preserves a collapsed branch outside the active chapter`() {
+		val state = TocState()
+		val toc = toc(0L to 0, 10L to 1, 20L to 2, 30L to 1, 40L to 2)
+		state.pointAt(toc, 0)
+		state.toggleExpanded(3)
+		state.pointAt(toc, 10)
+		assertEquals(setOf(0, 1), state.state.value.expandedIndices)
+	}
+
+	@Test
+	fun `opening another book exposes its nested chapters too`() {
+		val state = TocState()
+		state.pointAt(toc(0L to 0), 0)
+		state.pointAt(toc(0L to 0, 10L to 1, 20L to 2), 0)
+		assertEquals(setOf(0, 1), state.state.value.expandedIndices)
+	}
+
+	@Test
 	fun `toggling an expanded row collapses it again`() {
 		val state = TocState()
 		state.toggleExpanded(2)
