@@ -195,7 +195,7 @@ impl DocumentManager {
 		};
 		let path_str = path.to_string_lossy().to_string();
 		let parse_path = reading_path(path, working_copy.as_ref()).to_string_lossy().into_owned();
-		let open = |password: &str| DocumentSession::new(&parse_path, password, &forced_extension, settings);
+		let open = |password: &str| DocumentSession::new(&parse_path, password, &forced_extension, settings.clone());
 		tracing::info!(path = %path.display(), "opening document");
 		match open(&password) {
 			Ok(session) => {
@@ -645,7 +645,7 @@ fn start_parse(dm: &Rc<Mutex<DocumentManager>>, frame: Frame, request: OpenReque
 	});
 	let parse_path = request.path.to_string_lossy().into_owned();
 	let (password, forced_extension, settings) =
-		(request.password.clone(), request.forced_extension.clone(), request.settings);
+		(request.password.clone(), request.forced_extension.clone(), request.settings.clone());
 	let dm = Rc::clone(dm);
 	parse_off_ui(
 		frame,

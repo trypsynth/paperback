@@ -6,7 +6,7 @@ use crate::{
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
 		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
-		ReplaceOutcome,
+		Rendition, ReplaceOutcome,
 	},
 	parser,
 	reader_core::record_history_position,
@@ -452,7 +452,7 @@ impl DocumentSession {
 		if !forced_extension.is_empty() {
 			context = context.with_forced_extension(forced_extension.to_string());
 		}
-		context = context.with_parse_settings(settings);
+		context = context.with_parse_settings(settings.clone());
 		let parser_flags = parser::get_parser_flags_for_context(&context);
 		let doc = parser::parse_document(&context).map_err(|e| e.to_string())?;
 		Ok(Self {
@@ -511,8 +511,8 @@ impl DocumentSession {
 	}
 
 	#[must_use]
-	pub const fn parse_settings(&self) -> ParseSettings {
-		self.parse_settings
+	pub const fn parse_settings(&self) -> &ParseSettings {
+		&self.parse_settings
 	}
 
 	/// The document as read, before any display setting.
@@ -528,6 +528,12 @@ impl DocumentSession {
 		let anchors: Vec<Anchor> = positions.iter().map(|position| Anchor::at(was, *position)).collect();
 		let places: Vec<(DocPos, &Anchor)> = positions.iter().copied().zip(&anchors).collect();
 		anchor::find(&places, was.buffer.len(), now).into_iter().map(|landing| Some(landing?.start)).collect()
+	}
+
+	/// The renditions the document can be read in, the default first; none when it has only this one.
+	#[must_use]
+	pub fn renditions(&self) -> &[Rendition] {
+		self.parsed().renditions.as_ref().map_or(&[], |renditions| &renditions.all)
 	}
 
 	#[must_use]
