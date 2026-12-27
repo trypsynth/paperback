@@ -52,6 +52,7 @@ Jos JAWS ei puhu mitään painaessasi jotain ilmoituksen aiheuttavaa näppäint�
 
 Paperback tukee seuraavia tiedostomuotoja:
 
+* Äänitiedostot (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), joissa FLAC-, Ogg- ja Opus-tiedostojen mahdollinen lukujako säilytetään
 * National Library Service -palvelun BARD-pistekirjat, joiden niteet luetaan yhtenä kirjana. Pistekirjoitus muunnetaan tavalliseksi tekstiksi kirjapaketissa ilmoitetun pistetaulukon avulla (BARD-palvelusta ladatut `.zip`-paketit tai purettujen pakettien `.bopf`-tiedostot)
 * Braille Ready File- ja Portable Embosser Format -muodossa olevat pistekirjat (`.brf`, Duxburyn ja MicroBraillen `.brl`, `.pef`), joiden pistekirjoitus muunnetaan tavalliseksi tekstiksi käyttäjän valitseman pistetaulukon avulla. Englanninkielinen kirja luetaan siinä käytetyllä pistekirjoitusjärjestelmällä (EBAE tai UEB), vaikka valittuna olisi toisen järjestelmän pistetaulukko, sillä tiedosto ei sisällä tietoa käytetystä pistekirjoitusjärjestelmästä. Yksittäisen kirjan pistekirjoitusjärjestelmän voi määrittää manuaalisesti valitsemalla Näytä > Pistekirjoitusjärjestelmä.
 * Japaninkieliset `.bes`- ja `.bet`-pistekirjoitustiedostot, jotka on luotu BES-ohjelmalla tai muilla kyseistä tiedostomuotoa tukevilla muokkausohjelmilla, muunnetaan kana-kirjoitukseksi  [MOMO](https://github.com/ji6czd/momo)-pistekirjoituskääntäjällä. Kanji-merkkien palauttaminen ei ole mahdollista, sillä vain tekstin lukutapa säilyy pistekirjoitukseksi muunnettaessa. Paperback tunnistaa otsikoiksi merkityt rivit ja muodostaa niistä sisällysluettelon.
@@ -98,7 +99,7 @@ Asiakirjan skannaus -valintaikkunassa voit määrittää seuraavat asetukset:
 * Lähde: Tasoskanneri, Yksipuolinen arkinsyöttölaite tai Kaksipuolinen arkinsyöttölaite. Luettelossa näkyvät vain skannerisi tukemat vaihtoehdot.
 * Skannaustila: Harmaasävy (oletus) tai Väri. Tekstintunnistus toimii yhtä hyvin molemmilla vaihtoehdoilla, mutta harmaasävyskannausten tiedostokoko on vain kolmasosa värillisten vastaavasta.
 * Tarkkuus: Oletusarvoisesti 300 pistettä tuumalla, joka on paras tarkkuus tekstintunnistukseen. Skannerien tukemat tarkkuudet vaihtelevat, ja Paperback ilmoittaa, jos valitsemasi tarkkuus ei ole käytettävissä.
-* Ohita tyhjät arkit: Asetus koskee arkinsyöttölaitetta ja on oletusarvoisesti poissa käytöstä. Voit ottaa sen käyttöön tarvittaessa. Lisätietoja on jäljempänä.
+* Ohita tyhjät sivut: Asetus koskee arkinsyöttölaitetta ja on oletusarvoisesti poissa käytöstä. Voit ottaa sen käyttöön tarvittaessa. Lisätietoja on jäljempänä.
 
 Paperback tallentaa nämä asetukset skannerikohtaisesti.
 
@@ -151,7 +152,7 @@ Paperback on suunniteltu ensisijaisesti näppäimistöllä käytettäväksi. All
 
 Nämä pikanäppäimet toimivat Windowsissa. Jos macOSin pikanäppäin poikkeaa Windowsin vastaavasta, se ilmoitetaan sulkeissa. Erot johtuvat pääasiassa siitä, että macOSissa Ctrl+G, Ctrl+W ja Alt+Vasen/Oikea nuoli ovat jo muiden järjestelmä- tai sovellustoimintojen käytössä.
 
-Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen näppäimistöasetteluun. Jos käytössä on jokin muu näppäimistöasettelu, paina samassa kohdassa olevaa näppäintä sen merkinnästä riippumatta. Esimerkiksi unkarilaisessa näppäimistöasettelussa é-näppäin vastaa ;-näppäintä ja á-näppäin '-näppäintä. Siksi Ctrl+' tarkoittaa Ctrl- ja á-näppäimien painamista yhdessä. Valikoissa näytetään silti amerikkalaisen näppäimistöasettelun mukaiset näppäimet. macOSissa valikoissa näytetään sen sijaan käytössä olevan näppäimistöasettelun mukaiset näppäimet.
+Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen näppäimistöasetteluun. Jos käytössä on jokin muu asettelu, paina samassa kohdassa olevaa näppäintä sen merkinnästä riippumatta. Esimerkiksi unkarilaisessa näppäimistöasettelussa `é`-näppäin vastaa `;`-näppäintä ja `á` puolestaan `'`-näppäintä. Siksi `Ctrl+'` tarkoittaa `Ctrl`- ja `á`-näppäinten samanaikaista painamista. Paperbackin Windows- ja macOS-versioiden valikoissa näytetään sen sijaan käytössä olevan näppäimistöasettelun mukaiset näppäimet. Windowsissa ne näytetään myös Muokkaa pikanäppäimiä -toiminnossa.
 
 ### Tiedosto-valikko
 
@@ -177,6 +178,9 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Alt+F9` (macOSissa `Cmd+F9`): Merkitse valinnan alkukohta.
 * `Alt+F10` (macOSissa `Cmd+F10`): Kopioi valinnan merkityn alkukohdan ja kohdistimen nykyisen sijainnin välinen teksti.
 * `Alt+Vaihto+F9` (macOSissa `Cmd+Vaihto+F9`): Palaa valinnan alkukohtaan.
+* `F6`: Laajenna valintaa taso kerrallaan siten, että valituksi tulee sana, virke, rivi, kappale, sivu ja lopuksi koko asiakirja. Rivitaszo ohitetaan macOSissa ja Linuxissa, koska sillä valittaisiin sama teksti kuin kappaletasolla.
+* `Vaihto+F6`: Pienennä valintaa taso kerrallaan ja palauta valinnan edelliset rajat.
+* `Ctrl+F6` (macOSissa `Cmd+F6`): Lue valittu teksti. Jos valittuna on kokonaisia sivuja tai koko asiakirja, tekstin lukemisen sijaan ilmoitetaan vain valinnan laajuus, esimerkiksi ”Sivu valittu”, ”2 sivua valittu” tai ”Asiakirja valittu”.
 
 ### Näytä-valikko
 
@@ -185,6 +189,8 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `F11` (macOSissa `Control+Cmd+F` eli Ctrl+Cmd+F): Ota koko näytön tila käyttöön tai poista se käytöstä.
 * `Ctrl+Vaihto+V`: Avaa nykyinen sisältö selainnäkymässä.
 * `Ctrl+U`: Näytä asiakirjan lähdekoodi uudessa välilehdessä.
+
+Jos teksti-, HTML-, Markdown- tai reStructuredText-asiakirjan merkit eivät näy oikein, valitse kohdasta Näytä > Merkistökoodaus se merkistökoodaus, jolla asiakirja on kirjoitettu. Paperback avaa asiakirjan uudelleen kyseisellä merkistökoodauksella ja tallentaa valinnan asiakirjakohtaisesti. Valitsemalla Automaattinen tunnistus voit palauttaa käyttöön merkistökoodauksen automaattisen tunnistuksen.
 
 ### Siirry-valikko
 
@@ -289,10 +295,10 @@ Scribe for Documents on Pneuma Solutionsin verkkopalvelu, joka tekee asiakirjois
 
 * **Kirjautuminen:** Asetusikkunan Scribe-välilehdellä oleva Kirjaudu sisään -painike avaa selaimen. Kirjaudu Scribe-palveluun selaimessa ja palaa sitten Paperbackiin. Tämän jälkeen välilehdellä näkyvät tilisi tiedot ja jäljellä olevien Scribe-sivujen määrä. Tilin hallinta -painike avaa tilisi Scribe-palvelun verkkosivustolla. Paperback tallentaa kirjautumistiedot Windowsissa Tunnistetietojen hallintaan ja macOSissa avainnippuun. Kirjaudu ulos -toiminto poistaa tallennetut kirjautumistiedot.
 * **Muunnosten oletusasetukset:** Scribe-välilehdellä voit määrittää myös Scribe-tilisi uusien muunnosten oletusasetukset, joita ovat esimerkiksi kieli ja murre, puheääni, sen sukupuoli ja puhenopeus sekä pistetaulukko ja rivillä olevien pistesolujen määrä. Nämä asetukset ovat yhteisiä Scribe-palvelun verkkosivustolle ja sovelluksille. Muutokset tallennetaan valitsemalla OK.
-* **Palvelut > Scribe > Muunna asiakirja** muuntaa avoinna olevan asiakirjan tai jonkin muun valitsemasi asiakirjan. Paperback ilmoittaa ennen muunnoksen aloittamista, montako Scribe-sivua muunnokseen kuluu ja montako niitä on jäljellä. Jos muunnoskiintiösi ei riitä, Scribe-palvelu muuntaa asiakirjasta maksutta vain muutaman ensimmäisen sivun. Muunnetut sivut tulevat näkyviin sitä mukaa kuin Scribe-palvelu lähettää niitä, joten voit aloittaa lukemisen jo ennen muunnoksen valmistumista. Avoinna olevan asiakirjan muunnos näytetään kyseisen asiakirjan välilehdellä.
-* **Palvelut > Scribe > Omat asiakirjat** näyttää Scribe-tilisi asiakirjat. Voit avata asiakirjan uudelleen tai siirtää sen roskakoriin. Scribe-palvelu poistaa roskakoriin siirretyn asiakirjan pysyvästi seitsemän päivän kuluttua.
+* **Palvelut > Scribe > Muunna asiakirja** muuntaa avoinna olevan asiakirjan tai jonkin muun valitsemasi asiakirjan. Paperback ilmoittaa ennen muunnoksen aloittamista, montako Scribe-sivua muunnokseen kuluu ja montako niitä on jäljellä. Jos muunnoskiintiösi ei riitä, Scribe-palvelu muuntaa asiakirjasta maksutta vain muutaman ensimmäisen sivun. Muunnetut sivut tulevat näkyviin sitä mukaa kuin Scribe-palvelu lähettää niitä, joten voit aloittaa lukemisen jo ennen muunnoksen valmistumista. PDF-tiedostoa muunnettaessa tilarivillä näkyy muunnoksen edistyminen. Avoinna olevan asiakirjan muunnos näytetään kyseisen asiakirjan välilehdellä.
+* **Palvelut > Scribe > Omat asiakirjat** näyttää Scribe-tilisi asiakirjat. Voit avata asiakirjan uudelleen, tallentaa sen tiedostoksi tai siirtää roskakoriin. Tallenna nimellä -toiminnolla voit tallentaa asiakirjan EPUB-kirjaksi, Word-asiakirjaksi, PDF-tiedostoksi, verkkosivuksi, pistekirjoitustiedostoksi, DAISY-äänikirjaksi, MP3-äänitiedostoksi tai MOBI-kirjaksi, minkä jälkeen Paperback kysyy, haluatko avata sen. Tiedoston luominen saattaa kestää jonkin aikaa. Jos peruutat toiminnon, Scribe jatkaa tiedoston luomista, ja valitsemalla uudelleen ”Tallenna nimellä” voit jatkaa siitä, mihin jäit. Scribe poistaa roskakoriin siirretyn asiakirjan pysyvästi seitsemän päivän kuluttua.
 
-Muunnettu asiakirja tallennetaan Scribe-tilillesi, eikä Paperback säilytä siitä omaa kopiota.
+Muunnettu asiakirja tallennetaan Scribe-tilillesi, eikä Paperback säilytä siitä omaa kopiota. Jos haluat säilyttää lukukohtasi ja kirjanmerkkisi, tallenna muunnettu asiakirja tiedostoksi ja lue sitä.
 
 ## iOS ja Android
 
@@ -349,6 +355,7 @@ Muut toiminnot löytyvät Lisää vaihtoehtoja -valikosta, jossa ne on ryhmitelt
 * **Siirry:** siirry asiakirjassa haluamallesi riville, sivulle tai tiettyyn prosenttikohtaan. Valitse haluamasi siirtymätapa Tila-valitsimella.
 * **Viimeksi avatut asiakirjat:** näyttää kaikki avaamasi asiakirjat ja ilmoittaa kunkin kohdalla, onko se avoinna, suljettu tai jos sen tiedostoa ei löydy. Asiakirjoille on kaksi ruudunlukijatoimintoa: ”Poista” poistaa asiakirjan luettelosta ja ”Etsi”-toiminto etsii asiakirjan tiedoston, jos se on siirretty toiseen hakemistoon. ”Tyhjennä viimeksi avattujen luettelo” tyhjentää luettelon poistamatta varsinaisia asiakirjoja. iOSissa luettelo avataan painamalla pitkään Avaa kirja -painiketta. Muutama viimeksi avattu asiakirja näkyy myös päänäytössä, kun asiakirjoja ei ole avoinna.
 * **Sulje kaikki:** sulkee kaikki avoimet asiakirjat. iOSissa toiminto on käytettävissä välilehden pitkällä painalluksella tai ruudunlukijatoiminnolla, kun avoinna on useampi kuin yksi asiakirja.
+* **Merkistökoodaus** (Androidissa teksti-, HTML-, Markdown- ja reStructuredText-asiakirjoja luettaessa)**:** avaa asiakirjan uudelleen valitsemallasi merkistökoodauksella, jos asiakirjan merkit eivät näy oikein, ja tallentaa valinnan asiakirjakohtaisesti.
 * **Asiakirjan tiedot:** näyttää asiakirjan otsikon, tekijän, tiedostonimen, luetun osuuden sekä sanojen, rivien ja merkkien määrän. Äänikirjoissa näytetään myös tiedostojen määrä sekä mahdollisuuksien mukaan niiden kokonais- ja keskimääräinen kesto.
 * **Vie:** tallentaa asiakirjan teksti-, HTML- tai Markdown-muodossa.
 * **Uniajastin:** pysäyttää lukemisen 5, 10, 15, 30, 45 tai 60 minuutin kuluttua tai itse valitsemanasi ajankohtana. Avaa se uudelleen ajastuksen ollessa käynnissä nähdäksesi jäljellä olevan ajan tai peruuttaaksesi sen.
@@ -432,6 +439,9 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Tallenna skannaus nimellä -toiminnolla skannauksen voi tallentaa myös JPEG-kuvina tai PDF-tiedostona. Kumpikaan ei sisällä tunnistettua tekstiä, vaan pelkät sivujen kuvat.
 * Skannaa asiakirja -toiminto tukee Windowsissa dokumenttikameroita, kuten Freedom Scientificin PEARL-kameraa. Skannaa seuraava sivu -painikkeen jokaisella painalluksella otetaan yksi kuva, jota kirkastetaan tekstintunnistusta varten.
 
+##### Tekstistä puheeksi
+* Tekstistä puheeksi -toiminto tukee Windowsissa myös 32-bittisiä puheääniä. Jos SAPI 4 -puhesyntetisaattoreita on asennettuna, asetusten Ääni-välilehdellä on käytettävissä erillinen SAPI 4 -vaihtoehto. 32- ja 64-bittiset SAPI 5 -puheäänet näkyvät samassa luettelossa, ja puheäänen nimestä ilmenee, onko se 32- vai 64-bittinen. Valintaruudulla voi piilottaa 32-bittiset puheäänet, joista on asennettuna myös 64-bittinen versio. Vanhan puhesyntetisaattorin kaatuminen ei sulje kirjaa eikä keskeytä lukemista.
+
 ##### Uudet tiedostomuodot
 * BES-sovelluksella ja muilla samaa tiedostomuotoa käyttävillä muokkaussovelluksilla luodut japaninkieliset pistekirjoitustiedostot (`.bes`, `.bet`), jotka muunnetaan kana-kirjoitukseksi alkuperäiset otsikkomerkinnät säilyttäen.
 
@@ -439,8 +449,11 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * Windowsissa ja macOSissa kuvat näytetään tekstin osana niihin liittyvien kappaleiden alapuolella.
 * VoiceOver tunnistaa macOSissa asiakirjan linkit ja näyttää ne Linkit-roottorissa. Linkin napsauttaminen avaa sen samoin kuin Enter-näppäimen painalluskin.
 * Paperback ilmoittaa Amazonista ostettujen Kindle-kirjojen sekä Adoben, Applen ja Readium LCP:n DRM-tekniikalla suojattujen EPUB-kirjojen olevan DRM-suojattuja sen sijaan, että niiden avaaminen epäonnistuisi ilman asianmukaista selitystä.
+* Uusi lukemisjärjestysvaihtoehto säilyttää rivinvaihdot ja PDF-tiedoston alkuperäisen lukemisjärjestyksen ilman palstojen tunnistamista. Tämän ansiosta taulukon monirivisten solujen sisältö pysyy yhtenäisenä. Vaihtoehto löytyy asetusten Asiakirjat-välilehdeltä sekä kohdasta Näytä > Lukemisjärjestys. Jos rivinvaihtojen säilyttäminen oli aiemmin valittuna, uusi lukemisjärjestys otetaan automaattisesti käyttöön. Komentorivillä saman lukemisjärjestyksen voi valita komennolla `pb --layout drawn-lines`.
+* Jos teksti-, HTML-, Markdown- tai reStructuredText-asiakirjan merkit eivät näy oikein, sen merkistökoodauksen voi vaihtaa Näytä-valikon Merkistökoodaus-kohdasta. Androidissa toiminto löytyy Lisää vaihtoehtoja -valikosta. Komentorivillä saman voi tehdä komennolla `pb --encoding`, ja komento `pb --list-encodings` näyttää luettelon käytettävissä olevista merkistökoodauksista.
 
 #### Muutettu
+* Tekstitiedostojen vanhemmat merkistökoodaukset, kuten Windows-1250 ja Windows-1251, tunnistetaan aiempaa luotettavammin, kun tiedoston kieli vastaa Paperbackissa tai käyttöjärjestelmässä käytettävää kieltä.
 * Lukunäkymän uudessa oletusarvoisessa ulkoasussa teksti rivittyy automaattisesti, fontti on aiempaa suurempi ja otsikot lihavoituja. Marginaalit ja kappalevälit ovat myös käytössä.
 * Jos hylkäät päivitysehdotuksen, Paperback odottaa 12 tuntia ennen kuin ehdottaa päivitystä uudelleen sen sijaan, että kysyisi siitä jokaisen käynnistyksen yhteydessä. Voit valita asetusten Yleiset-välilehdellä odotusajaksi yhden tunnin, päivän tai seuraavan käynnistyksen. Tarkista päivitykset -komento toimii edelleen heti.
 * Lisää vaihtoehtoja -valikon toiminnot on ryhmitelty iOSissa. Viimeksi avattujen asiakirjojen luettelo avataan Avaa kirja -painikkeen kautta ja Sulje kaikki -toiminto löytyy välilehtien yhteydestä. Sanamäärä-toiminto on poistettu valikosta, mutta sanojen määrä näkyy edelleen Asiakirjan tiedot -kohdassa.
@@ -454,6 +467,7 @@ Huom: julkista GitHub-sponsorointia pidetään automaattisen lisäämisen perust
 * iOSin lukitusnäytössä näkyy, kuinka pitkälle äänikirjan toisto on edennyt ja mikä äänikirjan kokonaiskesto on.
 * Uudelleen käynnistyksen yhteydessä avatut kirjat näkyvät iOSissa avoimina viimeksi avattujen asiakirjojen luettelossa. Jokainen kirja näkyy luettelossa vain kerran ja Paperbackin omaan kansioon tallennetut kirjat löytyvät myös sovelluksen uudelleenasennuksen jälkeen.
 * Rivi- ja kappalevälit toimivat nyt oikein Linuxissa.
+* Yläindeksit, kuten merkinnän O(n²) numero 2, säilyvät samalla rivillä muun tekstin osana, kun PDF-tiedostoa luetaan palstoittain. Tekstin viimeisen rivin kohdalla oleva sivunumero poistetaan, jotta lauseen lukeminen ei keskeydy.
 
 ### Versio 1.2
 
