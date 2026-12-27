@@ -5,7 +5,7 @@ use paperback_core::config::ConfigManager;
 use patois::t;
 use wxdragon::prelude::*;
 
-use super::{OPTION_PADDING, labeled_row};
+use super::{Changed, OPTION_PADDING, labeled_row};
 use crate::config_ext::{
 	DEFAULT_LOG_LEVEL, UpdateChannel, get_log_level, get_update_channel, set_log_level, set_update_channel,
 };
@@ -33,7 +33,7 @@ pub(super) struct AdvancedTab {
 }
 
 impl AdvancedTab {
-	pub(super) fn new(panel: Panel, settings: AdvancedSettings, padding: i32) -> Self {
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		// TRANSLATORS: Label for the update channel selection dropdown
 		let channel_label_text = t("Update Channel:");
 		let channel_label = StaticText::builder(&panel).with_label(&channel_label_text).build();
@@ -53,13 +53,18 @@ impl AdvancedTab {
 		sizer.add_sizer(&labeled_row(channel_label, &update_channel, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(log_level_label, &log_level, padding), 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
-		update_channel.set_selection(match settings.update_channel {
+		changed.choice(update_channel);
+		changed.choice(log_level);
+		Self { update_channel, log_level }
+	}
+
+	pub(super) fn show(&self, settings: AdvancedSettings) {
+		self.update_channel.set_selection(match settings.update_channel {
 			UpdateChannel::Stable => 0,
 			UpdateChannel::Dev => 1,
 		});
 		let level_index = Level::ALL.iter().position(|level| *level == settings.log_level).unwrap_or(0);
-		log_level.set_selection(u32::try_from(level_index).unwrap_or(0));
-		Self { update_channel, log_level }
+		self.log_level.set_selection(u32::try_from(level_index).unwrap_or(0));
 	}
 
 	pub(super) fn values(&self) -> AdvancedSettings {

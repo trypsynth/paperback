@@ -2799,6 +2799,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "minijinja"
+version = "3.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "509eeb2603a84eccabb4d75f6ec8ba23b46bbf441aaeb863d6b83a5887fd51e4"
+
+[[package]]
 name = "minimal-lexical"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5425,7 +5431,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.4",
+ "getrandom 0.3.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",
@@ -6898,9 +6904,9 @@ dependencies = [
 [[package]]
 name = "wxdragon"
 version = "0.9.25"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7c7ada439c6cf4130bad122cb47aff3831e79ea54b2988abebee7f3aa41ba47d"
+source = "git+https://github.com/AllenDang/wxDragon?rev=724672cb628b0e469f7d4483a437b504adbb9683#724672cb628b0e469f7d4483a437b504adbb9683"
 dependencies = [
+ "async-task",
  "bitflags 2.13.2",
  "log",
  "paste",
@@ -6911,8 +6917,7 @@ dependencies = [
 [[package]]
 name = "wxdragon-macros"
 version = "0.9.25"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ebd5ad27a26559b9d0679c82a814f6ead7b59abb3310850dd8409f49d3d8911d"
+source = "git+https://github.com/AllenDang/wxDragon?rev=724672cb628b0e469f7d4483a437b504adbb9683#724672cb628b0e469f7d4483a437b504adbb9683"
 dependencies = [
  "proc-macro2 1.0.107",
  "quick-xml 0.42.0",
@@ -6923,17 +6928,18 @@ dependencies = [
 [[package]]
 name = "wxdragon-sys"
 version = "0.9.25"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbd2e7bc93a6a132da79ef2d8ea1d46cf25399f635d18fe2049a39711770c075"
+source = "git+https://github.com/AllenDang/wxDragon?rev=724672cb628b0e469f7d4483a437b504adbb9683#724672cb628b0e469f7d4483a437b504adbb9683"
 dependencies = [
  "bindgen",
  "cmake",
  "flate2",
  "log",
+ "minijinja",
  "pkg-config",
  "rawzip",
  "reqwest",
  "sha2 0.11.3",
+ "winnow",
 ]
 
 [[package]]

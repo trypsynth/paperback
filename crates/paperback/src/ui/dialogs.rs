@@ -82,7 +82,11 @@ mod options;
 pub(crate) use options::AUDIO_SEEK_AMOUNTS_SECONDS;
 #[cfg(target_os = "linux")]
 pub use options::is_settings_open;
-pub use options::{OptionsContext, OptionsDialogResult, PlaySample, show_options_dialog};
+#[cfg(target_os = "macos")]
+pub use options::{LiveContext, SettingsWindow};
+#[cfg(not(target_os = "macos"))]
+pub use options::{OptionsContext, show_options_dialog};
+pub use options::{OptionsDialogResult, PlaySample};
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe_documents;
 #[cfg(any(target_os = "windows", target_os = "macos"))]

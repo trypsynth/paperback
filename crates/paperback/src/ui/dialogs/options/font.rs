@@ -51,7 +51,7 @@ pub(super) fn font_description(rf: &ReadabilityFont) -> String {
 	desc
 }
 
-pub(super) fn show_font_picker(parent: Dialog, current: &ReadabilityFont) -> Option<ReadabilityFont> {
+pub(super) fn show_font_picker(parent: Panel, current: &ReadabilityFont) -> Option<ReadabilityFont> {
 	let mut font_data = FontData::new();
 	if let Some(colour) = stored_colour(current.color) {
 		font_data.set_colour(&colour);

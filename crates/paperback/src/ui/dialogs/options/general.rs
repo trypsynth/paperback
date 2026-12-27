@@ -5,7 +5,7 @@ use paperback_core::config::{ConfigManager, KeyChord, ShortcutsConfig};
 use patois::{nt, t, wx, wx::populate_language_choice};
 use wxdragon::prelude::*;
 
-use super::{super::link_spin_label, OPTION_PADDING, labeled_row};
+use super::{super::link_spin_label, Changed, OPTION_PADDING, labeled_row};
 use crate::{
 	config_ext::{UPDATE_WAITS, get_update_wait, set_update_wait},
 	translation_manager::TranslationManager,
@@ -70,14 +70,14 @@ pub(super) struct GeneralTab {
 	update_wait: Choice,
 	language: Choice,
 	language_codes: Vec<String>,
-	current_language: String,
+	/// The language shown when the setting is empty, for the system's.
+	current_language: RefCell<String>,
 	hotkey: Rc<RefCell<Option<KeyChord>>>,
 	shortcuts: Rc<RefCell<ShortcutsConfig>>,
 }
 
 impl GeneralTab {
-	/// `dialog` is the parent of the shortcut editor this tab opens.
-	pub(super) fn new(panel: Panel, dialog: Dialog, settings: &GeneralSettings, padding: i32) -> Self {
+	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		let restore_docs =
 			// TRANSLATORS: Option to restore documents that were open when the app was last closed
 			CheckBox::builder(&panel).with_label(&t("&Restore previously opened documents on startup")).build();
@@ -125,31 +125,22 @@ impl GeneralTab {
 		sizer.add_sizer(&labeled_row(language_label, &language, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&shortcuts_button, 0, SizerFlag::All, OPTION_PADDING);
 		panel.set_sizer(sizer, true);
-		restore_docs.set_value(settings.restore_previous_documents);
-		auto_reload.set_value(settings.auto_reload_documents);
-		recent_docs.set_value(settings.recent_documents_to_show);
-		start_maximized.set_value(settings.start_maximized);
-		minimize_to_tray.set_value(settings.minimize_to_tray);
-		check_for_updates.set_value(settings.check_for_updates_on_startup);
-		let wait_index = UPDATE_WAITS.iter().position(|hours| *hours == settings.update_wait).unwrap_or_default();
-		update_wait.set_selection(u32::try_from(wait_index).unwrap_or_default());
-		let current_language = if settings.language.is_empty() {
-			TranslationManager::instance().lock().unwrap().current_language()
-		} else {
-			settings.language.clone()
-		};
-		if let Some(index) = language_codes.iter().position(|code| code == &current_language) {
-			language.set_selection(u32::try_from(index).unwrap_or(0));
+		for check in [restore_docs, auto_reload, start_maximized, minimize_to_tray, check_for_updates] {
+			changed.check_box(check);
 		}
-		let hotkey = Rc::new(RefCell::new(settings.hotkey.clone()));
-		let shortcuts = Rc::new(RefCell::new(settings.shortcuts.clone()));
-		let (hotkey_state, shortcuts_state) = (Rc::clone(&hotkey), Rc::clone(&shortcuts));
+		changed.spin(recent_docs);
+		changed.choice(update_wait);
+		changed.choice(language);
+		let hotkey = Rc::new(RefCell::new(None));
+		let shortcuts = Rc::new(RefCell::new(ShortcutsConfig::default()));
+		let (hotkey_state, shortcuts_state, changed) = (Rc::clone(&hotkey), Rc::clone(&shortcuts), changed.clone());
 		shortcuts_button.on_click(move |_| {
 			let initial =
 				Keymap { shortcuts: shortcuts_state.borrow().clone(), window_hotkey: hotkey_state.borrow().clone() };
-			if let Some(updated) = prompt_for_shortcuts(&dialog, &initial) {
+			if let Some(updated) = prompt_for_shortcuts(&panel, &initial) {
 				*shortcuts_state.borrow_mut() = updated.shortcuts;
 				*hotkey_state.borrow_mut() = updated.window_hotkey;
+				changed.now();
 			}
 		});
 		Self {
@@ -162,10 +153,32 @@ impl GeneralTab {
 			update_wait,
 			language,
 			language_codes,
-			current_language,
+			current_language: RefCell::default(),
 			hotkey,
 			shortcuts,
 		}
+	}
+
+	pub(super) fn show(&self, settings: &GeneralSettings) {
+		self.restore_docs.set_value(settings.restore_previous_documents);
+		self.auto_reload.set_value(settings.auto_reload_documents);
+		self.recent_docs.set_value(settings.recent_documents_to_show);
+		self.start_maximized.set_value(settings.start_maximized);
+		self.minimize_to_tray.set_value(settings.minimize_to_tray);
+		self.check_for_updates.set_value(settings.check_for_updates_on_startup);
+		let wait_index = UPDATE_WAITS.iter().position(|hours| *hours == settings.update_wait).unwrap_or_default();
+		self.update_wait.set_selection(u32::try_from(wait_index).unwrap_or_default());
+		let current_language = if settings.language.is_empty() {
+			TranslationManager::instance().lock().unwrap().current_language()
+		} else {
+			settings.language.clone()
+		};
+		if let Some(index) = self.language_codes.iter().position(|code| code == &current_language) {
+			self.language.set_selection(u32::try_from(index).unwrap_or(0));
+		}
+		*self.current_language.borrow_mut() = current_language;
+		self.hotkey.borrow_mut().clone_from(&settings.hotkey);
+		self.shortcuts.borrow_mut().clone_from(&settings.shortcuts);
 	}
 
 	pub(super) fn values(&self) -> GeneralSettings {
@@ -182,7 +195,7 @@ impl GeneralTab {
 				.and_then(|index| UPDATE_WAITS.get(index as usize).copied())
 				.unwrap_or_default(),
 			language: wx::resolve_language_choice(&self.language, &self.language_codes)
-				.unwrap_or_else(|| self.current_language.clone()),
+				.unwrap_or_else(|| self.current_language.borrow().clone()),
 			hotkey: self.hotkey.borrow().clone(),
 			shortcuts: self.shortcuts.borrow().clone(),
 		}

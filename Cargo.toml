@@ -164,6 +164,10 @@ opt-level = 3
 
 
 # Until releases log the update and its progress window (#1344), and include layout-aware shortcut display and capture (accessware/wx-utils#27).
+# wxDragon until a release has PreferencesEditor and BitmapBundle::from_system_symbol, for the Mac's Settings window (#1517).
 [patch.crates-io]
 ship-shape = { git = "https://github.com/accessware/ship-shape", rev = "24ff80b06f3c828f593dc9810a51c8a5777247b8" }
+wxdragon = { git = "https://github.com/AllenDang/wxDragon", rev = "724672cb628b0e469f7d4483a437b504adbb9683" }
+wxdragon-sys = { git = "https://github.com/AllenDang/wxDragon", rev = "724672cb628b0e469f7d4483a437b504adbb9683" }
+wxdragon-macros = { git = "https://github.com/AllenDang/wxDragon", rev = "724672cb628b0e469f7d4483a437b504adbb9683" }
 wx-utils = { git = "https://github.com/accessware/wx-utils", rev = "8ed47904a854e6891bd6d1e210645ff730fbac13" }

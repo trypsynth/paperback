@@ -1,7 +1,10 @@
-//! The Settings dialog. Each tab lives in its own module, with the settings it edits and how they load and save.
+//! Settings. Each tab lives in its own module, with the settings it edits and how they load and save.
+//!
+//! On macOS Settings is the platform's own window ([`SettingsWindow`]), which stays open and applies each change as it's made. Elsewhere it's a dialog with OK and Cancel.
 
 #[cfg(target_os = "linux")]
 use std::cell::Cell;
+use std::rc::Rc;
 
 use paperback_core::config::ConfigManager;
 use patois::t;
@@ -9,6 +12,7 @@ use patois::t;
 use wxdragon::accessible::AccRole;
 use wxdragon::prelude::*;
 
+#[cfg(not(target_os = "macos"))]
 use super::{add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding};
 
 mod advanced;
@@ -17,6 +21,8 @@ mod audio;
 mod documents;
 mod font;
 mod general;
+#[cfg(target_os = "macos")]
+mod live;
 mod reading;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 mod scribe;
@@ -39,6 +45,8 @@ pub(crate) use audio::AUDIO_SEEK_AMOUNTS_SECONDS;
 pub use audio::{AudioSettings, PlaySample};
 pub use documents::DocumentSettings;
 pub use general::GeneralSettings;
+#[cfg(target_os = "macos")]
+pub use live::{LiveContext, SettingsWindow};
 pub use reading::ReadingSettings;
 
 /// Space around each option, inside its tab.
@@ -78,7 +86,86 @@ impl OptionsDialogResult {
 	}
 }
 
+/// How soon a change is applied, where Settings applies each change as it's made.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Settle {
+	/// Straight away, as for a check box or a list.
+	Now,
+	/// Once the option stops changing for a moment, as for a slider being dragged or a number being typed, so each step doesn't restart reading or rewrite the config.
+	Soon,
+}
+
+/// What a tab tells as its options change. Settings with OK and Cancel ignores it.
+#[derive(Clone)]
+pub(super) struct Changed {
+	changed: Option<Rc<dyn Fn(Settle)>>,
+	/// Only the Scribe tab grows, and Linux has none.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	resized: Option<Rc<dyn Fn()>>,
+}
+
+impl Changed {
+	#[cfg(not(target_os = "macos"))]
+	fn ignored() -> Self {
+		Self {
+			changed: None,
+			#[cfg(target_os = "windows")]
+			resized: None,
+		}
+	}
+
+	/// Whether each change is applied as it's made, rather than on OK.
+	fn applies_each_change(&self) -> bool {
+		self.changed.is_some()
+	}
+
+	/// Something changed that isn't a control's own value, such as a font picked in a dialog.
+	fn now(&self) {
+		if let Some(changed) = &self.changed {
+			changed(Settle::Now);
+		}
+	}
+
+	/// The tab's contents grew or shrank, as the Scribe tab's do once the account loads.
+	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	fn resized(&self) {
+		if let Some(resized) = &self.resized {
+			resized();
+		}
+	}
+
+	fn tell(&self, settle: Settle) -> impl Fn() + 'static {
+		let changed = self.changed.clone();
+		move || {
+			if let Some(changed) = &changed {
+				changed(settle);
+			}
+		}
+	}
+
+	fn check_box(&self, check: CheckBox) {
+		let tell = self.tell(Settle::Now);
+		check.on_toggled(move |_| tell());
+	}
+
+	fn choice(&self, choice: Choice) {
+		let tell = self.tell(Settle::Now);
+		choice.on_selection_changed(move |_| tell());
+	}
+
+	fn spin(&self, spin: SpinCtrl) {
+		let tell = self.tell(Settle::Soon);
+		spin.on_value_changed(move |_| tell());
+	}
+
+	fn slider(&self, slider: Slider) {
+		let tell = self.tell(Settle::Soon);
+		slider.on_slider(move |_| tell());
+	}
+}
+
 /// What Settings needs from the app besides the config.
+#[cfg(not(target_os = "macos"))]
 pub struct OptionsContext {
 	/// The open document, whose own voice the Audio tab can set.
 	pub book: Option<String>,
@@ -86,6 +173,7 @@ pub struct OptionsContext {
 }
 
 /// `initial` is loaded by the caller, so the config needn't stay locked while Settings is open.
+#[cfg(not(target_os = "macos"))]
 pub fn show_options_dialog(
 	parent: &Frame,
 	initial: &OptionsDialogResult,
@@ -98,33 +186,34 @@ pub fn show_options_dialog(
 	let page = || Panel::builder(&notebook).build();
 	let (general_panel, reading_panel, audio_panel) = (page(), page(), page());
 	let (appearance_panel, documents_panel, advanced_panel) = (page(), page(), page());
-	let general = general::GeneralTab::new(general_panel, dialog, &initial.general, padding);
-	let reading = reading::ReadingTab::new(reading_panel, &initial.reading, padding);
-	let audio = audio::AudioTab::new(audio_panel, &initial.audio, padding, context.book.is_some(), context.play_sample);
-	let appearance = appearance::AppearanceTab::new(appearance_panel, dialog, &initial.appearance, padding);
-	let documents = documents::DocumentsTab::new(documents_panel, &initial.documents, padding);
-	let advanced = advanced::AdvancedTab::new(advanced_panel, initial.advanced, padding);
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	let ignored = Changed::ignored();
+	let general = general::GeneralTab::new(general_panel, padding, &ignored);
+	general.show(&initial.general);
+	let reading = reading::ReadingTab::new(reading_panel, padding, &ignored);
+	reading.show(&initial.reading);
+	let audio =
+		audio::AudioTab::new(audio_panel, padding, initial.audio.speech.is_some(), context.play_sample, &ignored);
+	audio.show(&initial.audio, context.book.is_some());
+	let appearance = appearance::AppearanceTab::new(appearance_panel, padding, &ignored);
+	appearance.show(&initial.appearance);
+	let documents = documents::DocumentsTab::new(documents_panel, padding, &ignored);
+	documents.show(&initial.documents);
+	let advanced = advanced::AdvancedTab::new(advanced_panel, padding, &ignored);
+	advanced.show(initial.advanced);
+	#[cfg(target_os = "windows")]
 	let scribe_panel = page();
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
-	let scribe = scribe::ScribeTab::new(scribe_panel, padding);
+	#[cfg(target_os = "windows")]
+	let scribe = scribe::ScribeTab::new(scribe_panel, padding, &ignored);
 	let mut tabs = vec![
-		// TRANSLATORS: Tab label for the General options panel
-		(general_panel, t("General")),
-		// TRANSLATORS: Tab label for the Reading options panel, about moving through and searching a document
-		(reading_panel, t("Reading")),
-		// TRANSLATORS: Tab label for the Settings panel about playing audio books and narration
-		(audio_panel, t("Audio")),
-		// TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
-		(appearance_panel, t("Appearance")),
-		// TRANSLATORS: Tab label for the Settings panel about how a file is read, such as whether tables are shown inline
-		(documents_panel, t("Documents")),
+		(general_panel, general_label()),
+		(reading_panel, reading_label()),
+		(audio_panel, audio_label()),
+		(appearance_panel, appearance_label()),
+		(documents_panel, documents_label()),
 	];
-	// TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
-	tabs.push((scribe_panel, t("Scribe")));
-	// TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
-	tabs.push((advanced_panel, t("Advanced")));
+	#[cfg(target_os = "windows")]
+	tabs.push((scribe_panel, scribe_label()));
+	tabs.push((advanced_panel, advanced_label()));
 	for (index, (panel, label)) in tabs.iter().enumerate() {
 		panel.set_accessibility_label(label);
 		#[cfg(target_os = "windows")]
@@ -151,12 +240,48 @@ pub fn show_options_dialog(
 		documents: documents.values(),
 		advanced: advanced.values(),
 	});
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	#[cfg(target_os = "windows")]
 	if result.is_some() {
 		scribe.save(*parent);
 	}
 	dialog.destroy();
 	result
+}
+
+fn general_label() -> String {
+	// TRANSLATORS: Tab label for the General options panel
+	t("General")
+}
+
+fn reading_label() -> String {
+	// TRANSLATORS: Tab label for the Reading options panel, about moving through and searching a document
+	t("Reading")
+}
+
+fn audio_label() -> String {
+	// TRANSLATORS: Tab label for the Settings panel about playing audio books and narration
+	t("Audio")
+}
+
+fn appearance_label() -> String {
+	// TRANSLATORS: Tab label for the Settings panel about how text looks: font, color, spacing and alignment
+	t("Appearance")
+}
+
+fn documents_label() -> String {
+	// TRANSLATORS: Tab label for the Settings panel about how a file is read, such as whether tables are shown inline
+	t("Documents")
+}
+
+#[cfg(any(target_os = "windows", target_os = "macos"))]
+fn scribe_label() -> String {
+	// TRANSLATORS: Tab label for the Settings panel for signing in to Scribe for Documents, Pneuma Solutions' document conversion service
+	t("Scribe")
+}
+
+fn advanced_label() -> String {
+	// TRANSLATORS: Tab label for the Settings panel with options most people never need, such as the update channel and log level
+	t("Advanced")
 }
 
 /// A label and a dropdown of `options`, created in that order so the label names the dropdown.

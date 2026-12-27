@@ -1,4 +1,4 @@
-//! The account's defaults for new conversions, which the website and the Scribe apps share, saved on OK like the rest of Settings.
+//! The account's defaults for new conversions, which the website and the Scribe apps share, saved like the rest of Settings: on OK, or on macOS as they change.
 use std::{cell::RefCell, ops::RangeInclusive, rc::Rc};
 
 use paperback_core::scribe::{Catalog, Settings, SettingsUpdate, VoiceChoice};
@@ -6,7 +6,7 @@ use patois::t;
 use serde_json::Value;
 use wxdragon::prelude::*;
 
-use super::super::{super::link_spin_label, OPTION_PADDING, labeled_choice, labeled_row};
+use super::super::{super::link_spin_label, Changed, OPTION_PADDING, labeled_choice, labeled_row};
 
 /// Scribe's speaking rates, in tenths of normal speed, as the iOS app offers them.
 const RATES: RangeInclusive<u32> = 5..=20;
@@ -15,7 +15,7 @@ const BRAILLE_SIZES: (i32, i32) = (1, 200);
 struct Loaded {
 	catalog: Catalog,
 	choice: VoiceChoice,
-	/// What the form held when it was filled, so OK sends nothing when nothing changed.
+	/// What Scribe has, as the form was filled or as it was last sent, so saving sends nothing when nothing changed.
 	unchanged: serde_json::Value,
 }
 
@@ -65,11 +65,12 @@ pub(super) struct Defaults {
 	/// The table ids in `table`'s order, with the saved one added when Scribe no longer lists it.
 	table_ids: Rc<RefCell<Vec<String>>>,
 	loaded: Rc<RefCell<Option<Loaded>>>,
+	changed: Changed,
 }
 
 impl Defaults {
 	/// Hidden until Scribe sends the account's settings.
-	pub(super) fn new(tab: Panel, padding: i32) -> Self {
+	pub(super) fn new(tab: Panel, padding: i32, changed: &Changed) -> Self {
 		let form = Panel::builder(&tab).build();
 		// TRANSLATORS: Label of the language conversions speak and read in, on the Scribe tab of Settings
 		let (language_label, language) = labeled_choice(form, &t("Conversion &language:"), &[]);
@@ -152,40 +153,54 @@ impl Defaults {
 			notify,
 			table_ids: Rc::default(),
 			loaded: Rc::default(),
+			changed: changed.clone(),
 		};
 		defaults.set_shown(false);
-		let changed = defaults.clone();
+		let (form_state, on_change) = (defaults.clone(), changed.clone());
 		language.on_selection_changed(move |_| {
-			if let Some(loaded) = changed.loaded.borrow_mut().as_mut() {
-				loaded.choice.language = chosen(changed.language, &loaded.languages());
+			if let Some(loaded) = form_state.loaded.borrow_mut().as_mut() {
+				loaded.choice.language = chosen(form_state.language, &loaded.languages());
 			}
-			changed.show_dialects();
+			form_state.show_dialects();
+			// After the dialects and voices, which the change reads.
+			on_change.now();
 		});
-		let changed = defaults.clone();
+		let (form_state, on_change) = (defaults.clone(), changed.clone());
 		dialect.on_selection_changed(move |_| {
-			if let Some(loaded) = changed.loaded.borrow_mut().as_mut() {
-				let dialect = chosen(changed.dialect, &loaded.dialects());
+			if let Some(loaded) = form_state.loaded.borrow_mut().as_mut() {
+				let dialect = chosen(form_state.dialect, &loaded.dialects());
 				loaded.choice.set_dialect(dialect);
 			}
-			changed.show_voices();
+			form_state.show_voices();
+			on_change.now();
 		});
-		let changed = defaults.clone();
+		let (form_state, on_change) = (defaults.clone(), changed.clone());
 		voice.on_selection_changed(move |_| {
-			if let Some(loaded) = changed.loaded.borrow_mut().as_mut() {
-				let voice = chosen(changed.voice, &loaded.voices());
+			if let Some(loaded) = form_state.loaded.borrow_mut().as_mut() {
+				let voice = chosen(form_state.voice, &loaded.voices());
 				loaded.choice.set_voice(voice);
 			}
+			on_change.now();
 		});
 		split.on_toggled(move |_| {
 			lines_label.enable(split.is_checked());
 			lines.enable(split.is_checked());
 		});
+		for choice in [gender, rate, table] {
+			changed.choice(choice);
+		}
+		for checkbox in [split, large_print, image_descriptions, math, notify] {
+			changed.check_box(checkbox);
+		}
+		changed.spin(cells);
+		changed.spin(lines);
 		defaults
 	}
 
 	fn set_shown(&self, shown: bool) {
 		self.form.show(shown);
 		self.tab.layout();
+		self.changed.resized();
 	}
 
 	/// Signing out hides the form and forgets what it held, so OK sends nothing.
@@ -255,6 +270,7 @@ impl Defaults {
 		}
 		self.form.layout();
 		self.tab.layout();
+		self.changed.resized();
 	}
 
 	fn update(&self) -> Option<SettingsUpdate> {
@@ -283,11 +299,17 @@ impl Defaults {
 		Some(update)
 	}
 
-	/// What to send Scribe on OK, or `None` when the form wasn't loaded or nothing changed.
+	/// What to send Scribe, or `None` when the form wasn't loaded or nothing changed since it was filled or last sent. What's returned counts as sent, so it isn't sent again.
 	pub(super) fn changes(&self) -> Option<SettingsUpdate> {
 		let update = self.update()?;
-		let unchanged = self.loaded.borrow().as_ref().map(|loaded| loaded.unchanged.clone())?;
-		(serde_json::to_value(&update).ok()? != unchanged).then_some(update)
+		let sent = serde_json::to_value(&update).ok()?;
+		let mut loaded = self.loaded.borrow_mut();
+		let loaded = loaded.as_mut()?;
+		if sent == loaded.unchanged {
+			return None;
+		}
+		loaded.unchanged = sent;
+		Some(update)
 	}
 }
 
