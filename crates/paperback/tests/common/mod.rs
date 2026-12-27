@@ -9,6 +9,7 @@ use toml::Value;
 use uiautomation::patterns::UITextPattern;
 
 pub mod fixture;
+pub mod reader;
 
 use std::{
 	cell::Cell,
@@ -41,7 +42,8 @@ use windows::{
 			Input::KeyboardAndMouse::{
 				INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
 				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DELETE,
-				VK_DOWN, VK_ESCAPE, VK_F4, VK_F5, VK_MENU, VK_OEM_1, VK_OEM_COMMA, VK_RETURN, VK_SHIFT, VK_TAB,
+				VK_DOWN, VK_END, VK_ESCAPE, VK_F4, VK_F5, VK_HOME, VK_MENU, VK_NEXT, VK_OEM_1, VK_OEM_COMMA, VK_RETURN,
+				VK_SHIFT, VK_TAB, VK_UP,
 			},
 		},
 	},
@@ -366,6 +368,31 @@ pub fn arrow_down() {
 	send_key(VK_DOWN, KEYEVENTF_EXTENDEDKEY);
 }
 
+pub fn arrow_up() {
+	send_key(VK_UP, KEYEVENTF_EXTENDEDKEY);
+}
+
+pub fn page_down() {
+	send_key(VK_NEXT, KEYEVENTF_EXTENDEDKEY);
+}
+
+pub fn ctrl_home() {
+	chord_with(&[VK_CONTROL], VK_HOME, KEYEVENTF_EXTENDEDKEY);
+}
+
+pub fn ctrl_end() {
+	chord_with(&[VK_CONTROL], VK_END, KEYEVENTF_EXTENDEDKEY);
+}
+
+/// The repeated key-downs of a held arrow, and the key-up when it's let go.
+pub fn hold_arrow_down(repeats: usize) {
+	for _ in 0..repeats {
+		send_inputs(&[key_input(VK_DOWN, KEYEVENTF_EXTENDEDKEY)]);
+		thread::sleep(Duration::from_millis(30));
+	}
+	send_inputs(&[key_input(VK_DOWN, KEYEVENTF_EXTENDEDKEY | KEYEVENTF_KEYUP)]);
+}
+
 pub fn press(key: char) {
 	send_key(letter(key), KEYBD_EVENT_FLAGS(0));
 }
@@ -448,11 +475,16 @@ pub fn type_text(text: &str) {
 }
 
 fn chord(modifiers: &[VIRTUAL_KEY], key: VIRTUAL_KEY) {
+	chord_with(modifiers, key, KEYBD_EVENT_FLAGS(0));
+}
+
+/// `flags` is `KEYEVENTF_EXTENDEDKEY` for the keys that are also on the number pad, which are other keys to the app.
+fn chord_with(modifiers: &[VIRTUAL_KEY], key: VIRTUAL_KEY, flags: KEYBD_EVENT_FLAGS) {
 	let down = KEYBD_EVENT_FLAGS(0);
 	let inputs: Vec<INPUT> = modifiers
 		.iter()
 		.map(|&modifier| key_input(modifier, down))
-		.chain([key_input(key, down), key_input(key, KEYEVENTF_KEYUP)])
+		.chain([key_input(key, flags), key_input(key, flags | KEYEVENTF_KEYUP)])
 		.chain(modifiers.iter().rev().map(|&modifier| key_input(modifier, KEYEVENTF_KEYUP)))
 		.collect();
 	send_inputs(&inputs);

@@ -18,6 +18,7 @@ pub use handle::DocumentHandle;
 pub(crate) use marker::format_marker_types;
 pub use marker::{ContainerSpan, Marker, MarkerType, is_container_marker, is_heading_marker};
 pub use position::{ContentBytePos, DocLen, DocPos};
+pub(crate) use slice::merge_ranges;
 pub use stats::DocumentStats;
 pub use toc::TocItem;
 

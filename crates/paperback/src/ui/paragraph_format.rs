@@ -7,8 +7,8 @@ use windows::{
 		Foundation::{HWND, LPARAM, WPARAM},
 		UI::{
 			Controls::RichEdit::{
-				EM_GETOLEINTERFACE, EM_SETEVENTMASK, IRichEditOle, ITextDocument, ITextRange, tomListBullet,
-				tomListNoNumber,
+				EM_GETEVENTMASK, EM_GETOLEINTERFACE, EM_SETEVENTMASK, ENM_SELCHANGE, IRichEditOle, ITextDocument,
+				tomListBullet, tomListNoNumber,
 			},
 			WindowsAndMessaging::SendMessageW,
 		},
@@ -45,25 +45,17 @@ pub(super) fn change_text_document(text_ctrl: ReaderCtrl, change: impl FnOnce(&I
 	text_ctrl.freeze();
 	// The Text Object Model refuses to change a read-only control; toggling it raises no accessibility event.
 	text_ctrl.set_editable(true);
-	// RichEdit tells its parent of every change, which with a screen reader running costs several times the change itself, and none of these changes alter the text. Frozen, the document lays out all the changes at once.
+	// RichEdit tells its parent of every change, which with a screen reader running costs several times the change itself, and none of these changes alter the text. It still reports caret moves. Frozen, the document lays out all the changes at once.
 	let hwnd = HWND(text_ctrl.widget().get_handle());
-	let events = unsafe { SendMessageW(hwnd, EM_SETEVENTMASK, Some(WPARAM(0)), Some(LPARAM(0))) };
+	let events = unsafe { SendMessageW(hwnd, EM_GETEVENTMASK, None, None) };
+	let caret_moves = LPARAM(events.0 & isize::try_from(ENM_SELCHANGE).unwrap_or_default());
+	unsafe { SendMessageW(hwnd, EM_SETEVENTMASK, None, Some(caret_moves)) };
 	let _ = unsafe { document.Freeze() };
 	change(&document);
 	let _ = unsafe { document.Unfreeze() };
-	unsafe { SendMessageW(hwnd, EM_SETEVENTMASK, Some(WPARAM(0)), Some(LPARAM(events.0))) };
+	unsafe { SendMessageW(hwnd, EM_SETEVENTMASK, None, Some(LPARAM(events.0))) };
 	text_ctrl.set_editable(editable);
 	text_ctrl.thaw();
-}
-
-pub(super) fn text_range(
-	document: &ITextDocument,
-	place: &impl Fn(DocPos) -> CtrlPos,
-	start: DocPos,
-	end: DocPos,
-) -> Result<ITextRange> {
-	let position = |offset: DocPos| i32::try_from(place(offset).get()).unwrap_or(i32::MAX);
-	unsafe { document.Range(position(start), position(end)) }
 }
 
 pub(super) fn text_document(text_ctrl: TextCtrl) -> Option<ITextDocument> {
@@ -82,8 +74,9 @@ pub(super) fn text_document(text_ctrl: TextCtrl) -> Option<ITextDocument> {
 }
 
 fn apply(document: &ITextDocument, place: &impl Fn(DocPos) -> CtrlPos, paragraph: &ParagraphFormat) -> Result<()> {
+	let position = |offset: DocPos| i32::try_from(place(offset).get()).unwrap_or(i32::MAX);
 	unsafe {
-		let para = text_range(document, place, paragraph.start, paragraph.end)?.GetPara()?;
+		let para = document.Range(position(paragraph.start), position(paragraph.end))?.GetPara()?;
 		// Whole format changed and applied in one go, since setting only the style would also apply RichEdit's own heading spacing.
 		let format = para.GetDuplicate()?;
 		if let Some(level) = paragraph.heading_level {

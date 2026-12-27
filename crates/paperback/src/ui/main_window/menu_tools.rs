@@ -256,7 +256,7 @@ fn apply_settings(
 	// A new font is set by refilling the text, since setting it on the control as it stands gives every character the plain font, and
 	// headings, bold, and links lose their formatting.
 	// A new background is set by refilling too: a picture's hidden placeholder is drawn in the background's colour, and whether a line drawing is drawn light depends on it.
-	// Link marks are put on as the text is filled in, so turning them on or off refills it too.
+	// Turning link marks on or off refills it too.
 	let link_marks_changed = old.documents.mark_links != options.documents.mark_links;
 	let needs_rebuild = was.word_wrap != look.word_wrap || font_changed || bg_color_changed || link_marks_changed;
 	readability::set_line_length(look.line_length, look.word_wrap);

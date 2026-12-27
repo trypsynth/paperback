@@ -181,7 +181,7 @@ fn enclosing_sections(markers: &[&Marker], spans: &[Span]) -> Vec<Marker> {
 	out
 }
 
-fn merge_ranges(ranges: &[Range<DocPos>], end: DocPos) -> Vec<Range<DocPos>> {
+pub fn merge_ranges(ranges: &[Range<DocPos>], end: DocPos) -> Vec<Range<DocPos>> {
 	let mut normalized: Vec<Range<DocPos>> = ranges
 		.iter()
 		.filter_map(|range| {

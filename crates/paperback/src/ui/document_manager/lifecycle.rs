@@ -345,6 +345,8 @@ impl DocumentManager {
 				selection_mark: Cell::new(None),
 				incremental_selection: RefCell::new(None),
 				window,
+				#[cfg(target_os = "windows")]
+				link_marks: super::LinkMarks::default(),
 				look: Cell::new(look),
 				ocr_job: None,
 				reading: None,

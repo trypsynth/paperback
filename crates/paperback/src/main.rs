@@ -13,6 +13,8 @@ mod audio_player;
 mod config_ext;
 mod ipc;
 mod legacy_config;
+#[cfg(any(target_os = "windows", test))]
+mod link_marks;
 mod links;
 #[cfg(target_os = "linux")]
 mod linux_integration;

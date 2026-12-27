@@ -94,6 +94,8 @@ impl DocumentManager {
 			pictures::forget(old_ctrl);
 			old_ctrl.destroy();
 			tab.text_ctrl = text_ctrl;
+			#[cfg(target_os = "windows")]
+			tab.link_marks.take();
 		}
 	}
 }

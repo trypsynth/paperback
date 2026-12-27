@@ -336,6 +336,8 @@ fn show_at(tab: &mut DocumentTab, restored_pos: DocPos, style: &ReadabilityStyle
 		let (start, end) = target_window_bounds(restored_pos, doc_len);
 		tab.session.get_window(start, end)
 	};
+	#[cfg(target_os = "windows")]
+	tab.unmark_links();
 	tab.window = TextWindow::of(&slice);
 	style_and_fill(tab.text_ctrl, &tab.session, &slice, &tab.window, style);
 	tab.look.set(ParagraphLook::of(style));

@@ -26,7 +26,6 @@ use super::{
 };
 #[cfg(target_os = "windows")]
 use super::{
-	link_format::apply_link_marks,
 	paragraph_format::apply_paragraph_formats,
 	rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
 };
@@ -63,6 +62,8 @@ pub fn reload_window_around(tab: &mut DocumentTab, doc_offset: DocPos, reason: &
 	let doc_len = tab.session.document_len();
 	let (from_start, from_end) = (tab.window.start(), tab.window.end());
 	let started = Instant::now();
+	#[cfg(target_os = "windows")]
+	tab.unmark_links();
 	let (window, slice) = load_window_into_ctrl(tab.text_ctrl, &tab.session, doc_offset, doc_len, tab.look.get());
 	tab.window = window;
 	pictures::show(tab.text_ctrl, &tab.session, &slice, &tab.window, false);
@@ -94,9 +95,9 @@ pub(super) fn append_slice_to_ctrl(
 	let appended = append_formatted_slice(text_ctrl, slice, window, look);
 	if appended {
 		pictures::show(text_ctrl, session, slice, window, true);
-	}
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
-	if appended {
+		#[cfg(target_os = "windows")]
+		super::document_manager::mark_links_soon(text_ctrl);
+		#[cfg(target_os = "macos")]
 		mark_links(text_ctrl, slice, window);
 	}
 	appended
@@ -158,8 +159,13 @@ pub fn set_link_marking(on: bool) {
 }
 
 #[cfg(any(target_os = "windows", target_os = "macos"))]
+pub(super) fn marks_links() -> bool {
+	MARK_LINKS.load(Ordering::Relaxed)
+}
+
+#[cfg(target_os = "macos")]
 fn mark_links(text_ctrl: ReaderCtrl, slice: &WindowSlice, window: &TextWindow) {
-	if !MARK_LINKS.load(Ordering::Relaxed) {
+	if !marks_links() {
 		return;
 	}
 	let started = Instant::now();
@@ -192,7 +198,9 @@ fn fill_text_ctrl_with_formatting(
 	look: ParagraphLook,
 ) {
 	fill_formatted(text_ctrl, slice, window, look);
-	#[cfg(any(target_os = "windows", target_os = "macos"))]
+	#[cfg(target_os = "windows")]
+	super::document_manager::mark_links_soon(text_ctrl);
+	#[cfg(target_os = "macos")]
 	mark_links(text_ctrl, slice, window);
 }
 
