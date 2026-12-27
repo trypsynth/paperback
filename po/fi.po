@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 19:54+0000\n"
-"PO-Revision-Date: 2026-12-27 18:06+0200\n"
+"PO-Revision-Date: 2026-12-27 18:44+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -593,17 +593,17 @@ msgstr "tunti"
 #. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
 #| msgid "No document open."
 msgid "No document is open."
-msgstr "Ei avointa asiakirjaa."
+msgstr "Avointa asiakirjaa ei ole."
 
 #. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
 msgid "No recently closed documents."
-msgstr "Viimeksi avattuja asiakirjoja ei ole."
+msgstr "Äskettäin suljettuja asiakirjoja ei ole."
 
 #. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
 #. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
 #. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
 msgid "No recent documents."
-msgstr "Viimeksi avattuja asiakirjoja ei ole."
+msgstr "Äskettäin avattuja asiakirjoja ei ole."
 
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
@@ -683,7 +683,7 @@ msgstr "Avaa URL-osoitteesta"
 
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
 msgid "Recent documents cleared."
-msgstr "Viimeksi avattujen luettelo tyhjennetty"
+msgstr "Äskettäin avattujen luettelo tyhjennetty"
 
 #. TRANSLATORS: Menu item in the File menu to open a document.
 msgid "&Open..."
@@ -751,11 +751,11 @@ msgstr "Päivitä avoinna oleva asiakirja"
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
 msgid "Clea&r Recent Documents"
-msgstr "T&yhjennä viimeksi avattujen luettelo"
+msgstr "T&yhjennä äskettäin avattujen luettelo"
 
 #. TRANSLATORS: Status-bar help text for the File > Recent Documents > Clear Recent Documents menu item.
 msgid "Remove all documents from the Recent Documents list"
-msgstr "Tyhjennä viimeksi avattujen asiakirjojen luettelo"
+msgstr "Tyhjennä äskettäin avattujen asiakirjojen luettelo"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
 msgid "E&xit"
@@ -1963,7 +1963,7 @@ msgstr "&Päivitä muuttuneet asiakirjat automaattisesti"
 
 #. TRANSLATORS: Label for the number of recently opened documents to keep in history
 msgid "Number of &recent documents to show:"
-msgstr "V&iimeksi avattujen asiakirjojen määrä:"
+msgstr "Äskettä&in avattujen asiakirjojen määrä:"
 
 #. TRANSLATORS: Option to start the app maximized
 msgid "&Start maximized"
@@ -1991,7 +1991,7 @@ msgstr "Muokkaa &pikanäppäimiä..."
 
 #. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
-msgstr "Paperbackin seuraavan käynnistyksen yhteydessä"
+msgstr "Seuraavan käynnistyksen yhteydessä"
 
 #. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
@@ -3043,11 +3043,11 @@ msgstr "Etsi edellinen esiintymä"
 
 #. TRANSLATORS: Label for the Recent Documents submenu in the File menu.
 msgid "&Recent Documents"
-msgstr "&Viimeksi avatut"
+msgstr "&Äskettäin avatut"
 
 #. TRANSLATORS: Status-bar help text for the File > Recent Documents submenu.
 msgid "Open a recent document"
-msgstr "Avaa viimeksi avattu asiakirja"
+msgstr "Avaa äskettäin avattu asiakirja"
 
 #. TRANSLATORS: Label for the Export submenu in the File menu, which lists the formats a document can be exported to.
 msgid "Ex&port"
@@ -3111,7 +3111,7 @@ msgstr "Avaa asiakirjan kansio tiedostonhallinnassa"
 
 #. TRANSLATORS: Placeholder menu item shown in the Recent Documents submenu when there are no recent documents.
 msgid "(No recent documents)"
-msgstr "(Viimeksi avattuja asiakirjoja ei ole)"
+msgstr "(Äskettäin avattuja asiakirjoja ei ole)"
 
 #. TRANSLATORS: Menu item at the bottom of the Recent Documents submenu to open the full list of documents.
 msgid "Show All..."
@@ -4112,11 +4112,11 @@ msgstr "Avaa viimeksi suljettu"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Show All Recent Documents..."
-msgstr "Näytä viimeksi avatut asiakirjat..."
+msgstr "Näytä äskettäin avatut asiakirjat..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Clear Recent Documents"
-msgstr "Tyhjennä viimeksi avattujen luettelo"
+msgstr "Tyhjennä äskettäin avattujen luettelo"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Exit"
@@ -5446,7 +5446,7 @@ msgstr "Lisää vaihtoehtoja"
 
 #: kt swift
 msgid "Recent Documents"
-msgstr "Viimeksi avatut asiakirjat"
+msgstr "Äskettäin avatut"
 
 #. TRANSLATORS: Menu item to open the sleep timer; the "(active)" variant is shown while a timer is currently counting down
 #: swift
@@ -5520,7 +5520,7 @@ msgstr "Avoinna tällä hetkellä"
 #. TRANSLATORS: Title of the empty-state view shown when no documents have been opened yet
 #: swift
 msgid "No Recent Documents"
-msgstr "Viimeksi avattuja asiakirjoja ei ole"
+msgstr "Äskettäin avattuja asiakirjoja ei ole"
 
 #. TRANSLATORS: Description text under the "No Recent Documents" empty-state title
 #: swift
