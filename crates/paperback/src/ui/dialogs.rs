@@ -99,6 +99,8 @@ mod toc;
 pub use toc::show_toc_dialog;
 mod view_note;
 pub use view_note::show_view_note_dialog;
+mod versions;
+pub use versions::show_versions_dialog;
 mod web_view;
 #[cfg(any(target_os = "linux", target_os = "windows"))]
 pub use web_view::ACTIVE_WEB_VIEW;

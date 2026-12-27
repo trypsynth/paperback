@@ -3,11 +3,12 @@ use std::{fs, path::Path, time::SystemTime};
 use paperback_core::{
 	config::ConfigManager,
 	display::DisplaySettings,
-	document::{DocPos, PageLayout, ParseSettings},
+	document::{DocPos, PageLayout, ParseSettings, Rendition, Renditions, rendition_beside},
 	parser::braille,
 	session::DocumentSession,
 	util::encoding::TextEncoding,
 };
+use patois::LanguageManager;
 use wxdragon::prelude::*;
 
 use super::{
@@ -18,6 +19,7 @@ use super::{
 use crate::{
 	text_window::{TextWindow, should_use_whole_document, target_window_bounds},
 	ui::{
+		navigation::announce_text_for_command,
 		readability::{ParagraphLook, ReadabilityStyle, readability_style},
 		text_render::style_and_fill,
 	},
@@ -157,6 +159,113 @@ impl DocumentManager {
 		self.read_again(index, Request::settings());
 	}
 
+	/// The versions the open document holds and which of them is read, or is about to be; `None` when it has only one.
+	pub fn active_versions(&self) -> Option<(Vec<Rendition>, usize)> {
+		let tab = self.active_tab().filter(|tab| tab.track)?;
+		let Renditions { all, current, .. } = tab.session.parsed().renditions.as_ref()?;
+		let wanted = all.iter().position(|version| Some(&version.path) == tab.wanted_version.as_ref());
+		Some((all.clone(), wanted.unwrap_or(*current)))
+	}
+
+	/// By version, whether the reader passes over it on the way to the next or previous one.
+	pub fn passed_over_versions(&self, path: &Path, versions: &[Rendition]) -> Vec<bool> {
+		let config = self.config.lock().unwrap();
+		let passed_over = config.passed_over_renditions(&path.to_string_lossy());
+		versions.iter().map(|version| passed_over.contains(&version.path)).collect()
+	}
+
+	pub fn pass_over_versions(&self, path: &Path, versions: &[Rendition], passed_over: &[bool]) {
+		let passed_over = versions
+			.iter()
+			.zip(passed_over)
+			.filter(|&(_, &passed_over)| passed_over)
+			.map(|(version, _)| version.path.clone())
+			.collect();
+		let mut config = self.config.lock().unwrap();
+		config.pass_over_renditions(&path.to_string_lossy(), passed_over);
+		config.flush();
+	}
+
+	/// Reads the open document on in the next or previous version that can be read and isn't passed over, going round at the ends; false when there is none.
+	pub fn step_version(&mut self, next: bool, from_keyboard: bool) -> bool {
+		let Some((versions, current)) = self.active_versions() else { return false };
+		let Some(tab) = self.active_tab() else { return false };
+		let skipped: Vec<bool> = versions
+			.iter()
+			.zip(self.passed_over_versions(&tab.file_path, &versions))
+			.map(|(version, passed_over)| passed_over || tab.unreadable_versions.contains(&version.path))
+			.collect();
+		let Some(index) = rendition_beside(current, &skipped, next) else { return false };
+		self.set_active_version(&versions[index].path, from_keyboard);
+		true
+	}
+
+	/// Reads the open document on in the version at `rendition`, at the same place.
+	pub fn set_active_version(&mut self, rendition: &str, from_keyboard: bool) {
+		self.want_version(rendition, Request::version(from_keyboard));
+	}
+
+	/// Like [`Self::set_active_version`], for a list that stays open while [`Self::is_version_wanted`].
+	pub fn read_listed_version(&mut self, rendition: &str) {
+		self.want_version(rendition, Request::listed_version());
+	}
+
+	fn want_version(&mut self, rendition: &str, request: Request) {
+		let (Some(index), Some((versions, current))) = (self.active_tab_index(), self.active_versions()) else {
+			return;
+		};
+		if versions[current].path != rendition {
+			self.tabs[index].wanted_version = Some(rendition.to_string());
+			self.read_again(index, request);
+		} else if self.tabs[index].wanted_version.is_none() {
+			self.choose_version(index, rendition);
+		}
+	}
+
+	/// Whether another version of the document at `path` was asked for and hasn't been read yet.
+	pub fn is_version_wanted(&self, path: &Path) -> bool {
+		self.find_tab_by_path(path).is_some_and(|index| self.tabs[index].wanted_version.is_some())
+	}
+
+	/// Stays with the version the document at `path` is read in, whichever was asked for.
+	pub fn keep_version(&mut self, path: &Path) {
+		if let Some(index) = self.find_tab_by_path(path) {
+			self.tabs[index].wanted_version = None;
+		}
+	}
+
+	/// Reads the open document on in the version remembered for it, after that has changed.
+	pub fn read_chosen_version(&mut self) {
+		let Some((versions, current)) = self.active_versions() else { return };
+		let path = self.active_tab().map(|tab| tab.file_path.to_string_lossy().into_owned()).unwrap_or_default();
+		let chosen = self.config.lock().unwrap().chosen_rendition(&path);
+		if let Some(chosen) = versions.iter().find(|version| Some(&version.path) == chosen.as_ref())
+			&& chosen.path != versions[current].path
+		{
+			self.set_active_version(&chosen.path, false);
+		}
+	}
+
+	/// Remembers that the reader wants this version, whichever would be selected.
+	pub(super) fn choose_version(&self, index: usize, rendition: &str) {
+		if let Ok(mut config) = self.config.try_lock() {
+			config.choose_rendition(&self.tabs[index].file_path.to_string_lossy(), rendition);
+		}
+	}
+
+	/// Says which version the tab is read in, with the line the caret is on unless that is being read aloud.
+	pub(super) fn announce_version(&self, index: usize, from_keyboard: bool) {
+		let tab = &self.tabs[index];
+		let Some(version) = tab.session.parsed().rendition() else { return };
+		let line = if self.reading_tab_index().is_some() {
+			String::new()
+		} else {
+			tab.session.line_text_at(tab.reading_caret())
+		};
+		let message = format!("{}\n{line}", version.label);
+		announce_text_for_command(self.live_region_label, from_keyboard, &message);
+	}
+
 	/// Reads a link's document again from a new download. The old one stays if the new one can't be read.
 	pub fn reload_link(&mut self, index: usize, copy: WorkingCopy, from_keyboard: bool) {
 		self.stop_ocr_at(index, true);
@@ -246,9 +355,15 @@ pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 		encoding: cfg.get_document_encoding(path),
-		rendition: None,
-		rendition_language: None,
+		rendition: cfg.chosen_rendition(path),
+		rendition_language: Some(language(cfg)),
 	}
+}
+
+/// The language set for the app, or else the system's.
+fn language(cfg: &ConfigManager) -> String {
+	let language = cfg.get_app_string("language", "");
+	if language.is_empty() { LanguageManager::system_language() } else { language }
 }
 
 /// Reads a document and puts back the text OCR found in it. Safe on any thread; its result goes in a tab with [`install_session`].
@@ -355,4 +470,20 @@ fn show_at(tab: &mut DocumentTab, restored_pos: DocPos, style: &ReadabilityStyle
 	let restored = tab.window.to_local(restored_pos);
 	tab.text_ctrl.set_insertion_point(restored);
 	tab.text_ctrl.show_position(restored);
+}
+
+#[cfg(test)]
+mod tests {
+	use super::*;
+
+	#[test]
+	fn a_document_is_read_in_the_language_set_for_the_app_or_else_the_systems() {
+		let dir = tempfile::tempdir().unwrap();
+		let mut config = ConfigManager::new();
+		assert!(config.initialize(dir.path().join("Paperback.toml")));
+		let language = |config: &ConfigManager| parse_settings(config, "book.epub").rendition_language;
+		assert_eq!(language(&config), Some(LanguageManager::system_language()));
+		config.set_app_string("language", "en");
+		assert_eq!(language(&config).as_deref(), Some("en"));
+	}
 }

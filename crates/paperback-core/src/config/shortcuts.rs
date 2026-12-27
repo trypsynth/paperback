@@ -350,12 +350,24 @@ mod tests {
 		assert_eq!(sc.find_action(345, true, false, false), Some(ActionId::ReadSelection));
 	}
 
+	/// 347 is `WXK_F8`, the key code the text control reports.
+	#[test]
+	fn version_shortcuts_are_f8_shift_f8_and_ctrl_f8() {
+		let sc = ShortcutsConfig::default();
+		assert_eq!(sc.find_action(347, false, false, false), Some(ActionId::NextVersion));
+		assert_eq!(sc.find_action(347, false, false, true), Some(ActionId::PreviousVersion));
+		assert_eq!(sc.find_action(347, true, false, false), Some(ActionId::Versions));
+	}
+
 	#[test]
 	fn view_category_holds_display_commands() {
 		assert_eq!(
 			ShortcutCategory::View.actions(),
 			[
 				ActionId::Reload,
+				ActionId::Versions,
+				ActionId::NextVersion,
+				ActionId::PreviousVersion,
 				ActionId::OpenInWebView,
 				ActionId::ViewSource,
 				ActionId::ToggleWordWrap,

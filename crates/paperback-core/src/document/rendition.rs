@@ -32,6 +32,13 @@ pub struct Rendition {
 	pub media: Option<String>,
 }
 
+/// The rendition after or before the one at `current` that isn't skipped, going round at the ends.
+#[must_use]
+pub fn rendition_beside(current: usize, skipped: &[bool], next: bool) -> Option<usize> {
+	let count = skipped.len();
+	(1..count).map(|step| (current + if next { step } else { count - step }) % count).find(|&index| !skipped[index])
+}
+
 /// The renditions a file holds, for one that holds several.
 #[derive(Debug, Clone, Default)]
 pub struct Renditions {
@@ -222,6 +229,23 @@ mod tests {
 		session::DocumentSession,
 		util::test_support::TempDir,
 	};
+
+	#[rstest]
+	#[case::on(0, [false; 3], true, Some(1))]
+	#[case::round_to_the_first(2, [false; 3], true, Some(0))]
+	#[case::back(2, [false; 3], false, Some(1))]
+	#[case::round_to_the_last(0, [false; 3], false, Some(2))]
+	#[case::past_one(0, [false, true, false], true, Some(2))]
+	#[case::back_past_one(0, [false, false, true], false, Some(1))]
+	#[case::none_left(1, [true, false, true], true, None)]
+	fn stepping_goes_round_the_renditions_that_are_not_skipped(
+		#[case] current: usize,
+		#[case] skipped: [bool; 3],
+		#[case] next: bool,
+		#[case] expected: Option<usize>,
+	) {
+		assert_eq!(rendition_beside(current, &skipped, next), expected);
+	}
 
 	struct Mill {
 		english: DocumentSession,

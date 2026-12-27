@@ -70,8 +70,10 @@ pub(super) struct GeneralTab {
 	update_wait: Choice,
 	language: Choice,
 	language_codes: Vec<String>,
-	/// The language shown when the setting is empty, for the system's.
+	/// The language shown at first.
 	current_language: RefCell<String>,
+	/// The setting, empty for the system's language until the reader chooses another than the one shown.
+	language_setting: RefCell<String>,
 	hotkey: Rc<RefCell<Option<KeyChord>>>,
 	shortcuts: Rc<RefCell<ShortcutsConfig>>,
 }
@@ -154,6 +156,7 @@ impl GeneralTab {
 			language,
 			language_codes,
 			current_language: RefCell::default(),
+			language_setting: RefCell::default(),
 			hotkey,
 			shortcuts,
 		}
@@ -177,11 +180,16 @@ impl GeneralTab {
 			self.language.set_selection(u32::try_from(index).unwrap_or(0));
 		}
 		*self.current_language.borrow_mut() = current_language;
+		self.language_setting.borrow_mut().clone_from(&settings.language);
 		self.hotkey.borrow_mut().clone_from(&settings.hotkey);
 		self.shortcuts.borrow_mut().clone_from(&settings.shortcuts);
 	}
 
 	pub(super) fn values(&self) -> GeneralSettings {
+		let mut language = self.language_setting.borrow_mut();
+		if let Some(chosen) = wx::resolve_language_choice(&self.language, &self.language_codes) {
+			*language = language_setting(&language, &self.current_language.borrow(), chosen);
+		}
 		GeneralSettings {
 			restore_previous_documents: self.restore_docs.is_checked(),
 			auto_reload_documents: self.auto_reload.is_checked(),
@@ -194,12 +202,16 @@ impl GeneralTab {
 				.get_selection()
 				.and_then(|index| UPDATE_WAITS.get(index as usize).copied())
 				.unwrap_or_default(),
-			language: wx::resolve_language_choice(&self.language, &self.language_codes)
-				.unwrap_or_else(|| self.current_language.borrow().clone()),
+			language: language.clone(),
 			hotkey: self.hotkey.borrow().clone(),
 			shortcuts: self.shortcuts.borrow().clone(),
 		}
 	}
+}
+
+/// What to save for the language `chosen`, when the setting was `saved` and `shown` stood for that.
+fn language_setting(saved: &str, shown: &str, chosen: String) -> String {
+	if saved.is_empty() && chosen == shown { String::new() } else { chosen }
 }
 
 fn update_wait_name(hours: i32) -> String {
@@ -216,5 +228,26 @@ fn update_wait_name(hours: i32) -> String {
 				1,
 			)
 		}
+	}
+}
+
+#[cfg(test)]
+mod tests {
+	use rstest::rstest;
+
+	use super::language_setting;
+
+	#[rstest]
+	#[case::left_as_it_was("", "en", "en", "")]
+	#[case::chosen("", "en", "nl", "nl")]
+	#[case::set_before("en", "en", "en", "en")]
+	#[case::chosen_again("nl", "en", "en", "en")]
+	fn the_systems_language_stays_until_another_is_chosen(
+		#[case] saved: &str,
+		#[case] shown: &str,
+		#[case] chosen: &str,
+		#[case] expected: &str,
+	) {
+		assert_eq!(language_setting(saved, shown, chosen.to_string()), expected);
 	}
 }

@@ -1,5 +1,6 @@
 use std::{
 	cell::{Cell, RefCell},
+	collections::HashSet,
 	ops::Range,
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
@@ -74,6 +75,10 @@ pub struct DocumentTab {
 	reading: Option<reread::Reading>,
 	/// Asked for, and waiting for its turn.
 	read_next: Option<reread::Request>,
+	/// The version of the document the reader asked for, until it has been read.
+	wanted_version: Option<String>,
+	/// The versions that turned out not to be readable, while the file stays the same.
+	unreadable_versions: HashSet<String>,
 	/// What is still going on with the document, such as a conversion, for the status bar.
 	activity: Option<String>,
 }

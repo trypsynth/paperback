@@ -320,7 +320,7 @@ impl DocumentManager {
 	}
 
 	/// The active tab, if it's the one being read.
-	fn reading_tab_index(&self) -> Option<usize> {
+	pub(super) fn reading_tab_index(&self) -> Option<usize> {
 		let index = self.active_tab_index()?;
 		(self.speaker_tab.as_ref() == Some(&self.tabs[index].file_path)
 			&& self.speaker.as_ref().is_some_and(Speaker::is_reading))
