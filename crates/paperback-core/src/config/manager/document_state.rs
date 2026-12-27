@@ -287,6 +287,40 @@ impl ConfigManager {
 		self.doc(path).and_then(|d| d.encoding.as_deref().and_then(TextEncoding::for_name))
 	}
 
+	/// Remembers the rendition the reader chose, to read the document in from now on.
+	pub fn choose_rendition(&mut self, path: &str, rendition: &str) {
+		if !self.initialized {
+			return;
+		}
+		self.doc_mut(path).chosen_rendition = Some(rendition.to_string());
+		self.dirty = true;
+	}
+
+	#[must_use]
+	pub fn chosen_rendition(&self, path: &str) -> Option<String> {
+		if !self.initialized {
+			return None;
+		}
+		self.doc(path).and_then(|d| d.chosen_rendition.clone())
+	}
+
+	pub fn pass_over_renditions(&mut self, path: &str, renditions: Vec<String>) {
+		if !self.initialized || self.passed_over_renditions(path) == renditions {
+			return;
+		}
+		self.doc_mut(path).passed_over_renditions = renditions;
+		self.dirty = true;
+	}
+
+	/// The renditions the reader passes over on the way to the next or previous one.
+	#[must_use]
+	pub fn passed_over_renditions(&self, path: &str) -> &[String] {
+		if !self.initialized {
+			return &[];
+		}
+		self.doc(path).map_or(&[], |d| &d.passed_over_renditions)
+	}
+
 	pub fn set_document_password(&mut self, path: &str, password: &str) {
 		if !self.initialized {
 			return;
@@ -335,7 +369,7 @@ impl ConfigManager {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::{config::settings::DocumentConfig, session::SegmentTypeFfi};
+	use crate::{config::settings::DocumentConfig, session::SegmentTypeFfi, util::test_support::TempDir};
 
 	#[test]
 	fn a_documents_own_start_position_is_taken_once_and_never_over_paperbacks() {
@@ -363,6 +397,22 @@ mod tests {
 		config.remove_bookmark("book.kes", 30.into(), 30.into(), None);
 		config.seed_document_notes("book.kes", &notes);
 		assert_eq!(config.get_bookmarks("book.kes").len(), 1, "a deleted note stays deleted");
+	}
+
+	#[test]
+	fn the_renditions_to_pass_over_are_kept_for_each_document() {
+		let dir = TempDir::new("passed-over-renditions");
+		let path = dir.path().join("Paperback.toml");
+		let mut config = ConfigManager::new();
+		assert!(config.initialize(path.clone()));
+		config.pass_over_renditions("book.epub", vec!["EPUB/en.opf".to_string()]);
+		config.flush();
+		let mut config = ConfigManager::new();
+		assert!(config.initialize(path));
+		assert_eq!(config.passed_over_renditions("book.epub"), ["EPUB/en.opf"]);
+		assert!(config.passed_over_renditions("other.epub").is_empty());
+		config.pass_over_renditions("book.epub", Vec::new());
+		assert!(config.passed_over_renditions("book.epub").is_empty());
 	}
 
 	#[test]

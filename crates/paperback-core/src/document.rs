@@ -190,8 +190,10 @@ pub struct ParseSettings {
 	pub keep_braille: bool,
 	/// What the reader said this text document is in; `None` detects it.
 	pub encoding: Option<TextEncoding>,
-	/// Which of the document's renditions to read, by [`Rendition::path`]; `None`, or one it doesn't have, reads the one it opens in.
+	/// Which of the document's renditions to read, by [`Rendition::path`]; `None`, or one it doesn't have, has one selected for `rendition_language`.
 	pub rendition: Option<String>,
+	/// The reader's, as a language tag or locale name.
+	pub rendition_language: Option<String>,
 }
 
 impl Default for ParseSettings {
@@ -206,6 +208,7 @@ impl Default for ParseSettings {
 			keep_braille: false,
 			encoding: None,
 			rendition: None,
+			rendition_language: None,
 		}
 	}
 }
@@ -227,6 +230,7 @@ pub struct ParserContext {
 	pub keep_braille: bool,
 	pub encoding: Option<TextEncoding>,
 	pub rendition: Option<String>,
+	pub rendition_language: Option<String>,
 }
 
 impl ParserContext {
@@ -245,6 +249,7 @@ impl ParserContext {
 			keep_braille: false,
 			encoding: None,
 			rendition: None,
+			rendition_language: None,
 		}
 	}
 
@@ -314,6 +319,7 @@ impl ParserContext {
 		self.keep_braille = settings.keep_braille;
 		self.encoding = settings.encoding;
 		self.rendition = settings.rendition;
+		self.rendition_language = settings.rendition_language;
 		self
 	}
 }

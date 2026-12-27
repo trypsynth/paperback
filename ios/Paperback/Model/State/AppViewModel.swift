@@ -248,12 +248,15 @@ final class AppViewModel {
 		}
 	}
 
+	/// Kept while the app runs, so a book in several languages is read again in the same one.
+	nonisolated private static let language = Locale.preferredLanguages.first
+
 	nonisolated private static func openSession(
 		path: String, password: String, pageLayout: PageLayout, display: DisplaySettings
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			display: display)
+			display: display, language: language)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.

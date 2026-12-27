@@ -308,6 +308,12 @@ pub struct DocumentConfig {
 	/// Which rendition the positions are in, by its package document.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub rendition: Option<String>,
+	/// Which rendition the reader chose, rather than have one selected.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub chosen_rendition: Option<String>,
+	/// The renditions the reader passes over on the way to the next or previous one.
+	#[serde(default, skip_serializing_if = "Vec::is_empty")]
+	pub passed_over_renditions: Vec<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub text: Option<SavedText>,
 }

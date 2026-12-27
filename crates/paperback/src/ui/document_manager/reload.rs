@@ -247,6 +247,7 @@ pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 		encoding: cfg.get_document_encoding(path),
 		rendition: None,
+		rendition_language: None,
 	}
 }
 

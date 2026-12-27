@@ -14,6 +14,7 @@ use crate::{
 	document::{Document, Marker, MarkerType, ParserContext, Renditions},
 	parser::{
 		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines, drm_protected,
+		ebraille::EbrailleParser,
 		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
 	},
 	t,
@@ -55,8 +56,13 @@ impl Parser for EpubParser {
 			return Err(NotThisFormat("A DAISY or eBraille package").into());
 		}
 		let copy = unpacked::zip_copy(path, "epub", &unpacked::cache_root())?;
-		let mut document =
-			parse_epub(&ParserContext { file_path: copy.zip.to_string_lossy().into_owned(), ..context.clone() })?;
+		let opened = path.strip_prefix(&copy.root).map(|path| path.to_string_lossy().replace('\\', "/")).ok();
+		let rendition = context.rendition.clone().or_else(|| opened.clone());
+		let package = rendition.as_ref().and_then(|rendition| fs::read_to_string(copy.root.join(rendition)).ok());
+		let zipped = ParserContext { file_path: copy.zip.to_string_lossy().into_owned(), rendition, ..context.clone() };
+		let parser: &dyn Parser =
+			if package.is_some_and(|package| unpacked::is_braille_package(&package)) { &EbrailleParser } else { self };
+		let mut document = parser.parse(&zipped)?.with_usual_rendition(opened.as_deref());
 		unpacked::point_images_at(&mut document, &copy.root);
 		Ok(document)
 	}
@@ -113,7 +119,7 @@ pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
 	Ok(document)
 }
 
-/// The book in the rendition the context asks for, for one that holds several, such as eBraille's braille and print, or else in the default.
+/// The book in the rendition the context asks for, for one that holds several, such as eBraille's braille and print, or in the one that suits the reader. The default takes the place of one that suits but can't be read.
 pub(crate) fn parse_epub(context: &ParserContext) -> Result<Document> {
 	tracing::debug!(path = %context.file_path, "parsing epub");
 	let file =
@@ -128,11 +134,18 @@ pub(crate) fn parse_epub(context: &ParserContext) -> Result<Document> {
 	if container.renditions.len() > 1 {
 		container.describe(&mut archive);
 	}
+	let rendition = context.rendition.as_deref();
 	let current = container
-		.select(context.rendition.as_deref())
+		.select(rendition, context.rendition_language.as_deref())
 		// TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
 		.ok_or_else(|| anyhow::anyhow!(t("rootfile not found in container.xml")))?;
-	parse_rendition(context, &mut archive, &container, current)
+	match parse_rendition(context, &mut archive, &container, current) {
+		Err(error) if current > 0 && rendition != Some(&container.renditions[current].path) => {
+			tracing::warn!(path = %context.file_path, %error, "the rendition selected could not be read; reading the default");
+			parse_rendition(context, &mut archive, &container, 0)
+		}
+		parsed => parsed,
+	}
 }
 
 fn parse_rendition<R: Read + Seek>(

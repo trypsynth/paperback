@@ -39,7 +39,7 @@ pub struct Renditions {
 	pub all: Vec<Rendition>,
 	/// Which of them the document is.
 	pub current: usize,
-	/// Which of them is read when none is asked for.
+	/// Which of them is read when none is asked for and nothing is known of the reader.
 	pub usual: usize,
 	/// Tells the mapping that links `places` from that of another file.
 	pub mapping: String,

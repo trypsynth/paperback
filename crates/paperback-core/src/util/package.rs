@@ -295,12 +295,13 @@ mod book_tests {
 	}
 
 	#[test]
-	fn an_unzipped_book_with_several_renditions_keeps_its_mapping() {
+	fn an_unzipped_book_opens_in_the_rendition_whose_package_was_opened() {
 		let dir = TempDir::new("package-renditions");
 		for (name, contents) in fixture::files() {
 			write(&dir, name, contents.as_bytes());
 		}
-		let document = parse_document(&ParserContext::new(dir.join_str(fixture::ENGLISH))).expect("read the book");
+		let document = parse_document(&ParserContext::new(dir.join_str(fixture::DUTCH))).expect("read the book");
+		assert_eq!(document.title, "De molen");
 		assert_eq!(document.renditions.expect("several renditions").places.iter().flatten().count(), 6);
 	}
 

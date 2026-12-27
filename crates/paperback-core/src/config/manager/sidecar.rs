@@ -25,6 +25,8 @@ pub(super) struct SidecarData {
 	/// Which rendition the places are in, unless that is the default.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub(super) rendition: Option<String>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	chosen_rendition: Option<String>,
 	/// So the places are found in a copy of the document that reads differently, on another device or in another version.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	text: Option<SavedText>,
@@ -48,6 +50,9 @@ impl ConfigManager {
 		let Ok(sidecar) = toml::from_str::<SidecarData>(&content) else { return };
 		if let Some(format) = &sidecar.format {
 			self.set_document_format(doc_path, format);
+		}
+		if let Some(rendition) = &sidecar.chosen_rendition {
+			self.choose_rendition(doc_path, rendition);
 		}
 		if !sidecar.speech.is_empty() {
 			self.set_document_speech(doc_path, &sidecar.speech);
@@ -99,6 +104,7 @@ impl ConfigManager {
 			temporary_bookmark_audio_ms: doc.and_then(|d| d.temporary_bookmark_audio_ms),
 			speech: doc.map(|d| d.speech.clone()).unwrap_or_default(),
 			rendition: doc.and_then(|d| d.rendition.clone()),
+			chosen_rendition: doc.and_then(|d| d.chosen_rendition.clone()),
 			text: doc.and_then(|d| d.text.clone()),
 		};
 		if let Ok(s) = toml::to_string_pretty(&sidecar) {
@@ -128,6 +134,11 @@ mod tests {
 		let mut to = config();
 		to.import_settings_from_file("book.epub", &file);
 		assert_eq!(to.doc("book.epub").unwrap().rendition.as_deref(), Some("EPUB/nl.opf"));
+		assert_eq!(to.chosen_rendition("book.epub"), None);
+		from.choose_rendition("book.epub", "EPUB/nl.opf");
+		from.export_document_settings("book.epub", &file);
+		to.import_settings_from_file("book.epub", &file);
+		assert_eq!(to.chosen_rendition("book.epub").as_deref(), Some("EPUB/nl.opf"));
 		from.doc_mut("book.epub").rendition = None;
 		from.export_document_settings("book.epub", &file);
 		to.import_settings_from_file("book.epub", &file);

@@ -364,8 +364,8 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	// Optional because the iOS app has no choice of encoding yet.
-	#[uniffi::constructor(name = "new_ffi", default(encoding = None))]
+	// Optional because the iOS app has no choice of encoding yet. `language` is the reader's, as a language tag.
+	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
 		file_path: String,
@@ -375,12 +375,14 @@ impl DocumentSession {
 		page_layout: PageLayout,
 		encoding: Option<String>,
 		display: DisplaySettings,
+		language: Option<String>,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
 		let settings = ParseSettings {
 			render_tables_inline,
 			page_layout,
 			encoding: encoding.as_deref().and_then(TextEncoding::for_name),
+			rendition_language: language,
 			..ParseSettings::default()
 		};
 		let mut session =
@@ -410,6 +412,12 @@ impl DocumentSession {
 			.extension()
 			.is_some_and(|extension| ["zip", "htmlz"].iter().any(|zip| extension.eq_ignore_ascii_case(zip)));
 		self.parser_flags.contains(ParserFlags::SUPPORTS_TEXT_ENCODING) && !zipped
+	}
+
+	/// The language the document's rendition was selected for, to read it again in the same one.
+	#[must_use]
+	pub fn language(&self) -> Option<String> {
+		self.parse_settings.rendition_language.clone()
 	}
 
 	#[must_use]
@@ -539,7 +547,7 @@ impl DocumentSession {
 		self.parsed().renditions.as_ref().map_or(&[], |renditions| &renditions.all)
 	}
 
-	/// The one of [`Self::renditions`] that is read when none is asked for.
+	/// The one of [`Self::renditions`] that is read when none is asked for and nothing is known of the reader.
 	#[must_use]
 	pub fn usual_rendition(&self) -> Option<&Rendition> {
 		self.parsed().renditions.as_ref().and_then(|renditions| renditions.all.get(renditions.usual))
