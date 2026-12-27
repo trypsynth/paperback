@@ -51,7 +51,7 @@ private struct TocTree: View {
 	init(entries: [TocEntry], activeIndex: Int) {
 		self.entries = entries
 		self.activeIndex = activeIndex
-		_expanded = State(initialValue: ancestors(of: activeIndex, in: entries))
+		_expanded = State(initialValue: initiallyExpanded(at: activeIndex, in: entries))
 	}
 
 	var body: some View {
@@ -160,6 +160,15 @@ private struct TocTree: View {
 	private func toggle(_ index: Int) {
 		expanded.formSymmetricDifference([index])
 	}
+}
+
+func initiallyExpanded(at activeIndex: Int, in entries: [TocEntry]) -> Set<Int> {
+	var result = ancestors(of: activeIndex, in: entries)
+	// An entry every other one sits under, such as the book's title, would be the only row if left collapsed, as if the book had no chapters.
+	if entries.dropFirst().allSatisfy({ $0.level > entries[0].level }) {
+		result.insert(0)
+	}
+	return result
 }
 
 private func ancestors(of index: Int, in entries: [TocEntry]) -> Set<Int> {
