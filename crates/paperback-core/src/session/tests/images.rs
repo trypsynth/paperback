@@ -1,4 +1,4 @@
-use std::{fs, fs::File, io::Write, path::Path};
+use std::{fmt::Write as _, fs, fs::File, io::Write, path::Path};
 
 use zip::{ZipWriter, write::FileOptions};
 
@@ -359,4 +359,64 @@ fn an_epub_s_pictures_read_together_match_each_read_alone() {
 	for (source, bytes) in sources.iter().zip(together) {
 		assert_eq!(bytes.unwrap(), session.picture_bytes(source).unwrap());
 	}
+}
+
+/// Each page has a line of text and a picture of its own colour.
+fn write_pdf_with_pictures(path: &Path, pages: usize) {
+	let kids = (0..pages).map(|page| format!("{} 0 R", 4 + page * 3)).collect::<Vec<_>>().join(" ");
+	let mut objects = vec![
+		"<< /Type /Catalog /Pages 2 0 R >>".to_string(),
+		format!("<< /Type /Pages /Kids [{kids}] /Count {pages} >>"),
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>".to_string(),
+	];
+	for page in 0..pages {
+		let (contents, picture) = (5 + page * 3, 6 + page * 3);
+		objects.push(format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {contents} 0 R /Resources << /Font << /F1 3 0 R >> /XObject << /Im0 {picture} 0 R >> >> >>"));
+		let content = format!("BT /F1 12 Tf 72 700 Td (Page {}) Tj ET q 200 0 0 200 72 400 cm /Im0 Do Q", page + 1);
+		objects.push(format!("<< /Length {} >>\nstream\n{content}\nendstream", content.len()));
+		let pixels = format!("{:06X}", page * 40).repeat(16 * 16);
+		objects.push(format!("<< /Type /XObject /Subtype /Image /Width 16 /Height 16 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /ASCIIHexDecode /Length {} >>\nstream\n{pixels}>\nendstream", pixels.len() + 1));
+	}
+	let mut pdf = String::from("%PDF-1.4\n");
+	let mut offsets = Vec::new();
+	for (index, object) in objects.iter().enumerate() {
+		offsets.push(pdf.len());
+		let _ = writeln!(pdf, "{} 0 obj\n{object}\nendobj", index + 1);
+	}
+	let xref = pdf.len();
+	let size = objects.len() + 1;
+	let _ = writeln!(pdf, "xref\n0 {size}\n0000000000 65535 f ");
+	for offset in offsets {
+		let _ = writeln!(pdf, "{offset:010} 00000 n ");
+	}
+	let _ = writeln!(pdf, "trailer\n<< /Size {size} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF");
+	fs::write(path, pdf).unwrap();
+}
+
+#[test]
+fn a_pdf_s_pictures_read_together_match_each_read_alone() {
+	let dir = TempDir::new("images");
+	let pdf = dir.join("scans.pdf");
+	write_pdf_with_pictures(&pdf, 3);
+	let session = open(&pdf);
+	let slice = whole_window(&session);
+	let sources: Vec<&str> = slice.pictures.iter().map(|picture| picture.source.as_str()).collect();
+	assert_eq!(sources.len(), 3, "{sources:?}");
+	let together: Vec<Vec<u8>> = session.pictures_bytes(&sources).into_iter().map(Result::unwrap).collect();
+	for (source, bytes) in sources.iter().zip(&together) {
+		assert_eq!(*bytes, session.picture_bytes(source).unwrap());
+	}
+	assert_ne!(together[0], together[1], "each page has its own picture");
+}
+
+#[test]
+fn a_picture_missing_from_a_pdf_leaves_the_others() {
+	let dir = TempDir::new("images");
+	let pdf = dir.join("scans.pdf");
+	write_pdf_with_pictures(&pdf, 2);
+	let session = open(&pdf);
+	let slice = whole_window(&session);
+	let read = session.pictures_bytes(&["pdf:99:0", &slice.pictures[1].source]);
+	assert!(read[0].is_err());
+	assert!(read[1].is_ok());
 }
