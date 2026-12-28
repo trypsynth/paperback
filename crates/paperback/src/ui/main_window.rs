@@ -220,6 +220,11 @@ impl MainWindow {
 		config.flush();
 	}
 
+	/// Asks the dialog open over the window to close, as Escape would, and returns whether there was one. Only Windows can tell.
+	pub fn close_dialog(&self) -> bool {
+		self.visibility.close_dialog()
+	}
+
 	pub fn check_for_updates(&self, silent: bool, channel: UpdateChannel) {
 		updater::run_update_check(&self.frame, silent, channel);
 	}
