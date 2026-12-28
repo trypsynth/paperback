@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 19:54+0000\n"
-"PO-Revision-Date: 2026-12-28 05:58+0200\n"
+"PO-Revision-Date: 2026-12-28 15:40+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -3422,7 +3422,7 @@ msgstr "Tunnista sivujen palstat ja säilytä rivinvaihdot"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
 msgid "Every &Line Apart, in the Document's Order"
-msgstr "Alkuperäinen (säilytä &rivinvaihdot)"
+msgstr "Alkuperäinen (&rivinvaihdot säilytetään)"
 
 #. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
 msgid "Read this document in its own order, keeping every line separate"
@@ -6930,7 +6930,7 @@ msgstr "Näytä kaava: {}"
 #: kt swift
 #| msgid "By columns, ignoring the document's own order"
 msgid "Every Line Apart, in the Document's Order"
-msgstr "Säilytä rivinvaihdot ja asiakirjan mukainen järjestys"
+msgstr "Alkuperäinen (rivinvaihdot säilytetään)"
 
 #. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
 #: kt
