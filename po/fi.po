@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-25 19:54+0000\n"
-"PO-Revision-Date: 2026-12-27 18:44+0200\n"
+"PO-Revision-Date: 2026-12-28 05:58+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -1060,7 +1060,7 @@ msgstr "&Laajenna valintaa"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
 msgid "Expand the selection to the next larger unit"
-msgstr "Laajenna valintaa asteittain"
+msgstr "Laajenna valintaa taso kerrallaan"
 
 #. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
 #| msgid "No Selection"
@@ -1069,7 +1069,7 @@ msgstr "&Pienennä valintaa"
 
 #. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
 msgid "Reduce the selection to the previous smaller unit"
-msgstr "Pienennä valintaa asteittain"
+msgstr "Pienennä valintaa taso kerrallaan"
 
 #. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
 #| msgid "No Selection"
