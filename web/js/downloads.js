@@ -100,14 +100,19 @@
       : store
         ? `<p class="primary-download"><a class="button" href="${store.url}">${store.label}</a><span class="size">${store.note}</span></p>`
         : "";
+    // The count leaves out the stores' own downloads, so on a phone it goes under the computer versions' heading, not the store button.
+    const totalHtml = showCounts
+      ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}${allTotal === null ? "" : ` of this version, ${allTotal.toLocaleString("en")} of every version`}</p>`
+      : "";
     // The development build's tag is "latest", which says nothing a reader needs after its name.
     const heading = release.tag_name === "latest" ? label : `${label} ${version}`;
     return `
       ${showHeading ? `<h3>${heading}</h3>` : ""}
       ${subtitle ? `<p class="subtitle">${subtitle}</p>` : ""}
       ${primaryHtml}
-      ${showCounts && !store ? `<p class="total">${total.toLocaleString("en")} ${total === 1 ? "download" : "downloads"}${allTotal === null ? "" : ` of this version, ${allTotal.toLocaleString("en")} of every version`}</p>` : ""}
+      ${store ? "" : totalHtml}
       ${primaryHtml ? `<h4>${store ? "For Windows, Mac, and Linux, free" : "All downloads"}</h4>` : ""}
+      ${store ? totalHtml : ""}
       <ul>
         ${rows.join("\n        ")}
         <li><a href="${release.html_url}">Release notes on GitHub</a></li>
