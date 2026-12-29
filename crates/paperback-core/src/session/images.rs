@@ -139,8 +139,7 @@ impl DocumentSession {
 			}
 			Some("chm") => {
 				let mut chm = ChmFile::open(&self.file_path)?;
-				let entry = chm.find(source)?;
-				Ok(chm.read(&entry)?)
+				Ok(chm.read_path(source)?)
 			}
 			Some("qch") => qch::file_bytes(&self.file_path, source),
 			Some("fb2") => Ok(LENIENT_BASE64.decode(strip_whitespace(&fb2::binary_data(&self.file_path, source)?))?),

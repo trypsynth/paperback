@@ -50,7 +50,7 @@ icu_normalizer = "2.4.0"
 icu_properties = { version = "2.4.0", features = ["unicode_bidi"] }
 image = { workspace = true, features = ["jpeg", "png", "gif", "webp", "bmp"] }
 key-chord = { version = "0.2.2", features = ["serde"] }
-libchm = "0.3.1"
+libchm = { version = "0.4.0", features = ["encoding_rs"] }
 libhlp = "0.3.0"
 libinf = "0.1.0"
 # Qt help files are SQLite databases. Bundled, so desktop and mobile builds read them without a system SQLite.
