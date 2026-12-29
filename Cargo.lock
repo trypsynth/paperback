@@ -2446,9 +2446,9 @@ dependencies = [
 
 [[package]]
 name = "libhlp"
-version = "0.3.0"
+version = "0.3.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a0c4ff210ddeeec95c89cafa25fce07884067928d9a6c6c3dd8da2c13b9577d2"
+checksum = "d436578cb851da04393ff532e0a930933001a5144484c484d9988b61183f2ee2"
 dependencies = [
  "chardetng",
  "encoding_rs",
