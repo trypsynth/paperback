@@ -82,12 +82,6 @@ impl PaperbackApp {
 			}
 		});
 		open_from_command_line(&main_window);
-		// Queued so the main window is up and focused before the question takes the focus.
-		wx_utils::post_to_ui(|| {
-			if let Some(window) = main_window_from_ptr() {
-				problem_report::offer_after_crash(window.frame());
-			}
-		});
 		let (check_updates, channel) = {
 			let cfg = config.lock().unwrap();
 			let waiting = is_waiting_after_refusal(&cfg, SystemTime::now());
@@ -96,9 +90,15 @@ impl PaperbackApp {
 			}
 			(cfg.get_app_bool("check_for_updates_on_startup", true) && !waiting, get_update_channel(&cfg))
 		};
-		if check_updates {
-			main_window.check_for_updates(true, channel);
-		}
+		// Queued so the main window is up and focused before the question takes the focus.
+		wx_utils::post_to_ui(move || {
+			let Some(window) = main_window_from_ptr() else { return };
+			problem_report::offer_after_crash(window.frame());
+			// Only once the question is answered: an update accepted over it couldn't quit the app, whose forced end then counted as another crash (#1344).
+			if check_updates {
+				window.check_for_updates(true, channel);
+			}
+		});
 		Self { _config: config, _main_window: main_window }
 	}
 }
@@ -170,12 +170,12 @@ fn listen_for_other_copies() {
 	});
 }
 
-/// Force-closes so normal persistence and audio cleanup run, which the updater's default `process::exit` would skip, without macOS's hide-on-close veto.
 /// Starts the wait before the next startup check.
 pub fn note_update_refused(at: SystemTime) {
 	when_unlocked(move |window| window.note_update_refused(at));
 }
 
+/// Force-closes so normal persistence and audio cleanup run, which the updater's default `process::exit` would skip, without macOS's hide-on-close veto.
 pub fn quit_for_update() {
 	// The update has downloaded and its installer waits for this process to end, so these lines say how far quitting got when it stalls (#1344).
 	tracing::info!("update ready to install; quitting for it");
@@ -187,9 +187,25 @@ pub fn quit_for_update() {
 	// macOS posts live-region announcements on the next run-loop iteration, so the window stays alive briefly without blocking the UI thread.
 	thread::spawn(|| {
 		thread::sleep(Duration::from_secs(2));
-		// The close handler locks the document manager, so closing inside a modal that holds it, like a password prompt the update offer opened over, hung for good.
-		when_unlocked(|_| finish_quit_for_update());
+		wx_utils::post_to_ui(|| close_dialogs_then_quit(DIALOG_CLOSE_TRIES));
 	});
+}
+
+/// How often a dialog is asked to close, a tenth of a second apart, before quitting goes on with it open.
+const DIALOG_CLOSE_TRIES: u32 = 30;
+
+/// Closes the dialogs over the main window first, the newest one first. wxWidgets ignores a request to end the main event loop while a dialog runs its own, and closing the window frees the dialog that loop still uses.
+fn close_dialogs_then_quit(tries: u32) {
+	if tries > 0 && main_window_from_ptr().is_some_and(MainWindow::close_dialog) {
+		tracing::info!("closing a dialog for the update");
+		thread::spawn(move || {
+			thread::sleep(Duration::from_millis(100));
+			wx_utils::post_to_ui(move || close_dialogs_then_quit(tries - 1));
+		});
+		return;
+	}
+	// The close handler locks the document manager, so closing inside a modal that holds it, like a password prompt the update offer opened over, hung for good.
+	when_unlocked(|_| finish_quit_for_update());
 }
 
 fn finish_quit_for_update() {
@@ -198,7 +214,15 @@ fn finish_quit_for_update() {
 		window.frame().close(true);
 	}
 	tracing::info!("ending the event loop for the update");
-	if let Some(app) = app::get_app_instance() {
-		app.exit_main_loop();
-	}
+	end_event_loop();
+}
+
+/// Asks again until the loop ends, since this can run while the loop of a dialog that just closed is still finishing, where wxWidgets ignores the request.
+fn end_event_loop() {
+	let Some(app) = app::get_app_instance() else { return };
+	app.exit_main_loop();
+	thread::spawn(|| {
+		thread::sleep(Duration::from_millis(100));
+		wx_utils::post_to_ui(end_event_loop);
+	});
 }
