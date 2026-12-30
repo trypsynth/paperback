@@ -1,9 +1,18 @@
-use crate::document::{DocPos, Document, MarkerType};
+use std::collections::HashSet;
+
+use crate::{
+	document::{DocPos, Document, Marker, MarkerType},
+	parser::markdown::{TASK_CHECKED, TASK_UNCHECKED},
+};
+
+fn is_task_state(marker: &Marker) -> bool {
+	marker.mtype == MarkerType::Block && matches!(marker.reference.as_str(), TASK_CHECKED | TASK_UNCHECKED)
+}
 
 #[must_use]
 pub fn render(doc: &Document) -> String {
 	let content = &doc.buffer.content;
-	enum Mk {
+	enum Mk<'a> {
 		Prefix(&'static str),
 		LinkOpen,
 		LinkClose(String),
@@ -11,14 +20,16 @@ pub fn render(doc: &Document) -> String {
 		BoldClose,
 		ItalicOpen,
 		ItalicClose,
-		Replace { until: DocPos },
+		Replace { until: DocPos, with: &'a str },
 	}
-	struct Ev {
+	struct Ev<'a> {
 		pos: DocPos,
-		kind: Mk,
+		kind: Mk<'a>,
 		/// Closing in the reverse of opening order keeps two spans over the same text nested rather than interleaved.
 		span: usize,
 	}
+	let tasks: HashSet<usize> =
+		doc.buffer.markers.iter().filter(|marker| is_task_state(marker)).map(|marker| marker.position.get()).collect();
 	let mut events: Vec<Ev> = Vec::new();
 	for (span, marker) in doc.buffer.markers.iter().enumerate() {
 		let pos = marker.position;
@@ -45,7 +56,19 @@ pub fn render(doc: &Document) -> String {
 				events.push(Ev { pos: end, kind: Mk::ItalicClose, span });
 			}
 			MarkerType::Separator => {
-				events.push(Ev { pos, kind: Mk::Replace { until: pos + marker.length }, span });
+				// The leading newline keeps "---" from being read as a setext heading underline.
+				events.push(Ev { pos, kind: Mk::Replace { until: pos + marker.length, with: "\n---\n" }, span });
+			}
+			MarkerType::Block if is_task_state(marker) => {
+				let until = pos + marker.length;
+				events.push(Ev { pos, kind: Mk::Replace { until, with: &marker.reference }, span });
+			}
+			// The state is only that in a list item, which a bullet doesn't start in Markdown. A numbered item's reference is its number.
+			MarkerType::ListItem if marker.reference.is_empty() => {
+				let until = pos + marker.prefix_length;
+				if tasks.contains(&until.get()) {
+					events.push(Ev { pos, kind: Mk::Replace { until, with: "- " }, span });
+				}
 			}
 			// Underline is dropped: CommonMark has no underline, and raw `<u>` is worse than none.
 			_ => {}
@@ -89,9 +112,8 @@ pub fn render(doc: &Document) -> String {
 				}
 				Mk::BoldOpen | Mk::BoldClose => md.push_str("**"),
 				Mk::ItalicOpen | Mk::ItalicClose => md.push('*'),
-				Mk::Replace { until } => {
-					// The leading newline keeps "---" from being read as a setext heading underline.
-					md.push_str("\n---\n");
+				Mk::Replace { until, with } => {
+					md.push_str(with);
 					skip_until = Some(*until);
 				}
 			}
