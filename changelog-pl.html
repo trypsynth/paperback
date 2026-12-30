@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista zmian</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 45em; margin: 0 auto; padding: 1em; }
+h1, h2, h3, h4 { line-height: 1.25; }
+code { font-family: ui-monospace, Consolas, monospace; font-size: 0.95em; }
+pre { overflow-x: auto; padding: 0.75em; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+table { border-collapse: collapse; margin: 1em 0; }
+th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); padding: 0.3em 0.6em; text-align: left; }
+#TOC ul { padding-left: 1.5em; }
+</style>
+<link rel="alternate" hreflang="en" href="https://paperback.dev/changelog.html">
+<link rel="alternate" hreflang="bs" href="https://paperback.dev/changelog-bs.html">
+<link rel="alternate" hreflang="cs" href="https://paperback.dev/changelog-cs.html">
+<link rel="alternate" hreflang="de" href="https://paperback.dev/changelog-de.html">
+<link rel="alternate" hreflang="es" href="https://paperback.dev/changelog-es.html">
+<link rel="alternate" hreflang="fi" href="https://paperback.dev/changelog-fi.html">
+<link rel="alternate" hreflang="fr" href="https://paperback.dev/changelog-fr.html">
+<link rel="alternate" hreflang="hu" href="https://paperback.dev/changelog-hu.html">
+<link rel="alternate" hreflang="ja" href="https://paperback.dev/changelog-ja.html">
+<link rel="alternate" hreflang="nl" href="https://paperback.dev/changelog-nl.html">
+<link rel="alternate" hreflang="pl" href="https://paperback.dev/changelog-pl.html">
+<link rel="alternate" hreflang="pt-br" href="https://paperback.dev/changelog-pt_br.html">
+<link rel="alternate" hreflang="ru" href="https://paperback.dev/changelog-ru.html">
+<link rel="alternate" hreflang="sr" href="https://paperback.dev/changelog-sr.html">
+<link rel="alternate" hreflang="uk" href="https://paperback.dev/changelog-uk.html">
+<link rel="alternate" hreflang="vi" href="https://paperback.dev/changelog-vi.html">
+<link rel="alternate" hreflang="zh-CN" href="https://paperback.dev/changelog-zh_CN.html">
+<link rel="alternate" hreflang="x-default" href="https://paperback.dev/changelog.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<p><a href="/">&larr; paperback.dev</a></p>
+<main>
+<h1 id="lista-zmian">Lista zmian</h1>
+<nav id="TOC">
+<ul>
+<li><a href="#wersja-13">Wersja 1.3</a><ul>
+<li><a href="#dodano">Dodano</a></li>
+<li><a href="#zmieniono">Zmieniono</a></li>
+<li><a href="#naprawiono">Naprawiono</a></li>
+</ul>
+</li>
+<li><a href="#wersja-12">Wersja 1.2</a><ul>
+<li><a href="#dodano-1">Dodano</a></li>
+<li><a href="#zmieniono-1">Zmieniono</a></li>
+<li><a href="#naprawiono-1">Naprawiono</a></li>
+</ul>
+</li>
+<li><a href="#wersja-11">Wersja 1.1</a><ul>
+<li><a href="#dodano-2">Dodano</a></li>
+<li><a href="#zmieniono-2">Zmieniono</a></li>
+<li><a href="#naprawiono-2">Naprawiono</a></li>
+</ul>
+</li>
+<li><a href="#wersja-10">Wersja 1.0</a><ul>
+<li><a href="#dodano-3">Dodano</a></li>
+<li><a href="#naprawiono-3">Naprawiono</a></li>
+<li><a href="#ios-i-android-4">iOS i Android</a></li>
+</ul>
+</li>
+<li><a href="#wersja-092">Wersja 0.9.2</a></li>
+<li><a href="#wersja-091">Wersja 0.9.1</a></li>
+<li><a href="#wersja-090">Wersja 0.9.0</a><ul>
+<li><a href="#dodano-4">Dodano</a></li>
+<li><a href="#naprawiono-4">Naprawiono</a></li>
+</ul>
+</li>
+<li><a href="#wersja-085">Wersja 0.8.5</a></li>
+<li><a href="#wersja-082">Wersja 0.8.2</a></li>
+<li><a href="#wersja-081">Wersja 0.8.1</a></li>
+<li><a href="#wersja-080">Wersja 0.8.0</a></li>
+<li><a href="#wersja-070">Wersja 0.7.0</a></li>
+<li><a href="#wersja-061">Wersja 0.6.1</a></li>
+<li><a href="#wersja-060">Wersja 0.6.0</a></li>
+<li><a href="#wersja-050">Wersja 0.5.0</a></li>
+<li><a href="#wersja-041">Wersja 0.4.1</a></li>
+<li><a href="#wersja-040">Wersja 0.4.0</a></li>
+<li><a href="#wersja-030">Wersja 0.3.0</a></li>
+<li><a href="#wersja-021">Wersja 0.2.1</a></li>
+<li><a href="#wersja-020">Wersja 0.2.0</a></li>
+<li><a href="#wersja-010">Wersja 0.1.0</a></li>
+</ul>
+</nav>
+<h2 id="wersja-13">Wersja 1.3</h2>
+<h3 id="dodano">Dodano</h3>
+<h4 id="ios">iOS</h4>
+<ul>
+<li>Zamiast poleceń w menu do zmiany trybu czytania służy teraz przełącznik Słuchaj / Czytaj pod kartami. Po wybraniu opcji Słuchaj widać nazwę rozdziału, większy fragment tekstu i suwak do poruszania się po książce. Elementy sterujące na pasku czytania wyglądają teraz jak przyciski.</li>
+<li>Po wybraniu opcji Czytaj widać ilustracje z książki, a pod nimi ich opisy.</li>
+<li>Paperback ma własne kolory. Opcja Papierowe tło nadaje stronie ciepły odcień. Do czytania książek można wybrać czcionkę szeryfową. Na iPadzie wiersze mają wygodną do czytania długość.</li>
+<li>Gdy żadna książka nie jest otwarta, Paperback wyjaśnia, do czego służy, i wyświetla przyciski Otwórz książkę oraz Otwórz przykładową książkę. Drugi z nich otwiera „Alicję w Krainie Czarów” z ilustracjami.</li>
+</ul>
+<h4 id="skanowanie">Skanowanie</h4>
+<ul>
+<li>Polecenie Zapisz skan jako… pozwala też zapisać skan w postaci obrazów JPEG lub pliku PDF. W obu przypadkach zapisywane są tylko obrazy, bez rozpoznanego tekstu.</li>
+<li>W systemie Windows polecenie Skanuj dokument… obsługuje kamery do dokumentów, takie jak PEARL firmy Freedom Scientific. Po każdym naciśnięciu przycisku Skanuj następną stronę kamera robi jedno zdjęcie. Paperback rozjaśnia je przed rozpoznaniem tekstu.</li>
+</ul>
+<h4 id="czytanie-na-głos">Czytanie na głos</h4>
+<ul>
+<li>W systemie Windows można teraz czytać na głos także przy użyciu głosów 32-bitowych. Po zainstalowaniu środowiska SAPI 4 na karcie Dźwięk w Ustawieniach pojawia się osobny silnik SAPI 4, obsługujący m.in. głosy Microsoft Sam, Mary i Mike oraz syntezatory TruVoice i IBM ViaVoice. Głosy 32-bitowe SAPI 5 są dostępne razem z pozostałymi głosami SAPI 5. Przy nazwie głosu SAPI 5 zainstalowanego dla wszystkich użytkowników podano, czy jest to wersja 32-bitowa, czy 64-bitowa. Głosy zainstalowane tylko dla bieżącego użytkownika pojawiają się na liście raz, bez oznaczenia wersji. Po zaznaczeniu pola wyboru z listy znikną tylko te głosy 32-bitowe, które masz też w wersji 64-bitowej. Jeśli starszy syntezator ulegnie awarii, książka pozostanie otwarta. Paperback pominie akapit, którego nie udało się odczytać, i spróbuje czytać dalej.</li>
+</ul>
+<h4 id="nowe-formaty">Nowe formaty</h4>
+<ul>
+<li>Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (<code>.bes</code>, <code>.bet</code>). Paperback przekształca tekst na zapis w kanie i zachowuje nagłówki oznaczone przez osobę przygotowującą zapis brajlowski.</li>
+</ul>
+<h4 id="ogólne">Ogólne</h4>
+<ul>
+<li>W systemach Windows i macOS obrazy są wyświetlane w tekście pod akapitami, do których należą.</li>
+<li>W macOS VoiceOver rozpoznaje odnośniki w dokumencie jako łącza i wymienia je na liście łączy na pokrętle. Kliknięcie odnośnika otwiera go tak samo jak naciśnięcie klawisza <code>Enter</code>.</li>
+<li>Przy próbie otwarcia książki Kindle kupionej w sklepie Amazon lub książki EPUB z zabezpieczeniem Adobe, Apple lub Readium LCP Paperback informuje o ochronie DRM. Wcześniej komunikat sugerował uszkodzenie pliku.</li>
+<li>Nowy układ stron PDF i XPS zachowuje kolejność zapisaną w dokumencie oraz podział na wiersze. W PDF nie wykrywa kolumn, dzięki czemu kolejne wiersze tej samej komórki tabeli pozostają razem. Opcję znajdziesz na karcie Dokumenty w Ustawieniach oraz w menu Widok &gt; Układ strony. Paperback przenosi do tego trybu dotychczasowe ustawienie wyłączające scalanie wierszy. W wierszu poleceń ten sam układ wybiera <code>pb --layout drawn-lines</code>.</li>
+<li>Polecenie <strong>Otwórz ponownie z wybranym kodowaniem</strong> pozwala wskazać kodowanie znaków dla konkretnego pliku tekstowego lub dokumentu HTML, Markdown albo reStructuredText. Paperback wczyta dokument ponownie bez zmiany zawartości pliku. Polecenie znajdziesz w menu Widok, a na Androidzie w menu Więcej opcji. W wierszu poleceń <code>pb --encoding</code> pozwala wskazać kodowanie przy wczytywaniu pliku, a <code>pb --list-encodings</code> wypisuje nazwy dostępnych kodowań.</li>
+</ul>
+<h3 id="zmieniono">Zmieniono</h3>
+<ul>
+<li>Paperback częściej poprawnie rozpoznaje starsze kodowania plików tekstowych, np. Windows-1250 i Windows-1251, gdy tekst jest w języku ustawionym w aplikacji. Jeśli Paperback działa po angielsku, przy rozpoznawaniu kodowania bierze pod uwagę język systemu.</li>
+<li>W widoku czytania domyślnie włączono zawijanie wierszy, powiększono czcionkę, pogrubiono nagłówki oraz dodano marginesy i odstępy między akapitami.</li>
+<li>Gdy odmówisz zainstalowania aktualizacji, Paperback domyślnie zapyta o nią ponownie po 12 godzinach, a nie przy każdym uruchomieniu. Na karcie Ogólne w oknie Ustawienia możesz wybrać inny termin: po godzinie, po jednym dniu lub przy następnym uruchomieniu. Polecenie Sprawdź aktualizacje zawsze działa od razu.</li>
+<li>iOS: polecenia w menu Więcej opcji podzielono na grupy. Ostatnie dokumenty są teraz dostępne po przytrzymaniu przycisku Otwórz książkę, a polecenie Zamknij wszystkie przeniesiono na karty. Z menu usunięto polecenie Liczba słów. Liczbę słów nadal można sprawdzić w oknie Informacje o dokumencie.</li>
+<li>iOS: VoiceOver udostępnia teraz każde z trzech ustawień jako pojedynczy element, którego wartość można zmieniać. Dotyczy to tempa mowy i wysokości głosu w Ustawieniach oraz szybkości odtwarzania na pasku czytania. Suwak postępu podaje sam procent, a w audiobookach także czas, jeśli jest dostępny.</li>
+<li>Linux: instalator zadaje te same pytania co w systemie Windows. Dla każdego obsługiwanego formatu Paperback pojawia się w menu Otwórz za pomocą. Menedżery plików rozpoznają teraz pliki brajlowskie oraz pliki w formatach Info, OS/2 i Kindle.</li>
+</ul>
+<h3 id="naprawiono">Naprawiono</h3>
+<ul>
+<li>W książkach po chińsku i japońsku Paperback liczy każdy znak pisma chińskiego i każdy znak kany jako osobne słowo. Dzięki temu nie zaniża już tak bardzo liczby słów ani czasu czytania.</li>
+<li>Archiwum ZIP z częściami audiobooka utworzone na Macu otwiera się znacznie szybciej. Ukryte pliki systemu macOS nie pojawiają się już na liście ścieżek.</li>
+<li>iOS: w systemie iOS 27.2 Paperback czyta długie akapity do końca, zamiast przedwcześnie przechodzić do następnego akapitu.</li>
+<li>iOS: na ekranie blokady widać bieżącą pozycję w audiobooku i całkowity czas nagrania.</li>
+<li>iOS: na liście Ostatnie dokumenty książki ponownie otwarte przy uruchomieniu aplikacji są oznaczone jako otwarte. Każda książka pojawia się na liście tylko raz. Po ponownej instalacji Paperback odnajduje książki ze swojego folderu.</li>
+<li>Linux: działają ustawienia odstępów między wierszami i akapitami.</li>
+<li>Przy czytaniu stron PDF według kolumn znak w indeksie górnym, np. 2 w O(n²), pozostaje w swoim wierszu. Gdy włączone jest usuwanie powtarzających się nagłówków i stopek, Paperback może teraz rozpoznać numer strony obok ostatniego wiersza tekstu jako stopkę i pominąć go zamiast odczytywać w środku zdania.</li>
+</ul>
+<h2 id="wersja-12">Wersja 1.2</h2>
+<h3 id="dodano-1">Dodano</h3>
+<h4 id="skanowanie-1">Skanowanie</h4>
+<ul>
+<li>Polecenie <strong>Plik &gt; Skanuj dokument…</strong> korzysta z systemowej obsługi skanerów, także sieciowych. Skanuje z szyby lub podajnika, jednostronnie lub dwustronnie. Paperback odczytuje komunikaty o kolejnych etapach, rozpoznaje tekst za pomocą OCR, koryguje obrót stron i otwiera skan do czytania, przeszukiwania i eksportu.</li>
+<li>Przycisk <strong>Skanuj ponownie</strong> pozwala zastąpić źle zeskanowaną stronę. Przy skanowaniu dwustronnym można pominąć puste strony. Polecenie <strong>Zapisz skan jako…</strong> zapisuje skan wraz z rozpoznanym tekstem w wybranym miejscu. Jeśli awaria przerwie skanowanie, Paperback odzyska wszystkie strony zapisane w całości.</li>
+</ul>
+<h4 id="czytanie-na-głos-1">Czytanie na głos</h4>
+<ul>
+<li>Każdy dokument można czytać na głos przy użyciu głosów OneCore lub SAPI 5 w systemie Windows oraz głosów systemowych w macOS. <code>Ctrl+Spacja</code> uruchamia i zatrzymuje odczyt. Klawisze przewijania przenoszą między akapitami, a klawisze zmiany szybkości i głośności działają tak samo jak w audiobookach.</li>
+<li>Na karcie Dźwięk w Ustawieniach można wybrać głos, tempo, wysokość głosu i przerwę między akapitami oraz wypróbować ustawienia przyciskiem Odtwórz próbkę. Można też wybrać osobny głos dla danej książki.</li>
+<li>Odczyt zaczyna się od kursora tekstowego i rozpoczyna się w nowym miejscu po jego przesunięciu. Podczas odczytu kursor przechodzi do każdego wypowiadanego słowa.</li>
+<li>Słownik mowy na karcie Dźwięk w Ustawieniach pozwala zmienić sposób odczytywania słów. Każda reguła zastępuje słowo lub wzorzec, może uwzględniać tylko całe słowa albo używać wyrażenia regularnego. Reguły można włączać i wyłączać.</li>
+</ul>
+<h4 id="brajl">Brajl</h4>
+<ul>
+<li>Pliki BRF (Braille Ready Files, <code>.brf</code>) i książki PEF są przekształcane z brajla na zwykły tekst przy użyciu tablicy brajlowskiej wybranej w Ustawieniach.</li>
+<li>Książki eBraille (<code>.ebrl</code>) są odczytywane jako zwykły tekst, jeśli go zawierają, a w przeciwnym razie przekształcane z brajla na tekst z użyciem wskazanego w nich kodu brajlowskiego.</li>
+<li>Książki brajlowskie BARD z National Library Service, otwierane z archiwum ZIP albo pliku <code>.bopf</code>, są odczytywane jako jedna książka obejmująca wszystkie tomy, z użyciem kodu brajlowskiego wskazanego w pakiecie.</li>
+<li>Jeśli czytasz na linijce brajlowskiej, włącz „Zachowuj zapis brajlowski książek do czytania na linijce brajlowskiej” na karcie Dokumenty w Ustawieniach. Paperback zachowa oryginalny zapis jako znaki brajlowskie Unicode, więc czytnik ekranu wyświetli go na linijce, zamiast ponownie tłumaczyć tekst na brajla. To samo robi polecenie <code>pb --keep-braille</code>.</li>
+<li>Paperback rozpoznaje pliki zapisane w różnych krajowych odmianach brajlowskiego ASCII, między innymi norweskiej, duńskiej, francuskiej, hiszpańskiej, słowackiej, czeskiej i węgierskiej.</li>
+</ul>
+<h4 id="scribe-for-documents">Scribe for Documents</h4>
+<ul>
+<li>W Windows i macOS wybierz <strong>Usługi &gt; Scribe &gt; Przekonwertuj dokument…</strong>, aby przekonwertować dokument za pomocą Scribe for Documents firmy Pneuma Solutions. Czytanie można zacząć, zanim dotrą wszystkie strony. Wynik konwersji otwartego dokumentu pojawia się na jego karcie.</li>
+<li>Na karcie <strong>Scribe</strong> w <strong>Ustawieniach</strong> możesz się zalogować, sprawdzić, ile stron pozostało na koncie, i ustawić domyślne opcje konwersji.</li>
+<li>Polecenie <strong>Usługi &gt; Scribe &gt; Moje dokumenty…</strong> pozwala ponownie otworzyć wcześniejsze wyniki konwersji albo przenieść je do kosza.</li>
+</ul>
+<h4 id="nowe-formaty-1">Nowe formaty</h4>
+<ul>
+<li>Dokumenty XPS i OpenXPS.</li>
+<li>Archiwa RAR i komiksy w archiwach RAR (<code>.cbr</code>).</li>
+<li>Podręczniki GNU Info, spakowane gzipem lub podzielone na części, wraz z menu, odsyłaczami i indeksem.</li>
+<li>Pliki pomocy i książki systemu OS/2 wraz z ilustracjami i odnośnikami (<code>.inf</code>, <code>.hlp</code>).</li>
+<li>Książki PalmDOC.</li>
+<li>Strony <code>.shtml</code> oraz książki EPUB niespakowane do archiwum ZIP, otwierane z pliku <code>.opf</code>.</li>
+<li>Archiwum ZIP z częściami w formacie MP3 lub M4B otwiera się jako jeden audiobook.</li>
+<li>Pliki pomocy Qt (<code>.qch</code>), czyli dokumentacja odczytywana przez Qt Assistant i Qt Creator, na przykład dokumentacja Qt i CMake.</li>
+<li>Książki QRead (<code>.qrd</code>), czyli kopie książek zapisane przez QRead. Przy pierwszym otwarciu Paperback przechodzi do miejsca, w którym zakończono czytanie w QRead.</li>
+</ul>
+<h4 id="audiobooki">Audiobooki</h4>
+<ul>
+<li>Przejdź do czasu (<code>Ctrl+J</code>) przenosi do wskazanego czasu w nagraniu, na przykład <code>1:23:45</code> lub <code>+5:00</code>.</li>
+<li>W audiobooku klawisz <code>=</code> podaje też bieżącą pozycję czasową i długość całego nagrania. <code>Shift+=</code> podaje te informacje dla bieżącego rozdziału; można też wybrać Odczytaj postęp w rozdziale w menu Dźwięk.</li>
+<li>Przejdź do procentu rozpoczyna odtwarzanie we wskazanym miejscu, a nie na początku rozdziału, w którym ono wypada.</li>
+<li>Odtwarzaniem można sterować przyciskami odtwarzania, pauzy i przewijania na zestawie słuchawkowym. Gdy zmieni się domyślne urządzenie wyjściowe, odtwarzanie przełącza się na nowe urządzenie.</li>
+</ul>
+<h4 id="ogólne-1">Ogólne</h4>
+<ul>
+<li>Polecenie Zgłoś problem w menu Pomoc wysyła raport o tym, co poszło nie tak. Paperback proponuje wysłanie raportu przy następnym uruchomieniu po nieoczekiwanym zamknięciu.</li>
+<li>W książce bez nagrania <code>Shift+=</code> odczytuje procentową pozycję w rozdziale i liczbę pozostałych w nim słów.</li>
+<li>W książkach EPUB i HTML obrazy z pustym opisem są wyświetlane, jeśli są na tyle duże, że mogą stanowić treść, na przykład skany listów lub ilustracje.</li>
+<li>Można przechodzić do wzorów znajdujących się w odnośnikach i komórkach tabel.</li>
+<li>Eksport do HTML zachowuje bloki cytatów, rysunki, listy definicji, treści poboczne, podziały wierszy oraz indeksy górne i dolne.</li>
+<li>W systemie Windows czytniki ekranu podczas czytania oznajmiają odnośniki w dokumencie. Odnośnik można otworzyć kliknięciem lub klawiszem <code>Enter</code>.</li>
+<li>Jeśli strony dokumentu PDF lub XPS są czytane w niewłaściwej kolejności, użyj opcji Układ stron dokumentów PDF i XPS na karcie Dokumenty w Ustawieniach. Dla pojedynczego dokumentu wybierz Widok &gt; Układ strony. Tryb Według kolumn wykrywa kolumny na podstawie położenia tekstu, zamiast stosować kolejność zapisaną w dokumencie. Wariant z zachowaniem podziału na wiersze nie scala ich w akapity. Opcja zastępuje dotychczasowy przełącznik scalania zawiniętych wierszy. W wierszu poleceń służy do tego <code>pb --layout</code>.</li>
+</ul>
+<h4 id="ios-i-android">iOS i Android</h4>
+<ul>
+<li>Polecenie <strong>Zamknij wszystkie</strong> w menu <strong>Więcej opcji</strong> zamyka wszystkie otwarte dokumenty.</li>
+<li>Polecenie Przejdź do ma w audiobookach tryb przejścia do czasu. Na klawiaturze iPada działa skrót <code>Cmd+J</code>. Ekran odtwarzania pokazuje bieżącą pozycję czasową i długość książki.</li>
+<li>Każda książka zapamiętuje jednostkę nawigacji.</li>
+<li>Zakładki i notatki są dostępne z przycisku Zakładka u góry ekranu. Przytrzymaj przycisk Zakładka lub użyj akcji tego przycisku dostępnych w czytniku ekranu, aby dodać albo edytować notatkę lub otworzyć listę Zakładki. Zakładki i notatki możesz przenosić między aplikacjami mobilnymi a wersją komputerową. Wyeksportuj dane dokumentu do pliku <code>.paperback</code> i zaimportuj go w drugiej aplikacji. Na klawiaturze działają też skróty zakładek z wersji komputerowej.</li>
+<li>Stuknięcie tekstu z postępem pod paskiem czytania przełącza go na postęp w rozdziale: nazwę rozdziału, procent przeczytanej treści i liczbę słów do końca, a w audiobooku zamiast procentu i liczby słów podaje czasy nagrania.</li>
+<li>Opcja Układ stron dokumentów PDF i XPS jest dostępna w Ustawieniach. Dla pojedynczego dokumentu PDF lub XPS wybierz Układ strony z menu Więcej opcji.</li>
+<li>W Androidzie w Ustawieniach jest teraz Słownik mowy. Obie aplikacje stosują reguły tak samo jak wersja komputerowa. Reguły zapisane wcześniej w iOS są przenoszone przy pierwszym uruchomieniu nowej wersji.</li>
+</ul>
+<h4 id="pb">pb</h4>
+<ul>
+<li>Narzędzie pb działa od dwóch do czterech razy szybciej w większości formatów tekstowych. Domyślnie przekształca równolegle tyle dokumentów, ile jest dostępnych logicznych procesorów. Opcja <code>--jobs</code> określa ich liczbę.</li>
+<li>Opcja <code>--braille-table</code> wybiera tablicę brajlowską książki, <code>--list-braille-tables</code> wyświetla listę tablic, a <code>--version</code> wyświetla wersję pb.</li>
+</ul>
+<h3 id="zmieniono-1">Zmieniono</h3>
+<ul>
+<li>Ustawienia są podzielone na sześć kart, po jednej dla każdego rodzaju ustawień.</li>
+<li>Dokumenty PDF, duże pliki pomocy CHM i książki MOBI otwierają się szybciej.</li>
+<li>Instalator w systemie Windows zadaje mniej pytań. Paperback pojawia się w menu Otwórz za pomocą dla wszystkich obsługiwanych formatów, a instalator proponuje ustawienie go jako aplikacji domyślnej tylko dla książek EPUB i plików PDF. Tworzenie skrótu w menu Start jest teraz domyślnie zaznaczone.</li>
+<li>Instalator otwiera się w języku wyświetlania systemu Windows, jeśli jest dostępna odpowiednia wersja językowa. W przeciwnym razie pyta o wybór języka.</li>
+</ul>
+<h3 id="naprawiono-1">Naprawiono</h3>
+<h4 id="ogólne-2">Ogólne</h4>
+<ul>
+<li>Skróty ze znakami interpunkcyjnymi działają w każdym układzie klawiatury. Liczy się położenie klawisza w układzie amerykańskim.</li>
+<li>Paperback nie zawiesza się już po otwarciu Ustawień skrótem z klawiszem <code>Shift</code> i znakiem interpunkcyjnym ani po próbie otwarcia z wiersza poleceń pliku, którego nie może odczytać. Nie zawiesza się też, gdy przy otwartym dialogu pojawią się wyniki OCR, inna instancja przekaże plik lub upłynie czas wyłącznika czasowego.</li>
+<li>Bardzo głęboko zagnieżdżone dokumenty HTML i XML nie powodują już awarii.</li>
+<li>Jeśli nie można wczytać konfiguracji, Paperback zachowuje ją jako plik <code>.bad</code>, zamiast ją nadpisywać. Zapisywanie nie pozostawia już częściowo zapisanego pliku.</li>
+<li>Polecenie Plik &gt; Zakończ zapisuje rozmiar okna i otwartą kartę oraz usuwa ikonę z obszaru powiadomień.</li>
+<li>Paperback ukryty w obszarze powiadomień nie obciąża już jednego rdzenia procesora, a zamknięte dialogi nie pozostają w pamięci.</li>
+<li>Jeśli Paperback jest już uruchomiony, otwarcie kilku plików naraz otwiera je wszystkie.</li>
+<li>Tytuł dokumentu jest odczytywany po otwarciu także wtedy, gdy otwarcia nie poprzedza zamknięcie dialogu.</li>
+<li>W spisie treści numer rozdziału jest odczytywany razem z tytułem.</li>
+<li>W systemach macOS i Linux dokumentu zbyt długiego, by wczytać go w całości naraz, Paperback nie przewija już samoczynnie do końca i nie zapisuje końca jako pozycji czytania.</li>
+<li>W macOS odtwarzanie przełącza się na nowe domyślne urządzenie wyjściowe, na przykład po odłączeniu słuchawek. Nie trzeba ponownie uruchamiać Paperbacka, aby odzyskać dźwięk.</li>
+<li>W macOS VoiceOver odczytuje elementy sterujące w obrębie właściwej grupy w Ustawieniach, podaje etykiety pól liczbowych, takich jak <strong>Szybkość czytania (słowa na minutę)</strong>, i nie powtarza już nazw list rozwijanych.</li>
+</ul>
+<h4 id="dokumenty">Dokumenty</h4>
+<ul>
+<li>Strony wykorzystujące tabele do rozmieszczenia treści są odczytywane jako tekst, więc działają w nich funkcja Znajdź, klawisz <code>Enter</code> i nawigacja po nagłówkach.</li>
+<li>Numeracja list w dokumentach Word, którą rozpoczęto od nowa, pozostaje taka sama przy każdym odczycie i zaczyna się od ustawionej wartości.</li>
+<li>W dokumentach OpenDocument nie są już pomijane wiersze tabel zagnieżdżone w sekcjach nagłówkowych lub grupach wierszy.</li>
+<li>Zagnieżdżone listy w książkach DTBook zachowują swoje poziomy.</li>
+<li>Uszkodzone pliki MOBI nie powodują już awarii.</li>
+<li>Jeśli strona podręcznika systemowego przekierowuje do niezainstalowanej strony, Paperback podaje jej nazwę.</li>
+<li>Pliki tekstowe zapisane w środkowoeuropejskiej lub innej krajowej stronie kodowej oraz pliki tekstowe z systemu DOS otwierają się z właściwymi znakami zamiast symboli w środku słów.</li>
+<li>Jeśli kotwica pozycji spisu treści znajduje się wewnątrz wiersza tytułu, na przykład po inicjale, przejście do tej pozycji przenosi na początek wiersza. Nagłówek jest odczytywany zgodnie z tekstem wiersza.</li>
+<li>Eksport do Markdown nie zapisuje już pustych znaczników pogrubienia ani kursywy.</li>
+</ul>
+<h4 id="ios-i-android-1">iOS i Android</h4>
+<ul>
+<li>iOS: czytanie na głos nie zatrzymuje się już po pierwszym akapicie w iOS 27.3.</li>
+<li>iOS: pobrana książka po zamknięciu nie otwiera się ponownie.</li>
+<li>Android: emoji w wierszu nie przesuwa już pozycji następujących po nim odnośników, obrazów i tabel.</li>
+<li>Usunięcie otwartego dokumentu z listy Ostatnie dokumenty zamyka go, tak jak w systemie Windows.</li>
+<li>iOS: VoiceOver nie udostępnia już dwukrotnie akcji Usuń na liście Ostatnie dokumenty. W Ustawieniach Rozmiar tekstu i Przerwa między akapitami są teraz pojedynczymi elementami z regulowaną wartością.</li>
+</ul>
+<h4 id="linux">Linux</h4>
+<ul>
+<li>Wersja dla Linuksa ponownie działa w Ubuntu 24.04 i innych systemach z tą samą wersją glibc.</li>
+<li>Plik przekazany do działającej instancji Paperbacka otwiera się od razu.</li>
+</ul>
+<h2 id="wersja-11">Wersja 1.1</h2>
+<h3 id="dodano-2">Dodano</h3>
+<h4 id="ogólne-3">Ogólne</h4>
+<ul>
+<li>Węgierskie tłumaczenie programu i pomocy.</li>
+<li>Otwieranie dokumentu z odnośnika na wszystkich platformach. <code>F5</code> pobiera go ponownie.</li>
+<li>Skrót <code>F5</code> przeładowuje dokument.</li>
+<li>Skróty od <code>Ctrl+1</code> do <code>Ctrl+9</code> przenoszą do pierwszych dziewięciu otwartych dokumentów.</li>
+<li>Skróty <code>Ctrl+Tab</code> i <code>Ctrl+Shift+Tab</code> przełączają między dokumentami w systemach macOS i Linux.</li>
+<li>Dialogi Otwórz i Wszystkie dokumenty otwierają wszystkie wybrane dokumenty, każdy na osobnej karcie.</li>
+<li>Zapisywanie obrazu z menu kontekstowego.</li>
+<li>Eksport zakładek i notatek do zwykłego tekstu lub HTML.</li>
+<li>Ustawienia poziomu szczegółowości dziennika oraz tego, czy Znajdź zaznacza znaleziony tekst.</li>
+<li>Globalnemu skrótowi pokazującemu i ukrywającemu okno można przypisać dowolny klawisz. Ustawia się go na nowej karcie Globalne w dialogu Dostosuj skróty klawiszowe.</li>
+<li>Po skopiowaniu Paperback informuje, ile skopiowano, a tekst pozostaje w schowku także po zamknięciu programu.</li>
+<li>Każda pozycja menu ma w każdym języku własny klawisz dostępu.</li>
+<li>Archiwum ZIP, którego nie da się odczytać jako dokumentu, otwiera się jako lista zawartych w nim dokumentów.</li>
+</ul>
+<h4 id="nowe-formaty-2">Nowe formaty</h4>
+<ul>
+<li>Dokumenty Word for Windows 1 i 2, Word for DOS, Word for Mac 4 i 5 oraz Word 6 i Word 95 w wydaniach Unicode.</li>
+<li>Prezentacje PowerPoint 95.</li>
+<li>Spakowane książki FictionBook (<code>.fb2.zip</code>).</li>
+<li>Książki DAISY 3 zawierające tylko plik DTBook w archiwum ZIP albo tylko dźwięk.</li>
+</ul>
+<h4 id="ocr">OCR</h4>
+<ul>
+<li>OCR w systemie Linux za pomocą programu Tesseract.</li>
+<li>Polecenie Rozpoznaj bieżącą stronę (<code>Ctrl+Shift+R</code>) ponownie rozpoznaje stronę, na której jesteś, nawet jeśli ma ona już warstwę tekstową.</li>
+<li>Naciśnięcie <code>Enter</code> na obrazie odczytuje znajdujący się na nim tekst.</li>
+<li>Rozpoznany tekst zachowuje układ strony i jest zapamiętywany, więc zeskanowany dokument otwiera się od razu z tekstem.</li>
+<li>Zbiorcze OCR może ponownie rozpoznawać strony z warstwą tekstową, rozpoznaje kilka stron jednocześnie i zatrzymuje się po zamknięciu dokumentu.</li>
+</ul>
+<h4 id="audiobooki-1">Audiobooki</h4>
+<ul>
+<li>Szybkość odtwarzania aż do czterokrotnej na wszystkich platformach. Wybrana szybkość jest zapamiętywana między uruchomieniami programu.</li>
+<li>Regulację głośności.</li>
+</ul>
+<h4 id="dokumenty-pdf">Dokumenty PDF</h4>
+<ul>
+<li>Nowy silnik PDF: szybszy, wykorzystujący wszystkie rdzenie procesora i niewymagający biblioteki pdfium.</li>
+<li>Wykrywanie nagłówków na nieotagowanych stronach oraz trafniejsze tytuły.</li>
+<li>Ustawienie pozwalające zachować powtarzające się nagłówki i stopki stron.</li>
+</ul>
+<h4 id="inne-dokumenty">Inne dokumenty</h4>
+<ul>
+<li>Word: listy numerowane i wypunktowane, przypisy dolne i końcowe, komentarze, teksty alternatywne obrazów, nawigacja po listach oraz podział na strony taki, jaki zapisał sam Word.</li>
+<li>OpenDocument: przypisy i komentarze umieszczane po tekście głównym.</li>
+<li>Tytuł i autor pobierane z metadanych dokumentu w plikach Word, PowerPoint, OpenDocument, RTF, Markdown i reStructuredText.</li>
+<li>Komiksy: tytuł, scenarzysta, typy stron i zakładki z pliku ComicInfo.xml.</li>
+<li>FB2: nagłówki, spis treści i osobne wersy w utworach poetyckich.</li>
+<li>Obrazy w książkach MOBI, KF8 i spakowanych książkach DAISY można zapisywać, a ich tekst odczytywać za pomocą OCR.</li>
+<li>Wzory matematyczne zapisane między znakami dolara w dokumentach Markdown.</li>
+<li>Dyrektywy Sphinx w dokumentach reStructuredText.</li>
+<li>Obrazy bez opisu są oznaczane jako [Obraz].</li>
+</ul>
+<h4 id="ios-i-android-2">iOS i Android</h4>
+<ul>
+<li>Pozycję Język w Ustawieniach.</li>
+<li>Informacje o dokumencie pokazują postęp czytania, a w audiobookach także liczbę plików i łączny czas trwania.</li>
+<li>Tryb tekstowy jest zapamiętywany.</li>
+<li>Możliwość nieprzerwanego czytania dalej po znalezieniu tekstu funkcją Znajdź.</li>
+<li>iOS: tryb tekstowy przebudowany z myślą o VoiceOver. Czytaj wszystko obejmuje całą książkę, pokrętłem można dotrzeć do całej treści, listy i tabele są prawdziwymi listami i tabelami, przesunięcia trzema palcami zmieniają strony, a stuknięcie trzema palcami podaje numer strony i procent postępu.</li>
+<li>iOS: osobny głos, tempo i wysokość głosu dla każdej książki, ustawiane na ekranie Synteza mowy dla tej książki.</li>
+<li>iOS: obsługę dokumentów chronionych hasłem.</li>
+<li>iOS: udostępnianie do Paperbacka spakowanych książek DAISY i audiobooków MP3.</li>
+<li>iOS: wyłącznik czasowy zatrzymuje także audiobooki.</li>
+<li>iOS: tłumaczenie słowackie i ukraińskie.</li>
+<li>Android: zmiany tempa i wysokości głosu obowiązują już w czytanym akapicie i działają także z domyślnym silnikiem systemowym.</li>
+<li>Android: działanie na urządzeniach x86_64.</li>
+</ul>
+<h4 id="macos">macOS</h4>
+<ul>
+<li>Aplikację uniwersalną, działającą natywnie na procesorach Intel i Apple Silicon.</li>
+<li>Narzędzie pb jest dołączone do aplikacji.</li>
+</ul>
+<h4 id="pb-1">pb</h4>
+<ul>
+<li>Konwersję wybranych stron, całego folderu, listy plików (<code>--files-from</code>) albo dokumentu z odnośnika.</li>
+</ul>
+<h3 id="zmieniono-2">Zmieniono</h3>
+<ul>
+<li>Pasek menu ma nowy układ, podzielony na osiem menu.</li>
+<li>Pasek stanu podaje „Postęp” zamiast „Czytanie”.</li>
+<li>Polecenia z menu informują, co zrobiły, a ich komunikat nie ginie już przy zamykaniu menu.</li>
+<li>Aktualizacja zamyka Paperbacka w zwykły sposób i przywraca go potem na pierwszy plan.</li>
+<li>Ogromne pliki tekstowe otwierają się, zużywając ułamek dotychczasowej pamięci, a limit 4 GB został zniesiony.</li>
+<li>Konwersja plików MOBI, Word i HTML, funkcja Znajdź wszystkie oraz wyszukiwanie w dialogu Wszystkie dokumenty działają szybciej.</li>
+<li>Plik wykonywalny dla systemu Windows jest mniejszy o 3 MB.</li>
+</ul>
+<h3 id="naprawiono-2">Naprawiono</h3>
+<h4 id="ogólne-4">Ogólne</h4>
+<ul>
+<li>Skróty ze znakami interpunkcyjnymi w układach klawiatury, w których wymagają one klawisza Shift. Dialog Dostosuj skróty klawiszowe oznacza teraz skróty, których nie da się wpisać w bieżącym układzie.</li>
+<li>Fokus wraca do dokumentu po użyciu skrótu <code>Win+D</code>.</li>
+<li>Awarie przy otwieraniu zakładek nowego dokumentu, w funkcji Znajdź wszystkie oraz przy niektórych uszkodzonych plikach MOBI.</li>
+<li>Znajdź z wyrażeniem regularnym zaznacza całe dopasowanie.</li>
+<li>Pasek stanu audiobooka nie przeskakuje już między postępem nagrania a postępem tekstu.</li>
+<li>Liczba słów obejmuje tekst rozpoznany przez OCR.</li>
+<li>Paperback nie informuje już o obrazie samej zeskanowanej strony.</li>
+<li>Opcja PATH w instalatorze.</li>
+<li>Aktualizacja w systemie Linux znajduje pobrane pliki, a wersja AppImage aktualizuje się jako AppImage.</li>
+<li>Wiersz komentarza w plikach Word i OpenDocument jest tłumaczony.</li>
+</ul>
+<h4 id="dokumenty-1">Dokumenty</h4>
+<ul>
+<li>Pliki Windows Write, które otwierały się jako dane binarne.</li>
+<li>PDF: tekst powtarzany na granicach stron w otagowanych plikach PDF, drugie kolumny odczytywane przed pierwszymi, gubione spacje i dywizy na końcach wierszy, tekst w czcionkach Type 3 oraz kropki wypełniające wiersze spisu treści.</li>
+<li>RTF: końce wierszy zapisane samym znakiem CR, listy wypunktowane myślnikami, tekst przed pierwszym akapitem, tekst ze znakami diakrytycznymi i tekst CJK, tekst gubiony po ukośniku odwrotnym poprzedzonym znakiem ucieczki oraz pliki RTF zapisane z rozszerzeniem <code>.doc</code>.</li>
+<li>Pliki Word i PowerPoint z uszkodzoną strukturą, które Word mimo to otwiera.</li>
+<li>Tekst w śledzonych zmianach, polach i komórkach tabel w dokumentach Word.</li>
+<li>Odnośniki w prezentacjach PowerPoint, slajdy bez tekstu oraz emoji.</li>
+<li>Znaki <code>&lt;</code> i <code>&amp;</code> w komórkach tabel plików Word, PowerPoint i OpenDocument.</li>
+<li>Chronione hasłem pliki OpenDocument z aktualnej wersji LibreOffice.</li>
+<li>Pliki CHM są odczytywane zgodnie z ich stroną kodową, a pliki HTML i DAISY zgodnie z zadeklarowanym kodowaniem.</li>
+<li>Spakowane książki DAISY z odwołaniami zapisanymi niewłaściwą wielkością liter oraz książki DAISY 2.02, z których odczytywana była tylko pierwsza fraza sekcji.</li>
+<li>Strony podręcznika systemowego przekierowujące poleceniem <code>.so</code>.</li>
+<li>Blok metadanych (front matter) w dokumentach Markdown nie jest już odczytywany jako tekst.</li>
+</ul>
+<h4 id="macos-1">macOS</h4>
+<ul>
+<li>Przechodzenie na początek wiersza, aktywowanie elementów klawiaturą i komunikaty o kopiowaniu.</li>
+<li>Polecenie menu kontekstowego w VoiceOver otwiera własne menu kontekstowe Paperbacka.</li>
+<li>VoiceOver nie odczytuje już nazwy pozycji menu przy każdym użyciu jej skrótu, więc nie zagłusza wyniku polecenia.</li>
+</ul>
+<h4 id="ios-i-android-3">iOS i Android</h4>
+<ul>
+<li>iOS: system nie przerywa już uruchamiania aplikacji podczas przywracania dużych książek.</li>
+<li>iOS: aplikacja otwiera się na ostatnio czytanej karcie, zamknięcie karty nie powoduje już czytania poprzedniej książki, a Ostatnie dokumenty zachowują swoją kolejność.</li>
+<li>iOS: audiobooki nie są już ponownie rozpakowywane przy każdym uruchomieniu.</li>
+<li>iOS: reguły słownika mowy z wyrażeniami regularnymi przyjmują <code>\1</code>.</li>
+<li>Android: czytanie na głos dokumentów chronionych hasłem.</li>
+<li>Android: przycisk przejścia wstecz na pasku czytania nie odczytuje już ponownie pierwszego akapitu na początku dokumentu, a przewijanie w trybie tekstowym nie odskakuje.</li>
+<li>Android: mniejsze zużycie baterii podczas czytania i gdy czytanie jest wstrzymane.</li>
+</ul>
+<h2 id="wersja-10">Wersja 1.0</h2>
+<p>Wersja 1.0 to pierwsze wydanie na wszystkich pięciu platformach: Windows, macOS, Linux, iOS i Android, a aplikacje na iOS i Androida są dostępne w App Store i Google Play.</p>
+<h3 id="dodano-3">Dodano</h3>
+<h4 id="ogólne-5">Ogólne</h4>
+<ul>
+<li>Obsługę systemu Linux w postaci pliku AppImage albo archiwum tar.gz, wraz z integracją ze środowiskiem graficznym, dzięki której dokumenty otwierają się z menedżera plików.</li>
+<li>Skrót <code>Alt+F9</code> ustawia początek zaznaczenia, <code>Alt+F10</code> kopiuje tekst od tego miejsca do bieżącej pozycji, a <code>Alt+Shift+F9</code> przenosi z powrotem do znacznika. Pozwala to kopiować długie fragmenty bez zaznaczania ich strzałkami z Shiftem. Wszystkie trzy polecenia znajdują się w menu Narzędzia &gt; Zaznacz i kopiuj.</li>
+<li>Skrót <code>=</code> podaje teraz oprócz procentu także numer strony, na przykład „15%, strona 30”, a w dokumentach bez numerów stron działa jak dotychczas.</li>
+<li>Okno O programie pokazuje teraz licencję Paperbacka oraz wszystkich tłumaczy.</li>
+<li>Tłumaczenie ukraińskie.</li>
+</ul>
+<h4 id="nowe-formaty-3">Nowe formaty</h4>
+<ul>
+<li>Archiwa komiksów (<code>.cbz</code>).</li>
+<li>Audiobooki M4B, podzielone na rozdziały.</li>
+<li>Strony podręcznika systemowego, zarówno <code>man</code>, jak i <code>mdoc</code> z BSD, spakowane gzipem lub nie.</li>
+<li>Audiobooki MP3, dzielone na rozdziały, jeśli plik je zawiera.</li>
+<li>Dokumenty reStructuredText.</li>
+<li>Pliki Windows Write (<code>.wri</code>).</li>
+<li>Pliki WinHelp (<code>.hlp</code>).</li>
+<li>Dokumenty Word 6 i Word 95.</li>
+</ul>
+<h4 id="ocr-1">OCR</h4>
+<ul>
+<li>Zeskanowane strony plików PDF można teraz rozpoznać mechanizmem OCR wbudowanym w systemy Windows i macOS. Naciśnij <code>Enter</code> na zeskanowanej stronie, aby ją rozpoznać, albo użyj funkcji Zbiorcze OCR (<code>Ctrl+Shift+O</code>) dla zakresu stron.</li>
+</ul>
+<h4 id="nawigacja">Nawigacja</h4>
+<ul>
+<li>Wzory MathML w dokumentach EPUB i HTML są przedstawiane w zapisie AsciiMath przy użyciu MathCAT. Klawisze <code>M</code> i <code>Shift+M</code> służą do przechodzenia między wzorami, a <code>Enter</code> lub <code>Spacja</code> otwiera oryginalny MathML w Widoku wzoru.</li>
+<li>Przycisk Znajdź wszystkie w oknie dialogowym Znajdź. Wyświetla listę wszystkich wierszy z dopasowaniem, z której można przejść prosto do wybranego wiersza.</li>
+<li>Widoki Tabele, Listy i Strony na Liście elementów (<code>F7</code>).</li>
+<li>Polecenia Przejdź do wiersza, Przejdź do strony i Przejdź do procentu przyjmują teraz zapis <code>+n</code> i <code>-n</code>, który przenosi względem bieżącej pozycji.</li>
+<li>Książki EPUB, MOBI i CHM bez własnych nagłówków pozwalają teraz nawigować po nagłówkach na podstawie swojego spisu treści.</li>
+<li>Książki KF8 (AZW3) obsługują teraz nawigację po sekcjach.</li>
+<li>Strony plików EPUB zawierające tylko obraz pokazują teraz wiersz z tym obrazem, więc można się na nich zatrzymać, zamiast przeskakiwać je od razu.</li>
+</ul>
+<h4 id="audiobooki-2">Audiobooki</h4>
+<ul>
+<li>Regulację szybkości odtwarzania w zakresie od połowy do trzykrotności tempa oryginalnego nagrania. Służą do tego skróty <code>Ctrl+Shift+.</code> i <code>Ctrl+Shift+,</code> oraz menu Narzędzia.</li>
+<li>Zakładki i notatki w książkach zawierających tylko dźwięk zapamiętują teraz dokładną pozycję czasową w nagraniu.</li>
+<li>Przechodzenie między poprzednimi i następnymi pozycjami (<code>Alt+Strzałka w lewo</code> i <code>Alt+Strzałka w prawo</code>) działa teraz w audiobookach.</li>
+<li>Postęp w audiobooku jest teraz mierzony na podstawie nagrania, więc polecenie Przejdź do procentu i pasek stanu pokazują rzeczywisty postęp odtwarzania.</li>
+</ul>
+<h4 id="ostatnie-dokumenty">Ostatnie dokumenty</h4>
+<ul>
+<li>Pozycję Wyczyść listę ostatnich dokumentów w podmenu Ostatnie dokumenty.</li>
+</ul>
+<h4 id="dokumenty-pdf-1">Dokumenty PDF</h4>
+<ul>
+<li>Ustawienie, które zachowuje każdy wiersz pliku PDF osobno, zamiast łączyć je w akapity.</li>
+<li>Paperback informuje teraz o obrazach i rysunkach w plikach PDF.</li>
+<li>W plikach PDF zawierających strukturę odczytu, lecz bez tagów dla obrazów, Paperback informuje teraz także o tych obrazach, zamiast całkowicie pomijać je w książce.</li>
+</ul>
+<h4 id="widok-www">Widok WWW</h4>
+<ul>
+<li>W Widoku WWW można teraz otworzyć każdy dokument, nie tylko EPUB, HTML i Markdown.</li>
+</ul>
+<h4 id="czytelność">Czytelność</h4>
+<ul>
+<li>Nagłówki są teraz wyświetlane w rozmiarze odpowiadającym ich poziomowi, a obrazy i tabele są wyraźnie oddzielone od otaczającego tekstu.</li>
+</ul>
+<h4 id="pb-2">pb</h4>
+<ul>
+<li>Polecenie <code>pb --list-formats</code> wypisuje każdy format, który pb potrafi odczytać.</li>
+<li>pb podaje teraz, którego pliku nie udało się odczytać i dlaczego.</li>
+</ul>
+<h3 id="naprawiono-3">Naprawiono</h3>
+<h4 id="ogólne-6">Ogólne</h4>
+<ul>
+<li>Książka otwarta ponownie przy uruchamianiu programu jest teraz od razu odczytywana. Nie trzeba jej już zamykać i otwierać ponownie, by rozpoczęło się czytanie.</li>
+<li>Z listy Wszystkie dokumenty można teraz usunąć dokument, którego plik zniknął. Wcześniej pozostawał na liście mimo wielokrotnego potwierdzania usunięcia.</li>
+<li>Naprawiono awarię przy zamykaniu Paperbacka.</li>
+<li>Zamknięcie Paperbacka od razu ukrywa teraz okno, zamiast zostawiać je na ekranie na czas zapisywania.</li>
+<li>Duże książki z niewielką ilością formatowania otwierają się teraz w czasie o około połowę krótszym.</li>
+<li>Komunikaty wywoływane z menu, takie jak „Ten dokument nie zawiera dźwięku”, nie są już przerywane przez czytnik ekranu, zanim zdążysz je usłyszeć.</li>
+<li>Otwarcie dokumentu nie zostawia już włączonej pozycji Otwórz ponownie ostatnio zamknięty, kiedy nie ma czego otwierać ponownie.</li>
+<li>Paperback nie ponawia już prób otwarcia brakujących dokumentów z listy ostatnich i ogranicza liczbę przechowywanych ostatnich dokumentów.</li>
+<li>Stary plik ustawień INI jest teraz usuwany po przeniesieniu zapisanych w nim ustawień do nowego formatu.</li>
+<li>Przetłumaczono tytuły okien dialogowych czcionki i koloru, a w wersji wietnamskiej także menu Eksportuj jako.</li>
+<li>Po aktualizacji ponownie uruchomione okno pojawia się teraz na wierzchu, zamiast czekać za wszystkimi innymi oknami w Alt+Tab.</li>
+<li>Zawijanie wierszy działa teraz od razu w dużych dokumentach, bez ponownego wczytywania całości.</li>
+</ul>
+<h4 id="nawigacja-1">Nawigacja</h4>
+<ul>
+<li>Skrót <code>Alt+Strzałka w lewo</code> wraca teraz do miejsca, z którego nastąpił skok, a nie do starszej pozycji.</li>
+<li>Dźwięki zakładek odtwarzają się teraz tylko przy przejściu przez zakładkę, a nie przy wejściu na wiersz, w którym się ona znajduje.</li>
+<li>Zamknięcie Spisu treści, Listy elementów i okien dialogowych Przejdź przenosi teraz od razu do docelowego wiersza, bez wysłuchiwania, jak czytnik ekranu ponownie odczytuje całe okno.</li>
+<li>Polecenia Przejdź do wiersza, Przejdź do strony i Przejdź do procentu odrzucają teraz liczby wychodzące poza dokument, zamiast po cichu przenosić w inne miejsce.</li>
+<li>NVDA nie przerywa już komunikatu, gdy dokument nie zawiera stron.</li>
+<li>Naciśnięcie OK w Spisie treści bez zmiany zaznaczenia przenosi teraz do pozycji, która była już zaznaczona.</li>
+<li>Spis treści, Lista elementów i lista zakładek nie zwalniają już ani nie zawieszają się w książkach z tysiącami pozycji.</li>
+<li>Strzałki w górę i w dół pamiętają teraz kolumnę osobno dla każdego dokumentu, zamiast przenosić ją przy zmianie karty.</li>
+</ul>
+<h4 id="audiobooki-3">Audiobooki</h4>
+<ul>
+<li>Odtwarzanie dźwięku używa teraz w systemie macOS skrótu <code>Control+Spacja</code>, ponieważ <code>Command+Spacja</code> należy do Spotlighta.</li>
+</ul>
+<h4 id="dokumenty-pdf-2">Dokumenty PDF</h4>
+<ul>
+<li>Naprawiono odczytywanie plików PDF wyeksportowanych z Apple Pages jako zwykłego tekstu, bez nagłówków i list, z którymi zostały zapisane.</li>
+<li>Naprawiono błąd, przez który akapity i nagłówki PDF były dzielone na końcu każdego wiersza, a słowa rozdzielane przy spacjach.</li>
+<li>Naprawiono zlepianie numerowanych nagłówków PDF w jeden nagłówek.</li>
+<li>Naprawiono błąd, przez który pliki PDF otwierały się jako puste, gdy ich drzewo struktury nie prowadziło do żadnego tekstu.</li>
+<li>Wiersze złożone czcionką o stałej szerokości znaku, na przykład kod, nie są już łączone w akapity.</li>
+<li>Nagłówki i stopki stron nie są już odczytywane na każdej stronie nieotagowanych plików PDF.</li>
+<li>Pliki PDF, które tagują nagłówki i stopki stron jako zwykły tekst, nie powtarzają już tytułu i numeru strony między dwoma akapitami na każdej stronie.</li>
+<li>Pliki PDF pokazują teraz swój prawdziwy tytuł, a nie nazwę pliku.</li>
+</ul>
+<h4 id="książki-mobiazw3">Książki MOBI/AZW3</h4>
+<ul>
+<li>Duże książki MOBI nie wyczerpują już pamięci i nie są już obcinane po 20 MB.</li>
+<li>Książki MOBI i AZW3 otwierają się teraz znacznie szybciej.</li>
+<li>Naprawiono utratę listy rozdziałów w książkach MOBI.</li>
+<li>Naprawiono nieczytelny tekst w miejscach, w których książki MOBI przechodzą z jednego rekordu do następnego.</li>
+</ul>
+<h4 id="widok-www-1">Widok WWW</h4>
+<ul>
+<li>Widok WWW nie wczytuje już naraz całej ogromnej książki.</li>
+<li>Widok WWW pokazuje teraz dokumenty w całości, kiedy czytnik pokazuje je w całości, a nie tylko ich fragment.</li>
+</ul>
+<h4 id="inne-formaty">Inne formaty</h4>
+<ul>
+<li>Książki FictionBook (.fb2) zapisane w kodowaniu windows-1251, czyli większość z nich, otwierają się teraz, a nie kończą się błędem odczytu.</li>
+<li>Książki FictionBook używające przestrzeni nazw albo encji HTML, których nigdy nie zadeklarowały, otwierają się teraz, a nie są odrzucane jako uszkodzone.</li>
+<li>Książki w starszych kodowaniach otwierają się teraz znacznie szybciej.</li>
+<li>Naprawiono błąd, przez który niektóre chińskie pliki tekstowe otwierały się jako nieczytelny tekst.</li>
+<li>Pliki OpenDocument chronione hasłem pytają teraz o hasło, a nie są zgłaszane jako uszkodzone.</li>
+<li>Starsze pliki PowerPoint chronione hasłem otwierają się teraz, a slajdy starszych prezentacji PowerPoint nie tracą już tekstu.</li>
+<li>Pliki zwykłego tekstu zapisane z rozszerzeniem <code>.rtf</code> otwierają się teraz jako tekst, a nie kończą się błędem.</li>
+<li>Słowa sterujące RTF nie pojawiają się już jako tekst.</li>
+</ul>
+<h3 id="ios-i-android-4">iOS i Android</h3>
+<p>Aplikacje na iOS i Androida otwierają każdy format, który obsługuje wersja na komputery, a poza tym mają:</p>
+<ul>
+<li>Czytanie na głos z wyborem głosu, tempa i wysokości głosu, regulacją tempa mowy wprost na pasku czytania oraz opcjonalną przerwą między akapitami.</li>
+<li>Odtwarzanie audiobooków DAISY, M4B i MP3, które działa dalej w tle i z ekranu blokady.</li>
+<li>Nawigację po nagłówkach, stronach, odnośnikach, tabelach, listach i innych elementach z paska czytania, a także Spis treści i Znajdź.</li>
+<li>Wyłącznik czasowy, liczbę słów i eksport dokumentu, a na iOS także słownik mowy. Na iOS eksport odbywa się przez systemowy panel udostępniania, więc książkę można przekazać do innej aplikacji albo zapisać w aplikacji Pliki, w innym formacie lub bez zmian.</li>
+<li>Opcje rozmiaru tekstu, odstępów i wysokiego kontrastu tekstu.</li>
+<li>Skróty klawiszowe zgodne z wersją na komputery.</li>
+</ul>
+<h2 id="wersja-092">Wersja 0.9.2</h2>
+<ul>
+<li>Audiobooki nie każą już czytnikowi ekranu odczytywać ciągu spacji, kiedy przejdziesz do pola tekstowego.</li>
+<li>Audiobooki podają teraz nazwę pliku, kiedy przechodzisz między nimi po sekcjach.</li>
+<li>Audiobooki pokazują teraz swoją prawdziwą długość, zamiast twierdzić, że każdy plik trwa 24 godziny.</li>
+<li>Zamknięcie widoku WWW klawiszem Escape nie wyświetla już komunikatu diagnostycznego, kiedy wcześniej otworzyłeś w nim odsyłacz.</li>
+<li>Kopiowanie po zaznaczeniu wszystkiego daje teraz cały dokument, a nie tylko tę jego część, która jest właśnie wczytana.</li>
+<li>Wyszukiwanie przenosi teraz od razu do znalezionego wiersza, bez wysłuchiwania, jak czytnik ekranu ponownie odczytuje całe okno przy powrocie do książki.</li>
+<li>Naprawiono otwieranie plików EPUB z pozostawionym blokiem ZIP64, które kończyło się komunikatem „Invalid local file header”.</li>
+<li>Naprawiono wracanie długich dokumentów na początek, kiedy czytnik ekranu czytał je ciągiem.</li>
+<li>Odsyłacze w widoku WWW prowadzą teraz do wskazanej sekcji, zamiast kończyć się komunikatem „Nie znaleziono pliku”.</li>
+<li>Automatyczny komunikat o przeładowaniu dokumentu nie przerywa już czytnikowi ekranu w połowie zdania, a czeka, aż skończy wypowiedź.</li>
+<li>Na karcie Ogólne w oknie ustawień tabulator przechodzi teraz przez opcje w kolejności, w jakiej są widoczne na ekranie, a kanał aktualizacji następuje bezpośrednio po opcji sprawdzania aktualizacji.</li>
+<li>Windows pokazuje teraz zawsze „Paperback” w menu Otwórz za pomocą, a nie pełne hasło programu.</li>
+<li>Licznik słów oraz informacje o dokumencie pokazują teraz, ile plików zawiera audiobook i jak długo trwa w całości.</li>
+</ul>
+<h2 id="wersja-091">Wersja 0.9.1</h2>
+<ul>
+<li>Dźwięki zakładek i notatek odtwarzają się teraz w systemie macOS.</li>
+<li>Książki DAISY odtwarzają teraz dźwięk w systemie macOS, zamiast otwierać się i odmierzać czas w ciszy.</li>
+<li>Naprawiono znikanie z dokumentów RTF cudzysłowów drukarskich, myślników i podobnych znaków, które przy okazji zlepiały ze sobą otaczające wyrazy.</li>
+<li>Naprawiono wyciekanie surowych danych obrazów RTF do treści dokumentu w postaci nieczytelnego tekstu.</li>
+<li>Naprawiono pozostawanie nieaktualnych pozycji w podmenu Ostatnie dokumenty, dopóki coś innego nie zbudowało go od nowa.</li>
+<li>Litery dostępu wróciły do wszystkich tłumaczeń, więc rosyjskie menu znów mają dostęp z klawiatury.</li>
+<li>Duże dokumenty CHM otwierają się teraz do siedmiu razy szybciej.</li>
+<li>Otwierane dokumenty są teraz zgłaszane systemowi Windows, więc pojawiają się na liście szybkiego dostępu na pasku zadań i wśród ostatnich elementów w menu Start.</li>
+<li>Pozycja Opcje została przemianowana na Ustawienia, spójnie z aplikacjami mobilnymi, a w systemie macOS zgodnie z konwencją platformy.</li>
+<li>Paperback pamięta teraz między uruchomieniami położenie i rozmiar okna oraz to, czy było zmaksymalizowane.</li>
+<li>Formy mnogie są teraz tłumaczone, więc komunikaty podające liczby czytają się poprawnie w językach, które potrzebują więcej niż jednej formy.</li>
+<li>Wybranie pliku ncc.html książki DAISY otwiera teraz cały audiobook, a nie tylko jego tekst.</li>
+<li>Nazwy akcji w dialogu Dostosuj skróty klawiszowe można teraz tłumaczyć.</li>
+<li>Tytuł dokumentu jest teraz pierwszy na pasku tytułu, więc otwarte książki da się rozróżnić na pasku zadań i w oknie Alt+Tab.</li>
+<li>Dialog aktualizacji jest teraz przetłumaczony.</li>
+</ul>
+<h2 id="wersja-090">Wersja 0.9.0</h2>
+<h3 id="dodano-4">Dodano</h3>
+<h4 id="ogólne-7">Ogólne</h4>
+<ul>
+<li>Narzędzie wiersza poleceń o nazwie pb, które szybko przekształca dowolny format obsługiwany przez Paperbacka na HTML, Markdown albo zwykły tekst.</li>
+<li>Opcję ponownego wczytywania dokumentów zmienionych na dysku przez inne programy.</li>
+<li>Opcję Wyświetl źródło, która otwiera źródło dokumentu w nowej karcie. Jest przydatna na przykład przy edytowaniu plików Markdown.</li>
+<li>Tekst dokumentu jest teraz dzielony na strony, dzięki czemu książki liczące dziesiątki milionów słów wczytują się w kilka sekund. Prosimy o zgłaszanie wszelkich nieprawidłowości związanych z tą zmianą.</li>
+</ul>
+<h4 id="obsługa-platform">Obsługa platform</h4>
+<ul>
+<li>Obsługę systemu Windows na procesorach ARM64!</li>
+<li>Natywną obsługę systemu macOS!</li>
+<li>Przełącznik trybu pełnoekranowego.</li>
+</ul>
+<h4 id="dialog-wszystkie-dokumenty">Dialog Wszystkie dokumenty</h4>
+<ul>
+<li>Przycisk Zlokalizuj, który pozwala znaleźć brakujące książki po zmianie ich ścieżki.</li>
+<li>Filtr statusu i pasek statusu, dzięki którym można filtrować dokumenty według statusu oraz sprawdzić, ile dokumentów jest wyświetlanych i zaznaczonych.</li>
+<li>Skrót <code>Ctrl+Shift+A</code>, który odznacza wszystkie dokumenty.</li>
+</ul>
+<h4 id="opcje-i-czytelność">Opcje i czytelność</h4>
+<ul>
+<li>Kartę czytelności z następującymi opcjami:
+<ul>
+<li>zawijanie wierszy (przeniesione z karty ogólnej),</li>
+<li>wyświetlanie tabel w treści (nowość w tym wydaniu, opis poniżej),</li>
+<li>czcionka,</li>
+<li>kolor tła,</li>
+<li>odstęp między wierszami,</li>
+<li>odstęp między akapitami,</li>
+<li>odstęp między literami,</li>
+<li>wyrównanie tekstu.</li>
+</ul>
+</li>
+<li>Pozycję menu dla zawijania wierszy oraz przypisany do niej skrót klawiszowy.</li>
+<li>Przełącznik sposobu wyświetlania tabel oraz ujednolicony wygląd tabel we wszystkich dokumentach.</li>
+</ul>
+<h4 id="nawigacja-2">Nawigacja</h4>
+<ul>
+<li>Obsługę nawigacji po kontenerach.</li>
+<li>Opcję automatycznego przenoszenia kursora na początek wiersza przy przechodzeniu między wierszami, podobnie jak w trybie przeglądania w czytnikach ekranu.</li>
+<li>Skrót klawiszowy ze znakiem równości, który odczytuje bieżącą pozycję procentową w dokumencie.</li>
+</ul>
+<h4 id="zakładki">Zakładki</h4>
+<ul>
+<li>Zakładki tymczasowe: można mieć jedną na dokument i zostaje ona zapamiętana między uruchomieniami. Ukośnik ustawia zakładkę, a ukośnik odwrotny przenosi do niej.</li>
+</ul>
+<h4 id="liczba-słów">Liczba słów</h4>
+<ul>
+<li>Szacowany czas czytania w dialogu liczby słów oraz możliwość ustawienia własnej szybkości czytania, dzięki której ta informacja staje się naprawdę użyteczna.</li>
+<li>Gdy przy otwieraniu dialogu liczby słów aktywne jest zaznaczenie, pokazywana jest też liczba zaznaczonych słów.</li>
+</ul>
+<h4 id="skróty-klawiszowe">Skróty klawiszowe</h4>
+<ul>
+<li>Możliwość dostosowania każdego skrótu klawiszowego w aplikacji za pomocą prostego dialogu.</li>
+<li>Konfigurowalny skrót klawiszowy przywracający Paperbacka z zasobnika systemowego.</li>
+</ul>
+<h4 id="języki">Języki</h4>
+<ul>
+<li>Holenderski, fiński i polski.</li>
+</ul>
+<h4 id="eksport">Eksport</h4>
+<ul>
+<li>Rozszerzono pozycję menu eksportu, aby umożliwić eksport do HTML i Markdown, obok zwykłego tekstu.</li>
+</ul>
+<h4 id="aktualizator">Aktualizator</h4>
+<ul>
+<li>Przycisk anulowania w dialogu trwającej aktualizacji.</li>
+<li>Aktualizator sprawdza teraz, czy w pobrany plik nikt nie ingerował.</li>
+</ul>
+<h4 id="widok-www-2">Widok WWW</h4>
+<ul>
+<li>Widok WWW otwiera się teraz na bieżącej pozycji czytania.</li>
+</ul>
+<h4 id="książki-daisy">Książki DAISY</h4>
+<ul>
+<li>Obsługę książek DAISY 2.0.</li>
+<li>Obsługę odtwarzania dźwięku w formacie DAISY 2.02.</li>
+</ul>
+<h4 id="audiobooki-4">Audiobooki</h4>
+<ul>
+<li>Możliwość odtwarzania audiobooków. Obsługiwane są audiobooki DAISY, również z tekstem, oraz archiwa ZIP z plikami dźwiękowymi.</li>
+<li>Skróty klawiszowe i pozycje menu do odtwarzania i wstrzymywania narracji, przewijania w przód i w tył oraz zmiany skoku przewijania.</li>
+<li>Opcje synchronizacji kursora czytania z odtwarzanym dźwiękiem, ustawienia skoku przewijania oraz wyboru, czy przewijanie poza koniec rozdziału przenosi do następnego.</li>
+</ul>
+<h4 id="dokumenty-chm">Dokumenty CHM</h4>
+<ul>
+<li>Obsługę list, elementów list, rysunków i obrazów.</li>
+</ul>
+<h4 id="powerpoint">PowerPoint</h4>
+<ul>
+<li>Dokumenty PowerPoint obsługują teraz tabele.</li>
+</ul>
+<h3 id="naprawiono-4">Naprawiono</h3>
+<h4 id="ogólne-8">Ogólne</h4>
+<ul>
+<li>Dokumenty zapisane w starszych kodowaniach chińskich, japońskich i koreańskich, takich jak GBK, Big5 i Shift_JIS, wyświetlają się teraz poprawnie, a nie jako ciąg nieczytelnych znaków.</li>
+<li>Polecenie „Otwórz ponownie ostatnio zamknięty”, które próbowało otwierać dołączony plik pomocy.</li>
+<li>Wybrana karta nie otrzymywała poprawnie fokusa po ponownym uruchomieniu Paperbacka.</li>
+<li>Obsługę plików na dyskach sieciowych Windows: polecenie pokazania pliku w folderze prawidłowo wskazuje teraz plik na dysku sieciowym, a ścieżki nie zawierają już dziwnych znaków.</li>
+<li>Pliki .paperback nie są już wczytywane samoczynnie przy przywracaniu dokumentów. Zamiast tego po znalezieniu takiego pliku pojawia się pytanie o potwierdzenie.</li>
+<li>Polecenie otwarcia folderu zawierającego wskazuje teraz dany plik w Eksploratorze.</li>
+<li>Otwarcie pliku pomocy uwzględnia teraz wybrany język.</li>
+<li>Interfejs Paperbacka skaluje się teraz poprawnie na ekranach o dużej gęstości pikseli.</li>
+<li>Menu aktualizuje się teraz prawidłowo, a fokus przenosi się na kontrolkę tekstu przy otwieraniu pomocy w Paperbacku.</li>
+<li>Zastosowano znacznie bezpieczniejszą metodę komunikacji między procesami w systemie Windows.</li>
+<li>Tytuł aktywnego dokumentu jest teraz odczytywany przy przechodzeniu między kartami.</li>
+<li>Zmniejszono zużycie pamięci przy dużych dokumentach przez zmniejszenie o połowę wewnętrznych tablic indeksu znaków.</li>
+</ul>
+<h4 id="dialog-wszystkie-dokumenty-1">Dialog Wszystkie dokumenty</h4>
+<ul>
+<li>Klawisz Escape nie zamykał dialogów Informacje o dokumencie i Wszystkie dokumenty.</li>
+<li>Pasek tytułu nie aktualizował się po zamknięciu dokumentu z dialogu Wszystkie dokumenty.</li>
+<li>Plik readme.html nie będzie już dodawany do listy wszystkich dokumentów po otwarciu skrótem Shift+F1.</li>
+<li>Usunięcie dokumentu z dialogu ostatnich dokumentów zamyka teraz również jego aktywną kartę.</li>
+<li>Filtr wyszukiwania jest teraz zachowywany po usunięciu dokumentu.</li>
+</ul>
+<h4 id="nawigacja-3">Nawigacja</h4>
+<ul>
+<li>Odczytywanie nieprawidłowego tekstu wiersza przy nawigacji po stronach w niektórych sytuacjach.</li>
+<li>Ustawianie kursora w niewłaściwym miejscu przez polecenia Przejdź do wiersza, Przejdź do strony i Przejdź do procentu w dużych dokumentach.</li>
+<li>Nieuwzględnianie wczytanego fragmentu dokumentu przez polecenia Znajdź i Znajdź następne w dużych dokumentach.</li>
+</ul>
+<h4 id="zakładki-1">Zakładki</h4>
+<ul>
+<li>Dźwięki zakładek i notatek odtwarzają się teraz wyłącznie przy przejściu przez słowo, które je zawiera.</li>
+</ul>
+<h4 id="czytelność-1">Czytelność</h4>
+<ul>
+<li>Przeskok na początek dokumentu przy włączaniu zawijania wierszy.</li>
+</ul>
+<h4 id="widok-www-3">Widok WWW</h4>
+<ul>
+<li>Okna Widoku WWW nie dało się rozciągnąć, a otwierało się w bardzo małym rozmiarze.</li>
+<li>Obrazy wyświetlają się teraz poprawnie w osadzonym Widoku WWW.</li>
+</ul>
+<h4 id="aktualizator-1">Aktualizator</h4>
+<ul>
+<li>Aktualizator pokazuje teraz poprawnie treść znaczników kodu w informacjach o wydaniu.</li>
+</ul>
+<h4 id="książki-daisy-1">Książki DAISY</h4>
+<ul>
+<li>Nieprawidłowe informacje na pasku statusu przy książkach DAISY.</li>
+<li>Wczytywanie książek DAISY z błędnymi deklaracjami kodowania.</li>
+</ul>
+<h4 id="dokumenty-rtf">Dokumenty RTF</h4>
+<ul>
+<li>Przetwarzanie dokumentów RTF ze znakami spoza alfabetu łacińskiego.</li>
+<li>Grupy <code>\pict</code> w RTF, dzięki czemu dane osadzonych obrazów nie trafiają już do tekstu dokumentu.</li>
+</ul>
+<h4 id="książki-mobiazw3-1">Książki Mobi/AZW3</h4>
+<ul>
+<li>Kotwice pozycji w pliku (filepos) w książkach Mobi, które rozrywały znaczniki HTML i wstawiały śmieci do tekstu książki.</li>
+<li>Odnośniki w starszych książkach Mobi.</li>
+<li>Znacznie ulepszono przetwarzanie plików AZW3.</li>
+</ul>
+<h4 id="dokumenty-word">Dokumenty Word</h4>
+<ul>
+<li>Dokumenty Word z nazwami stylów zależnymi od języka, w których nagłówki nie wyświetlały się poprawnie.</li>
+</ul>
+<h4 id="dokumenty-htmlxhtml">Dokumenty HTML/XHTML</h4>
+<ul>
+<li>Elementy HTML o nazwach dl, dt i dd, które nie powodowały podziału wiersza w dokumentach XHTML.</li>
+</ul>
+<h4 id="dokumenty-pdf-3">Dokumenty PDF</h4>
+<ul>
+<li>Paperback wraca teraz do zwykłego wyodrębniania tekstu w przypadku błędnie otagowanych plików PDF.</li>
+<li>Dokumenty PDF zawierające znaki sterujące w tytułach lub zakładkach nie powodują już awarii Paperbacka przy otwieraniu.</li>
+</ul>
+<h2 id="wersja-085">Wersja 0.8.5</h2>
+<ul>
+<li>Dodano obsługę stron w książkach EPUB.</li>
+<li>Dodano obsługę zaszyfrowanych dokumentów Microsoft Office. Obecnie obsługiwane są starsze dokumenty Word, nowoczesne dokumenty Word i nowoczesne prezentacje PowerPoint; obsługa starszych prezentacji PowerPoint jest planowana.</li>
+<li>Dodano obsługę starszych dokumentów Microsoft Word (*.doc)!</li>
+<li>Dodano obsługę starszych prezentacji PowerPoint (*.ppt)!</li>
+<li>Dodano obsługę książek MOBI i AZW3!</li>
+<li>Dodano obsługę tagowanych plików PDF!</li>
+<li>Dodano skrót Ctrl+Q do zakończenia aplikacji.</li>
+<li>Dodano obsługę spakowanych książek z Bookshare (zarówno DAISY, jak i Word)!</li>
+<li>Tekst alternatywny osadzonych obrazów powinien być teraz poprawnie pokazywany.</li>
+<li>Dokumenty CHM prawidłowo obsługują teraz nawigację po odnośnikach wewnętrznych.</li>
+<li>Naprawiono przesunięcie o 1 przy poleceniu Przejdź do strony.</li>
+<li>Naprawiono brak możliwości zamknięcia dialogu Otwórz jako klawiszem Escape.</li>
+<li>Naprawiono niewyświetlanie menu kontekstowego czytnika po kliknięciu prawym przyciskiem myszy albo użyciu klawisza Aplikacje.</li>
+<li>Naprawiono sytuację, w której podczas otwierania dokumentów z wiersza poleceń fokus czasami trafiał do niewłaściwego dokumentu.</li>
+<li>Pliki PDF zawierające wyłącznie obrazy są ponownie wykrywane i aplikacja informuje o ich istnieniu.</li>
+<li>Można teraz nawigować po obrazach i rysunkach odpowiednio za pomocą <code>G</code>/<code>Shift+G</code> oraz <code>F</code>/<code>Shift+F</code>.</li>
+<li>Paperback respektuje teraz ustawienie ciemnego trybu aplikacji.</li>
+<li>Usunięto obsługę DAISY XML, ponieważ nie jest już potrzebna.</li>
+<li>W drzewie Spisu treści przywrócono natywną nawigację Win32 po pierwszych literach.</li>
+<li>Dialog błędu wczytywania pokazuje teraz bardziej szczegółowe komunikaty.</li>
+<li>Widok WWW otwiera się teraz znacznie szybciej i płynniej.</li>
+</ul>
+<h2 id="wersja-082">Wersja 0.8.2</h2>
+<ul>
+<li>Dodano obsługę stron w dokumentach RTF!</li>
+<li>Naprawiono błąd, przez który otwarcie Widoku WWW w plikach EPUB zawierających odnośniki zewnętrzne automatycznie je aktywowało.</li>
+<li>Naprawiono błąd, przez który parser RTF w rzadkich przypadkach nie dodawał spacji między słowami.</li>
+<li>Naprawiono dzielenie akapitów na wiele krótkich wierszy w niektórych dokumentach PDF.</li>
+<li>Dokumenty PDF mają teraz podstawową obsługę nawigacji po odnośnikach i nagłówkach!</li>
+<li>Tabulatory i znaki końca wiersza w RTF są teraz renderowane dokładnie tak, jak występują w dokumencie.</li>
+<li>Przywrócono sprawdzoną bibliotekę pdfium do parsowania plików PDF, dzięki czemu renderowanie PDF jest ponownie znacznie bardziej niezawodne.</li>
+</ul>
+<h2 id="wersja-081">Wersja 0.8.1</h2>
+<ul>
+<li>Dodano skrót Ctrl+Shift+T do ponownego otwarcia ostatnio zamkniętego dokumentu.</li>
+<li>Dialog Wszystkie dokumenty obsługuje teraz wybór wielu dokumentów do jednoczesnego otwarcia.</li>
+<li>Naprawiono kilka błędów w parserze RTF.</li>
+<li>Naprawiono uszkadzanie ścieżek plików zawierających znaki spoza ASCII (na przykład bośniackie š, č, ć, ž) przy otwieraniu pliku przez drugą instancję Paperbacka.</li>
+<li>Naprawiono odczytywanie tekstu z PDF w niewłaściwej kolejności oraz błędne odstępy wokół słów pisanych wielkimi literami.</li>
+<li>Naprawiono powolne wczytywanie dużych dokumentów.</li>
+<li>Naprawiono lokalizację przycisków Tak/Nie w dialogach potwierdzenia.</li>
+</ul>
+<h2 id="wersja-080">Wersja 0.8.0</h2>
+<ul>
+<li>Dodano tłumaczenia na japoński, chiński uproszczony i wietnamski!</li>
+<li>Dodano automatyczny aktualizator, który zastępuje obecnie zainstalowaną wersję Paperbacka, zamiast tylko pobierać nową wersję!</li>
+<li>Dodano opcjonalną informację dźwiękową przy dotarciu do zakładki lub notatki. Dziękujemy Andre Louisowi za dźwięki!</li>
+<li>Dodano obsługę dokumentów RTF!</li>
+<li>Dodano obsługę dokumentów DAISY XML.</li>
+<li>Dodano obsługę płaskich plików tekstowych OpenDocument!</li>
+<li>Dodano obsługę płaskich prezentacji OpenDocument!</li>
+<li>Dodano obsługę separatorów z użyciem <code>S</code> i <code>Shift+S</code>.</li>
+<li>Każde przesunięcie o więcej niż 300 znaków jest teraz automatycznie dodawane do historii nawigacji.</li>
+<li>Naprawiono przywracanie okna Paperbacka z zasobnika systemowego.</li>
+<li>Naprawiono pokazywanie surowego tekstu zamiast wyrenderowanego HTML w Widoku WWW dla dokumentów Markdown.</li>
+<li>Naprawiono nieprawidłowe renderowanie tabel w plikach Markdown.</li>
+<li>Pliki PDF zawierające wyłącznie obrazy wyświetlają teraz ostrzeżenie przy próbie wczytania.</li>
+<li>Poprawnie osadzono informacje o wersji w pliku wykonywalnym Paperbacka.</li>
+<li>Podzielono dialog Opcje na karty, aby ułatwić używanie i nawigację.</li>
+<li>Przejście na bibliotekę Hayro do parsowania PDF zwiększyło niezawodność i szybkość oraz zmniejszyło liczbę bibliotek DLL.</li>
+<li>Cała aplikacja została przepisana w Rust. Nowy kod jest bezpieczniejszy, szybciej wczytuje dokumenty i łatwiej go utrzymywać oraz rozwijać.</li>
+<li>Menu kontekstowe kontrolki tekstu z treścią dokumentu zawiera teraz działania specyficzne dla czytnika, zamiast ogólnych pozycji takich jak wytnij i wklej.</li>
+</ul>
+<h2 id="wersja-070">Wersja 0.7.0</h2>
+<ul>
+<li>Dodano obsługę tabel w dokumentach opartych na HTML i XHTML! Między tabelami można przechodzić za pomocą <code>T</code> i <code>Shift+T</code>, a po naciśnięciu <code>Enter</code> można wyświetlić tabelę w Widoku WWW.</li>
+<li>Dodano podstawową funkcję renderowania WWW! Naciśnij <code>Ctrl+Shift+V</code>, aby otworzyć bieżącą sekcję dokumentu w Widoku WWW; jest to przydatne przy treściach takich jak złożone formatowanie lub przykłady kodu.</li>
+<li>Dodano rosyjskie tłumaczenie. Dziękujemy Ruslanowi Gulmagomedovowi!</li>
+<li>Dodano przycisk Wyczyść wszystko w dialogu Wszystkie dokumenty.</li>
+<li>Kontroler aktualizacji pokazuje teraz informacje o wydaniu, gdy dostępna jest nowa wersja.</li>
+<li>Naprawiono przywracanie okna z zasobnika systemowego.</li>
+<li>Naprawiono tłumaczenia przycisków Tak/Nie w dialogach potwierdzenia.</li>
+<li>Naprawiono wczytywanie konfiguracji podczas uruchamiania jako administrator.</li>
+<li>Naprawiono obsługę komentarzy w dokumentach XML i HTML.</li>
+<li>Naprawiono parsowanie Spisu treści w książkach EPUB 2.</li>
+<li>Naprawiono przechodzenie do następnego elementu o tej samej pierwszej literze w Spisie treści.</li>
+<li>Naprawiono nieprawidłowe ukrywanie dialogu Znajdź podczas używania przycisków następne/poprzednie.</li>
+<li>Naprawiono sytuacje, w których Spis treści w dokumentach EPUB czasami przenosił do niewłaściwego elementu.</li>
+<li>Naprawiono różne problemy z obsługą białych znaków w XML, HTML i znacznikach pre.</li>
+<li>Naprawiono przesunięcie o jeden odnośnik podczas nawigacji po odnośnikach.</li>
+<li>Naprawiono problem z nadmiarowymi białymi znakami na końcach wierszy w niektórych książkach.</li>
+<li>Naprawiono różne problemy parsera.</li>
+<li>Pozycje menu związane z zakładkami oraz Lista elementów są teraz prawidłowo wyłączone, gdy żaden dokument nie jest otwarty.</li>
+<li>Usprawniono obsługę list w różnych formatach dokumentów.</li>
+<li>Usprawniono proces pracy nad tłumaczeniami dla współtwórców.</li>
+<li>Wprowadzono wiele wewnętrznych refaktoryzacji, przenosząc większość logiki aplikacji z C++ do Rusta, aby poprawić wydajność i łatwość utrzymania.</li>
+</ul>
+<h2 id="wersja-061">Wersja 0.6.1</h2>
+<ul>
+<li>Dodano obsługę plików PDF chronionych hasłem!</li>
+<li>Dodano bardzo prostą funkcję przechodzenia do poprzedniej/następnej pozycji. Jeśli naciśniesz <code>Enter</code> na odnośniku wewnętrznym i kursor zostanie przeniesiony, ta pozycja zostanie zapamiętana i będzie można do niej wracać za pomocą <code>Alt+Strzałka w lewo</code>/<code>Alt+Strzałka w prawo</code>.</li>
+<li>Dodano Listę elementów! Obecnie pokazuje tylko drzewo wszystkich nagłówków w dokumencie albo listę odnośników, ale w przyszłości planowane jest jej rozszerzenie.</li>
+<li>Dodano opcję uruchamiania Paperbacka w zmaksymalizowanym oknie domyślnie.</li>
+<li>Naprawiono nieprawidłowe działanie odnośników w niektórych dokumentach EPUB.</li>
+<li>Naprawiono parsowanie Spisu treści EPUB zawierającego ścieżki względne.</li>
+<li>Naprawiono brak tytułu lub autora w niektórych dokumentach EPUB.</li>
+<li>Naprawiono nieprawidłowe wyświetlanie tytułów niektórych rozdziałów EPUB w dialogu Spis treści.</li>
+<li>Naprawiono brak możliwości aktywowania przycisków OK/Anuluj w dialogu Spis treści za pomocą spacji.</li>
+<li>Ulepszono obsługę nagłówków w dokumentach Word.</li>
+<li>Teraz otrzymasz informację głosową, jeśli lista ostatnich dokumentów jest pusta, gdy próbujesz otworzyć dialog.</li>
+</ul>
+<h2 id="wersja-060">Wersja 0.6.0</h2>
+<ul>
+<li>Do dialogu Opcje dodano nową opcję pokazywania menu Przejdź w dużo bardziej kompaktowej formie. Jest ona domyślnie włączona.</li>
+<li>Dodano opcję zawijania nawigacji po elementach strukturalnych.</li>
+<li>Do menu Narzędzia dodano opcję otwierania folderu zawierającego aktualnie aktywny dokument.</li>
+<li>Dodano prosty, ale skuteczny system aktualizacji.</li>
+<li>Dodano podstawowy Wyłącznik czasowy dostępny skrótem <code>Ctrl+Shift+S</code>.</li>
+<li>Dodano obsługę parsowania e-booków FB2!</li>
+<li>Dodano obsługę parsowania prezentacji OpenDocument!</li>
+<li>Dodano obsługę parsowania plików tekstowych OpenDocument!</li>
+<li>Zakładki mogą teraz obejmować cały wiersz albo tylko wskazany tekst. Jeśli podczas dodawania zakładki nic nie jest zaznaczone, działanie pozostaje takie jak przed wersją 0.6 i zakładka obejmuje cały wiersz. Jeśli zaznaczysz tekst, w zakładce znajdzie się tylko ten tekst.</li>
+<li>Zakładki mogą teraz mieć opcjonalne notatki tekstowe. Między zakładkami z notatkami można przechodzić klawiszami <code>N</code> i <code>Shift+N</code>, a dialog zakładek można otwierać z widokiem wszystkich zakładek, tylko notatek albo tylko zakładek bez notatek za pomocą osobnych skrótów.</li>
+<li>Zakładki w dialogu zakładek nie mają już irytującego prefiksu „zakładka x”.</li>
+<li>Książki EPUB zawierające treść HTML udającą XML są teraz obsługiwane poprawnie.</li>
+<li>Naprawiono wczytywanie dużych dokumentów Markdown.</li>
+<li>Naprawiono aktywowanie przycisku OK po naciśnięciu spacji w widoku drzewa Spisu treści.</li>
+<li>Naprawiono obsługę białych znaków na początku znaczników pre w dokumentach HTML i XHTML.</li>
+<li>Naprawiono sytuacje, w których kontrolka tekstu czasami nie odzyskiwała fokusu po powrocie do okna Paperbacka.</li>
+<li>Naprawiono brak aktualizacji wartości suwaka przez pole tekstowe w dialogu Przejdź do procentu.</li>
+<li>Naprawiono renderowanie własnych identyfikatorów HTML w dokumentach Markdown.</li>
+<li>HTML wewnątrz bloków kodu Markdown jest teraz renderowany poprawnie.</li>
+<li>Jeśli książka jest wczytywana przez parametr wiersza poleceń, gdy działa już istniejąca instancja Paperbacka, nie pojawi się już błąd, jeśli wczytywanie dokumentu trwa dłużej niż 5 sekund.</li>
+<li>Jeśli Paperback działa jako administrator, konfiguracja jest teraz poprawnie wczytywana i zapisywana.</li>
+<li>Można teraz usunąć zakładkę bezpośrednio z dialogu zakładek.</li>
+<li>Można teraz importować i eksportować zakładki oraz pozycję czytania dla konkretnego dokumentu. Wygenerowany plik otrzymuje nazwę dokumentu z rozszerzeniem <code>.paperback</code>. Jeśli taki plik zostanie znaleziony w tym samym katalogu podczas wczytywania dokumentu, zostanie wczytany automatycznie. W przeciwnym razie można go zaimportować ręcznie z menu Narzędzia.</li>
+<li>Odnośniki wewnątrz dokumentów są teraz w pełni obsługiwane. Użyj <code>K</code> i <code>Shift+K</code>, aby przechodzić po nich do przodu i do tyłu, a <code>Enter</code>, aby otworzyć albo aktywować odnośnik.</li>
+<li>Wprowadzono wiele wewnętrznych refaktoryzacji, dzięki którym aplikacja jest szybsza, a plik binarny mniejszy.</li>
+<li>Treść Markdown jest teraz wstępnie przetwarzana do zgodności z CommonMark przed renderowaniem.</li>
+<li>Nawigacja po listach i ich elementach jest teraz w pełni obsługiwana. Użyj <code>L</code> i <code>Shift+L</code>, aby przechodzić po listach, oraz <code>I</code> i <code>Shift+I</code>, aby przechodzić po elementach listy.</li>
+<li><code>Delete na klawiaturze numerycznej</code> działa teraz przy usuwaniu dokumentów z paska kart, tak samo jak zwykły <code>Delete</code>.</li>
+<li>Paperback może teraz opcjonalnie minimalizować się do zasobnika systemowego. Ta opcja jest domyślnie wyłączona, ale po jej włączeniu minimalizacja z menu systemowego przenosi Paperback do zasobnika, skąd można go przywrócić kliknięciem utworzonej ikony.</li>
+<li>Paperback jest teraz w pełni tłumaczalny! Lista obsługiwanych języków jest obecnie dość krótka, ale stale rośnie.</li>
+<li>Paperback ma teraz oficjalną stronę: <a href="https://paperback.dev">paperback.dev</a>!</li>
+<li>Dokumenty PPTX pokazują teraz podstawowy Spis treści zawierający wszystkie slajdy.</li>
+<li>W dialogu Informacje o dokumencie pokazywana jest teraz pełna ścieżka do otwartego dokumentu.</li>
+<li>Instalator zawiera teraz opcję wyświetlenia pliku readme w przeglądarce po instalacji.</li>
+<li>Lista ostatnich dokumentów została znacznie rozszerzona. Zamiast pokazywać tylko 10 ostatnio otwartych dokumentów, pokazuje teraz konfigurowalną liczbę dokumentów, a pozostałe dokumenty kiedykolwiek otwarte są dostępne w małym dialogu.</li>
+<li>Wprowadzono różne drobne ulepszenia parserów, między innymi dodanie pustego wiersza między slajdami w prezentacjach PPTX, naprawienie obsługi nowych wierszy wewnątrz akapitów w dokumentach Word oraz dodanie punktorów do elementów listy.</li>
+</ul>
+<h2 id="wersja-050">Wersja 0.5.0</h2>
+<ul>
+<li>Dodano obsługę dokumentów Microsoft Word!</li>
+<li>Dodano obsługę prezentacji PowerPoint!</li>
+<li>Naprawiono brak wyłączania niektórych pozycji menu, gdy żaden dokument nie jest otwarty.</li>
+<li>Naprawiono orientację suwaka Przejdź do procentu.</li>
+<li>Naprawiono Spis treści w książkach EPUB ze ścieżkami plików kodowanymi jako URL i/lub identyfikatorami fragmentów.</li>
+<li>Naprawiono nietypowe usuwanie białych znaków z nagłówków XHTML.</li>
+<li>Naprawiono obsługę białych znaków wewnątrz zagnieżdżonych znaczników pre w dokumentach HTML.</li>
+<li>Dokumenty HTML i Markdown obsługują teraz funkcję Spisu treści. Po wczytaniu dokumentu HTML/Markdown Paperback zbuduje własny Spis treści na podstawie struktury nagłówków w dokumencie i pokaże go w dialogu <code>Ctrl+T</code>.</li>
+<li>Dokumenty HTML mają teraz tytuł ustawiony w znaczniku title, jeśli taki istnieje. W przeciwnym razie nadal używana jest nazwa pliku bez rozszerzenia.</li>
+<li>Zamiast UniversalSpeech używany jest teraz live region do zgłaszania mowy. Dzięki temu wraz z programem nie są już dostarczane biblioteki DLL czytników ekranu, a obsługiwanych jest więcej czytników, na przykład Microsoft Narrator.</li>
+<li>Zmieniono bibliotekę ZIP, aby umożliwić otwieranie szerszego zakresu książek EPUB.</li>
+<li>Dialog pytający, czy chcesz otworzyć dokument jako zwykły tekst, został całkowicie przebudowany i pozwala teraz otworzyć dokument jako zwykły tekst, HTML albo Markdown.</li>
+<li>Dialog Przejdź do procentu zawiera teraz pole tekstowe pozwalające ręcznie wpisać procent, do którego chcesz przejść.</li>
+<li>Parser HTML rozpoznaje teraz <code>dd</code>, <code>dt</code> i <code>dl</code> jako elementy list.</li>
+<li>Spis treści w książkach EPUB jest ponownie zachowywany dokładnie.</li>
+<li>Podczas usuwania pustych wierszy uwzględniana jest teraz nierozdzielająca spacja Unicode.</li>
+<li>Program nie pyta już, jak otworzyć nierozpoznany plik przy każdym jego wczytaniu, a tylko za pierwszym razem.</li>
+</ul>
+<h2 id="wersja-041">Wersja 0.4.1</h2>
+<ul>
+<li>Dodano opcjonalną ikonę w menu Start w instalatorze.</li>
+<li>Spis treści powinien być teraz w kilku przypadkach czytelniejszy; na przykład jeśli element podrzędny i nadrzędny mają ten sam tekst w tej samej pozycji, zobaczysz tylko element nadrzędny.</li>
+<li>Naprawiono Spis treści w niektórych dokumentach CHM.</li>
+<li>Naprawiono Spis treści w książkach EPUB 3 ze ścieżkami bezwzględnymi.</li>
+<li>Dokumenty CHM powinny teraz pokazywać tytuł ustawiony w pliku metadanych.</li>
+</ul>
+<h2 id="wersja-040">Wersja 0.4.0</h2>
+<ul>
+<li>Dodano obsługę plików CHM!</li>
+<li>Dodano obsługę zakładek! Możesz mieć dowolną liczbę zakładek w dowolnej liczbie dokumentów. Do przodu i do tyłu przechodzisz po nich klawiszami <code>B</code> i <code>Shift+B</code>, ustawiasz je skrótem <code>Ctrl+Shift+B</code>, a dialog przejścia do konkretnej zakładki otwierasz skrótem <code>Ctrl+B</code>.</li>
+<li>Dodano instalator obok przenośnego pliku ZIP! Instalator zainstaluje Paperbacka w katalogu Program Files i automatycznie skonfiguruje skojarzenia plików.</li>
+<li>Pliki tekstowe z BOM powinny być teraz poprawnie dekodowane, a BOM nie będzie już pokazywany na początku tekstu.</li>
+<li>Dodano znacznie więcej informacji do paska stanu. Pokazuje on teraz bieżący wiersz, znak i procent czytania.</li>
+<li>Komentarze HTML oraz zawartość znaczników script i style nie są już pokazywane w wyjściu tekstowym.</li>
+<li>Jeśli w wierszu poleceń podasz ścieżkę względną do Paperbacka, zostanie ona teraz poprawnie rozwiązana.</li>
+<li>Przechodzenie procentowe jest teraz obsługiwane przez osobny dialog oparty na suwaku, dostępny skrótem <code>Ctrl+Shift+G</code>.</li>
+<li>Dokumenty bez znanych tytułów lub autorów mają teraz zawsze wartość domyślną.</li>
+<li>Logika zapisywania pozycji jest teraz dużo inteligentniejsza i zapisuje na dysk tylko wtedy, gdy jest to naprawdę potrzebne.</li>
+<li>Dokument, który był aktywny podczas zamykania Paperbacka, jest teraz zapamiętywany między uruchomieniami aplikacji.</li>
+<li>Dane wejściowe w dialogach Przejdź do wiersza i Przejdź do strony są teraz bardziej rygorystycznie oczyszczane.</li>
+<li>Naprawiono nawigację po Spisie treści w książkach EPUB 3 ze ścieżkami względnymi w manifestach.</li>
+</ul>
+<h2 id="wersja-030">Wersja 0.3.0</h2>
+<ul>
+<li>Naprawiono Spis treści w książkach EPUB z manifestami kodowanymi jako URL.</li>
+<li>Naprawiono nawigację po nagłówkach w dokumentach HTML zawierających wielobajtowe znaki Unicode.</li>
+<li>Naprawiono wysokie użycie CPU w dokumentach z długimi tytułami spowodowane regresją w wxWidgets.</li>
+<li>Naprawiono wczytywanie plików tekstowych UTF-8.</li>
+<li>Naprawiono umieszczanie kursora w niewłaściwej pozycji przez zagnieżdżone elementy Spisu treści w książkach EPUB.</li>
+<li>Naprawiono awarię przy zamykaniu aplikacji w niektórych przypadkach.</li>
+<li>Dodano pole wyboru w dialogu Opcje do włączania lub wyłączania zawijania wierszy!</li>
+<li>Można teraz wspierać rozwój Paperbacka darowizną, przez nową pozycję Wesprzyj w menu Pomoc albo przez odnośnik sponsorowania projektu na dole głównej strony repozytorium GitHub.</li>
+<li>Dokumenty Markdown mają teraz zawsze tytuł, a Paperback powinien być w stanie wczytać praktycznie każdy plik Markdown.</li>
+<li>Dokumenty PDF mają teraz zawsze tytuł, nawet jeśli brakuje go w metadanych.</li>
+<li>Zmieniono bibliotekę PDF na tę używaną w Chromium, co daje znacznie bardziej niezawodne parsowanie PDF.</li>
+<li>W danym momencie może działać tylko jedna instancja Paperbacka. Uruchomienie <code>paperback.exe</code> z nazwą pliku, gdy program już działa, otworzy ten dokument w istniejącej instancji.</li>
+<li>Możesz teraz nacisnąć <code>Delete</code> na dokumencie w kontrolce kart, aby go zamknąć.</li>
+</ul>
+<h2 id="wersja-021">Wersja 0.2.1</h2>
+<ul>
+<li>Dodano całkowitą liczbę stron do etykiety strony w dialogu Przejdź do strony.</li>
+<li>Zezwolono na przechodzenie klawiszem Tab od treści dokumentu do listy otwartych dokumentów.</li>
+<li>Naprawiono sporadyczne otwieranie ostatnich dokumentów przez skróty nagłówków, jeśli było ich wystarczająco dużo.</li>
+<li>Paperback usuwa teraz zbędne miękkie dywizy z wyjścia tekstowego.</li>
+<li>Naprawiono sytuacje, w których nawigacja po nagłówkach czasami ustawiała kursor na niewłaściwym znaku.</li>
+</ul>
+<h2 id="wersja-020">Wersja 0.2.0</h2>
+<ul>
+<li>Dodano obsługę dokumentów Markdown!</li>
+<li>Dodano obsługę dokumentów PDF, w tym możliwość nawigacji między stronami!</li>
+<li>Dodano skróty do nawigacji po nagłówkach w treści HTML, w tym w książkach EPUB i dokumentach Markdown. Skróty te zaprojektowano tak, aby działały podobnie do czytnika ekranu.</li>
+<li>Naprawiono wczytywanie książek EPUB z nazwami plików kodowanymi jako URL w manifestach.</li>
+<li>Naprawiono wczytywanie książek EPUB 3 z osadzonym XHTML.</li>
+<li>Komunikat jest teraz wypowiadany, jeśli dokument nie obsługuje Spisu treści lub sekcji; wcześniej pozycje menu były po prostu wyłączane.</li>
+<li>Dodano menu Ostatnie dokumenty! Obecnie przechowuje 10 ostatnio otwartych dokumentów, a naciśnięcie <code>Enter</code> na jednym z nich otwiera go do czytania.</li>
+<li>Całkowicie przepisano dialog Znajdź, dzięki czemu jest znacznie prostszy w użyciu, a jednocześnie dodano historię ostatnich 25 wyszukiwań i obsługę wyrażeń regularnych!</li>
+<li>Poprzednio otwarte dokumenty są teraz zapamiętywane między uruchomieniami aplikacji. Można to skonfigurować przez nową pozycję Opcje w menu Narzędzia.</li>
+<li>Dodano <code>Shift+F1</code>, aby otwierać plik readme bezpośrednio w Paperbacku.</li>
+</ul>
+<h2 id="wersja-010">Wersja 0.1.0</h2>
+<ul>
+<li>Pierwsze wydanie.</li>
+</ul>
+</main>
+<footer class="language-picker">
+<details>
+<summary>Język</summary>
+<nav aria-label="Język">
+<ul>
+<li><a href="/changelog.html" lang="en" hreflang="en">English</a></li>
+<li><a href="/changelog-bs.html" lang="bs" hreflang="bs">Bosanski</a></li>
+<li><a href="/changelog-cs.html" lang="cs" hreflang="cs">Čeština</a></li>
+<li><a href="/changelog-de.html" lang="de" hreflang="de">Deutsch</a></li>
+<li><a href="/changelog-es.html" lang="es" hreflang="es">Español</a></li>
+<li><a href="/changelog-fi.html" lang="fi" hreflang="fi">Suomi</a></li>
+<li><a href="/changelog-fr.html" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="/changelog-hu.html" lang="hu" hreflang="hu">Magyar</a></li>
+<li><a href="/changelog-ja.html" lang="ja" hreflang="ja">日本語</a></li>
+<li><a href="/changelog-nl.html" lang="nl" hreflang="nl">Nederlands</a></li>
+<li><span lang="pl" aria-current="true">Polski</span></li>
+<li><a href="/changelog-pt_br.html" lang="pt-br" hreflang="pt-br">Português (Brasil)</a></li>
+<li><a href="/changelog-ru.html" lang="ru" hreflang="ru">Русский</a></li>
+<li><a href="/changelog-sr.html" lang="sr" hreflang="sr">Српски</a></li>
+<li><a href="/changelog-uk.html" lang="uk" hreflang="uk">Українська</a></li>
+<li><a href="/changelog-vi.html" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+<li><a href="/changelog-zh_CN.html" lang="zh-CN" hreflang="zh-CN">中文（简体）</a></li>
+</ul>
+</nav>
+</details>
+</footer>
+</body>
+</html>
