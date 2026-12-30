@@ -184,10 +184,11 @@ impl Conversion {
 		!self.chunks.is_empty() || self.html.is_some()
 	}
 
-	/// How many pages have streamed in. Scribe sends a PDF a page at a time, but other documents in pieces of its own choosing.
+	/// How many pages have streamed in, with those that streamed before the document was opened again. Scribe sends a PDF a page at a time, but other documents in pieces of its own choosing.
 	#[must_use]
 	pub fn pages_arrived(&self) -> usize {
-		self.chunks.len()
+		let last = self.chunks.last_key_value().filter(|_| self.reopened);
+		last.and_then(|(&last, _)| usize::try_from(last + 1).ok()).unwrap_or(self.chunks.len())
 	}
 
 	/// The pages so far as one page of HTML. The chunks are fragments of its body, as Scribe's own reading view joins them.
@@ -252,6 +253,15 @@ mod tests {
 		assert_eq!(conversion.apply(chunk(Some(0), "<p>one</p>")).unwrap(), None);
 		assert_eq!(conversion.pages_arrived(), 2);
 		assert!(conversion.html().contains("<body><p>one</p><p>two</p></body>"), "{}", conversion.html());
+	}
+
+	#[test]
+	fn pages_that_streamed_before_a_document_was_opened_again_count_as_arrived() {
+		let mut conversion = Conversion::new("id".to_string(), "Book".to_string());
+		conversion.reopened = true;
+		assert_eq!(conversion.pages_arrived(), 0);
+		conversion.apply(chunk(Some(7), "<p>eight</p>")).unwrap();
+		assert_eq!(conversion.pages_arrived(), 8);
 	}
 
 	#[test]
