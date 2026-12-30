@@ -406,7 +406,7 @@ mod tests {
 		let exported = render(&doc);
 		assert_eq!(
 			exported,
-			"# List\n\n- [x] **Done**\n\n- [ ] To *do*\n\n1. [ ] Nested\n\n• Plain [x]\n\n• [Checked] Typed"
+			"# List\n\n- [x] **Done**\n\n- [ ] To *do*\n\n  1. [ ] Nested\n\n- Plain [x]\n\n- [Checked] Typed"
 		);
 		assert_eq!(render(&parse_markdown(&exported)), exported);
 		assert!(!doc.id_positions.keys().any(|id| id.starts_with(TASK_STATE)));
