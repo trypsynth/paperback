@@ -10,6 +10,49 @@ Paperback works fully with screen readers, but it isn't only for blind readers: 
 
 Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux systems. On iPhone and iPad it needs iOS 17 or later, and on Android it needs Android 7 or later. The phone apps are on the App Store and Google Play.
 
+## Getting started
+
+### Installing Paperback
+
+Get Paperback from [paperback.dev/downloads](https://paperback.dev/downloads). It's free on Windows, macOS, and Linux, and there are two ways to run it.
+
+**Install it** if this is your own computer.
+
+* On Windows, run the installer. It adds Paperback to "Open with" for every format it reads, and asks whether it should be your default app for EPUB books and PDFs. Windows might warn you that it doesn't recognize the app. If it does, choose "More info", then "Run anyway".
+* On macOS, open the `.dmg` and drag Paperback to your Applications folder.
+* On Linux, download the AppImage, make it executable, and run it. It asks the same questions as the Windows installer the first time, and then never bothers you again.
+
+**Run it portably** if you'd rather not install anything, or want to keep it on a USB drive. Unzip the `.zip` on Windows, or the `.tar.gz` on Linux, and run Paperback from there. A portable copy keeps its settings, reading positions, and bookmarks in its own folder, so moving the folder moves everything with it. Put it somewhere you're allowed to save files, which rules out Program Files.
+
+### Opening your first book
+
+Press `Ctrl+O`, pick a file, and start reading with the arrow keys, or let your screen reader read the whole thing. On a Mac, use `Cmd` wherever this guide says `Ctrl`, unless it says otherwise.
+
+You don't need to save your place. Paperback always remembers where you stopped, in every document you open, and reopens whatever you had open the next time you start it. If you'd rather it started empty, turn off "Restore previously opened documents on startup" on the General tab of Settings.
+
+Open as many documents as you like. Each gets its own tab, and `Ctrl+Tab` moves between them. `Ctrl+R` lists every document you've ever opened, so you don't have to remember where you saved it.
+
+### Ten keys to learn first
+
+You can't type in a book, so Paperback uses plain letters to get around it, like a screen reader does on a web page. There are a lot of them, all listed under [Keyboard shortcuts](#keyboard-shortcuts), but these ten will get you through most books:
+
+* `Ctrl+T` opens the table of contents, on the chapter you're reading.
+* `H` goes to the next heading.
+* `]` goes to the next section, which in most ebooks is the next chapter.
+* `K` goes to the next link, and `Enter` follows it.
+* `Alt+Left` (macOS: `Cmd+[`) takes you back to where you were before you followed a link or jumped somewhere.
+* `Ctrl+F` finds text, and `F3` (macOS: `Cmd+G`) finds it again.
+* `=` tells you how far through the book you are.
+* `Ctrl+Shift+B` sets a bookmark.
+* `Ctrl+Space` (macOS: `Control+Space`) reads the book out loud on Windows and macOS, and plays the recording in an audiobook.
+* `Ctrl+F4` (macOS: `Cmd+W`) closes the book.
+
+Add `Shift` to a letter to go the other way, so `Shift+H` is the previous heading. For sections it's `[` instead.
+
+If a key does nothing useful, Paperback says why, such as "No headings." Plenty of books simply don't have any.
+
+You can change any of these, and every other shortcut in Paperback, with Customize Keyboard Shortcuts on the General tab of Settings.
+
 ## Features
 
 * Needs nothing else installed to start reading.
@@ -85,6 +128,43 @@ Paperback supports the following formats and extensions:
 * WinHelp files (`.hlp`)
 * XPS and OpenXPS documents (`.xps`, `.oxps`)
 * Plain text and log files (`.txt`, `.log`)
+
+## Bookmarks and notes
+
+Paperback always remembers where you stopped reading, so bookmarks are for anything else you want to find again, like a quote or a recipe. You can have as many as you like in every document.
+
+### Setting a bookmark
+
+Press `Ctrl+Shift+B` to bookmark where you are. If you only care about a few words, select them first, and the bookmark covers just those.
+
+To take a bookmark off again, press `B` or `Shift+B` until you land on it, then press `Ctrl+Shift+B`. This has to be the exact spot, since a second bookmark elsewhere on the same line is perfectly fine. For a bookmark on selected text, it's easiest to delete it from the list, described below.
+
+In an audiobook with no text, a bookmark keeps the exact time instead.
+
+### Adding a note
+
+Press `Ctrl+Shift+N` to set a bookmark with a note attached. Press it on a bookmark you already have to add a note, or to change the one that's there. `Ctrl+Shift+W` (macOS: `Control+Shift+W`) shows the note where you are in a window of its own, which is handy for long ones.
+
+### Getting back to them
+
+`B` and `Shift+B` move through your bookmarks, and `N` and `Shift+N` through only the ones with notes. Paperback reads you the note first, then the line it's on.
+
+`Ctrl+B` lists all of them, starting at the one nearest to you. Press `Enter` to jump to one, or `Delete` to get rid of it. The Edit Note button adds or changes a note, and Filter shows only plain bookmarks or only notes. To open the list already filtered, press `Ctrl+Alt+B` for bookmarks or `Ctrl+Alt+M` for notes.
+
+You'll also hear a sound when you move onto a bookmark, and a different one for a note. On Windows, you can have it play whenever the word, line, or paragraph you move to has a bookmark anywhere in it. That's "Bookmark and note sounds", on the Audio tab of Settings, and you can turn the sounds off there too.
+
+### Temporary bookmarks
+
+Sometimes you just want to go check something without losing your place, and a real bookmark feels like overkill. Press `/` to set a temporary bookmark, wander off as far as you like, then press `\` to come straight back. You get one per document, and it's still there after you restart Paperback.
+
+### Taking them with you
+
+There are two ways to get your bookmarks out of Paperback, depending on who they're for:
+
+* **For Paperback on another computer or phone:** `Ctrl+Shift+E` saves your bookmarks, notes, and reading position in a `.paperback` file, and `Ctrl+Shift+I` brings them in on the other end. If you keep that file next to the book, with the same name, Paperback offers to import it when you open the book.
+* **For a person:** `Ctrl+Alt+E` saves them as a text or HTML file you can read, print, or send to somebody. You choose whether to include bookmarks, notes, or both, and whether each note comes with the passage it's about.
+
+Importing replaces the bookmarks you already have in that book, so export those first if you want to keep them.
 
 ## Scanning documents
 
