@@ -126,14 +126,18 @@ impl ConfigManagerFfi {
 
 	/// Before any position of the document's is read or saved, and again whenever a new session replaces its old one, since the config keeps positions in the parsed text, and moves them to where their words are now if that text has changed.
 	pub fn set_display_map(&self, path: String, session: Arc<DocumentSession>) {
-		let places_in = self.inner.lock().unwrap().places_in(&path);
-		// Unlocked, as reading a book takes a while.
-		let others = places_in.read(&session);
 		let mut inner = self.inner.lock().unwrap();
 		let mut sessions = self.sessions.lock().unwrap();
-		match sessions.get(&path) {
-			Some(old) => inner.follow_session(&path, old, &session),
-			None => inner.follow_text_with(&path, &session, &others),
+		if let Some(old) = sessions.get(&path) {
+			inner.follow_session(&path, old, &session);
+		} else {
+			let places_in = inner.places_in(&path);
+			// Unlocked, as reading a book takes a while.
+			drop((sessions, inner));
+			let others = places_in.read(&session);
+			inner = self.inner.lock().unwrap();
+			sessions = self.sessions.lock().unwrap();
+			inner.follow_text_with(&path, &session, &others);
 		}
 		sessions.insert(path, session);
 	}
@@ -482,7 +486,10 @@ impl Default for ConfigManagerFfi {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::util::test_support::TempDir;
+	use crate::{
+		parser::epub::fixture::{self, DUTCH, ENGLISH, on},
+		util::test_support::TempDir,
+	};
 
 	fn config() -> ConfigManagerFfi {
 		ConfigManagerFfi::in_memory()
@@ -573,6 +580,23 @@ mod tests {
 		config.set_display_map("b".into(), Arc::new(DocumentSession::from_text(&new)));
 		assert_eq!(config.get_document_position("b".into()), at(&new, "striking"));
 		assert_eq!(config.with(|config| config.get_bookmarks("b"))[0].start, at(&new, "Winston"));
+	}
+
+	#[test]
+	fn an_open_book_read_in_another_rendition_takes_its_places_along() {
+		let dir = TempDir::new("ffi-renditions");
+		let open = |rendition| Arc::new(fixture::open(&dir, &fixture::files(), rendition));
+		let (english, dutch) = (open(ENGLISH), open(DUTCH));
+		let config = config();
+		config.set_display_map("b".into(), Arc::clone(&english));
+		config.set_document_position("b".into(), on(&english, "runs"));
+		config.add_bookmark("b".into(), on(&english, "falls"), None, String::new());
+		let places =
+			|| (config.get_document_position("b".into()), config.with(|config| config.get_bookmarks("b"))[0].start);
+		config.set_display_map("b".into(), Arc::clone(&dutch));
+		assert_eq!(places(), (on(&dutch, "De rivier stroomt"), on(&dutch, "De molenaar")));
+		config.set_display_map("b".into(), Arc::clone(&english));
+		assert_eq!(places().1, on(&english, "falls"));
 	}
 
 	#[test]
