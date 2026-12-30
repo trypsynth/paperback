@@ -64,9 +64,12 @@ pub fn site_docs() -> Result<(), Box<dyn Error>> {
 	let released =
 		version_parts(&crate_version(&project_root(), "paperback")?).ok_or("the workspace version isn't a version")?;
 	let head = site_head(&readmes);
+	let changelog = without_unreleased(&fs::read_to_string(project_root().join("doc/changelog.md"))?, &released);
+	let before_body = "<p><a href=\"/\">&larr; paperback.dev</a></p>\n";
+	let page = Page { title: "Paperback Changelog", toc_depth: 2, before_body, ..Page::default() };
+	fs::write(out_dir.join("changelog.html"), markdown_to_html(&changelog, &page))?;
 	for readme in &readmes {
 		let lang = bcp47(&readme.code);
-		let before_body = "<p><a href=\"/\">&larr; paperback.dev</a></p>\n";
 		let page = Page { lang: &lang, title: TITLE, head: &head, before_body, ..Page::default() };
 		let markdown = without_unreleased(&fs::read_to_string(&readme.path)?, &released);
 		let html = markdown_to_html(&markdown, &page);
@@ -82,13 +85,15 @@ pub fn site_docs() -> Result<(), Box<dyn Error>> {
 /// Leaves out the changelog of any version newer than the workspace's, so master's draft stays off the site until the release bumps the version.
 fn without_unreleased(markdown: &str, released: &[u32]) -> String {
 	let mut kept = String::with_capacity(markdown.len());
-	let mut skipping = false;
+	let mut skipped_level = None;
 	for line in markdown.split_inclusive('\n') {
 		let level = line.bytes().take_while(|&byte| byte == b'#').count();
-		if (1..=3).contains(&level) && line.as_bytes().get(level) == Some(&b' ') {
-			skipping = level == 3 && heading_version(line).is_some_and(|version| version.as_slice() > released);
+		let is_heading = level > 0 && line.as_bytes().get(level) == Some(&b' ');
+		if is_heading && skipped_level.is_none_or(|skipped| level <= skipped) {
+			let is_unreleased = level > 1 && heading_version(line).is_some_and(|version| version.as_slice() > released);
+			skipped_level = is_unreleased.then_some(level);
 		}
-		if !skipping {
+		if skipped_level.is_none() {
 			kept.push_str(line);
 		}
 	}
@@ -172,6 +177,15 @@ mod tests {
 		assert_eq!(
 			without_unreleased(README, &[1, 1, 0]),
 			"# Paperback\n\n## Changelog\n\n### Version 1.1\n\n* OCR on Linux.\n"
+		);
+	}
+
+	#[test]
+	fn an_unreleased_version_in_the_changelogs_own_file_goes_with_its_headings() {
+		let changelog = "# Paperback changelog\n\n## Version 1.2\n\n### Added\n* Read aloud.\n\n## Version 1.1\n\n### Added\n* OCR.\n";
+		assert_eq!(
+			without_unreleased(changelog, &[1, 1, 0]),
+			"# Paperback changelog\n\n## Version 1.1\n\n### Added\n* OCR.\n"
 		);
 	}
 
