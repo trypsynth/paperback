@@ -32,7 +32,14 @@ struct DocumentMenu: View {
 				if speaksWithTts {
 					Button(t("Speech for This Book")) { viewModel.navigation.showBookSpeech = true }
 				}
+				if hasVersions {
+					Button(t("Versions")) { viewModel.navigation.showVersions = true }
+				}
 			}
+	}
+
+	private var hasVersions: Bool {
+		!viewModel.versions.isEmpty
 	}
 
 	/// A recording reads itself, so voice settings mean nothing to it.
@@ -56,7 +63,7 @@ struct DocumentMenu: View {
 			Section(t("Navigate")) {
 				navigationItems
 			}
-			// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+			// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, versions, info and export
 			Section(t("This Book")) {
 				bookItems
 			}
@@ -120,6 +127,14 @@ struct DocumentMenu: View {
 		sleepTimerItem
 		if let layout = viewModel.activeDocumentPageLayout {
 			pageLayoutPicker(layout)
+		}
+		if hasVersions {
+			Button {
+				viewModel.navigation.showVersions = true
+			} label: {
+				// TRANSLATORS: Menu item to open the list of a book's versions, such as the translations in a Bible that holds several
+				Label(t("Versions"), systemImage: "books.vertical")
+			}
 		}
 		Button {
 			viewModel.navigation.showDocumentInfo = true

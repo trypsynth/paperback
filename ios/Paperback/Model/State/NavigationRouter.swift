@@ -16,6 +16,7 @@ final class NavigationRouter {
 	var showBookSpeech = false
 	var showElements = false
 	var showBookmarks = false
+	var showVersions = false
 	var bookmarkNote: BookmarkNoteTarget? = nil
 	/// A text mode paragraph's bookmark waiting on the reader to confirm that its note goes too.
 	var bookmarkRemoval: BookmarkFfi? = nil

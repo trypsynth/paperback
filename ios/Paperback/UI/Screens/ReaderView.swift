@@ -71,6 +71,9 @@ struct ReaderView: View {
 		.navigationDestination(isPresented: $navigation.showBookmarks) {
 			BookmarksView().environment(viewModel)
 		}
+		.navigationDestination(isPresented: $navigation.showVersions) {
+			VersionsView().environment(viewModel)
+		}
 		.sheet(item: $navigation.bookmarkNote) { target in
 			BookmarkNoteSheet(target: target).environment(viewModel)
 		}
