@@ -346,6 +346,9 @@ jobs:
         with:
           # Writing the cache takes about five minutes, and a pull request's would push out master's.
           save-if: ${{ github.ref == 'refs/heads/master' }}
+      # The cache leaves out the wxWidgets build in target/debug but keeps the record that wxdragon-sys made it, so cargo skips that build and then can't find the native library. Cleaning the crate builds it again.
+      - name: Rebuild wxWidgets, which the cache leaves out
+        run: cargo clean -p wxdragon-sys
       - name: Run tests
         run: cargo test --workspace
       # The default profile shares the wxWidgets build with the workspace tests.

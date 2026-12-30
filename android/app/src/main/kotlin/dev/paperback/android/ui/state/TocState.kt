@@ -27,7 +27,7 @@ class TocState {
 			return
 		}
 		_state.value = TocUiState(
-			expandedIndices = _state.value.expandedIndices + ancestorsOf(toc, activeIndex),
+			expandedIndices = _state.value.expandedIndices + ancestorsOf(toc, activeIndex) + listOfNotNull(soleRootOf(toc)),
 			activeIndex = activeIndex
 		)
 	}
@@ -62,3 +62,7 @@ internal fun ancestorsOf(toc: List<TocEntry>, index: Int): Set<Int> {
 	}
 	return ancestors
 }
+
+/** The entry every other one sits under, such as the book's title. Left collapsed, it would be the only row, as if the book had no chapters. */
+internal fun soleRootOf(toc: List<TocEntry>): Int? =
+	0.takeIf { toc.size > 1 && toc.drop(1).all { entry -> entry.level > toc[0].level } }

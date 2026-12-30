@@ -178,7 +178,7 @@ Välimerkkejä käyttävien pikanäppäinten nimet perustuvat yhdysvaltalaiseen 
 * `Alt+F9` (macOSissa `Cmd+F9`): Merkitse valinnan alkukohta.
 * `Alt+F10` (macOSissa `Cmd+F10`): Kopioi valinnan merkityn alkukohdan ja kohdistimen nykyisen sijainnin välinen teksti.
 * `Alt+Vaihto+F9` (macOSissa `Cmd+Vaihto+F9`): Palaa valinnan alkukohtaan.
-* `F6`: Laajenna valintaa taso kerrallaan siten, että valituksi tulee sana, virke, rivi, kappale, sivu ja lopuksi koko asiakirja. Rivitaszo ohitetaan macOSissa ja Linuxissa, koska se valitsee saman tekstin kuin kappaletasolla.
+* `F6`: Laajenna valintaa taso kerrallaan siten, että valituksi tulee sana, virke, rivi, kappale, sivu ja lopuksi koko asiakirja. Rivitaso ohitetaan macOSissa ja Linuxissa, koska se valitsee saman tekstin kuin kappaletasolla.
 * `Vaihto+F6`: Pienennä valintaa taso kerrallaan ja palauta valinnan edelliset rajat.
 * `Ctrl+F6` (macOSissa `Cmd+F6`): Lue valittu teksti. Jos valittuna on kokonaisia sivuja tai koko asiakirja, tekstin lukemisen sijaan ilmoitetaan vain valinnan laajuus, esimerkiksi ”Sivu valittu”, ”2 sivua valittu” tai ”Asiakirja valittu”.
 

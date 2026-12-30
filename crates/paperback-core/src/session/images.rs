@@ -73,8 +73,24 @@ impl DocumentSession {
 		self.image_bytes(source)
 	}
 
-	/// The bytes of several pictures, in order, reading a zipped book's directory once rather than once a picture.
+	/// The bytes of several pictures, in order, opening a PDF or a zipped book once rather than once a picture.
 	pub fn pictures_bytes(&self, sources: &[&str]) -> Vec<Result<Vec<u8>>> {
+		if sources.iter().any(|source| source.starts_with("pdf:"))
+			&& let Ok(document) = self.open_pdf()
+		{
+			return sources
+				.iter()
+				.map(
+					|source| {
+						if source.starts_with("pdf:") {
+							pdf_picture(&document, source)
+						} else {
+							self.image_bytes(source)
+						}
+					},
+				)
+				.collect();
+		}
 		let extension = Path::new(&self.file_path).extension().map(|ext| ext.to_string_lossy().to_ascii_lowercase());
 		let zipped = matches!(extension.as_deref(), Some("epub" | "ebrl" | "cbz" | "cbr" | "rar"));
 		let archive = zipped
@@ -100,6 +116,11 @@ impl DocumentSession {
 			.collect()
 	}
 
+	fn open_pdf(&self) -> Result<Document> {
+		let password = (!self.password.is_empty()).then_some(self.password.as_str());
+		Ok(Document::open(&self.file_path, password)?)
+	}
+
 	fn image_bytes(&self, source: &str) -> Result<Vec<u8>> {
 		if is_data_uri(source) {
 			return decode_data_uri(source);
@@ -119,15 +140,7 @@ impl DocumentSession {
 		}
 		// A PDF names pictures by where their objects sit, so the reference, not the extension, says which reader they need.
 		if source.starts_with("pdf:") {
-			let (page_index, path) = parse_pdf_image_reference(source)?;
-			let password = (!self.password.is_empty()).then_some(self.password.as_str());
-			let document = Document::open(&self.file_path, password)?;
-			let page = document.page(page_index)?;
-			return path
-				.parse()
-				.ok()
-				.and_then(|id| page.image_png(id))
-				.context("the picture could not be read from the pdf");
+			return pdf_picture(&self.open_pdf()?, source);
 		}
 		let extension = Path::new(&self.file_path).extension().map(|ext| ext.to_string_lossy().to_ascii_lowercase());
 		match extension.as_deref() {
@@ -139,8 +152,7 @@ impl DocumentSession {
 			}
 			Some("chm") => {
 				let mut chm = ChmFile::open(&self.file_path)?;
-				let entry = chm.find(source)?;
-				Ok(chm.read(&entry)?)
+				Ok(chm.read_path(source)?)
 			}
 			Some("qch") => qch::file_bytes(&self.file_path, source),
 			Some("fb2") => Ok(LENIENT_BASE64.decode(strip_whitespace(&fb2::binary_data(&self.file_path, source)?))?),
@@ -164,6 +176,12 @@ fn local_image_path(document_path: &str, source: &str) -> Option<PathBuf> {
 	let source = url_decode(source);
 	let source = source.strip_prefix("file:///").or_else(|| source.strip_prefix("file://")).unwrap_or(&source);
 	join_local(Path::new(document_path).parent().unwrap_or_else(|| Path::new("")), source)
+}
+
+fn pdf_picture(document: &Document, source: &str) -> Result<Vec<u8>> {
+	let (page_index, path) = parse_pdf_image_reference(source)?;
+	let page = document.page(page_index)?;
+	path.parse().ok().and_then(|id| page.image_png(id)).context("the picture could not be read from the pdf")
 }
 
 /// The parser writes these as `pdf:<page>:<path>`.

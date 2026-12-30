@@ -1,14 +1,11 @@
 use std::collections::{HashMap, HashSet};
 
 use anyhow::{Context, Result};
-use encoding_rs::Encoding;
+use encoding_rs::{Encoding, WINDOWS_1252};
 use libchm::ChmFile;
 use scraper::{ElementRef, Html, Selector};
 
-use super::{
-	encoding::{encoding_for_lcid, reinterpret_latin1},
-	href::normalize_path,
-};
+use super::{encoding::reinterpret_latin1, href::normalize_path};
 use crate::{
 	document::{DocPos, TocItem},
 	util::encoding::decode_html,
@@ -23,31 +20,13 @@ pub(super) struct SystemInfo {
 }
 
 pub(super) fn parse_system_file(chm: &mut ChmFile) -> SystemInfo {
-	let Some(content) = chm.find("/#SYSTEM").and_then(|e| chm.read(&e)).ok().filter(|content| content.len() >= 4)
-	else {
+	let Ok(system) = chm.system() else {
 		return SystemInfo { title: None, encoding: None };
 	};
-	let read_le16 = |data: &[u8], offset: usize| -> u16 { u16::from_le_bytes([data[offset], data[offset + 1]]) };
-	let mut title_bytes: Option<&[u8]> = None;
-	let mut lcid = None;
-	let mut index = 4;
-	while index + 4 <= content.len() {
-		let code = read_le16(&content, index);
-		let length = read_le16(&content, index + 2) as usize;
-		if index + 4 + length > content.len() {
-			break;
-		}
-		let data = &content[index + 4..index + 4 + length];
-		match code {
-			3 if title_bytes.is_none() => title_bytes = Some(data.strip_suffix(&[0]).unwrap_or(data)),
-			4 if data.len() >= 4 => lcid = Some(u32::from_le_bytes([data[0], data[1], data[2], data[3]])),
-			_ => {}
-		}
-		index += 4 + length;
-	}
-	let encoding = lcid.and_then(encoding_for_lcid);
-	tracing::debug!(lcid = ?lcid, encoding = ?encoding.map(Encoding::name), "read chm language");
-	let title = title_bytes.map(|bytes| decode_html(bytes, encoding)).filter(|title| !title.trim().is_empty());
+	// Western languages are left to guessing, which also catches Chinese CHMs compiled under an English language ID.
+	let encoding = system.encoding().filter(|encoding| *encoding != WINDOWS_1252);
+	tracing::debug!(lcid = ?system.language(), encoding = ?encoding.map(Encoding::name), "read chm language");
+	let title = system.title_bytes().map(|bytes| decode_html(bytes, encoding)).filter(|title| !title.trim().is_empty());
 	SystemInfo { title, encoding }
 }
 
@@ -56,10 +35,7 @@ pub(super) fn parse_hhc_file(
 	hhc_path: &str,
 	encoding: Option<&'static Encoding>,
 ) -> Result<Vec<TocItem>> {
-	let content_bytes = chm
-		.find(hhc_path)
-		.and_then(|e| chm.read(&e))
-		.with_context(|| format!("Failed to read .hhc file: {hhc_path}"))?;
+	let content_bytes = chm.read_path(hhc_path).with_context(|| format!("Failed to read .hhc file: {hhc_path}"))?;
 	if content_bytes.is_empty() {
 		tracing::debug!(path = %hhc_path, "hhc file is empty, table of contents will be empty");
 		return Ok(Vec::new());
