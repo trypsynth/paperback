@@ -194,6 +194,8 @@ impl ConfigManager {
 			(bookmark.start, bookmark.end, bookmark.origin) = (moved.start, moved.end, moved.origin);
 		}
 		sort_bookmarks(&mut doc.bookmarks);
+		// A time in the other rendition's recording.
+		doc.audio_time_ms = None;
 		doc.text = None;
 		doc.rendition = document.rendition().map(|rendition| rendition.path.clone());
 		self.dirty = true;
@@ -257,6 +259,7 @@ mod tests {
 		config.set_document_position("mill", on(&english, "river runs"));
 		config.set_navigation_history("mill", &[on(&english, "turns")], 0);
 		config.set_temporary_bookmark("mill", Some(on(&english, "sings")), None);
+		config.set_document_audio_time("mill", Some(4000));
 		config.add_bookmark("mill", on(&english, "Rain"), on(&english, " falls"), "rain");
 		for (from, to, rendition, rain) in
 			[(&english, &dutch, DUTCH, "De molenaar"), (&dutch, &german, GERMAN, "Regen")]
@@ -268,6 +271,7 @@ mod tests {
 				config.follow_text("mill", to);
 			}
 			assert_eq!(config.doc("mill").unwrap().rendition.as_deref(), Some(rendition));
+			assert_eq!(config.get_document_audio_time("mill"), None);
 			assert_eq!(ranges(&config), [(on(to, rain), on(to, rain))]);
 		}
 		assert_eq!(config.get_document_position("mill"), on(&german, "Der Fluss fließt"));

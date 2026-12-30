@@ -241,6 +241,24 @@ impl ConfigManagerFfi {
 		self.inner.lock().unwrap().set_document_encoding(&path, encoding);
 	}
 
+	/// Remembers the rendition the reader chose, to open the document in from now on.
+	pub fn choose_rendition(&self, path: String, rendition: String) {
+		self.inner.lock().unwrap().choose_rendition(&path, &rendition);
+	}
+
+	pub fn chosen_rendition(&self, path: String) -> Option<String> {
+		self.inner.lock().unwrap().chosen_rendition(&path)
+	}
+
+	pub fn pass_over_renditions(&self, path: String, renditions: Vec<String>) {
+		self.inner.lock().unwrap().pass_over_renditions(&path, renditions);
+	}
+
+	/// The renditions the reader passes over on the way to the next or previous one.
+	pub fn passed_over_renditions(&self, path: String) -> Vec<String> {
+		self.inner.lock().unwrap().passed_over_renditions(&path).to_vec()
+	}
+
 	pub fn get_math_form(&self) -> MathForm {
 		self.inner.lock().unwrap().get_math_form()
 	}
@@ -597,6 +615,44 @@ mod tests {
 		assert_eq!(places(), (on(&dutch, "De rivier stroomt"), on(&dutch, "De molenaar")));
 		config.set_display_map("b".into(), Arc::clone(&english));
 		assert_eq!(places().1, on(&english, "falls"));
+	}
+
+	/// In the order the phone apps do it.
+	#[test]
+	fn a_position_goes_back_to_its_words_though_the_book_was_read_again_and_closed_meanwhile() {
+		let dir = TempDir::new("ffi-position");
+		let open = |rendition| Arc::new(fixture::open(&dir, &fixture::files(), rendition));
+		let config = config();
+		let go_on = |old: &DocumentSession, session: &Arc<DocumentSession>, position: DocPos| {
+			config.set_document_position("b".into(), position);
+			let position = session.place_from(old, position).unwrap();
+			config.set_display_map("b".into(), Arc::clone(session));
+			config.set_document_position("b".into(), position);
+			position
+		};
+		let (english, dutch, again) = (open(ENGLISH), open(DUTCH), open(DUTCH));
+		let place = on(&english, "falls");
+		config.set_display_map("b".into(), Arc::clone(&english));
+		let there = go_on(&english, &dutch, place);
+		assert_eq!(there, on(&dutch, "De molenaar"));
+		assert_eq!(go_on(&dutch, &again, there), there);
+		assert_eq!(open(ENGLISH).place_from(&again, there), Some(place));
+		config.forget_display_map("b".into());
+		let reopened = open(DUTCH);
+		config.set_display_map("b".into(), Arc::clone(&reopened));
+		assert_eq!(go_on(&reopened, &english, config.get_document_position("b".into())), place);
+	}
+
+	#[test]
+	fn the_rendition_chosen_and_those_passed_over_are_kept_for_a_document() {
+		let config = config();
+		assert_eq!(config.chosen_rendition("b".into()), None);
+		assert_eq!(config.passed_over_renditions("b".into()), Vec::<String>::new());
+		config.choose_rendition("b".into(), DUTCH.into());
+		config.pass_over_renditions("b".into(), vec![ENGLISH.into()]);
+		assert_eq!(config.chosen_rendition("b".into()).as_deref(), Some(DUTCH));
+		assert_eq!(config.passed_over_renditions("b".into()), [ENGLISH]);
+		assert_eq!(config.chosen_rendition("c".into()), None);
 	}
 
 	#[test]
