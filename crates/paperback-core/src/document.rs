@@ -190,7 +190,7 @@ pub struct ParseSettings {
 	pub keep_braille: bool,
 	/// What the reader said this text document is in; `None` detects it.
 	pub encoding: Option<TextEncoding>,
-	/// Which of the document's renditions to read, by [`Rendition::path`]; `None`, or one it doesn't have, has one selected for `rendition_language`.
+	/// Which of the document's renditions to read, by [`Rendition::path`]; `None`, or one it doesn't have or that can't be read, has one selected for `rendition_language`.
 	pub rendition: Option<String>,
 	/// The reader's, as a language tag or locale name.
 	pub rendition_language: Option<String>,

@@ -205,7 +205,8 @@ impl DocumentManager {
 		};
 		let id = self.next_job_id.get();
 		let tab = &mut self.tabs[index];
-		if !request.file && *tab.session.parse_settings() == settings {
+		let has_wanted = tab.wanted_version.as_ref().is_none_or(|wanted| tab.session.is_in_rendition(wanted));
+		if !request.file && has_wanted && *tab.session.parse_settings() == settings {
 			tab.wanted_version = None;
 			if let Tell::Version { from_keyboard } = request.tell {
 				self.announce_version(index, from_keyboard);
@@ -339,6 +340,14 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 		// Closed meanwhile.
 		guard.start_waiting_reads();
 		return;
+	};
+	let is_wanted = |version: &String| guard.tabs[index].wanted_version.as_ref() == Some(version);
+	let wanted = started.settings.rendition.as_ref().filter(|version| is_wanted(version));
+	let parsed = match parsed {
+		Parsed::Ready(Ok(read)) if wanted.is_some_and(|wanted| !read.session.is_in_rendition(wanted)) => {
+			Parsed::Ready(Err("another version was read instead".to_string()))
+		}
+		parsed => parsed,
 	};
 	match parsed {
 		Parsed::Ready(Ok(read)) => guard.finish_parsed(index, started, read.session),

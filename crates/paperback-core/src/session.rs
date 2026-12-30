@@ -562,7 +562,16 @@ impl DocumentSession {
 		self.renditions().iter().find(|rendition| rendition.path == path)?;
 		let settings = ParseSettings { rendition: Some(path.to_string()), ..self.parse_settings.clone() };
 		let session = Self::new(&self.file_path, &self.password, forced_extension, settings);
-		session.inspect_err(|error| tracing::warn!(path, %error, "a rendition could not be read")).ok()
+		session
+			.inspect_err(|error| tracing::warn!(path, %error, "a rendition could not be read"))
+			.ok()
+			.filter(|session| session.is_in_rendition(path))
+	}
+
+	/// Whether this is the rendition at `path`.
+	#[must_use]
+	pub fn is_in_rendition(&self, path: &str) -> bool {
+		self.parsed().rendition().is_some_and(|rendition| rendition.path == path)
 	}
 
 	/// Goes on where the reader was in `old`, this document in another rendition: returns where `caret` is now, and takes Back's history along. A caret still where it was put on coming from yet another rendition goes on from its place there. `None` when `old` isn't another rendition.
