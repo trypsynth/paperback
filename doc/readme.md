@@ -550,4 +550,4 @@ Note: I consider a public GitHub sponsor grounds for automatic inclusion in this
 
 ## Changelog
 
-Everything that's changed in each version is in [Paperback's changelog](https://paperback.dev/changelog.html).
+The [changelog](https://paperback.dev/changelog.html) lists what's new in every version.

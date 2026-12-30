@@ -30,18 +30,22 @@ pub fn translate() -> Result<(), Box<dyn Error>> {
 			fs::write(&pot_path, original)?;
 		}
 	}
-	let project = Project {
+	let project = |readme| Project {
 		root: &root,
 		po_dir: Path::new("po"),
 		pot: Path::new("po/paperback.pot"),
-		readme: Some(Path::new("doc/readme.md")),
+		readme: Some(Path::new(readme)),
 		app: App {
 			name: "Paperback".to_string(),
 			description: "a desktop ebook and document reader used heavily with screen readers".to_string(),
 			proper_nouns: ["EPUB", "PDF", "DAISY", "HTML", "Markdown"].map(str::to_string).to_vec(),
 		},
 	};
-	patois_translate::translate(&project, options)
+	let manual = patois_translate::translate(&project("doc/readme.md"), options);
+	// The strings were done with the manual, so the changelog's run repairs none of them again. It runs even if the manual came back incomplete.
+	let changelog = Options { dry_run: options.dry_run, ..Options::default() };
+	patois_translate::translate(&project("doc/changelog.md"), changelog)?;
+	manual
 }
 
 /// Whether two pots hold the same entries, in any order, with any creation date.

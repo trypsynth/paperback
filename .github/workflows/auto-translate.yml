@@ -15,6 +15,7 @@ on:
       # Taking a language off this list hands it to machine translation, which should start then and not at the next string change.
       - 'po/human-maintained-locales.txt'
       - 'doc/readme.md'
+      - 'doc/changelog.md'
   workflow_dispatch:
     inputs:
       repair_copies:

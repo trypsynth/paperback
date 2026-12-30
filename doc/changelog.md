@@ -1,4 +1,4 @@
-# Paperback changelog
+# Changelog
 
 ## Version 1.3
 
