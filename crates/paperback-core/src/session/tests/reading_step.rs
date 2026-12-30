@@ -9,16 +9,7 @@ fn session_with_toc(buffer: DocumentBuffer, toc_items: Vec<TocItem>, parser_flag
 	let mut doc = Document::new();
 	doc.set_buffer(buffer);
 	doc.toc_items = toc_items;
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	DocumentSession { handle: DocumentHandle::new(doc), parser_flags, ..session_from_buffer(DocumentBuffer::new()) }
 }
 
 fn find(query: &str) -> StepUnitFfi {

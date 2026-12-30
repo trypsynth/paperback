@@ -3,7 +3,7 @@ mod settings;
 mod shortcuts;
 
 pub use manager::{
-	ConfigManager, compute_document_hash, document_missing, document_name, filter_document_list,
+	ConfigManager, PlacesIn, compute_document_hash, document_missing, document_name, filter_document_list,
 	get_sorted_document_list,
 };
 pub use settings::{

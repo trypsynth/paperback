@@ -114,7 +114,7 @@ impl ConfigManager {
 				start: *position,
 				end: *position,
 				note: note.clone(),
-				audio_ms: None,
+				..StoredBookmark::default()
 			});
 		}
 		entry.bookmarks.sort_by_key(|bm| (bm.start, bm.audio_ms));
@@ -360,7 +360,7 @@ mod tests {
 		let kept: Vec<(DocPos, String)> =
 			config.get_bookmarks("book.kes").into_iter().map(|bm| (bm.start, bm.note)).collect();
 		assert_eq!(kept, [(5.into(), "mine\nfirst".to_string()), (30.into(), "second".to_string())]);
-		config.remove_bookmark("book.kes", 30.into(), 30.into());
+		config.remove_bookmark("book.kes", 30.into(), 30.into(), None);
 		config.seed_document_notes("book.kes", &notes);
 		assert_eq!(config.get_bookmarks("book.kes").len(), 1, "a deleted note stays deleted");
 	}

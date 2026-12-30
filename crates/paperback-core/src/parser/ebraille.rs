@@ -58,7 +58,8 @@ impl Parser for EbrailleParser {
 			.or_else(|| renditions.first())
 			.context("eBraille container names no package document")?;
 		let read = |rendition: &Rendition| {
-			parse_epub(&ParserContext { rendition: Some(rendition.path.clone()), ..context.clone() })
+			let context = ParserContext { rendition: Some(rendition.path.clone()), ..context.clone() };
+			Ok::<_, anyhow::Error>(parse_epub(&context)?.with_usual_rendition(Some(&usual.path)))
 		};
 		let print = match chosen {
 			None => print,

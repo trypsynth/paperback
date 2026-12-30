@@ -216,7 +216,7 @@ fn parse_rendition<R: Read + Seek>(
 	document.toc_items = toc_items;
 	if container.renditions.len() > 1 {
 		let all = container.renditions.clone();
-		document.renditions = Some(Renditions { all, current, places });
+		document.renditions = Some(Renditions { all, current, usual: 0, mapping: mapping.id, places });
 	}
 	tracing::debug!(
 		path = %context.file_path,

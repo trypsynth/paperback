@@ -2,7 +2,7 @@ use rstest::{fixture, rstest};
 
 use super::*;
 use crate::{
-	parser::epub::fixture::{self, ENGLISH, GERMAN, files},
+	parser::epub::fixture::{self, DUTCH, ENGLISH, GERMAN, files, on},
 	util::test_support::TempDir,
 };
 
@@ -22,4 +22,37 @@ fn a_session_says_which_renditions_there_are(english: DocumentSession) {
 	assert_eq!(open(GERMAN).parsed().rendition(), english.renditions().last());
 	assert_eq!(open("EPUB/gone.opf").parse_settings().rendition.as_deref(), Some("EPUB/gone.opf"));
 	assert!(DocumentSession::from_text("one").renditions().is_empty());
+}
+
+#[rstest]
+fn a_caret_that_does_not_move_comes_back_where_it_was(english: DocumentSession) {
+	let caret = on(&english, "falls");
+	let mut dutch = open(DUTCH);
+	let there = dutch.follow_rendition(&english, caret).unwrap();
+	assert_eq!(there, on(&dutch, "De molenaar"));
+	let mut german = open(GERMAN);
+	let next = german.follow_rendition(&dutch, there).unwrap();
+	assert_eq!(next, on(&german, "Regen"));
+	assert_eq!(open(ENGLISH).follow_rendition(&german, next), Some(caret));
+}
+
+#[rstest]
+fn a_caret_that_moved_goes_on_from_there(english: DocumentSession) {
+	let mut dutch = open(DUTCH);
+	dutch.follow_rendition(&english, on(&english, "falls")).unwrap();
+	let mut back = open(ENGLISH);
+	assert_eq!(back.follow_rendition(&dutch, on(&dutch, "draait")), Some(on(&english, "The mill turns")));
+}
+
+#[rstest]
+fn the_history_comes_along(mut english: DocumentSession) {
+	english.set_history(&[on(&english, "sings"), on(&english, "runs")], 1);
+	let mut german = open(GERMAN);
+	german.follow_rendition(&english, DocPos::ZERO).unwrap();
+	assert_eq!(german.get_history(), (&[on(&german, "Der Müller"), on(&german, "Der Fluss fließt")][..], 1));
+}
+
+#[rstest]
+fn the_same_rendition_read_again_is_not_followed(english: DocumentSession) {
+	assert_eq!(open(ENGLISH).follow_rendition(&english, on(&english, "falls")), None);
 }

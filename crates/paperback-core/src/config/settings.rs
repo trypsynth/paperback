@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use super::shortcuts::{KeyChord, ShortcutsConfig, default_window_hotkey};
 use crate::{
 	anchor::Anchor,
-	document::{DocLen, DocPos, PageLayout},
+	document::{DocLen, DocPos, PageLayout, RenditionPlace},
 	session::SegmentTypeFfi,
 	speech::SpeechRule,
 };
@@ -19,6 +19,8 @@ pub struct Bookmark {
 	pub end: DocPos,
 	pub note: String,
 	pub audio_ms: Option<u64>,
+	/// Tells it from another at the same place by where it was made, for one made in another rendition.
+	pub origin: Option<u64>,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -79,6 +81,9 @@ pub struct StoredBookmark {
 	/// An audiobook's text is a blank line per chapter, so every bookmark in a chapterless MP3 has the same position and only the playback time tells them apart.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub audio_ms: Option<u64>,
+	/// Where it was made, while the document is read in another rendition.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub origin: Option<RenditionPlace>,
 }
 
 /// The text a document's positions were saved against, and what finds them again in another (#1425).
@@ -300,6 +305,9 @@ pub struct DocumentConfig {
 	/// What the reader said this text document is in, where detecting its encoding got it wrong.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub encoding: Option<String>,
+	/// Which rendition the positions are in, by its package document.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub rendition: Option<String>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	pub text: Option<SavedText>,
 }

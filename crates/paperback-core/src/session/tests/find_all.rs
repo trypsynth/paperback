@@ -6,18 +6,7 @@ fn session_with_marks(content: &str, markers: Vec<Marker>) -> DocumentSession {
 	for marker in markers {
 		buffer.add_marker(marker);
 	}
-	let mut doc = Document::new().with_title("Title".to_string()).with_author("Author".to_string());
-	doc.set_buffer(buffer);
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::empty(),
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	session_from_buffer(buffer)
 }
 
 #[test]

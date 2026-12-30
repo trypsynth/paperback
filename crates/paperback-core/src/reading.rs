@@ -155,13 +155,13 @@ pub struct ReadingLayout {
 	table_spans: Vec<(DocPos, DocPos)>,
 }
 
-fn line_bounds(buf: &DocumentBuffer, line: usize) -> (DocPos, DocPos) {
+pub(crate) fn line_bounds(buf: &DocumentBuffer, line: usize) -> (DocPos, DocPos) {
 	let newlines = buf.newline_positions();
 	let start = if line == 0 { DocPos::ZERO } else { newlines[line - 1] + DocLen::ONE };
 	(start, newlines.get(line).copied().unwrap_or_else(|| buf.end()))
 }
 
-fn line_of(buf: &DocumentBuffer, position: DocPos) -> usize {
+pub(crate) fn line_of(buf: &DocumentBuffer, position: DocPos) -> usize {
 	buf.newline_positions().partition_point(|&newline| newline < position)
 }
 

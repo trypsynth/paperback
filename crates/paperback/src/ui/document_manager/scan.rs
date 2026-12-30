@@ -42,12 +42,11 @@ impl DocumentManager {
 		let tab = &self.tabs[index];
 		let unchanged = session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 		if !unchanged {
-			self.anchor_places(index);
+			self.follow_session(index, &session);
 			install_session(&mut self.tabs[index], session, false, &style);
 			if let Some(reading) = self.tabs[index].reading.as_mut() {
 				reading.outdated = true;
 			}
-			self.follow_text(index);
 		}
 		true
 	}

@@ -16,7 +16,7 @@ use super::{
 	spine::SpineConversionResult,
 };
 use crate::{
-	document::{DocPos, Rendition},
+	document::{DocPos, Rendition, hash},
 	util::zip::read_zip_entry_by_name,
 };
 
@@ -101,6 +101,8 @@ impl Container {
 /// The places the mapping document links in one rendition, before its pages are read.
 #[derive(Default)]
 pub(super) struct Mapping {
+	/// Tells it from the mapping of another file.
+	pub(super) id: String,
 	/// A page, or `page#id`.
 	links: Vec<Option<String>>,
 	/// The pages that got ids for places without one.
@@ -189,7 +191,7 @@ impl Mapping {
 			}
 			pages.insert(page, content);
 		}
-		Self { links, pages }
+		Self { id: hash(&mapping), links, pages }
 	}
 
 	/// Where each place is in the text; the start of its page for one whose id isn't there.

@@ -2,7 +2,7 @@ use std::{fs, path::Path};
 
 use serde::{Deserialize, Serialize};
 
-use super::ConfigManager;
+use super::{ConfigManager, places::has_places};
 use crate::{
 	config::settings::{DocumentSpeech, SavedText, StoredBookmark},
 	document::DocPos,
@@ -22,6 +22,9 @@ pub(super) struct SidecarData {
 	temporary_bookmark_audio_ms: Option<u64>,
 	#[serde(default, skip_serializing_if = "DocumentSpeech::is_empty")]
 	speech: DocumentSpeech,
+	/// Which rendition the places are in, unless that is the default.
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	pub(super) rendition: Option<String>,
 	/// So the places are found in a copy of the document that reads differently, on another device or in another version.
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	text: Option<SavedText>,
@@ -43,22 +46,34 @@ impl ConfigManager {
 		}
 		let Ok(content) = fs::read_to_string(import_path) else { return };
 		let Ok(sidecar) = toml::from_str::<SidecarData>(&content) else { return };
+		if let Some(format) = &sidecar.format {
+			self.set_document_format(doc_path, format);
+		}
+		if !sidecar.speech.is_empty() {
+			self.set_document_speech(doc_path, &sidecar.speech);
+		}
+		if self.doc(doc_path).is_some_and(|doc| has_places(doc) && doc.rendition != sidecar.rendition) {
+			let key = self.get_doc_key(doc_path);
+			self.imported.insert(key, sidecar);
+		} else {
+			self.put_places(doc_path, sidecar);
+		}
+	}
+
+	/// Puts the places of `sidecar` in the place of the document's own, which are in the same rendition.
+	pub(super) fn put_places(&mut self, doc_path: &str, sidecar: SidecarData) {
 		// A sidecar's positions are in the parsed text, as the config keeps them, so they go in as they are rather than through an open document's display map.
 		if let Some(pos) = sidecar.last_position {
 			self.doc_mut(doc_path).last_position = pos;
 			self.dirty = true;
 		}
-		if let Some(format) = sidecar.format {
-			self.set_document_format(doc_path, &format);
-		}
+		self.doc_mut(doc_path).rendition = sidecar.rendition;
+		self.dirty = true;
 		if let Some(position) = sidecar.temporary_bookmark {
 			let doc = self.doc_mut(doc_path);
 			doc.temporary_bookmark = Some(position);
 			doc.temporary_bookmark_audio_ms = sidecar.temporary_bookmark_audio_ms;
 			self.dirty = true;
-		}
-		if !sidecar.speech.is_empty() {
-			self.set_document_speech(doc_path, &sidecar.speech);
 		}
 		if !sidecar.bookmarks.is_empty() {
 			self.doc_mut(doc_path).bookmarks = sidecar.bookmarks;
@@ -83,6 +98,7 @@ impl ConfigManager {
 			temporary_bookmark: doc.and_then(|d| d.temporary_bookmark),
 			temporary_bookmark_audio_ms: doc.and_then(|d| d.temporary_bookmark_audio_ms),
 			speech: doc.map(|d| d.speech.clone()).unwrap_or_default(),
+			rendition: doc.and_then(|d| d.rendition.clone()),
 			text: doc.and_then(|d| d.text.clone()),
 		};
 		if let Ok(s) = toml::to_string_pretty(&sidecar) {
@@ -100,6 +116,22 @@ mod tests {
 		let mut config = ConfigManager::new();
 		config.initialized = true;
 		config
+	}
+
+	#[test]
+	fn the_rendition_the_places_are_in_travels_with_them() {
+		let dir = TempDir::new("sidecar-rendition");
+		let file = dir.join_str("book.paperback");
+		let mut from = config();
+		from.doc_mut("book.epub").rendition = Some("EPUB/nl.opf".to_string());
+		from.export_document_settings("book.epub", &file);
+		let mut to = config();
+		to.import_settings_from_file("book.epub", &file);
+		assert_eq!(to.doc("book.epub").unwrap().rendition.as_deref(), Some("EPUB/nl.opf"));
+		from.doc_mut("book.epub").rendition = None;
+		from.export_document_settings("book.epub", &file);
+		to.import_settings_from_file("book.epub", &file);
+		assert_eq!(to.doc("book.epub").unwrap().rendition, None);
 	}
 
 	#[test]

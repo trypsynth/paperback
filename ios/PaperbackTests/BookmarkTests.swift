@@ -121,11 +121,13 @@ final class BookmarkTests: XCTestCase {
 
 	/// Text mode answers VoiceOver from the snapshot, so it has to find what the core finds.
 	func testTheSnapshotFindsWhatTheCoreFinds() {
-		let bookmark = { (start: Int64) in BookmarkFfi(found: true, start: start, end: start, note: "", audioMs: nil) }
+		let bookmark = { (start: Int64, audioMs: Int64?) in
+			BookmarkFfi(found: true, start: start, end: start, note: "", audioMs: audioMs, origin: nil)
+		}
 		let snapshot = BookmarkSnapshot(
 			path: "p", revision: 0,
 			bookmarks: [
-				bookmark(30), bookmark(13), BookmarkFfi(found: true, start: 20, end: 20, note: "", audioMs: 5000),
+				bookmark(30, nil), bookmark(13, nil), bookmark(20, 5000),
 			])
 		XCTAssertEqual(snapshot.count, 3)
 		XCTAssertEqual(snapshot.bookmark(from: 10, to: 20)?.start, 13)

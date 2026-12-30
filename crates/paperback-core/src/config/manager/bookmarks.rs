@@ -4,7 +4,7 @@ use super::ConfigManager;
 use crate::{
 	config::settings::{Bookmark, StoredBookmark},
 	display::DisplayMap,
-	document::DocPos,
+	document::{DocPos, RenditionPlace},
 };
 
 impl ConfigManager {
@@ -17,20 +17,20 @@ impl ConfigManager {
 		if doc.bookmarks.iter().any(|bm| is_text_bookmark_at(bm, start, end)) {
 			return;
 		}
-		doc.bookmarks.push(StoredBookmark { start, end, note: note.to_string(), audio_ms: None });
+		doc.bookmarks.push(StoredBookmark { start, end, note: note.to_string(), ..StoredBookmark::default() });
 		sort_bookmarks(&mut doc.bookmarks);
 
 		self.dirty = true;
 	}
 
-	/// Matched in the shown text, where `start` and `end` came from, since a bookmark on a hidden picture is shown where the picture was and so can't be found by converting them back.
-	pub fn remove_bookmark(&mut self, path: &str, start: DocPos, end: DocPos) {
+	/// Matched in the shown text, where `start` and `end` came from, since a bookmark on a hidden picture is shown where the picture was and so can't be found by converting them back. `origin` is [`Bookmark::origin`].
+	pub fn remove_bookmark(&mut self, path: &str, start: DocPos, end: DocPos, origin: Option<u64>) {
 		if !self.initialized {
 			return;
 		}
 		let map = self.display_map(path);
 		let doc = self.doc_mut(path);
-		if let Some(idx) = doc.bookmarks.iter().position(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
+		if let Some(idx) = doc.bookmarks.iter().position(|bm| is_shown_bookmark_at(bm, &map, start, end, origin)) {
 			doc.bookmarks.remove(idx);
 		}
 
@@ -41,20 +41,21 @@ impl ConfigManager {
 		// One made inside a formula shown another way is kept at the formula's start, so that is where to look for it.
 		let kept_at = |position| self.to_shown(path, self.to_parsed(path, position));
 		let (start, end) = (kept_at(start), kept_at(end));
-		if self.get_bookmarks(path).iter().any(|bm| bm.audio_ms.is_none() && bm.start == start && bm.end == end) {
-			self.remove_bookmark(path, start, end);
+		let is_here = |bm: &Bookmark| bm.audio_ms.is_none() && bm.start == start && bm.end == end;
+		if let Some(here) = self.get_bookmarks(path).into_iter().find(is_here) {
+			self.remove_bookmark(path, start, end, here.origin);
 		} else {
 			self.add_bookmark(path, start, end, note);
 		}
 	}
 
-	pub fn update_bookmark_note(&mut self, path: &str, start: DocPos, end: DocPos, note: &str) {
+	pub fn update_bookmark_note(&mut self, path: &str, start: DocPos, end: DocPos, origin: Option<u64>, note: &str) {
 		if !self.initialized {
 			return;
 		}
 		let map = self.display_map(path);
 		let doc = self.doc_mut(path);
-		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_shown_bookmark_at(bm, &map, start, end)) {
+		if let Some(bm) = doc.bookmarks.iter_mut().find(|bm| is_shown_bookmark_at(bm, &map, start, end, origin)) {
 			bm.note = note.to_string();
 		}
 
@@ -74,6 +75,7 @@ impl ConfigManager {
 					end: self.to_shown(path, bm.end),
 					note: bm.note.clone(),
 					audio_ms: bm.audio_ms,
+					origin: origin_of(bm),
 				})
 				.collect()
 		})
@@ -94,6 +96,7 @@ impl ConfigManager {
 			end: position,
 			note: note.to_string(),
 			audio_ms: Some(audio_ms),
+			..StoredBookmark::default()
 		});
 		sort_bookmarks(&mut doc.bookmarks);
 
@@ -144,8 +147,21 @@ fn is_text_bookmark_at(bookmark: &StoredBookmark, start: DocPos, end: DocPos) ->
 	bookmark.audio_ms.is_none() && bookmark.start == start && bookmark.end == end
 }
 
-fn is_shown_bookmark_at(bookmark: &StoredBookmark, map: &DisplayMap, start: DocPos, end: DocPos) -> bool {
-	bookmark.audio_ms.is_none() && map.to_shown(bookmark.start) == start && map.to_shown(bookmark.end) == end
+fn is_shown_bookmark_at(
+	bookmark: &StoredBookmark,
+	map: &DisplayMap,
+	start: DocPos,
+	end: DocPos,
+	origin: Option<u64>,
+) -> bool {
+	bookmark.audio_ms.is_none()
+		&& map.to_shown(bookmark.start) == start
+		&& map.to_shown(bookmark.end) == end
+		&& origin_of(bookmark) == origin
+}
+
+fn origin_of(bookmark: &StoredBookmark) -> Option<u64> {
+	bookmark.origin.as_ref().map(RenditionPlace::id)
 }
 
 pub(super) fn sort_bookmarks(bookmarks: &mut [StoredBookmark]) {
@@ -197,7 +213,7 @@ mod tests {
 		config.set_display_map("book", &hidden_picture());
 		let shown = config.get_bookmarks("book")[0].clone();
 		assert_eq!(shown.start, DocPos::from(5));
-		config.remove_bookmark("book", shown.start, shown.end);
+		config.remove_bookmark("book", shown.start, shown.end, None);
 		assert!(config.get_bookmarks("book").is_empty());
 	}
 
@@ -256,7 +272,7 @@ mod tests {
 		let mut config = config();
 		config.add_bookmark("book.mp3", 0.into(), 0.into(), "text");
 		config.add_audio_bookmark("book.mp3", 0.into(), 5000, "audio");
-		config.remove_bookmark("book.mp3", 0.into(), 0.into());
+		config.remove_bookmark("book.mp3", 0.into(), 0.into(), None);
 		let left = config.get_bookmarks("book.mp3");
 		assert_eq!(1, left.len());
 		assert_eq!(Some(5000), left[0].audio_ms);
@@ -286,8 +302,9 @@ mod tests {
 	/// Older builds must read a text bookmark written now, and vice versa.
 	#[test]
 	fn a_text_bookmark_serializes_exactly_as_it_did_before() {
-		let stored = StoredBookmark { start: 3.into(), end: 7.into(), note: String::new(), audio_ms: None };
-		assert!(!toml::to_string(&stored).unwrap().contains("audio_ms"));
+		let stored = StoredBookmark { start: 3.into(), end: 7.into(), ..StoredBookmark::default() };
+		let written = toml::to_string(&stored).unwrap();
+		assert!(!written.contains("audio_ms") && !written.contains("origin"));
 		let read: StoredBookmark = toml::from_str("start = 3\nend = 7\n").unwrap();
 		assert_eq!(None, read.audio_ms);
 	}

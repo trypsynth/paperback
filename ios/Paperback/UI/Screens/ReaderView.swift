@@ -86,7 +86,7 @@ struct ReaderView: View {
 			Button(t("Remove"), role: .destructive) {
 				if let bookmark = viewModel.navigation.bookmarkRemoval {
 					viewModel.reading.deleteBookmark(
-						start: bookmark.start, end: bookmark.end, audioMs: bookmark.audioMs)
+						start: bookmark.start, end: bookmark.end, audioMs: bookmark.audioMs, origin: bookmark.origin)
 				}
 			}
 			Button(t("Cancel"), role: .cancel) {}
