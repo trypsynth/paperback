@@ -163,7 +163,7 @@ impl DocumentManager {
 		};
 		let id = self.next_job_id.get();
 		let tab = &mut self.tabs[index];
-		if !request.file && tab.session.parse_settings() == settings {
+		if !request.file && *tab.session.parse_settings() == settings {
 			return false;
 		}
 		self.next_job_id.set(id.wrapping_add(1));
@@ -176,7 +176,8 @@ impl DocumentManager {
 		tab.reading = Some(Reading { id, file: request.file, outdated: false, recognized: false });
 		tracing::info!(path = %tab.file_path.display(), file = request.file, "reading the document again");
 		let (parse_path, parse_password) = (local_path.clone(), password.clone().unwrap_or(saved_password));
-		let started = Started { id, request, settings, local_path, fingerprint, password, at: Instant::now() };
+		let started =
+			Started { id, request, settings: settings.clone(), local_path, fingerprint, password, at: Instant::now() };
 		parse_off_ui(
 			self.frame,
 			None,

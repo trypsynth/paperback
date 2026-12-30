@@ -1,11 +1,17 @@
-use std::{collections::HashMap, fs, fs::File, io::BufReader, path::Path};
+use std::{
+	collections::HashMap,
+	fs,
+	fs::File,
+	io::{BufReader, Read, Seek},
+	path::Path,
+};
 
 use anyhow::{Context, Result};
 use roxmltree::{Document as XmlDocument, NodeType, ParsingOptions};
 use zip::ZipArchive;
 
 use crate::{
-	document::{Document, Marker, MarkerType, ParserContext},
+	document::{Document, Marker, MarkerType, ParserContext, Renditions},
 	parser::{
 		NotThisFormat, Parser, add_toc_heading_markers, align_toc_to_title_lines, drm_protected,
 		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
@@ -17,16 +23,21 @@ use crate::{
 	},
 };
 
+mod cfi;
 mod drm;
 mod href;
 mod package;
 mod pages;
+mod renditions;
 mod spine;
 mod toc;
 
-pub(crate) use package::rootfiles;
-use package::{ManifestItem, find_container_path, parse_package};
+use package::{ManifestItem, parse_package};
 use pages::build_epub_pages;
+use renditions::Mapping;
+#[cfg(test)]
+pub(crate) use renditions::fixture;
+pub(crate) use renditions::{Container, parse_container, read_container};
 use spine::convert_spine_items;
 use toc::build_epub_toc;
 
@@ -36,7 +47,7 @@ impl Parser for EpubParser {
 	fn parse(&self, context: &ParserContext) -> Result<Document> {
 		let path = Path::new(&context.file_path);
 		if !unpacked::is_package_document(path) {
-			return parse_epub(context, None);
+			return parse_epub(context);
 		}
 		// An unpacked EPUB, opened by its package document, is read from a zip of it; a DAISY or eBraille book's package is left to its own parser.
 		let opf = String::from_utf8_lossy(&fs::read(path)?).into_owned();
@@ -45,7 +56,7 @@ impl Parser for EpubParser {
 		}
 		let copy = unpacked::zip_copy(path, "epub", &unpacked::cache_root())?;
 		let mut document =
-			parse_epub(&ParserContext { file_path: copy.zip.to_string_lossy().into_owned(), ..context.clone() }, None)?;
+			parse_epub(&ParserContext { file_path: copy.zip.to_string_lossy().into_owned(), ..context.clone() })?;
 		unpacked::point_images_at(&mut document, &copy.root);
 		Ok(document)
 	}
@@ -79,8 +90,14 @@ pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
 			(path.clone(), item)
 		})
 		.collect();
-	let conversion =
-		convert_spine_items(&context.file_path, &archive.metadata(), &manifest, &pages, context.render_tables_inline);
+	let conversion = convert_spine_items(
+		&context.file_path,
+		&archive.metadata(),
+		&manifest,
+		&pages,
+		&HashMap::new(),
+		context.render_tables_inline,
+	);
 	if conversion.sections.is_empty() {
 		// TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 		anyhow::bail!(t("No readable content found in the ZIP archive"));
@@ -96,8 +113,8 @@ pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
 	Ok(document)
 }
 
-/// The book whose package document is `rootfile`, or the first `container.xml` names, for a book that holds several renditions, such as eBraille's braille and print.
-pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Result<Document> {
+/// The book in the rendition the context asks for, for one that holds several, such as eBraille's braille and print, or else in the default.
+pub(crate) fn parse_epub(context: &ParserContext) -> Result<Document> {
 	tracing::debug!(path = %context.file_path, "parsing epub");
 	let file =
 		File::open(&context.file_path).with_context(|| format!("Failed to open EPUB file '{}'", context.file_path))?;
@@ -107,11 +124,25 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 		tracing::warn!(path = %context.file_path, "epub is encrypted with DRM");
 		return Err(drm_protected());
 	}
-	let container_path = match rootfile {
-		Some(rootfile) => rootfile.to_owned(),
-		None => find_container_path(&mut archive)?,
-	};
-	let opf_content = read_zip_entry_by_name(&mut archive, &container_path)?;
+	let mut container = read_container(&mut archive)?;
+	if container.renditions.len() > 1 {
+		container.describe(&mut archive);
+	}
+	let current = container
+		.select(context.rendition.as_deref())
+		// TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
+		.ok_or_else(|| anyhow::anyhow!(t("rootfile not found in container.xml")))?;
+	parse_rendition(context, &mut archive, &container, current)
+}
+
+fn parse_rendition<R: Read + Seek>(
+	context: &ParserContext,
+	archive: &mut ZipArchive<R>,
+	container: &Container,
+	current: usize,
+) -> Result<Document> {
+	let container_path = container.renditions[current].path.clone();
+	let opf_content = read_zip_entry_by_name(archive, &container_path)?;
 	let opf_dir = container_path.rfind('/').map_or(String::new(), |i| container_path[..i].to_string());
 	let opf_doc =
 		XmlDocument::parse_with_options(&opf_content, ParsingOptions { allow_dtd: true, ..ParsingOptions::default() })
@@ -122,8 +153,15 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 		// TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 		.ok_or_else(|| anyhow::anyhow!(t("OPF package element missing")))?;
 	let (manifest, spine, nav_path, ncx_path, metadata) = parse_package(package_node, &opf_dir);
-	let mut conversion =
-		convert_spine_items(&context.file_path, &archive.metadata(), &manifest, &spine, context.render_tables_inline);
+	let mapping = Mapping::read(archive, container, &container_path, package_node, &manifest);
+	let mut conversion = convert_spine_items(
+		&context.file_path,
+		&archive.metadata(),
+		&manifest,
+		&spine,
+		&mapping.pages,
+		context.render_tables_inline,
+	);
 	if conversion.sections.is_empty() {
 		let reason = if conversion.conversion_errors.is_empty() {
 			// TRANSLATORS: Reason given when an EPUB has no spine items that could be read
@@ -136,6 +174,7 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 		// TRANSLATORS: Error shown when an EPUB has no readable content; {} is the specific reason (see the two messages above)
 		anyhow::bail!(t("EPUB has no readable content ({})").replace("{}", &reason));
 	}
+	let places = mapping.places(&mut conversion);
 	let title = metadata
 		.title
 		.filter(|t| !t.trim().is_empty())
@@ -146,14 +185,14 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 		});
 	let author = metadata.author.unwrap_or_default();
 	let mut toc_items = build_epub_toc(
-		&mut archive,
+		archive,
 		nav_path.as_deref(),
 		ncx_path.as_deref(),
 		&conversion.sections,
 		&conversion.id_positions,
 	);
 	let page_items = build_epub_pages(
-		&mut archive,
+		archive,
 		nav_path.as_deref(),
 		ncx_path.as_deref(),
 		&conversion.sections,
@@ -175,6 +214,10 @@ pub(crate) fn parse_epub(context: &ParserContext, rootfile: Option<&str>) -> Res
 	document.spine_items = spine;
 	document.manifest_items = manifest_items;
 	document.toc_items = toc_items;
+	if container.renditions.len() > 1 {
+		let all = container.renditions.clone();
+		document.renditions = Some(Renditions { all, current, places });
+	}
 	tracing::debug!(
 		path = %context.file_path,
 		sections = section_count,
