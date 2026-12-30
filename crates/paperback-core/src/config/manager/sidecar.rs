@@ -5,13 +5,15 @@ use serde::{Deserialize, Serialize};
 use super::{ConfigManager, places::has_places};
 use crate::{
 	config::settings::{DocumentSpeech, SavedText, StoredBookmark},
-	document::DocPos,
+	document::{DocPos, RenditionPlace},
 };
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default)]
 pub(super) struct SidecarData {
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	last_position: Option<DocPos>,
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	last_position_origin: Option<RenditionPlace>,
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	format: Option<String>,
 	#[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -68,9 +70,9 @@ impl ConfigManager {
 	/// Puts the places of `sidecar` in the place of the document's own, which are in the same rendition.
 	pub(super) fn put_places(&mut self, doc_path: &str, sidecar: SidecarData) {
 		// A sidecar's positions are in the parsed text, as the config keeps them, so they go in as they are rather than through an open document's display map.
-		if let Some(pos) = sidecar.last_position {
-			self.doc_mut(doc_path).last_position = pos;
-			self.dirty = true;
+		if let Some(position) = sidecar.last_position {
+			let doc = self.doc_mut(doc_path);
+			(doc.last_position, doc.last_position_origin) = (position, sidecar.last_position_origin);
 		}
 		self.doc_mut(doc_path).rendition = sidecar.rendition;
 		self.dirty = true;
@@ -97,7 +99,10 @@ impl ConfigManager {
 		}
 		let doc = self.doc(doc_path);
 		let sidecar = SidecarData {
-			last_position: doc.map(|d| d.last_position).filter(|&p| p > DocPos::ZERO),
+			last_position: doc
+				.filter(|d| d.last_position > DocPos::ZERO || d.last_position_origin.is_some())
+				.map(|d| d.last_position),
+			last_position_origin: doc.and_then(|d| d.last_position_origin.clone()),
 			format: doc.and_then(|d| if d.format.is_empty() { None } else { Some(d.format.clone()) }),
 			bookmarks: doc.map(|d| d.bookmarks.clone()).unwrap_or_default(),
 			temporary_bookmark: doc.and_then(|d| d.temporary_bookmark),

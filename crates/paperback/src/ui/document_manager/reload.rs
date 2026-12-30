@@ -80,6 +80,7 @@ impl DocumentManager {
 		let (Some(tab), Ok(mut cfg)) = (self.tabs.get(index), self.config.try_lock()) else { return };
 		let path = tab.file_path.to_string_lossy();
 		if tab.track {
+			cfg.set_document_position(&path, tab.reading_caret());
 			cfg.follow_session(&path, &tab.session, session);
 		} else {
 			cfg.set_display_map(&path, session.display_map());

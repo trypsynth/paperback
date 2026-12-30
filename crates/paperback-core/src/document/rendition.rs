@@ -87,6 +87,12 @@ pub struct Stretch {
 	pub origin: Option<RenditionPlace>,
 }
 
+impl Stretch {
+	pub(crate) const fn at(position: DocPos, origin: Option<RenditionPlace>) -> Self {
+		Self { start: position, end: position, origin }
+	}
+}
+
 impl Document {
 	/// The rendition this is; `None` for a document that has no others.
 	#[must_use]

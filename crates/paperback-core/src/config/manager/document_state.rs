@@ -32,10 +32,13 @@ impl ConfigManager {
 	}
 
 	pub fn set_document_position(&mut self, path: &str, position: DocPos) {
-		if !self.initialized {
+		if !self.initialized || position == self.get_document_position(path) {
 			return;
 		}
-		self.doc_mut(path).last_position = self.to_parsed(path, position);
+		let position = self.to_parsed(path, position);
+		let doc = self.doc_mut(path);
+		doc.last_position = position;
+		doc.last_position_origin = None;
 
 		self.dirty = true;
 	}
@@ -82,6 +85,7 @@ impl ConfigManager {
 		entry.start_position_used = true;
 		if entry.last_position == DocPos::ZERO {
 			entry.last_position = position;
+			entry.last_position_origin = None;
 		}
 
 		self.dirty = true;

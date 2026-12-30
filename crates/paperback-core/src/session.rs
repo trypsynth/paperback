@@ -6,7 +6,7 @@ use crate::{
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
 		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
-		Rendition, ReplaceOutcome, Stretch,
+		Rendition, RenditionPlace, ReplaceOutcome, Stretch,
 	},
 	parser,
 	reader_core::record_history_position,
@@ -581,6 +581,11 @@ impl DocumentSession {
 		Some(caret)
 	}
 
+	/// Has a caret at `position` in the parsed text go back to `origin`.
+	pub(crate) fn set_origin(&self, position: DocPos, origin: &RenditionPlace) {
+		*self.followed.lock().unwrap() = Some(Stretch::at(position, Some(origin.clone())));
+	}
+
 	/// Where the history of `old` and `caret` in it are in this other rendition of it, keeping where the caret came from.
 	fn place_in_rendition(&self, old: &Self, caret: DocPos) -> Option<(Vec<DocPos>, DocPos)> {
 		let (now, was) = (self.parsed(), old.parsed());
@@ -590,13 +595,9 @@ impl DocumentSession {
 		let caret = old.to_parsed(caret);
 		let still_there = |stretch: &Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
 		let origin = old.followed.lock().unwrap().clone().filter(still_there).and_then(|stretch| stretch.origin);
-		let mut stretches: Vec<Stretch> = old
-			.history
-			.iter()
-			.map(|position| old.to_parsed(*position))
-			.map(|position| Stretch { start: position, end: position, origin: None })
-			.collect();
-		stretches.push(Stretch { start: caret, end: caret, origin });
+		let mut stretches: Vec<Stretch> =
+			old.history.iter().map(|position| Stretch::at(old.to_parsed(*position), None)).collect();
+		stretches.push(Stretch::at(caret, origin));
 		let mut moved = now.from_rendition(was, stretches);
 		let followed = moved.pop()?;
 		let history = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();

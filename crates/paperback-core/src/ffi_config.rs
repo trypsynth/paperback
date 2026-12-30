@@ -124,7 +124,7 @@ impl ConfigManagerFfi {
 		self.inner.lock().unwrap().associate_uri_with_local_file(&uri, &local_path);
 	}
 
-	/// Before any position of the document's is read or saved, and again whenever a new session replaces its old one, since the config keeps positions in the parsed text, and moves them to where their words are now if that text has changed.
+	/// Before any position of the document's is read or saved, and again whenever a new session replaces its old one and the position in that one is saved, since the config keeps positions in the parsed text, and moves them to where their words are now if that text has changed.
 	pub fn set_display_map(&self, path: String, session: Arc<DocumentSession>) {
 		let mut inner = self.inner.lock().unwrap();
 		let mut sessions = self.sessions.lock().unwrap();
