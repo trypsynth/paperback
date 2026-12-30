@@ -16,12 +16,7 @@ fn session_with_audio(timeline: AudioTimeline) -> DocumentSession {
 	DocumentSession {
 		handle: DocumentHandle::new(doc),
 		file_path: "book.zip".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::empty(),
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
+		..session_from_buffer(DocumentBuffer::new())
 	}
 }
 

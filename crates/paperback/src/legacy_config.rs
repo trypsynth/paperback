@@ -178,12 +178,12 @@ fn read_ini(ini_path: &Path) -> ConfigData {
 							start: saved_position(start),
 							end: saved_position(end),
 							note: decode_note(note_str),
-							audio_ms: None,
+							..StoredBookmark::default()
 						});
 					}
 				} else if let Ok(pos) = trimmed.parse::<i64>() {
 					let pos = saved_position(pos);
-					doc.bookmarks.push(StoredBookmark { start: pos, end: pos, note: String::new(), audio_ms: None });
+					doc.bookmarks.push(StoredBookmark { start: pos, end: pos, ..StoredBookmark::default() });
 				}
 			}
 			doc.bookmarks.sort_by_key(|a| a.start);

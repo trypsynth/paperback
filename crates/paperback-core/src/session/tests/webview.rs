@@ -16,16 +16,7 @@ use crate::{
 
 #[test]
 fn webview_target_path_returns_none_for_missing_markdown_file() {
-	let session = DocumentSession {
-		handle: sample_session(ParserFlags::NONE).handle,
-		file_path: "C:\\docs\\chapter.md".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_with_path("C:\\docs\\chapter.md");
 	assert!(session.webview_target_path(0.into(), "C:\\temp").is_none());
 }
 
@@ -106,30 +97,12 @@ fn webview_target_path_renders_a_short_document_whole() {
 
 #[test]
 fn extract_resource_returns_false_for_non_epub_files() {
-	let session = DocumentSession {
-		handle: sample_session(ParserFlags::NONE).handle,
-		file_path: "C:\\docs\\chapter.txt".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_with_path("C:\\docs\\chapter.txt");
 	assert_eq!(session.extract_resource("anything", "out.file").ok(), Some(false));
 }
 
 fn session_with_path(file_path: &str) -> DocumentSession {
-	DocumentSession {
-		handle: sample_session(ParserFlags::NONE).handle,
-		file_path: file_path.to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	DocumentSession { file_path: file_path.to_string(), ..sample_session(ParserFlags::NONE) }
 }
 
 #[test]
@@ -226,16 +199,7 @@ fn a_zip_of_pages_takes_no_encoding() {
 
 #[test]
 fn extract_resource_for_missing_epub_returns_error() {
-	let session = DocumentSession {
-		handle: sample_session(ParserFlags::NONE).handle,
-		file_path: "C:\\path\\does\\not\\exist.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_with_path("C:\\path\\does\\not\\exist.epub");
 	assert!(session.extract_resource("x", "y").is_err());
 }
 

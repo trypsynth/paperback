@@ -113,7 +113,7 @@ class Bookmarks(
 
 	private fun toggle(tab: DocumentTabState, position: Long, existing: BookmarkFfi?, audioMs: Long?): Boolean {
 		if (existing != null) {
-			config.removeBookmark(tab.documentUri, existing.start, existing.end, existing.audioMs)
+			config.removeBookmark(tab.documentUri, existing.start, existing.end, existing.audioMs, existing.origin)
 		} else {
 			config.addBookmark(tab.documentUri, position, audioMs, "")
 		}
@@ -143,7 +143,7 @@ class Bookmarks(
 	}
 
 	fun openNoteFor(row: BookmarkRowFfi) {
-		val existing = BookmarkFfi(true, row.start, row.end, row.note, row.audioMs)
+		val existing = BookmarkFfi(true, row.start, row.end, row.note, row.audioMs, row.origin)
 		val passage = row.audioMs?.let { formatDuration(it) } ?: row.snippet
 		_noteTarget.value = BookmarkNoteTarget(existing, row.start, row.audioMs, passage, resumeAfter = false)
 	}
@@ -154,7 +154,14 @@ class Bookmarks(
 		val note = text.trim()
 		val existing = target.existing
 		if (existing != null) {
-			config.setBookmarkNote(tab.documentUri, existing.start, existing.end, existing.audioMs, note)
+			config.setBookmarkNote(
+				tab.documentUri,
+				existing.start,
+				existing.end,
+				existing.audioMs,
+				existing.origin,
+				note
+			)
 		} else {
 			config.addBookmark(tab.documentUri, target.position, target.audioMs, note)
 		}
@@ -178,7 +185,7 @@ class Bookmarks(
 
 	fun delete(row: BookmarkRowFfi) {
 		val tab = activeTab() ?: return
-		config.removeBookmark(tab.documentUri, row.start, row.end, row.audioMs)
+		config.removeBookmark(tab.documentUri, row.start, row.end, row.audioMs, row.origin)
 		changed()
 		// TRANSLATORS: Announced after toggling a bookmark at the current selection off/on
 		announcer(t("Bookmark removed."))

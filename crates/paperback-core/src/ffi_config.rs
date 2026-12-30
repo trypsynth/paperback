@@ -35,6 +35,16 @@ impl ConfigManagerFfi {
 		Self { inner: Mutex::new(ConfigManager::in_memory()), sessions: Mutex::default() }
 	}
 
+	/// Moves what was imported for the document at `path` to where it is in that as it is open now, which can be under another path.
+	fn follow_import(&self, inner: &mut ConfigManager, path: &str) {
+		let key = inner.get_doc_key(path);
+		for (open, session) in self.sessions.lock().unwrap().iter() {
+			if inner.get_doc_key(open) == key {
+				inner.follow_text(open, session);
+			}
+		}
+	}
+
 	pub(crate) fn with<R>(&self, f: impl FnOnce(&ConfigManager) -> R) -> R {
 		f(&self.inner.lock().unwrap())
 	}
@@ -61,6 +71,7 @@ fn bookmark_ffi(bookmark: Option<Bookmark>) -> BookmarkFfi {
 		end: bm.end,
 		note: bm.note,
 		audio_ms: ffi_time(bm.audio_ms),
+		origin: bm.origin,
 	})
 }
 
@@ -118,9 +129,16 @@ impl ConfigManagerFfi {
 		let mut inner = self.inner.lock().unwrap();
 		let mut sessions = self.sessions.lock().unwrap();
 		if let Some(old) = sessions.get(&path) {
-			inner.anchor_places(&path, old);
+			inner.follow_session(&path, old, &session);
+		} else {
+			let places_in = inner.places_in(&path);
+			// Unlocked, as reading a book takes a while.
+			drop((sessions, inner));
+			let others = places_in.read(&session);
+			inner = self.inner.lock().unwrap();
+			sessions = self.sessions.lock().unwrap();
+			inner.follow_text_with(&path, &session, &others);
 		}
-		inner.follow_text(&path, &session);
 		sessions.insert(path, session);
 	}
 
@@ -325,15 +343,15 @@ impl ConfigManagerFfi {
 	}
 
 	pub fn import_document_settings(&self, path: String) {
-		self.inner.lock().unwrap().import_document_settings(&path);
+		let mut inner = self.inner.lock().unwrap();
+		inner.import_document_settings(&path);
+		self.follow_import(&mut inner, &path);
 	}
 
 	pub fn import_settings_from_file(&self, doc_path: String, import_path: String) {
 		let mut inner = self.inner.lock().unwrap();
 		inner.import_settings_from_file(&doc_path, &import_path);
-		if let Some(session) = self.sessions.lock().unwrap().get(&doc_path) {
-			inner.follow_text(&doc_path, session);
-		}
+		self.follow_import(&mut inner, &doc_path);
 	}
 
 	pub fn export_document_settings(&self, doc_path: String, export_path: String) {
@@ -372,20 +390,35 @@ impl ConfigManagerFfi {
 	}
 
 	/// Takes the bookmark as [`Self::bookmark_at`] or a row gave it, so a range bookmark made on desktop is removed whole.
-	pub fn remove_bookmark(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>) {
+	pub fn remove_bookmark(
+		&self,
+		path: String,
+		start: DocPos,
+		end: DocPos,
+		audio_ms: Option<i64>,
+		origin: Option<u64>,
+	) {
 		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.remove_audio_bookmark(&path, ms),
-			None => inner.remove_bookmark(&path, start, end),
+			None => inner.remove_bookmark(&path, start, end, origin),
 		}
 		inner.flush();
 	}
 
-	pub fn set_bookmark_note(&self, path: String, start: DocPos, end: DocPos, audio_ms: Option<i64>, note: String) {
+	pub fn set_bookmark_note(
+		&self,
+		path: String,
+		start: DocPos,
+		end: DocPos,
+		audio_ms: Option<i64>,
+		origin: Option<u64>,
+		note: String,
+	) {
 		let mut inner = self.inner.lock().unwrap();
 		match audio_time(audio_ms) {
 			Some(ms) => inner.update_audio_bookmark_note(&path, ms, &note),
-			None => inner.update_bookmark_note(&path, start, end, &note),
+			None => inner.update_bookmark_note(&path, start, end, origin, &note),
 		}
 		inner.flush();
 	}
@@ -453,7 +486,10 @@ impl Default for ConfigManagerFfi {
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::util::test_support::TempDir;
+	use crate::{
+		parser::epub::fixture::{self, DUTCH, ENGLISH, on},
+		util::test_support::TempDir,
+	};
 
 	fn config() -> ConfigManagerFfi {
 		ConfigManagerFfi::in_memory()
@@ -493,9 +529,9 @@ mod tests {
 		config.add_bookmark("b.epub".into(), 12.into(), None, String::new());
 		let here = config.bookmark_at("b.epub".into(), 10.into(), 20.into(), None);
 		assert!(here.found);
-		config.set_bookmark_note("b.epub".into(), here.start, here.end, None, "n".into());
+		config.set_bookmark_note("b.epub".into(), here.start, here.end, None, None, "n".into());
 		assert_eq!("n", config.bookmark_at("b.epub".into(), 10.into(), 20.into(), None).note);
-		config.remove_bookmark("b.epub".into(), here.start, here.end, None);
+		config.remove_bookmark("b.epub".into(), here.start, here.end, None, None);
 		assert!(!config.has_bookmarks("b.epub".into()));
 	}
 
@@ -544,6 +580,23 @@ mod tests {
 		config.set_display_map("b".into(), Arc::new(DocumentSession::from_text(&new)));
 		assert_eq!(config.get_document_position("b".into()), at(&new, "striking"));
 		assert_eq!(config.with(|config| config.get_bookmarks("b"))[0].start, at(&new, "Winston"));
+	}
+
+	#[test]
+	fn an_open_book_read_in_another_rendition_takes_its_places_along() {
+		let dir = TempDir::new("ffi-renditions");
+		let open = |rendition| Arc::new(fixture::open(&dir, &fixture::files(), rendition));
+		let (english, dutch) = (open(ENGLISH), open(DUTCH));
+		let config = config();
+		config.set_display_map("b".into(), Arc::clone(&english));
+		config.set_document_position("b".into(), on(&english, "runs"));
+		config.add_bookmark("b".into(), on(&english, "falls"), None, String::new());
+		let places =
+			|| (config.get_document_position("b".into()), config.with(|config| config.get_bookmarks("b"))[0].start);
+		config.set_display_map("b".into(), Arc::clone(&dutch));
+		assert_eq!(places(), (on(&dutch, "De rivier stroomt"), on(&dutch, "De molenaar")));
+		config.set_display_map("b".into(), Arc::clone(&english));
+		assert_eq!(places().1, on(&english, "falls"));
 	}
 
 	#[test]

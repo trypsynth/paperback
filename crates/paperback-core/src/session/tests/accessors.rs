@@ -99,18 +99,7 @@ fn get_formatting_markers_returns_only_bold_italic_underline_markers() {
 	buffer.add_marker(Marker::new(MarkerType::Bold, 0.into()).with_length(5.into()));
 	buffer.add_marker(Marker::new(MarkerType::Italic, 6.into()).with_length(5.into()));
 	buffer.add_marker(Marker::new(MarkerType::Underline, 12.into()).with_length(5.into()));
-	let mut doc = Document::new().with_title("Title".to_string()).with_author("Author".to_string());
-	doc.set_buffer(buffer);
-	let session = DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_from_buffer(buffer);
 	let markers = session.get_formatting_markers();
 	assert_eq!(markers.len(), 3);
 	assert_eq!(markers[0].mtype, MarkerType::Bold);
@@ -147,18 +136,7 @@ fn heading_tree_builds_parent_links_and_closest_index() {
 	buffer.add_marker(Marker::new(MarkerType::Heading1, 0.into()).with_level(1).with_text("H1".to_string()));
 	buffer.add_marker(Marker::new(MarkerType::Heading2, 2.into()).with_level(2).with_text("H2".to_string()));
 	buffer.add_marker(Marker::new(MarkerType::Heading1, 4.into()).with_level(1).with_text("H1b".to_string()));
-	let mut doc = Document::new();
-	doc.set_buffer(buffer);
-	let session = DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_from_buffer(buffer);
 	let tree = session.heading_tree(3.into());
 	assert_eq!(tree.items.len(), 3);
 	assert_eq!(tree.items[0].parent_index, -1);
@@ -171,18 +149,7 @@ fn heading_tree_builds_parent_links_and_closest_index() {
 fn get_current_section_path_returns_none_when_reference_empty() {
 	let mut buffer = DocumentBuffer::with_content("line".to_string());
 	buffer.add_marker(Marker::new(MarkerType::SectionBreak, 0.into()));
-	let mut doc = Document::new();
-	doc.set_buffer(buffer);
-	let session = DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_from_buffer(buffer);
 	assert!(session.get_current_section_path(0.into()).is_none());
 }
 
@@ -195,18 +162,7 @@ fn table_session() -> DocumentSession {
 			.with_text("tbl".to_string())
 			.with_reference(html.to_string()),
 	);
-	let mut doc = Document::new();
-	doc.set_buffer(buffer);
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	session_from_buffer(buffer)
 }
 
 #[test]
@@ -234,18 +190,7 @@ fn get_table_at_position_handles_multibyte_extent() {
 			.with_text("x".to_string())
 			.with_reference("<table/>".to_string()),
 	);
-	let mut doc = Document::new();
-	doc.set_buffer(buffer);
-	let session = DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_from_buffer(buffer);
 	assert_eq!(session.get_table_at_position(2.into()).as_deref(), Some("<table/>"));
 	assert!(session.get_table_at_position(3.into()).is_none());
 }

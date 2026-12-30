@@ -1,8 +1,14 @@
-use std::{env, error::Error, fmt::Write as _, fs, path::Path};
+use std::{
+	env,
+	error::Error,
+	fmt::Write as _,
+	fs,
+	path::{Path, PathBuf},
+};
 
 use patois::language_name;
 use patois_build::po::PoDocument;
-use shipfitter::docs::{Page, Readme, bcp47, convert, markdown_to_html, readmes};
+use shipfitter::docs::{Page, bcp47, convert, markdown_to_html, readmes};
 
 use crate::workspace::{crate_version, project_root};
 
@@ -60,35 +66,54 @@ fn format_items(readme: &str) -> Vec<String> {
 pub fn site_docs() -> Result<(), Box<dyn Error>> {
 	let out_dir = env::args().nth(2).map_or_else(|| project_root().join("web/_site"), Into::into);
 	fs::create_dir_all(&out_dir)?;
-	let readmes = readmes(&project_root().join("doc"))?;
 	let released =
 		version_parts(&crate_version(&project_root(), "paperback")?).ok_or("the workspace version isn't a version")?;
-	let head = site_head(&readmes);
-	for readme in &readmes {
-		let lang = bcp47(&readme.code);
-		let before_body = "<p><a href=\"/\">&larr; paperback.dev</a></p>\n";
-		let page = Page { lang: &lang, title: TITLE, head: &head, before_body, ..Page::default() };
-		let markdown = without_unreleased(&fs::read_to_string(&readme.path)?, &released);
-		let html = markdown_to_html(&markdown, &page);
-		// The page template has no place after the document, so the picker goes in before the body closes.
-		let end = html.rfind("</body>").ok_or("the guide page has no </body>")?;
-		let html = format!("{}{}{}", &html[..end], language_picker(&readmes, &readme.code), &html[end..]);
-		fs::write(out_dir.join(readme.html_name()), html)?;
-		println!("built {} from {}", readme.html_name(), readme.path.file_name().unwrap_or_default().to_string_lossy());
+	for (stem, title, toc_depth) in [("readme", TITLE, 3), ("changelog", "Paperback Changelog", 2)] {
+		let codes = doc_languages(stem)?;
+		let head = site_head(stem, &codes);
+		for code in &codes {
+			let lang = bcp47(code);
+			let before_body = "<p><a href=\"/\">&larr; paperback.dev</a></p>\n";
+			let page = Page { lang: &lang, title, toc_depth, head: &head, before_body, ..Page::default() };
+			let markdown = without_unreleased(&fs::read_to_string(doc_path(stem, code))?, &released);
+			let html = markdown_to_html(&markdown, &page);
+			// The page template has no place after the document, so the picker goes in before the body closes.
+			let end = html.rfind("</body>").ok_or("the guide page has no </body>")?;
+			let html = format!("{}{}{}", &html[..end], language_picker(stem, &codes, code), &html[end..]);
+			let name = page_name(stem, code, "html");
+			fs::write(out_dir.join(&name), html)?;
+			println!("built {name}");
+		}
 	}
 	Ok(())
+}
+
+/// The languages `doc` has the manual in that also have a `stem` document, English first.
+fn doc_languages(stem: &str) -> Result<Vec<String>, Box<dyn Error>> {
+	let readmes = readmes(&project_root().join("doc"))?;
+	Ok(readmes.into_iter().map(|readme| readme.code).filter(|code| doc_path(stem, code).exists()).collect())
+}
+
+fn doc_path(stem: &str, code: &str) -> PathBuf {
+	project_root().join("doc").join(page_name(stem, code, "md"))
+}
+
+fn page_name(stem: &str, code: &str, extension: &str) -> String {
+	if code == "en" { format!("{stem}.{extension}") } else { format!("{stem}-{code}.{extension}") }
 }
 
 /// Leaves out the changelog of any version newer than the workspace's, so master's draft stays off the site until the release bumps the version.
 fn without_unreleased(markdown: &str, released: &[u32]) -> String {
 	let mut kept = String::with_capacity(markdown.len());
-	let mut skipping = false;
+	let mut skipped_level = None;
 	for line in markdown.split_inclusive('\n') {
 		let level = line.bytes().take_while(|&byte| byte == b'#').count();
-		if (1..=3).contains(&level) && line.as_bytes().get(level) == Some(&b' ') {
-			skipping = level == 3 && heading_version(line).is_some_and(|version| version.as_slice() > released);
+		let is_heading = level > 0 && line.as_bytes().get(level) == Some(&b' ');
+		if is_heading && skipped_level.is_none_or(|skipped| level <= skipped) {
+			let is_unreleased = level > 1 && heading_version(line).is_some_and(|version| version.as_slice() > released);
+			skipped_level = is_unreleased.then_some(level);
 		}
-		if !skipping {
+		if skipped_level.is_none() {
 			kept.push_str(line);
 		}
 	}
@@ -106,37 +131,37 @@ fn version_parts(text: &str) -> Option<Vec<u32>> {
 }
 
 /// `x-default` is English, which is also where a language with no manual should land.
-fn site_head(readmes: &[Readme]) -> String {
+fn site_head(stem: &str, codes: &[String]) -> String {
 	let mut head = String::new();
-	for readme in readmes {
+	for code in codes {
 		let _ = writeln!(
 			head,
 			"<link rel=\"alternate\" hreflang=\"{}\" href=\"{SITE}/{}\">",
-			bcp47(&readme.code),
-			readme.html_name()
+			bcp47(code),
+			page_name(stem, code, "html")
 		);
 	}
-	let _ = writeln!(head, "<link rel=\"alternate\" hreflang=\"x-default\" href=\"{SITE}/readme.html\">");
+	let _ = writeln!(head, "<link rel=\"alternate\" hreflang=\"x-default\" href=\"{SITE}/{stem}.html\">");
 	head.push_str("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<meta name=\"color-scheme\" content=\"light dark\">\n<link rel=\"stylesheet\" href=\"/css/site.css\">\n");
 	head
 }
 
 /// Closed at the foot of the page, as scribeit.io has it, so the list doesn't stand between the reader and the guide. Each name carries its own `lang` so a screen reader says "日本語" in a Japanese voice rather than spelling it out in the page's.
-fn language_picker(readmes: &[Readme], current: &str) -> String {
+fn language_picker(stem: &str, codes: &[String], current: &str) -> String {
 	let label = word_for_language(current);
 	let mut bar = format!(
 		"<footer class=\"language-picker\">\n<details>\n<summary>{label}</summary>\n<nav aria-label=\"{label}\">\n<ul>\n"
 	);
-	for readme in readmes {
-		let tag = bcp47(&readme.code);
-		let name = language_name(&readme.code);
-		if readme.code == current {
+	for code in codes {
+		let tag = bcp47(code);
+		let name = language_name(code);
+		if code == current {
 			let _ = writeln!(bar, "<li><span lang=\"{tag}\" aria-current=\"true\">{name}</span></li>");
 		} else {
 			let _ = writeln!(
 				bar,
 				"<li><a href=\"/{}\" lang=\"{tag}\" hreflang=\"{tag}\">{name}</a></li>",
-				readme.html_name()
+				page_name(stem, code, "html")
 			);
 		}
 	}
@@ -172,6 +197,15 @@ mod tests {
 		assert_eq!(
 			without_unreleased(README, &[1, 1, 0]),
 			"# Paperback\n\n## Changelog\n\n### Version 1.1\n\n* OCR on Linux.\n"
+		);
+	}
+
+	#[test]
+	fn an_unreleased_version_in_the_changelogs_own_file_goes_with_its_headings() {
+		let changelog = "# Paperback changelog\n\n## Version 1.2\n\n### Added\n* Read aloud.\n\n## Version 1.1\n\n### Added\n* OCR.\n";
+		assert_eq!(
+			without_unreleased(changelog, &[1, 1, 0]),
+			"# Paperback changelog\n\n## Version 1.1\n\n### Added\n* OCR.\n"
 		);
 	}
 

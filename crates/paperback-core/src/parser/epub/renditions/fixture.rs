@@ -2,7 +2,11 @@ use std::{fs::File, io::Write};
 
 use zip::{ZipWriter, write::SimpleFileOptions};
 
-use crate::{document::ParseSettings, session::DocumentSession, util::test_support::TempDir};
+use crate::{
+	document::{DocPos, ParseSettings},
+	session::DocumentSession,
+	util::test_support::TempDir,
+};
 
 pub(crate) const ENGLISH: &str = "EPUB/en.opf";
 pub(crate) const DUTCH: &str = "EPUB/nl.opf";
@@ -75,4 +79,10 @@ pub(crate) fn write(dir: &TempDir, files: &[(&str, String)]) -> String {
 pub(crate) fn open(dir: &TempDir, files: &[(&str, String)], rendition: &str) -> DocumentSession {
 	let settings = ParseSettings { rendition: Some(rendition.to_string()), ..ParseSettings::default() };
 	DocumentSession::new(&write(dir, files), "", "", settings).expect("open the book")
+}
+
+/// Where `words` start.
+pub(crate) fn on(session: &DocumentSession, words: &str) -> DocPos {
+	let content = session.content();
+	DocPos::from_raw(content[..content.find(words).expect("the words")].chars().count())
 }

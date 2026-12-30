@@ -29,6 +29,8 @@ mod speech;
 pub use document_list::{
 	compute_document_hash, document_missing, document_name, filter_document_list, get_sorted_document_list,
 };
+pub use places::PlacesIn;
+use sidecar::SidecarData;
 
 pub struct ConfigManager {
 	data: ConfigData,
@@ -39,6 +41,8 @@ pub struct ConfigManager {
 	shortcut_chords: Vec<(ActionId, KeyChord)>,
 	/// Positions are kept in a document's parsed text, so a display setting such as hiding images never moves them; an open document shown differently converts through its map here, and nowhere else (#1425).
 	display_maps: HashMap<String, DisplayMap>,
+	/// Places imported in another rendition than the document's own are in, by its key, until it is read.
+	imported: HashMap<String, SidecarData>,
 }
 
 impl Default for ConfigManager {
@@ -57,6 +61,7 @@ impl ConfigManager {
 			initialized: false,
 			shortcut_chords: super::ShortcutsConfig::default().chords(),
 			display_maps: HashMap::new(),
+			imported: HashMap::new(),
 		}
 	}
 

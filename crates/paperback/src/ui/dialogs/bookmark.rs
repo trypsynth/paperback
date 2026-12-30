@@ -53,9 +53,7 @@ pub fn show_bookmark_dialog(
 		file_path: file_path.clone(),
 		snippets: Rc::clone(&snippets),
 		entries: Rc::clone(&state.entries),
-		selected_start: Rc::clone(&state.selected_start),
-		selected_end: Rc::clone(&state.selected_end),
-		selected_audio: Rc::clone(&state.selected_audio),
+		selected: Rc::clone(&state.selected),
 		filter_choice,
 		set_buttons_enabled: Rc::clone(&state.set_buttons_enabled),
 	});
@@ -63,12 +61,10 @@ pub fn show_bookmark_dialog(
 	bind_bookmark_selection(BookmarkSelectionParams {
 		list: bookmark_list,
 		entries: Rc::clone(&state.entries),
-		selected_start: Rc::clone(&state.selected_start),
-		selected_end: Rc::clone(&state.selected_end),
-		selected_audio: Rc::clone(&state.selected_audio),
+		selected: Rc::clone(&state.selected),
 		set_buttons_enabled: Rc::clone(&state.set_buttons_enabled),
 	});
-	bind_bookmark_jump(dialog, jump_button, &state.selected_start);
+	bind_bookmark_jump(dialog, jump_button, Rc::clone(&state.selected));
 	bind_bookmark_actions(BookmarkDialogActions {
 		dialog,
 		filter_choice,
@@ -77,9 +73,7 @@ pub fn show_bookmark_dialog(
 		delete_button,
 		cancel_button,
 		repopulate: Rc::clone(&repopulate),
-		selected_start: Rc::clone(&state.selected_start),
-		selected_end: Rc::clone(&state.selected_end),
-		selected_audio: Rc::clone(&state.selected_audio),
+		selected: Rc::clone(&state.selected),
 		config: Rc::clone(config),
 		file_path,
 		current_pos,
@@ -96,8 +90,10 @@ pub fn show_bookmark_dialog(
 	if dialog.show_modal() != ID_OK {
 		return None;
 	}
-	state.selected_start.get().map(|start| BookmarkDialogResult { start, audio_ms: state.selected_audio.get() })
+	state.selected.get().map(|entry| BookmarkDialogResult { start: entry.start, audio_ms: entry.audio_ms })
 }
+
+type Selected = Rc<Cell<Option<BookmarkDisplayEntry>>>;
 
 struct BookmarkDialogUi {
 	filter_choice: Choice,
@@ -111,9 +107,7 @@ struct BookmarkDialogUi {
 
 struct BookmarkDialogState {
 	entries: Rc<RefCell<Vec<BookmarkDisplayEntry>>>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	set_buttons_enabled: Rc<dyn Fn(bool)>,
 }
 
@@ -123,9 +117,7 @@ struct BookmarkRepopulateParams {
 	file_path: String,
 	snippets: Rc<HashMap<(DocPos, DocPos), String>>,
 	entries: Rc<RefCell<Vec<BookmarkDisplayEntry>>>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	filter_choice: Choice,
 	set_buttons_enabled: Rc<dyn Fn(bool)>,
 }
@@ -133,9 +125,7 @@ struct BookmarkRepopulateParams {
 struct BookmarkSelectionParams {
 	list: ListBox,
 	entries: Rc<RefCell<Vec<BookmarkDisplayEntry>>>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	set_buttons_enabled: Rc<dyn Fn(bool)>,
 }
 
@@ -147,9 +137,7 @@ struct BookmarkDialogActions {
 	delete_button: Button,
 	cancel_button: Button,
 	repopulate: Rc<dyn Fn(DocPos)>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	config: Rc<Mutex<ConfigManager>>,
 	file_path: String,
 	current_pos: DocPos,
@@ -221,9 +209,7 @@ pub fn text_snippets(session: &DocumentSession, bookmarks: &[Bookmark]) -> Bookm
 
 fn build_bookmark_dialog_state(jump_button: Button, delete_button: Button, edit_button: Button) -> BookmarkDialogState {
 	let entries: Rc<RefCell<Vec<BookmarkDisplayEntry>>> = Rc::new(RefCell::new(Vec::new()));
-	let selected_start = Rc::new(Cell::new(None));
-	let selected_end = Rc::new(Cell::new(None));
-	let selected_audio = Rc::new(Cell::new(None));
+	let selected = Rc::new(Cell::new(None));
 	let jump_button_for_state = jump_button;
 	let delete_button_for_state = delete_button;
 	let edit_button_for_state = edit_button;
@@ -233,7 +219,7 @@ fn build_bookmark_dialog_state(jump_button: Button, delete_button: Button, edit_
 		edit_button_for_state.enable(enabled);
 	});
 	set_buttons_enabled(false);
-	BookmarkDialogState { entries, selected_start, selected_end, selected_audio, set_buttons_enabled }
+	BookmarkDialogState { entries, selected, set_buttons_enabled }
 }
 
 fn build_bookmark_repopulate(params: BookmarkRepopulateParams) -> Rc<dyn Fn(DocPos)> {
@@ -243,9 +229,7 @@ fn build_bookmark_repopulate(params: BookmarkRepopulateParams) -> Rc<dyn Fn(DocP
 		file_path,
 		snippets,
 		entries,
-		selected_start,
-		selected_end,
-		selected_audio,
+		selected,
 		filter_choice,
 		set_buttons_enabled,
 	} = params;
@@ -256,8 +240,7 @@ fn build_bookmark_repopulate(params: BookmarkRepopulateParams) -> Rc<dyn Fn(DocP
 			2 => BookmarkFilterType::NotesOnly,
 			_ => BookmarkFilterType::All,
 		};
-		let previous_selected = selected_start.get();
-		let previous_audio = selected_audio.get();
+		let previous = selected.get();
 		list.clear();
 		entries.borrow_mut().clear();
 		let filtered = {
@@ -279,26 +262,21 @@ fn build_bookmark_repopulate(params: BookmarkRepopulateParams) -> Rc<dyn Fn(DocP
 				start: item.start,
 				end: item.end,
 				audio_ms: item.audio_ms,
+				origin: item.origin,
 			});
 			list.append(&display);
 		}
-		selected_start.set(None);
-		selected_end.set(None);
-		selected_audio.set(None);
+		selected.set(None);
 		set_buttons_enabled(false);
 		let entries_ref = entries.borrow();
-		if let Some(previous_selected) = previous_selected
-			&& let Some((idx, entry)) = entries_ref
-				.iter()
-				.enumerate()
-				.find(|(_, entry)| entry.start == previous_selected && entry.audio_ms == previous_audio)
-		{
+		if let Some(previous) = previous
+			&& let Some((idx, entry)) = entries_ref.iter().enumerate().find(|(_, entry)| {
+				entry.start == previous.start && entry.audio_ms == previous.audio_ms && entry.origin == previous.origin
+			}) {
 			if let Ok(idx_u32) = u32::try_from(idx) {
 				list.set_selection(idx_u32, true);
 			}
-			selected_start.set(Some(entry.start));
-			selected_end.set(Some(entry.end));
-			selected_audio.set(entry.audio_ms);
+			selected.set(Some(*entry));
 			set_buttons_enabled(true);
 			return;
 		}
@@ -309,17 +287,14 @@ fn build_bookmark_repopulate(params: BookmarkRepopulateParams) -> Rc<dyn Fn(DocP
 			if let Ok(idx_u32) = u32::try_from(idx) {
 				list.set_selection(idx_u32, true);
 			}
-			selected_start.set(Some(entry.start));
-			selected_end.set(Some(entry.end));
-			selected_audio.set(entry.audio_ms);
+			selected.set(Some(*entry));
 			set_buttons_enabled(true);
 		}
 	})
 }
 
 fn bind_bookmark_selection(params: BookmarkSelectionParams) {
-	let BookmarkSelectionParams { list, entries, selected_start, selected_end, selected_audio, set_buttons_enabled } =
-		params;
+	let BookmarkSelectionParams { list, entries, selected, set_buttons_enabled } = params;
 	list.on_selection_changed(move |event| {
 		let selection = event.get_selection().unwrap_or(-1);
 		if selection >= 0 {
@@ -327,25 +302,20 @@ fn bind_bookmark_selection(params: BookmarkSelectionParams) {
 			if let Ok(index) = usize::try_from(selection)
 				&& let Some(entry) = entries_ref.get(index)
 			{
-				selected_start.set(Some(entry.start));
-				selected_end.set(Some(entry.end));
-				selected_audio.set(entry.audio_ms);
+				selected.set(Some(*entry));
 				set_buttons_enabled(true);
 				return;
 			}
 		}
-		selected_start.set(None);
-		selected_end.set(None);
-		selected_audio.set(None);
+		selected.set(None);
 		set_buttons_enabled(false);
 	});
 }
 
-fn bind_bookmark_jump(dialog: Dialog, jump_button: Button, selected_start: &Rc<Cell<Option<DocPos>>>) {
+fn bind_bookmark_jump(dialog: Dialog, jump_button: Button, selected: Selected) {
 	let dialog_for_jump = dialog;
-	let selected_start_for_jump = Rc::clone(selected_start);
 	jump_button.on_click(move |_| {
-		if selected_start_for_jump.get().is_some() {
+		if selected.get().is_some() {
 			dialog_for_jump.end_modal(ID_OK);
 		} else {
 			wx_utils::show_error(
@@ -368,9 +338,7 @@ fn bind_bookmark_actions(actions: BookmarkDialogActions) {
 		delete_button,
 		cancel_button,
 		repopulate,
-		selected_start,
-		selected_end,
-		selected_audio,
+		selected,
 		config,
 		file_path,
 		current_pos,
@@ -380,9 +348,7 @@ fn bind_bookmark_actions(actions: BookmarkDialogActions) {
 	bind_bookmark_delete(
 		delete_button,
 		Rc::clone(&repopulate),
-		Rc::clone(&selected_start),
-		Rc::clone(&selected_end),
-		Rc::clone(&selected_audio),
+		Rc::clone(&selected),
 		Rc::clone(&config),
 		file_path.clone(),
 		current_pos,
@@ -391,9 +357,7 @@ fn bind_bookmark_actions(actions: BookmarkDialogActions) {
 		dialog,
 		edit_button,
 		repopulate: Rc::clone(&repopulate),
-		selected_start: Rc::clone(&selected_start),
-		selected_end: Rc::clone(&selected_end),
-		selected_audio: Rc::clone(&selected_audio),
+		selected: Rc::clone(&selected),
 		config: Rc::clone(&config),
 		file_path: file_path.clone(),
 		current_pos,
@@ -401,14 +365,12 @@ fn bind_bookmark_actions(actions: BookmarkDialogActions) {
 	bind_bookmark_key_actions(
 		bookmark_list,
 		Rc::clone(&repopulate),
-		Rc::clone(&selected_start),
-		Rc::clone(&selected_end),
-		Rc::clone(&selected_audio),
+		Rc::clone(&selected),
 		Rc::clone(&config),
 		file_path,
 		current_pos,
 	);
-	bind_bookmark_double_click(bookmark_list, dialog, selected_start);
+	bind_bookmark_double_click(bookmark_list, dialog, selected);
 }
 
 fn bind_bookmark_cancel(dialog: Dialog, cancel_button: Button) {
@@ -426,20 +388,18 @@ fn bind_bookmark_filter(filter_choice: Choice, repopulate: Rc<dyn Fn(DocPos)>, c
 fn bind_bookmark_delete(
 	delete_button: Button,
 	repopulate: Rc<dyn Fn(DocPos)>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	config: Rc<Mutex<ConfigManager>>,
 	file_path: String,
 	current_pos: DocPos,
 ) {
 	delete_button.on_click(move |_| {
-		let (Some(start), Some(end)) = (selected_start.get(), selected_end.get()) else {
+		let Some(entry) = selected.get() else {
 			return;
 		};
 		{
 			let mut cfg = config.lock().unwrap();
-			remove_bookmark(&mut cfg, &file_path, start, end, selected_audio.get());
+			remove_bookmark(&mut cfg, &file_path, entry);
 			cfg.flush();
 		}
 		repopulate(current_pos);
@@ -450,36 +410,28 @@ struct BookmarkEditParams {
 	dialog: Dialog,
 	edit_button: Button,
 	repopulate: Rc<dyn Fn(DocPos)>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	config: Rc<Mutex<ConfigManager>>,
 	file_path: String,
 	current_pos: DocPos,
 }
 
 fn bind_bookmark_edit(params: BookmarkEditParams) {
-	let BookmarkEditParams {
-		dialog,
-		edit_button,
-		repopulate,
-		selected_start,
-		selected_end,
-		selected_audio,
-		config,
-		file_path,
-		current_pos,
-	} = params;
+	let BookmarkEditParams { dialog, edit_button, repopulate, selected, config, file_path, current_pos } = params;
 	edit_button.on_click(move |_| {
-		let (Some(start), Some(end)) = (selected_start.get(), selected_end.get()) else {
+		let Some(entry) = selected.get() else {
 			return;
 		};
 		let existing_note = {
 			let cfg = config.lock().unwrap();
-			let audio_ms = selected_audio.get();
 			cfg.get_bookmarks(&file_path)
 				.into_iter()
-				.find(|bm| bm.start == start && bm.end == end && bm.audio_ms == audio_ms)
+				.find(|bm| {
+					bm.start == entry.start
+						&& bm.end == entry.end
+						&& bm.audio_ms == entry.audio_ms
+						&& bm.origin == entry.origin
+				})
 				.map(|bm| bm.note)
 				.unwrap_or_default()
 		};
@@ -495,9 +447,9 @@ fn bind_bookmark_edit(params: BookmarkEditParams) {
 		};
 		{
 			let mut cfg = config.lock().unwrap();
-			match selected_audio.get() {
+			match entry.audio_ms {
 				Some(ms) => cfg.update_audio_bookmark_note(&file_path, ms, &note),
-				None => cfg.update_bookmark_note(&file_path, start, end, &note),
+				None => cfg.update_bookmark_note(&file_path, entry.start, entry.end, entry.origin, &note),
 			}
 			cfg.flush();
 		}
@@ -508,9 +460,7 @@ fn bind_bookmark_edit(params: BookmarkEditParams) {
 fn bind_bookmark_key_actions(
 	bookmark_list: ListBox,
 	repopulate: Rc<dyn Fn(DocPos)>,
-	selected_start: Rc<Cell<Option<DocPos>>>,
-	selected_end: Rc<Cell<Option<DocPos>>>,
-	selected_audio: Rc<Cell<Option<u64>>>,
+	selected: Selected,
 	config: Rc<Mutex<ConfigManager>>,
 	file_path: String,
 	current_pos: DocPos,
@@ -518,10 +468,10 @@ fn bind_bookmark_key_actions(
 	bookmark_list.bind_internal(EventType::KEY_DOWN, move |event| {
 		let key = event.get_key_code().unwrap_or(0);
 		if key == WXK_DELETE || key == WXK_NUMPAD_DELETE {
-			if let (Some(start), Some(end)) = (selected_start.get(), selected_end.get()) {
+			if let Some(entry) = selected.get() {
 				{
 					let mut cfg = config.lock().unwrap();
-					remove_bookmark(&mut cfg, &file_path, start, end, selected_audio.get());
+					remove_bookmark(&mut cfg, &file_path, entry);
 					cfg.flush();
 				}
 				repopulate(current_pos);
@@ -533,9 +483,9 @@ fn bind_bookmark_key_actions(
 	});
 }
 
-fn bind_bookmark_double_click(bookmark_list: ListBox, dialog: Dialog, selected_start: Rc<Cell<Option<DocPos>>>) {
+fn bind_bookmark_double_click(bookmark_list: ListBox, dialog: Dialog, selected: Selected) {
 	bookmark_list.on_item_double_clicked(move |_| {
-		if selected_start.get().is_some() {
+		if selected.get().is_some() {
 			dialog.end_modal(ID_OK);
 		}
 	});
@@ -580,9 +530,9 @@ fn finalize_bookmark_dialog_layout(
 }
 
 /// An audio bookmark goes by playback time, since its range is shared with everything else in its chapter.
-fn remove_bookmark(config: &mut ConfigManager, path: &str, start: DocPos, end: DocPos, audio_ms: Option<u64>) {
-	match audio_ms {
+fn remove_bookmark(config: &mut ConfigManager, path: &str, entry: BookmarkDisplayEntry) {
+	match entry.audio_ms {
 		Some(ms) => config.remove_audio_bookmark(path, ms),
-		None => config.remove_bookmark(path, start, end),
+		None => config.remove_bookmark(path, entry.start, entry.end, entry.origin),
 	}
 }

@@ -14,7 +14,7 @@ use patois::t;
 
 use super::{
 	DocumentManager,
-	background::{Parsed, parse_off_ui, when_free},
+	background::{Parsed, Read, parse_off_ui, when_free},
 	lifecycle::{build_document_load_error_message, prompt_for_password, show_error_dialog},
 	ocr::{joins_lines, restore_recognized},
 	reload::{FileFingerprint, install_session, parse_settings, parse_with_text, read_fingerprint},
@@ -181,7 +181,7 @@ impl DocumentManager {
 		parse_off_ui(
 			self.frame,
 			None,
-			move || parse_with_text(&parse_path, &parse_password, &forced_extension, settings, display),
+			move || parse_with_text(&parse_path, &parse_password, &forced_extension, settings, display).map(Read::from),
 			move |parsed| finish_read(&manager, started, parsed),
 		);
 		true
@@ -214,7 +214,6 @@ impl DocumentManager {
 		if is_active {
 			self.catch_caret_up();
 		}
-		self.anchor_places(index);
 		let mut session = session;
 		session.set_display_settings(display);
 		if reading.recognized {
@@ -224,6 +223,7 @@ impl DocumentManager {
 				joins_lines(&local_path) && settings.page_layout.joins_lines(),
 			);
 		}
+		self.follow_session(index, &session);
 		let tab = &mut self.tabs[index];
 		let unchanged = session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 		install_session(tab, session, unchanged, &style);
@@ -232,7 +232,6 @@ impl DocumentManager {
 			tab.working_copy = Some(copy);
 			self.record_download(index);
 		}
-		self.follow_text(index);
 		if let Some(password) = password {
 			self.config.lock().unwrap().set_document_password(&path, &password);
 		}
@@ -274,7 +273,7 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 		return;
 	};
 	match parsed {
-		Parsed::Ready(Ok(session)) => guard.finish_parsed(index, started, *session),
+		Parsed::Ready(Ok(read)) => guard.finish_parsed(index, started, read.session),
 		Parsed::Ready(Err(error))
 			if error.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX)
 				&& started.request.file

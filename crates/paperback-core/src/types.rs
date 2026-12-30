@@ -159,6 +159,7 @@ pub struct BookmarkDisplayItem {
 	pub note: String,
 	pub is_whole_line: bool,
 	pub audio_ms: Option<u64>,
+	pub origin: Option<u64>,
 }
 
 #[derive(Debug, Clone)]
@@ -191,6 +192,8 @@ pub struct BookmarkFfi {
 	pub end: DocPos,
 	pub note: String,
 	pub audio_ms: Option<i64>,
+	/// Tells it from another at the same place.
+	pub origin: Option<u64>,
 }
 
 /// A step to the previous or next bookmark. `any` says whether there was anything to step to at all, so "No bookmarks." and "No next bookmark." can be told apart.
@@ -216,6 +219,7 @@ pub struct BookmarkRowFfi {
 	/// The text marked, or for an audio-only book the chapter's title.
 	pub snippet: String,
 	pub audio_ms: Option<i64>,
+	pub origin: Option<u64>,
 }
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
@@ -263,12 +267,14 @@ pub struct HeadingTree {
 	pub closest_index: i32,
 }
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Copy)]
 pub struct BookmarkDisplayEntry {
 	pub start: DocPos,
 	pub end: DocPos,
 	/// What tells two audio bookmarks in one chapter apart.
 	pub audio_ms: Option<u64>,
+	/// What tells two text bookmarks at one place apart.
+	pub origin: Option<u64>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

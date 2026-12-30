@@ -7,6 +7,7 @@ use std::{
 };
 
 use paperback_core::{
+	config::PlacesIn,
 	display::DisplayMap,
 	document::{DocPos, ParseSettings},
 	parser::PASSWORD_REQUIRED_ERROR_PREFIX,
@@ -17,7 +18,7 @@ use wxdragon::prelude::*;
 
 use super::{
 	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
-	background::{Parsed, Window, parse_off_ui, when_free},
+	background::{Parsed, Read, Window, parse_off_ui, when_free},
 	ocr::{joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path,
 	reread::Request,
@@ -162,6 +163,7 @@ impl DocumentManager {
 						password: config.get_document_password(&path_str),
 						forced_extension: config.get_document_format(&path_str),
 						settings: parse_settings(&config, &path_str),
+						places_in: config.places_in(&path_str),
 						retried: false,
 						track,
 						then,
@@ -184,22 +186,23 @@ impl DocumentManager {
 		title_override: Option<&str>,
 		at: Option<usize>,
 	) -> bool {
-		let (password, forced_extension, settings) = {
+		let (password, forced_extension, settings, places_in) = {
 			let config = self.config.lock().unwrap();
 			let path_str = path.to_string_lossy();
 			let forced_extension = config.get_document_format(&path_str);
 			let password = config.get_document_password(&path_str);
 			let settings = parse_settings(&config, &path_str);
+			let places_in = config.places_in(&path_str);
 			drop(config);
-			(password, forced_extension, settings)
+			(password, forced_extension, settings, places_in)
 		};
 		let path_str = path.to_string_lossy().to_string();
 		let parse_path = reading_path(path, working_copy.as_ref()).to_string_lossy().into_owned();
-		let open = |password: &str| DocumentSession::new(&parse_path, password, &forced_extension, settings.clone());
+		let open = |password: &str| read(&parse_path, password, &forced_extension, settings.clone(), &places_in);
 		tracing::info!(path = %path.display(), "opening document");
 		match open(&password) {
-			Ok(session) => {
-				self.add_session_tab(self_rc, path, working_copy, session, &password, track, title_override, at, true)
+			Ok(read) => {
+				self.add_session_tab(self_rc, path, working_copy, read, &password, track, title_override, at, true)
 			}
 			Err(err) => {
 				if err.starts_with(PASSWORD_REQUIRED_ERROR_PREFIX) {
@@ -213,11 +216,11 @@ impl DocumentManager {
 						return false;
 					};
 					match open(&password) {
-						Ok(session) => self.add_session_tab(
+						Ok(read) => self.add_session_tab(
 							self_rc,
 							path,
 							working_copy,
-							session,
+							read,
 							&password,
 							track,
 							title_override,
@@ -248,7 +251,7 @@ impl DocumentManager {
 		self_rc: &Rc<Mutex<Self>>,
 		path: &Path,
 		working_copy: Option<WorkingCopy>,
-		session: DocumentSession,
+		Read { mut session, others }: Read,
 		password: &str,
 		track: bool,
 		title_override: Option<&str>,
@@ -266,7 +269,6 @@ impl DocumentManager {
 		let title = title_override.map_or_else(|| title_or_filename(session.title(), &local_path), ToString::to_string);
 		let panel = Panel::builder(&self.notebook).build();
 		let mut config = self.config.lock().unwrap();
-		let mut session = session;
 		// Before the position is read, since it was saved against the text OCR put in.
 		restore_recognized(
 			&mut session,
@@ -276,7 +278,7 @@ impl DocumentManager {
 		session.set_display_settings(config.display_settings());
 		// Before any position is read or saved, since the config keeps them in the parsed text, and moves them if that has changed since. A source view of a text file has the file's own entry, as they have the same content, but not its text.
 		if track {
-			config.follow_text(&path.to_string_lossy(), &session);
+			config.follow_text_with(&path.to_string_lossy(), &session, &others);
 		} else {
 			config.set_display_map(&path.to_string_lossy(), session.display_map());
 		}
@@ -628,10 +630,24 @@ struct OpenRequest {
 	password: String,
 	forced_extension: String,
 	settings: ParseSettings,
+	places_in: PlacesIn,
 	/// After the reader has typed a password, so a wrong one is reported rather than asked for again.
 	retried: bool,
 	track: bool,
 	then: Then,
+}
+
+/// Reads a document, and the other versions its saved places are in. Safe on any thread.
+fn read(
+	path: &str,
+	password: &str,
+	forced_extension: &str,
+	settings: ParseSettings,
+	places_in: &PlacesIn,
+) -> Result<Read, String> {
+	let session = DocumentSession::new(path, password, forced_extension, settings)?;
+	let others = places_in.read(&session);
+	Ok(Read { session, others })
 }
 
 fn start_parse(dm: &Rc<Mutex<DocumentManager>>, frame: Frame, request: OpenRequest) {
@@ -646,13 +662,14 @@ fn start_parse(dm: &Rc<Mutex<DocumentManager>>, frame: Frame, request: OpenReque
 		}
 	});
 	let parse_path = request.path.to_string_lossy().into_owned();
-	let (password, forced_extension, settings) =
-		(request.password.clone(), request.forced_extension.clone(), request.settings.clone());
+	let OpenRequest { password, forced_extension, settings, places_in, .. } = &request;
+	let (password, forced_extension, settings, places_in) =
+		(password.clone(), forced_extension.clone(), settings.clone(), places_in.clone());
 	let dm = Rc::clone(dm);
 	parse_off_ui(
 		frame,
 		window,
-		move || DocumentSession::new(&parse_path, &password, &forced_extension, settings),
+		move || read(&parse_path, &password, &forced_extension, settings, &places_in),
 		move |parsed| finish_open(&dm, request, parsed),
 	);
 }
@@ -664,12 +681,11 @@ fn finish_open(dm: &Rc<Mutex<DocumentManager>>, mut request: OpenRequest, parsed
 			tracing::info!(path = %request.path.display(), "opening cancelled");
 			false
 		}
-		Parsed::Ready(Ok(session)) => {
+		Parsed::Ready(Ok(read)) => {
 			let mut manager = dm.lock().unwrap();
 			manager.opening.retain(|opening| *opening != request.path);
 			let OpenRequest { path, password, track, then, .. } = &request;
-			let opened =
-				manager.add_session_tab(dm, path, None, *session, password, *track, None, then.at, then.select);
+			let opened = manager.add_session_tab(dm, path, None, *read, password, *track, None, then.at, then.select);
 			// A setting changed while it was opening.
 			if let Some(index) = manager.find_tab_by_path(path) {
 				manager.read_again(index, Request::settings());

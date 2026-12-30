@@ -6,7 +6,7 @@ use crate::{
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
 		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
-		Rendition, ReplaceOutcome,
+		Rendition, ReplaceOutcome, Stretch,
 	},
 	parser,
 	reader_core::record_history_position,
@@ -282,6 +282,8 @@ pub struct DocumentSession {
 	password: String,
 	/// `handle` holds the text as shown; this keeps the parsed text behind it while a display setting makes them differ.
 	display: Display,
+	/// The reader's place as taken over from another rendition.
+	followed: Option<Stretch>,
 }
 
 #[derive(Debug, Default)]
@@ -464,6 +466,7 @@ impl DocumentSession {
 			parse_settings: settings,
 			password: password.to_string(),
 			display: Display::default(),
+			followed: None,
 		})
 	}
 
@@ -534,6 +537,46 @@ impl DocumentSession {
 	#[must_use]
 	pub fn renditions(&self) -> &[Rendition] {
 		self.parsed().renditions.as_ref().map_or(&[], |renditions| &renditions.all)
+	}
+
+	/// The one of [`Self::renditions`] that is read when none is asked for.
+	#[must_use]
+	pub fn usual_rendition(&self) -> Option<&Rendition> {
+		self.parsed().renditions.as_ref().and_then(|renditions| renditions.all.get(renditions.usual))
+	}
+
+	/// The document read again from its file in the rendition at `path`, without display settings; `None` when it has none there that can be read.
+	#[must_use]
+	pub fn in_rendition(&self, path: &str, forced_extension: &str) -> Option<Self> {
+		self.renditions().iter().find(|rendition| rendition.path == path)?;
+		let settings = ParseSettings { rendition: Some(path.to_string()), ..self.parse_settings.clone() };
+		let session = Self::new(&self.file_path, &self.password, forced_extension, settings);
+		session.inspect_err(|error| tracing::warn!(path, %error, "a rendition could not be read")).ok()
+	}
+
+	/// Goes on where the reader was in `old`, this document in another rendition: returns where `caret` is now, and takes Back's history along. A caret still where it was put on coming from yet another rendition goes on from its place there. `None` when `old` isn't another rendition.
+	pub fn follow_rendition(&mut self, old: &Self, caret: DocPos) -> Option<DocPos> {
+		let (now, was) = (self.parsed(), old.parsed());
+		if !now.is_other_rendition_of(was) {
+			return None;
+		}
+		let caret = old.to_parsed(caret);
+		let still_there = |stretch: &&Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
+		let origin = old.followed.as_ref().filter(still_there).and_then(|stretch| stretch.origin.clone());
+		let mut stretches: Vec<Stretch> = old
+			.history
+			.iter()
+			.map(|position| old.to_parsed(*position))
+			.map(|position| Stretch { start: position, end: position, origin: None })
+			.collect();
+		stretches.push(Stretch { start: caret, end: caret, origin });
+		let mut moved = now.from_rendition(was, stretches);
+		let followed = moved.pop()?;
+		let history: Vec<DocPos> = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();
+		let caret = self.to_shown(followed.start);
+		self.set_history(&history, old.history_index);
+		self.followed = Some(followed);
+		Some(caret)
 	}
 
 	#[must_use]
