@@ -46,7 +46,9 @@ fn main() {
 	assert!(chunk.samples.len() > usize::try_from(sample_rate).unwrap() / 2, "under half a second of speech");
 	let offsets: Vec<usize> = chunk.words.iter().map(|word| word.text_offset).collect();
 	assert_eq!(offsets, [0, 6, 13, 18], "{:?}", chunk.words);
-	assert!(chunk.words.windows(2).all(|pair| pair[0].sample < pair[1].sample), "{:?}", chunk.words);
+	// macOS sometimes reports two words with no audio between them, which puts both at one sample.
+	assert!(chunk.words.windows(2).all(|pair| pair[0].sample <= pair[1].sample), "{:?}", chunk.words);
+	assert!(chunk.words[0].sample < chunk.words[3].sample, "{:?}", chunk.words);
 	assert!(chunk.words.iter().all(|word| word.sample < chunk.samples.len()), "{:?}", chunk.words);
 	println!("Passed macOS read aloud checks");
 }
