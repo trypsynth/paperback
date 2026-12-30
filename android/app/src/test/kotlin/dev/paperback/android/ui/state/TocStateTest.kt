@@ -55,6 +55,21 @@ class TocStateTest {
 		assertEquals(setOf(0, 1), state.state.value.expandedIndices)
 	}
 
+	@Test
+	fun `a lone top level entry starts expanded so its chapters show`() {
+		val state = TocState()
+		state.pointAt(toc(0L to 0, 10L to 1, 20L to 2, 30L to 1), 0)
+		assertEquals(0, state.state.value.activeIndex)
+		assertEquals(setOf(0), state.state.value.expandedIndices)
+	}
+
+	@Test
+	fun `entries stay collapsed when there is more than one at the top`() {
+		val state = TocState()
+		state.pointAt(toc(0L to 0, 10L to 1, 20L to 0), 0)
+		assertEquals(emptySet<Int>(), state.state.value.expandedIndices)
+	}
+
 	// Reopening the contents must not collapse a branch the reader opened by hand.
 	@Test
 	fun `pointing again keeps rows the reader expanded themselves`() {

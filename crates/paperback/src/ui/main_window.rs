@@ -61,7 +61,6 @@ pub struct MainWindow {
 	doc_manager: Rc<Mutex<DocumentManager>>,
 	config: Rc<Mutex<ConfigManager>>,
 	/// Hides the window and brings it back along with whichever dialog the user was in.
-	#[cfg_attr(target_os = "macos", expect(dead_code, reason = "only the IPC code reads it, and macOS has none"))]
 	visibility: Rc<Visibility>,
 	#[cfg(target_os = "windows")]
 	tray: tray::TrayIcon,
@@ -218,6 +217,11 @@ impl MainWindow {
 		set_update_refused(&mut config, at);
 		// Paperback may be killed, or its computer shut down, before it would next save.
 		config.flush();
+	}
+
+	/// Asks the dialog open over the window to close, as Escape would, and returns whether there was one. Only Windows can tell.
+	pub fn close_dialog(&self) -> bool {
+		self.visibility.close_dialog()
 	}
 
 	pub fn check_for_updates(&self, silent: bool, channel: UpdateChannel) {

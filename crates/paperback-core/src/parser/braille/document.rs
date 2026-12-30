@@ -71,6 +71,9 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 	for position in document.id_positions.values_mut() {
 		*position = moved(*position);
 	}
+	for position in document.renditions.iter_mut().flat_map(|renditions| renditions.places.iter_mut().flatten()) {
+		*position = moved(*position);
+	}
 	move_toc(&mut document.toc_items, translator, &moved);
 }
 

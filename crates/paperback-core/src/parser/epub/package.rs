@@ -1,17 +1,8 @@
-use std::{
-	collections::HashMap,
-	io::{Read, Seek},
-};
+use std::collections::HashMap;
 
-use anyhow::{Context, Result};
-use roxmltree::{Document as XmlDocument, Node, NodeType, ParsingOptions};
-use zip::ZipArchive;
+use roxmltree::{Node, NodeType};
 
-use crate::{
-	parser::util::path::resolve_relative_path,
-	t,
-	util::{text::url_decode, zip::read_zip_entry_by_name},
-};
+use crate::{parser::util::path::resolve_relative_path, util::text::url_decode};
 
 pub(super) struct ManifestItem {
 	pub(super) id: String,
@@ -27,42 +18,6 @@ pub(super) struct PackageMetadata {
 
 pub(super) type PackageParts =
 	(HashMap<String, ManifestItem>, Vec<String>, Option<String>, Option<String>, PackageMetadata);
-
-pub(super) fn find_container_path<R: Read + Seek>(archive: &mut ZipArchive<R>) -> Result<String> {
-	rootfiles(archive)?
-		.into_iter()
-		.next()
-		.map(|rootfile| rootfile.path)
-		// TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
-		.ok_or_else(|| anyhow::anyhow!(t("rootfile not found in container.xml")))
-}
-
-/// A package document `container.xml` names, and how it is read when it names several renditions of one book: `tactile` for braille, `textual` for print.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct Rootfile {
-	pub path: String,
-	pub access_mode: Option<String>,
-}
-
-pub(crate) fn rootfiles<R: Read + Seek>(archive: &mut ZipArchive<R>) -> Result<Vec<Rootfile>> {
-	const RENDITION: &str = "http://www.idpf.org/2013/rendition";
-	let container_xml = read_zip_entry_by_name(archive, "META-INF/container.xml")
-		.context("Failed to read META-INF/container.xml in EPUB")?;
-	let doc = XmlDocument::parse_with_options(
-		&container_xml,
-		ParsingOptions { allow_dtd: true, ..ParsingOptions::default() },
-	)
-	.context("Failed to parse container.xml")?;
-	Ok(doc
-		.descendants()
-		.filter(|node| node.node_type() == NodeType::Element && node.tag_name().name() == "rootfile")
-		.filter_map(|node| {
-			let path = node.attribute("full-path")?.to_string();
-			let access_mode = node.attribute((RENDITION, "accessMode")).map(str::to_string);
-			Some(Rootfile { path, access_mode })
-		})
-		.collect())
-}
 
 pub(super) fn parse_package(package: Node<'_, '_>, opf_dir: &str) -> PackageParts {
 	let mut manifest = HashMap::new();

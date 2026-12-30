@@ -1,6 +1,6 @@
 //! An unpacked EPUB or eBraille book, a folder of files opened by its package document, read by zipping the files it names into a cache once, so it is read as a packaged book is.
 //!
-//! Only the package documents and the files their manifests list go in, so opening a stray `.opf` in a folder of other things doesn't zip the folder.
+//! Only the package documents, the files their manifests list and the document that maps one to another go in, so opening a stray `.opf` in a folder of other things doesn't zip the folder.
 use std::{
 	collections::BTreeSet,
 	env,
@@ -18,7 +18,10 @@ use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use sha1::{Digest, Sha1};
 use zip::{CompressionMethod, ZipWriter, write::SimpleFileOptions};
 
-use crate::document::{Document, MarkerType};
+use crate::{
+	document::{Document, MarkerType},
+	parser::epub::parse_container,
+};
 
 const CONTAINER: &str = "META-INF/container.xml";
 
@@ -83,6 +86,8 @@ pub fn zip_copy(opf: &Path, extension: &str, cache_root: &Path) -> Result<Packag
 		let base = rootfile.rsplit_once('/').map_or("", |(dir, _)| dir);
 		files.extend(manifest_files(&package, base).into_iter().filter(|file| root.join(file).is_file()));
 	}
+	let mapping = parse_container(&container).ok().and_then(|container| normalize("", &container.mapping?));
+	files.extend(mapping.filter(|file| root.join(file).is_file()));
 	let mut hasher = Sha1::new();
 	hasher.update(root.to_string_lossy().as_bytes());
 	hasher.update(container.as_bytes());
@@ -264,7 +269,7 @@ mod book_tests {
 
 	use crate::{
 		document::{MarkerType, ParserContext},
-		parser::parse_document,
+		parser::{epub::fixture, parse_document},
 		util::test_support::TempDir,
 	};
 
@@ -287,6 +292,16 @@ mod book_tests {
 			document.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Image).expect("a picture");
 		let path = Path::new(&picture.reference);
 		assert!(path.is_absolute() && path.is_file(), "{}", picture.reference);
+	}
+
+	#[test]
+	fn an_unzipped_book_with_several_renditions_keeps_its_mapping() {
+		let dir = TempDir::new("package-renditions");
+		for (name, contents) in fixture::files() {
+			write(&dir, name, contents.as_bytes());
+		}
+		let document = parse_document(&ParserContext::new(dir.join_str(fixture::ENGLISH))).expect("read the book");
+		assert_eq!(document.renditions.expect("several renditions").places.iter().flatten().count(), 6);
 	}
 
 	#[test]

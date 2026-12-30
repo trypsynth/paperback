@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Paperback 0.8.5\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 07:59-0700\n"
-"PO-Revision-Date: 2026-12-22 02:03+0200\n"
+"POT-Creation-Date: 2026-12-25 19:54+0000\n"
+"PO-Revision-Date: 2026-12-27 18:44+0200\n"
 "Last-Translator: \n"
 "Language-Team: Jani Kinnunen\n"
 "Language: fi\n"
@@ -233,6 +233,14 @@ msgid ""
 msgstr ""
 "Tekstintunnistuksen kieltä ei ole asennettuna. Asenna Tesseractin "
 "kielipaketti pakettienhallinnasta."
+
+#. TRANSLATORS: The 64-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+msgid "%s (64-bit)"
+msgstr "%s (64-bittinen)"
+
+#. TRANSLATORS: The 32-bit version of a voice, in the list of voices on the Audio tab of Settings; %s is the voice's name
+msgid "%s (32-bit)"
+msgstr "%s (32-bittinen)"
 
 #. TRANSLATORS: A scanner source in the Scan Document dialog: the glass a page is laid on
 msgid "Flatbed"
@@ -582,6 +590,21 @@ msgstr "30 minuuttia"
 msgid "1 hour"
 msgstr "tunti"
 
+#. TRANSLATORS: Announced when a command that works on the open document is used while no document is open
+#| msgid "No document open."
+msgid "No document is open."
+msgstr "Avointa asiakirjaa ei ole."
+
+#. TRANSLATORS: Announced when Reopen Last Closed is used and no closed document is left to reopen
+msgid "No recently closed documents."
+msgstr "Äskettäin suljettuja asiakirjoja ei ole."
+
+#. TRANSLATORS: Announced when Clear Recent Documents is used while the Recent Documents list is empty
+#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
+#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
+msgid "No recent documents."
+msgstr "Äskettäin avattuja asiakirjoja ei ole."
+
 #. TRANSLATORS: Prefix announced when navigation wraps around past the end/start of the document; the trailing space is significant
 msgid "Wrapping to start. "
 msgstr "Siirrytään alkuun. "
@@ -658,18 +681,9 @@ msgstr "Asiakirjan avaaminen"
 msgid "Open from URL"
 msgstr "Avaa URL-osoitteesta"
 
-#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
-msgid "Document reloaded."
-msgstr "Asiakirja päivitetty."
-
-#. TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-#. TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-msgid "No recent documents."
-msgstr "Viimeksi avattuja asiakirjoja ei ole."
-
 #. TRANSLATORS: Announced after the Recent Documents list has been emptied
 msgid "Recent documents cleared."
-msgstr "Viimeksi avattujen luettelo tyhjennetty"
+msgstr "Äskettäin avattujen luettelo tyhjennetty"
 
 #. TRANSLATORS: Menu item in the File menu to open a document.
 msgid "&Open..."
@@ -737,11 +751,11 @@ msgstr "Päivitä avoinna oleva asiakirja"
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
 msgid "Clea&r Recent Documents"
-msgstr "T&yhjennä viimeksi avattujen luettelo"
+msgstr "T&yhjennä äskettäin avattujen luettelo"
 
 #. TRANSLATORS: Status-bar help text for the File > Recent Documents > Clear Recent Documents menu item.
 msgid "Remove all documents from the Recent Documents list"
-msgstr "Tyhjennä viimeksi avattujen asiakirjojen luettelo"
+msgstr "Tyhjennä äskettäin avattujen asiakirjojen luettelo"
 
 #. TRANSLATORS: Menu item in the File menu to exit the application, shown only on Windows and Linux since macOS provides its own Quit menu item.
 msgid "E&xit"
@@ -1039,6 +1053,33 @@ msgstr "&Palaa valinnan alkukohtaan"
 msgid "Go back to the beginning of the selection"
 msgstr "Palaa valinnan alkukohtaan"
 
+#. TRANSLATORS: Menu item in the Edit menu to expand the selection incrementally (word, sentence, line, paragraph, page, document).
+#| msgid "No Selection"
+msgid "&Expand Selection"
+msgstr "&Laajenna valintaa"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Expand Selection menu item.
+msgid "Expand the selection to the next larger unit"
+msgstr "Laajenna valintaa asteittain"
+
+#. TRANSLATORS: Menu item in the Edit menu to reduce the incremental selection by one level.
+#| msgid "No Selection"
+msgid "&Reduce Selection"
+msgstr "&Pienennä valintaa"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Reduce Selection menu item.
+msgid "Reduce the selection to the previous smaller unit"
+msgstr "Pienennä valintaa asteittain"
+
+#. TRANSLATORS: Menu item in the Edit menu to announce the currently selected text.
+#| msgid "No Selection"
+msgid "Rea&d Selection"
+msgstr "L&ue valittu teksti"
+
+#. TRANSLATORS: Status-bar help text for the Edit > Read Selection menu item.
+msgid "Read the currently selected text"
+msgstr "Lue valittuna oleva teksti"
+
 #. TRANSLATORS: Menu item in the Audio menu to play or pause the document's audio narration.
 msgid "&Play/Pause Audio"
 msgstr "&Toista/pysäytä äänite"
@@ -1182,6 +1223,7 @@ msgid "Missing"
 msgstr "Ei löydy"
 
 #. TRANSLATORS: Button label to open the selected document
+#. TRANSLATORS: Button that opens the file in the format chosen in the Open As dialog
 #. TRANSLATORS: Button that opens the unsaved scans found at start
 msgid "&Open"
 msgstr "&Avaa"
@@ -1424,16 +1466,12 @@ msgstr "Luettelot"
 msgid "Untitled"
 msgstr "Nimetön"
 
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered bookmark/note text
-#. TRANSLATORS: OK button that confirms the chosen file format in the Open As dialog
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button that confirms the entered sleep timer duration
-#. TRANSLATORS: Label for the confirmation button
-#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
-#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
-msgid "OK"
-msgstr "OK"
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
+#. TRANSLATORS: Button that goes to the selected entry in the Elements or Table of Contents dialog
+#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
+msgid "Go"
+msgstr "Siirry"
 
 #. TRANSLATORS: Title of the dialog asking what to include when exporting notes and bookmarks as text or HTML
 #. TRANSLATORS: Title of the file save dialog when exporting a document's notes and bookmarks
@@ -1468,11 +1506,6 @@ msgstr "&Numeroi kohteet"
 #. TRANSLATORS: Label for the button that continues to the save dialog
 msgid "Export"
 msgstr "Vie"
-
-#. TRANSLATORS: Label for the button that jumps to the entered position (a line, page, or percentage, depending on the dialog)
-#. TRANSLATORS: Name of the "Go" (navigation) category of keyboard shortcuts, shown as a tab label in the Customize Keyboard Shortcuts dialog
-msgid "Go"
-msgstr "Siirry"
 
 #. TRANSLATORS: Title of the Go to Line dialog
 msgid "Go to Line"
@@ -1544,6 +1577,10 @@ msgstr "Valitse, miten haluat määrittää Paperbackin:"
 #. TRANSLATORS: Confirms the choices in the Linux setup dialog and applies them
 msgid "Set Up"
 msgstr "Tallenna määritykset"
+
+#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
+msgid "Save"
+msgstr "Tallenna"
 
 #. TRANSLATORS: Title of the Open As dialog
 msgid "Open As"
@@ -1630,7 +1667,6 @@ msgid "Li&mit line length"
 msgstr "Rajoita rivin &pituutta"
 
 #. TRANSLATORS: Label for the number of characters a line may hold when Limit line length is on
-#| msgid "Characters:"
 msgid "C&haracters per line:"
 msgstr "Merkkejä r&ivillä:"
 
@@ -1659,7 +1695,6 @@ msgid "Reset to &Default Background"
 msgstr "Palauta &oletustausta"
 
 #. TRANSLATORS: Button that sets the background to the color of paper: warm off-white, or warm near-black when the system is dark
-#| msgid "Choose a color"
 msgid "&Use Paper Color"
 msgstr "Käytä &paperinsävyistä taustaa"
 
@@ -1763,6 +1798,11 @@ msgstr "Puhe&moottori:"
 msgid "&Voice:"
 msgstr "&Puheääni:"
 
+#. TRANSLATORS: Check box on the Audio tab of Settings that leaves the 32-bit version of a SAPI 5 voice out of the list of voices when its 64-bit version is installed too
+msgid "&Hide 32-bit voices that also have a 64-bit version"
+msgstr ""
+"P&iilota 32-bittiset puheäänet, joista on asennettuna myös 64-bittinen versio"
+
 #. TRANSLATORS: Label of the speech rate slider on the Audio tab of Settings
 msgid "&Rate:"
 msgstr "&Nopeus:"
@@ -1802,6 +1842,29 @@ msgstr "Palstoittain (asiakirjan oma lukemisjärjestys ohitetaan)"
 msgid "By columns, keeping every line apart"
 msgstr "Palstoittain (rivinvaihdot säilytetään)"
 
+#. TRANSLATORS: Page layout choice in the Documents tab of Settings: PDF and XPS pages are read in the order the document gives, like Automatic, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table whose cells wrap over several lines keeps each cell together
+#| msgid "By columns, keeping every line apart"
+msgid "In the document's own order, keeping every line apart"
+msgstr "Alkuperäinen (rivinvaihdot säilytetään)"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in AsciiMath, a plain text notation, such as x^2 + 1/2. AsciiMath is a name; don't translate it
+msgid "AsciiMath"
+msgstr "AsciiMath-muodossa"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written out in words, such as "x squared plus one half"
+#| msgid "whole words"
+msgid "Plain words"
+msgstr "Sanoina"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Nemeth Code, the braille code for math used mainly in the United States, in Unicode braille
+msgid "Nemeth braille"
+msgstr "Nemeth-pistekirjoituksena"
+
+#. TRANSLATORS: Choice in the dropdown "Show math as:": formulas are written in Unified English Braille, in Unicode braille
+#| msgid "Read this book as Unified English Braille"
+msgid "Unified English Braille"
+msgstr "Yhdenmukaistettuna englanninkielisenä pistekirjoituksena"
+
 #. TRANSLATORS: Note at the top of the Documents tab of Settings, whose options change how a file is read
 msgid "Changing these reads your open documents again when you press OK."
 msgstr ""
@@ -1834,12 +1897,19 @@ msgstr "&BRF- ja PEF-kirjojen pistetaulukko:"
 msgid "&Keep braille books in braille, for reading on a braille display"
 msgstr "&Näytä pistekirjojen teksti Unicode-pistekirjoituksena"
 
+#. TRANSLATORS: Label for the dropdown choosing how the math formulas in documents are written in the text
+msgid "Show ma&th as:"
+msgstr "Näytä &matemaattiset kaavat:"
+
 #. TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 msgid "Hide im&ages and figures"
 msgstr "Piilota k&uvat ja kuvitukset"
 
+#. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
+msgid "Mark li&nks in the text"
+msgstr "Ilmoita tekstissä olevat li&nkit"
+
 #. TRANSLATORS: Description text shown when the background color is set to the color of paper
-#| msgid "Background Color"
 msgid "Background: Paper"
 msgstr "Tausta: Paperinsävyinen"
 
@@ -1893,7 +1963,7 @@ msgstr "&Päivitä muuttuneet asiakirjat automaattisesti"
 
 #. TRANSLATORS: Label for the number of recently opened documents to keep in history
 msgid "Number of &recent documents to show:"
-msgstr "V&iimeksi avattujen asiakirjojen määrä:"
+msgstr "Äskettä&in avattujen asiakirjojen määrä:"
 
 #. TRANSLATORS: Option to start the app maximized
 msgid "&Start maximized"
@@ -1921,7 +1991,7 @@ msgstr "Muokkaa &pikanäppäimiä..."
 
 #. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "Next time Paperback starts"
-msgstr "Paperbackin seuraavan käynnistyksen yhteydessä"
+msgstr "Seuraavan käynnistyksen yhteydessä"
 
 #. TRANSLATORS: Choice in the dropdown "Update reminder:"
 msgid "After 1 day"
@@ -1948,6 +2018,10 @@ msgstr "Siirry rivin &alkuun"
 #. TRANSLATORS: Option to select the text Find matches; turned off, Find only moves the caret to the match
 msgid "&Highlight found text"
 msgstr "&Korosta löydetty teksti"
+
+#. TRANSLATORS: Option for incremental text selection (F6). When checked, each press recalculates the selection from the original cursor position instead of expanding the current selection.
+msgid "&Expand selection from original cursor position"
+msgstr "&Laajenna valintaa kohdistimen alkuperäisestä sijainnista"
 
 #. TRANSLATORS: Label for the reading speed input field (Words Per Minute)
 msgid "&Reading speed (words per minute):"
@@ -2113,6 +2187,12 @@ msgstr "&Muokkaa..."
 msgid "Re&move"
 msgstr "&Poista"
 
+#. TRANSLATORS: Label for the confirmation button
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+msgid "OK"
+msgstr "OK"
+
 #. TRANSLATORS: In the speech dictionary's list, the replacement of a rule that removes what it finds
 msgid "removed"
 msgstr "poistettu"
@@ -2262,7 +2342,7 @@ msgstr "%d pistettä tuumalla"
 
 #. TRANSLATORS: Checkbox in the Scan Document dialog, for the document feeder: leave out pages (or sides of a page) with no text on them
 msgid "S&kip blank pages"
-msgstr "O&hita tyhjät arkit"
+msgstr "O&hita tyhjät sivut"
 
 #. TRANSLATORS: Button in the Scan Document dialog that lists every scanner again, to pick another one
 msgid "&Find Other Scanners..."
@@ -2415,6 +2495,11 @@ msgstr "Nimi"
 msgid "Added"
 msgstr "Lisätty"
 
+#. TRANSLATORS: Button of the My Scribe Documents dialog, which saves the document to a file, such as an EPUB
+#| msgid "Save Scan As..."
+msgid "Save &As..."
+msgstr "Tallenna &nimellä..."
+
 #. TRANSLATORS: Button of the My Scribe Documents dialog. Scribe keeps trashed documents for 7 days before deleting them.
 msgid "Move to &Trash"
 msgstr "Siirrä r&oskakoriin"
@@ -2441,6 +2526,10 @@ msgstr "Uniajastin"
 #. TRANSLATORS: Label for the input field where users enter the number of minutes for the sleep timer.
 msgid "&Minutes:"
 msgstr "&Minuuttia:"
+
+#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
+msgid "Start"
+msgstr "Käynnistä"
 
 #. TRANSLATORS: Title of the Table of Contents dialog
 msgid "Table of Contents"
@@ -2526,12 +2615,10 @@ msgid "Password is required."
 msgstr "Salasana tarvitaan."
 
 #. TRANSLATORS: Title of the window shown while a document that takes a while is opened
-#| msgid "Open Document"
 msgid "Opening Document"
 msgstr "Asiakirjaa avataan"
 
 #. TRANSLATORS: Message in the window shown while a document that takes a while is opened; {} is the file name
-#| msgid "Open..."
 msgid "Opening {}..."
 msgstr "Avataan {}..."
 
@@ -2554,12 +2641,6 @@ msgstr "Tiedosto: {}"
 #. TRANSLATORS: "Details" label prefix in the document-load error dialog; {} is the underlying error message
 msgid "Details: {}"
 msgstr "Tiedot: {}"
-
-#. TRANSLATORS: Announced when Recognize Current Page is chosen with no document open
-#. TRANSLATORS: Announced when batch OCR is triggered with no document open
-#. TRANSLATORS: Announced when Batch OCR is chosen with no document open
-msgid "No document open."
-msgstr "Asiakirjaa ei ole avoinna."
 
 #. TRANSLATORS: Announced when Recognize Current Page is chosen while OCR is already running
 #. TRANSLATORS: Announced when batch OCR is started while another OCR job is running
@@ -2631,6 +2712,10 @@ msgstr "Tämä on näyte valitusta puheäänestä nykyisillä asetuksilla."
 msgid "Read aloud isn't available on this system yet."
 msgstr ""
 "Tekstistä puheeksi -ominaisuus ei ole käytettävissä tässä järjestelmässä."
+
+#. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
+msgid "Document reloaded."
+msgstr "Asiakirja päivitetty."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -2786,9 +2871,32 @@ msgstr "Markdown-tiedostot (*.md)|*.md|Kaikki tiedostot (*.*)|*.*"
 msgid "Export document to Markdown"
 msgstr "Vie asiakirja Markdown-muotoon"
 
+#. TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
+#| msgid "No Selection"
+msgid "Export selection"
+msgstr "Vie valittu teksti"
+
+#. TRANSLATORS: Info dialog shown when Export Selection is chosen with no text selected
+msgid "Select some text to export first."
+msgstr "Valitse ensin vietävä teksti."
+
 #. TRANSLATORS: Fallback file name stem used when the document's path has no file stem
 msgid "document"
 msgstr "asiakirja"
+
+#. TRANSLATORS: File filter shown in the "Export selection" save dialog
+#| msgid "Text files (*.txt)|*.txt|HTML files (*.html)|*.html"
+msgid ""
+"Plain text files (*.txt)|*.txt|HTML files (*.html)|*.html|Markdown files "
+"(*.md)|*.md"
+msgstr ""
+"Tekstitiedostot (*.txt)|*.txt|HTML-tiedostot (*.html)|*.html|Markdown-"
+"tiedostot (*.md)|*.md"
+
+#. TRANSLATORS: Error dialog shown when exporting the selected text to a file fails
+#| msgid "Failed to export settings"
+msgid "Failed to export selection."
+msgstr "Valitun tekstin vienti epäonnistui."
 
 #. TRANSLATORS: File filter shown in the export/import notes-and-bookmarks (.paperback) dialogs
 msgid "Paperback files (*.paperback)|*.paperback"
@@ -2935,11 +3043,11 @@ msgstr "Etsi edellinen esiintymä"
 
 #. TRANSLATORS: Label for the Recent Documents submenu in the File menu.
 msgid "&Recent Documents"
-msgstr "&Viimeksi avatut"
+msgstr "&Äskettäin avatut"
 
 #. TRANSLATORS: Status-bar help text for the File > Recent Documents submenu.
 msgid "Open a recent document"
-msgstr "Avaa viimeksi avattu asiakirja"
+msgstr "Avaa äskettäin avattu asiakirja"
 
 #. TRANSLATORS: Label for the Export submenu in the File menu, which lists the formats a document can be exported to.
 msgid "Ex&port"
@@ -3003,7 +3111,7 @@ msgstr "Avaa asiakirjan kansio tiedostonhallinnassa"
 
 #. TRANSLATORS: Placeholder menu item shown in the Recent Documents submenu when there are no recent documents.
 msgid "(No recent documents)"
-msgstr "(Viimeksi avattuja asiakirjoja ei ole)"
+msgstr "(Äskettäin avattuja asiakirjoja ei ole)"
 
 #. TRANSLATORS: Menu item at the bottom of the Recent Documents submenu to open the full list of documents.
 msgid "Show All..."
@@ -3217,6 +3325,16 @@ msgstr "Asiakirjan t&iedot..."
 msgid "Show document information"
 msgstr "Näytä asiakirjan tiedot"
 
+#. TRANSLATORS: Menu item in the Tools menu to export the selected text as plain text, HTML, or Markdown.
+#| msgid "No Selection"
+msgid "&Export Selection..."
+msgstr "&Vie valittu teksti..."
+
+#. TRANSLATORS: Status-bar help text for the Export Selection menu item.
+#| msgid "Export document as plain text"
+msgid "Export the selected text"
+msgstr "Vie valittu teksti"
+
 #. TRANSLATORS: Menu item in the Tools menu to open the sleep timer dialog.
 msgid "Sleep &Timer..."
 msgstr "&Uniajastin..."
@@ -3271,7 +3389,7 @@ msgstr "&Sama kuin muissa asiakirjoissa"
 
 #. TRANSLATORS: Status-bar help text for the Same as Other Documents page layout item
 msgid "Read this document with the page layout set in Settings"
-msgstr "Lue asiakirja asetuksissa määritettyä lukemisjärjestystä käyttäen"
+msgstr "Lue asiakirja asetuksissa määritettyä lukemisjärjestystä noudattaen"
 
 #. TRANSLATORS: Item in the View menu's Page Layout submenu: the open document's pages are read in the order the document gives, from its tags where it has them, with wrapped lines joined into paragraphs
 msgid "&Automatic"
@@ -3300,7 +3418,17 @@ msgstr "Pa&lstoittain (rivinvaihdot säilytetään)"
 
 #. TRANSLATORS: Status-bar help text for the By Columns, Every Line Apart page layout item
 msgid "Find the columns of each page and keep every line separate"
-msgstr "Tunnista kunkin sivun palstat ja säilytä rivinvaihdot"
+msgstr "Tunnista sivujen palstat ja säilytä rivinvaihdot"
+
+#. TRANSLATORS: Item in the View menu's Page Layout submenu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+msgid "Every &Line Apart, in the Document's Order"
+msgstr "Alkuperäinen (säilytä &rivinvaihdot)"
+
+#. TRANSLATORS: Status-bar help text for the Every Line Apart, in the Document's Order page layout item
+msgid "Read this document in its own order, keeping every line separate"
+msgstr ""
+"Lue asiakirja sen alkuperäistä lukemisjärjestystä noudattaen ja rivinvaihdot "
+"säilyttäen"
 
 #. TRANSLATORS: Item in the View menu's Braille Code submenu: the open braille book is read with the braille code chosen for all books in Settings, except that an English book is read in EBAE or UEB, whichever it is written in
 msgid "&Same as Other Books"
@@ -3331,15 +3459,31 @@ msgstr "&UEB"
 msgid "Read this book as Unified English Braille"
 msgstr "Lue tämä kirja yhtenäistetyllä englanninkielisellä pistekirjoituksella"
 
+#. TRANSLATORS: First item in the View menu's Reopen with Encoding submenu: Paperback works out the open text document's character encoding itself
+#| msgid "&Automatic"
+msgid "&Detect Automatically"
+msgstr "&Automaattinen tunnistus"
+
+#. TRANSLATORS: Status-bar help text for the items of the Reopen with Encoding submenu
+#| msgid "Read this document in its own order, joining wrapped lines"
+msgid "Read this document again in this encoding"
+msgstr "Lue asiakirja uudelleen valitulla merkistökoodauksella"
+
+#. TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+msgid "Reopen with &Encoding"
+msgstr "&Merkistökoodaus"
+
+msgid "Which character encoding this document is read in"
+msgstr "Asiakirjan lukemiseen käytettävä merkistökoodaus"
+
 #. TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 msgid "Page &Layout"
 msgstr "&Lukemisjärjestys"
 
 msgid "How this document's pages are read"
-msgstr "Miten tämän asiakirjan sivut luetaan"
+msgstr "Asiakirjan sivujen lukutapa"
 
 #. TRANSLATORS: Submenu of the View menu choosing which braille code the open BRF, PEF or BARD braille book is read in
-#| msgid "&Braille table:"
 msgid "&Braille Code"
 msgstr "Pistekirjoitus&järjestelmä"
 
@@ -3576,6 +3720,11 @@ msgstr "Lue kuvan te&ksti"
 msgid "Read the text in the picture"
 msgstr "Lue kuvan teksti"
 
+#. TRANSLATORS: Right-click context menu item and status text to export the selected text as plain text, HTML, or Markdown
+#| msgid "Export to HTML..."
+msgid "&Export selection..."
+msgstr "&Vie valittu teksti..."
+
 #. TRANSLATORS: Right-click context menu item and status text to bookmark the current position
 msgid "Create &bookmark"
 msgstr "Luo &kirjanmerkki"
@@ -3770,6 +3919,50 @@ msgstr ""
 msgid "Scribe couldn't convert the document."
 msgstr "Scribe-palvelu ei voinut muuntaa asiakirjaa."
 
+#. TRANSLATORS: Title of the file picker, and of the messages after it, for saving a document from the reader's Scribe for Documents account
+#| msgid "My Scribe Documents"
+msgid "Save Scribe Document As"
+msgstr "Tallenna Scribe-asiakirja nimellä"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.epub) and the |*.epub after it as they are
+msgid "EPUB books (*.epub)|*.epub"
+msgstr "EPUB-kirjat (*.epub)|*.epub"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.docx) and the |*.docx after it as they are
+#| msgid "PDF documents (*.pdf)|*.pdf"
+msgid "Word documents (*.docx)|*.docx"
+msgstr "Word-asiakirjat (*.docx)|*.docx"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.html) and the |*.html after it as they are
+msgid "Web pages (*.html)|*.html"
+msgstr "Verkkosivut (*.html)|*.html"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.brf) and the |*.brf after it as they are
+#| msgid "All files (*.*)|*.*"
+msgid "Braille files (*.brf)|*.brf"
+msgstr "Pistekirjoitustiedostot (*.brf)|*.brf"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document, a DAISY talking book in a zip file; keep the (*.zip) and the |*.zip after it as they are
+msgid "DAISY talking books (*.zip)|*.zip"
+msgstr "DAISY-äänikirjat (*.zip)|*.zip"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mp3) and the |*.mp3 after it as they are
+msgid "MP3 audio (*.mp3)|*.mp3"
+msgstr "MP3-ääni (*.mp3)|*.mp3"
+
+#. TRANSLATORS: File type in the picker for saving a Scribe document; keep the (*.mobi) and the |*.mobi after it as they are
+msgid "MOBI books (*.mobi)|*.mobi"
+msgstr "MOBI-kirjat (*.mobi)|*.mobi"
+
+#. TRANSLATORS: Asked once a document from the reader's Scribe account is saved to a file. %s is the file's name.
+msgid "Saved %s. Open it now?"
+msgstr "Tiedosto %s on tallennettu. Haluatko avata sen nyt?"
+
+#. TRANSLATORS: Shown when a document from the reader's Scribe account can't be written to the file chosen for it. %s is the reason.
+#| msgid "Scribe couldn't convert the document."
+msgid "Paperback couldn't save the document: %s"
+msgstr "Paperback ei voinut tallentaa asiakirjaa: %s"
+
 #. TRANSLATORS: Announced after text is copied, with Ctrl+C or from the marked beginning of a selection. The %d placeholder is replaced with the number of characters copied. Plural form is chosen by that count.
 msgid "%d character copied."
 msgid_plural "%d characters copied."
@@ -3791,6 +3984,74 @@ msgstr "Valinnan alkukohtaa ei ole merkitty."
 #. TRANSLATORS: Announced after jumping back to the marked beginning of the selection.
 msgid "Jumped to beginning of selection."
 msgstr "Palattu valinnan alkukohtaan."
+
+#| msgid "%d character selected."
+#| msgid_plural "%d characters selected."
+msgid "%d page selected."
+msgid_plural "%d pages selected."
+msgstr[0] "%d sivu valittu."
+msgstr[1] "%d sivua valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a word.
+#| msgid "Note deleted."
+msgid "Word selected."
+msgstr "Sana valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a sentence.
+#| msgid "1 document selected."
+msgid "Sentence selected."
+msgstr "Lause valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a line.
+#| msgid "Note deleted."
+msgid "Line selected."
+msgstr "Rivi valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a paragraph.
+#| msgid "Paragraph Pause"
+msgid "Paragraph selected."
+msgstr "Kappale valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects a page.
+#| msgid "%d character selected."
+#| msgid_plural "%d characters selected."
+msgid "Page selected."
+msgstr "Sivu valittu."
+
+#. TRANSLATORS: Announced when incremental text selection selects the entire document.
+#. TRANSLATORS: Announced when reading the selection and the entire document is selected.
+#| msgid "1 document selected."
+msgid "Document selected."
+msgstr "Asiakirja valittu."
+
+#. TRANSLATORS: Announced when the Read Selection shortcut is pressed with nothing selected.
+#| msgid "Note deleted."
+msgid "No text selected."
+msgstr "Valittua tekstiä ei ole."
+
+#. TRANSLATORS: Announced when pressing Expand Selection while the entire document is already selected.
+#| msgid "1 document selected."
+msgid "Entire document already selected."
+msgstr "Koko asiakirja on jo valittuna."
+
+#. TRANSLATORS: Announced when pressing Expand Selection in an empty document or where nothing can be selected.
+#| msgid "Nothing to copy."
+msgid "Nothing to select."
+msgstr "Valittavaa tekstiä ei ole."
+
+#. TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
+#| msgid "No Selection"
+msgid "No selection to reduce."
+msgstr "Pienennettävää valintaa ei ole."
+
+#. TRANSLATORS: Announced when reducing an incremental selection restores the original cursor position or clears it.
+#| msgid "Select audio speed"
+msgid "Selection cleared."
+msgstr "Valinta peruttu."
+
+#| msgid "Beginning of selection set."
+msgid "Original selection restored."
+msgstr "Alkuperäinen valinta palautettu."
 
 #. TRANSLATORS: Announced when the user cancels a running sleep timer
 msgid "Sleep timer cancelled."
@@ -3851,11 +4112,11 @@ msgstr "Avaa viimeksi suljettu"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Show All Recent Documents..."
-msgstr "Näytä viimeksi avatut asiakirjat..."
+msgstr "Näytä äskettäin avatut asiakirjat..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Clear Recent Documents"
-msgstr "Tyhjennä viimeksi avattujen luettelo"
+msgstr "Tyhjennä äskettäin avattujen luettelo"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Exit"
@@ -4094,6 +4355,21 @@ msgid "Jump to Selection Start"
 msgstr "Siirry valinnan alkukohtaan"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "No Selection"
+msgid "Expand Selection"
+msgstr "Laajenna valintaa"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "No Selection"
+msgid "Reduce Selection"
+msgstr "Pienennä valintaa"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "No Selection"
+msgid "Read Selection"
+msgstr "Lue valittu teksti"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Toggle Word Wrap"
 msgstr "Vaihda automaattisen rivityksen tilaa"
 
@@ -4144,6 +4420,11 @@ msgstr "Laske äänitteen äänenvoimakkuutta"
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Full Screen"
 msgstr "Koko näyttö"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#| msgid "No Selection"
+msgid "Export Selection..."
+msgstr "Vie valittu teksti..."
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Settings..."
@@ -4674,6 +4955,90 @@ msgstr[1] "jäljellä %d sanaa"
 msgid "image"
 msgstr "kuva"
 
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Western European (Windows-1252)"
+msgstr "Länsieurooppalainen (Windows-1252)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Central European (Windows-1250)"
+msgstr "Keskieurooppalainen (Windows-1250)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Central European (ISO-8859-2)"
+msgstr "Keskieurooppalainen (ISO-8859-2)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Cyrillic (Windows-1251)"
+msgstr "Kyrillinen (Windows-1251)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Russian (KOI8-R)"
+msgstr "Venäläinen (KOI8-R)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Ukrainian (KOI8-U)"
+msgstr "Ukrainalainen (KOI8-U)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+msgid "Cyrillic, DOS (CP866)"
+msgstr "Kyrillinen, DOS (CP866)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Greek (Windows-1253)"
+msgstr "Kreikkalainen (Windows-1253)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Turkish (Windows-1254)"
+msgstr "Turkkilainen (Windows-1254)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Baltic (Windows-1257)"
+msgstr "Balttilainen (Windows-1257)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Hebrew (Windows-1255)"
+msgstr "Heprealainen (Windows-1255)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Arabic (Windows-1256)"
+msgstr "Arabialainen (Windows-1256)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Thai (Windows-874)"
+msgstr "Thai (Windows-874)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Vietnamese (Windows-1258)"
+msgstr "Vietnamilainen (Windows-1258)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Japanese (Shift_JIS)"
+msgstr "Japanilainen (Shift_JIS)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Japanese (EUC-JP)"
+msgstr "Japanilainen (EUC-JP)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Simplified Chinese (GB18030, GBK)"
+msgstr "Yksinkertaistettu kiina (GB18030, GBK)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Traditional Chinese (Big5)"
+msgstr "Perinteinen kiina (Big5)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Korean (EUC-KR)"
+msgstr "Korealainen (EUC-KR)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document
+msgid "Western European (ISO-8859-15)"
+msgstr "Länsieurooppalainen (ISO-8859-15)"
+
+#. TRANSLATORS: A character encoding the reader can choose for a text document; DOS is the operating system
+msgid "Western European, DOS (CP437)"
+msgstr "Länsieurooppalainen, DOS (CP437)"
+
 msgid ""
 "Paperback can't open a RAR archive split into parts. Join the parts into one "
 "archive to read it here."
@@ -5081,7 +5446,7 @@ msgstr "Lisää vaihtoehtoja"
 
 #: kt swift
 msgid "Recent Documents"
-msgstr "Viimeksi avatut asiakirjat"
+msgstr "Äskettäin avatut"
 
 #. TRANSLATORS: Menu item to open the sleep timer; the "(active)" variant is shown while a timer is currently counting down
 #: swift
@@ -5155,7 +5520,7 @@ msgstr "Avoinna tällä hetkellä"
 #. TRANSLATORS: Title of the empty-state view shown when no documents have been opened yet
 #: swift
 msgid "No Recent Documents"
-msgstr "Viimeksi avattuja asiakirjoja ei ole"
+msgstr "Äskettäin avattuja asiakirjoja ei ole"
 
 #. TRANSLATORS: Description text under the "No Recent Documents" empty-state title
 #: swift
@@ -5358,11 +5723,6 @@ msgstr "Puheäänet"
 #: swift
 msgid "New Rule"
 msgstr "Uusi sääntö"
-
-#. TRANSLATORS: Button that saves what was typed and closes the editor, such as a speech rule or a bookmark's note
-#: kt swift
-msgid "Save"
-msgstr "Tallenna"
 
 #. TRANSLATORS: Navigation title for the screen where the user picks which voices a rule applies to
 #: swift
@@ -5586,11 +5946,6 @@ msgstr "Mukautettu ajastin"
 #: kt
 msgid "Back"
 msgstr "Takaisin"
-
-#. TRANSLATORS: Button to confirm and start the sleep timer with the custom minutes entered
-#: kt
-msgid "Start"
-msgstr "Käynnistä"
 
 #. TRANSLATORS: Sentence announced to screen readers with the sleep timer's remaining time; {} is replaced with e.g. "3:45"
 #: kt
@@ -6535,9 +6890,6 @@ msgstr "Kirjan edistyminen"
 
 #. TRANSLATORS: Under the heading shown on Android when no document is open, saying where books come from
 #: kt
-#| msgid ""
-#| "Open EPUB, PDF, Word and many more formats from Files, iCloud Drive, or "
-#| "any app that shares them."
 msgid ""
 "Open EPUB, PDF, Word and many more formats from your phone, Google Drive, or "
 "any app that shares them."
@@ -6548,7 +6900,6 @@ msgstr ""
 
 #. TRANSLATORS: Shown under the Listen screen's progress slider and read with its value: how far through the current chapter the reader is; {} is like "42%, 850 words left" or "4:10 of 12:00, 7:50 left"
 #: swift
-#| msgid "Chapter {}"
 msgid "Chapter: {}"
 msgstr "Luku: {}"
 
@@ -6557,14 +6908,37 @@ msgstr "Luku: {}"
 msgid "Hide images and figures"
 msgstr "Piilota kuvat ja kuvitukset"
 
-#~ msgid "&Password:"
-#~ msgstr "&Salasana:"
+#. TRANSLATORS: Label for the picker choosing how the math formulas in documents are written in the text
+#: kt swift
+#| msgid "No matches."
+msgid "Show math as"
+msgstr "Näytä matemaattiset kaavat"
 
-#~ msgid "Switch to TTS Mode"
-#~ msgstr "Vaihda tekstistä puheeksi -tilaan"
+#. TRANSLATORS: Accessibility action on a paragraph holding a formula, opening it on its own, drawn as math
+#: kt swift
+#| msgid "Formula"
+msgid "Show Formula"
+msgstr "Näytä kaava"
 
-#~ msgid "Switch to Text Mode"
-#~ msgstr "Vaihda tekstitilaan"
+#. TRANSLATORS: Accessibility action on a paragraph holding several formulas, opening one on its own, drawn as math; {} is that formula as the text shows it
+#: kt swift
+#| msgid "Formula"
+msgid "Show Formula: {}"
+msgstr "Näytä kaava: {}"
 
-#~ msgid "No Documents"
-#~ msgstr "Asiakirjoja ei ole"
+#. TRANSLATORS: Item in the Page Layout submenu of the document actions menu: like Automatic, the open document's pages are read in the order the document gives, but every line is kept apart instead of joined into paragraphs. No columns are looked for, so a table's wrapped cells stay together
+#: kt swift
+#| msgid "By columns, ignoring the document's own order"
+msgid "Every Line Apart, in the Document's Order"
+msgstr "Säilytä rivinvaihdot ja asiakirjan mukainen järjestys"
+
+#. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#: kt
+msgid "Reopen with Encoding"
+msgstr "Merkistökoodaus"
+
+#. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+#: kt
+#| msgid "Automatic"
+msgid "Detect Automatically"
+msgstr "Automaattinen tunnistus"

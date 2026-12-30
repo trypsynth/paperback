@@ -12,11 +12,11 @@ use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use zip::ZipArchive;
 
 use crate::{
-	document::{Document, ParserContext},
+	document::{Document, ParserContext, Rendition},
 	parser::{
 		NotThisFormat, Parser,
 		braille::{self, BrailleCode, back_translate_document, keep_braille_document, table_for_code},
-		epub::{parse_epub, rootfiles},
+		epub::{Container, parse_epub, read_container},
 	},
 	util::{package, zip::read_zip_entry_by_name},
 };
@@ -43,25 +43,41 @@ impl Parser for EbrailleParser {
 			.with_context(|| format!("Failed to open eBraille file '{}'", context.file_path))?;
 		let mut archive = ZipArchive::new(BufReader::new(file))
 			.with_context(|| format!("Failed to read eBraille as zip '{}'", context.file_path))?;
-		let renditions = rootfiles(&mut archive)?;
+		let Container { renditions, .. } = read_container(&mut archive)?;
+		let has_mode = |rendition: &Rendition, mode: &str| rendition.access_modes.iter().any(|known| known == mode);
 		// Beside a braille rendition, any other is the print: SBS's books mark it `textual`, but DAISY Pipeline's leave it unmarked.
-		let print =
-			renditions.iter().find(|rendition| rendition.access_mode.as_deref() == Some("textual")).or_else(|| {
-				(renditions.len() > 1)
-					.then(|| renditions.iter().find(|rendition| rendition.access_mode.as_deref() != Some("tactile")))
-					.flatten()
-			});
-		if let Some(print) = print.filter(|_| !context.keep_braille) {
-			tracing::debug!(path = %context.file_path, rendition = %print.path, "ebraille has a print rendition, reading it");
-			return parse_epub(context, Some(&print.path));
-		}
-		let braille_rendition = renditions
-			.iter()
-			.find(|rendition| rendition.access_mode.as_deref() == Some("tactile"))
+		let print = renditions.iter().find(|rendition| has_mode(rendition, "textual")).or_else(|| {
+			(renditions.len() > 1)
+				.then(|| renditions.iter().find(|rendition| !has_mode(rendition, "tactile")))
+				.flatten()
+		});
+		let chosen = renditions.iter().find(|rendition| Some(&rendition.path) == context.rendition.as_ref());
+		let print = print.filter(|_| !context.keep_braille);
+		let usual = print
+			.or_else(|| renditions.iter().find(|rendition| has_mode(rendition, "tactile")))
 			.or_else(|| renditions.first())
 			.context("eBraille container names no package document")?;
+		let read = |rendition: &Rendition| {
+			parse_epub(&ParserContext { rendition: Some(rendition.path.clone()), ..context.clone() })
+		};
+		let print = match chosen {
+			None => print,
+			Some(chosen) if has_mode(chosen, "tactile") => None,
+			Some(chosen) if has_mode(chosen, "textual") => Some(chosen),
+			// Without a mark, the package tells whether it is braille; a book's only rendition always is.
+			Some(chosen) => {
+				let is_print = renditions.len() > 1
+					&& !package::is_braille_package(&read_zip_entry_by_name(&mut archive, &chosen.path)?);
+				is_print.then_some(chosen)
+			}
+		};
+		if let Some(print) = print {
+			tracing::debug!(path = %context.file_path, rendition = %print.path, "ebraille has a print rendition, reading it");
+			return read(print);
+		}
+		let braille_rendition = chosen.unwrap_or(usual);
 		if context.keep_braille {
-			let mut document = parse_epub(context, Some(&braille_rendition.path))?;
+			let mut document = read(braille_rendition)?;
 			keep_braille_document(&mut document);
 			return Ok(document);
 		}
@@ -70,7 +86,7 @@ impl Parser for EbrailleParser {
 		let table = table_for_code(BrailleCode { language: &language, system: &system, cells })
 			.unwrap_or(context.braille_table);
 		tracing::debug!(path = %context.file_path, language, system, table, "back-translating ebraille");
-		let mut document = parse_epub(context, Some(&braille_rendition.path))?;
+		let mut document = read(braille_rendition)?;
 		let (translator, _) = braille::back_translator(table)?;
 		back_translate_document(&mut document, &translator);
 		Ok(document)
@@ -126,27 +142,34 @@ mod book_tests {
 	const NAV: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>toc</title></head><body><nav epub:type="toc"><ol><li><a href="ebraille/one.html#zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</a></li></ol></nav><nav epub:type="page-list"><ol><li><a href="ebraille/one.html#page1">⠼⠁</a></li></ol></nav></body></html>"#;
 	const CHAPTER: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>one</title></head><body><span role="doc-pagebreak" epub:type="pagebreak" id="page1" aria-label="⠼⠁"></span><h1 id="zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</h1><p>⠠⠍⠁⠭ ⠴ ⠁ ⠇⠇ ⠍⠕⠝⠅⠑⠽⠲</p><table><tr><th>⠠⠍⠁⠭</th><td>⠈⠯</td></tr></table></body></html>"#;
 
-	/// `print` is the print rendition's package and chapter, and whether `container.xml` marks it `textual`.
-	fn write_book(dir: &TempDir, name: &str, print: Option<(&str, &str, bool)>) -> String {
+	const TEXTUAL: &str = r#"rend:accessMode="textual""#;
+	const TACTILE: &str = r#"rend:accessMode="tactile""#;
+
+	/// `print` is the print rendition's package and chapter, and what `container.xml` says of it.
+	fn write_book(dir: &TempDir, name: &str, print: Option<(&str, &str, &str)>) -> String {
+		write_book_with(dir, name, (PACKAGE, TACTILE), print)
+	}
+
+	/// `braille` is the braille rendition's package, and what `container.xml` says of it.
+	fn write_book_with(
+		dir: &TempDir,
+		name: &str,
+		(package, mode): (&str, &str),
+		print: Option<(&str, &str, &str)>,
+	) -> String {
 		let path = dir.join_str(name);
 		let mut zip = ZipWriter::new(File::create(&path).expect("create the book"));
 		let options = SimpleFileOptions::default();
-		let rendition = match print {
-			Some((_, _, true)) => {
-				r#"<rootfile full-path="original/package.opf" media-type="application/oebps-package+xml" rend:accessMode="textual"/>"#
-			}
-			Some((_, _, false)) => {
-				r#"<rootfile full-path="original/package.opf" media-type="application/oebps-package+xml"/>"#
-			}
-			None => "",
-		};
+		let rendition = print.map_or_else(String::new, |(_, _, mode)| {
+			format!(r#"<rootfile full-path="original/package.opf" media-type="application/oebps-package+xml" {mode}/>"#)
+		});
 		let container = format!(
-			r#"<?xml version="1.0"?><container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:rend="http://www.idpf.org/2013/rendition" version="1.0"><rootfiles><rootfile full-path="package.opf" media-type="application/oebps-package+xml" rend:accessMode="tactile"/>{rendition}</rootfiles></container>"#
+			r#"<?xml version="1.0"?><container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:rend="http://www.idpf.org/2013/rendition" version="1.0"><rootfiles><rootfile full-path="package.opf" media-type="application/oebps-package+xml" {mode}/>{rendition}</rootfiles></container>"#
 		);
 		let mut files = vec![
 			("mimetype", "application/epub+zip".to_owned()),
 			("META-INF/container.xml", container),
-			("package.opf", PACKAGE.to_owned()),
+			("package.opf", package.to_owned()),
 			("index.html", NAV.to_owned()),
 			("ebraille/one.html", CHAPTER.to_owned()),
 		];
@@ -198,8 +221,8 @@ mod book_tests {
 			.replace(r#"<item id="nav" href="index.html" media-type="application/xhtml+xml" properties="nav"/>"#, "");
 		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><h1>Max at the Zoo</h1><p>Max was a little monkey, in print.</p></body></html>"#;
 		// SBS marks the print rendition `textual`; DAISY Pipeline leaves it unmarked.
-		for marked in [true, false] {
-			let book = write_book(&dir, &format!("zoo-{marked}.ebrl"), Some((&package, chapter, marked)));
+		for mode in [TEXTUAL, ""] {
+			let book = write_book(&dir, &format!("zoo-{}.ebrl", mode.len()), Some((&package, chapter, mode)));
 			let document = EbrailleParser.parse(&ParserContext::new(book)).expect("read the book");
 			assert!(
 				document.buffer.content.contains("Max was a little monkey, in print."),
@@ -210,12 +233,50 @@ mod book_tests {
 	}
 
 	#[test]
+	fn reads_the_rendition_the_reader_chose() {
+		let dir = TempDir::new("ebraille-chosen");
+		let package =
+			PACKAGE.replace("<dc:language>en-Brai-US</dc:language>", "").replace("ebraille/one.html", "one.html");
+		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><p>In print.</p></body></html>"#;
+		let read = |rendition: &str, keep_braille: bool, mode: &str| {
+			let book = write_book(&dir, "zoo.ebrl", Some((&package, chapter, mode)));
+			let context = ParserContext { rendition: Some(rendition.to_owned()), ..ParserContext::new(book) };
+			EbrailleParser.parse(&context.with_keep_braille(keep_braille)).expect("read the book").buffer.content
+		};
+		assert!(read("package.opf", false, TEXTUAL).contains("Max was a little monkey."));
+		assert!(read("package.opf", true, TEXTUAL).contains("⠠⠍⠁⠭"));
+		assert!(read("original/package.opf", true, TEXTUAL).contains("In print."));
+		assert!(read("original/package.opf", true, TACTILE).contains("In print."));
+	}
+
+	#[test]
+	fn tells_braille_from_print_in_a_chosen_rendition_without_a_mark() {
+		let dir = TempDir::new("ebraille-unmarked");
+		let unnamed = PACKAGE.replace("<dc:language>en-Brai-US</dc:language>", "");
+		let package = unnamed.replace("ebraille/one.html", "one.html");
+		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><p>In print.</p></body></html>"#;
+		let read = |chosen: &str, braille: &str, print: Option<&str>| {
+			let print = print.map(|mode| (package.as_str(), chapter, mode));
+			let book = write_book_with(&dir, "zoo.ebrl", (braille, ""), print);
+			let context = ParserContext { rendition: Some(chosen.to_owned()), ..ParserContext::new(book) };
+			EbrailleParser.parse(&context).expect("read the book").buffer.content
+		};
+		for (braille, print) in [(PACKAGE, None), (&unnamed, None), (PACKAGE, Some(TEXTUAL)), (PACKAGE, Some(""))] {
+			let text = read("package.opf", braille, print);
+			assert!(text.contains("Max was a little monkey."), "beside {print:?}: {text}");
+		}
+		for mode in [TEXTUAL, ""] {
+			assert!(read("original/package.opf", PACKAGE, Some(mode)).contains("In print."), "{mode}");
+		}
+	}
+
+	#[test]
 	fn keeps_the_braille_rendition_when_asked_even_beside_a_print_one() {
 		let dir = TempDir::new("ebraille-keep");
 		let package =
 			PACKAGE.replace("<dc:language>en-Brai-US</dc:language>", "").replace("ebraille/one.html", "one.html");
 		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><p>In print.</p></body></html>"#;
-		for print in [None, Some((package.as_str(), chapter, true))] {
+		for print in [None, Some((package.as_str(), chapter, TEXTUAL))] {
 			let book = write_book(&dir, &format!("zoo-{}.ebrl", print.is_some()), print);
 			let document =
 				EbrailleParser.parse(&ParserContext::new(book).with_keep_braille(true)).expect("read the book");

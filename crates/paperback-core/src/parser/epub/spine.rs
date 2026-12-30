@@ -129,12 +129,13 @@ pub(super) struct SpineConversionResult {
 	pub(super) conversion_errors: Vec<String>,
 }
 
-/// Each rayon worker opens its own file so zip reads run across cores instead of serializing through one shared handle. They share `metadata` because rayon runs `map_init` per split rather than per thread, and parsing the directory there took 19 seconds on a book with 165,000 entries.
+/// Each rayon worker opens its own file so zip reads run across cores instead of serializing through one shared handle. They share `metadata` because rayon runs `map_init` per split rather than per thread, and parsing the directory there took 19 seconds on a book with 165,000 entries. `edited` holds the pages to read instead of the file's, by path.
 pub(super) fn convert_spine_items(
 	file_path: &str,
 	metadata: &Arc<ZipArchiveMetadata>,
 	manifest: &HashMap<String, ManifestItem>,
 	spine: &[String],
+	edited: &HashMap<String, String>,
 	render_tables_inline: bool,
 ) -> SpineConversionResult {
 	let open_archive = || {
@@ -147,6 +148,9 @@ pub(super) fn convert_spine_items(
 		.par_iter()
 		.map_init(open_archive, |archive_result, idref| {
 			let item = manifest.get(idref).ok_or_else(|| format!("missing manifest item for {idref}"))?;
+			if let Some(page) = edited.get(&item.path) {
+				return Ok((item, page.clone()));
+			}
 			let archive = archive_result.as_mut().map_err(|err| format!("{} ({err})", item.path))?;
 			let data = read_zip_entry_by_name(archive, &item.path).map_err(|err| format!("{} ({err})", item.path))?;
 			Ok((item, data))

@@ -252,6 +252,7 @@ pub(super) fn parse_settings(cfg: &ConfigManager, path: &str) -> ParseSettings {
 		braille_table_fixed: own_braille_table.is_some(),
 		keep_braille: cfg.get_app_bool("keep_braille", false),
 		encoding: cfg.get_document_encoding(path),
+		rendition: None,
 	}
 }
 
@@ -263,9 +264,10 @@ pub(super) fn parse_with_text(
 	settings: ParseSettings,
 	display: DisplaySettings,
 ) -> Result<DocumentSession, String> {
+	let joins = joins_lines(path) && settings.page_layout.joins_lines();
 	let mut session = DocumentSession::new(&path.to_string_lossy(), password, forced_extension, settings)?;
 	session.set_display_settings(display);
-	restore_recognized(&mut session, path, joins_lines(path) && settings.page_layout.joins_lines());
+	restore_recognized(&mut session, path, joins);
 	Ok(session)
 }
 

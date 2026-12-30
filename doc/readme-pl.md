@@ -154,7 +154,7 @@ Paperback został zaprojektowany przede wszystkim do pracy z klawiaturą. Poniż
 
 Podane skróty dotyczą systemu Windows. Tam, gdzie macOS używa innych, odpowiednik podano w nawiasie. Wynika to głównie z tego, że skróty Ctrl+G, Ctrl+W oraz Alt+Strzałka w lewo i w prawo są w tym systemie zajęte przez inne konwencje systemowe lub aplikacyjne.
 
-Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury amerykańskiej. W innym układzie naciśnij klawisz w tym samym miejscu, niezależnie od jego oznaczenia: na klawiaturze węgierskiej klawisz oznaczony `é` działa jak `;`, a klawisz `á` jak `'`, więc `Ctrl+'` oznacza Ctrl i klawisz `á`. Menu nadal pokazują oznaczenia amerykańskie. W systemie macOS menu pokazują natomiast klawisze z używanego układu.
+W tej instrukcji skróty ze znakami interpunkcyjnymi podano według amerykańskiego układu klawiatury. Jeśli używasz innego układu, naciśnij klawisz w tym samym miejscu, niezależnie od jego oznaczenia. Na przykład na klawiaturze węgierskiej klawisz `é` odpowiada klawiszowi `;`, a `á` klawiszowi `'`. Aby więc użyć skrótu `Ctrl+'`, naciśnij Ctrl i `á`. W systemach Windows i macOS menu pokazują oznaczenia klawiszy zgodne z bieżącym układem klawiatury. W systemie Windows te same oznaczenia znajdziesz też w oknie **Dostosuj skróty klawiszowe**.
 
 ### Menu Plik
 
@@ -192,7 +192,7 @@ Skróty ze znakami interpunkcyjnymi nazwano według klawiszy klawiatury ameryka�
 * `Ctrl+Shift+V`: Otwórz bieżącą treść w Widoku WWW.
 * `Ctrl+U`: Wyświetl źródło dokumentu w nowej karcie.
 
-Jeśli w pliku tekstowym lub w dokumencie HTML, Markdown albo reStructuredText znaki wyświetlają się niepoprawnie, wybierz Widok > Reopen with Encoding i wskaż kodowanie użyte przy zapisie pliku. Paperback wczyta dokument ponownie i zapamięta wybrane kodowanie dla tego dokumentu. Opcja Detect Automatically przywraca automatyczne rozpoznawanie kodowania.
+Jeśli w pliku tekstowym lub w dokumencie HTML, Markdown albo reStructuredText znaki wyświetlają się niepoprawnie, wybierz **Widok > Otwórz ponownie z wybranym kodowaniem** i wskaż kodowanie użyte przy zapisie pliku. Paperback wczyta dokument ponownie i zapamięta dla niego wybrane kodowanie. Aby przywrócić automatyczne rozpoznawanie kodowania, wybierz **Rozpoznaj automatycznie**.
 
 ### Menu Przejdź
 
@@ -297,10 +297,10 @@ Scribe for Documents to usługa internetowa firmy Pneuma Solutions, która zwię
 
 * **Logowanie:** na karcie **Scribe** w **Ustawieniach** wybierz **Zaloguj się...**, aby otworzyć przeglądarkę. Zaloguj się w niej i wróć do Paperbacka. Na karcie zobaczysz informacje o koncie i liczbę pozostałych stron. Przycisk **Zarządzaj kontem...** otwiera konto w witrynie Scribe. Paperback przechowuje dane logowania w Menedżerze poświadczeń w Windows lub w Pęku kluczy w macOS. Przycisk **Wyloguj się** usuwa te dane.
 * **Domyślne ustawienia konwersji:** na karcie **Scribe** ustawisz też domyślne opcje nowych konwersji dla swojego konta: język i dialekt, głos, jego płeć i tempo mowy oraz tablicę brajlowską i liczbę znaków brajlowskich w wierszu. Z tych samych ustawień korzystają witryna i aplikacje Scribe. Wybierz **OK**, aby je zapisać.
-* **Usługi > Scribe > Przekonwertuj dokument...** konwertuje otwarty dokument lub inny wskazany plik. Przed rozpoczęciem Paperback podaje, ile stron wykorzysta konwersja i ile jeszcze pozostało na koncie. Jeśli limit nie wystarczy, Scribe przygotuje bezpłatny podgląd pierwszych stron. Strony pojawiają się w miarę przesyłania przez Scribe, więc możesz zacząć czytać przed zakończeniem konwersji. Wynik konwersji otwartego dokumentu pojawia się na jego karcie.
-* **Usługi > Scribe > Moje dokumenty...** wyświetla dokumenty zapisane na koncie Scribe. Możesz otworzyć je ponownie lub przenieść do kosza. Po 7 dniach Scribe trwale usuwa dokument z kosza.
+* **Usługi > Scribe > Przekonwertuj dokument...** konwertuje otwarty dokument lub inny wskazany plik. Przed rozpoczęciem Paperback podaje, ile stron wykorzysta konwersja i ile jeszcze pozostało na koncie. Jeśli limit nie wystarczy, Scribe przygotuje bezpłatny podgląd pierwszych stron. Strony pojawiają się w miarę przesyłania przez Scribe, więc możesz zacząć czytać przed zakończeniem konwersji. Podczas konwersji całego pliku PDF pasek stanu pokazuje postęp w procentach. Wynik konwersji otwartego dokumentu pojawia się na jego karcie.
+* **Usługi > Scribe > Moje dokumenty...** wyświetla dokumenty zapisane na koncie Scribe. Każdy z nich możesz ponownie otworzyć, zapisać w pliku lub przenieść do kosza. Po 7 dniach Scribe trwale usuwa dokument z kosza. Przycisk **Zapisz jako...** pozwala zapisać dokument jako książkę w formacie EPUB, dokument programu Word, plik PDF, stronę internetową, plik brajlowski, książkę mówioną w formacie DAISY, nagranie MP3 lub książkę w formacie MOBI. Przygotowanie pliku może trochę potrwać. Anulowanie zapisu nie przerywa konwersji w Scribe. Gdy ponownie wybierzesz **Zapisz jako...** i wskażesz ten sam format, Paperback pobierze gotowy plik lub poczeka, aż Scribe go przygotuje. Po zapisaniu pliku Paperback zapyta, czy go otworzyć.
 
-Paperback nie zachowuje kopii wyniku konwersji. Wynik pozostaje na koncie Scribe.
+Wynik konwersji pozostaje na koncie Scribe. Paperback nie zapisuje automatycznie jego kopii. Jeśli chcesz zachować pozycję czytania i zakładki, zapisz dokument na dysku i czytaj zapisaną kopię.
 
 ## iOS i Android
 
@@ -357,7 +357,7 @@ Menu Więcej opcji zawiera pozostałe funkcje. Polecenia dotyczące otwartej ksi
 * **Przejdź do:** przenosi do wybranego wiersza, strony lub pozycji wyrażonej procentowo. Rodzaj pozycji wybiera się w polu Tryb.
 * **Ostatnie dokumenty:** lista wszystkich otwieranych dokumentów. W iOS otworzysz ją po przytrzymaniu przycisku Otwórz książkę. Gdy nie ma otwartego dokumentu, kilka ostatnich pozycji znajdziesz też na ekranie głównym. Na pełnej liście przy każdym dokumencie podany jest stan: obecnie otwarty, zamknięty lub brak pliku. Każdy dokument ma dwie akcje czytnika ekranu: Usuń usuwa go z listy, a Zlokalizuj pozwala wskazać plik po jego przeniesieniu. Polecenie Wyczyść listę ostatnich dokumentów opróżnia listę, ale nie usuwa samych dokumentów.
 * **Zamknij wszystkie** (w iOS przy co najmniej dwóch otwartych kartach przytrzymaj dowolną z nich lub użyj akcji czytnika ekranu na tej karcie)**:** zamyka wszystkie otwarte dokumenty.
-* **Reopen with Encoding (Android, w plikach tekstowych oraz dokumentach HTML, Markdown i reStructuredText):** jeśli znaki wyświetlają się niepoprawnie, wybierz właściwe kodowanie. Paperback wczyta dokument ponownie i zapamięta dla niego wybrane kodowanie.
+* **Otwórz ponownie z wybranym kodowaniem (Android, w plikach tekstowych oraz dokumentach HTML, Markdown i reStructuredText):** jeśli znaki wyświetlają się niepoprawnie, wybierz właściwe kodowanie. Paperback wczyta dokument ponownie i zapamięta dla niego wybrane kodowanie.
 * **Informacje o dokumencie:** tytuł, autor, nazwa pliku, postęp czytania oraz liczba słów, wierszy i znaków. W przypadku audiobooka podawana jest też liczba plików, a jeśli Paperback potrafi to ustalić, również całkowity i średni czas ich trwania.
 * **Eksport (Eksport dokumentu w iOS, Eksportuj jako w Androidzie):** zapisuje dokument jako zwykły tekst, HTML lub Markdown.
 * **Wyłącznik czasowy:** zatrzymuje czytanie po 5, 10, 15, 30, 45 lub 60 minutach albo po podanym przez Ciebie czasie. Otwórz go ponownie, gdy jest włączony, aby sprawdzić pozostały czas lub go anulować.
@@ -442,7 +442,7 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * W systemie Windows polecenie Skanuj dokument... obsługuje kamery do dokumentów, takie jak PEARL firmy Freedom Scientific. Po każdym naciśnięciu przycisku Skanuj następną stronę kamera robi jedno zdjęcie. Paperback rozjaśnia je przed rozpoznaniem tekstu.
 
 ##### Czytanie na głos
-* W systemie Windows można teraz czytać na głos także przy użyciu głosów 32-bitowych. Po zainstalowaniu środowiska SAPI 4 na karcie Dźwięk w Ustawieniach pojawia się osobny silnik SAPI 4, obsługujący m.in. głosy Microsoft Sam, Mary i Mike oraz syntezatory TruVoice i IBM ViaVoice. Głosy 32-bitowe SAPI 5 są dostępne razem z pozostałymi głosami SAPI 5. Jeśli starszy syntezator ulegnie awarii, książka pozostanie otwarta. Paperback pominie akapit, którego nie udało się odczytać, i spróbuje czytać dalej.
+* W systemie Windows można teraz czytać na głos także przy użyciu głosów 32-bitowych. Po zainstalowaniu środowiska SAPI 4 na karcie Dźwięk w Ustawieniach pojawia się osobny silnik SAPI 4, obsługujący m.in. głosy Microsoft Sam, Mary i Mike oraz syntezatory TruVoice i IBM ViaVoice. Głosy 32-bitowe SAPI 5 są dostępne razem z pozostałymi głosami SAPI 5. Przy nazwie głosu SAPI 5 zainstalowanego dla wszystkich użytkowników podano, czy jest to wersja 32-bitowa, czy 64-bitowa. Głosy zainstalowane tylko dla bieżącego użytkownika pojawiają się na liście raz, bez oznaczenia wersji. Po zaznaczeniu pola wyboru z listy znikną tylko te głosy 32-bitowe, które masz też w wersji 64-bitowej. Jeśli starszy syntezator ulegnie awarii, książka pozostanie otwarta. Paperback pominie akapit, którego nie udało się odczytać, i spróbuje czytać dalej.
 
 ##### Nowe formaty
 * Pliki japońskiego brajla z programu BES i innych edytorów zapisujących w tym formacie (`.bes`, `.bet`). Paperback przekształca tekst na zapis w kanie i zachowuje nagłówki oznaczone przez osobę przygotowującą zapis brajlowski.
@@ -452,7 +452,7 @@ Uwaga: publiczne sponsorowanie w GitHub traktuję jako podstawę do automatyczne
 * W macOS VoiceOver rozpoznaje odnośniki w dokumencie jako łącza i wymienia je na liście łączy na pokrętle. Kliknięcie odnośnika otwiera go tak samo jak naciśnięcie klawisza `Enter`.
 * Przy próbie otwarcia książki Kindle kupionej w sklepie Amazon lub książki EPUB z zabezpieczeniem Adobe, Apple lub Readium LCP Paperback informuje o ochronie DRM. Wcześniej komunikat sugerował uszkodzenie pliku.
 * Nowy układ stron PDF i XPS zachowuje kolejność zapisaną w dokumencie oraz podział na wiersze. W PDF nie wykrywa kolumn, dzięki czemu kolejne wiersze tej samej komórki tabeli pozostają razem. Opcję znajdziesz na karcie Dokumenty w Ustawieniach oraz w menu Widok > Układ strony. Paperback przenosi do tego trybu dotychczasowe ustawienie wyłączające scalanie wierszy. W wierszu poleceń ten sam układ wybiera `pb --layout drawn-lines`.
-* Polecenie Reopen with Encoding pozwala ponownie wczytać plik tekstowy lub dokument HTML, Markdown albo reStructuredText z wybranym kodowaniem znaków, bez zmieniania pliku. Jest dostępne w menu Widok, a na Androidzie w menu Więcej opcji. W wierszu poleceń `pb --encoding` pozwala wskazać kodowanie przy wczytywaniu pliku, a `pb --list-encodings` wypisuje nazwy dostępnych kodowań.
+* Polecenie **Otwórz ponownie z wybranym kodowaniem** pozwala wskazać kodowanie znaków dla konkretnego pliku tekstowego lub dokumentu HTML, Markdown albo reStructuredText. Paperback wczyta dokument ponownie bez zmiany zawartości pliku. Polecenie znajdziesz w menu Widok, a na Androidzie w menu Więcej opcji. W wierszu poleceń `pb --encoding` pozwala wskazać kodowanie przy wczytywaniu pliku, a `pb --list-encodings` wypisuje nazwy dostępnych kodowań.
 
 #### Zmieniono
 * Paperback częściej poprawnie rozpoznaje starsze kodowania plików tekstowych, np. Windows-1250 i Windows-1251, gdy tekst jest w języku ustawionym w aplikacji. Jeśli Paperback działa po angielsku, przy rozpoznawaniu kodowania bierze pod uwagę język systemu.
