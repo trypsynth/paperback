@@ -2,19 +2,15 @@
 
 ## Introduction
 
-Paperback is a reader for ebooks, documents, and audiobooks. EPUBs, PDFs, Word files, and more open side by side in tabs, and you move through, search, and bookmark them all with the same commands. It can read any of them out loud, too.
+Paperback opens ebooks, documents, and audiobooks, in more than thirty formats. Each one gets its own tab, and you move around, search, and bookmark them all with the same commands. Paperback can also read to you out loud, and scan paper and turn it into text. It works fully with screen readers, and if you read by sight, you can change the font, colors, and spacing.
 
-Paperback works fully with screen readers, but it isn't only for blind readers: you can choose the font, size, colors, and spacing that suit you.
-
-## System Requirements
-
-Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux systems. On iPhone and iPad it needs iOS 17 or later, and on Android it needs Android 7 or later. The phone apps are on the App Store and Google Play.
+I made it because I needed a different app for everything I read. In college, my professors sent out PowerPoint and Word files, my PDFs opened in a web browser, and my own books were mostly EPUBs, which needed yet another app. I'm blind, so that was also a different set of commands to learn each time. One summer I sat down to hack on something better for a couple of days, and it turned into the reader I wanted. If a book doesn't open right in it, [send it to me](https://paperback.dev/support), and I'll fix it.
 
 ## Getting started
 
 ### Installing Paperback
 
-Get Paperback from [paperback.dev/downloads](https://paperback.dev/downloads). It's free on Windows, macOS, and Linux.
+Get Paperback from [paperback.dev/downloads](https://paperback.dev/downloads). It's free on Windows 10 and later, macOS 15 and later, and most Linux systems.
 
 * On Windows, run the installer. It asks whether Paperback should be your default app for EPUB books and PDFs. If Windows warns you that it doesn't recognize the app, choose "More info", then "Run anyway".
 * On macOS, open the `.dmg` and drag Paperback to your Applications folder.
@@ -50,82 +46,6 @@ Add `Shift` to a letter to go the other way. For sections, it's `[`.
 If you hear something like "No headings.", the book doesn't have any. Plenty don't.
 
 You can change every shortcut in Paperback with Customize Keyboard Shortcuts, on the General tab of Settings.
-
-## Features
-
-* Needs nothing else installed to start reading.
-* Big books open in a moment, even on an old computer.
-* Keeps as many documents open in tabs as you like.
-* Saves your exact reading position across every document you open.
-* Optionally remembers what documents you had open when you closed the program, and restores them on next launch.
-* Includes navigation functionality similar to that found in the web browsing mode of many screen readers to quickly and easily navigate through documents.
-* Includes a robust find dialog, including features such as history and regular expression support.
-* Can be run entirely portably, or installed with file associations automatically set up.
-* Opens more than twenty formats, listed under Currently supported file types.
-* Lays a book out to read comfortably by sight: pictures in place, space around headings, an optional paper-colored page, and, under Settings > Appearance, lines limited to about as many characters as you choose, which a screen reader then reads line by line too.
-* Reads any document out loud in the voice you choose, as fast or slow as you like.
-* Plays audio books, with adjustable speed and bookmarks that remember the exact time.
-* Reads scanned PDF pages with the OCR built into Windows and macOS, or with Tesseract on Linux.
-* Scans paper documents from a flatbed or document feeder scanner, saying each step out loud, and reads them with OCR.
-* Bookmarks and notes, so you can mark your place and come back to it.
-* Every keyboard shortcut can be changed.
-* Opens documents straight from http and https links, and downloads them again when you reopen them or press `F5`, keeping your reading position and bookmarks. When restoring the documents you had open, it downloads again the ones from links that were 2 MB or smaller.
-* Comes with `pb`, a command line tool that converts any supported document to HTML, Markdown, or plain text. It takes as many documents as you give it, expands `*.pdf` and the like itself so the same command line works on Windows, and can write one file per document into a folder, converting several at once (`--jobs` sets how many). It can also read a list of documents from a file or from stdin with `--files-from`, and convert documents straight from http and https links.
-* Converts documents with Scribe for Documents, Pneuma Solutions' accessibility service, on Windows and macOS, and reads the result as it arrives.
-
-## Screen Reader Compatibility
-
-Paperback works well with all major screen readers. There are, however, two known issues for JAWS users.
-
-### JAWS and Braille Displays
-
-If you use JAWS with a Braille display, you may find that long paragraphs are truncated when panning forward with your display's navigation keys. The read current paragraph command is also affected. This is a bug in JAWS's handling of the RICHEDIT50W text control, not something in Paperback itself, and one that took quite a while to surface a fix for given Vispero's enthusiasm for responding to issues with open source software.
-
-The workaround, eventually surfaced through the JAWS discussion group after months of waiting, is to edit `paperback.jcf` and set "Braille Presentation and Panning" to "Always use DOM if available". You'll also want to enable "Pan Text by Paragraph", otherwise your display will stay on the active paragraph rather than advancing. With both settings in place, panning should work correctly.
-
-### JAWS and Paperback's messages
-
-Paperback says things like "No pages." or "This document has no audio." as accessibility notifications, which is what lets a screen reader speak them over whatever it is saying. JAWS only acts on those when "Enable accessible notification events" is switched on for the application, and on some machines it is not.
-
-If JAWS says nothing when you press a key that should report something, open Settings Center with Paperback in front (`Insert+6`), search for "notification", and tick "Enable accessible notification events". That writes the setting to `paperback.jcf`, so it applies to Paperback alone.
-
-## Currently supported file types
-
-Paperback supports the following formats and extensions:
-
-* Audio files (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), split into chapters when a FLAC, Ogg, or Opus file has them
-* BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
-* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, and `.brl` from Duxbury and MicroBraille, `.pef`). An English book is read in the code it's in, EBAE or UEB, even when your table is the other one, since the file doesn't say which. View > Braille Code sets the code for one book by hand.
-* Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
-* Comic book archives (`.cbz`, `.cbr`)
-* CHM help files (`.chm`)
-* DAISY books (`.opf`, `.zip`)
-* eBraille books, read in print when they include it, and otherwise back-translated with the braille code they name (`.ebrl`, or the `.opf` of one that isn't zipped)
-* EPUB books (`.epub`, or the `.opf` of one that isn't zipped)
-* FB2 ebooks (`.fb2`)
-* GNU Info manuals (`.info`, gzipped or not, and split manuals opened from any of their parts)
-* HTML documents (`.htm`, `.html`, `.shtml`, `.xhtml`)
-* Kurzweil 1000 books, with their bookmarks as a table of contents, their links and their text notes (`.kes`)
-* Manual pages, both `man` and BSD `mdoc` (`.1` to `.9`, `.man`, `.roff`, and the gzipped forms of each)
-* Markdown documents (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
-* Microsoft Word documents (`.docx`, `.docm`, `.doc`)
-* M4B audiobooks (`.m4b`)
-* MOBI/Kindle books (`.mobi`, `.azw`, `.azw3`)
-* MP3 audiobooks (`.mp3`)
-* OpenDocument presentations (`.odp`, `.fodp`)
-* OpenDocument text files (`.odt`, `.fodt`)
-* OS/2 help files and books, with their pictures (`.inf`, `.hlp`)
-* PDF documents (`.pdf`)
-* Qt help files, the documentation Qt Assistant and Qt Creator read, such as Qt's and CMake's own (`.qch`)
-* QRead books, the copies QRead saved of each book it opened (`.qrd`)
-* PowerPoint presentations (`.pptx`, `.pptm`, `.ppt`)
-* RAR archives of books, which open as a zip does, with a list to pick from when one holds several (`.rar`)
-* reStructuredText documents (`.rst`, `.rest`)
-* RTF documents (`.rtf`)
-* Windows Write documents (`.wri`)
-* WinHelp files (`.hlp`)
-* XPS and OpenXPS documents (`.xps`, `.oxps`)
-* Plain text and log files (`.txt`, `.log`)
 
 ## Finding your way around
 
@@ -264,296 +184,489 @@ If skipping stops at the end of a chapter, turn on "Seeking past the end of a ch
 
 `Ctrl+Shift+S` sets a sleep timer. When the time is up, Paperback saves your place and closes. Press `Ctrl+Shift+S` again to cancel it. The status bar shows how long is left.
 
-## Scanning documents
+## Scanning and OCR
 
-File > Scan Document scans paper with your scanner and opens it as a document you can read, search, and export. Paperback uses your system's own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system's own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.
+OCR turns a picture of text into text you can read. Paperback uses the OCR built into Windows and macOS, which reads the languages you've added in your system settings. On Linux, install Tesseract and its language packages from your package manager.
 
-### Choosing a scanner
+### Scanned PDFs
 
-The first time, Paperback looks for scanners, which can take a few seconds, and lists them. After that it uses the scanner you used last, so a scan is one menu item and one press of Enter. To use a different scanner, choose Find Other Scanners in the Scan Document dialog.
+Some PDFs are only pictures of their pages. Paperback shows "[Image only. Press enter to OCR.]" on each one, and pressing `Enter` there reads that page.
 
-In the Scan Document dialog you choose:
+To read them all, press `Ctrl+Shift+O` for Batch OCR and choose OCR. You can give it a range of pages instead. It skips pages that already have text, unless you check "Include text pages too". To stop it, press `Ctrl+Shift+O` again.
 
-* Source: Flatbed (the glass), Document feeder, one side, or Document feeder, both sides. Only the sources your scanner has are listed.
-* Color: Grayscale, the default, or Color. OCR reads grayscale as well as color, and grayscale pages are a third of the size.
-* Resolution: 300 DPI by default, which is what OCR works best at. Not every scanner offers every resolution; if yours doesn't, Paperback says so.
-* Skip blank pages, for the document feeder. It's off unless you turn it on. See below.
+Some PDFs have text that's nonsense, usually from bad OCR done by somebody else. `Ctrl+Shift+R` reads the page you're on again and replaces what was there. It works in comic books too.
 
-Paperback remembers these settings for each scanner separately.
+Paperback saves the text it recognizes, and it's still there the next time you open the document.
 
-### Scanning from the flatbed
+### Text in pictures
 
-Put a page face down on the glass and choose Scan. Paperback scans it, reads it with OCR, opens the document, and tells you the page number and how many words it found, for example "Page 1: 245 words." For languages written without spaces between words, such as Chinese, Japanese, or Thai, it counts characters instead. Then put the next page on the glass and press Enter to scan it, or press Escape to finish. When you finish, you're taken to the document, at the first page.
+Press `Enter` on a picture to read any text in it. If the picture is also a link, `Enter` follows the link, and the context menu (`Shift+F10`) has the command for reading it. The same menu saves the picture to a file.
 
-### Scanning from the document feeder
+### Scanning paper
 
-Load the pages and choose Scan. Paperback scans them all, announces the first page as its text is read, and then says how many pages it has so far every few seconds, so speech doesn't fall behind the feeder. Every page is kept; one with nothing on it is noted as looking blank, since it might be the wrong side up. When the feeder is empty it tells you how many pages it scanned, followed by anything it noticed about particular pages (turned, blank, not lined up). To scan more pages into the same document, load them and press Enter; press Escape to finish. If you press Escape while the feeder is still scanning, Paperback asks before stopping it.
+File > Scan Document scans paper with your scanner and opens it as a document. Paperback speaks each step, and the scanner's own window never opens.
 
-Document feeder, both sides, scans the front and back of every sheet and keeps both.
+Any scanner that works in your system's own scanning app should work here, including network ones. On Linux, install `sane-utils`, and `sane-airscan` for network scanners.
 
-If you check Skip blank pages, Paperback leaves out the blank pages, or sides, so a stack printed on one side comes out as just its printed pages, and with both sides, whichever way up you loaded it. A page counts as blank if it has no ink on it, or if its only ink is show-through from the other side of thin paper. A page with ink that OCR can't read, such as a photo, handwriting, a table of figures, or a language the OCR isn't set up for, is kept, and noted as having no text found. The option is off by default, since a page with only a faint signature could still look blank. With it on, at the end Paperback sums up, for example "5 sheets, 7 pages, 3 blank sides skipped." If several pages in a row have ink but no readable text, Paperback mentions that the OCR language might not match the document.
+The first time, Paperback looks for scanners and lists them. After that it uses the one you used last. Find Other Scanners looks again. You can choose:
 
-The document opens after the first page has been read, and later pages appear in it as they're read, so you can look at what's there while the rest are scanned. While the Scanning window is open the document catches up every second or so; after you close it, the pages still being read are added once they're all done, so the text under your cursor doesn't change while you read, and Paperback tells you the final page count then. Until that point you can't save or close the scan, and quitting asks first, since the last pages would be lost.
+* Source: the flatbed, or one or both sides of each sheet in the document feeder.
+* Color: grayscale or color. OCR reads both equally well, and grayscale files are a third of the size.
+* Resolution: 300 DPI is best for OCR.
+* Skip blank pages: this is for the document feeder, and it's off to begin with. A page with only a faint signature on it can look blank.
 
-If a page can't be saved, for example because the disk is full, Paperback stops the scan and says so; the pages before it are safe.
+Paperback remembers these for each scanner.
 
-### When a page needs attention
+### Using the flatbed
 
-Paperback tells you, in plain words, when something about a page looks wrong:
+Put a page face down on the glass and choose Scan. Paperback reads it and tells you what it got, such as "Page 1: 245 words." Put the next page down and press `Enter`, or press `Escape` when you're done.
 
-* A page upside down or sideways is turned the right way up automatically, and Paperback says so briefly, for example "Page 3 was upside down; corrected." You don't need to do anything.
-* A blank page is usually one placed the wrong side up. On the flatbed, Paperback stops and asks: turn the page over and choose Rescan, or choose Skip to leave it out. From the document feeder, a blank page is kept and announced as looking blank, unless Skip blank pages is on, in which case it's left out and counted.
-* Very little text, or text that touches the edge of the scan, can mean the page isn't lined up. Paperback says so but doesn't stop: on the flatbed, a Rescan button appears beside Scan Next Page. Straighten the page and choose Rescan to scan it again in its place, or just press Enter to go on to the next page. From the document feeder it tells you which page it was.
+If a page looks blank, it's probably the wrong side up. Turn it over and choose Rescan, or choose Skip to leave it out. If a page has very little text, or its text runs off the edge, it probably isn't straight, and Paperback offers Rescan for that too.
 
-### Saving what you scanned
+### Using the document feeder
 
-A new scan is a work in progress, kept in the `scans` folder in Paperback's settings folder until you save it. To keep it, choose File > Save Scan As and pick where it goes. It's saved as a comic book archive (`.cbz`) of the page images, which Paperback and other comic book readers open. The text Paperback read is stored inside the archive, beside each page, so reopening it, even on another computer, doesn't run OCR again; other comic readers simply ignore it. After saving, the saved copy is the one open in Paperback.
+Load your pages and choose Scan. The document opens once the first page has been read, and you can start reading while the rest are scanned. When the feeder is empty, Paperback says how many pages it scanned and which ones had problems. Load more and press `Enter` to add them to the same document, or press `Escape` to finish.
 
-To send or print a scan, pick another file type in Save Scan As:
+Pages that were upside down or sideways are turned the right way up, from the flatbed or the feeder.
 
-* JPEG images (`.jpg`) saves each page as a picture. One page is saved under the name you give, and several get their number after it, such as `Receipt 1.jpg` and `Receipt 2.jpg`.
-* PDF documents (`.pdf`) keeps all the pages together in one file, each at its size on paper.
+With "Skip blank pages" on, a page with ink on it is always kept, even when OCR can't read it. Photos and handwriting stay in. Without it, blank pages are kept, and Paperback tells you which ones they were.
 
-Both hold only pictures of the pages, not the text Paperback read, so the scan stays open and still counts as unsaved. If you save one of these when you're asked about closing an unsaved scan, Paperback closes the scan and deletes it once the file is saved.
+You can't save or close a scan until its last page has been read.
 
-When you close a scan you haven't saved, Paperback asks whether to save it first. If you choose Don't Save, the scan is deleted.
+### Saving a scan
 
-Paperback never deletes a scan you haven't chosen to delete. A scan still open when you quit comes back the next time if Paperback is set to reopen your documents. Otherwise, or if it wasn't reopened, Paperback tells you at start how many unsaved scans it found from last time and offers to open them: choose Open, Delete (which asks you to confirm), or Keep for Later to be asked again next time. If Paperback closed unexpectedly while adding a page, the scan is repaired at the next start: every page that was complete is kept, and Paperback tells you so.
+File > Save Scan As saves a comic book archive (`.cbz`) of the pages, with their text inside. Paperback opens it on any computer without running OCR again, and other comic book readers show the pages.
 
-To save just the text, use File > Export to Plain Text or Export to Markdown. To read a page again, use Recognize Current Page (`Ctrl+Shift+R`).
+You can also save a PDF, or a JPEG of each page, to print or send to somebody. Those have only the pictures and not the text, so Paperback still treats the scan as unsaved. For only the text, use File > Export.
 
-On Linux, scanning needs SANE: install `sane-utils`, and `sane-airscan` for network scanners, from your package manager. If SANE isn't installed, Paperback says so.
+Paperback asks before it closes a scan you haven't saved. If you quit with one open, or Paperback crashes, the scan is still there the next time you start it.
 
-## Keyboard shortcuts
+## Braille books
 
-Paperback is designed for keyboard-first use. Here are the current shortcuts.
+Paperback opens BRF, PEF, eBraille, and BES files, and braille books from BARD, and turns them back into print. They work with speech, Find, and everything else, like any other book.
 
-Shortcuts below are for Windows. Where macOS differs, the equivalent is noted in parentheses — mainly because Ctrl+G, Ctrl+W, and Alt+Left/Right are already claimed by other system or app conventions on that platform.
+English BRF files don't say whether they're in EBAE or UEB, so Paperback works it out from the text. If it gets a book wrong, choose the right one from View > Braille Code. For other languages, choose the code under "Braille code of BRF and PEF books" on the Documents tab of Settings. eBraille and BARD books say which code they're in.
 
-Punctuation shortcuts are named after the keys of a US keyboard. On another layout, press the key in the same place, whatever it's labelled: on a Hungarian keyboard, the key labelled `é` works as `;` and the one labelled `á` as `'`, so `Ctrl+'` means Ctrl and the `á` key. On Windows and macOS, menus show the keys your own layout uses instead, and on Windows Customize Keyboard Shortcuts does too.
+Japanese books come back as kana, because braille doesn't record the kanji.
 
-### File menu
+If you read on a braille display, turn on "Keep braille books in braille, for reading on a braille display" on the Documents tab. You then get the braille as it was written.
 
-* `Ctrl+O`: Open a document.
-* `Ctrl+L` (macOS: `Cmd+Option+O`): Open a document from a web link.
-* Scan Document and Save Scan As have no shortcuts of their own; you can give them one in Customize Keyboard Shortcuts.
-* `Ctrl+F4` (macOS: `Cmd+W`): Close the current document.
-* `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Close all open documents.
-* `Ctrl+Shift+T`: Reopen the last closed document.
-* `Ctrl+R`: Show the "All Documents" dialog (from Recent Documents).
-* `Ctrl+Shift+C`: Open containing folder.
-* `Ctrl+Shift+E`: Export document data (`.paperback`).
-* `Ctrl+Alt+E`: Export bookmarks and notes as a readable text or HTML file.
-* `Ctrl+Shift+I`: Import document data (`.paperback`).
-* `Ctrl+E`: Export the current document to plain text.
-* `Ctrl+Q`: Exit (Windows only; on macOS this is under the app menu instead).
+## Changing how books look
 
-### Edit menu
+These are all on the Appearance tab of Settings:
 
-* `Ctrl+F`: Show the Find dialog.
-* `F3` (macOS: `Cmd+G`): Find next.
-* `Shift+F3` (macOS: `Cmd+Shift+G`): Find previous.
-* `Alt+F9` (macOS: `Cmd+F9`): Mark the beginning of a selection, so everything from here to wherever you get to can be copied in one go.
-* `Alt+F10` (macOS: `Cmd+F10`): Copy everything from the marked beginning of the selection to the current position.
-* `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Jump back to the marked beginning of the selection, leaving the mark in place.
-* `F6`: Expand the selection incrementally by word, sentence, line, paragraph, page, and entire document. On macOS and Linux, the line step is skipped, as it would select the same text as the paragraph step.
-* `Shift+F6`: Reduce the incremental selection back by one level, restoring the previous selection boundaries.
-* `Ctrl+F6` (macOS: `Cmd+F6`): Read the currently selected text (announcing only what is selected, such as "Page selected.", "2 pages selected." or "Document selected.", when the selection is whole pages or the entire document).
+* Font, with its size and color. Choose Font opens your system's font window.
+* Background color. Use Paper Color gives you a warm off-white, or a warm near-black if your text is light.
+* Word wrap, which you can also turn on and off with `Ctrl+Alt+W`.
+* Limit line length keeps lines to about the number of characters you choose, from 20 to 200. It needs word wrap on. Your screen reader reads the shorter lines too.
+* Line, paragraph, and letter spacing.
+* Text alignment.
 
-### View menu
+`F11` (`Control+Cmd+F` on macOS) is full screen.
 
-* `F5`: Re-read the current document from disk, or download it again if it was opened from a link. Works whether or not "Automatically reload changed documents" is switched on in Settings.
-* `Ctrl+Alt+W`: Toggle word wrap.
-* `F11` (macOS: `Control+Cmd+F`, i.e. Control+Command+F): Toggle full screen.
-* `Ctrl+Shift+V`: Open current content in Web View.
-* `Ctrl+U`: View the document source in a new tab.
+## Changing how documents are read
 
-If the letters in a plain text, HTML, Markdown, or reStructuredText document come out wrong, choose the character encoding it was written in from View > Reopen with Encoding. Paperback reads the document again in that encoding, and remembers it for that document. Detect Automatically goes back to letting Paperback work it out.
+### PDFs that read out of order
 
-### Go menu
+A PDF can store its text in any order, and some put the second column in the middle of the first. Open View > Page Layout and try these:
 
-* `Ctrl+T`: Show table of contents.
-* `F7`: Show elements list.
-* `Ctrl+G` (macOS: `Cmd+L`): Go to line.
-* `Ctrl+Shift+G` (macOS: `Cmd+Shift+L`): Go to percent.
-* `Ctrl+P`: Go to page (when supported by the current document).
-* `=`: Announce your current reading percentage and page, e.g. "15%, page 30". The page is left out for documents that have no page numbers. In an audio book, how far in you are and how long it runs come after, e.g. "15%, 1:02:03 of 10:30:00".
-* `Alt+Left` (macOS: `Cmd+[`): Go back in navigation history.
-* `Alt+Right` (macOS: `Cmd+]`): Go forward in navigation history.
-* `[`: Previous section.
-* `]`: Next section.
-* `Shift+H`: Previous heading.
-* `H`: Next heading.
-* `Shift+1` through `Shift+6`: Previous heading at level 1-6.
-* `1` through `6`: Next heading at level 1-6.
-* `Shift+P`: Previous page.
-* `P`: Next page.
-* `Shift+K`: Previous link.
-* `K`: Next link.
-* `Shift+G`: Previous image.
-* `G`: Next image.
-* `Shift+F`: Previous figure.
-* `F`: Next figure.
-* `Shift+T`: Previous table.
-* `T`: Next table.
-* `Shift+M`: Previous formula.
-* `M`: Next formula.
-* `Shift+S`: Previous separator.
-* `S`: Next separator.
-* `Shift+L`: Previous list.
-* `L`: Next list.
-* `Shift+I`: Previous list item.
-* `I`: Next list item.
-* `Shift+,`: Go to the start of the current container (list or table).
-* `,`: Go past the end of the current container (list or table).
+* Automatic follows the order the PDF gives, and joins its lines into paragraphs. This is the default.
+* By Columns ignores that order and works out the columns from where the text is on the page.
+* By Columns, Every Line Apart does the same, without joining lines. It's good for poetry and code.
+* Every Line Apart, in the Document's Order follows the PDF's order without joining lines.
 
-### Bookmarks menu
+Paperback remembers your choice for that document. To change it for all of them, use the Documents tab of Settings. XPS files work the same way.
 
-* `Ctrl+Shift+B`: Toggle bookmark at the current selection/cursor.
-* `Ctrl+Shift+N`: Add or edit bookmark note at the current selection/cursor.
-* `Shift+B`: Previous bookmark.
-* `B`: Next bookmark.
-* `Shift+N`: Previous note.
-* `N`: Next note.
-* `Ctrl+Shift+W` (macOS: `Control+Shift+W`, i.e. the physical Control key rather than Cmd): View note text at the current position.
-* `Ctrl+B`: Jump to all bookmarks and notes.
-* `Ctrl+Alt+B`: Jump to bookmarks only.
-* `Ctrl+Alt+M`: Jump to notes only.
-* `/`: Set your temporary bookmark.
-* `\`: Jump to your temporary bookmark.
+Paperback also takes out headers and footers that repeat on every page. If that removes something you wanted, turn off "Remove repeated page headers and footers" on the Documents tab.
 
-### Audio menu
+### Text files full of the wrong letters
 
-* `Ctrl+Space` (macOS: `Control+Space`, i.e. the physical Control key, since Cmd+Space opens Spotlight): Play/pause audio narration.
-* `Ctrl+J`: Go to a time in the recording. Type it as `1:23:45`, `23:45`, or `45` seconds, or put `+` or `-` in front to move from where you are, e.g. `+5:00`. The dialog shows how far in you are and how long the book runs.
-* `Shift+=`: Say how far into this chapter you are and how much of it is left, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". In a book without recorded audio, the percentage through the chapter and the words left in it, e.g. "Chapter 3, 42%, 1850 words left".
-* `'`: Seek audio narration forward.
-* `;`: Seek audio narration backward.
-* `Shift+'`: Increase the audio seek amount.
-* `Shift+;`: Decrease the audio seek amount.
-* `Ctrl+Shift+.`: Speed up audio narration.
-* `Ctrl+Shift+,`: Slow down audio narration.
-* `Ctrl+'`: Make audio narration louder.
-* `Ctrl+;`: Make audio narration quieter.
+An old text file may not say which character encoding it uses, and Paperback sometimes guesses wrong. Choose the right one from View > Reopen with Encoding, and Paperback remembers it for that file. This works for plain text, HTML, Markdown, and reStructuredText.
 
-### Tools menu
+### Math
 
-* `Ctrl+W` (macOS: `Control+W`, i.e. the physical Control key rather than Cmd): Show word count for the current document.
-* `Ctrl+I`: Show document info.
-* `Ctrl+Shift+O`: Recognize a range of scanned PDF pages with OCR.
-* `Ctrl+Shift+R`: Recognize the PDF or comic book page the cursor is on with OCR, replacing any text it already has.
-* `Ctrl+Shift+S`: Toggle sleep timer.
-* `Ctrl+,`: Open Settings (macOS: under the app menu).
+"Show math as" on the Documents tab of Settings chooses how formulas are written in the text: AsciiMath (`x^2 + 1/2`), plain words, Nemeth braille, or Unified English Braille. Read aloud always says them in words. `Enter` on a formula opens it for your screen reader's own math commands.
 
-### Help menu
+Paperback reads text between dollar signs in Markdown as math. If your files use dollar signs for prices, turn that off on the same tab.
 
-* `Ctrl+F1`: Show About dialog.
-* `F1`: View help in your default browser.
-* `Shift+F1`: View help in Paperback.
-* `Ctrl+Shift+U`: Check for updates.
-* `Ctrl+D`: Open the donation page in your default browser.
+### Links, pictures, and tables
 
-### Additional document-view keys
+These are on the Documents tab too:
 
-* `Delete` / `Numpad Delete` on the tab control: Close the selected document tab.
-* `Ctrl+1` through `Ctrl+9` (macOS: `Cmd+1` through `Cmd+9`) in the document text or on the tab control: Go to the first nine open documents, in the order they were opened.
-* `Ctrl+Tab` and `Ctrl+Shift+Tab`: Go to the next or previous open document, wrapping around at either end.
-* `Enter` or `Space` in the document text: Follow a link or open a table or formula view at the cursor.
-* `Enter` on a scanned PDF page: Recognize the page with OCR.
-* `Enter` on a picture that is not a link: Show the text recognized in the picture, in a view `Escape` closes. The picture itself is left alone, and the document's text is not changed.
-* `Shift+F10` or the Menu/Application key in the document text: Open the context menu. On a picture in a PDF, EPUB, HTML, Markdown, CHM, FB2, or comic book, it also offers to save the picture to a file, and on Windows and macOS to read the text in it, which is how to read a picture that is also a link.
+* "Mark links in the text" is what makes your screen reader say "link". It's on to begin with, on Windows and macOS.
+* "Hide images and figures" takes pictures and their descriptions out of the text. Scanned pages and comics keep theirs.
+* "Render tables inline" puts a table's text in the document. Turn it off to have a link to each table instead.
 
-## Updates
+### Files that change, and files from the web
 
-Paperback checks for updates when it starts, unless you turn that off on the General tab of Settings. If you say no to an update, it waits 12 hours before it asks again when it starts. On the same tab, you can change that to 1 hour or 1 day, or have it ask the next time it starts. Check for Updates in the Help menu always checks right away.
+If a file changes while you have it open, Paperback reads it again and keeps your place. You can turn that off on the General tab of Settings, and press `F5` to do it yourself.
+
+`Ctrl+L` (`Cmd+Option+O` on macOS) opens a document from a web link. `F5` downloads it again. When Paperback starts, it downloads the ones you had open again if they were 2 MB or smaller.
+
+### The original document
+
+`Ctrl+Shift+V` opens what you're reading in Web View, a small browser window. `Escape` closes it. `Ctrl+U` opens the document's source in a new tab.
+
+## Exporting
+
+`Ctrl+E` exports the document as plain text. File > Export also has HTML and Markdown, which keep headings, links, and lists. Tools > Export Selection exports only the text you've selected, in any of the three.
+
+To convert a lot of files at once, use [pb](#pb-the-command-line-tool).
 
 ## Scribe for Documents
 
-Scribe for Documents is Pneuma Solutions' online service for making documents accessible: it reads scanned pages and describes pictures. On Windows and macOS, Paperback can send it a document and read what comes back. You need a Scribe account, and converting uses one of your Scribe pages for each page of the document.
+Scribe for Documents is Pneuma Solutions' online service for making documents accessible. It reads scanned pages and describes pictures. You need an account, and each page you convert uses one of your Scribe pages. Paperback works with it on Windows and macOS.
 
-* **Signing in:** on the Scribe tab of Settings, Sign In opens your browser. Sign in there, then come back to Paperback. The tab then shows your account and how many pages you have left, and Manage Account opens your account on the Scribe website. Paperback keeps the sign-in in Credential Manager on Windows and in the Keychain on macOS, and Sign Out forgets it.
-* **Conversion defaults:** the Scribe tab also sets your account's defaults for new conversions: the language and dialect, the voice, its gender and speaking rate, and the braille table and cells per line. The Scribe website and apps share these defaults. They're saved when you choose OK.
-* **Services > Scribe > Convert Document** converts the open document, or another one you choose. Before it starts, Paperback says how many pages it will use and how many you have left. If you don't have enough, Scribe converts a free preview of the first pages. The conversion fills in as Scribe sends the pages, so you can start reading before it's done. For a PDF, the status bar shows how much has been converted. A conversion of the open document appears in that document's tab.
-* **Services > Scribe > My Documents** lists the documents in your Scribe account, to open one again, save it to a file, or move it to the trash. "Save As" saves an EPUB book, a Word document, a PDF, a web page, a braille file, a DAISY talking book, MP3 audio, or a MOBI book, and then offers to open it. Making the file can take a while. If you cancel, Scribe carries on, and choosing "Save As" again picks it up from there. Scribe deletes a document in the trash for good after 7 days.
+### Signing in
 
-Paperback keeps no copy of a conversion: it stays in your Scribe account. To keep your place and bookmarks in one, save it as a file and read that.
+Choose Sign In on the Scribe tab of Settings, sign in with your browser, and come back to Paperback. The tab then shows how many pages you have left, and has your account's settings for new conversions, such as language, voice, and braille table. They're shared with the Scribe website.
 
-## iOS and Android
+### Converting a document
 
-The iOS and Android apps use the same reading engine as the desktop, so they open the same formats and remember your place the same way. They are built to be used with VoiceOver on iOS and TalkBack on Android.
+Services > Scribe > Convert Document converts the open document, or another one you choose. Paperback tells you how many pages it will use before it starts. If you don't have enough, Scribe converts a free preview of the first few.
 
-### Opening documents
+You can start reading while the rest is being converted. For a PDF, the status bar shows how much is done.
 
-* Use the Open Book button, or open a document from the Files app or another app and choose Paperback.
-* With no document open, Try a Sample Book opens the illustrated *Alice's Adventures in Wonderland* that comes with the app. On iOS it's saved in Paperback's folder in the Files app, so you can delete it there.
-* On Android, you can turn on the in-app file browser in Settings instead. It needs the All Files Access permission, and opens large files straight away instead of copying them first.
-* Long-press the Open Book button, or use its screen reader actions, to import or export a document's data (`.paperback`), the same files the desktop app uses. On iOS, they also open Recent Documents, and on Android they also open a document from a web link.
+### Your Scribe documents
 
-### Reading and listening
+Services > Scribe > My Documents lists everything in your account. You can open a document, move it to the trash, or save it as EPUB, Word, PDF, HTML, braille, DAISY, MP3, or MOBI. Making the file can take a while. If you cancel, Scribe keeps working on it, and choosing Save As again picks it up.
 
-Each app has two ways to read a document. In text mode, you read the text with your screen reader. In read aloud mode, Paperback reads the text to you with the voice you pick in Settings, and keeps going in the background and from the lock screen. The Listen and Read switch under the tabs moves between them.
+A conversion stays in your Scribe account, and Paperback doesn't keep a copy. Save it as a file if you want to keep your place and bookmarks in it. Scribe deletes documents in the trash for good after 7 days.
 
-Audio books, like DAISY, M4B, and MP3 books, play their own recording instead.
+## iPhone, iPad, and Android
 
-In read aloud mode, the chapter you're in is named at the top of the screen, and a Book progress slider shows how far through the book you are. Swipe up or down on it, or drag it, to move through the book a percent at a time, or through the recording in an audio book. On Android, Show Chapter Progress under the slider shows how far through the chapter you are and how many words of it are left, e.g. "Chapter 3, 42%, 1,850 words left". In an audio book it gives the time, e.g. "Chapter 3, 4:10 of 12:00, 7:50 left". Tap it again to hide it.
+Paperback is on the App Store for iPhone and iPad (iOS 17 and later) and on Google Play for Android (7 and later). It opens the same formats as on a computer.
+
+### Opening a book
+
+Tap Open Book, or open a file from another app and choose Paperback. If you don't have a book handy, Try a Sample Book opens an illustrated *Alice's Adventures in Wonderland*.
+
+Long-press Open Book, or use its screen reader actions, to import and export `.paperback` files. Recent Documents is there too on iOS, and Android has a command for opening a web link.
+
+Android also has a file browser of its own, which you can turn on in Settings. It needs the All Files Access permission, and opens big files without copying them first.
+
+### Listen and Read
+
+The switch under the tabs has two choices. In Read, you read the text with your screen reader, or by sight. In Listen, Paperback reads to you, and carries on in the background and with the screen locked. Audiobooks play their own recording in Listen.
+
+Listen shows the chapter you're in and a Book progress slider, which moves through the book a percent at a time. On Android, Show Chapter Progress adds how far you are through the chapter.
 
 ### The reading bar
 
-The bar at the bottom of the screen has, from left to right:
+The bar at the bottom of the screen has:
 
-* The navigation unit, such as paragraph, heading, page, or link. Swipe up or down on it to change it.
-* Previous, play, and next buttons. Previous and next move by the navigation unit.
-* The speech rate. Swipe up or down on it to change how fast Paperback reads.
+* What to move by, such as paragraph, heading, or page. Swipe up or down on it to change it.
+* Previous, play, and next.
+* The speech rate. Swipe up or down to change it.
 
-You can also swipe up or down on the play button to move by the navigation unit, without reaching for the previous and next buttons. If that is all you use, the Hide previous and next buttons setting takes them out of your screen reader's way. The Swipe up moves forward setting picks which way a swipe goes.
+You can also swipe up or down on the play button to move. If you do that all the time, turn on "Hide previous and next buttons" in Settings. "Swipe up moves forward" changes which way the swipes go.
 
 ### Bookmarks and notes
 
-The bookmark button at the top of the screen marks your place. Tap it to bookmark the paragraph you're on, and tap it again to remove the bookmark. Your screen reader says Selected when the paragraph already has one. Removing a bookmark that has a note asks first.
+The bookmark button at the top bookmarks your paragraph, or removes the bookmark it has. In an audiobook with no text, it keeps the exact time. Long-press it, or use its screen reader actions, to write a note or open the list of bookmarks.
 
-* In read aloud mode, the bookmark goes at the start of the paragraph being read, so coming back to it reads that paragraph again from the top. In text mode, it goes on the paragraph you're on.
-* In an audio book with no text, like an MP3 book, the bookmark keeps the exact time instead, as it does on the desktop.
-* Long-press the bookmark button, or use its screen reader actions, to add or edit a note, or to open the Bookmarks list. While you write a note, reading pauses, and it starts again when you close the note.
-* In read aloud mode, a paragraph's note shows under it. Tap the note to edit it.
-* In text mode, each paragraph has screen reader actions to add or remove a bookmark and to add or edit a note. On iOS, a bookmarked paragraph says Bookmark, or its note, after its text, and the Bookmarks rotor moves between them.
-* **Bookmarks** in the More Options menu lists every bookmark and note, with All, Bookmarks, and Notes to filter them. It opens on the one nearest to where you are. Pick one to go to it. Swipe on a bookmark on iOS, or long-press it on Android, or use the screen reader actions, to edit its note or delete it.
-* Once a document has bookmarks, Bookmark joins the navigation units on the reading bar, so previous and next move between them.
+In Read, every paragraph has screen reader actions for its bookmark and note. On iOS, VoiceOver's rotor has Bookmarks as well. In Listen, a paragraph's note is shown under it, and you tap it to edit it.
 
-Bookmarks and notes are the same ones the desktop uses, so they travel between them in a document's `.paperback` file.
+Swipe on a bookmark in the list on iOS, or long-press it on Android, to edit its note or delete it. Screen reader actions do the same.
 
-### More options
+Once a book has bookmarks, you can move by them on the reading bar.
 
-The More Options menu is where everything else lives, grouped into Navigate and This Book. Some items work a little differently on each app.
+### More Options
 
-* **Read Aloud (Android, in Read):** starts and pauses reading aloud without leaving Read.
-* **Table of Contents:** the book's chapters, opened at the one you're reading. Pick one to go straight to it. Entries with chapters under them can be expanded and collapsed with the screen reader's actions.
-* **Bookmarks:** your bookmarks and notes in this document, described above.
-* **Elements:** a list of the document's headings or links. Switch between the two with the Type picker on iOS, or the tabs on Android, then pick one to go to it.
-* **Find:** type what to look for, or pick an earlier search from Search History, and choose whether to match case, match whole words only, or use a regular expression. Find Previous and Find Next jump to a match and say where it landed, and Find stays open so you can keep going. In read aloud mode, Find also shows up as a navigation unit on the reading bar, so you can step through the matches from there too. **Stop reading after search matches** in Settings under Text to Speech is on by default and stops after reading the paragraph containing a match. Turn it off to keep reading from the match while the reading bar's previous and next controls still navigate by Find.
-* **Go To:** jump to a line, a page, or a percentage through the document. Pick which with the Mode picker.
-* **Recent Documents** (on iOS, on the Open Book button's long press; with no document open, the last few are also on the main screen)**:** every document you've opened, each marked as currently open, closed, or file missing. Each one has two screen reader actions: Remove takes it off the list, and Locate lets you find a document whose file has moved. Clear Recent Documents empties the list without deleting any documents.
-* **Close All** (on iOS, a long press or screen reader action on any tab, with more than one open)**:** closes every open document.
-* **Reopen with Encoding** (Android, in plain text, HTML, Markdown, and reStructuredText documents)**:** reads the document again in the character encoding you pick, for one whose letters come out wrong, and remembers it for that document.
-* **Document Info:** the title, the author, the file name, how far through the document you are, and the word, line, and character counts. For an audio book, it also shows how many files it has and, when Paperback can tell, how long they run in total and on average.
-* **Export:** saves the document as plain text, HTML, or Markdown.
-* **Sleep Timer:** stops reading after 5, 10, 15, 30, 45, or 60 minutes, or a time of your own. Open it again while it's running to see how long is left, or to cancel it.
-* **Help:** opens this readme.
-* **Settings:**
-    * **Text to speech:** the voice, speech rate, and pitch, a Play Sample button to hear them, and the pause between paragraphs. Android also lets you pick the speech engine. On iOS, this is also where the speech dictionary is: rules that change how words are spoken, for every voice or just some.
-    * **Readability:** text size, line spacing, paragraph spacing, alignment, high contrast text, a serif font, and a warm Paper Page, on by default. iOS also has light and dark appearance. Both apps draw a book's pictures in Read, where your screen reader still reads their descriptions.
-    * **Behavior:** whether to reopen your documents when the app starts, which way a swipe on the play button moves, and whether to hide the previous and next buttons. Android also has the in-app file browser here.
+This menu has everything else:
+
+* Table of Contents opens at the chapter you're reading.
+* Elements lists the document's headings or links.
+* Find works as it does on a computer. After a search in Listen, you can also move by matches on the reading bar. Paperback stops after reading a match, unless you turn off "Stop reading after search matches" in Settings.
+* Go To jumps to a line, page, or percentage.
+* Recent Documents lists everything you've opened. If you've moved a file, use Locate to find it again.
+* Document Info has the title, the author, your progress, and word counts.
+* Export saves the document as plain text, HTML, or Markdown.
+* Sleep Timer stops reading after the time you choose. Open it again to see how long is left, or to cancel it.
+* Speech for This Book, on iOS, gives this book its own voice, rate, or pitch.
+* Reopen with Encoding, on Android, fixes text files with the wrong letters.
+
+To close every document on iOS, long-press any tab. On Android, Close All is in this menu.
+
+### Settings on phones
+
+Voices, speech rate, pitch, the pause between paragraphs, and the speech dictionary are under text to speech. Android has a choice of speech engine there too.
+
+Readability has the text size, spacing, alignment, a serif font, high contrast text, and Paper Page, a warm background that's on to begin with. iOS can also be set to light or dark.
+
+You can also change the page layout of PDFs, how math is written, and whether to hide pictures. These work the way they do [on a computer](#changing-how-documents-are-read).
 
 ### Keyboards and headsets
 
-With a keyboard, the desktop shortcuts for opening books, recent documents, Find, Go To, the table of contents, word count (on Android), document info, export, and the sleep timer all work, using `Cmd` in place of `Ctrl` on iOS. So do the single-letter keys for moving by heading, page, link, and the rest, and `Space` plays and pauses. The bookmark keys match the desktop's too: `B` and `Shift+B` move to the next and previous bookmark, `N` and `Shift+N` to the next and previous note, `Ctrl+Shift+B` adds or removes a bookmark, `Ctrl+Shift+N` adds or edits a note, and `Ctrl+B` opens the Bookmarks list. On iOS, the single-letter keys only reach Paperback while VoiceOver's single-letter Quick Nav is off.
+If you connect a keyboard, the letters for moving around and the shortcuts for bookmarks, Find, Go To, the table of contents, and the sleep timer are the same as on a computer. Use `Cmd` in place of `Ctrl` on iOS. `Space` plays and pauses. On iOS, the letters only work with VoiceOver's single-letter Quick Nav off.
 
-On Android, a headset button plays and pauses with one press, moves forward with two, and goes back with three.
+On Android, press the button on your headset once to play or pause, twice to go forward, and three times to go back.
+
+## Currently supported file types
+
+Paperback supports the following formats and extensions:
+
+* Audio files (`.flac`, `.ogg`, `.oga`, `.opus`, `.wav`, `.aif`, `.aiff`), split into chapters when a FLAC, Ogg, or Opus file has them
+* BARD braille books from the National Library Service, read as one book of all their volumes, back-translated with the braille code named in their package (the `.zip` BARD downloads, or its `.bopf` once unzipped)
+* Braille Ready Files and Portable Embosser Format books, back-translated to print with the braille table you choose (`.brf`, and `.brl` from Duxbury and MicroBraille, `.pef`). An English book is read in the code it's in, EBAE or UEB, even when your table is the other one, since the file doesn't say which. View > Braille Code sets the code for one book by hand.
+* Japanese braille files from BES and the editors that write it, back-translated to kana with [MOMO](https://github.com/ji6czd/momo)'s Japanese braille translator (`.bes`, `.bet`). Kanji can't come back, since brailling a text keeps only its reading. Lines the transcriber marked as headings are headings in Paperback too, and make the table of contents.
+* Comic book archives (`.cbz`, `.cbr`)
+* CHM help files (`.chm`)
+* DAISY books (`.opf`, `.zip`)
+* eBraille books, read in print when they include it, and otherwise back-translated with the braille code they name (`.ebrl`, or the `.opf` of one that isn't zipped)
+* EPUB books (`.epub`, or the `.opf` of one that isn't zipped)
+* FB2 ebooks (`.fb2`)
+* GNU Info manuals (`.info`, gzipped or not, and split manuals opened from any of their parts)
+* HTML documents (`.htm`, `.html`, `.shtml`, `.xhtml`)
+* Kurzweil 1000 books, with their bookmarks as a table of contents, their links and their text notes (`.kes`)
+* Manual pages, both `man` and BSD `mdoc` (`.1` to `.9`, `.man`, `.roff`, and the gzipped forms of each)
+* Markdown documents (`.md`, `.markdown`, `.mdx`, `.mdown`, `.mdwn`, `.mkd`, `.mkdn`, `.mkdown`, `.ronn`)
+* Microsoft Word documents (`.docx`, `.docm`, `.doc`)
+* M4B audiobooks (`.m4b`)
+* MOBI/Kindle books (`.mobi`, `.azw`, `.azw3`)
+* MP3 audiobooks (`.mp3`)
+* OpenDocument presentations (`.odp`, `.fodp`)
+* OpenDocument text files (`.odt`, `.fodt`)
+* OS/2 help files and books, with their pictures (`.inf`, `.hlp`)
+* PDF documents (`.pdf`)
+* Qt help files, the documentation Qt Assistant and Qt Creator read, such as Qt's and CMake's own (`.qch`)
+* QRead books, the copies QRead saved of each book it opened (`.qrd`)
+* PowerPoint presentations (`.pptx`, `.pptm`, `.ppt`)
+* RAR archives of books, which open as a zip does, with a list to pick from when one holds several (`.rar`)
+* reStructuredText documents (`.rst`, `.rest`)
+* RTF documents (`.rtf`)
+* Windows Write documents (`.wri`)
+* WinHelp files (`.hlp`)
+* XPS and OpenXPS documents (`.xps`, `.oxps`)
+* Plain text and log files (`.txt`, `.log`)
+
+## Keyboard shortcuts
+
+You can change all of these with Customize Keyboard Shortcuts, on the General tab of Settings. On a Mac, use `Cmd` for `Ctrl`, except where a different key is given.
+
+Punctuation is named after the keys on a US keyboard. On another layout, press the key in the same place. On a Hungarian keyboard, for example, the key labelled `é` works as `;`.
+
+One shortcut works from any program on Windows and Linux: `Ctrl+Alt+P` shows or hides Paperback. You can change it on the System-Wide tab of Customize Keyboard Shortcuts.
+
+### File
+
+* `Ctrl+O`: Open a document.
+* `Ctrl+L` (`Cmd+Option+O` on macOS): Open a document from a web link.
+* `Ctrl+F4` (`Cmd+W` on macOS): Close the document.
+* `Ctrl+Shift+F4` (`Cmd+Shift+W` on macOS): Close all documents.
+* `Ctrl+Shift+T`: Reopen the last document you closed.
+* `Ctrl+R`: List every document you've opened.
+* `Ctrl+Shift+C`: Show the file in its folder.
+* `Ctrl+E`: Export to plain text.
+* `Ctrl+Shift+E`: Export bookmarks, notes, and reading position to a `.paperback` file.
+* `Ctrl+Shift+I`: Import a `.paperback` file.
+* `Ctrl+Alt+E`: Export bookmarks and notes as text or HTML.
+* `Ctrl+Q`: Exit.
+
+Scan Document, Save Scan As, and exporting to HTML and Markdown don't have shortcuts until you give them some.
+
+### Edit
+
+* `Ctrl+F`: Find.
+* `F3` (`Cmd+G` on macOS): Find next.
+* `Shift+F3` (`Cmd+Shift+G` on macOS): Find previous.
+* `F6`: Select more: word, sentence, line, paragraph, page, then the whole document. macOS and Linux skip the line.
+* `Shift+F6`: Select less.
+* `Ctrl+F6`: Read what's selected.
+* `Alt+F9` (`Cmd+F9` on macOS): Mark the start of a selection.
+* `Alt+F10` (`Cmd+F10` on macOS): Copy from the mark to the cursor.
+* `Alt+Shift+F9` (`Cmd+Shift+F9` on macOS): Jump back to the mark.
+
+### View
+
+* `F5`: Reload the document.
+* `Ctrl+Alt+W`: Turn word wrap on or off.
+* `F11` (`Control+Cmd+F` on macOS): Full screen.
+* `Ctrl+Shift+V`: Open in Web View.
+* `Ctrl+U`: View the source.
+
+### Go
+
+Add `Shift` to the letters and numbers to go to the previous one.
+
+* `Ctrl+T`: Table of contents.
+* `F7`: Elements list.
+* `Ctrl+G` (`Cmd+L` on macOS): Go to a line.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` on macOS): Go to a percentage.
+* `Ctrl+P`: Go to a page.
+* `=`: Say how far through the document you are, and the page or time.
+* `Alt+Left` (`Cmd+[` on macOS): Go back.
+* `Alt+Right` (`Cmd+]` on macOS): Go forward.
+* `[` and `]`: Previous and next section.
+* `H`: Next heading.
+* `1` to `6`: Next heading at that level.
+* `P`: Next page.
+* `K`: Next link.
+* `L`: Next list.
+* `I`: Next list item.
+* `T`: Next table.
+* `G`: Next image.
+* `F`: Next figure.
+* `M`: Next formula.
+* `S`: Next separator.
+* `,`: Go past the end of a list or table. `Shift+,` goes to its start.
+
+### Bookmarks
+
+* `Ctrl+Shift+B`: Add or remove a bookmark.
+* `Ctrl+Shift+N`: Add or edit a note.
+* `Ctrl+Shift+W` (`Control+Shift+W` on macOS): Read the note in its own window.
+* `B` and `Shift+B`: Next and previous bookmark.
+* `N` and `Shift+N`: Next and previous note.
+* `Ctrl+B`: List bookmarks and notes.
+* `Ctrl+Alt+B`: List only bookmarks.
+* `Ctrl+Alt+M`: List only notes.
+* `/`: Set your temporary bookmark.
+* `\`: Go to your temporary bookmark.
+
+### Audio
+
+* `Ctrl+Space` (`Control+Space` on macOS): Play or pause.
+* `'` and `;`: Skip forward and back.
+* `Shift+'` and `Shift+;`: Skip by more or less each time.
+* `Ctrl+Shift+.` and `Ctrl+Shift+,`: Faster and slower.
+* `Ctrl+'` and `Ctrl+;`: Louder and quieter.
+* `Ctrl+J`: Go to a time in an audiobook.
+* `Shift+=`: Say how far through the chapter you are, and how much is left.
+
+### Tools and Help
+
+* `Ctrl+W` (`Control+W` on macOS): Word count and reading time, for the selection if there is one.
+* `Ctrl+I`: Document info.
+* `Ctrl+Shift+O`: Batch OCR.
+* `Ctrl+Shift+R`: Recognize the current page with OCR.
+* `Ctrl+Shift+S`: Set or cancel the sleep timer.
+* `Ctrl+,`: Settings.
+* `F1`: Open this manual in your browser.
+* `Shift+F1`: Open this manual in Paperback.
+* `Ctrl+Shift+U`: Check for updates.
+* `Ctrl+D`: Donate.
+* `Ctrl+F1`: About Paperback.
+
+### Tabs and the document
+
+* `Ctrl+Tab` and `Ctrl+Shift+Tab`: Next and previous document.
+* `Ctrl+1` to `Ctrl+9`: Go to one of the first nine documents.
+* `Delete`, on the row of tabs: Close that document.
+* `Enter` or `Space`: Follow a link, or open a table or formula.
+* `Enter` on a scanned page or a picture: Read its text with OCR.
+* `Shift+F10`: Open the context menu.
+
+## Settings
+
+Press `Ctrl+,` for Settings. On macOS, changes apply as you make them. Everywhere else, they apply when you press OK.
+
+### General
+
+* "Restore previously opened documents on startup" is on to begin with.
+* "Automatically reload changed documents" is on to begin with.
+* "Number of recent documents to show" is how many are in the Recent Documents menu. Show All, in that menu, always has all of them.
+* "Start maximized" opens Paperback's window at full size.
+* "Minimize to system tray" is for Windows.
+* "Check for updates on startup", and how long to wait before asking again if you say no.
+* "Language" is the language Paperback itself is in.
+* Customize Keyboard Shortcuts.
+
+### Reading
+
+* "Show compact Go menu" puts the commands for headings, links, and so on in submenus. Turn it off to have them all in one long menu.
+* "Wrap navigation" starts again from the other end when there are no more headings, links, and so on.
+* "Move to start of line" puts the cursor at the start of each line you arrow to. It's for Windows.
+* "Highlight found text" selects what Find finds.
+* "Expand selection from original cursor position" makes each press of `F6` start from where the cursor was, and not from what's already selected.
+* "Reading speed (words per minute)" is for the reading time in Word Count.
+
+### Audio
+
+The [Listening](#listening) chapter covers the voices and the speech dictionary.
+
+* "Bookmark and note sounds" chooses when they play.
+* "Sync caret to audio playback" moves the cursor along with the narration.
+* "Audio seek amount" is how far `'` and `;` skip in audiobooks.
+* "Seeking past the end of a chapter continues into the next".
+
+### Appearance and Documents
+
+See [Changing how books look](#changing-how-books-look), [Changing how documents are read](#changing-how-documents-are-read), and [Braille books](#braille-books).
+
+### Scribe
+
+See [Scribe for Documents](#scribe-for-documents). This tab is on Windows and macOS.
+
+### Advanced
+
+* "Update Channel" can be Stable or Dev. Dev gives you every change as soon as I make it, bugs included.
+* "Log Level" is how much Paperback writes in its log. Leave it on Debug, because that's what helps me fix a problem you report.
+
+## pb, the command line tool
+
+`pb` converts any document Paperback can open to plain text, HTML, or Markdown. It comes with Paperback. On Windows, the installer can add it to your `PATH`. On Linux, the setup dialog does it.
+
+This shows a book as text:
+
+```
+pb book.epub
+```
+
+This converts every PDF in a folder to Markdown, and puts the results in a folder called `out`:
+
+```
+pb *.pdf --format markdown --output-dir out
+```
+
+These are the options you're most likely to want, and `pb --help` has the rest:
+
+* `-f` or `--format`: `text`, `html`, or `markdown`.
+* `-o` or `--output`: The file to write, for one document.
+* `--output-dir`: The folder to write to, for several.
+* `--force`: Replace files that are already there.
+* `--files-from`: Convert the documents listed in a file.
+* `--pages`, `--lines`, or `--percent`: Convert only part, such as `--pages 5-10,55`.
+* `--ocr-image-pages`: Read scanned pages with OCR.
+* `--layout`: How to read PDF pages: `automatic`, `columns`, `lines`, or `drawn-lines`.
+* `--metadata`: Show the title, author, and so on.
+* `--password`: The document's password.
+* `--no-prompt`: Never stop to ask for a password. This is for scripts.
+* `--list-formats`: List every format `pb` can read.
+
+You can give it web links too. Put quotes around a link with `?` or `&` in it.
+
+## If something goes wrong
+
+### Reporting a problem
+
+Choose Report a Problem from the Help menu, and tell me what you were doing when it happened. It sends Paperback's log unless you uncheck "Include the log", and Preview shows you everything that will be sent. Add your email address if you'd like a reply. If Paperback crashes, it offers to do this the next time you start it.
+
+You can also write to me from the [support page](https://paperback.dev/support). If a particular book is the problem, send it along if you can.
+
+### JAWS and braille displays
+
+If you use JAWS with a braille display, you may find that long paragraphs are cut off when you pan forward. The command that reads the current paragraph is affected too. This is a bug in JAWS's handling of the RICHEDIT50W text control, not something in Paperback itself, and one that took quite a while to surface a fix for given Vispero's enthusiasm for responding to issues with open source software.
+
+The workaround came from the JAWS discussion group, after months of waiting. Edit `paperback.jcf` and set "Braille Presentation and Panning" to "Always use DOM if available". Turn on "Pan Text by Paragraph" as well, or your display stays on the same paragraph.
+
+### JAWS doesn't say Paperback's messages
+
+If JAWS says nothing when you press `H` in a document without headings, press `Insert+6` with Paperback open to get to Settings Center. Search for "notification" and check "Enable accessible notification events". This changes the setting only for Paperback.
+
+### A file won't open
+
+* If Paperback doesn't know what kind of file it is, it asks how you'd like to open it.
+* If a document has a password, Paperback asks for it.
+* Paperback can't open books with DRM, which includes most Kindle books.
+
+### Updates
+
+Paperback checks for updates when it starts. If you say no to one, it waits 12 hours before asking again. You can change that, or turn it off, on the General tab of Settings. Help > Check for Updates always checks.
 
 ## Supported languages
 
-Paperback is translated into many different languages, with more being added all the time. A complete list follows below.
-
-To learn how to contribute, please read our [Translation Guide](translating.md).
+Paperback is in English and the languages below. If you'd like to add yours or improve one, read the [translation guide](https://paperback.dev/translations).
 
 * Bosnian
 * Czech
