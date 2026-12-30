@@ -166,6 +166,66 @@ There are two ways to get your bookmarks out of Paperback:
 
 Importing replaces the bookmarks you already have in that book, so export those first if you want to keep them.
 
+## Listening
+
+Paperback can read any document to you, and it plays audiobooks. Both use the same keys, so there's only one set to learn, and `Ctrl+Space` (`Control+Space` on macOS) starts and stops either one.
+
+### Reading out loud
+
+Press `Ctrl+Space` in any document without a recording of its own, and Paperback starts reading from the cursor. This works on Windows and macOS. There's no reading out loud on Linux yet.
+
+The cursor follows along as it reads, so when you stop, you're on the last word you heard. If you move the cursor while it's reading, it carries on from there. That means `H`, Find, the table of contents, and everything else you use to move around all work while you listen.
+
+These keys change what you hear:
+
+* `'` skips to the next paragraph, and `;` goes back one.
+* `Ctrl+Shift+.` reads faster, and `Ctrl+Shift+,` reads slower.
+* `Ctrl+'` makes it louder, and `Ctrl+;` makes it quieter.
+
+Reading stops when you switch to another document. On Windows, the play, pause, and skip buttons on a headset or keyboard work too.
+
+### Choosing a voice
+
+Voices are on the Audio tab of Settings, in the Read Aloud group. Pick one, set its rate and pitch, and press Play Sample to hear it. You can also add a pause after each paragraph, up to one second.
+
+On Windows, the voices come from up to three engines, which you choose between in the Engine list:
+
+* OneCore has the voices that come with Windows, and is the one Paperback uses unless you change it.
+* SAPI 5 has most voices you've bought or installed yourself, including old 32-bit ones. If you have the same voice in both 32-bit and 64-bit, you can hide the 32-bit one.
+* SAPI 4 is for very old synthesizers, such as Microsoft Sam, and is only listed if you have it installed.
+
+On macOS, Paperback uses the system's voices.
+
+To give one book a voice of its own, open Settings while you're in that book, choose the voice, and check "Use this voice, rate and pitch for this book only". Uncheck it to go back to your usual voice.
+
+### Fixing how words are said
+
+No voice gets everything right, names especially. The Speech Dictionary button, also on the Audio tab, lets you correct them. Choose Add, type the word as it's written under Pattern, and type it how it should sound under Replacement. Capital letters have to match, and leaving the replacement empty skips the word.
+
+A rule can apply to every voice, or only to the ones where you need it. "Match whole words only" stops a rule for "Ann" from changing "Annual". If you know regular expressions, set "Applies to" to "Whole paragraphs" and check "Regular expression". You can use `\1` in the replacement for whatever the first group matched.
+
+### Audiobooks
+
+Paperback plays M4B and MP3 books, DAISY books, FLAC, Ogg, Opus, WAV, and AIFF files, and zips of MP3 or M4B parts, which open as one book. Open one like any other document and press `Ctrl+Space`. It remembers the exact time you stopped.
+
+The keys are the same as for reading out loud, with a few differences:
+
+* `'` and `;` skip by time instead of by paragraph, 10 seconds unless you change it. `Shift+'` and `Shift+;` make each skip longer or shorter, from 5 seconds up to an hour.
+* Speed goes from 0.5x to 4x, and applies to all of your audiobooks.
+* Volume goes from 10% to 200%, and applies only to the book you're in, since some recordings are much quieter than others.
+
+`Ctrl+J` goes to a time. Type it like `1:23:45`, or just `45` for 45 seconds. To move from where you are now, put `+` or `-` in front, so `+5:00` jumps ahead five minutes. Some DAISY books don't say how long their recordings are, and Paperback can't go to a time in those.
+
+`=` tells you how far into the book you are and how long it runs, and `Shift+=` tells you the same for the chapter. In a book with no recording, `Shift+=` gives you the percentage of the chapter you've read and how many words are left.
+
+Some DAISY books have the full text as well as the recording. In those, the cursor follows the narration, and jumping to a heading moves the recording there too. If you'd rather the cursor stayed put, turn off "Sync caret to audio playback" on the Audio tab of Settings.
+
+If skipping stops at the end of each chapter and you'd rather it kept going, turn on "Seeking past the end of a chapter continues into the next" on the same tab.
+
+### The sleep timer
+
+`Ctrl+Shift+S` sets a sleep timer. Type how many minutes you want, and Paperback closes itself when the time is up, with your place saved. Press `Ctrl+Shift+S` again to cancel it. The status bar shows how long is left.
+
 ## Scanning documents
 
 File > Scan Document scans paper with your scanner and opens it as a document you can read, search, and export. Paperback uses your system's own scanning support: Windows Image Acquisition on Windows, Image Capture on macOS, and SANE on Linux. Network scanners that work with your system's own scanning app work here too, with no extra drivers. No scanner window ever appears: Paperback speaks each step instead.
