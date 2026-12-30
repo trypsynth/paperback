@@ -165,8 +165,11 @@ pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region:
 		match show_scribe_documents(&frame, documents, live_region) {
 			Some(Chosen::Open(document)) => {
 				let name = title_of(&document);
-				start(frame, dm, live_region, Source::Reopen(Box::new(Conversion::reopen(&document))), name, None)
-					.await;
+				let source = Source::Reopen {
+					conversion: Box::new(Conversion::reopen(&document)),
+					pages: document.page_count.and_then(|pages| usize::try_from(pages).ok()),
+				};
+				start(frame, dm, live_region, source, name, None).await;
 			}
 			Some(Chosen::Save(document, destination)) => {
 				let name = title_of(&document);
@@ -183,8 +186,11 @@ enum Source {
 		path: PathBuf,
 		pages: Option<usize>,
 	},
-	/// Boxed, as a conversion is far larger than a path.
-	Reopen(Box<Conversion>),
+	Reopen {
+		/// Boxed, as a conversion is far larger than a path.
+		conversion: Box<Conversion>,
+		pages: Option<usize>,
+	},
 }
 
 /// `replacing` is the open document whose tab the conversion takes, as for a document of scanned pages nobody wants two tabs of; closing it there lets Reopen Last Closed bring the original back.
@@ -202,7 +208,7 @@ async fn start(
 		// TRANSLATORS: Shown in a document's tab while it uploads to Scribe for converting
 		Source::Upload { .. } => t("Uploading to Scribe..."),
 		// TRANSLATORS: Shown in a document's tab while Paperback opens it again from the reader's Scribe account
-		Source::Reopen(_) => t("Opening from Scribe..."),
+		Source::Reopen { .. } => t("Opening from Scribe..."),
 	};
 	let uploading = status_page(&name, &first);
 	let copy = WorkingCopy::new(&format!("{}.html", file_name(&name)))
@@ -266,15 +272,17 @@ async fn convert(
 	name: String,
 ) {
 	let scribe = scribe::shared();
-	let (mut conversion, pages) = match source {
+	let (mut conversion, pages, is_paged) = match source {
 		Source::Upload { path, pages } => {
+			let is_paged =
+				pages.is_some() || path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("pdf"));
 			let scribe = Arc::clone(&scribe);
 			match background(async move { scribe.upload(&path).await }).await {
-				Ok(conversion) => (conversion, pages),
+				Ok(conversion) => (conversion, pages, is_paged),
 				Err(error) => return failed(&frame, &dm, &output, &name, &error, false),
 			}
 		}
-		Source::Reopen(conversion) => (*conversion, None),
+		Source::Reopen { conversion, pages } => (*conversion, pages, pages.is_some()),
 	};
 	let mut shown = String::new();
 	let mut reloaded: Option<Instant> = None;
@@ -300,9 +308,8 @@ async fn convert(
 			Ok(Update::Stage { .. }) => {}
 			Ok(Update::Pages) => {
 				// Scribe gives no progress for pages it streams.
-				if let Some(pages) = pages {
-					let progress = conversion.pages_arrived() as f64 / pages.max(1) as f64;
-					show_activity(&dm, &output, Some(stage_message(Stage::Convert, progress)));
+				if is_paged {
+					show_activity(&dm, &output, Some(pages_message(conversion.pages_arrived(), pages)));
 				}
 				if reloaded.is_none_or(|reloaded| reloaded.elapsed() >= RELOAD_INTERVAL) {
 					write_and_reload(&dm, &output, &conversion.html());
@@ -362,6 +369,19 @@ pub(super) fn stage_message(stage: Stage, progress: f64) -> String {
 		Stage::Convert => t("Converting: %s%").replacen("%s", &percent, 1),
 		// TRANSLATORS: Shown in a document's tab while Scribe describes its images. %s is how far through it is, as a percentage.
 		Stage::AddImageDescriptions => t("Describing images: %s%").replacen("%s", &percent, 1),
+	}
+}
+
+/// How far a conversion is from the pages that have arrived. `pages` is how many there will be, unknown for a preview or a PDF with a password.
+fn pages_message(arrived: usize, pages: Option<usize>) -> String {
+	match pages {
+		Some(pages) => stage_message(Stage::Convert, arrived as f64 / pages.max(1) as f64),
+		// TRANSLATORS: Shown in the status bar while Scribe converts a document whose number of pages Paperback doesn't know. %d is how many have been converted. Plural form is chosen by that number.
+		None => nt("Converting: %d page so far", "Converting: %d pages so far", arrived as u64).replacen(
+			"%d",
+			&arrived.to_string(),
+			1,
+		),
 	}
 }
 
@@ -436,6 +456,13 @@ mod tests {
 		assert!(cost.contains("preview"), "{cost}");
 		assert!(is_preview(30, Some(5)));
 		assert!(!is_preview(5, Some(5)) && !is_preview(5, None));
+	}
+
+	#[test]
+	fn pages_that_arrive_say_how_far_a_conversion_is() {
+		assert_eq!(pages_message(3, Some(12)), "Converting: 25%");
+		assert_eq!(pages_message(1, None), "Converting: 1 page so far");
+		assert_eq!(pages_message(2, None), "Converting: 2 pages so far");
 	}
 
 	#[test]

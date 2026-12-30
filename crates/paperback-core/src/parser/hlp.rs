@@ -1,8 +1,8 @@
-//! WinHelp stores a hotspot's destination as the hash of the target's context string, never an offset, so links resolve through the file's `|CONTEXT` index into [`Document::id_positions`] keys.
+//! WinHelp stores a hotspot's destination as the hash of the target's context string, never an offset, and that context can sit partway through a topic. libhlp finds the topic a link lands in, and [`Document::id_positions`] keys it by number.
 use std::{collections::HashMap, fs};
 
 use anyhow::{Context, Result};
-use libhlp::{Block, Format, HlpError, HlpFile, Paragraph, Run, Table, Target, Topic};
+use libhlp::{Block, Format, HlpError, HlpFile, Link, Paragraph, Run, Table, Topic};
 
 use crate::{
 	document::{
@@ -13,10 +13,7 @@ use crate::{
 	util::encoding::convert_to_utf8,
 };
 
-/// The prefix stops a bare topic number reading as a fragment when the reader resolves a link.
-const OFFSET_KEY: &str = "topic";
-
-/// Topic numbers are distinct in both format generations while offsets exist only from WinHelp 3.1, so the table of contents points at these.
+/// Topic numbers are distinct in both format generations while offsets exist only from WinHelp 3.1, so links and the table of contents point at these. The prefix stops a bare number reading as a fragment when the reader resolves a link.
 const NUMBER_KEY: &str = "topicnum";
 
 pub struct HlpParser;
@@ -45,7 +42,8 @@ impl Parser for HlpParser {
 			topics = topics.len(),
 			"hlp structure read"
 		);
-		let mut builder = Builder::new(hlp.contexts());
+		let find_topic = |link: &Link| hlp.find_topic(&topics, link).map(|topic| topic.number);
+		let mut builder = Builder::new(&find_topic);
 		for topic in &topics {
 			builder.add_topic(topic);
 		}
@@ -89,15 +87,15 @@ struct Built {
 }
 
 struct Builder<'a> {
-	/// Taking the `|CONTEXT` map rather than the file keeps the walk testable without one.
-	contexts: &'a HashMap<u32, u32>,
+	/// The number of the topic a link lands in. Taking this rather than the file keeps the walk testable without one.
+	find_topic: &'a dyn Fn(&Link) -> Option<u32>,
 	buffer: DocumentBuffer,
 	starts: Vec<DocPos>,
 }
 
 impl<'a> Builder<'a> {
-	const fn new(contexts: &'a HashMap<u32, u32>) -> Self {
-		Self { contexts, buffer: DocumentBuffer::new(), starts: Vec::new() }
+	const fn new(find_topic: &'a dyn Fn(&Link) -> Option<u32>) -> Self {
+		Self { find_topic, buffer: DocumentBuffer::new(), starts: Vec::new() }
 	}
 
 	fn add_topic(&mut self, topic: &Topic) {
@@ -196,16 +194,8 @@ impl<'a> Builder<'a> {
 				let position = self.buffer.end();
 				self.buffer.append(text);
 				let Some(link) = link else { return };
-				// A key rather than a position, so the target topic needn't be read yet; an undefined target leaves it empty, a link to nowhere.
-				let reference = match &link.target {
-					// WinHelp 3.1 names a target by the hash of its context string.
-					Target::Context(hash) => self.contexts.get(hash).copied().map(offset_key),
-					// WinHelp 3.0 names it by topic number instead.
-					Target::Number(number) => Some(number_key(*number)),
-					// A macro runs rather than going anywhere, and another help file has nothing here to land on.
-					Target::External { .. } | Target::Macro(_) => None,
-				}
-				.unwrap_or_default();
+				// A key rather than a position, so the target topic needn't be read yet. A macro, another help file or an undefined target leaves it empty, a link to nowhere.
+				let reference = (self.find_topic)(link).map(number_key).unwrap_or_default();
 				links.push(Marker::new(MarkerType::Link, position).with_text(text.clone()).with_reference(reference));
 			}
 			Run::Tab => self.buffer.append("\t"),
@@ -225,18 +215,12 @@ impl<'a> Builder<'a> {
 		let mut toc_items = Vec::new();
 		for (topic, &start) in topics.iter().zip(&self.starts) {
 			id_positions.insert(number_key(topic.number), start);
-			// Every WinHelp 3.0 topic reports offset zero; only the first claims the key, and nothing in such a file references it.
-			id_positions.entry(offset_key(topic.offset)).or_insert(start);
 			if !topic.title.is_empty() {
 				toc_items.push(TocItem::new(topic.title.clone(), number_key(topic.number), start));
 			}
 		}
 		Built { buffer: self.buffer, id_positions, toc_items }
 	}
-}
-
-fn offset_key(offset: u32) -> String {
-	format!("{OFFSET_KEY}{offset}")
 }
 
 fn number_key(number: u32) -> String {
@@ -258,7 +242,7 @@ fn section_label(topic: &Topic) -> String {
 
 #[cfg(test)]
 mod tests {
-	use libhlp::{Cell, Link, Row};
+	use libhlp::{Cell, Row, Target};
 
 	use super::*;
 	use crate::util::test_support::TempDir;
@@ -325,11 +309,11 @@ mod tests {
 	}
 
 	fn build(topics: &[Topic]) -> Built {
-		build_with(topics, &HashMap::new())
+		build_with(topics, &|_| None)
 	}
 
-	fn build_with(topics: &[Topic], contexts: &HashMap<u32, u32>) -> Built {
-		let mut builder = Builder::new(contexts);
+	fn build_with(topics: &[Topic], find_topic: &dyn Fn(&Link) -> Option<u32>) -> Built {
+		let mut builder = Builder::new(find_topic);
 		for topic in topics {
 			builder.add_topic(topic);
 		}
@@ -397,36 +381,19 @@ mod tests {
 	}
 
 	#[test]
-	fn a_hotspot_references_the_topic_its_hash_resolves_to() {
+	fn a_hotspot_references_the_topic_it_lands_in() {
 		let link = Link::jump(Target::Context(0xABC));
-		let runs = vec![Run::Text { text: "go".into(), format: Format::default(), link: Some(link) }];
+		let runs = vec![Run::Text { text: "go".into(), format: Format::default(), link: Some(link.clone()) }];
 		let topics = vec![
 			topic(16, 0, "Start", vec![paragraph(runs)]),
 			topic(17, 55, "Target", vec![paragraph(vec![text_run("Target")])]),
 		];
-		let contexts = HashMap::from([(0xABC, 55)]);
-		let built = build_with(&topics, &contexts);
+		let built = build_with(&topics, &|l| (*l == link).then_some(17));
 		let links = markers(&built, MarkerType::Link);
 		assert_eq!(links.len(), 1);
 		assert_eq!(links[0].text, "go");
-		assert_eq!(links[0].reference, "topic55");
-		// The first topic writes its title as well as its body, so the second starts nine characters in.
-		assert_eq!(built.id_positions.get("topic55"), Some(&9.into()));
-	}
-
-	// A WinHelp 3.0 file has no context index at all for the hash path to fall back on.
-	#[test]
-	fn a_30_hotspot_references_the_topic_number_it_names() {
-		let link = Link::jump(Target::Number(17));
-		let runs = vec![Run::Text { text: "go".into(), format: Format::default(), link: Some(link) }];
-		let topics = vec![
-			topic(16, 0, "Start", vec![paragraph(runs)]),
-			// A 3.0 file reports zero for every topic offset, so the number is the identity.
-			topic(17, 0, "Target", vec![paragraph(vec![text_run("Target")])]),
-		];
-		let built = build(&topics);
-		let links = markers(&built, MarkerType::Link);
 		assert_eq!(links[0].reference, "topicnum17");
+		// The first topic writes its title as well as its body, so the second starts nine characters in.
 		assert_eq!(built.id_positions.get("topicnum17"), Some(&9.into()));
 	}
 

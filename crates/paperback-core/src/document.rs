@@ -9,6 +9,7 @@ mod buffer;
 mod handle;
 mod marker;
 mod position;
+mod rendition;
 mod slice;
 mod stats;
 mod toc;
@@ -18,6 +19,7 @@ pub use handle::DocumentHandle;
 pub(crate) use marker::format_marker_types;
 pub use marker::{ContainerSpan, Marker, MarkerType, is_container_marker, is_heading_marker};
 pub use position::{ContentBytePos, DocLen, DocPos};
+pub use rendition::{Rendition, Renditions};
 pub(crate) use slice::merge_ranges;
 pub use stats::DocumentStats;
 pub use toc::TocItem;
@@ -39,6 +41,8 @@ pub struct Document {
 	pub start_position: Option<DocPos>,
 	/// Notes the reader made in the program the file comes from, as Kurzweil 1000's books keep them, each on the place it was made; taken into Paperback's own notes the first time the document is opened.
 	pub notes: Vec<(DocPos, String)>,
+	/// For a file that holds the document more than once, such as an EPUB with several translations.
+	pub renditions: Option<Renditions>,
 }
 
 impl Document {
@@ -57,6 +61,7 @@ impl Document {
 			audio_only: false,
 			start_position: None,
 			notes: Vec::new(),
+			renditions: None,
 		}
 	}
 
@@ -86,6 +91,9 @@ impl Document {
 		}
 		self.start_position = self.start_position.map(|position| outcome.shift(position));
 		for (position, _) in &mut self.notes {
+			*position = outcome.shift(*position);
+		}
+		for position in self.renditions.iter_mut().flat_map(|renditions| renditions.places.iter_mut().flatten()) {
 			*position = outcome.shift(*position);
 		}
 		// Left behind, every entry after a recognized page pointed into the text before it.
@@ -168,7 +176,7 @@ impl PageLayout {
 	}
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ParseSettings {
 	pub render_tables_inline: bool,
 	pub page_layout: PageLayout,
@@ -182,6 +190,8 @@ pub struct ParseSettings {
 	pub keep_braille: bool,
 	/// What the reader said this text document is in; `None` detects it.
 	pub encoding: Option<TextEncoding>,
+	/// Which of the document's renditions to read, by [`Rendition::path`]; `None`, or one it doesn't have, reads the one it opens in.
+	pub rendition: Option<String>,
 }
 
 impl Default for ParseSettings {
@@ -195,6 +205,7 @@ impl Default for ParseSettings {
 			braille_table_fixed: false,
 			keep_braille: false,
 			encoding: None,
+			rendition: None,
 		}
 	}
 }
@@ -215,11 +226,12 @@ pub struct ParserContext {
 	pub braille_table_fixed: bool,
 	pub keep_braille: bool,
 	pub encoding: Option<TextEncoding>,
+	pub rendition: Option<String>,
 }
 
 impl ParserContext {
 	#[must_use]
-	pub const fn new(file_path: String) -> Self {
+	pub fn new(file_path: String) -> Self {
 		Self {
 			file_path,
 			password: None,
@@ -232,6 +244,7 @@ impl ParserContext {
 			braille_table_fixed: false,
 			keep_braille: false,
 			encoding: None,
+			rendition: None,
 		}
 	}
 
@@ -291,7 +304,7 @@ impl ParserContext {
 	}
 
 	#[must_use]
-	pub const fn with_parse_settings(mut self, settings: ParseSettings) -> Self {
+	pub fn with_parse_settings(mut self, settings: ParseSettings) -> Self {
 		self.render_tables_inline = settings.render_tables_inline;
 		self.page_layout = settings.page_layout;
 		self.strip_running_text = settings.strip_running_text;
@@ -300,6 +313,7 @@ impl ParserContext {
 		self.braille_table_fixed = settings.braille_table_fixed;
 		self.keep_braille = settings.keep_braille;
 		self.encoding = settings.encoding;
+		self.rendition = settings.rendition;
 		self
 	}
 }

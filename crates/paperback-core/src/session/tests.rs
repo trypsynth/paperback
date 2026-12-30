@@ -12,6 +12,7 @@ mod links;
 mod navigation;
 mod ocr;
 mod reading_step;
+mod renditions;
 mod webview;
 
 fn sample_session(parser_flags: ParserFlags) -> DocumentSession {

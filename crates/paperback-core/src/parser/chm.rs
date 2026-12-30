@@ -41,12 +41,12 @@ impl Parser for ChmParser {
 		let mut entries_by_path: HashMap<String, Entry> = HashMap::new();
 		let mut hhc_file = String::new();
 		for entry in chm.entries(EntrySel::ALL)? {
-			let lower_path = entry.path.to_lowercase();
+			let lower_path = entry.path().to_lowercase();
 			if lower_path.contains(".hhc") && (hhc_file.is_empty() || lower_path.contains("index.hhc")) {
-				hhc_file.clone_from(&entry.path);
+				entry.path().clone_into(&mut hhc_file);
 			}
-			if is_html_path(&lower_path) && entry.category != EntryCategory::Special {
-				let path = entry.path.clone();
+			if is_html_path(&lower_path) && entry.category() != EntryCategory::Special {
+				let path = entry.path().to_owned();
 				entries_by_path.insert(path.clone(), entry);
 				html_files.push(path);
 			}
