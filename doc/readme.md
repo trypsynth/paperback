@@ -127,6 +127,59 @@ Paperback supports the following formats and extensions:
 * XPS and OpenXPS documents (`.xps`, `.oxps`)
 * Plain text and log files (`.txt`, `.log`)
 
+## Finding your way around
+
+### Moving by letter
+
+These letters go to the next thing of their kind, and with `Shift`, to the previous one:
+
+* `H` for headings, or `1` to `6` for headings at that level.
+* `K` for links.
+* `P` for pages.
+* `L` for lists, and `I` for items in a list.
+* `T` for tables.
+* `G` for images, and `F` for figures.
+* `M` for formulas.
+* `S` for separators.
+
+`]` and `[` go to the next and previous section. In a list or table, `,` takes you past the end of it, and `Shift+,` to its start.
+
+Paperback stops at the last one of each. If you'd like it to start again from the top of the document, turn on "Wrap navigation" on the Reading tab of Settings.
+
+### Links, tables, and formulas
+
+`Enter` follows a link, and opens a table or formula in a window of its own, where your screen reader's table and math commands work. Web links open in your browser.
+
+`Alt+Left` (`Cmd+[` on macOS) takes you back after following a link, and `Alt+Right` (`Cmd+]` on macOS) goes forward again.
+
+### The table of contents and the elements list
+
+`Ctrl+T` opens the table of contents, on the chapter you're in. HTML and Markdown documents don't have one, so Paperback makes one from their headings.
+
+`F7` lists all the headings, links, pages, tables, or lists in the document. Choose which with View. This is the fastest way to find a link when you only remember what it said.
+
+### Going to a page, line, or percentage
+
+* `Ctrl+P` goes to a page.
+* `Ctrl+G` (`Cmd+L` on macOS) goes to a line.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` on macOS) goes to a percentage.
+
+Page numbers come from the document, so plenty of ebooks don't have any.
+
+### Find
+
+`Ctrl+F` opens Find, and `F3` and `Shift+F3` (`Cmd+G` and `Cmd+Shift+G` on macOS) go to the next and previous match without opening it again. Press the down arrow in the search box for your earlier searches.
+
+Find All lists every line with a match. Pick one and press `Enter` to go to it.
+
+You can match case, match whole words, or use a regular expression. Paperback selects what it finds. If you'd rather it only moved the cursor there, turn off "Highlight found text" on the Reading tab of Settings.
+
+### Selecting and copying
+
+All the usual selection keys work, and `F6` selects more each time you press it: the word, then the sentence, line, paragraph, page, and whole document. `Shift+F6` goes back a step, and `Ctrl+F6` reads what's selected.
+
+For a long passage, press `Alt+F9` (`Cmd+F9` on macOS) where it starts, go to where it ends, and press `Alt+F10` (`Cmd+F10` on macOS) to copy everything in between.
+
 ## Bookmarks and notes
 
 ### Setting a bookmark
