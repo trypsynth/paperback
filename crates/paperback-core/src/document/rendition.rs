@@ -10,11 +10,14 @@ use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
 use serde::{Deserialize, Serialize};
 use sha1::{Digest, Sha1};
 
-use super::{DocPos, Document, is_heading_marker};
+use super::{DocLen, DocPos, Document, is_heading_marker};
 use crate::{
-	anchor::{Anchor, find_or_estimate},
+	anchor::{Anchor, find_or_estimate, scale},
 	reading::{line_bounds, line_of},
 };
+
+/// How far past a mapped place a position still goes to it, rather than on the way to the next.
+const NEAR: DocLen = DocLen::from_raw(1000);
 
 /// One of the versions of a document its file holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -65,6 +68,9 @@ pub struct RenditionPlace {
 	/// Which of [`Renditions::places`] it is at, under [`Renditions::mapping`].
 	#[serde(default, skip_serializing_if = "Option::is_none")]
 	mapped: Option<usize>,
+	/// Whether it is more than [`NEAR`] past that.
+	#[serde(default, skip_serializing_if = "std::ops::Not::not")]
+	is_far: bool,
 	#[serde(default, skip_serializing_if = "String::is_empty")]
 	mapping: String,
 }
@@ -124,6 +130,10 @@ impl Document {
 		self.renditions.as_ref().map_or(&[], |renditions| &renditions.places)
 	}
 
+	fn mapped_at(&self, index: usize) -> Option<DocPos> {
+		self.mapped_places().get(index).copied().flatten()
+	}
+
 	fn mapping(&self) -> &str {
 		self.renditions.as_ref().map_or("", |renditions| &renditions.mapping)
 	}
@@ -132,9 +142,8 @@ impl Document {
 	#[must_use]
 	pub fn from_rendition(&self, old: &Self, stretches: Vec<Stretch>) -> Vec<Stretch> {
 		let (Some(now), Some(was)) = (self.rendition(), old.rendition()) else { return stretches };
-		let places = self.mapped_places();
 		let is_mapped = self.mapping() == old.mapping()
-			&& [places, old.mapped_places()].iter().all(|places| places.iter().any(Option::is_some));
+			&& [self, old].iter().all(|document| document.mapped_places().iter().any(Option::is_some));
 		let (text, old_text) = (LazyCell::new(|| self.text_hash()), LazyCell::new(|| old.text_hash()));
 		let by_words = if is_mapped { Vec::new() } else { self.find_words(old, &stretches) };
 		stretches
@@ -142,13 +151,18 @@ impl Document {
 			.enumerate()
 			.map(|(index, stretch)| {
 				let Stretch { start, end, origin } = stretch;
-				let origin = origin.unwrap_or_else(|| RenditionPlace {
-					rendition: was.path.clone(),
-					text: old_text.clone(),
-					start,
-					end,
-					mapped: old.mapped_place(start, |_| true),
-					mapping: old.mapping().to_string(),
+				let origin = origin.unwrap_or_else(|| {
+					let mapped = old.mapped_place(start, |_| true);
+					let at = mapped.and_then(|index| old.mapped_at(index)).unwrap_or_default();
+					RenditionPlace {
+						rendition: was.path.clone(),
+						text: old_text.clone(),
+						start,
+						end,
+						mapped,
+						is_far: start.since(at) > NEAR,
+						mapping: old.mapping().to_string(),
+					}
 				});
 				let is_back = origin.rendition == now.path;
 				if is_back && origin.text == *text {
@@ -158,13 +172,12 @@ impl Document {
 					let (start, end) = by_words[index];
 					return Stretch { start, end, origin: (!is_back).then_some(origin) };
 				}
-				let has = |index: usize| places.get(index).copied().flatten();
-				let start = origin
-					.mapped
-					.filter(|_| origin.mapping == self.mapping())
-					.and_then(has)
-					.or_else(|| old.mapped_place(start, |index| has(index).is_some()).and_then(has))
-					.unwrap_or_default();
+				let linked =
+					origin.mapped.filter(|_| origin.mapping == self.mapping()).and_then(|index| self.mapped_at(index));
+				let start = match linked {
+					Some(linked) if !origin.is_far => linked,
+					_ => self.mapped_position(old, start).max(linked.unwrap_or_default()),
+				};
 				Stretch { start, end: start, origin: (!is_back).then_some(origin) }
 			})
 			.collect()
@@ -182,6 +195,33 @@ impl Document {
 				(start, if was[1].0 > was[0].0 { now[1].end.max(start) } else { start })
 			})
 			.collect()
+	}
+
+	/// Where `position` in `old` is by the places mapped in both: at the last one before it, or when that is far back, at the start of the paragraph nearest to as far on the way from there to the next.
+	fn mapped_position(&self, old: &Self, position: DocPos) -> DocPos {
+		let in_both = |index: usize| old.mapped_at(index).zip(self.mapped_at(index));
+		let last = old.mapped_place(position, |index| self.mapped_at(index).is_some());
+		let (was, now) = last.and_then(in_both).unwrap_or_default();
+		let passed = position.since(was);
+		if passed <= NEAR {
+			return now;
+		}
+		let (next_was, next_now) = (0..self.mapped_places().len())
+			.filter_map(in_both)
+			.filter(|&(there, here)| there > position && here > now)
+			.fold((old.buffer.end(), self.buffer.end()), |(was, now), (there, here)| (was.min(there), now.min(here)));
+		let further = scale(passed.get(), next_was.since(was).get(), next_now.since(now).get());
+		let estimate = now + DocLen::from_raw(further);
+		let (start, end) = line_bounds(&self.buffer, line_of(&self.buffer, estimate));
+		let next = end + DocLen::ONE;
+		let (back, ahead) = (estimate.since(start), next.since(estimate));
+		if start <= now {
+			now
+		} else if next < next_now && ahead < back {
+			next
+		} else {
+			start
+		}
 	}
 
 	/// The last mapped place at or before `position`. A heading with no place of its own belongs to what follows it.
@@ -230,7 +270,6 @@ mod tests {
 
 	use super::*;
 	use crate::{
-		document::DocLen,
 		parser::epub::fixture::{DUTCH, ENGLISH, GERMAN, files, on, open},
 		session::DocumentSession,
 		util::test_support::TempDir,
@@ -331,6 +370,78 @@ mod tests {
 		files[5].1 = files[5].1.replace(r#"<h1 id="title">The Mill</h1>"#, "<p>The Mill</p>");
 		let mill = read(&files);
 		assert_eq!(carry(&mill.english, &mill.dutch, stretch(&mill.english, "Mill")).start, DocPos::ZERO);
+	}
+
+	/// The book with a hundred paragraphs that aren't mapped at the end of `chapters`.
+	fn with_hours(chapters: &[usize]) -> Vec<(&'static str, String)> {
+		let mut files = files();
+		let texts =
+			[(5, "At hour N it turned."), (7, "Om uur N draaide hij nog steeds."), (9, "In Stunde N drehte sie.")];
+		for (page, text) in texts {
+			let hours: Vec<String> = (1..=100).map(|hour| text.replace('N', &hour.to_string())).collect();
+			for chapter in chapters {
+				let page = &mut files[page + chapter].1;
+				*page = page.replace("</body>", &format!("<p>{}</p></body>", hours.join("</p><p>")));
+			}
+		}
+		files
+	}
+
+	#[rstest]
+	#[case::near(0, "hour 40", "De molenaar")]
+	#[case::far(0, "hour 70", "Om uur 70")]
+	#[case::far_past_the_last(1, "hour 70", "Om uur 70")]
+	fn a_place_far_past_the_last_that_is_mapped_goes_as_far_on_the_way_to_the_next(
+		#[case] chapter: usize,
+		#[case] from: &str,
+		#[case] to: &str,
+	) {
+		let mill = read(&with_hours(&[chapter]));
+		let carried = carry(&mill.english, &mill.dutch, stretch(&mill.english, from));
+		assert_eq!((carried.start, carried.end), (on(&mill.dutch, to), on(&mill.dutch, to)));
+	}
+
+	/// What is next in the English is a note at the end of the Dutch.
+	#[test]
+	fn a_far_place_stays_before_the_next_that_is_mapped_in_a_rendition_with_another_order() {
+		let mut files = with_hours(&[0, 1]);
+		files[1].1 = files[1].1.replace("nl/two.xhtml\" epub", "nl/two.xhtml#note\" epub");
+		files[8].1 = files[8].1.replace("</body>", "<p id=\"note\">Een noot.</p></body>");
+		let mill = read(&files);
+		let carried = carry(&mill.english, &mill.dutch, stretch(&mill.english, "hour 70"));
+		assert_eq!(carried.start, on(&mill.dutch, "Om uur 70"));
+	}
+
+	#[test]
+	fn a_far_place_goes_on_to_the_same_passage_from_a_rendition_that_joins_it_with_another() {
+		let mut files = files();
+		files[5].1 = files[5].1.replace("Rain falls.", &format!("{}It ends.", "Rain falls. ".repeat(150)));
+		let mill = read(&files);
+		let dutch = carry(&mill.english, &mill.dutch, stretch(&mill.english, "ends"));
+		assert_eq!(dutch.start, on(&mill.dutch, "De molenaar"));
+		assert_eq!(carry(&mill.dutch, &mill.german, dutch).start, on(&mill.german, "Regen fällt."));
+	}
+
+	#[rstest]
+	#[case::in_the_paragraph_that_is_mapped("", "De molen draait")]
+	#[case::in_the_last_paragraph_before_the_next("</p><p>Eindelijk draaide hij.", "Eindelijk")]
+	fn a_place_at_the_end_of_a_long_text_stays_before_the_next_that_is_mapped(#[case] end: &str, #[case] to: &str) {
+		let mut files = files();
+		files[5].1 =
+			files[5].1.replace("The mill turns.", &format!("{}It turns at last.", "The mill turns. ".repeat(150)));
+		files[7].1 = files[7].1.replace("De molen draait.", &format!("{}{end}", "De molen draait. ".repeat(150)));
+		let mill = read(&files);
+		let carried = carry(&mill.english, &mill.dutch, stretch(&mill.english, "last."));
+		assert_eq!(carried.start, on(&mill.dutch, to));
+	}
+
+	#[test]
+	fn a_place_far_past_the_last_that_is_mapped_goes_on_to_a_third_rendition() {
+		let mill = read(&with_hours(&[0]));
+		let dutch = carry(&mill.english, &mill.dutch, stretch(&mill.english, "hour 70"));
+		let german = carry(&mill.dutch, &mill.german, dutch);
+		assert_eq!(german.start, on(&mill.german, "In Stunde 70"));
+		assert_eq!(carry(&mill.german, &mill.english, german), stretch(&mill.english, "hour 70"));
 	}
 
 	#[test]
