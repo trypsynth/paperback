@@ -1,11 +1,11 @@
-use std::fs;
+use std::{collections::HashMap, fs};
 
 use anyhow::{Context, Result};
 use math_core::{LatexToMathML, MathCoreConfig, MathDisplay};
 use pulldown_cmark::{Event, Options, Parser as MarkdownParserImpl, Tag, TagEnd, html::push_html};
 
 use crate::{
-	document::{DocPos, Document, DocumentBuffer, ParserContext},
+	document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext},
 	parser::{
 		Parser, add_converter_markers,
 		convert::html_to_text::{HtmlSourceMode, HtmlToText},
@@ -14,6 +14,11 @@ use crate::{
 	t,
 	util::encoding::convert_to_utf8,
 };
+
+/// What the ids around the states of a task list's items start with, before whether it is checked and its number.
+const TASK_STATE: &str = "pb-task-";
+pub const TASK_CHECKED: &str = "[x]";
+pub const TASK_UNCHECKED: &str = "[ ]";
 
 /// Shared by rendering and source lookup, which must agree to keep block anchors in sync.
 const fn markdown_options(dollar_math: bool) -> Options {
@@ -67,6 +72,7 @@ pub fn markdown_to_html(markdown_text: &str, dollar_math: bool) -> String {
 			.expect("math conversion configuration is valid");
 	let mut block_counter = 0usize;
 	let mut image_depth = 0usize;
+	let mut task_counter = 0usize;
 	let mut events = Vec::new();
 	for (event, range) in parser {
 		match &event {
@@ -85,7 +91,10 @@ pub fn markdown_to_html(markdown_text: &str, dollar_math: bool) -> String {
 					// TRANSLATORS: State of an unticked item in a document's task list, shown in square brackets before its text, e.g. "[Not checked] Buy milk"
 					t("Not checked")
 				};
-				events.push(Event::Text(format!("[{state}] ").into()));
+				task_counter += 1;
+				events.push(Event::InlineHtml(format!("<span id=\"{TASK_STATE}{checked}-{task_counter}\">").into()));
+				events.push(Event::Text(format!("[{state}]").into()));
+				events.push(Event::InlineHtml("</span> ".into()));
 				continue;
 			}
 			_ => {}
@@ -124,6 +133,21 @@ pub fn markdown_to_html(markdown_text: &str, dollar_math: bool) -> String {
 	let mut html_content = String::new();
 	push_html(&mut html_content, events.into_iter());
 	html_content
+}
+
+/// Marks where the states of a task list's items are, for an export to write them as they were in the file, and takes out the ids that say so.
+fn mark_task_states(buffer: &mut DocumentBuffer, id_positions: &mut HashMap<String, DocPos>) {
+	id_positions.retain(|id, position| {
+		let Some(checked) = id.strip_prefix(TASK_STATE) else { return true };
+		let (source, state) =
+			if checked.starts_with("true") { (TASK_CHECKED, t("Checked")) } else { (TASK_UNCHECKED, t("Not checked")) };
+		buffer.add_marker(
+			Marker::new(MarkerType::Block, *position)
+				.with_reference(source.to_string())
+				.with_length(DocLen::of(&format!("[{state}]"))),
+		);
+		false
+	});
 }
 
 /// Must number blocks exactly as [`markdown_to_html`] does given the same `dollar_math`, to map a `pb-block-N` anchor back to the source.
@@ -171,8 +195,9 @@ impl Parser for MarkdownParser {
 		let author = metadata.and_then(|metadata| front_matter_field(metadata, "author")).unwrap_or_default();
 		let text = converter.take_text();
 		let mut buffer = DocumentBuffer::with_content(text);
-		let id_positions = converter.get_id_positions().clone();
+		let mut id_positions = converter.get_id_positions().clone();
 		add_converter_markers(&mut buffer, &converter, DocPos::ZERO);
+		mark_task_states(&mut buffer, &mut id_positions);
 		let toc_items = build_toc_from_headings(converter.get_headings());
 		let mut doc = Document::new().with_title(title).with_author(author);
 		doc.set_buffer(buffer);
@@ -190,10 +215,7 @@ mod tests {
 	use scraper::{Html, Selector};
 
 	use super::*;
-	use crate::{
-		document::{DocLen, MarkerType, ParseSettings},
-		util::test_support::TempDir,
-	};
+	use crate::{document::ParseSettings, export::markdown::render, util::test_support::TempDir};
 
 	fn parse_markdown(source: &str) -> Document {
 		let dir = TempDir::new("markdown-parser");
@@ -374,6 +396,20 @@ mod tests {
 		assert_eq!(items[0], "[Checked] Done");
 		// Loose lists wrap each item's text in a paragraph.
 		assert_eq!(parse_markdown("- [x] One\n\n- [ ] Two").buffer.content, "• [Checked] One\n• [Not checked] Two");
+	}
+
+	#[test]
+	fn an_exported_task_list_is_still_a_task_list() {
+		let doc = parse_markdown(
+			"# List\n\n- [x] **Done**\n- [ ] To *do*\n  1. [ ] Nested\n- Plain [x]\n- \\[Checked\\] Typed",
+		);
+		let exported = render(&doc);
+		assert_eq!(
+			exported,
+			"# List\n\n- [x] **Done**\n\n- [ ] To *do*\n\n1. [ ] Nested\n\n• Plain [x]\n\n• [Checked] Typed"
+		);
+		assert_eq!(render(&parse_markdown(&exported)), exported);
+		assert!(!doc.id_positions.keys().any(|id| id.starts_with(TASK_STATE)));
 	}
 
 	#[test]
