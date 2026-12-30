@@ -15,16 +15,7 @@ fn session_with(toc_items: Vec<TocItem>, audio: Option<AudioTimeline>, audio_onl
 	if let Some(audio) = audio {
 		doc.set_audio(audio);
 	}
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::empty(),
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	DocumentSession { handle: DocumentHandle::new(doc), ..session_from_buffer(DocumentBuffer::new()) }
 }
 
 fn chapters() -> Vec<TocItem> {

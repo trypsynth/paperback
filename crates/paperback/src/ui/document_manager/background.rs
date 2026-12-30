@@ -18,8 +18,20 @@ use crate::ui::{app::when_unlocked, once};
 const WINDOW_DELAY_MS: i32 = 1000;
 const POLL: Duration = Duration::from_millis(50);
 
+/// A document as it was read, and in the other versions its saved places are in.
+pub(crate) struct Read {
+	pub session: DocumentSession,
+	pub others: Vec<DocumentSession>,
+}
+
+impl From<DocumentSession> for Read {
+	fn from(session: DocumentSession) -> Self {
+		Self { session, others: Vec::new() }
+	}
+}
+
 pub(crate) enum Parsed {
-	Ready(Result<Box<DocumentSession>, String>),
+	Ready(Result<Box<Read>, String>),
 	Cancelled,
 }
 
@@ -29,7 +41,7 @@ pub(crate) struct Window {
 	pub message: String,
 }
 
-type Slot = Arc<Mutex<Option<Result<DocumentSession, String>>>>;
+type Slot = Arc<Mutex<Option<Result<Read, String>>>>;
 
 struct Job {
 	done: Box<dyn FnOnce(Parsed)>,
@@ -64,7 +76,7 @@ pub(crate) fn when_free(action: impl FnOnce() + 'static) {
 pub(crate) fn parse_off_ui(
 	frame: Frame,
 	window: Option<Window>,
-	parse: impl FnOnce() -> Result<DocumentSession, String> + Send + 'static,
+	parse: impl FnOnce() -> Result<Read, String> + Send + 'static,
 	done: impl FnOnce(Parsed) + 'static,
 ) {
 	let id = next_id();

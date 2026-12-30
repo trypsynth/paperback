@@ -35,34 +35,11 @@ fn sample_session(parser_flags: ParserFlags) -> DocumentSession {
 			.with_reference("<table/>".to_string()),
 	);
 	buffer.add_marker(Marker::new(MarkerType::Separator, 5.into()).with_length(1.into()));
-	let mut doc = Document::new().with_title("Title".to_string()).with_author("Author".to_string());
-	doc.set_buffer(buffer);
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	DocumentSession { parser_flags, ..session_from_buffer(buffer) }
 }
 
 fn session_with_content(content: &str) -> DocumentSession {
-	let buffer = DocumentBuffer::with_content(content.to_string());
-	let mut doc = Document::new().with_title("Title".to_string()).with_author("Author".to_string());
-	doc.set_buffer(buffer);
-	DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::empty(),
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	}
+	session_from_buffer(DocumentBuffer::with_content(content.to_string()))
 }
 
 pub(super) fn session_from_buffer(buffer: DocumentBuffer) -> DocumentSession {
@@ -77,5 +54,6 @@ pub(super) fn session_from_buffer(buffer: DocumentBuffer) -> DocumentSession {
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
 		display: Display::default(),
+		followed: None,
 	}
 }

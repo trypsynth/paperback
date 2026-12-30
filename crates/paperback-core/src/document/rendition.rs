@@ -1,6 +1,20 @@
-//! The renditions of a document, such as the translations a multilingual book holds.
+//! The renditions of a document, such as the translations a multilingual book holds, and how a place in one is found in another.
 
-use super::{DocPos, Document};
+use std::{
+	cell::LazyCell,
+	cmp::Reverse,
+	hash::{DefaultHasher, Hash, Hasher},
+};
+
+use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use serde::{Deserialize, Serialize};
+use sha1::{Digest, Sha1};
+
+use super::{DocPos, Document, is_heading_marker};
+use crate::{
+	anchor::{Anchor, find_or_estimate},
+	reading::{line_bounds, line_of},
+};
 
 /// One of the versions of a document its file holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -25,8 +39,45 @@ pub struct Renditions {
 	pub all: Vec<Rendition>,
 	/// Which of them the document is.
 	pub current: usize,
+	/// Which of them is read when none is asked for.
+	pub usual: usize,
+	/// Tells the mapping that links `places` from that of another file.
+	pub mapping: String,
 	/// Where the places its mapping links are in this rendition, in the same order in each; `None` for one it doesn't have. Empty without a mapping.
 	pub places: Vec<Option<DocPos>>,
+}
+
+/// A stretch of text in the rendition it was chosen in, which is found from there in every other one, and again exactly on the way back.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, Hash)]
+pub struct RenditionPlace {
+	rendition: String,
+	/// [`Document::text_hash`] of that rendition.
+	text: String,
+	start: DocPos,
+	end: DocPos,
+	/// Which of [`Renditions::places`] it is at, under [`Renditions::mapping`].
+	#[serde(default, skip_serializing_if = "Option::is_none")]
+	mapped: Option<usize>,
+	#[serde(default, skip_serializing_if = "String::is_empty")]
+	mapping: String,
+}
+
+impl RenditionPlace {
+	/// Tells it from another place while the app runs.
+	#[must_use]
+	pub fn id(&self) -> u64 {
+		let mut hasher = DefaultHasher::new();
+		self.hash(&mut hasher);
+		hasher.finish()
+	}
+}
+
+/// A stretch of a document's text, and where it was chosen if that was in another rendition.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Stretch {
+	pub start: DocPos,
+	pub end: DocPos,
+	pub origin: Option<RenditionPlace>,
 }
 
 impl Document {
@@ -34,5 +85,289 @@ impl Document {
 	#[must_use]
 	pub fn rendition(&self) -> Option<&Rendition> {
 		self.renditions.as_ref().and_then(|renditions| renditions.all.get(renditions.current))
+	}
+
+	#[must_use]
+	pub fn is_other_rendition_of(&self, old: &Self) -> bool {
+		matches!((self.rendition(), old.rendition()), (Some(now), Some(was)) if now.path != was.path)
+	}
+
+	/// This document with [`Renditions::usual`] the one at `path`, if it has that.
+	pub(crate) fn with_usual_rendition(mut self, path: Option<&str>) -> Self {
+		if let Some(renditions) = &mut self.renditions
+			&& let Some(usual) = renditions.all.iter().position(|rendition| Some(rendition.path.as_str()) == path)
+		{
+			renditions.usual = usual;
+		}
+		self
+	}
+
+	/// Tells one text from another.
+	pub(crate) fn text_hash(&self) -> String {
+		hash(&self.buffer.content)
+	}
+
+	fn mapped_places(&self) -> &[Option<DocPos>] {
+		self.renditions.as_ref().map_or(&[], |renditions| &renditions.places)
+	}
+
+	fn mapping(&self) -> &str {
+		self.renditions.as_ref().map_or("", |renditions| &renditions.mapping)
+	}
+
+	/// Where stretches of `old`, this document in another rendition, are in this one: at the place the mapping links, or by their words without a mapping that both have.
+	#[must_use]
+	pub fn from_rendition(&self, old: &Self, stretches: Vec<Stretch>) -> Vec<Stretch> {
+		let (Some(now), Some(was)) = (self.rendition(), old.rendition()) else { return stretches };
+		let places = self.mapped_places();
+		let is_mapped = self.mapping() == old.mapping()
+			&& [places, old.mapped_places()].iter().all(|places| places.iter().any(Option::is_some));
+		let (text, old_text) = (LazyCell::new(|| self.text_hash()), LazyCell::new(|| old.text_hash()));
+		let by_words = if is_mapped { Vec::new() } else { self.find_words(old, &stretches) };
+		stretches
+			.into_iter()
+			.enumerate()
+			.map(|(index, stretch)| {
+				let Stretch { start, end, origin } = stretch;
+				let origin = origin.unwrap_or_else(|| RenditionPlace {
+					rendition: was.path.clone(),
+					text: old_text.clone(),
+					start,
+					end,
+					mapped: old.mapped_place(start, |_| true),
+					mapping: old.mapping().to_string(),
+				});
+				let is_back = origin.rendition == now.path;
+				if is_back && origin.text == *text {
+					return Stretch { start: origin.start, end: origin.end, origin: None };
+				}
+				if !is_mapped {
+					let (start, end) = by_words[index];
+					return Stretch { start, end, origin: (!is_back).then_some(origin) };
+				}
+				let has = |index: usize| places.get(index).copied().flatten();
+				let start = origin
+					.mapped
+					.filter(|_| origin.mapping == self.mapping())
+					.and_then(has)
+					.or_else(|| old.mapped_place(start, |index| has(index).is_some()).and_then(has))
+					.unwrap_or_default();
+				Stretch { start, end: start, origin: (!is_back).then_some(origin) }
+			})
+			.collect()
+	}
+
+	fn find_words(&self, old: &Self, stretches: &[Stretch]) -> Vec<(DocPos, DocPos)> {
+		let positions: Vec<DocPos> = stretches.iter().flat_map(|stretch| [stretch.start, stretch.end]).collect();
+		let anchors: Vec<Anchor> = positions.iter().map(|position| Anchor::at(old, *position)).collect();
+		let places: Vec<(DocPos, &Anchor)> = positions.into_iter().zip(&anchors).collect();
+		let landings = find_or_estimate(&places, old.buffer.len(), self);
+		let ranges = places.as_chunks::<2>().0.iter().zip(landings.as_chunks::<2>().0);
+		ranges
+			.map(|(was, now)| {
+				let start = if was[0].0 == DocPos::ZERO { DocPos::ZERO } else { now[0].start };
+				(start, if was[1].0 > was[0].0 { now[1].end.max(start) } else { start })
+			})
+			.collect()
+	}
+
+	/// The last mapped place at or before `position`. A heading with no place of its own belongs to what follows it.
+	fn mapped_place(&self, position: DocPos, usable: impl Fn(usize) -> bool) -> Option<usize> {
+		let places = || {
+			let places = self.mapped_places().iter().enumerate();
+			places.filter_map(|(index, place)| Some((index, (*place)?))).filter(|&(index, _)| usable(index))
+		};
+		let before = places().filter(|&(_, at)| at <= position).max_by_key(|&(index, at)| (at, Reverse(index)));
+		let after_heading = self.headings_at(position).and_then(|(heading, text)| {
+			let missing = before.is_none_or(|(_, at)| at < heading);
+			places().filter(|&(_, at)| missing && heading <= at && at <= text).min_by_key(|&(index, at)| (at, index))
+		});
+		after_heading.or(before).map(|(index, _)| index)
+	}
+
+	/// For a position on a heading, where that starts and where the text after it and any headings below it does.
+	fn headings_at(&self, position: DocPos) -> Option<(DocPos, DocPos)> {
+		let line = |index: usize| line_bounds(&self.buffer, index);
+		let is_heading = |(start, end): (DocPos, DocPos)| {
+			let markers = &self.buffer.markers;
+			markers[markers.partition_point(|marker| marker.position < start)..]
+				.iter()
+				.take_while(|marker| marker.position <= end)
+				.any(|marker| is_heading_marker(marker.mtype))
+		};
+		let first = line_of(&self.buffer, position);
+		if !is_heading(line(first)) {
+			return None;
+		}
+		let text = (first + 1..=self.buffer.newline_positions().len())
+			.map(line)
+			.find(|&(start, end)| !self.buffer.text(start..end).trim().is_empty() && !is_heading((start, end)));
+		Some((line(first).0, text.map_or_else(|| self.buffer.end(), |(start, _)| start)))
+	}
+}
+
+/// Tells one text from another.
+pub(crate) fn hash(text: &str) -> String {
+	URL_SAFE_NO_PAD.encode(&Sha1::digest(text.as_bytes())[..12])
+}
+
+#[cfg(test)]
+mod tests {
+	use rstest::{fixture, rstest};
+
+	use super::*;
+	use crate::{
+		document::DocLen,
+		parser::epub::fixture::{DUTCH, ENGLISH, GERMAN, files, on, open},
+		session::DocumentSession,
+		util::test_support::TempDir,
+	};
+
+	struct Mill {
+		english: DocumentSession,
+		dutch: DocumentSession,
+		german: DocumentSession,
+	}
+
+	fn read(files: &[(&str, String)]) -> Mill {
+		let dir = TempDir::new("rendition-places");
+		let [english, dutch, german] = [ENGLISH, DUTCH, GERMAN].map(|rendition| open(&dir, files, rendition));
+		Mill { english, dutch, german }
+	}
+
+	#[fixture]
+	fn mill() -> Mill {
+		read(&files())
+	}
+
+	fn stretch(session: &DocumentSession, words: &str) -> Stretch {
+		let start = on(session, words);
+		Stretch { start, end: start + DocLen::of(words), origin: None }
+	}
+
+	fn carry(from: &DocumentSession, to: &DocumentSession, stretch: Stretch) -> Stretch {
+		to.parsed().from_rendition(from.parsed(), vec![stretch]).pop().unwrap()
+	}
+
+	#[rstest]
+	#[case("turns", "De molen draait.")]
+	#[case("The miller", "De molenaar")]
+	#[case("falls", "De molenaar")]
+	#[case("River", "De rivier")]
+	#[case("runs", "De rivier stroomt.")]
+	fn a_place_goes_to_what_the_mapping_links(mill: Mill, #[case] from: &str, #[case] to: &str) {
+		let carried = carry(&mill.english, &mill.dutch, stretch(&mill.english, from));
+		assert_eq!((carried.start, carried.end), (on(&mill.dutch, to), on(&mill.dutch, to)));
+	}
+
+	/// The Dutch joins the two verses, so it alone can't tell them apart.
+	#[rstest]
+	fn a_place_goes_on_to_a_third_rendition_from_where_it_was_chosen(mill: Mill) {
+		let dutch = carry(&mill.english, &mill.dutch, stretch(&mill.english, "falls"));
+		let german = carry(&mill.dutch, &mill.german, dutch);
+		assert_eq!(german.start, on(&mill.german, "Regen fällt."));
+		assert_eq!(carry(&mill.german, &mill.english, german), stretch(&mill.english, "falls"));
+	}
+
+	#[rstest]
+	fn a_heading_that_is_not_mapped_belongs_to_the_text_below_it(mill: Mill) {
+		let carried = carry(&mill.english, &mill.german, stretch(&mill.english, "Weather"));
+		assert_eq!(carried.start, on(&mill.german, "Regen fällt."));
+	}
+
+	#[test]
+	fn a_heading_far_above_the_next_place_belongs_to_the_place_before_it() {
+		let mut files = files();
+		files[5].1 = files[5].1.replace("Weather</h2>", "Weather</h2><p>It changes.</p>");
+		let mill = read(&files);
+		let carried = carry(&mill.english, &mill.german, stretch(&mill.english, "Weather"));
+		assert_eq!(carried.start, on(&mill.german, "Der Müller"));
+	}
+
+	#[test]
+	fn a_place_the_other_rendition_lacks_goes_to_the_one_before_it() {
+		let mut files = files();
+		files[1].1 = files[1].1.replace(r#"<li><a href="nl.opf#epubcfi(/6/2!/4/6[v2-3])"/></li>"#, "");
+		let mill = read(&files);
+		let carried = carry(&mill.english, &mill.dutch, stretch(&mill.english, "falls"));
+		assert_eq!(carried.start, on(&mill.dutch, "De molen draait."));
+	}
+
+	#[test]
+	fn a_place_before_the_first_that_is_mapped_goes_to_the_start() {
+		let mut files = files();
+		files[1].1 =
+			files[1].1.replacen("<ul>", "<ul hidden=\"\"><li/></ul><!--", 1).replacen("</ul>\n<ul>", "-->\n<ul>", 1);
+		files[5].1 = files[5].1.replace(r#"<h1 id="title">The Mill</h1>"#, "<p>The Mill</p>");
+		let mill = read(&files);
+		assert_eq!(carry(&mill.english, &mill.dutch, stretch(&mill.english, "Mill")).start, DocPos::ZERO);
+	}
+
+	#[test]
+	fn without_a_mapping_a_place_goes_to_its_words() {
+		let mut files = files();
+		files.remove(1);
+		let text = "A long enough sentence about the wheel of the mill, which was painted green in spring.";
+		for page in [4, 6] {
+			files[page].1 = files[page]
+				.1
+				.replace("<h1 id=\"title\">", &format!("<p>{}</p><h1>", "Preface. ".repeat(page)))
+				.replace("</body>", &format!("<p>{text}</p></body>"));
+		}
+		let mill = read(&files);
+		let painted = stretch(&mill.english, "painted");
+		let carried = carry(&mill.english, &mill.dutch, painted.clone());
+		assert_eq!((carried.start, carried.end), (on(&mill.dutch, "painted"), on(&mill.dutch, " green")));
+		assert_eq!(carry(&mill.dutch, &mill.english, carried), painted);
+	}
+
+	/// `files` with a mapping that no longer links the titles.
+	fn mapped_anew(mut files: Vec<(&'static str, String)>) -> Vec<(&'static str, String)> {
+		let first = files[1].1.find("<ul>").unwrap()..files[1].1.find("</ul>").unwrap() + "</ul>".len();
+		files[1].1.replace_range(first, "");
+		files
+	}
+
+	#[test]
+	fn a_place_goes_to_its_words_in_a_file_with_another_mapping() {
+		let mut files = files();
+		for page in [5, 7] {
+			let text = "A long enough sentence about the wheel of the mill, which was painted green in spring.";
+			files[page].1 = files[page].1.replace("</body>", &format!("<p>{text}</p></body>"));
+		}
+		let (mill, replaced) = (read(&files), read(&mapped_anew(files)));
+		let carried = carry(&mill.english, &replaced.dutch, stretch(&mill.english, "painted"));
+		assert_eq!((carried.start, carried.end), (on(&replaced.dutch, "painted"), on(&replaced.dutch, " green")));
+	}
+
+	#[rstest]
+	fn a_place_chosen_under_another_mapping_goes_on_from_where_it_is(mill: Mill) {
+		let dutch = carry(&mill.english, &mill.dutch, stretch(&mill.english, "falls"));
+		let replaced = read(&mapped_anew(files()));
+		let german = carry(&replaced.dutch, &replaced.german, dutch);
+		assert_eq!(german.start, on(&replaced.german, "Der Müller"));
+	}
+
+	#[test]
+	fn a_rendition_the_mapping_leaves_out_is_left_and_entered_by_its_words() {
+		let mut files = files();
+		files[1].1 = files[1].1.replace("de.opf", "gone.opf");
+		let mill = read(&files);
+		let river = stretch(&mill.german, "fließt");
+		let english = carry(&mill.german, &mill.english, river.clone());
+		assert!(english.start > on(&mill.english, "Weather"), "{english:?}");
+		assert_eq!(carry(&mill.english, &mill.german, english), river);
+	}
+
+	#[test]
+	fn a_place_whose_own_text_has_changed_goes_to_what_the_mapping_links() {
+		let mill = read(&files());
+		let dutch = carry(&mill.english, &mill.dutch, stretch(&mill.english, "sings"));
+		let mut files = files();
+		files[5].1 = files[5].1.replace("The mill turns.", "The old mill turns slowly.");
+		let changed = read(&files);
+		let english = carry(&mill.dutch, &changed.english, dutch);
+		let miller = on(&changed.english, "The miller sings.");
+		assert_eq!((english.start, english.end), (miller, miller));
 	}
 }

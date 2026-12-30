@@ -103,18 +103,7 @@ fn element_list_is_empty_when_the_type_is_absent() {
 fn activate_link_returns_not_found_when_reference_missing() {
 	let mut buffer = DocumentBuffer::with_content("line1\nline2".to_string());
 	buffer.add_marker(Marker::new(MarkerType::Link, 6.into()).with_text("line2".to_string()));
-	let mut doc = Document::new();
-	doc.set_buffer(buffer);
-	let session = DocumentSession {
-		handle: DocumentHandle::new(doc),
-		file_path: "book.epub".to_string(),
-		history: Vec::new(),
-		history_index: 0,
-		parser_flags: ParserFlags::NONE,
-		parse_settings: ParseSettings::default(),
-		password: String::new(),
-		display: Display::default(),
-	};
+	let session = session_from_buffer(buffer);
 	let result = session.activate_link(7.into());
 	assert!(!result.found);
 	assert_eq!(result.action, LinkAction::NotFound);

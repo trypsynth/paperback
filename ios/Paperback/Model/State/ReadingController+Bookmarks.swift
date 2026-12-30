@@ -114,7 +114,8 @@ extension ReadingController {
 		let added: Bool
 		if let existing {
 			context.configManager.removeBookmark(
-				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs)
+				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs,
+				origin: existing.origin)
 			added = false
 		} else {
 			context.configManager.addBookmark(path: path, position: position, audioMs: audioMs, note: "")
@@ -146,7 +147,8 @@ extension ReadingController {
 	}
 
 	func noteTarget(for row: BookmarkRowFfi) -> BookmarkNoteTarget {
-		let existing = BookmarkFfi(found: true, start: row.start, end: row.end, note: row.note, audioMs: row.audioMs)
+		let existing = BookmarkFfi(
+			found: true, start: row.start, end: row.end, note: row.note, audioMs: row.audioMs, origin: row.origin)
 		return BookmarkNoteTarget(
 			existing: existing, position: row.start, audioMs: row.audioMs,
 			passage: row.audioMs.map(formatDuration) ?? row.snippet, resumeAfter: false)
@@ -163,7 +165,8 @@ extension ReadingController {
 		let note = note.trimmingCharacters(in: .whitespacesAndNewlines)
 		if let existing = target.existing {
 			context.configManager.setBookmarkNote(
-				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs, note: note)
+				path: path, start: existing.start, end: existing.end, audioMs: existing.audioMs,
+				origin: existing.origin, note: note)
 		} else {
 			context.configManager.addBookmark(
 				path: path, position: target.position, audioMs: target.audioMs, note: note)
@@ -191,9 +194,9 @@ extension ReadingController {
 		announce(row.note.isEmpty ? place : (place.isEmpty ? row.note : "\(row.note), \(place)"))
 	}
 
-	func deleteBookmark(start: Int64, end: Int64, audioMs: Int64?) {
+	func deleteBookmark(start: Int64, end: Int64, audioMs: Int64?, origin: UInt64?) {
 		guard let context, let path = context.activeDocPath else { return }
-		context.configManager.removeBookmark(path: path, start: start, end: end, audioMs: audioMs)
+		context.configManager.removeBookmark(path: path, start: start, end: end, audioMs: audioMs, origin: origin)
 		bookmarksChanged()
 		// TRANSLATORS: Announced after toggling a bookmark at the current selection off/on
 		announce(t("Bookmark removed."))

@@ -143,7 +143,7 @@ struct BookmarksView: View {
 			return
 		}
 		pendingDelete = nil
-		viewModel.reading.deleteBookmark(start: row.start, end: row.end, audioMs: row.audioMs)
+		viewModel.reading.deleteBookmark(start: row.start, end: row.end, audioMs: row.audioMs, origin: row.origin)
 	}
 
 	@ViewBuilder private var emptyView: some View {

@@ -19,7 +19,8 @@ pub use handle::DocumentHandle;
 pub(crate) use marker::format_marker_types;
 pub use marker::{ContainerSpan, Marker, MarkerType, is_container_marker, is_heading_marker};
 pub use position::{ContentBytePos, DocLen, DocPos};
-pub use rendition::{Rendition, Renditions};
+pub(crate) use rendition::hash;
+pub use rendition::{Rendition, RenditionPlace, Renditions, Stretch};
 pub use stats::DocumentStats;
 pub use toc::TocItem;
 

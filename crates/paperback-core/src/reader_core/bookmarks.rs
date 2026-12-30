@@ -39,7 +39,8 @@ pub fn bookmark_navigate(
 	let hit = hit.map(|idx| (idx, bookmarks[idx].clone()));
 	if let Some((idx, bm)) = hit {
 		let index = i32::try_from(idx).unwrap_or(-1);
-		return ffi::BookmarkNavResult { found: true, start: bm.start, note: bm.note, index, wrapped };
+		let note = notes_at(bookmarks, bm.start).join(", ");
+		return ffi::BookmarkNavResult { found: true, start: bm.start, note, index, wrapped };
 	}
 	ffi::BookmarkNavResult { found: false, start: DocPos::ZERO, note: String::new(), index: -1, wrapped }
 }
@@ -92,12 +93,16 @@ pub fn audio_bookmark_navigate(
 }
 
 pub fn bookmark_note_at_position(manager: &RustConfigManager, path: &str, position: DocPos) -> String {
-	manager
-		.get_bookmarks(path)
+	notes_at(manager.get_bookmarks(path), position).join("\n")
+}
+
+/// The notes of every bookmark at `position`.
+fn notes_at(bookmarks: Vec<Bookmark>, position: DocPos) -> Vec<String> {
+	bookmarks
 		.into_iter()
-		.find(|bm| bm.start == position && !bm.note.is_empty())
-		.map(|bm| bm.note)
-		.unwrap_or_default()
+		.filter(|bookmark| bookmark.start == position && !bookmark.note.is_empty())
+		.map(|bookmark| bookmark.note)
+		.collect()
 }
 
 pub fn get_filtered_bookmarks(
@@ -125,6 +130,7 @@ pub fn get_filtered_bookmarks(
 			note: b.note.clone(),
 			is_whole_line: b.start == b.end,
 			audio_ms: b.audio_ms,
+			origin: b.origin,
 		})
 		.collect();
 	let closest_index = bookmarks

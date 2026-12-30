@@ -59,6 +59,7 @@ impl DocumentSession {
 					note: b.note,
 					snippet,
 					audio_ms: b.audio_ms.and_then(|ms| i64::try_from(ms).ok()),
+					origin: b.origin,
 				}
 			})
 			.collect();

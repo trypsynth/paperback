@@ -73,21 +73,14 @@ impl DocumentManager {
 		self.remember_display_maps();
 	}
 
-	/// Before a tab is read again, while its old text still says which words its bookmarks and other saved places are on.
-	pub(super) fn anchor_places(&self, index: usize) {
-		if let (Some(tab), Ok(mut cfg)) = (self.tabs.get(index).filter(|tab| tab.track), self.config.try_lock()) {
-			cfg.anchor_places(&tab.file_path.to_string_lossy(), &tab.session);
-		}
-	}
-
-	/// After a tab is read again, so its saved places move to where their words are now.
-	pub(super) fn follow_text(&self, index: usize) {
+	/// Call before `session` takes the place of the tab's, so its bookmarks and other saved places move to where they are in that.
+	pub(super) fn follow_session(&self, index: usize, session: &DocumentSession) {
 		let (Some(tab), Ok(mut cfg)) = (self.tabs.get(index), self.config.try_lock()) else { return };
 		let path = tab.file_path.to_string_lossy();
 		if tab.track {
-			cfg.follow_text(&path, &tab.session);
+			cfg.follow_session(&path, &tab.session, session);
 		} else {
-			cfg.set_display_map(&path, tab.session.display_map());
+			cfg.set_display_map(&path, session.display_map());
 		}
 	}
 
@@ -226,13 +219,14 @@ impl DocumentManager {
 		let path = tab.local_path().to_path_buf();
 		match parse_with_text(&path, "", &forced_extension, settings, display) {
 			Ok(session) => {
+				self.follow_session(index, &session);
+				let tab = &mut self.tabs[index];
 				let unchanged =
 					session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 				install_session(tab, session, unchanged, &style);
 				if let Some(reading) = tab.reading.as_mut() {
 					reading.outdated = true;
 				}
-				self.follow_text(index);
 			}
 			Err(error) => tracing::error!(path = %path.display(), %error, "failed to re-parse document"),
 		}
@@ -281,6 +275,12 @@ pub(super) fn install_session(
 	let new_fingerprint = read_fingerprint(tab.local_path());
 	let current_pos = tab.reading_caret();
 	let pos = current_pos.min(tab.session.handle().document().buffer.end());
+	let mut new_session = new_session;
+	if let Some(place) = new_session.follow_rendition(&tab.session, pos) {
+		tab.session = new_session;
+		show_new_text_at(tab, place, new_fingerprint, style);
+		return;
+	}
 	// Uses the full `id_positions` key, not `nearest_fragment_before`, which strips EPUB's "path#" prefix and so fails the lookup after reparsing.
 	let anchors: Vec<(String, DocPos)> =
 		tab.session.handle().document().id_positions.iter().map(|(key, &offset)| (key.clone(), offset)).collect();
@@ -321,8 +321,17 @@ pub(super) fn install_session(
 	let mut history: Vec<DocPos> = places.into_iter().zip(found).map(remap).collect();
 	let restored_pos = history.pop().unwrap_or_default();
 	tab.session.set_history(&history, history_index);
-	show_at(tab, restored_pos, style);
-	tab.disk_fingerprint = new_fingerprint;
+	show_new_text_at(tab, restored_pos, new_fingerprint, style);
+}
+
+fn show_new_text_at(
+	tab: &mut DocumentTab,
+	position: DocPos,
+	fingerprint: Option<FileFingerprint>,
+	style: &ReadabilityStyle,
+) {
+	show_at(tab, position, style);
+	tab.disk_fingerprint = fingerprint;
 	// The caret was re-derived rather than carried over, so there's nothing honest to map the old mark onto.
 	tab.selection_mark.set(None);
 	tab.incremental_selection.borrow_mut().take();

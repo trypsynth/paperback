@@ -226,28 +226,14 @@ pub(super) fn snap_end_to_paragraph_boundary(buffer: &DocumentBuffer, byte_idx: 
 #[cfg(test)]
 mod tests {
 	use super::*;
-	use crate::{
-		document::{Document, DocumentBuffer, DocumentHandle, Marker, MarkerType, ParseSettings, ParserFlags},
-		session::Display,
-	};
+	use crate::document::{DocumentBuffer, Marker, MarkerType};
 
 	fn session_with(content: &str, markers: &[Marker]) -> DocumentSession {
 		let mut buffer = DocumentBuffer::with_content(content.to_string());
 		for m in markers {
 			buffer.add_marker(m.clone());
 		}
-		let mut doc = Document::new();
-		doc.set_buffer(buffer);
-		DocumentSession {
-			handle: DocumentHandle::new(doc),
-			file_path: "book.epub".to_string(),
-			history: Vec::new(),
-			history_index: 0,
-			parser_flags: ParserFlags::empty(),
-			parse_settings: ParseSettings::default(),
-			password: String::new(),
-			display: Display::default(),
-		}
+		DocumentSession::from_buffer(buffer)
 	}
 
 	#[test]

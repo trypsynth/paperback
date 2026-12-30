@@ -2,7 +2,12 @@
 
 use std::{rc::Rc, sync::Mutex};
 
-use paperback_core::{config::ConfigManager, document::DocPos, reader_core, types::BookmarkFilterType};
+use paperback_core::{
+	config::{Bookmark, ConfigManager},
+	document::DocPos,
+	reader_core,
+	types::BookmarkFilterType,
+};
 use patois::t;
 use wx_utils::format_duration_ms;
 use wxdragon::prelude::*;
@@ -280,11 +285,13 @@ pub fn handle_bookmark_with_note(
 		return;
 	};
 	let mut cfg = config.lock().unwrap();
-	match (audio_ms, existing.as_ref().and_then(|bm| bm.audio_ms)) {
-		(Some(_), Some(existing_ms)) => cfg.update_audio_bookmark_note(&path_str, existing_ms, &note),
-		(Some(ms), None) => cfg.add_audio_bookmark(&path_str, start, ms, &note),
-		(None, _) if existing.is_some() => cfg.update_bookmark_note(&path_str, start, end, &note),
-		(None, _) => cfg.add_bookmark(&path_str, start, end, &note),
+	match (audio_ms, existing) {
+		(Some(_), Some(Bookmark { audio_ms: Some(existing_ms), .. })) => {
+			cfg.update_audio_bookmark_note(&path_str, existing_ms, &note);
+		}
+		(Some(ms), _) => cfg.add_audio_bookmark(&path_str, start, ms, &note),
+		(None, Some(existing)) => cfg.update_bookmark_note(&path_str, start, end, existing.origin, &note),
+		(None, None) => cfg.add_bookmark(&path_str, start, end, &note),
 	}
 	cfg.flush();
 	drop(cfg);
