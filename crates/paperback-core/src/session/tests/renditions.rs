@@ -37,6 +37,15 @@ fn a_caret_that_does_not_move_comes_back_where_it_was(english: DocumentSession) 
 }
 
 #[rstest]
+fn a_place_goes_to_what_another_rendition_links_and_back_where_it_was(english: DocumentSession) {
+	let place = on(&english, "falls");
+	let dutch = open(DUTCH);
+	let there = dutch.place_from(&english, place).unwrap();
+	assert_eq!(there, on(&dutch, "De molenaar"));
+	assert_eq!(open(ENGLISH).place_from(&dutch, there), Some(place));
+}
+
+#[rstest]
 fn a_caret_that_moved_goes_on_from_there(english: DocumentSession) {
 	let mut dutch = open(DUTCH);
 	dutch.follow_rendition(&english, on(&english, "falls")).unwrap();

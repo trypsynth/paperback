@@ -1,4 +1,4 @@
-use std::{mem, path::Path};
+use std::{mem, path::Path, sync::Mutex};
 
 use crate::{
 	anchor::{self, Anchor},
@@ -283,7 +283,7 @@ pub struct DocumentSession {
 	/// `handle` holds the text as shown; this keeps the parsed text behind it while a display setting makes them differ.
 	display: Display,
 	/// The reader's place as taken over from another rendition.
-	followed: Option<Stretch>,
+	followed: Mutex<Option<Stretch>>,
 }
 
 #[derive(Debug, Default)]
@@ -441,9 +441,12 @@ impl DocumentSession {
 		self.display.map.to_shown(parsed)
 	}
 
-	/// Where a position in `old`, the same document read before, is in this session; none when the words there are gone. The start stays the start, whatever is added before its words.
+	/// Where the reader's `position` in `old`, the same document read before, is in this session; none when the words there are gone. In another rendition it is where [`Self::follow_rendition`] goes on. The start stays the start, whatever is added before its words.
 	#[must_use]
 	pub fn place_from(&self, old: &Self, position: DocPos) -> Option<DocPos> {
+		if let Some((_, place)) = self.place_in_rendition(old, position) {
+			return Some(place);
+		}
 		if position == DocPos::ZERO { Some(position) } else { self.places_from(old, &[position])[0] }
 	}
 }
@@ -474,7 +477,7 @@ impl DocumentSession {
 			parse_settings: settings,
 			password: password.to_string(),
 			display: Display::default(),
-			followed: None,
+			followed: Mutex::default(),
 		})
 	}
 
@@ -564,13 +567,20 @@ impl DocumentSession {
 
 	/// Goes on where the reader was in `old`, this document in another rendition: returns where `caret` is now, and takes Back's history along. A caret still where it was put on coming from yet another rendition goes on from its place there. `None` when `old` isn't another rendition.
 	pub fn follow_rendition(&mut self, old: &Self, caret: DocPos) -> Option<DocPos> {
+		let (history, caret) = self.place_in_rendition(old, caret)?;
+		self.set_history(&history, old.history_index);
+		Some(caret)
+	}
+
+	/// Where the history of `old` and `caret` in it are in this other rendition of it, keeping where the caret came from.
+	fn place_in_rendition(&self, old: &Self, caret: DocPos) -> Option<(Vec<DocPos>, DocPos)> {
 		let (now, was) = (self.parsed(), old.parsed());
 		if !now.is_other_rendition_of(was) {
 			return None;
 		}
 		let caret = old.to_parsed(caret);
-		let still_there = |stretch: &&Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
-		let origin = old.followed.as_ref().filter(still_there).and_then(|stretch| stretch.origin.clone());
+		let still_there = |stretch: &Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
+		let origin = old.followed.lock().unwrap().clone().filter(still_there).and_then(|stretch| stretch.origin);
 		let mut stretches: Vec<Stretch> = old
 			.history
 			.iter()
@@ -580,11 +590,10 @@ impl DocumentSession {
 		stretches.push(Stretch { start: caret, end: caret, origin });
 		let mut moved = now.from_rendition(was, stretches);
 		let followed = moved.pop()?;
-		let history: Vec<DocPos> = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();
+		let history = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();
 		let caret = self.to_shown(followed.start);
-		self.set_history(&history, old.history_index);
-		self.followed = Some(followed);
-		Some(caret)
+		*self.followed.lock().unwrap() = Some(followed);
+		Some((history, caret))
 	}
 
 	#[must_use]
