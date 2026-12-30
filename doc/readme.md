@@ -14,44 +14,42 @@ Paperback runs on Windows 10 and later, macOS 15 and later, and most Linux syste
 
 ### Installing Paperback
 
-Get Paperback from [paperback.dev/downloads](https://paperback.dev/downloads). It's free on Windows, macOS, and Linux, and there are two ways to run it.
+Get Paperback from [paperback.dev/downloads](https://paperback.dev/downloads). It's free on Windows, macOS, and Linux.
 
-If this is your own computer, install it:
-
-* On Windows, run the installer. It adds Paperback to "Open with" for every format it reads, and asks whether it should be your default app for EPUB books and PDFs. Windows might warn you that it doesn't recognize the app. If it does, choose "More info", then "Run anyway".
+* On Windows, run the installer. It asks whether Paperback should be your default app for EPUB books and PDFs. If Windows warns you that it doesn't recognize the app, choose "More info", then "Run anyway".
 * On macOS, open the `.dmg` and drag Paperback to your Applications folder.
-* On Linux, download the AppImage, make it executable, and run it. It asks the same questions as the Windows installer the first time, and then never bothers you again.
+* On Linux, download the AppImage, make it executable, and run it. The first time, it asks the same questions as the Windows installer.
 
-If you'd rather not install anything, or want to keep Paperback on a USB drive, run it portably. Unzip the `.zip` on Windows, or the `.tar.gz` on Linux, and run Paperback from there. A portable copy keeps its settings, reading positions, and bookmarks in its own folder, so moving the folder moves everything with it. Put it somewhere you're allowed to save files, which rules out Program Files.
+There's also a portable version, which you can keep on a USB drive. Unzip the `.zip` on Windows, or the `.tar.gz` on Linux, and run Paperback from that folder. Your settings, reading positions, and bookmarks are all kept in there with it. Don't put it in Program Files, because Paperback can't save anything there.
 
 ### Opening your first book
 
-Press `Ctrl+O`, pick a file, and start reading with the arrow keys, or let your screen reader read the whole thing. On a Mac, use `Cmd` wherever this guide says `Ctrl`, unless it says otherwise.
+Press `Ctrl+O`, pick a file, and start reading with the arrow keys or your screen reader's read all command. On a Mac, use `Cmd` wherever this guide says `Ctrl`, unless it says otherwise.
 
-You don't need to save your place. Paperback always remembers where you stopped, in every document you open, and reopens whatever you had open the next time you start it. If you'd rather it started empty, turn off "Restore previously opened documents on startup" on the General tab of Settings.
+Paperback always remembers where you stopped, and reopens whatever you had open the next time you start it. If you'd rather it started empty, turn off "Restore previously opened documents on startup" on the General tab of Settings.
 
-Open as many documents as you like. Each gets its own tab, and `Ctrl+Tab` moves between them. `Ctrl+R` lists every document you've ever opened, so you can go back to any of them.
+You can have as many documents open as you like, each in its own tab. `Ctrl+Tab` moves between them, and `Ctrl+R` lists every document you've ever opened.
 
 ### Ten keys to learn first
 
 Many of Paperback's shortcuts are single letters, like the ones your screen reader uses on web pages. These ten keys will get you through most books, and the rest are listed under [Keyboard shortcuts](#keyboard-shortcuts):
 
-* `Ctrl+T` opens the table of contents, on the chapter you're reading.
+* `Ctrl+T` opens the table of contents.
 * `H` goes to the next heading.
 * `]` goes to the next section, which in most ebooks is the next chapter.
 * `K` goes to the next link, and `Enter` follows it.
-* `Alt+Left` (`Cmd+[` on macOS) takes you back to where you were before you followed a link or jumped somewhere.
+* `Alt+Left` (`Cmd+[` on macOS) goes back to where you were before you followed a link or jumped somewhere.
 * `Ctrl+F` finds text, and `F3` (`Cmd+G` on macOS) finds it again.
 * `=` tells you how far through the book you are.
 * `Ctrl+Shift+B` sets a bookmark.
-* `Ctrl+Space` (`Control+Space` on macOS) reads the book out loud on Windows and macOS, and plays the recording in an audiobook.
+* `Ctrl+Space` (`Control+Space` on macOS) reads the book out loud, or plays it if it's an audiobook.
 * `Ctrl+F4` (`Cmd+W` on macOS) closes the book.
 
-Add `Shift` to a letter to go the other way, so `Shift+H` is the previous heading. For sections it's `[` instead.
+Add `Shift` to a letter to go the other way. For sections, it's `[`.
 
-If a key does nothing useful, Paperback says why, such as "No headings." Plenty of books simply don't have any.
+If you hear something like "No headings.", the book doesn't have any. Plenty don't.
 
-You can change any of these, and every other shortcut in Paperback, with Customize Keyboard Shortcuts on the General tab of Settings.
+You can change every shortcut in Paperback with Customize Keyboard Shortcuts, on the General tab of Settings.
 
 ## Features
 
@@ -131,100 +129,87 @@ Paperback supports the following formats and extensions:
 
 ## Bookmarks and notes
 
-Paperback always remembers where you stopped reading, so bookmarks are for anything else you want to find again, like a quote or a recipe. You can have as many as you like in every document.
-
 ### Setting a bookmark
 
-Press `Ctrl+Shift+B` to bookmark where you are. If you only care about a few words, select them first, and the bookmark covers just those.
+Press `Ctrl+Shift+B` to bookmark where you are. If you select some text first, the bookmark covers just that text. In an audiobook with no text, it keeps the exact time.
 
-To take a bookmark off again, press `B` or `Shift+B` until you land on it, then press `Ctrl+Shift+B`. This has to be the exact spot, since a second bookmark elsewhere on the same line is perfectly fine. For a bookmark on selected text, it's easiest to delete it from the list, described below.
-
-In an audiobook with no text, a bookmark keeps the exact time instead.
+To remove a bookmark, press `B` or `Shift+B` until you land on it, then press `Ctrl+Shift+B` again. If it was on selected text, delete it from the list of bookmarks.
 
 ### Adding a note
 
-Press `Ctrl+Shift+N` to set a bookmark with a note attached. Press it on a bookmark you already have to add a note, or to change the one that's there. `Ctrl+Shift+W` (`Control+Shift+W` on macOS) shows the note where you are in a window of its own, which is handy for long ones.
+`Ctrl+Shift+N` sets a bookmark with a note attached. If there's already a bookmark where you are, it adds a note to that one, or lets you edit the note it has. `Ctrl+Shift+W` (`Control+Shift+W` on macOS) opens the note in its own window, which is handy for long ones.
 
 ### Getting back to them
 
-`B` and `Shift+B` move through your bookmarks, and `N` and `Shift+N` through only the ones with notes. Paperback reads you the note first, then the line it's on.
+`B` and `Shift+B` move through your bookmarks, and `N` and `Shift+N` move through the ones with notes. Paperback reads the note first, then the line it's on.
 
-`Ctrl+B` lists all of them, starting at the one nearest to you. Press `Enter` to jump to one, or `Delete` to get rid of it. The Edit Note button adds or changes a note, and Filter shows only plain bookmarks or only notes. To open the list already filtered, press `Ctrl+Alt+B` for bookmarks or `Ctrl+Alt+M` for notes.
+`Ctrl+B` lists all of them, starting at the one nearest to you. Press `Enter` to jump to one, or `Delete` to delete it. You can also edit notes from here. `Ctrl+Alt+B` opens the same list with only plain bookmarks in it, and `Ctrl+Alt+M` with only notes.
 
-You'll also hear a sound when you move onto a bookmark, and a different one for a note. On Windows, you can have it play whenever the word, line, or paragraph you move to has a bookmark anywhere in it. That's "Bookmark and note sounds", on the Audio tab of Settings, and you can turn the sounds off there too.
+A sound plays when you move onto a bookmark, and a different one for a note. On Windows, it can also play whenever there's a bookmark anywhere in the word, line, or paragraph you moved to. Change this, or turn the sounds off, with "Bookmark and note sounds" on the Audio tab of Settings.
 
 ### Temporary bookmarks
 
 Sometimes you just want to go check something without losing your place, and a real bookmark feels like overkill. Press `/` to set a temporary bookmark, wander off as far as you like, then press `\` to come straight back. You get one per document, and it's still there after you restart Paperback.
 
-### Taking them with you
+### Exporting and importing
 
-There are two ways to get your bookmarks out of Paperback:
+`Ctrl+Shift+E` saves your bookmarks, notes, and reading position in a `.paperback` file, and `Ctrl+Shift+I` imports one. The phone apps use the same files. If there's one next to a book, with the same name, Paperback offers to import it when you open the book. Importing replaces the bookmarks you already have in that book.
 
-* To move them to Paperback on another computer or phone, press `Ctrl+Shift+E`. It saves your bookmarks, notes, and reading position in a `.paperback` file, and `Ctrl+Shift+I` imports it on the other computer. If you keep that file next to the book, with the same name, Paperback offers to import it when you open the book.
-* To read, print, or send them to somebody, press `Ctrl+Alt+E`. It saves them as a text or HTML file. You choose whether to include bookmarks, notes, or both, and whether each note comes with the passage it's about.
-
-Importing replaces the bookmarks you already have in that book, so export those first if you want to keep them.
+`Ctrl+Alt+E` saves your bookmarks and notes as a text or HTML file for you to read or send to somebody.
 
 ## Listening
 
-Paperback can read any document to you, and it plays audiobooks. Both use the same keys, so there's only one set to learn, and `Ctrl+Space` (`Control+Space` on macOS) starts and stops either one.
+Paperback can read any document to you, and it also plays audiobooks. `Ctrl+Space` (`Control+Space` on macOS) starts and stops both.
 
 ### Reading out loud
 
-Press `Ctrl+Space` in any document without a recording of its own, and Paperback starts reading from the cursor. This works on Windows and macOS. There's no reading out loud on Linux yet.
+Press `Ctrl+Space`, and Paperback starts reading from the cursor. This works on Windows and macOS, but not on Linux yet.
 
-The cursor follows along as it reads, so when you stop, you're on the last word you heard. If you move the cursor while it's reading, it carries on from there. That means `H`, Find, the table of contents, and everything else you use to move around all work while you listen.
-
-These keys change what you hear:
+The cursor follows along, and if you move it, reading carries on from there. You can press `H` or use Find in the middle of a sentence and just keep listening.
 
 * `'` skips to the next paragraph, and `;` goes back one.
 * `Ctrl+Shift+.` reads faster, and `Ctrl+Shift+,` reads slower.
 * `Ctrl+'` makes it louder, and `Ctrl+;` makes it quieter.
 
-Reading stops when you switch to another document. On Windows, the play, pause, and skip buttons on a headset or keyboard work too.
+On Windows, the play, pause, and skip buttons on a headset or keyboard work too. Reading stops when you switch to another document.
 
 ### Choosing a voice
 
-Voices are on the Audio tab of Settings, in the Read Aloud group. Pick one, set its rate and pitch, and press Play Sample to hear it. You can also add a pause after each paragraph, up to one second.
+Voices are in the Read Aloud group on the Audio tab of Settings, along with their rate and pitch. Play Sample lets you hear what you've picked. You can also add a pause of up to one second after each paragraph.
 
-On Windows, the voices come from up to three engines, which you choose between in the Engine list:
+On Windows, there's a list of engines too:
 
-* OneCore has the voices that come with Windows, and is the one Paperback uses unless you change it.
+* OneCore is the default, and has the voices that come with Windows.
 * SAPI 5 has most voices you've bought or installed yourself, including old 32-bit ones. If you have the same voice in both 32-bit and 64-bit, you can hide the 32-bit one.
-* SAPI 4 is for very old synthesizers, such as Microsoft Sam, and is only listed if you have it installed.
+* SAPI 4 has very old synthesizers, such as Microsoft Sam. It's only listed if you have it installed.
 
-On macOS, Paperback uses the system's voices.
+To give a book its own voice, open Settings while you're in that book, choose the voice, and check "Use this voice, rate and pitch for this book only".
 
-To give one book a voice of its own, open Settings while you're in that book, choose the voice, and check "Use this voice, rate and pitch for this book only". Uncheck it to go back to your usual voice.
+### The speech dictionary
 
-### Fixing how words are said
+If a voice keeps getting a word wrong, you can fix it with Speech Dictionary, on the Audio tab of Settings. Choose Add, type the word under Pattern, and type how it should sound under Replacement. Capital letters have to match. If you leave the replacement empty, the word is skipped.
 
-No voice gets everything right, names especially. The Speech Dictionary button, also on the Audio tab, lets you correct them. Choose Add, type the word as it's written under Pattern, and type it how it should sound under Replacement. Capital letters have to match, and leaving the replacement empty skips the word.
+A rule can be for all voices or only some of them. With "Match whole words only" checked, a rule for "Ann" doesn't touch "Annual".
 
-A rule can apply to every voice, or only to the ones where you need it. "Match whole words only" stops a rule for "Ann" from changing "Annual". If you know regular expressions, set "Applies to" to "Whole paragraphs" and check "Regular expression". You can use `\1` in the replacement for whatever the first group matched.
+Regular expressions work too. Set "Applies to" to "Whole paragraphs", then check "Regular expression". In the replacement, `\1` is whatever the first group matched.
 
 ### Audiobooks
 
-Paperback plays M4B and MP3 books, DAISY books, FLAC, Ogg, Opus, WAV, and AIFF files, and zips of MP3 or M4B parts, which open as one book. Open one like any other document and press `Ctrl+Space`. It remembers the exact time you stopped.
+Paperback plays M4B, MP3, FLAC, Ogg, Opus, WAV, and AIFF files, DAISY books, and zips of MP3 or M4B files. It remembers the exact time you stopped.
 
-The keys are the same as for reading out loud, with a few differences:
+* `'` and `;` skip forward and back by 10 seconds. `Shift+'` and `Shift+;` change that to anything from 5 seconds to an hour.
+* `Ctrl+Shift+.` and `Ctrl+Shift+,` change the speed, from 0.5x to 4x. It's the same for all your audiobooks.
+* `Ctrl+'` and `Ctrl+;` change the volume, from 10% to 200%. Each book has its own.
+* `Ctrl+J` goes to a time, such as `1:23:45`. You can also type `+5:00` to jump ahead five minutes, or `-5:00` to go back. This doesn't work in some DAISY books, because they don't say how long their recordings are.
+* `=` tells you how far into the book you are, and `Shift+=` how far into the chapter.
 
-* `'` and `;` skip by time instead of by paragraph, 10 seconds unless you change it. `Shift+'` and `Shift+;` make each skip longer or shorter, from 5 seconds up to an hour.
-* Speed goes from 0.5x to 4x, and applies to all of your audiobooks.
-* Volume goes from 10% to 200%, and applies only to the book you're in, since some recordings are much quieter than others.
+Some DAISY books have the full text as well as the recording. The cursor follows the narration in those, and jumping to a heading moves the recording there. You can turn the following off with "Sync caret to audio playback" on the Audio tab of Settings.
 
-`Ctrl+J` goes to a time. Type it like `1:23:45`, or just `45` for 45 seconds. To move from where you are now, put `+` or `-` in front, so `+5:00` jumps ahead five minutes. Some DAISY books don't say how long their recordings are, and Paperback can't go to a time in those.
-
-`=` tells you how far into the book you are and how long it runs, and `Shift+=` tells you the same for the chapter. In a book with no recording, `Shift+=` gives you the percentage of the chapter you've read and how many words are left.
-
-Some DAISY books have the full text as well as the recording. In those, the cursor follows the narration, and jumping to a heading moves the recording there too. If you'd rather the cursor stayed put, turn off "Sync caret to audio playback" on the Audio tab of Settings.
-
-If skipping stops at the end of each chapter and you'd rather it kept going, turn on "Seeking past the end of a chapter continues into the next" on the same tab.
+If skipping stops at the end of a chapter, turn on "Seeking past the end of a chapter continues into the next", on the same tab.
 
 ### The sleep timer
 
-`Ctrl+Shift+S` sets a sleep timer. Type how many minutes you want, and Paperback closes itself when the time is up, with your place saved. Press `Ctrl+Shift+S` again to cancel it. The status bar shows how long is left.
+`Ctrl+Shift+S` sets a sleep timer. When the time is up, Paperback saves your place and closes. Press `Ctrl+Shift+S` again to cancel it. The status bar shows how long is left.
 
 ## Scanning documents
 
