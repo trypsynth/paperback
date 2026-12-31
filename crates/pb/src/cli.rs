@@ -30,6 +30,9 @@ pub struct Cli {
 	/// The character encoding to read plain text, HTML, Markdown and reStructuredText files in, such as windows-1250, instead of detecting it
 	#[arg(long, value_name = "ENCODING")]
 	pub encoding: Option<String>,
+	/// The language to read a book in when it holds versions in several, as a tag such as en or pt-BR, instead of the system's. A book with no version in it is read in its default one
+	#[arg(long, value_name = "LANGUAGE")]
+	pub language: Option<String>,
 	/// Output format
 	#[arg(short, long, default_value = "text")]
 	pub format: Format,
@@ -294,6 +297,12 @@ mod tests {
 		assert!(!parse(&["pb", "b.pdf"]).keep_repeated);
 		assert!(!parse(&["pb", "b.pdf", "--pages", "1-5"]).keep_repeated);
 		assert!(parse(&["pb", "b.pdf", "--keep-repeated"]).keep_repeated);
+	}
+
+	#[test]
+	fn accepts_a_language() {
+		assert_eq!(parse(&["pb", "b.epub"]).language, None);
+		assert_eq!(parse(&["pb", "b.epub", "--language", "pt-BR"]).language.as_deref(), Some("pt-BR"));
 	}
 
 	/// Checked against the argument list, since sample command lines would pass with a flag they never spell out.

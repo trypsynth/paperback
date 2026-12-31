@@ -401,7 +401,7 @@ impl<'a> Converter<'a> {
 			.with_encoding(cli.encoding.as_deref().and_then(TextEncoding::for_name));
 		// Stripping repeated page-edge lines can cost real sentences (see `ParserContext::strip_running_text`), hence `--keep-repeated`.
 		context = context.with_strip_running_text(!cli.keep_repeated);
-		context.rendition_language = Some(LanguageManager::system_language());
+		context.rendition_language = Some(cli.language.clone().unwrap_or_else(LanguageManager::system_language));
 		if let Some(password) = self.password() {
 			context = context.with_password(password.clone());
 		}
