@@ -451,7 +451,9 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
 			val layout = config.pageLayoutFor(uriString)
 			val encoding = config.getDocumentEncoding(uriString)
-			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, encoding, config.displaySettings())
+			val display = config.displaySettings()
+			val language = Locale.getDefault().toLanguageTag()
+			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, encoding, display, language)
 			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
@@ -609,8 +611,11 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 				val layout = config.pageLayoutFor(uri)
 				val encoding = config.getDocumentEncoding(uri)
 				val display = config.displaySettings()
+				val password = config.getDocumentPassword(uri)
+				// The one it was opened in, so a book in several stays in the same one.
+				val language = tab.session.language()
 				val session = try {
-					DocumentSession.newFfi(tab.localPath, config.getDocumentPassword(uri), "", false, layout, encoding, display)
+					DocumentSession.newFfi(tab.localPath, password, "", false, layout, encoding, display, language)
 				} catch (_: Exception) {
 					continue
 				}

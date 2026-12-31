@@ -23,7 +23,7 @@ fn places(doc: &DocumentConfig) -> BTreeSet<DocPos> {
 }
 
 pub(super) fn has_places(doc: &DocumentConfig) -> bool {
-	!doc.bookmarks.is_empty() || !places(doc).is_empty()
+	!doc.bookmarks.is_empty() || doc.last_position_origin.is_some() || !places(doc).is_empty()
 }
 
 /// The renditions a document's saved places are in, which [`ConfigManager::follow_text_with`] needs it read in when it is opened in another.
@@ -94,6 +94,11 @@ impl ConfigManager {
 			self.put_places(path, imported);
 		}
 		self.bring_places(path, session, &sessions);
+		if let Some(doc) = self.doc(path)
+			&& let Some(origin) = &doc.last_position_origin
+		{
+			session.set_origin(doc.last_position, origin);
+		}
 	}
 
 	/// Moves the places to the rendition `session` is from the one of `sessions` they were saved in, and to their words in its text.
@@ -149,7 +154,7 @@ impl ConfigManager {
 		self.anchor_places(path, session);
 	}
 
-	/// [`Self::follow_text`] for a document that is read again, while `old`, the session it had so far, is still at hand.
+	/// [`Self::follow_text`] for a document that is read again, while `old`, the session it had so far, is still at hand. Call once the position in `old` is saved.
 	pub fn follow_session(&mut self, path: &str, old: &DocumentSession, session: &DocumentSession) {
 		self.anchor_places(path, old);
 		self.follow_rendition(path, old, session);
@@ -167,8 +172,8 @@ impl ConfigManager {
 			return;
 		}
 		let doc = self.doc_mut(path);
-		let place = |position: DocPos| Stretch { start: position, end: position, origin: None };
-		let stretches = iter::once(place(doc.last_position))
+		let place = |position: DocPos| Stretch::at(position, None);
+		let stretches = iter::once(Stretch::at(doc.last_position, doc.last_position_origin.take()))
 			.chain(doc.temporary_bookmark.map(place))
 			.chain(doc.navigation_history.iter().copied().map(place))
 			.chain(doc.bookmarks.iter().map(|bookmark| Stretch {
@@ -178,9 +183,10 @@ impl ConfigManager {
 			}))
 			.collect();
 		let mut moved = document.from_rendition(old.parsed(), stretches).into_iter();
-		let positions = iter::once(&mut doc.last_position)
-			.chain(doc.temporary_bookmark.as_mut())
-			.chain(doc.navigation_history.iter_mut());
+		if let Some(moved) = moved.next() {
+			(doc.last_position, doc.last_position_origin) = (moved.start, moved.origin);
+		}
+		let positions = doc.temporary_bookmark.as_mut().into_iter().chain(doc.navigation_history.iter_mut());
 		for (position, moved) in positions.zip(&mut moved) {
 			*position = moved.start;
 		}
@@ -268,8 +274,68 @@ mod tests {
 		assert_eq!(config.get_navigation_history("mill").positions, [on(&german, "Die Mühle dreht")]);
 		assert_eq!(config.get_temporary_bookmark("mill"), Some((on(&german, "Der Müller"), None)));
 		config.follow_text("mill", &english);
+		assert_eq!(config.get_document_position("mill"), on(&english, "river runs"));
 		assert_eq!(ranges(&config), [(on(&english, "Rain"), on(&english, " falls"))]);
 		assert_eq!(config.get_bookmarks("mill")[0].note, "rain");
+	}
+
+	/// The config of a reader who was at `words` in `english` and went on in `dutch`.
+	fn gone_on(english: &DocumentSession, words: &str, dutch: &DocumentSession) -> ConfigManager {
+		let mut config = ConfigManager::in_memory();
+		config.follow_text("mill", english);
+		config.set_document_position("mill", on(english, words));
+		config.follow_text("mill", dutch);
+		config
+	}
+
+	/// Closing the book saves the position again, moved or not.
+	#[rstest]
+	#[case::left_alone("falls", "De molenaar", "De molenaar", "falls")]
+	#[case::left_alone_at_the_start("Mill", "De molen", "De molen", "Mill")]
+	#[case::moved("falls", "De molenaar", "De molen draait", "The mill turns")]
+	fn the_reading_position_goes_back_where_it_was_unless_it_moved(
+		#[case] from: &str,
+		#[case] to: &str,
+		#[case] left_at: &str,
+		#[case] back_at: &str,
+	) {
+		let dir = TempDir::new("places-position");
+		let [english, dutch] = [ENGLISH, DUTCH].map(|rendition| open(&dir, &files(), rendition));
+		let mut config = gone_on(&english, from, &dutch);
+		assert_eq!(config.get_document_position("mill"), on(&dutch, to));
+		assert_eq!(english.place_from(&dutch, on(&dutch, to)), Some(on(&english, from)));
+		config.set_document_position("mill", on(&dutch, left_at));
+		config.follow_text("mill", &english);
+		assert_eq!(config.get_document_position("mill"), on(&english, back_at));
+	}
+
+	#[rstest]
+	#[case("falls")]
+	#[case::from_the_start("Mill")]
+	fn the_reading_position_goes_back_where_it_was_on_another_device(#[case] words: &str) {
+		let dir = TempDir::new("places-device");
+		let [english, dutch] = [ENGLISH, DUTCH].map(|rendition| open(&dir, &files(), rendition));
+		let file = dir.join_str("mill.paperback");
+		gone_on(&english, words, &dutch).export_document_settings("mill", &file);
+		let mut config = ConfigManager::in_memory();
+		config.import_settings_from_file("mill", &file);
+		config.follow_text("mill", &english);
+		assert_eq!(config.get_document_position("mill"), on(&english, words));
+	}
+
+	#[test]
+	fn an_imported_reading_position_goes_back_where_it_was_in_a_book_that_was_switched() {
+		let dir = TempDir::new("places-switched");
+		let [english, dutch] = [ENGLISH, DUTCH].map(|rendition| open(&dir, &files(), rendition));
+		let file = dir.join_str("mill.paperback");
+		gone_on(&english, "falls", &open(&dir, &files(), DUTCH)).export_document_settings("mill", &file);
+		let mut config = ConfigManager::in_memory();
+		config.follow_text("mill", &dutch);
+		assert_eq!(dutch.place_from(&english, on(&english, "runs")), Some(on(&dutch, "De rivier stroomt")));
+		config.import_settings_from_file("mill", &file);
+		config.follow_text("mill", &dutch);
+		let back = english.place_from(&dutch, config.get_document_position("mill"));
+		assert_eq!(back, Some(on(&english, "falls")));
 	}
 
 	#[test]
@@ -392,17 +458,19 @@ mod tests {
 	}
 
 	#[test]
-	fn a_bookmark_made_in_another_rendition_survives_the_config_file() {
+	fn places_chosen_in_another_rendition_survive_the_config_file() {
 		let dir = TempDir::new("places-file");
 		let [english, dutch] = [ENGLISH, DUTCH].map(|rendition| open(&dir, &files(), rendition));
 		let mut config = ConfigManager::in_memory();
 		config.add_bookmark("mill", on(&english, "falls"), on(&english, "falls"), "");
+		config.set_document_position("mill", on(&english, "runs"));
 		config.follow_text("mill", &dutch);
 		let text = toml::to_string_pretty(&config.data).unwrap();
 		let mut loaded = ConfigManager::in_memory();
 		loaded.data = toml::from_str(&text).unwrap();
 		loaded.follow_text("mill", &english);
 		assert_eq!(ranges(&loaded), [(on(&english, "falls"), on(&english, "falls"))]);
+		assert_eq!(loaded.get_document_position("mill"), on(&english, "runs"));
 	}
 
 	const OLD: &str = "One day the mouse ran up the clock and the clock struck one, and down it came again.\n\nThe second verse is about a sheep, a wool sack and three people who each want some of it.\n";

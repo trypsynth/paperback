@@ -88,7 +88,7 @@ seq_ids!(BASE + 420 => TOGGLE_BOOKMARK, BOOKMARK_WITH_NOTE);
 
 seq_ids!(BASE + 430 => OPTIONS, SLEEP_TIMER, CUSTOMIZE_SHORTCUTS);
 
-seq_ids!(BASE + 440 => TOGGLE_WORD_WRAP, TOGGLE_FULL_SCREEN);
+seq_ids!(BASE + 440 => TOGGLE_WORD_WRAP, TOGGLE_FULL_SCREEN, VERSIONS, NEXT_VERSION, PREVIOUS_VERSION);
 
 seq_ids!(BASE + 450 =>
 	PLAY_PAUSE_AUDIO, SEEK_AUDIO_FORWARD, SEEK_AUDIO_BACKWARD,
@@ -153,6 +153,9 @@ pub const fn action_to_menu_id(action: ActionId) -> i32 {
 		ActionId::CloseAll => CLOSE_ALL,
 		ActionId::ReopenLastClosed => REOPEN_LAST_CLOSED,
 		ActionId::Reload => RELOAD,
+		ActionId::Versions => VERSIONS,
+		ActionId::NextVersion => NEXT_VERSION,
+		ActionId::PreviousVersion => PREVIOUS_VERSION,
 		ActionId::ShowAllRecentDocuments => SHOW_ALL_DOCUMENTS,
 		ActionId::ClearRecentDocuments => CLEAR_RECENT_DOCUMENTS,
 		ActionId::Exit => EXIT,

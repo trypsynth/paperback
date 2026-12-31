@@ -42,8 +42,8 @@ use windows::{
 			Input::KeyboardAndMouse::{
 				INPUT, INPUT_0, INPUT_KEYBOARD, KEYBD_EVENT_FLAGS, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP,
 				KEYEVENTF_UNICODE, MAPVK_VK_TO_VSC, MapVirtualKeyW, SendInput, VIRTUAL_KEY, VK_CONTROL, VK_DELETE,
-				VK_DOWN, VK_END, VK_ESCAPE, VK_F4, VK_F5, VK_HOME, VK_MENU, VK_NEXT, VK_OEM_1, VK_OEM_COMMA, VK_RETURN,
-				VK_SHIFT, VK_TAB, VK_UP,
+				VK_DOWN, VK_END, VK_ESCAPE, VK_F4, VK_F5, VK_F8, VK_HOME, VK_MENU, VK_NEXT, VK_OEM_1, VK_OEM_COMMA,
+				VK_RETURN, VK_SHIFT, VK_TAB, VK_UP,
 			},
 		},
 	},
@@ -437,6 +437,10 @@ pub fn press_ctrl_punctuation(key: char) {
 
 pub fn ctrl_f4() {
 	chord(&[VK_CONTROL], VK_F4);
+}
+
+pub fn ctrl_f8() {
+	chord(&[VK_CONTROL], VK_F8);
 }
 
 pub fn ctrl_tab() {

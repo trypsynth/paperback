@@ -54,6 +54,6 @@ pub(super) fn session_from_buffer(buffer: DocumentBuffer) -> DocumentSession {
 		parse_settings: ParseSettings::default(),
 		password: String::new(),
 		display: Display::default(),
-		followed: None,
+		followed: Mutex::default(),
 	}
 }

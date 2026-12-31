@@ -297,6 +297,14 @@ These are on the Documents tab too:
 * "Hide images and figures" takes pictures and their descriptions out of the text. Scanned pages and comics keep theirs.
 * "Render tables inline" puts a table's text in the document. Turn it off to have a link to each table instead.
 
+### Books with more than one version
+
+Some EPUB books hold more than one version of the same text, such as the original and a translation. `F8` goes to the next version, and `Shift+F8` to the previous one. You stay at the passage you were reading, and Paperback says which version it is.
+
+`Ctrl+F8` (`Cmd+F8` on macOS) lists the versions. Uncheck one there, and `F8` passes over it in this book.
+
+Paperback opens a book in the version that's marked for your language, or else in the first one. Once you've chosen a version, it opens the book in that one.
+
 ### Files that change, and files from the web
 
 If a file changes while you have it open, Paperback reads it again and keeps your place. You can turn that off on the General tab of Settings, and press `F5` to do it yourself.
@@ -480,6 +488,8 @@ Scan Document, Save Scan As, and exporting to HTML and Markdown don't have short
 ### View
 
 * `F5`: Reload the document.
+* `F8` / `Shift+F8`: Next or previous version of a book that holds more than one.
+* `Ctrl+F8` (`Cmd+F8` on macOS): List the versions of the book.
 * `Ctrl+Alt+W`: Turn word wrap on or off.
 * `F11` (`Control+Cmd+F` on macOS): Full screen.
 * `Ctrl+Shift+V`: Open in Web View.

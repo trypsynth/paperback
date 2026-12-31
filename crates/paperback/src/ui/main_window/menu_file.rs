@@ -398,6 +398,11 @@ pub(super) fn handle_import_document_data(
 		.with_style(MessageDialogStyle::OK | MessageDialogStyle::IconInformation | MessageDialogStyle::Centre)
 		.build();
 		dialog.show_modal();
+		if let Ok(mut dm_ref) = dm.try_lock()
+			&& dm_ref.active_tab().is_some_and(|tab| tab.file_path == file_path)
+		{
+			dm_ref.read_chosen_version();
+		}
 	}
 }
 

@@ -103,6 +103,13 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 		// TRANSLATORS: Submenu of the View menu listing character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
 		submenu(t("Reopen with &Encoding"), t("Which character encoding this document is read in"), encodings),
 		MenuEntry::Separator,
+	]);
+	entries.extend(commands::menu_entries(
+		&[ActionId::Versions, ActionId::NextVersion, ActionId::PreviousVersion],
+		config,
+	));
+	entries.extend([
+		MenuEntry::Separator,
 		check(menu_ids::TOGGLE_WORD_WRAP, word_wrap_label, word_wrap_help, config.get_app_bool("word_wrap", true)),
 		check(menu_ids::TOGGLE_FULL_SCREEN, full_screen_label, full_screen_help, false),
 		// TRANSLATORS: Submenu of the View menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs

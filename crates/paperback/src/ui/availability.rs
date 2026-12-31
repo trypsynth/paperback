@@ -165,6 +165,9 @@ mod tests {
 			| A::Close
 			| A::CloseAll
 			| A::Reload
+			| A::Versions
+			| A::NextVersion
+			| A::PreviousVersion
 			| A::Find
 			| A::FindNext
 			| A::FindPrevious
