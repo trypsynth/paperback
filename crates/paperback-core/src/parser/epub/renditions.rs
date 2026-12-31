@@ -1,4 +1,4 @@
-//! The renditions of a book, as EPUB 3 Multiple-Rendition Publications gives them: which there are, and where the places its mapping document links are in the one that is read.
+//! The renditions of a book, as EPUB 3 Multiple-Rendition Publications gives them: which there are, which to open, and where the places its mapping document links are in the one that is read.
 
 use std::{
 	collections::HashMap,
@@ -91,11 +91,50 @@ impl Container {
 		}
 	}
 
-	/// The rendition whose package document is `wanted`, or else the default.
-	pub(super) fn select(&self, wanted: Option<&str>) -> Option<usize> {
-		let asked = self.renditions.iter().position(|rendition| Some(rendition.path.as_str()) == wanted);
-		asked.or_else(|| (!self.renditions.is_empty()).then_some(0))
+	/// The rendition whose package document is `wanted`. Otherwise the last whose selection attributes all suit a reader of `language` and of text that flows, or else the default. One for particular media doesn't suit, nor one in another script or for another region where a nearer one does.
+	pub(super) fn select(&self, wanted: Option<&str>, language: Option<&str>) -> Option<usize> {
+		if let Some(index) = self.renditions.iter().position(|rendition| Some(rendition.path.as_str()) == wanted) {
+			return Some(index);
+		}
+		let conditions = |rendition: &Rendition| {
+			let modes = &rendition.access_modes;
+			[
+				rendition.media.as_deref().map(|media| media == "all"),
+				rendition.layout.as_deref().map(|layout| layout == "reflowable"),
+				(!modes.is_empty()).then(|| modes.iter().any(|mode| mode == "textual")),
+			]
+		};
+		let is_readable = |rendition: &Rendition| !conditions(rendition).contains(&Some(false));
+		let nearness = |rendition: &Rendition| Some(nearness(rendition.language.as_deref()?, language?));
+		let nearest = self.renditions.iter().filter(|one| is_readable(one)).filter_map(nearness).flatten().max();
+		let suits = |rendition: &Rendition| {
+			let in_language = nearness(rendition).map(|near| near.is_some() && near == nearest);
+			let is_conditional = in_language.is_some() || conditions(rendition).iter().any(Option::is_some);
+			is_conditional && is_readable(rendition) && in_language != Some(false)
+		};
+		(!self.renditions.is_empty()).then(|| self.renditions.iter().rposition(suits).unwrap_or_default())
 	}
+}
+
+/// Whether `tag` is in the script of the reader's `language`, and for the same region; `None` for another language.
+fn nearness(tag: &str, language: &str) -> Option<(bool, bool)> {
+	let (tag, language) = (tag.to_ascii_lowercase(), language.to_ascii_lowercase());
+	let (tag, language) = (subtags(&tag), subtags(&language));
+	(tag[0] == language[0]).then(|| (tag[1] == language[1], tag[2] == language[2]))
+}
+
+/// The language, script and region of a tag or locale name in lower case. Chinese that names no script has that of its region.
+fn subtags(tag: &str) -> [Option<&str>; 3] {
+	let mut subtags = tag.split(['.', '@']).next().unwrap_or_default().split(['-', '_']);
+	let language = subtags.next();
+	// A single letter starts an extension.
+	let rest: Vec<&str> = subtags.take_while(|subtag| subtag.len() > 1).collect();
+	let script =
+		rest.iter().copied().find(|subtag| subtag.len() == 4 && !subtag.starts_with(|c: char| c.is_ascii_digit()));
+	let is_number = |subtag: &str| subtag.len() == 3 && subtag.bytes().all(|byte| byte.is_ascii_digit());
+	let region = rest.iter().copied().find(|subtag| subtag.len() == 2 || is_number(subtag));
+	let written = || if matches!(region, Some("tw" | "hk" | "mo")) { "hant" } else { "hans" };
+	[language, script.or_else(|| (language == Some("zh")).then(written)), region]
 }
 
 /// The places the mapping document links in one rendition, before its pages are read.

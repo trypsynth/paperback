@@ -18,6 +18,7 @@ pub mod bookmarks;
 pub mod file;
 pub mod navigation;
 pub mod selection;
+pub mod versions;
 
 /// Declared per command, so none can stay enabled with no document open by being left out of a list kept elsewhere.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -148,6 +149,33 @@ pub static COMMANDS: &[Command] = &[
 		help: Some(|| t("Re-read the current document from disk")),
 		enable: Enable::HasDocument,
 		behavior: Behavior::Run(file::reload),
+	},
+	Command {
+		action: ActionId::Versions,
+		// TRANSLATORS: Menu item in the View menu to choose which of the versions a book holds is read, such as translations of the same text
+		label: || t("&Versions..."),
+		// TRANSLATORS: Status-bar help text for the View > Versions menu item.
+		help: Some(|| t("Choose which version of this document to read")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(versions::choose),
+	},
+	Command {
+		action: ActionId::NextVersion,
+		// TRANSLATORS: Menu item in the View menu to read on in the next of the versions a book holds, such as translations of the same text
+		label: || t("&Next Version"),
+		// TRANSLATORS: Status-bar help text for the View > Next Version menu item.
+		help: Some(|| t("Read this place in the next version")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(versions::next),
+	},
+	Command {
+		action: ActionId::PreviousVersion,
+		// TRANSLATORS: Menu item in the View menu to read on in the previous of the versions a book holds, such as translations of the same text
+		label: || t("&Previous Version"),
+		// TRANSLATORS: Status-bar help text for the View > Previous Version menu item.
+		help: Some(|| t("Read this place in the previous version")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(versions::previous),
 	},
 	Command {
 		action: ActionId::ClearRecentDocuments,

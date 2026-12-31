@@ -75,7 +75,7 @@ impl Anchor {
 	/// The same share of the way through the text, or the same distance into the section where the new text still has it.
 	fn estimate(&self, position: DocPos, old_len: DocLen, document: &Document) -> DocPos {
 		let end = document.buffer.end();
-		let scaled = scale(position, old_len, end.get());
+		let scaled = scale(position.get(), old_len.get(), end.get());
 		if self.section.is_empty() {
 			return DocPos::from_raw(scaled);
 		}
@@ -103,8 +103,10 @@ fn sections(items: &[TocItem]) -> Vec<&TocItem> {
 	all
 }
 
-fn scale(position: DocPos, old_len: DocLen, new_len: usize) -> usize {
-	(new_len.saturating_mul(position.get()) / old_len.get().max(1)).min(new_len)
+/// The same share of `new_len` as `part` is of `old_len`.
+pub(crate) fn scale(part: usize, old_len: usize, new_len: usize) -> usize {
+	let scaled = new_len as u64 * part as u64 / old_len.max(1) as u64;
+	usize::try_from(scaled).map_or(new_len, |scaled| scaled.min(new_len))
 }
 
 fn first(text: &str, count: usize) -> &str {
@@ -129,7 +131,7 @@ pub fn find(places: &[(DocPos, &Anchor)], old_len: DocLen, document: &Document) 
 	let mut needles = Vec::new();
 	let mut owners = Vec::new();
 	for (index, (position, anchor)) in places.iter().enumerate() {
-		let expected = scale(*position, old_len, letters.len());
+		let expected = scale(position.get(), old_len.get(), letters.len());
 		for (nth, (needle, at)) in anchor.needles().into_iter().enumerate() {
 			if !needle.is_empty() {
 				needles.push(needle);

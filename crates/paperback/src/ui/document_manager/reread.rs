@@ -9,12 +9,15 @@ use std::{
 };
 
 use live_region::Priority;
-use paperback_core::{document::ParseSettings, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession};
+use paperback_core::{
+	config::ConfigManager, document::ParseSettings, parser::PASSWORD_REQUIRED_ERROR_PREFIX, session::DocumentSession,
+};
 use patois::t;
 
 use super::{
-	DocumentManager,
+	DocumentManager, DocumentTab,
 	background::{Parsed, Read, parse_off_ui, when_free},
+	display_title,
 	lifecycle::{build_document_load_error_message, prompt_for_password, show_error_dialog},
 	ocr::{joins_lines, restore_recognized},
 	reload::{FileFingerprint, install_session, parse_settings, parse_with_text, read_fingerprint},
@@ -64,6 +67,12 @@ pub(super) enum Tell {
 	Asked {
 		from_keyboard: bool,
 	},
+	/// Only that the version couldn't be read, as the list it was chosen from closes on the new text.
+	Listed,
+	/// Which version it is now read in, or that it couldn't be.
+	Version {
+		from_keyboard: bool,
+	},
 }
 
 pub(super) struct Request {
@@ -77,6 +86,14 @@ pub(super) struct Request {
 impl Request {
 	pub(super) const fn settings() -> Self {
 		Self { file: false, tell: Tell::IfSlow, copy: None }
+	}
+
+	pub(super) const fn version(from_keyboard: bool) -> Self {
+		Self { file: false, tell: Tell::Version { from_keyboard }, copy: None }
+	}
+
+	pub(super) const fn listed_version() -> Self {
+		Self { file: false, tell: Tell::Listed, copy: None }
 	}
 
 	pub(super) const fn file(tell: Tell) -> Self {
@@ -116,6 +133,29 @@ struct Started {
 	at: Instant,
 }
 
+/// What to read the document at `path` with, in the version `wanted` if any. The version selected for one read with `last` stays the same.
+fn settings_to_read(
+	config: &ConfigManager,
+	path: &str,
+	wanted: Option<&String>,
+	last: Option<&ParseSettings>,
+) -> ParseSettings {
+	let mut settings = parse_settings(config, path);
+	settings.rendition = wanted.cloned().or(settings.rendition);
+	if let Some(last) = last {
+		settings.rendition_language.clone_from(&last.rendition_language);
+	}
+	settings
+}
+
+impl DocumentTab {
+	/// Goes on with the text it has, after a reading with `settings` came to nothing. Returns the version that was wanted.
+	fn give_up_reading(&mut self, settings: &ParseSettings) -> Option<String> {
+		self.reading = None;
+		self.wanted_version.take_if(|wanted| Some(&*wanted) == settings.rendition.as_ref())
+	}
+}
+
 impl DocumentManager {
 	/// Reads the tab's document again once nothing else is reading it. The active one starts straight away.
 	pub(super) fn read_again(&mut self, index: usize, request: Request) {
@@ -153,17 +193,24 @@ impl DocumentManager {
 				self.tabs[index].read_next = Some(request);
 				return false;
 			};
-			let path = self.tabs[index].file_path.to_string_lossy();
+			let tab = &self.tabs[index];
+			let path = tab.file_path.to_string_lossy();
+			let last = (!request.file).then(|| tab.session.parse_settings());
 			(
 				config.get_document_password(&path),
 				config.get_document_format(&path),
-				parse_settings(&config, &path),
+				settings_to_read(&config, &path, tab.wanted_version.as_ref(), last),
 				config.display_settings(),
 			)
 		};
 		let id = self.next_job_id.get();
 		let tab = &mut self.tabs[index];
-		if !request.file && *tab.session.parse_settings() == settings {
+		let has_wanted = tab.wanted_version.as_ref().is_none_or(|wanted| tab.session.is_in_rendition(wanted));
+		if !request.file && has_wanted && *tab.session.parse_settings() == settings {
+			tab.wanted_version = None;
+			if let Tell::Version { from_keyboard } = request.tell {
+				self.announce_version(index, from_keyboard);
+			}
 			return false;
 		}
 		self.next_job_id.set(id.wrapping_add(1));
@@ -197,7 +244,9 @@ impl DocumentManager {
 		let path = self.tabs[index].file_path.to_string_lossy().into_owned();
 		let (settings, display, style) = {
 			let config = self.config.lock().unwrap();
-			(parse_settings(&config, &path), config.display_settings(), readability_style(&config))
+			let wanted = self.tabs[index].wanted_version.as_ref();
+			let settings = settings_to_read(&config, &path, wanted, Some(&started.settings));
+			(settings, config.display_settings(), readability_style(&config))
 		};
 		if reading.outdated || settings != started.settings {
 			tracing::debug!(%path, "what was read is out of date; reading it again");
@@ -223,14 +272,27 @@ impl DocumentManager {
 				joins_lines(&local_path) && settings.page_layout.joins_lines(),
 			);
 		}
+		let retitled = self.tabs[index].track && session.title() != self.tabs[index].session.title();
+		let other_version = session.parsed().is_other_rendition_of(self.tabs[index].session.parsed());
 		self.follow_session(index, &session);
+		if let Some(version) = self.tabs[index].wanted_version.take() {
+			self.choose_version(index, &version);
+		}
 		let tab = &mut self.tabs[index];
+		if request.file {
+			tab.unreadable_versions.clear();
+		} else if let Some(version) = session.parsed().rendition() {
+			tab.unreadable_versions.remove(&version.path);
+		}
 		let unchanged = session.handle().document().buffer.content == tab.session.handle().document().buffer.content;
 		install_session(tab, session, unchanged, &style);
 		tab.disk_fingerprint = fingerprint;
 		if let Some(copy) = request.copy {
 			tab.working_copy = Some(copy);
 			self.record_download(index);
+		}
+		if retitled {
+			self.notebook.set_page_text(index, &display_title(&self.tabs[index]));
 		}
 		if let Some(password) = password {
 			self.config.lock().unwrap().set_document_password(&path, &password);
@@ -247,7 +309,14 @@ impl DocumentManager {
 		self.reset_sound_line();
 		// TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
 		let message = t("Document reloaded.");
-		match request.tell {
+		let tell = match request.tell {
+			Tell::Asked { from_keyboard } if other_version => Tell::Version { from_keyboard },
+			Tell::Politely if other_version => Tell::Version { from_keyboard: false },
+			tell => tell,
+		};
+		match tell {
+			Tell::Version { from_keyboard } => self.announce_version(index, from_keyboard),
+			Tell::Listed => {}
 			Tell::IfSlow if at.elapsed() < TELL_AFTER => {}
 			// Medium so an unrequested reload waits for the current utterance instead of cutting the reader off.
 			Tell::IfSlow | Tell::Politely => {
@@ -272,6 +341,14 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 		guard.start_waiting_reads();
 		return;
 	};
+	let is_wanted = |version: &String| guard.tabs[index].wanted_version.as_ref() == Some(version);
+	let wanted = started.settings.rendition.as_ref().filter(|version| is_wanted(version));
+	let parsed = match parsed {
+		Parsed::Ready(Ok(read)) if wanted.is_some_and(|wanted| !read.session.is_in_rendition(wanted)) => {
+			Parsed::Ready(Err("another version was read instead".to_string()))
+		}
+		parsed => parsed,
+	};
 	match parsed {
 		Parsed::Ready(Ok(read)) => guard.finish_parsed(index, started, read.session),
 		Parsed::Ready(Err(error))
@@ -286,17 +363,29 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 			let password = prompt_for_password(&frame);
 			guard = manager.lock().unwrap();
 			if let Some(index) = guard.tab_reading(started.id) {
-				guard.tabs[index].reading = None;
 				// Dismissing keeps the old text without an error, since the file changing wasn't the reader's doing.
 				if password.is_some() {
+					guard.tabs[index].reading = None;
 					guard.start_read(index, started.request, password);
+				} else {
+					guard.tabs[index].give_up_reading(&started.settings);
 				}
 			}
 		}
 		Parsed::Ready(Err(error)) => {
 			let tab = &mut guard.tabs[index];
-			tab.reading = None;
+			let unreadable = tab.give_up_reading(&started.settings);
+			let tell_from_keyboard = match started.request.tell {
+				Tell::Version { from_keyboard } => Some(from_keyboard),
+				Tell::Listed if unreadable.is_some() => Some(false),
+				_ => None,
+			};
+			tab.unreadable_versions.extend(unreadable);
 			tracing::error!(path = %tab.file_path.display(), %error, "failed to read the document again");
+			if let Some(from_keyboard) = tell_from_keyboard {
+				// TRANSLATORS: Announced when the version of a document the reader chose can't be read, and the version they were reading stays
+				announce_for_command(guard.live_region_label, from_keyboard, t("That version can't be read."));
+			}
 			if started.password.is_some() {
 				let (frame, message) =
 					(guard.frame, build_document_load_error_message(&guard.tabs[index].file_path, &error));
@@ -306,7 +395,9 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 				guard = manager.lock().unwrap();
 			}
 		}
-		Parsed::Cancelled => guard.tabs[index].reading = None,
+		Parsed::Cancelled => {
+			guard.tabs[index].give_up_reading(&started.settings);
+		}
 	}
 	guard.start_waiting_reads();
 }
@@ -325,6 +416,42 @@ mod tests {
 		assert_eq!(both.copy.as_ref().map(WorkingCopy::path), Some(path.as_path()));
 		let quiet = Request::file(Tell::Politely).and(Some(Request::settings()));
 		assert_eq!(quiet.tell, Tell::Politely);
+	}
+
+	#[test]
+	fn the_version_wanted_wins_from_the_one_chosen_before() {
+		let dir = tempfile::tempdir().unwrap();
+		let mut config = ConfigManager::new();
+		assert!(config.initialize(dir.path().join("Paperback.toml")));
+		let (chosen, wanted) = ("de.opf".to_string(), "nl.opf".to_string());
+		assert_eq!(settings_to_read(&config, "book.epub", None, None).rendition, None);
+		config.choose_rendition("book.epub", &chosen);
+		assert_eq!(settings_to_read(&config, "book.epub", None, None).rendition, Some(chosen));
+		assert_eq!(settings_to_read(&config, "book.epub", Some(&wanted), None).rendition, Some(wanted));
+	}
+
+	#[test]
+	fn a_document_read_again_for_a_setting_keeps_the_language_of_its_version() {
+		let last = ParseSettings { rendition_language: Some("tlh".to_string()), ..ParseSettings::default() };
+		let language = |last| settings_to_read(&ConfigManager::new(), "book.epub", None, last).rendition_language;
+		assert_eq!(language(Some(&last)).as_deref(), Some("tlh"));
+		assert_ne!(language(None).as_deref(), Some("tlh"));
+	}
+
+	#[test]
+	fn a_version_asked_for_is_told_whatever_else_was_asked() {
+		let version = Tell::Version { from_keyboard: true };
+		let both = Request::version(true).and(Some(Request::file(Tell::Asked { from_keyboard: false })));
+		assert_eq!((both.file, both.tell), (true, version));
+		assert_eq!(Request::settings().and(Some(Request::version(true))).tell, version);
+	}
+
+	#[test]
+	fn a_version_chosen_from_the_list_is_left_to_the_list_to_tell() {
+		let asked = Request::file(Tell::Asked { from_keyboard: true });
+		assert_eq!(asked.and(Some(Request::listed_version())).tell, Tell::Listed);
+		let stepped = Request::version(true).and(Some(Request::listed_version()));
+		assert_eq!(stepped.tell, Tell::Version { from_keyboard: true });
 	}
 
 	#[test]

@@ -124,3 +124,71 @@ fn renditions_with_the_same_name_are_told_apart() {
 		["The Mill (EPUB/en.opf)", "Molen, Nederlands", "The Mill (EPUB/de.opf)"]
 	);
 }
+
+fn container(rootfiles: &[&str]) -> Container {
+	let rootfile = |(index, attributes): (usize, &&str)| {
+		format!(r#"<rootfile full-path="{index}.opf" media-type="application/oebps-package+xml" {attributes}/>"#)
+	};
+	let rootfiles = rootfiles.iter().enumerate().map(rootfile).collect::<Vec<_>>().concat();
+	parse_container(&format!(
+		r#"<container xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:r="http://www.idpf.org/2013/rendition"><rootfiles>{rootfiles}</rootfiles></container>"#
+	))
+	.expect("parse the container")
+}
+
+#[rstest]
+#[case::unmarked(&["", ""], 0)]
+#[case::text(&["", r#"r:accessMode="textual""#], 1)]
+#[case::text_among_others(&[r#"r:accessMode="visual""#, r#"r:accessMode="auditory textual""#], 1)]
+#[case::pictures(&["", r#"r:accessMode="visual""#], 0)]
+#[case::flowing(&[r#"r:layout="pre-paginated""#, r#"r:layout="reflowable""#], 1)]
+#[case::pages(&["", r#"r:layout="pre-paginated""#], 0)]
+#[case::the_last_that_suits(&["", r#"r:layout="reflowable""#, r#"r:layout="reflowable""#, r#"r:layout="pre-paginated""#], 2)]
+#[case::every_condition(&["", r#"r:layout="reflowable" r:accessMode="visual""#], 0)]
+#[case::default_that_does_not_suit(&[r#"r:layout="pre-paginated""#, r#"r:accessMode="visual""#], 0)]
+#[case::label_is_no_condition(&["", r#"r:label="Large""#], 0)]
+#[case::language(&[r#"r:language="en""#, r#"r:language="nl""#, r#"r:language="de""#], 1)]
+#[case::language_with_a_region(&["", r#"r:language="NL-be""#, r#"r:language="nlx""#], 1)]
+#[case::the_last_in_the_language(&[r#"r:language="nl""#, r#"r:language="nl""#], 1)]
+#[case::never_by_itself(&[r#"r:language="nl""#, r#"r:language="nl" r:media="not all""#], 0)]
+fn the_last_rendition_whose_conditions_all_hold_is_selected(#[case] rootfiles: &[&str], #[case] expected: usize) {
+	assert_eq!(container(rootfiles).select(None, Some("nl_NL")), Some(expected));
+}
+
+#[rstest]
+#[case::region("pt-BR", &["", r#"r:language="pt-BR""#, r#"r:language="pt-PT""#])]
+#[case::another_region("pt_BR", &["", r#"r:language="pt-PT""#])]
+#[case::region_that_cannot_be_read("nl-BE", &["", r#"r:language="nl""#, r#"r:language="nl-BE" r:layout="pre-paginated""#])]
+#[case::simplified("zh_CN", &["", r#"r:language="zh-Hans""#, r#"r:language="zh-Hant""#])]
+#[case::simplified_by_region("zh-Hans-CN", &["", r#"r:language="zh-CN""#, r#"r:language="zh-TW""#])]
+#[case::traditional("zh-HK", &["", r#"r:language="zh-Hant""#, r#"r:language="zh-CN""#])]
+#[case::chinese_alone("zh", &["", r#"r:language="zh""#, r#"r:language="zh-TW""#])]
+#[case::another_script("zh-CN", &["", r#"r:language="zh-Hant""#])]
+#[case::script("sr-Latn-RS", &["", r#"r:language="sr-Latn""#, r#"r:language="sr-Cyrl""#])]
+#[case::extension("nl-u-rg-bezzzz", &["", r#"r:language="nl""#, r#"r:language="nl-RG""#])]
+fn the_rendition_nearest_the_readers_language_is_selected(#[case] language: &str, #[case] rootfiles: &[&str]) {
+	assert_eq!(container(rootfiles).select(None, Some(language)), Some(1));
+}
+
+#[test]
+fn a_rendition_that_was_selected_and_cannot_be_read_gives_way_to_the_first() {
+	let dir = TempDir::new("renditions-unreadable");
+	let mut files = files();
+	files[3].1 = "<package>".to_string();
+	let context =
+		ParserContext { rendition_language: Some("nl".to_string()), ..ParserContext::new(write(&dir, &files)) };
+	assert_eq!(EpubParser.parse(&context).expect("parse the book").title, "The Mill");
+	assert!(EpubParser.parse(&ParserContext { rendition: Some(DUTCH.to_string()), ..context }).is_err());
+}
+
+#[test]
+fn a_language_does_not_count_for_a_reader_without_one() {
+	assert_eq!(container(&["", r#"r:media="all" r:language="fr""#]).select(None, None), Some(1));
+}
+
+#[test]
+fn the_rendition_asked_for_opens_whatever_its_conditions() {
+	let container = container(&["", r#"r:accessMode="visual""#, r#"r:accessMode="textual""#]);
+	assert_eq!(container.select(Some("1.opf"), None), Some(1));
+	assert_eq!(container.select(Some("9.opf"), None), Some(2));
+}

@@ -137,7 +137,7 @@ mod book_tests {
 	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
-	use crate::{document::MarkerType, util::test_support::TempDir};
+	use crate::{document::MarkerType, parser::epub::EpubParser, util::test_support::TempDir};
 
 	const PACKAGE: &str = r#"<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Max at the Zoo</dc:title><dc:identifier id="id">zoo</dc:identifier><dc:language>en-US</dc:language><dc:language>en-Brai-US</dc:language><meta property="a11y:brailleSystem">UEB grade2</meta><meta property="a11y:brailleCellType">6</meta></metadata><manifest><item id="nav" href="index.html" media-type="application/xhtml+xml" properties="nav"/><item id="one" href="ebraille/one.html" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="one"/></spine></package>"#;
 	const NAV: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>toc</title></head><body><nav epub:type="toc"><ol><li><a href="ebraille/one.html#zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</a></li></ol></nav><nav epub:type="page-list"><ol><li><a href="ebraille/one.html#page1">⠼⠁</a></li></ol></nav></body></html>"#;
@@ -269,6 +269,22 @@ mod book_tests {
 		for mode in [TEXTUAL, ""] {
 			assert!(read("original/package.opf", PACKAGE, Some(mode)).contains("In print."), "{mode}");
 		}
+	}
+
+	#[test]
+	fn reads_the_braille_of_an_unpacked_book_opened_by_its_print() {
+		let dir = TempDir::new("ebraille-unpacked");
+		let package =
+			PACKAGE.replace("<dc:language>en-Brai-US</dc:language>", "").replace("ebraille/one.html", "one.html");
+		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><p>In print.</p></body></html>"#;
+		let book = write_book(&dir, "zoo.ebrl", Some((&package, chapter, TEXTUAL)));
+		let folder = dir.join_str("zoo");
+		ZipArchive::new(File::open(book).expect("open the book")).unwrap().extract(&folder).expect("unpack the book");
+		let print = ParserContext::new(format!("{folder}/original/package.opf"));
+		let read = |context: &ParserContext| EpubParser.parse(context).expect("read the book").buffer.content;
+		assert!(read(&print).contains("In print."));
+		let braille = ParserContext { rendition: Some("package.opf".to_owned()), ..print };
+		assert!(read(&braille).contains("Max was a little monkey."), "{}", read(&braille));
 	}
 
 	#[test]

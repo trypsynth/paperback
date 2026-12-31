@@ -43,3 +43,44 @@ pub fn write_comic(dir: &Path) -> PathBuf {
 	zip.finish().expect("finish comic");
 	path
 }
+
+pub const VERSIONS_NAME: &str = "ui-test-versions.epub";
+pub const ENGLISH_TITLE: &str = "The Mill";
+pub const DUTCH_TITLE: &str = "De molen";
+
+const CONTAINER: &str = r#"<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container" xmlns:rendition="http://www.idpf.org/2013/rendition"><rootfiles>
+<rootfile full-path="en.opf" media-type="application/oebps-package+xml" rendition:language="en" rendition:label="English"/>
+<rootfile full-path="nl.opf" media-type="application/oebps-package+xml" rendition:language="nl" rendition:label="Nederlands"/>
+<rootfile full-path="missing.opf" media-type="application/oebps-package+xml" rendition:language="de" rendition:label="Deutsch"/>
+</rootfiles></container>"#;
+
+/// A book in English, in a Dutch long enough to take a while to read, and in a German whose package document is missing.
+pub fn write_versions(dir: &Path) -> PathBuf {
+	use std::io::Write as _;
+	fs::create_dir_all(dir).expect("create fixture dir");
+	let path = dir.join(VERSIONS_NAME);
+	let package = |title: &str, language: &str| {
+		format!(
+			r#"<package version="3.0" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>{title}</dc:title><dc:language>{language}</dc:language></metadata><manifest><item id="page" href="{language}.xhtml" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="page"/></spine></package>"#
+		)
+	};
+	let page = |title: &str, text: &str| {
+		format!(
+			r#"<html xmlns="http://www.w3.org/1999/xhtml"><head><title>-</title></head><body><h1>{title}</h1>{text}</body></html>"#
+		)
+	};
+	let files = [
+		("META-INF/container.xml", CONTAINER.to_string()),
+		("en.opf", package(ENGLISH_TITLE, "en")),
+		("en.xhtml", page(ENGLISH_TITLE, "<p>The mill turns.</p>")),
+		("nl.opf", package(DUTCH_TITLE, "nl")),
+		("nl.xhtml", page(DUTCH_TITLE, &"<p>De molen draait.</p>".repeat(200_000))),
+	];
+	let mut zip = ZipWriter::new(File::create(&path).expect("create the book"));
+	for (name, content) in files {
+		zip.start_file(name, SimpleFileOptions::default()).expect("start a file");
+		zip.write_all(content.as_bytes()).expect("write a file");
+	}
+	zip.finish().expect("finish the book");
+	path
+}

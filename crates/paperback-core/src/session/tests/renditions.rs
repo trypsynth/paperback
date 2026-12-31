@@ -24,6 +24,21 @@ fn a_session_says_which_renditions_there_are(english: DocumentSession) {
 	assert!(DocumentSession::from_text("one").renditions().is_empty());
 }
 
+#[test]
+fn a_rendition_that_cannot_be_read_gives_way_to_the_one_that_suits() {
+	let dir = TempDir::new("session-unreadable");
+	let mut files = files();
+	files[3].1 = "<package>".to_string();
+	let settings = ParseSettings {
+		rendition: Some(DUTCH.to_string()),
+		rendition_language: Some("de".to_string()),
+		..ParseSettings::default()
+	};
+	let session = DocumentSession::new(&fixture::write(&dir, &files), "", "", settings).unwrap();
+	assert_eq!(session.title(), "Die Mühle");
+	assert_eq!(session.parse_settings().rendition.as_deref(), Some(DUTCH));
+}
+
 #[rstest]
 fn a_caret_that_does_not_move_comes_back_where_it_was(english: DocumentSession) {
 	let caret = on(&english, "falls");
@@ -34,6 +49,15 @@ fn a_caret_that_does_not_move_comes_back_where_it_was(english: DocumentSession) 
 	let next = german.follow_rendition(&dutch, there).unwrap();
 	assert_eq!(next, on(&german, "Regen"));
 	assert_eq!(open(ENGLISH).follow_rendition(&german, next), Some(caret));
+}
+
+#[rstest]
+fn a_place_goes_to_what_another_rendition_links_and_back_where_it_was(english: DocumentSession) {
+	let place = on(&english, "falls");
+	let dutch = open(DUTCH);
+	let there = dutch.place_from(&english, place).unwrap();
+	assert_eq!(there, on(&dutch, "De molenaar"));
+	assert_eq!(open(ENGLISH).place_from(&dutch, there), Some(place));
 }
 
 #[rstest]

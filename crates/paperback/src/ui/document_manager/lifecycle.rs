@@ -1,5 +1,6 @@
 use std::{
 	cell::{Cell, RefCell},
+	collections::HashSet,
 	path::{Path, PathBuf},
 	rc::{Rc, Weak},
 	sync::Mutex,
@@ -351,6 +352,8 @@ impl DocumentManager {
 				ocr_job: None,
 				reading: None,
 				read_next: None,
+				wanted_version: None,
+				unreadable_versions: HashSet::new(),
 				activity: None,
 			},
 		);

@@ -219,6 +219,8 @@ fn resolve_extension(path: &Path) -> Option<&str> {
 	path.extension().and_then(|e| e.to_str())
 }
 
+/// Reads the document in another rendition when the one asked for can't be read.
+///
 /// # Errors
 ///
 /// Returns an error if no parser for the file's extension can parse it.
@@ -258,6 +260,11 @@ pub fn parse_document(context: &ParserContext) -> Result<Document> {
 		}
 	}
 	tracing::warn!(path = %context.file_path, extension, "all parsers failed");
+	if context.rendition.is_some()
+		&& let Ok(document) = parse_document(&ParserContext { rendition: None, ..context.clone() })
+	{
+		return Ok(document);
+	}
 	Err(last_error.unwrap_or_else(|| {
 		// TRANSLATORS: Error shown when every parser for a file's extension failed; {} is the extension (without the leading dot)
 		anyhow::anyhow!(t("All parsers failed for extension: .{}").replace("{}", extension))

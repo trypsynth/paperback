@@ -1,4 +1,4 @@
-use std::{mem, path::Path};
+use std::{mem, path::Path, sync::Mutex};
 
 use crate::{
 	anchor::{self, Anchor},
@@ -6,7 +6,7 @@ use crate::{
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
 		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
-		Rendition, ReplaceOutcome, Stretch,
+		Rendition, RenditionPlace, ReplaceOutcome, Stretch,
 	},
 	parser,
 	reader_core::record_history_position,
@@ -283,7 +283,7 @@ pub struct DocumentSession {
 	/// `handle` holds the text as shown; this keeps the parsed text behind it while a display setting makes them differ.
 	display: Display,
 	/// The reader's place as taken over from another rendition.
-	followed: Option<Stretch>,
+	followed: Mutex<Option<Stretch>>,
 }
 
 #[derive(Debug, Default)]
@@ -364,8 +364,8 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	// Optional because the iOS app has no choice of encoding yet.
-	#[uniffi::constructor(name = "new_ffi", default(encoding = None))]
+	// Optional because the iOS app has no choice of encoding yet. `language` is the reader's, as a language tag.
+	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
 		file_path: String,
@@ -375,12 +375,14 @@ impl DocumentSession {
 		page_layout: PageLayout,
 		encoding: Option<String>,
 		display: DisplaySettings,
+		language: Option<String>,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
 		let settings = ParseSettings {
 			render_tables_inline,
 			page_layout,
 			encoding: encoding.as_deref().and_then(TextEncoding::for_name),
+			rendition_language: language,
 			..ParseSettings::default()
 		};
 		let mut session =
@@ -412,6 +414,12 @@ impl DocumentSession {
 		self.parser_flags.contains(ParserFlags::SUPPORTS_TEXT_ENCODING) && !zipped
 	}
 
+	/// The language the document's rendition was selected for, to read it again in the same one.
+	#[must_use]
+	pub fn language(&self) -> Option<String> {
+		self.parse_settings.rendition_language.clone()
+	}
+
 	#[must_use]
 	pub fn start_position(&self) -> Option<DocPos> {
 		self.handle.document().start_position
@@ -433,9 +441,12 @@ impl DocumentSession {
 		self.display.map.to_shown(parsed)
 	}
 
-	/// Where a position in `old`, the same document read before, is in this session; none when the words there are gone. The start stays the start, whatever is added before its words.
+	/// Where the reader's `position` in `old`, the same document read before, is in this session; none when the words there are gone. In another rendition it is where [`Self::follow_rendition`] goes on. The start stays the start, whatever is added before its words.
 	#[must_use]
 	pub fn place_from(&self, old: &Self, position: DocPos) -> Option<DocPos> {
+		if let Some((_, place)) = self.place_in_rendition(old, position) {
+			return Some(place);
+		}
 		if position == DocPos::ZERO { Some(position) } else { self.places_from(old, &[position])[0] }
 	}
 }
@@ -466,7 +477,7 @@ impl DocumentSession {
 			parse_settings: settings,
 			password: password.to_string(),
 			display: Display::default(),
-			followed: None,
+			followed: Mutex::default(),
 		})
 	}
 
@@ -539,7 +550,7 @@ impl DocumentSession {
 		self.parsed().renditions.as_ref().map_or(&[], |renditions| &renditions.all)
 	}
 
-	/// The one of [`Self::renditions`] that is read when none is asked for.
+	/// The one of [`Self::renditions`] that is read when none is asked for and nothing is known of the reader.
 	#[must_use]
 	pub fn usual_rendition(&self) -> Option<&Rendition> {
 		self.parsed().renditions.as_ref().and_then(|renditions| renditions.all.get(renditions.usual))
@@ -551,32 +562,48 @@ impl DocumentSession {
 		self.renditions().iter().find(|rendition| rendition.path == path)?;
 		let settings = ParseSettings { rendition: Some(path.to_string()), ..self.parse_settings.clone() };
 		let session = Self::new(&self.file_path, &self.password, forced_extension, settings);
-		session.inspect_err(|error| tracing::warn!(path, %error, "a rendition could not be read")).ok()
+		session
+			.inspect_err(|error| tracing::warn!(path, %error, "a rendition could not be read"))
+			.ok()
+			.filter(|session| session.is_in_rendition(path))
+	}
+
+	/// Whether this is the rendition at `path`.
+	#[must_use]
+	pub fn is_in_rendition(&self, path: &str) -> bool {
+		self.parsed().rendition().is_some_and(|rendition| rendition.path == path)
 	}
 
 	/// Goes on where the reader was in `old`, this document in another rendition: returns where `caret` is now, and takes Back's history along. A caret still where it was put on coming from yet another rendition goes on from its place there. `None` when `old` isn't another rendition.
 	pub fn follow_rendition(&mut self, old: &Self, caret: DocPos) -> Option<DocPos> {
+		let (history, caret) = self.place_in_rendition(old, caret)?;
+		self.set_history(&history, old.history_index);
+		Some(caret)
+	}
+
+	/// Has a caret at `position` in the parsed text go back to `origin`.
+	pub(crate) fn set_origin(&self, position: DocPos, origin: &RenditionPlace) {
+		*self.followed.lock().unwrap() = Some(Stretch::at(position, Some(origin.clone())));
+	}
+
+	/// Where the history of `old` and `caret` in it are in this other rendition of it, keeping where the caret came from.
+	fn place_in_rendition(&self, old: &Self, caret: DocPos) -> Option<(Vec<DocPos>, DocPos)> {
 		let (now, was) = (self.parsed(), old.parsed());
 		if !now.is_other_rendition_of(was) {
 			return None;
 		}
 		let caret = old.to_parsed(caret);
-		let still_there = |stretch: &&Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
-		let origin = old.followed.as_ref().filter(still_there).and_then(|stretch| stretch.origin.clone());
-		let mut stretches: Vec<Stretch> = old
-			.history
-			.iter()
-			.map(|position| old.to_parsed(*position))
-			.map(|position| Stretch { start: position, end: position, origin: None })
-			.collect();
-		stretches.push(Stretch { start: caret, end: caret, origin });
+		let still_there = |stretch: &Stretch| old.to_parsed(old.to_shown(stretch.start)) == caret;
+		let origin = old.followed.lock().unwrap().clone().filter(still_there).and_then(|stretch| stretch.origin);
+		let mut stretches: Vec<Stretch> =
+			old.history.iter().map(|position| Stretch::at(old.to_parsed(*position), None)).collect();
+		stretches.push(Stretch::at(caret, origin));
 		let mut moved = now.from_rendition(was, stretches);
 		let followed = moved.pop()?;
-		let history: Vec<DocPos> = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();
+		let history = moved.iter().map(|stretch| self.to_shown(stretch.start)).collect();
 		let caret = self.to_shown(followed.start);
-		self.set_history(&history, old.history_index);
-		self.followed = Some(followed);
-		Some(caret)
+		*self.followed.lock().unwrap() = Some(followed);
+		Some((history, caret))
 	}
 
 	#[must_use]
