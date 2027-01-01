@@ -283,6 +283,10 @@ Paperback also takes out headers and footers that repeat on every page. If that 
 
 An old text file may not say which character encoding it uses, and Paperback sometimes guesses wrong. Choose the right one from View > Reopen with Encoding, and Paperback remembers it for that file. This works for plain text, HTML, Markdown, and reStructuredText.
 
+### Blank lines in text files
+
+Where a TXT or RTF file has several blank lines in a row, Paperback shows one. To have none at all, turn on "Remove blank lines from TXT and RTF documents" on the Documents tab. Leave it off for books whose lines are broken at a fixed width, such as Project Gutenberg's, where a blank line is what ends a paragraph.
+
 ### Math
 
 "Show math as" on the Documents tab of Settings chooses how formulas are written in the text: AsciiMath (`x^2 + 1/2`), plain words, Nemeth braille, or Unified English Braille. Read aloud always says them in words. `Enter` on a formula opens it for your screen reader's own math commands.

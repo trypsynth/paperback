@@ -5,10 +5,15 @@ use crate::{
 	display::DisplaySettings,
 	document::{DocLen, DocPos},
 	math::MathForm,
+	util::test_support::TempDir,
 };
 
-const HIDE: DisplaySettings =
-	DisplaySettings { hide_images: true, math_form: MathForm::AsciiMath, math_language: String::new() };
+const HIDE: DisplaySettings = DisplaySettings {
+	hide_images: true,
+	math_form: MathForm::AsciiMath,
+	math_language: String::new(),
+	remove_blank_lines: false,
+};
 const PICTURE: &str = "[Image: a cat]";
 
 /// Three pages, the second with a picture on a line of its own between two of text.
@@ -91,4 +96,21 @@ fn g_finds_no_picture_while_they_are_hidden() {
 	let mut session = session_with_picture();
 	session.set_display_settings(HIDE);
 	assert_eq!(session.handle().first_marker_index(MarkerType::Image), None);
+}
+
+#[test]
+fn a_text_file_shows_one_blank_line_of_several_and_keeps_its_places_when_none_is_shown() {
+	let dir = TempDir::new("blank-lines");
+	let content = "One.\n\n\n\nTwo.\n\nThree.\n";
+	let path = dir.write_str("book.txt", content);
+	let mut session = DocumentSession::new(&path, "", "", ParseSettings::default()).unwrap();
+	assert_eq!(session.content(), "One.\n\nTwo.\n\nThree.\n");
+	let three = position_of(&session, "Three.");
+	let saved = session.to_parsed(three);
+	assert_eq!(saved, position_in(content, "Three."), "places are kept in the file's own text");
+	session.set_history(&[three], 0);
+	session.set_display_settings(DisplaySettings { remove_blank_lines: true, ..DisplaySettings::default() });
+	assert_eq!(session.content(), "One.\nTwo.\nThree.\n");
+	assert_eq!(session.to_shown(saved), position_of(&session, "Three."));
+	assert_eq!(session.get_history().0, [position_of(&session, "Three.")]);
 }

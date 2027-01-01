@@ -23,7 +23,8 @@ impl Parser for TextParser {
 			Some(encoding) => encoding.decode(&bytes),
 			None => convert_owned_to_utf8(bytes),
 		};
-		let doc = text_document(&context.file_path, text);
+		let mut doc = text_document(&context.file_path, text);
+		doc.has_loose_blank_lines = true;
 		tracing::debug!(path = %context.file_path, bytes = byte_len, chars = doc.buffer.len().get(), "parsed text file");
 		Ok(doc)
 	}

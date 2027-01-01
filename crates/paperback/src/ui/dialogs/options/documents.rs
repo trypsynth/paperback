@@ -16,15 +16,17 @@ pub struct DocumentSettings {
 	pub keep_braille: bool,
 	pub math_form: MathForm,
 	pub hide_images: bool,
+	pub remove_blank_lines: bool,
 	pub mark_links: bool,
 }
 
 impl DocumentSettings {
-	/// Whether going from `self` to `other` needs open documents read again, rather than only shown again, as the way math is shown, hiding images and marking links do.
+	/// Whether going from `self` to `other` needs open documents read again, rather than only shown again, as the way math is shown, hiding images, removing blank lines and marking links do.
 	pub fn reads_differently(&self, other: &Self) -> bool {
 		let shown_as_other = Self {
 			math_form: other.math_form,
 			hide_images: other.hide_images,
+			remove_blank_lines: other.remove_blank_lines,
 			mark_links: other.mark_links,
 			..self.clone()
 		};
@@ -41,6 +43,7 @@ impl DocumentSettings {
 			keep_braille: config.get_app_bool("keep_braille", false),
 			math_form: config.get_math_form(),
 			hide_images: config.get_app_bool("hide_images", false),
+			remove_blank_lines: config.get_app_bool("remove_blank_lines", false),
 			mark_links: config.get_app_bool("mark_links", true),
 		}
 	}
@@ -54,6 +57,7 @@ impl DocumentSettings {
 		config.set_app_bool("keep_braille", self.keep_braille);
 		config.set_math_form(self.math_form);
 		config.set_app_bool("hide_images", self.hide_images);
+		config.set_app_bool("remove_blank_lines", self.remove_blank_lines);
 		config.set_app_bool("mark_links", self.mark_links);
 	}
 }
@@ -93,6 +97,7 @@ pub(super) struct DocumentsTab {
 	keep_braille: CheckBox,
 	math_form: Choice,
 	hide_images: CheckBox,
+	remove_blank_lines: CheckBox,
 	mark_links: CheckBox,
 }
 
@@ -151,6 +156,10 @@ impl DocumentsTab {
 			// TRANSLATORS: Option to leave the pictures and figures of a document, and their descriptions, out of the text, so reading and the G key don't stop at them. Scanned pages and comic pages keep theirs, since there the picture is the page. Bookmarks stay where they are either way.
 			.with_label(&t("Hide im&ages and figures"))
 			.build();
+		let remove_blank_lines = CheckBox::builder(&panel)
+			// TRANSLATORS: Option to leave every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+			.with_label(&t("Remove blank lines from T&XT and RTF documents"))
+			.build();
 		let mark_links = CheckBox::builder(&panel)
 			// TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
 			.with_label(&t("Mark li&nks in the text"))
@@ -166,6 +175,7 @@ impl DocumentsTab {
 		sizer.add(&keep_braille, 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add_sizer(&labeled_row(math_form_label, &math_form, padding), 0, SizerFlag::All, OPTION_PADDING);
 		sizer.add(&hide_images, 0, SizerFlag::All, OPTION_PADDING);
+		sizer.add(&remove_blank_lines, 0, SizerFlag::All, OPTION_PADDING);
 		// Linux's reading control has no link marking.
 		if cfg!(any(target_os = "windows", target_os = "macos")) {
 			sizer.add(&mark_links, 0, SizerFlag::All, OPTION_PADDING);
@@ -173,9 +183,15 @@ impl DocumentsTab {
 			mark_links.show(false);
 		}
 		panel.set_sizer(sizer, true);
-		for check in
-			[render_tables_inline, strip_running_text, markdown_dollar_math, keep_braille, hide_images, mark_links]
-		{
+		for check in [
+			render_tables_inline,
+			strip_running_text,
+			markdown_dollar_math,
+			keep_braille,
+			hide_images,
+			remove_blank_lines,
+			mark_links,
+		] {
 			changed.check_box(check);
 		}
 		for choice in [page_layout, braille_table, math_form] {
@@ -190,6 +206,7 @@ impl DocumentsTab {
 			keep_braille,
 			math_form,
 			hide_images,
+			remove_blank_lines,
 			mark_links,
 		}
 	}
@@ -210,6 +227,7 @@ impl DocumentsTab {
 		let form_index = MathForm::ALL.iter().position(|form| *form == settings.math_form).unwrap_or_default();
 		self.math_form.set_selection(u32::try_from(form_index).unwrap_or_default());
 		self.hide_images.set_value(settings.hide_images);
+		self.remove_blank_lines.set_value(settings.remove_blank_lines);
 		self.mark_links.set_value(settings.mark_links);
 	}
 
@@ -235,6 +253,7 @@ impl DocumentsTab {
 				.and_then(|index| MathForm::ALL.get(index as usize).copied())
 				.unwrap_or_default(),
 			hide_images: self.hide_images.is_checked(),
+			remove_blank_lines: self.remove_blank_lines.is_checked(),
 			mark_links: self.mark_links.is_checked(),
 		}
 	}

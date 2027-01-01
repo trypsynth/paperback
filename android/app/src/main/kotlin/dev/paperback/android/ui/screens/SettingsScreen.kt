@@ -188,6 +188,7 @@ fun SettingsScreen(
 	val readingFont by settings.readingFont.state.collectAsStateWithLifecycle()
 	val pageLayout by settings.pageLayout.state.collectAsStateWithLifecycle()
 	val hideImages by settings.hideImages.state.collectAsStateWithLifecycle()
+	val removeBlankLines by settings.removeBlankLines.state.collectAsStateWithLifecycle()
 	val mathForm by settings.mathForm.state.collectAsStateWithLifecycle()
 	val currentSpeechRate by viewModel.ttsManager.currentSpeechRate.collectAsStateWithLifecycle()
 	val currentPitch by viewModel.ttsManager.currentPitch.collectAsStateWithLifecycle()
@@ -373,6 +374,24 @@ fun SettingsScreen(
 					Text(t("Hide images and figures"), modifier = Modifier.weight(1f))
 					Switch(
 						checked = hideImages,
+						onCheckedChange = null
+					)
+				}
+				Row(
+					modifier = Modifier
+						.fillMaxWidth()
+						.toggleable(
+							value = removeBlankLines,
+							onValueChange = { viewModel.setRemoveBlankLines(it) },
+							role = Role.Switch
+						).padding(vertical = 8.dp),
+					verticalAlignment = Alignment.CenterVertically,
+					horizontalArrangement = Arrangement.SpaceBetween
+				) {
+					// TRANSLATORS: Settings switch that leaves every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+					Text(t("Remove blank lines from TXT and RTF documents"), modifier = Modifier.weight(1f))
+					Switch(
+						checked = removeBlankLines,
 						onCheckedChange = null
 					)
 				}

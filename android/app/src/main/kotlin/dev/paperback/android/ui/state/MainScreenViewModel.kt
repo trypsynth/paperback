@@ -558,6 +558,12 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		rereadTabs(currentTabs.toList(), sameText = true)
 	}
 
+	fun setRemoveBlankLines(remove: Boolean) {
+		if (remove == settings.removeBlankLines.state.value) return
+		settings.removeBlankLines.set(remove)
+		rereadTabs(currentTabs.toList(), sameText = true)
+	}
+
 	fun setMathForm(form: MathForm) {
 		if (form == settings.mathForm.state.value) return
 		settings.mathForm.set(form)

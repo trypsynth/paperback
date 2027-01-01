@@ -55,6 +55,7 @@ class ReaderSettings(private val config: ConfigManagerFfi) {
 
 	// The same key as desktop's Documents setting.
 	val hideImages = boolSetting("hide_images", false)
+	val removeBlankLines = boolSetting("remove_blank_lines", false)
 
 	val mathForm = Setting<MathForm>(config.getMathForm()) {
 		config.setMathForm(it)

@@ -95,6 +95,15 @@ final class AppViewModel {
 		}
 	}
 
+	/// The same key as desktop's Documents setting, and a display setting like `hideImages`.
+	var removeBlankLines: Bool = false {
+		didSet {
+			guard removeBlankLines != oldValue else { return }
+			configManager.setAppBool(key: "remove_blank_lines", value: removeBlankLines)
+			readAgain(tabs, sameText: true)
+		}
+	}
+
 	var mathForm: MathForm = .asciiMath {
 		didSet {
 			guard mathForm != oldValue else { return }
@@ -134,6 +143,7 @@ final class AppViewModel {
 		highContrastText = configManager.getAppBool(key: "high_contrast_text", defaultValue: false)
 		pageLayout = configManager.getPageLayout()
 		hideImages = configManager.getAppBool(key: "hide_images", defaultValue: false)
+		removeBlankLines = configManager.getAppBool(key: "remove_blank_lines", defaultValue: false)
 		mathForm = configManager.getMathForm()
 
 		reading.context = self

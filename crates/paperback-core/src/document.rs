@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::{audio::AudioTimeline, parser::braille, util::encoding::TextEncoding};
 
+mod blank_lines;
 mod buffer;
 mod handle;
 mod marker;
@@ -14,6 +15,7 @@ mod slice;
 mod stats;
 mod toc;
 
+pub(crate) use blank_lines::move_past;
 pub use buffer::{DocumentBuffer, Edit, PartSpan, ReplaceOutcome};
 pub use handle::DocumentHandle;
 pub(crate) use marker::format_marker_types;
@@ -43,6 +45,8 @@ pub struct Document {
 	pub notes: Vec<(DocPos, String)>,
 	/// For a file that holds the document more than once, such as an EPUB with several translations.
 	pub renditions: Option<Renditions>,
+	/// Blank lines are only spacing, as in plain text and RTF, where writers often leave several in a row; the display step thins them out.
+	pub(crate) has_loose_blank_lines: bool,
 }
 
 impl Document {
@@ -62,6 +66,7 @@ impl Document {
 			start_position: None,
 			notes: Vec::new(),
 			renditions: None,
+			has_loose_blank_lines: false,
 		}
 	}
 
