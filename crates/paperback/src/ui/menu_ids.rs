@@ -118,6 +118,11 @@ pub const CONVERT_WITH_SCRIBE: i32 = BASE + 520;
 #[cfg(any(target_os = "windows", target_os = "macos"))]
 pub const MY_SCRIBE_DOCUMENTS: i32 = BASE + 521;
 
+/// In no menu; the reading control gets it to mark the links around its caret.
+#[cfg(target_os = "windows")]
+#[expect(clippy::cast_possible_truncation, clippy::cast_possible_wrap, reason = "there are few encodings")]
+pub const MARK_LINKS: i32 = ENCODING_DETECTED + 1 + TextEncoding::ALL.len() as i32;
+
 /// The View menu's page layout items and what each gives the open document, `None` following the app's own.
 pub const PAGE_LAYOUTS: [(i32, Option<PageLayout>); 5] = {
 	use paperback_core::document::PageLayout;

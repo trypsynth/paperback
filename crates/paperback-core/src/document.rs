@@ -23,6 +23,7 @@ pub use marker::{ContainerSpan, Marker, MarkerType, is_container_marker, is_head
 pub use position::{ContentBytePos, DocLen, DocPos};
 pub(crate) use rendition::hash;
 pub use rendition::{Rendition, RenditionPlace, Renditions, Stretch, rendition_beside};
+pub(crate) use slice::merge_ranges;
 pub use stats::DocumentStats;
 pub use toc::TocItem;
 

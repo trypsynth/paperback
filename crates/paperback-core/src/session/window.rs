@@ -1,8 +1,8 @@
-use std::collections::BTreeMap;
+use std::{collections::BTreeMap, ops::Range};
 
 use super::{DocumentSession, LineMarker};
 use crate::{
-	document::{ContentBytePos, DocLen, DocPos, DocumentBuffer, MarkerType, is_heading_marker},
+	document::{ContentBytePos, DocLen, DocPos, DocumentBuffer, MarkerType, is_heading_marker, merge_ranges},
 	parser::{is_external_url, util::toc::marker_type_to_heading_level},
 };
 
@@ -123,6 +123,17 @@ impl DocumentSession {
 			paragraphs: paragraph_formats(buf, start, end),
 			pictures: self.pictures_in(start, end),
 		}
+	}
+
+	/// The stretches of text between `start` and `end` that are links with a target, in order. Links that touch or overlap are one stretch.
+	#[must_use]
+	pub fn links_in(&self, start: DocPos, end: DocPos) -> Vec<Range<DocPos>> {
+		let markers = self.handle.document().buffer.markers.iter();
+		let links: Vec<Range<DocPos>> = markers
+			.filter(|marker| marker.mtype == MarkerType::Link && !marker.reference.is_empty())
+			.map(|marker| marker.position.max(start)..marker.position + marker.link_len())
+			.collect();
+		merge_ranges(&links, end)
 	}
 
 	fn pictures_in(&self, start: DocPos, end: DocPos) -> Vec<PicturePlace> {
@@ -343,6 +354,25 @@ mod tests {
 		let session = session_with("Intro link Body", &[link(6, "link", "")]);
 		let slice = session.get_window(0.into(), session.document_len().as_pos());
 		assert!(slice.markers.is_empty());
+	}
+
+	fn links_between(links: &[Marker], start: usize, end: usize) -> Vec<(usize, usize)> {
+		let session = session_with("one two three four five", links);
+		session.links_in(start.into(), end.into()).iter().map(|link| (link.start.get(), link.end.get())).collect()
+	}
+
+	#[test]
+	fn links_in_clips_links_and_leaves_out_those_elsewhere_or_without_a_target() {
+		let links = [link(0, "one", "#a"), link(4, "two", ""), link(8, "three", "#b"), link(19, "five", "#c")];
+		assert_eq!(links_between(&links, 0, 23), [(0, 3), (8, 13), (19, 23)]);
+		assert_eq!(links_between(&links, 2, 10), [(2, 3), (8, 10)]);
+		assert_eq!(links_between(&links, 3, 8), []);
+	}
+
+	#[test]
+	fn links_in_joins_links_that_touch_or_overlap() {
+		let links = [link(0, "one ", "#a"), link(4, "two three", "#b"), link(8, "three", "#c"), link(14, "four", "#d")];
+		assert_eq!(links_between(&links, 0, 23), [(0, 13), (14, 18)]);
 	}
 
 	fn paragraph(start: usize, end: usize, heading_level: Option<u8>, list_item: bool) -> ParagraphFormat {

@@ -19,6 +19,8 @@ use patois::t;
 use wxdragon::prelude::*;
 
 use super::navigation::{move_to_offset_and_record_history, persist_navigation_history};
+#[cfg(target_os = "windows")]
+use crate::link_marks::LinkMarks;
 use crate::{
 	audio_player::AudioPlayer,
 	read_aloud::Speaker,
@@ -38,7 +40,11 @@ mod audio;
 mod background;
 mod image_ocr;
 mod lifecycle;
+#[cfg(target_os = "windows")]
+mod link_marks;
 pub(crate) use lifecycle::prompt_for_password;
+#[cfg(target_os = "windows")]
+pub use link_marks::{bind_link_marking, mark_links_soon};
 mod ocr;
 mod position;
 mod read_aloud;
@@ -72,6 +78,8 @@ pub struct DocumentTab {
 	pub incremental_selection: RefCell<Option<TabIncrementalSelection>>,
 	/// Covers the whole document except for huge ones, which get a partial window.
 	pub window: TextWindow,
+	#[cfg(target_os = "windows")]
+	link_marks: LinkMarks,
 	/// The spacing and alignment last applied, which `text_render` applies again to each part of a large book it loads.
 	pub look: Cell<ParagraphLook>,
 	ocr_job: Option<ocr::OcrJob>,

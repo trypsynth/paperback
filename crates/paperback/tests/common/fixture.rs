@@ -84,3 +84,19 @@ pub fn write_versions(dir: &Path) -> PathBuf {
 	zip.finish().expect("finish the book");
 	path
 }
+
+pub const LINK_LINE: &str = "A paragraph with a link to the top.";
+pub const LINK_TEXT: &str = "a link";
+
+/// A heading, `count` paragraphs with a link in each, and another heading.
+pub fn write_links(dir: &Path, count: usize) -> PathBuf {
+	fs::create_dir_all(dir).expect("create fixture dir");
+	let path = dir.join("ui-test-links.html");
+	let line = LINK_LINE.replace(LINK_TEXT, &format!("<a href=\"#top\">{LINK_TEXT}</a>"));
+	let paragraphs = format!("<p>{line}</p>\n").repeat(count);
+	let html = format!(
+		"<!DOCTYPE html>\n<html><head><title>{TITLE}</title></head><body>\n<h1 id=\"top\">{H1}</h1>\n{paragraphs}<h2>{H2_LAST}</h2>\n</body></html>\n"
+	);
+	fs::write(&path, html).expect("write fixture");
+	path
+}

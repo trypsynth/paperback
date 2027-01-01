@@ -121,9 +121,11 @@ pub(super) fn build_text_ctrl(
 	});
 	#[cfg(target_os = "windows")]
 	{
+		super::document_manager::bind_link_marking(text_ctrl, self_rc);
 		let dm_for_caret = Rc::clone(self_rc);
 		let hwnd = text_ctrl.widget().get_handle().addr();
 		super::external_caret::watch_caret(text_ctrl, move |moved| {
+			super::document_manager::mark_links_soon(text_ctrl);
 			if !moved.external {
 				return;
 			}

@@ -320,50 +320,34 @@ mod paragraph_styles {
 
 #[cfg(target_os = "windows")]
 mod link_marks {
-	use paperback_core::{
-		document::{DocLen, DocPos, MarkerType},
-		session::LineMarker,
-	};
+	use std::{ops::Range, slice::from_ref};
+
 	use windows::Win32::{
 		Foundation::{LPARAM, WPARAM},
 		UI::{
-			Controls::RichEdit::{CFE_LINK, EM_GETPARAFORMAT, PARAFORMAT2, tomLink, tomStart},
+			Controls::{
+				EM_CANUNDO,
+				RichEdit::{CFE_LINK, EM_GETPARAFORMAT, PARAFORMAT2, tomLink, tomStart},
+			},
 			WindowsAndMessaging::SendMessageW,
 		},
 	};
 	use wxdragon::prelude::*;
 
 	use crate::{
-		link_format::apply_link_marks,
+		link_format::change_link_marks,
 		paragraph_format::text_document,
 		readability::{ParagraphLook, apply_readability_format_to_ctrl},
 		rtf::{RtfBase, build_rtf, build_rtf_for_whole_control},
 		rtf_stream::{append_rtf_into_ctrl, stream_rtf_into_ctrl},
-		support::{characters_at, font_info, hwnd, unit},
+		support::{characters_at, font_info, hwnd},
 		text_window::CtrlPos,
 		ui::reader_ctrl::ReaderCtrl,
 	};
 
 	const CONTENT: &str = "Intro link Body\nMore text";
-	const LINK: i64 = 6;
-	const LINK_LEN: i64 = 4;
+	const LINK: Range<i64> = 6..10;
 	const SELECTION: (i64, i64) = (2, 3);
-
-	fn marker(mtype: MarkerType, position: usize, text: &str) -> LineMarker {
-		LineMarker {
-			mtype,
-			position: DocPos::from_raw(position),
-			text: text.to_string(),
-			reference: "#target".to_string(),
-			level: 0,
-			length: DocLen::of(text),
-		}
-	}
-
-	/// A bold run on "Intro" and a link on "link".
-	fn markers(link_position: usize) -> [LineMarker; 2] {
-		[marker(MarkerType::Bold, 0, "Intro"), marker(MarkerType::Link, link_position, "link")]
-	}
 
 	fn char_format_says_link(text_ctrl: TextCtrl, position: i64) -> bool {
 		characters_at(text_ctrl, position).dwEffects.0 & CFE_LINK.0 != 0
@@ -380,56 +364,67 @@ mod link_marks {
 		}
 	}
 
-	fn assert_marked(text_ctrl: TextCtrl, link: i64, path: &str) {
-		for position in [link, link + LINK_LEN - 1] {
-			assert!(
-				char_format_says_link(text_ctrl, position),
-				"{path}: EM_GETCHARFORMAT reports a link at {position}"
-			);
-		}
-		assert!(tom_says_link(text_ctrl, link), "{path}: tomLink expands from the link's start at {link}");
-		for position in [link - 1, link + LINK_LEN] {
-			assert!(
-				!char_format_says_link(text_ctrl, position),
-				"{path}: EM_GETCHARFORMAT reports no link at {position}"
-			);
-			assert!(!tom_says_link(text_ctrl, position), "{path}: tomLink finds no link from {position}");
+	/// Checks every position in the text, so nothing but `links` is marked.
+	fn assert_marked(text_ctrl: TextCtrl, links: &[Range<i64>], path: &str) {
+		for position in 0..text_ctrl.get_last_position() {
+			let is_link = links.iter().any(|link| link.contains(&position));
+			assert_eq!(char_format_says_link(text_ctrl, position), is_link, "{path}: EM_GETCHARFORMAT at {position}");
+			assert_eq!(tom_says_link(text_ctrl, position), is_link, "{path}: tomLink at {position}");
 		}
 	}
 
-	fn mark(text_ctrl: TextCtrl, place: impl Fn(DocPos) -> CtrlPos, markers: &[LineMarker], path: &str) {
-		let text = text_ctrl.get_value();
+	fn change(text_ctrl: TextCtrl, clear: &[Range<i64>], mark: &[Range<i64>], path: &str) {
+		let places = |ranges: &[Range<i64>]| -> Vec<Range<CtrlPos>> {
+			ranges.iter().map(|range| CtrlPos::from_raw(range.start)..CtrlPos::from_raw(range.end)).collect()
+		};
+		let can_undo = || unsafe { SendMessageW(hwnd(text_ctrl), EM_CANUNDO, None, None) }.0 != 0;
+		let (text, could_undo) = (text_ctrl.get_value(), can_undo());
 		text_ctrl.set_selection(SELECTION.0, SELECTION.1);
-		apply_link_marks(ReaderCtrl::new(text_ctrl), place, markers);
+		change_link_marks(ReaderCtrl::new(text_ctrl), &places(clear), &places(mark));
 		assert_eq!(text_ctrl.get_value(), text, "{path}: the text is untouched");
 		assert_eq!(text_ctrl.get_selection(), SELECTION, "{path}: the selection is untouched");
 		assert!(!text_ctrl.is_editable(), "{path}: the control is read-only again");
+		assert_eq!(can_undo(), could_undo, "{path}: undo is untouched");
+	}
+
+	fn several_at_once(text_ctrl: TextCtrl, font: &RtfBase) {
+		let fill = || {
+			assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control(CONTENT, &[], &[], font)));
+		};
+		let links = [0..5, 6..10, 11..13, 13..15, 21..25];
+		fill();
+		change(text_ctrl, &[], &links, "several");
+		assert_marked(text_ctrl, &links, "several");
+		change(text_ctrl, &[0..5, 13..15], from_ref(&(16..20)), "moved");
+		assert_marked(text_ctrl, &[6..10, 11..13, 16..20, 21..25], "moved");
+		change(text_ctrl, from_ref(&(6..25)), &[], "cleared");
+		assert_marked(text_ctrl, &[], "cleared");
+		change(text_ctrl, &[], &[LINK], "before a refill");
+		fill();
+		assert_marked(text_ctrl, &[], "refilled");
 	}
 
 	pub fn run(text_ctrl: TextCtrl) {
 		text_ctrl.set_value(CONTENT);
-		mark(text_ctrl, unit, &markers(6), "plain");
-		assert_marked(text_ctrl, LINK, "plain");
-		assert!(!char_format_says_link(text_ctrl, 0), "plain: the bold run is not a link");
+		change(text_ctrl, &[], &[LINK], "plain");
+		assert_marked(text_ctrl, &[LINK], "plain");
 		apply_readability_format_to_ctrl(text_ctrl, 1, 1, 1, 1);
-		assert_marked(text_ctrl, LINK, "readability");
+		assert_marked(text_ctrl, &[LINK], "readability");
 		let font = font_info(text_ctrl);
-		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control(CONTENT, &[], &[], &font)));
-		mark(text_ctrl, unit, &markers(6), "rtf");
-		assert_marked(text_ctrl, LINK, "rtf");
-		// An appended chunk's markers are local to the chunk, as a window extension's are.
+		several_at_once(text_ctrl, &font);
 		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control("Intro\n", &[], &[], &font)));
 		assert_eq!(space_after(text_ctrl, 0), 0, "rtf append: the window starts without the look");
 		let base = text_ctrl.get_last_position();
 		assert!(append_rtf_into_ctrl(text_ctrl, &build_rtf("Text link Body", &[], &[], &font)));
 		assert_eq!(text_ctrl.get_value(), "Intro\nText link Body", "rtf append: the chunk lands after the text");
-		mark(text_ctrl, |offset| unit(offset) + base, &markers(5), "rtf append");
-		assert_marked(text_ctrl, base + 5, "rtf append");
+		let appended = base + 5..base + 9;
+		change(text_ctrl, &[], from_ref(&appended), "rtf append");
+		assert_marked(text_ctrl, from_ref(&appended), "rtf append");
 		let look = ParagraphLook::default().rtf();
 		let font = RtfBase { look, ..font };
 		assert!(stream_rtf_into_ctrl(text_ctrl, &build_rtf_for_whole_control("Intro\n", &[], &[], &font)));
 		assert!(append_rtf_into_ctrl(text_ctrl, &build_rtf("Text link Body\nMore text\n", &[], &[], &font)));
-		mark(text_ctrl, |offset| unit(offset) + base, &markers(5), "look");
+		change(text_ctrl, &[], &[appended], "look");
 		for position in [0, base, base + 5, base + 15] {
 			assert_eq!(space_after(text_ctrl, position), look.space_after, "look: still there at {position}");
 		}
