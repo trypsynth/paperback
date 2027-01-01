@@ -1,54 +1,420 @@
-<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - versão 1.3
 
 ## Introdução
 
-Paperback é um leitor de e-books, documentos e audiolivros. EPUBs, PDFs, arquivos do Word e outros formatos abrem lado a lado em abas, e você navega, pesquisa e adiciona marcadores em todos com os mesmos comandos. Ele também pode ler qualquer um deles em voz alta.
+O Paperback abre e-books, documentos e audiolivros, em mais de trinta formatos. Cada um ganha sua própria aba, e você navega, pesquisa e adiciona marcadores em todos com os mesmos comandos. O Paperback também pode ler em voz alta para você e digitalizar papel, transformando-o em texto. Funciona totalmente com leitores de tela e, se você lê pela visão, pode alterar a fonte, as cores e o espaçamento.
 
-O Paperback funciona totalmente com leitores de tela, mas não é só para leitores cegos: você pode escolher a fonte, o tamanho, as cores e o espaçamento que preferir.
+Eu o criei porque precisava de um aplicativo diferente para cada coisa que lia. Na faculdade, meus professores enviavam arquivos de PowerPoint e Word, meus PDFs abriam em um navegador e meus próprios livros eram, em sua maioria, EPUBs, que exigiam ainda outro aplicativo. Sou cego, então isso também significava aprender um conjunto diferente de comandos a cada vez. Em um verão, sentei para mexer em algo melhor durante alguns dias, e isso acabou se tornando o leitor que eu queria. Se um livro não abrir direito nele, [envie-o para mim](https://paperback.dev/support) e eu vou corrigir.
 
-## Requisitos do Sistema
+## Primeiros passos
 
-O Paperback funciona no Windows 10 e posterior, no macOS 15 e posterior e na maioria dos sistemas Linux. No iPhone e no iPad, ele exige o iOS 17 ou posterior, e no Android, o Android 7 ou posterior. Os aplicativos para celular estão na App Store e no Google Play.
+### Instalando o Paperback
 
-## Recursos
+Baixe o Paperback em [paperback.dev/downloads](https://paperback.dev/downloads). Ele é gratuito no Windows 10 e posterior, no macOS 15 e posterior e na maioria dos sistemas Linux.
 
-* Não precisa de nada mais instalado para começar a ler.
-* Livros grandes abrem em instantes, mesmo em um computador antigo.
-* Mantém abertos em abas quantos documentos você quiser.
-* Salva sua posição exata de leitura em cada documento que você abre.
-* Opcionalmente lembra quais documentos você tinha abertos quando fechou o programa e os restaura no próximo lançamento.
-* Inclui funcionalidade de navegação semelhante à encontrada no modo de navegação da web de muitos leitores de tela para navegar rápida e facilmente pelos documentos.
-* Inclui um robusto diálogo de busca, com recursos como histórico e suporte a expressões regulares.
-* Pode ser executado totalmente de forma portátil ou instalado com associações de arquivo configuradas automaticamente.
-* Abre mais de vinte formatos, listados em Tipos de arquivo atualmente suportados.
-* Organiza o livro para uma leitura confortável pela visão: imagens no lugar, espaço ao redor dos títulos, uma página opcional na cor de papel e, em Configurações > Aparência, linhas limitadas a mais ou menos quantos caracteres você escolher, que um leitor de tela também lê linha por linha.
-* Lê qualquer documento em voz alta com a voz que você escolher, na velocidade que preferir, mais rápida ou mais lenta.
-* Reproduz audiolivros, com velocidade ajustável e marcadores que lembram o tempo exato.
-* Lê páginas de PDF digitalizadas com OCR integrado no Windows e macOS, ou com Tesseract no Linux.
-* Digitaliza documentos em papel de um scanner de mesa plana ou alimentador automático, dizendo cada passo em voz alta, e os lê com OCR.
-* Favoritos e anotações, para que você possa marcar seu lugar e voltar a ele.
-* Todo atalho de teclado pode ser alterado.
-* Abre documentos diretamente de links http e https, e os baixa novamente quando você os reabre ou pressiona `F5`, mantendo sua posição de leitura e favoritos. Ao restaurar os documentos que você tinha abertos, baixa novamente os dos links que tinham 2 MB ou menos.
-* Vem com `pb`, uma ferramenta de linha de comando que converte qualquer documento suportado para HTML, Markdown ou texto simples. Aceita tantos documentos quanto você fornecer, expande `*.pdf` e similares por conta própria para que o mesmo comando funcione no Windows, e pode escrever um arquivo por documento em uma pasta, convertendo vários de uma vez (`--jobs` define quantos). Também pode ler uma lista de documentos de um arquivo ou de stdin com `--files-from`, e converter documentos diretamente de links http e https.
-* Converte documentos com Scribe for Documents, o serviço de acessibilidade da Pneuma Solutions, no Windows e macOS, e lê o resultado conforme chega.
+* No Windows, execute o instalador. Ele pergunta se o Paperback deve ser seu aplicativo padrão para livros EPUB e PDFs. Se o Windows avisar que não reconhece o aplicativo, escolha "Mais informações" e depois "Executar assim mesmo".
+* No macOS, abra o `.dmg` e arraste o Paperback para a pasta Aplicativos.
+* No Linux, baixe o AppImage, torne-o executável e execute-o. Na primeira vez, ele faz as mesmas perguntas do instalador do Windows.
 
-## Compatibilidade com Leitor de Tela
+Também há uma versão portátil, que você pode manter em uma unidade USB. Descompacte o `.zip` no Windows, ou o `.tar.gz` no Linux, e execute o Paperback a partir dessa pasta. Suas configurações, posições de leitura e marcadores ficam todos guardados nela. Não a coloque em Program Files, porque o Paperback não consegue salvar nada lá.
 
-Paperback funciona bem com todos os leitores de tela principais. Existem, porém, dois problemas conhecidos para usuários do JAWS.
+### Abrindo seu primeiro livro
 
-### JAWS e Displays Braille
+Pressione `Ctrl+O`, escolha um arquivo e comece a ler com as teclas de seta ou com o comando de leitura contínua do seu leitor de tela. No Mac, use `Cmd` onde este guia diz `Ctrl`, a menos que diga o contrário.
 
-Se você usar JAWS com um display Braille, pode descobrir que parágrafos longos são truncados ao navegar para frente com as teclas de navegação do seu display. O comando de leitura do parágrafo atual também é afetado. Este é um bug no tratamento de JAWS do controle de texto RICHEDIT50W, não algo no próprio Paperback, e um que levou um bom tempo para uma correção ser encontrada, dada a falta de entusiasmo da Vispero em responder a problemas com software de código aberto.
+O Paperback sempre lembra onde você parou e reabre o que estava aberto na próxima vez que você o iniciar. Se preferir que ele inicie vazio, desative "Restaurar documentos abertos anteriormente ao iniciar" na aba Geral das Configurações.
 
-A solução alternativa, eventualmente encontrada através do grupo de discussão de JAWS após meses de espera, é editar `paperback.jcf` e definir "Braille Presentation and Panning" como "Always use DOM if available". Você também vai querer habilitar "Pan Text by Paragraph", senão seu display permanecerá no parágrafo ativo em vez de avançar. Com ambas as configurações em lugar, a navegação deve funcionar corretamente.
+Você pode ter quantos documentos quiser abertos, cada um em sua própria aba. `Ctrl+Tab` alterna entre eles, e `Ctrl+R` lista todos os documentos que você já abriu.
 
-### JAWS e as mensagens do Paperback
+### Dez teclas para aprender primeiro
 
-O Paperback apresenta mensagens como "Sem página." ou "Este documento não tem áudio." como notificações de acessibilidade, o que permite que um leitor de tela as fale sobre qualquer outra coisa que esteja dizendo. O JAWS só age sobre essas notificações quando "Enable accessible notification events" (Ativar eventos de notificação acessível) está ativado para a aplicação, e em algumas máquinas não está.
+Muitos dos atalhos do Paperback são letras simples, como as que seu leitor de tela usa em páginas web. Estas dez teclas levam você pela maior parte dos livros, e as demais estão listadas em [Atalhos de teclado](#keyboard-shortcuts):
 
-Se o JAWS não disser nada quando você pressionar uma tecla que deveria informar algo, abra Configurações Centro com o Paperback em primeiro plano (`Insert+6`), procure por "notification" (notificação), e marque "Enable accessible notification events" (Ativar eventos de notificação acessível). Isso escreve a configuração em `paperback.jcf`, portanto se aplica apenas ao Paperback.
+* `Ctrl+T` abre o índice.
+* `H` vai para o próximo título.
+* `]` vai para a próxima seção, que na maioria dos e-books é o próximo capítulo.
+* `K` vai para o próximo link, e `Enter` o segue.
+* `Alt+Left` (`Cmd+[` no macOS) volta para onde você estava antes de seguir um link ou saltar para outro ponto.
+* `Ctrl+F` localiza texto, e `F3` (`Cmd+G` no macOS) o localiza novamente.
+* `=` informa quanto do livro você já leu.
+* `Ctrl+Shift+B` define um marcador.
+* `Ctrl+Space` (`Control+Space` no macOS) lê o livro em voz alta, ou o reproduz se for um audiolivro.
+* `Ctrl+F4` (`Cmd+W` no macOS) fecha o livro.
+
+Adicione `Shift` a uma letra para ir no sentido oposto. Para seções, é `[`.
+
+Se você ouvir algo como "Sem índice.", o livro não tem nenhum. Muitos não têm.
+
+Você pode alterar todos os atalhos do Paperback em Personalizar atalhos de teclado, na aba Geral das Configurações.
+
+## Navegando pelo documento
+
+### Movendo por letra
+
+Estas letras vão para o próximo elemento do seu tipo e, com `Shift`, para o anterior:
+
+* `H` para títulos, ou `1` a `6` para títulos desse nível.
+* `K` para links.
+* `P` para páginas.
+* `L` para listas, e `I` para itens de uma lista.
+* `T` para tabelas.
+* `G` para imagens, e `F` para figuras.
+* `M` para fórmulas.
+* `S` para separadores.
+
+`]` e `[` vão para a próxima seção e a seção anterior. Em uma lista ou tabela, `,` leva você para depois do fim dela, e `Shift+,` para o início.
+
+O Paperback para no último elemento de cada tipo. Se você quiser que ele recomece do topo do documento, ative "Navegação circular" na aba Leitura das Configurações.
+
+### Links, tabelas e fórmulas
+
+`Enter` segue um link e abre uma tabela ou fórmula em uma janela própria, onde os comandos de tabela e de matemática do seu leitor de tela funcionam. Links da web abrem no navegador.
+
+`Alt+Left` (`Cmd+[` no macOS) volta depois de seguir um link, e `Alt+Right` (`Cmd+]` no macOS) avança novamente.
+
+### O índice e a lista de elementos
+
+`Ctrl+T` abre o índice, no capítulo em que você está. Documentos HTML e Markdown não têm um, então o Paperback cria um a partir dos títulos.
+
+`F7` lista todos os títulos, links, páginas, tabelas ou listas do documento. Escolha qual em Exibição. Esta é a maneira mais rápida de encontrar um link quando você só se lembra do que ele dizia.
+
+### Ir para uma página, linha ou porcentagem
+
+* `Ctrl+P` vai para uma página.
+* `Ctrl+G` (`Cmd+L` no macOS) vai para uma linha.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` no macOS) vai para uma porcentagem.
+
+Os números de página vêm do documento, então muitos e-books não têm nenhum.
+
+### Localizar
+
+`Ctrl+F` abre Localizar, e `F3` e `Shift+F3` (`Cmd+G` e `Cmd+Shift+G` no macOS) vão para a correspondência seguinte e a anterior sem abri-lo novamente. Pressione a seta para baixo na caixa de pesquisa para ver suas pesquisas anteriores.
+
+Localizar tudo lista todas as linhas que têm uma correspondência. Escolha uma e pressione `Enter` para ir até ela.
+
+Você pode diferenciar maiúsculas e minúsculas, procurar palavras inteiras ou usar uma expressão regular. O Paperback seleciona o que encontra. Se preferir que ele apenas mova o cursor até lá, desative "Realçar texto localizado" na aba Leitura das Configurações.
+
+### Selecionar e copiar
+
+Todas as teclas de seleção habituais funcionam, e `F6` seleciona mais a cada vez que você a pressiona: a palavra, depois a frase, a linha, o parágrafo, a página e o documento inteiro. `Shift+F6` volta um passo, e `Ctrl+F6` lê o que está selecionado.
+
+Para uma passagem longa, pressione `Alt+F9` (`Cmd+F9` no macOS) onde ela começa, vá até onde termina e pressione `Alt+F10` (`Cmd+F10` no macOS) para copiar tudo o que estiver no meio.
+
+## Marcadores e notas
+
+### Definindo um marcador
+
+Pressione `Ctrl+Shift+B` para marcar o ponto em que você está. Se você selecionar um trecho de texto antes, o marcador cobre apenas esse trecho. Em um audiolivro sem texto, ele guarda o tempo exato.
+
+Para remover um marcador, pressione `B` ou `Shift+B` até chegar a ele e, em seguida, pressione `Ctrl+Shift+B` novamente. Se ele estiver em um texto selecionado, exclua-o da lista de marcadores.
+
+### Adicionar uma nota
+
+`Ctrl+Shift+N` define um marcador com uma nota anexada. Se já houver um marcador na posição atual, adiciona uma nota a ele ou permite editar a nota existente. `Ctrl+Shift+W` (`Control+Shift+W` no macOS) abre a nota em uma janela própria, o que é útil para notas longas.
+
+### Voltando a eles
+
+`B` e `Shift+B` percorrem seus marcadores, e `N` e `Shift+N` percorrem os que têm notas. O Paperback lê a nota primeiro e depois a linha em que ela está.
+
+`Ctrl+B` lista todos eles, começando pelo mais próximo de você. Pressione `Enter` para ir até um deles, ou `Delete` para excluí-lo. Você também pode editar notas por aqui. `Ctrl+Alt+B` abre a mesma lista apenas com marcadores simples, e `Ctrl+Alt+M`, apenas com notas.
+
+Um som é reproduzido quando você passa para um marcador, e outro diferente para uma nota. No Windows, ele também pode ser reproduzido sempre que houver um marcador em qualquer lugar da palavra, da linha ou do parágrafo para o qual você se moveu. Altere isso, ou desative os sons, em "Sons de marcadores e notas" na aba Áudio das Configurações.
+
+### Marcadores temporários
+
+Às vezes você só quer ir conferir algo sem perder o lugar onde estava, e um marcador de verdade parece exagero. Pressione `/` para definir um marcador temporário, vá até onde quiser e depois pressione `\` para voltar direto. Você tem um por documento, e ele continua lá depois que você reinicia o Paperback.
+
+### Exportando e importando
+
+`Ctrl+Shift+E` salva seus marcadores, notas e posição de leitura em um arquivo `.paperback`, e `Ctrl+Shift+I` importa um. Os aplicativos para celular usam os mesmos arquivos. Se houver um ao lado de um livro, com o mesmo nome, o Paperback oferece importá-lo ao abrir o livro. A importação substitui os marcadores que você já tem nesse livro.
+
+`Ctrl+Alt+E` salva seus marcadores e notas como um arquivo de texto ou HTML para você ler ou enviar a alguém.
+
+## Ouvindo
+
+O Paperback pode ler qualquer documento em voz alta e também reproduz audiolivros. `Ctrl+Space` (`Control+Space` no macOS) inicia e interrompe ambos.
+
+### Leitura em voz alta
+
+Pressione `Ctrl+Space`, e o Paperback começa a ler a partir do cursor. Isso funciona no Windows e no macOS, mas ainda não no Linux.
+
+O cursor acompanha a leitura e, se você o mover, a leitura continua a partir dali. Você pode pressionar `H` ou usar Localizar no meio de uma frase e simplesmente continuar ouvindo.
+
+* `'` avança para o próximo parágrafo, e `;` volta um.
+* `Ctrl+Shift+.` lê mais rápido, e `Ctrl+Shift+,` lê mais devagar.
+* `Ctrl+'` aumenta o volume, e `Ctrl+;` diminui o volume.
+
+No Windows, os botões de reproduzir, pausar e pular em um headset ou teclado também funcionam. A leitura é interrompida quando você muda para outro documento.
+
+### Escolhendo uma voz
+
+As vozes ficam no grupo Leitura em voz alta, na aba Áudio das Configurações, junto com a velocidade e o tom. Reproduzir amostra permite ouvir a voz que você escolheu. Também é possível adicionar uma pausa de até um segundo após cada parágrafo.
+
+No Windows, há também uma lista de mecanismos:
+
+* OneCore é o padrão e tem as vozes que acompanham o Windows.
+* SAPI 5 tem a maioria das vozes que você comprou ou instalou por conta própria, incluindo as antigas de 32 bits. Se você tem a mesma voz em 32 bits e em 64 bits, é possível ocultar a de 32 bits.
+* SAPI 4 tem sintetizadores muito antigos, como o Microsoft Sam. Ele só aparece na lista se estiver instalado.
+
+Para dar a um livro sua própria voz, abra as Configurações enquanto estiver nesse livro, escolha a voz e marque "Usar esta voz, velocidade e tom somente para este livro".
+
+### O dicionário de fala
+
+Se uma voz sempre erra uma palavra, você pode corrigi-la com Dicionário de fala, na aba Áudio das Configurações. Escolha Adicionar, digite a palavra em Padrão e digite como ela deve soar em Substituição. As letras maiúsculas precisam corresponder. Se você deixar a substituição vazia, a palavra será ignorada.
+
+Uma regra pode valer para todas as vozes ou apenas para algumas. Com "Corresponder somente palavras inteiras" marcado, uma regra para "Ann" não afeta "Annual".
+
+Expressões regulares também funcionam. Defina "Aplica-se a" como "Parágrafos inteiros" e marque "Expressão regular". Na substituição, `\1` é o que o primeiro grupo encontrou.
+
+### Audiolivros
+
+O Paperback reproduz arquivos M4B, MP3, FLAC, Ogg, Opus, WAV e AIFF, livros DAISY e arquivos zip com MP3 ou M4B. Ele lembra o momento exato em que você parou.
+
+* `'` e `;` avançam e retrocedem 10 segundos. `Shift+'` e `Shift+;` mudam esse valor para qualquer um entre 5 segundos e uma hora.
+* `Ctrl+Shift+.` e `Ctrl+Shift+,` mudam a velocidade, de 0,5x a 4x. Vale para todos os seus audiolivros.
+* `Ctrl+'` e `Ctrl+;` mudam o volume, de 10% a 200%. Cada livro tem o seu.
+* `Ctrl+J` vai para um horário, como `1:23:45`. Você também pode digitar `+5:00` para avançar cinco minutos, ou `-5:00` para voltar. Isso não funciona em alguns livros DAISY, porque eles não informam a duração de suas gravações.
+* `=` informa quanto do livro você já percorreu, e `Shift+=` quanto do capítulo.
+
+Alguns livros DAISY têm o texto completo além da gravação. Neles, o cursor acompanha a narração, e ir para um título move a gravação para lá. Você pode desativar esse acompanhamento em "Sincronizar cursor com a reprodução de áudio", na aba Áudio das Configurações.
+
+Se o avanço parar no fim de um capítulo, ative "Avançar além do fim de um capítulo continua no próximo", na mesma aba.
+
+### O temporizador de desligamento
+
+`Ctrl+Shift+S` define um temporizador de desligamento. Quando o tempo acaba, o Paperback salva sua posição e fecha. Pressione `Ctrl+Shift+S` novamente para cancelá-lo. A barra de status mostra quanto tempo falta.
+
+## Digitalização e OCR
+
+O OCR transforma a imagem de um texto em texto que você pode ler. O Paperback usa o OCR integrado ao Windows e ao macOS, que reconhece os idiomas adicionados nas configurações do sistema. No Linux, instale o Tesseract e seus pacotes de idioma pelo seu gerenciador de pacotes.
+
+### PDFs digitalizados
+
+Alguns PDFs são apenas imagens de suas páginas. O Paperback mostra "[Image only. Press enter to OCR.]" em cada uma delas, e pressionar `Enter` ali lê essa página.
+
+Para lê-las todas, pressione `Ctrl+Shift+O` para OCR em lote e escolha OCR. Você pode informar um intervalo de páginas. Ele ignora páginas que já têm texto, a menos que você marque "Include text pages too". Para interromper, pressione `Ctrl+Shift+O` novamente.
+
+Alguns PDFs têm texto sem sentido, geralmente resultado de um OCR ruim feito por outra pessoa. `Ctrl+Shift+R` lê novamente a página em que você está e substitui o que havia nela. Também funciona em quadrinhos.
+
+O Paperback salva o texto que reconhece, e ele continua lá na próxima vez que você abrir o documento.
+
+### Texto em imagens
+
+Pressione `Enter` em uma imagem para ler qualquer texto nela. Se a imagem também for um link, `Enter` segue o link, e o menu de contexto (`Shift+F10`) tem o comando para lê-la. O mesmo menu salva a imagem em um arquivo.
+
+### Digitalizando papel
+
+Arquivo > Digitalizar documento digitaliza papel com seu scanner e o abre como um documento. O Paperback fala cada etapa, e a janela do próprio scanner nunca é aberta.
+
+Qualquer scanner que funcione no aplicativo de digitalização do seu sistema deve funcionar aqui, inclusive os de rede. No Linux, instale `sane-utils` e, para scanners de rede, `sane-airscan`.
+
+Na primeira vez, o Paperback procura scanners e os lista. Depois disso, ele usa o último que você usou. Localizar outros scanners procura novamente. Você pode escolher:
+
+* Origem: o vidro do scanner (mesa) ou um ou ambos os lados de cada folha no alimentador de documentos.
+* Cor: tons de cinza ou colorido. O OCR lê ambos igualmente bem, e os arquivos em tons de cinza têm um terço do tamanho.
+* Resolução: 300 DPI é o melhor para OCR.
+* Ignorar páginas em branco: serve para o alimentador de documentos e começa desativada. Uma página com apenas uma assinatura fraca pode parecer vazia.
+
+O Paperback se lembra dessas opções para cada scanner.
+
+### Usando o scanner de mesa
+
+Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback lê a página e informa o que obteve, como "Página 1: 245 palavras." Coloque a próxima página e pressione `Enter`, ou pressione `Escape` quando terminar.
+
+Se uma página parecer vazia, provavelmente está virada para o lado errado. Vire-a e escolha Digitalizar novamente, ou escolha Ignorar para deixá-la de fora. Se uma página tiver muito pouco texto, ou se o texto ultrapassar a borda, provavelmente ela não está reta, e o Paperback também oferece Digitalizar novamente nesse caso.
+
+### Usando o alimentador de documentos
+
+Coloque suas páginas e escolha Digitalizar. O documento é aberto assim que a primeira página é lida, e você pode começar a ler enquanto as demais são digitalizadas. Quando o alimentador estiver vazio, o Paperback informa quantas páginas digitalizou e quais tiveram problemas. Coloque mais páginas e pressione `Enter` para adicioná-las ao mesmo documento, ou pressione `Escape` para concluir.
+
+As páginas que estavam de cabeça para baixo ou de lado são giradas para a posição correta, tanto no scanner de mesa quanto no alimentador.
+
+Com "Ignorar páginas em branco" ativada, uma página com tinta é sempre mantida, mesmo quando o OCR não consegue lê-la. Fotos e manuscritos permanecem. Sem essa opção, as páginas em branco são mantidas, e o Paperback informa quais eram.
+
+Não é possível salvar nem fechar uma digitalização até que a última página seja lida.
+
+### Salvando uma digitalização
+
+Arquivo > Salvar digitalização como salva um arquivo de quadrinhos (`.cbz`) com as páginas e o texto delas. O Paperback o abre em qualquer computador sem executar o OCR novamente, e outros leitores de quadrinhos exibem as páginas.
+
+Você também pode salvar um PDF, ou um JPEG de cada página, para imprimir ou enviar a alguém. Esses formatos têm apenas as imagens, sem o texto, então o Paperback ainda trata a digitalização como não salva. Para obter apenas o texto, use Arquivo > Exportar.
+
+O Paperback pergunta antes de fechar uma digitalização que você não salvou. Se você sair com uma aberta, ou se o Paperback travar, a digitalização continuará lá na próxima vez que você o iniciar.
+
+## Livros em braille
+
+O Paperback abre arquivos BRF, PEF, eBraille e BES, além de livros em braille do BARD, e os converte de volta em texto impresso. Eles funcionam com fala, Localizar e todo o resto, como qualquer outro livro.
+
+Os arquivos BRF em inglês não informam se estão em EBAE ou UEB, então o Paperback deduz isso a partir do texto. Se ele errar em um livro, escolha o código correto em Exibição > Código braille. Para outros idiomas, escolha o código em "Código braille de livros BRF e PEF" na aba Documentos das Configurações. Os livros eBraille e BARD informam em qual código estão.
+
+Os livros em japonês aparecem em kana, porque o braille não registra os kanji.
+
+Se você lê em um display braille, ative "Manter livros em braille como braille, para leitura em um display braille" na aba Documentos. Assim você obtém o braille como foi escrito.
+
+## Alterando a aparência dos livros
+
+Tudo isto fica na aba Aparência das Configurações:
+
+* Fonte, com seu tamanho e cor. Escolher fonte abre a janela de fontes do sistema.
+* Cor de fundo. Usar cor de papel oferece um branco quente meio acinzentado, ou um preto quente quase total se o texto for claro.
+* Quebra automática de linha, que também pode ser ativada e desativada com `Ctrl+Alt+W`.
+* Limitar comprimento da linha mantém as linhas com aproximadamente o número de caracteres escolhido, de 20 a 200. Requer que a quebra automática de linha esteja ativada. Seu leitor de tela também lê as linhas mais curtas.
+* Espaçamento entre linhas, parágrafos e letras.
+* Alinhamento do texto.
+
+`F11` (`Control+Cmd+F` no macOS) ativa a tela cheia.
+
+## Alterando como os documentos são lidos
+
+### PDFs lidos fora de ordem
+
+Um PDF pode armazenar seu texto em qualquer ordem, e alguns colocam a segunda coluna no meio da primeira. Abra Exibição > Layout de página e experimente estas opções:
+
+* Automático segue a ordem fornecida pelo PDF e une as linhas em parágrafos. Este é o padrão.
+* Por colunas ignora essa ordem e identifica as colunas pela posição do texto na página.
+* Por colunas, cada linha separada faz o mesmo, mas sem unir as linhas. É ideal para poesia e código.
+* Cada linha separada, na ordem do documento segue a ordem do PDF sem unir as linhas.
+
+O Paperback lembra sua escolha para aquele documento. Para alterá-la para todos os documentos, use a aba Documentos das Configurações. Arquivos XPS funcionam da mesma forma.
+
+O Paperback também remove cabeçalhos e rodapés que se repetem em todas as páginas. Se isso remover algo que você queria, desmarque "Remover cabeçalhos e rodapés de página repetidos" na aba Documentos.
+
+### Arquivos de texto cheios de letras erradas
+
+Um arquivo de texto antigo pode não informar qual codificação de caracteres usa, e o Paperback às vezes erra ao tentar adivinhar. Escolha a correta em Exibição > Reabrir com codificação, e o Paperback a memoriza para esse arquivo. Isso funciona com texto simples, HTML, Markdown e reStructuredText.
+
+### Linhas vazias em arquivos de texto
+
+Quando um arquivo TXT ou RTF tem várias linhas vazias seguidas, o Paperback mostra apenas uma. Para não mostrar nenhuma, ative "Remover linhas vazias de documentos TXT e RTF" na aba Documentos. Deixe a opção desativada para livros cujas linhas são quebradas em uma largura fixa, como os do Projeto Gutenberg, em que uma linha vazia marca o fim de um parágrafo.
+
+### Matemática
+
+"Mostrar matemática como" na aba Documentos das Configurações escolhe como as fórmulas são escritas no texto: AsciiMath (`x^2 + 1/2`), palavras simples, braille Nemeth ou Unified English Braille. A leitura em voz alta sempre as diz em palavras. `Enter` em uma fórmula a abre para os comandos matemáticos do seu leitor de tela.
+
+O Paperback lê como matemática o texto entre cifrões em Markdown. Se seus arquivos usam cifrões para preços, desative essa opção na mesma aba.
+
+### Links, imagens e tabelas
+
+Estas também estão na aba Documentos:
+
+* "Marcar links no texto" é o que faz seu leitor de tela dizer "link". Vem ativada por padrão, no Windows e no macOS.
+* "Ocultar imagens e figuras" remove do texto as imagens e suas descrições. Páginas digitalizadas e quadrinhos mantêm as suas.
+* "Renderizar tabelas no texto" coloca o texto de uma tabela no documento. Desative para ter um link para cada tabela.
+
+### Livros com mais de uma versão
+
+Alguns livros EPUB contêm mais de uma versão do mesmo texto, como o original e uma tradução. `F8` vai para a próxima versão, e `Shift+F8` para a versão anterior. Você permanece na passagem que estava lendo, e o Paperback informa qual é a versão.
+
+`Ctrl+F8` (`Cmd+F8` no macOS) lista as versões. Desmarque uma delas ali, e `F8` a ignora neste livro.
+
+O Paperback abre um livro na versão marcada para o seu idioma ou, se não houver, na primeira. Depois que você escolher uma versão, ele abre o livro nessa versão.
+
+### Arquivos que mudam e arquivos da web
+
+Se um arquivo mudar enquanto você o mantém aberto, o Paperback o lê novamente e mantém sua posição. Você pode desativar isso na aba Geral das Configurações e pressionar `F5` para fazer isso manualmente.
+
+`Ctrl+L` (`Cmd+Option+O` no macOS) abre um documento a partir de um link da web. `F5` o baixa novamente. Quando o Paperback é iniciado, ele baixa novamente os documentos que você tinha abertos, se tiverem 2 MB ou menos.
+
+### O documento original
+
+`Ctrl+Shift+V` abre o que você está lendo na Visualização web, uma pequena janela de navegador. `Escape` a fecha. `Ctrl+U` abre o código-fonte do documento em uma nova aba.
+
+## Exportando
+
+`Ctrl+E` exporta o documento como texto simples. Arquivo > Exportar também oferece HTML e Markdown, que mantêm títulos, links e listas. Ferramentas > Exportar seleção exporta apenas o texto selecionado, em qualquer um dos três formatos.
+
+Para converter muitos arquivos de uma vez, use o [pb](#pb-the-command-line-tool).
+
+## Scribe for Documents
+
+O Scribe for Documents é o serviço online da Pneuma Solutions para tornar documentos acessíveis. Ele lê páginas digitalizadas e descreve imagens. Você precisa de uma conta, e cada página que você converte usa uma das suas páginas do Scribe. O Paperback funciona com ele no Windows e no macOS.
+
+### Conectando
+
+Escolha Conectar-se na aba Scribe das Configurações, conecte-se pelo navegador e volte ao Paperback. A aba então mostra quantas páginas restam e tem as configurações da sua conta para novas conversões, como idioma, voz e tabela braille. Elas são compartilhadas com o site do Scribe.
+
+### Convertendo um documento
+
+Serviços > Scribe > Converter documento converte o documento aberto ou outro que você escolher. O Paperback informa quantas páginas serão usadas antes de começar. Se você não tiver páginas suficientes, o Scribe converte uma prévia gratuita das primeiras.
+
+Você pode começar a ler enquanto o restante é convertido. No caso de um PDF, a barra de status mostra quanto já foi concluído.
+
+### Seus documentos do Scribe
+
+Serviços > Scribe > Meus documentos lista tudo o que está na sua conta. Você pode abrir um documento, movê-lo para a lixeira ou salvá-lo como EPUB, Word, PDF, HTML, braille, DAISY, MP3 ou MOBI. Criar o arquivo pode levar um tempo. Se você cancelar, o Scribe continua trabalhando nele, e escolher Salvar como novamente o retoma.
+
+Uma conversão fica na sua conta do Scribe, e o Paperback não mantém uma cópia. Salve-a como arquivo se quiser manter sua posição de leitura e seus marcadores nela. O Scribe exclui definitivamente os documentos da lixeira após 7 dias.
+
+## iPhone, iPad e Android
+
+O Paperback está na App Store para iPhone e iPad (iOS 17 e posterior) e no Google Play para Android (7 e posterior). Ele abre os mesmos formatos que no computador.
+
+### Abrindo um livro
+
+Toque em Abrir livro, ou abra um arquivo de outro aplicativo e escolha Paperback. Se você não tiver um livro à mão, Experimentar um livro de exemplo abre uma edição ilustrada de *Alice's Adventures in Wonderland*.
+
+Mantenha Abrir livro pressionado, ou use suas ações de leitor de tela, para importar e exportar arquivos `.paperback`. Documentos recentes também está ali no iOS, e o Android tem um comando para abrir um link da web.
+
+O Android também tem um navegador de arquivos próprio, que você pode ativar em Configurações. Ele precisa da permissão "Acesso a todos os arquivos" e abre arquivos grandes sem copiá-los antes.
+
+### Ouvir e Ler
+
+O seletor abaixo das abas tem duas opções. Em Ler, você lê o texto com seu leitor de tela ou visualmente. Em Ouvir, o Paperback lê para você e continua em segundo plano e com a tela bloqueada. Audiolivros reproduzem a própria gravação em Ouvir.
+
+Ouvir mostra o capítulo em que você está e um controle deslizante Progresso do livro, que avança pelo livro uma porcentagem por vez. No Android, Mostrar progresso do capítulo acrescenta o quanto você já avançou no capítulo.
+
+### A barra de leitura
+
+A barra na parte inferior da tela tem:
+
+* O que usar para se mover, como parágrafo, título ou página. Deslize para cima ou para baixo sobre ele para alterá-lo.
+* Anterior, reproduzir e próximo.
+* A velocidade de fala. Deslize para cima ou para baixo para alterá-la.
+
+Você também pode deslizar para cima ou para baixo sobre o botão de reprodução para se mover. Se você faz isso o tempo todo, ative "Ocultar botões de anterior e próximo" em Configurações. "Deslizar para cima avança" altera o sentido dos deslizes.
+
+### Marcadores e notas
+
+O botão de marcador no topo adiciona um marcador ao seu parágrafo ou remove o marcador existente. Em um audiolivro sem texto, ele guarda o tempo exato. Mantenha-o pressionado, ou use suas ações de leitor de tela, para escrever uma nota ou abrir a lista de marcadores.
+
+Em Ler, cada parágrafo tem ações de leitor de tela para seu marcador e sua nota. No iOS, o rotor do VoiceOver também tem Marcadores. Em Ouvir, a nota de um parágrafo aparece abaixo dele, e você toca nela para editá-la.
+
+Deslize sobre um marcador na lista no iOS, ou mantenha-o pressionado no Android, para editar sua nota ou excluí-lo. As ações de leitor de tela fazem o mesmo.
+
+Quando um livro tem marcadores, você pode se mover por eles na barra de leitura.
+
+### Mais opções
+
+Este menu tem todo o resto:
+
+* Índice abre no capítulo que você está lendo.
+* Elementos lista os títulos ou os links do documento.
+* Localizar funciona como em um computador. Depois de uma pesquisa em Ouvir, você também pode se mover pelas correspondências na barra de leitura. O Paperback para após ler uma correspondência, a menos que você desative "Parar a leitura após correspondências da pesquisa" em Configurações.
+* Ir para vai para uma linha, página ou porcentagem.
+* Documentos recentes lista tudo o que você já abriu. Se você moveu um arquivo, use Localizar para encontrá-lo novamente.
+* Informação do documento mostra o título, o autor, seu progresso e a contagem de palavras.
+* Exportar salva o documento como texto simples, HTML ou Markdown.
+* Temporizador de desligamento interrompe a leitura após o tempo escolhido. Abra-o novamente para ver quanto tempo falta ou para cancelá-lo.
+* Fala para este livro, no iOS, dá a este livro sua própria voz, velocidade ou tom.
+* Reabrir com codificação, no Android, corrige arquivos de texto com letras erradas.
+
+Para fechar todos os documentos no iOS, mantenha pressionada qualquer aba. No Android, Fechar todos fica neste menu.
+
+### Configurações em celulares
+
+Vozes, velocidade de fala, tom, a pausa entre parágrafos e o dicionário de fala ficam em texto para fala. O Android também tem uma opção de mecanismo de fala ali.
+
+Legibilidade inclui o tamanho do texto, espaçamento, alinhamento, uma fonte com serifa, texto de alto contraste e Página de papel, um fundo quente que já vem ativado por padrão. O iOS também pode ser definido como claro ou escuro.
+
+Você também pode alterar o layout de página dos PDFs, a forma como a matemática é escrita e se as imagens devem ser ocultadas. Isso funciona da mesma forma que [em um computador](#changing-how-documents-are-read).
+
+### Teclados e fones de ouvido
+
+Se você conectar um teclado, as letras para navegação e os atalhos para marcadores, Localizar, Ir para, o índice e o temporizador de desligamento são os mesmos de um computador. Use `Cmd` no lugar de `Ctrl` no iOS. `Space` reproduz e pausa. No iOS, as letras só funcionam com a Navegação Rápida de uma única letra do VoiceOver desativada.
+
+No Android, pressione o botão do fone de ouvido uma vez para reproduzir ou pausar, duas vezes para avançar e três vezes para voltar.
 
 ## Tipos de arquivo suportados atualmente
 
@@ -88,299 +454,238 @@ Paperback suporta os seguintes formatos e extensões:
 * Documentos XPS e OpenXPS (`.xps`, `.oxps`)
 * Arquivos de texto simples e logs (`.txt`, `.log`)
 
-## Digitalizando documentos
+## Atalhos de teclado
 
-Arquivo > Digitalizar documento digitaliza papel com seu scanner e o abre como um documento que você pode ler, procurar e exportar. O Paperback usa o suporte de digitalização do seu sistema: Windows Image Acquisition no Windows, Image Capture no macOS e SANE no Linux. Scanners de rede que funcionam com o aplicativo de digitalização do seu sistema também funcionam aqui, sem drivers extras. Nenhuma janela de scanner aparece: o Paperback fala cada etapa em vez disso.
+Você pode alterar todos eles em Personalizar atalhos de teclado, na aba Geral das Configurações. No Mac, use `Cmd` no lugar de `Ctrl`, exceto onde outra tecla for indicada.
 
-### Escolhendo um scanner
+A pontuação é nomeada de acordo com as teclas de um teclado dos EUA. Em outro layout, pressione a tecla na mesma posição. Em um teclado húngaro, por exemplo, a tecla com a letra `é` funciona como `;`.
 
-Na primeira vez, Paperback procura por scanners, o que pode levar alguns segundos, e os lista. Depois disso, ele usa o scanner que você usou por último, então uma digitalização é um item de menu e um pressionamento de Enter. Para usar um scanner diferente, escolha Localizar Outros Scanners no diálogo Digitalizar Documento.
+Um atalho funciona em qualquer programa no Windows e no Linux: `Ctrl+Alt+P` mostra ou oculta o Paperback. Você pode alterá-lo na aba Em todo o sistema de Personalizar atalhos de teclado.
 
-No diálogo Digitalizar Documento você escolhe:
-
-* Fonte: Plataforma (o vidro), Alimentador de documentos, um lado, ou Alimentador de documentos, ambos os lados. Apenas as fontes que seu scanner tem são listadas.
-* Cor: Escala de cinza, o padrão, ou Cor. OCR lê tanto escala de cinza quanto cor, e páginas em escala de cinza têm um terço do tamanho.
-* Resolução: 300 DPI por padrão, que é o que OCR funciona melhor. Nem todo scanner oferece todas as resoluções; se o seu não oferece, Paperback informa.
-* Pular páginas em branco, para o alimentador de documentos. Está desativada a menos que você a ative. Veja abaixo.
-
-Paperback lembra dessas configurações para cada scanner separadamente.
-
-### Digitalizando da plataforma
-
-Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback a digitaliza, lê com OCR, abre o documento e informa o número da página e quantas palavras encontrou, por exemplo "Página 1: 245 palavras." Para idiomas escritos sem espaços entre palavras, como chinês, japonês ou tailandês, ele conta caracteres em vez disso. Em seguida, coloque a próxima página no vidro e pressione Enter para digitalizá-la, ou pressione Escape para terminar. Quando terminar, você será levado ao documento, na primeira página.
-
-### Digitalização pela alimentação de documentos
-
-Carregue as páginas e escolha Digitalizar. O Paperback digitaliza todas elas, anuncia a primeira página conforme seu texto é lido e depois diz quantas páginas tem até o momento a cada poucos segundos, para que a fala não fique atrás do alimentador. Cada página é mantida; uma que não tem nada nela é anotada como parecendo vazia, já que pode estar com o lado errado para cima. Quando o alimentador está vazio, ele informa quantas páginas digitalizou, seguido de qualquer coisa que tenha notado sobre páginas específicas (giradas, vazias, não alinhadas). Para digitalizar mais páginas no mesmo documento, carregue-as e pressione Enter; pressione Escape para finalizar. Se você pressionar Escape enquanto o alimentador ainda está digitalizando, o Paperback pergunta antes de interrompê-lo.
-
-Alimentação de documentos, ambos os lados, digitaliza a frente e o verso de cada folha e mantém ambos.
-
-Se você marcar Ignorar páginas em branco, o Paperback deixa de fora as páginas ou lados vazios, para que uma pilha impressa em um lado saia apenas com suas páginas impressas e, com ambos os lados, de qualquer forma que você a tenha carregado. Uma página conta como vazia se não tiver tinta nela, ou se sua única tinta for a que transparece do outro lado do papel fino. Uma página com tinta que o OCR não consegue ler, como uma foto, escrita à mão, uma tabela de figuras ou um idioma para o qual o OCR não está configurado, é mantida e anotada como não tendo texto encontrado. A opção está desativada por padrão, já que uma página com apenas uma assinatura fraca ainda pode parecer vazia. Com ela ativada, no final o Paperback resume, por exemplo, "5 folhas, 7 páginas, 3 lados vazios ignorados." Se várias páginas seguidas tiverem tinta mas nenhum texto legível, o Paperback menciona que o idioma do OCR pode não corresponder ao documento.
-
-O documento abre após a primeira página ter sido lida, e as páginas posteriores aparecem nele conforme são lidas, para que você possa ver o que está lá enquanto o resto é digitalizado. Enquanto a janela Digitalizando está aberta, o documento se atualiza a cada segundo mais ou menos; depois que você a fecha, as páginas ainda sendo lidas são adicionadas assim que estiverem todas prontas, para que o texto sob seu cursor não mude enquanto você lê, e o Paperback informa a contagem final de páginas. Até esse ponto você não pode salvar ou fechar a digitalização, e sair pergunta primeiro, já que as últimas páginas seriam perdidas.
-
-Se uma página não pode ser salva, por exemplo porque o disco está cheio, o Paperback para a digitalização e avisa; as páginas antes dela estão seguras.
-
-### Quando uma página precisa de atenção
-
-Paperback informa a você, em palavras simples, quando algo sobre uma página parece errado:
-
-* Uma página de cabeça para baixo ou de lado é virada para a posição correta automaticamente, e Paperback avisa brevemente, por exemplo "Página 3 estava de cabeça para baixo; corrigida." Você não precisa fazer nada.
-* Uma página vazia geralmente é aquela colocada com o lado errado para cima. Na mesa plana, o Paperback para e pergunta: vire a página e escolha Digitalizar novamente, ou escolha Ignorar para deixá-la de fora. Do alimentador de documentos, uma página vazia é mantida e anunciada como parecendo vazia, a menos que Ignorar páginas em branco esteja ativada; nesse caso, ela é deixada de fora e contada.
-* Muito pouco texto, ou texto que toca na borda da digitalização, pode significar que a página não está alinhada. Paperback avisa mas não para: na Plataforma, um botão Redigitalizar aparece ao lado de Digitalizar Próxima Página. Alinhe a página e escolha Redigitalizar para digitalizá-la novamente em seu lugar, ou apenas pressione Enter para ir para a próxima página. Do alimentador de documentos ele informa qual página era.
-
-### Salvando o que você digitalizou
-
-Uma nova digitalização é um trabalho em progresso, mantida na pasta `scans` da pasta de configurações do Paperback até que você a salve. Para mantê-la, escolha Arquivo > Salvar Digitalização Como e escolha para onde ela vai. Ela é salva como um arquivo de livro em quadrinhos (`.cbz`) das imagens das páginas, que Paperback e outros leitores de livros em quadrinhos abrem. O texto que Paperback leu é armazenado dentro do arquivo, ao lado de cada página, portanto, reabrir, mesmo em outro computador, não executa OCR novamente; outros leitores de livros em quadrinhos simplesmente o ignoram. Depois de salvar, a cópia salva é a que fica aberta no Paperback.
-
-Para enviar ou imprimir uma digitalização, escolha outro tipo de arquivo em Salvar digitalização como:
-
-* Imagens JPEG (`.jpg`) salva cada página como uma imagem. Uma página é salva com o nome que você der, e várias recebem o número depois dele, como `Receipt 1.jpg` e `Receipt 2.jpg`.
-* Documentos PDF (`.pdf`) mantém todas as páginas juntas em um único arquivo, cada uma em seu tamanho no papel.
-
-Ambos guardam apenas imagens das páginas, não o texto que o Paperback leu, então a digitalização continua aberta e ainda conta como não salva. Se você salvar um deles quando for perguntado sobre fechar uma digitalização não salva, o Paperback fecha a digitalização e a exclui assim que o arquivo for salvo.
-
-Quando você fecha uma digitalização que não salvou, Paperback pergunta se deseja salvá-la primeiro. Se você escolher Não Salvar, a digitalização é deletada.
-
-Paperback nunca deleta uma digitalização que você não escolheu deletar. Uma digitalização ainda aberta quando você sai reaparece da próxima vez se Paperback estiver configurado para reabrir seus documentos. Caso contrário, ou se não foi reaberta, Paperback informa no início quantas digitalizações não salvas encontrou da última vez e oferece abri-las: escolha Abrir, Excluir (que solicita confirmação) ou Guardar para Depois para ser perguntado novamente na próxima vez. Se Paperback fechou inesperadamente enquanto adicionava uma página, a digitalização é reparada no próximo início: cada página que estava completa é mantida, e Paperback informa isso.
-
-Para salvar apenas o texto, use Arquivo > Exportar para Texto Simples ou Exportar para Markdown. Para ler uma página novamente, use Reconhecer Página Atual (`Ctrl+Shift+R`).
-
-No Linux, a digitalização precisa de SANE: instale `sane-utils` e `sane-airscan` para scanners de rede, do seu gerenciador de pacotes. Se SANE não estiver instalado, Paperback dirá isso.
-
-## Atalhos do Teclado
-
-Paperback foi projetado para uso com teclado em primeiro lugar. Aqui estão os atalhos atuais.
-
-Os atalhos abaixo são para Windows. Onde o macOS difere, o equivalente é indicado entre parênteses — principalmente porque Ctrl+G, Ctrl+W e Alt+Left/Right já são utilizados por outras convenções do sistema ou do aplicativo nessa plataforma.
-
-Os atalhos de pontuação são nomeados de acordo com as teclas de um teclado dos EUA. Em outro layout, pressione a tecla no mesmo lugar, qualquer que seja o seu rótulo: em um teclado húngaro, a tecla rotulada `é` funciona como `;` e a rotulada `á` como `'`, então `Ctrl+'` significa Ctrl e a tecla `á`. No Windows e no macOS, os menus mostram as teclas que seu próprio layout usa, e no Windows Personalizar atalhos de teclado também.
-
-### Menu Arquivo
+### Arquivo
 
 * `Ctrl+O`: Abrir um documento.
-* `Ctrl+L` (macOS: `Cmd+Option+O`): Abrir um documento de um link da web.
-* Digitalizar Documento e Salvar Digitalização Como não possuem atalhos próprios; você pode atribuir um em Personalizar Atalhos do Teclado.
-* `Ctrl+F4` (macOS: `Cmd+W`): Fechar o documento atual.
-* `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Fechar todos os documentos abertos.
-* `Ctrl+Shift+T`: Reabrir o último documento fechado.
-* `Ctrl+R`: Mostrar o diálogo "Todos os documentos" (de Documentos Recentes).
-* `Ctrl+Shift+C`: Abrir pasta contendo.
-* `Ctrl+Shift+E`: Exportar dados do documento (`.paperback`).
-* `Ctrl+Alt+E`: Exportar Marcadores e notas como um arquivo de texto legível ou HTML.
-* `Ctrl+Shift+I`: Importar dados do documento (`.paperback`).
-* `Ctrl+E`: Exportar o documento atual em texto simples.
-* `Ctrl+Q`: Sair (Windows apenas; no macOS isso fica no menu do app).
+* `Ctrl+L` (`Cmd+Option+O` no macOS): Abrir um documento a partir de um link da web.
+* `Ctrl+F4` (`Cmd+W` no macOS): Fechar o documento.
+* `Ctrl+Shift+F4` (`Cmd+Shift+W` no macOS): Fechar todos os documentos.
+* `Ctrl+Shift+T`: Reabrir o último documento que você fechou.
+* `Ctrl+R`: Listar todos os documentos que você já abriu.
+* `Ctrl+Shift+C`: Mostrar o arquivo na pasta.
+* `Ctrl+E`: Exportar como texto simples.
+* `Ctrl+Shift+E`: Exportar marcadores, notas e posição de leitura para um arquivo `.paperback`.
+* `Ctrl+Shift+I`: Importar um arquivo `.paperback`.
+* `Ctrl+Alt+E`: Exportar marcadores e notas como texto ou HTML.
+* `Ctrl+Q`: Sair.
 
-### Menu Editar
+Digitalizar documento, Salvar digitalização como e a exportação para HTML e Markdown não têm atalhos até que você defina algum.
 
-* `Ctrl+F`: Mostrar o diálogo Localizar.
-* `F3` (macOS: `Cmd+G`): Localizar próximo.
-* `Shift+F3` (macOS: `Cmd+Shift+G`): Localizar anterior.
-* `Alt+F9` (macOS: `Cmd+F9`): Marcar o início de uma seleção, para que tudo daqui até onde você chegar possa ser copiado de uma vez.
-* `Alt+F10` (macOS: `Cmd+F10`): Copiar tudo do início marcado da seleção até a posição atual.
-* `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Voltar para o início marcado da seleção, deixando a marca no lugar.
-* `F6`: Expandir a seleção incrementalmente por palavra, frase, linha, parágrafo, página e documento inteiro. No macOS e no Linux, a etapa de linha é ignorada, pois selecionaria o mesmo texto que a etapa de parágrafo.
-* `Shift+F6`: Reduzir a seleção incremental em um nível, restaurando os limites da seleção anterior.
-* `Ctrl+F6` (macOS: `Cmd+F6`): Ler o texto selecionado no momento (anunciando apenas o que está selecionado, como "Página selecionada.", "2 páginas selecionadas." ou "Documento selecionado.", quando a seleção são páginas inteiras ou o documento inteiro).
+### Editar
 
-### Menu Visualização
+* `Ctrl+F`: Localizar.
+* `F3` (`Cmd+G` no macOS): Localizar próximo.
+* `Shift+F3` (`Cmd+Shift+G` no macOS): Localizar anterior.
+* `F6`: Selecionar mais: palavra, frase, linha, parágrafo, página e, por fim, o documento inteiro. No macOS e no Linux, a linha é ignorada.
+* `Shift+F6`: Selecionar menos.
+* `Ctrl+F6`: Ler o que está selecionado.
+* `Alt+F9` (`Cmd+F9` no macOS): Marcar o início de uma seleção.
+* `Alt+F10` (`Cmd+F10` no macOS): Copiar da marca até o cursor.
+* `Alt+Shift+F9` (`Cmd+Shift+F9` no macOS): Voltar para a marca.
 
-* `F5`: Relê o documento atual do disco ou o baixa novamente se foi aberto de um link. Funciona quer a opção "Recarregar automaticamente documentos modificados" esteja ativada ou não em Configurações.
-* `Ctrl+Alt+W`: Alterna quebra de linha.
-* `F11` (macOS: `Control+Cmd+F`, ou seja, Control+Command+F): Alternar para tela cheia.
-* `Ctrl+Shift+V`: Abre o conteúdo atual na Visualização Web.
-* `Ctrl+U`: Exibe a fonte do documento em uma nova aba.
+### Exibição
 
-Se as letras de um documento de texto simples, HTML, Markdown ou reStructuredText aparecerem erradas, escolha a codificação de caracteres em que ele foi escrito em Exibição > Reabrir com codificação. O Paperback lê o documento novamente nessa codificação e a memoriza para esse documento. Detectar automaticamente volta a deixar o Paperback descobrir sozinho.
+* `F5`: Recarregar o documento.
+* `F8` / `Shift+F8`: Próxima ou anterior versão de um livro que tenha mais de uma.
+* `Ctrl+F8` (`Cmd+F8` no macOS): Listar as versões do livro.
+* `Ctrl+Alt+W`: Ativar ou desativar a quebra automática de linha.
+* `F11` (`Control+Cmd+F` no macOS): Tela cheia.
+* `Ctrl+Shift+V`: Abrir na visualização web.
+* `Ctrl+U`: Exibir o código-fonte.
 
-### Menu Ir
+### Ir
 
-* `Ctrl+T`: Mostrar índice.
-* `F7`: Mostrar lista de elementos.
-* `Ctrl+G` (macOS: `Cmd+L`): Ir para a linha.
-* `Ctrl+Shift+G` (macOS: `Cmd+Shift+L`): Ir para porcento.
-* `Ctrl+P`: Ir para página (quando suportado pelo documento atual).
-* `=`: Anuncia sua porcentagem de leitura atual e página, por exemplo, "15%, página 30". A página é omitida para documentos que não possuem números de página. Em um audiolivro, quanto você já ouviu e quanto tempo ele tem aparecem depois, por exemplo, "15%, 1:02:03 de 10:30:00".
-* `Alt+Left` (macOS: `Cmd+[`): Voltar no histórico de navegação.
-* `Alt+Right` (macOS: `Cmd+]`): Avançar no histórico de navegação.
-* `[`: Seção anterior.
-* `]`: Próxima seção.
-* `Shift+H`: Título anterior.
+Adicione `Shift` às letras e números para ir ao anterior.
+
+* `Ctrl+T`: Índice.
+* `F7`: Lista de elementos.
+* `Ctrl+G` (`Cmd+L` no macOS): Ir para uma linha.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` no macOS): Ir para uma porcentagem.
+* `Ctrl+P`: Ir para uma página.
+* `=`: Anunciar em que ponto do documento você está, e a página ou o tempo.
+* `Alt+Left` (`Cmd+[` no macOS): Voltar.
+* `Alt+Right` (`Cmd+]` no macOS): Avançar.
+* `[` e `]`: Seção anterior e próxima.
 * `H`: Próximo título.
-* `Shift+1` até `Shift+6`: Título anterior no nível 1-6.
-* `1` até `6`: Próximo título no nível 1-6.
-* `Shift+P`: Página anterior.
+* `1` a `6`: Próximo título nesse nível.
 * `P`: Próxima página.
-* `Shift+K`: Link anterior.
 * `K`: Próximo link.
-* `Shift+G`: Imagem anterior.
-* `G`: Próxima imagem.
-* `Shift+F`: Figura anterior.
-* `F`: Próxima figura.
-* `Shift+T`: Tabela anterior.
-* `T`: Próxima tabela.
-* `Shift+M`: Fórmula anterior.
-* `M`: Próxima fórmula.
-* `Shift+S`: Separador anterior.
-* `S`: Próximo separador.
-* `Shift+L`: Lista anterior.
 * `L`: Próxima lista.
-* `Shift+I`: Item de lista anterior.
 * `I`: Próximo item de lista.
-* `Shift+,`: Ir para o início do contêiner atual (lista ou tabela).
-* `,`: Ir além do fim do contêiner atual (lista ou tabela).
+* `T`: Próxima tabela.
+* `G`: Próxima imagem.
+* `F`: Próxima figura.
+* `M`: Próxima fórmula.
+* `S`: Próximo separador.
+* `,`: Ir para depois do fim de uma lista ou tabela. `Shift+,` vai para o início dela.
 
 ### Marcadores
 
-* `Ctrl+Shift+B`: Alternar marcador na seleção/cursor atual.
-* `Ctrl+Shift+N`: Adicionar ou editar nota de marcador na seleção/cursor atual.
-* `Shift+B`: Marcador anterior.
-* `B`: Próximo marcador.
-* `Shift+N`: Nota anterior.
-* `N`: Próxima nota.
-* `Ctrl+Shift+W` (macOS: `Control+Shift+W`, ou seja, a tecla Control física em vez de Cmd): Visualizar texto da nota na posição atual.
-* `Ctrl+B`: Ir para todos os marcadores e notas.
-* `Ctrl+Alt+B`: Ir para marcadores apenas.
-* `Ctrl+Alt+M`: Ir para notas apenas.
-* `/`: Definir seu marcador temporário.
-* `\`: Ir para seu marcador temporário.
+* `Ctrl+Shift+B`: Adicionar ou remover um marcador.
+* `Ctrl+Shift+N`: Adicionar ou editar uma nota.
+* `Ctrl+Shift+W` (`Control+Shift+W` no macOS): Ler a nota em sua própria janela.
+* `B` e `Shift+B`: Próximo marcador e marcador anterior.
+* `N` e `Shift+N`: Próxima nota e nota anterior.
+* `Ctrl+B`: Listar marcadores e notas.
+* `Ctrl+Alt+B`: Listar apenas marcadores.
+* `Ctrl+Alt+M`: Listar apenas notas.
+* `/`: Definir o marcador temporário.
+* `\`: Ir para o marcador temporário.
 
-### Menu Áudio
+### Áudio
 
-* `Ctrl+Space` (macOS: `Control+Space`, ou seja, a tecla Control física, já que Cmd+Space abre o Spotlight): Reproduzir/pausar narração de áudio.
-* `Ctrl+J`: Ir para um tempo na gravação. Digite-o como `1:23:45`, `23:45` ou `45` segundos, ou coloque `+` ou `-` na frente para se mover a partir de onde você está, por exemplo `+5:00`. O diálogo mostra o quanto você já ouviu e quanto tempo o livro tem.
-* `Shift+=`: Diga o quanto você já ouviu deste capítulo e quanto falta, por exemplo "Capítulo 3, 4:10 de 12:00, 7:50 restantes". Em um livro sem áudio gravado, a porcentagem do capítulo e as palavras restantes nele, por exemplo "Capítulo 3, 42%, 1850 palavras restantes".
-* `'`: Avançar a narração de áudio.
-* `;`: Retroceder a narração de áudio.
-* `Shift+'`: Aumentar a quantidade de busca de áudio.
-* `Shift+;`: Diminuir a quantidade de busca de áudio.
-* `Ctrl+Shift+.`: Acelerar a narração de áudio.
-* `Ctrl+Shift+,`: Desacelerar a narração de áudio.
-* `Ctrl+'`: Aumentar o volume da narração de áudio.
-* `Ctrl+;`: Diminuir o volume da narração de áudio.
+* `Ctrl+Space` (`Control+Space` no macOS): reproduzir ou pausar.
+* `'` e `;`: avançar e retroceder.
+* `Shift+'` e `Shift+;`: avançar ou retroceder em intervalos maiores ou menores.
+* `Ctrl+Shift+.` e `Ctrl+Shift+,`: mais rápido e mais lento.
+* `Ctrl+'` e `Ctrl+;`: aumentar e diminuir o volume.
+* `Ctrl+J`: ir para um momento específico em um audiolivro.
+* `Shift+=`: anunciar em que ponto do capítulo você está e quanto falta.
 
-### Menu Ferramentas
+### Ferramentas e Ajuda
 
-* `Ctrl+W` (macOS: `Control+W`, ou seja, a tecla Control física em vez de Cmd): Mostrar contagem de palavras do documento atual.
-* `Ctrl+I`: Mostrar informações do documento.
-* `Ctrl+Shift+O`: Reconhecer um intervalo de páginas de PDF digitalizadas com OCR.
-* `Ctrl+Shift+R`: Reconhecer a página PDF ou do livro em quadrinhos em que o cursor está com OCR, substituindo qualquer texto que já possua.
-* `Ctrl+Shift+S`: Alternar temporizador de descanso.
-* `Ctrl+,`: Abrir Configurações (macOS: no menu do app).
+* `Ctrl+W` (`Control+W` no macOS): Contagem de palavras e tempo de leitura, para a seleção, se houver uma.
+* `Ctrl+I`: Informação do documento.
+* `Ctrl+Shift+O`: OCR em lote.
+* `Ctrl+Shift+R`: Reconhecer a página atual com OCR.
+* `Ctrl+Shift+S`: Definir ou cancelar o temporizador de desligamento.
+* `Ctrl+,`: Configurações.
+* `F1`: Abrir este manual no navegador.
+* `Shift+F1`: Abrir este manual no Paperback.
+* `Ctrl+Shift+U`: Verificar atualizações.
+* `Ctrl+D`: Doar.
+* `Ctrl+F1`: Sobre o Paperback.
 
-### Menu Ajuda
+### Abas e o documento
 
-* `Ctrl+F1`: Mostrar diálogo Sobre.
-* `F1`: Visualizar ajuda no seu navegador padrão.
-* `Shift+F1`: Visualizar ajuda no Paperback.
-* `Ctrl+Shift+U`: Verificar Atualizações.
-* `Ctrl+D`: Abrir a página de doação no seu navegador padrão.
+* `Ctrl+Tab` e `Ctrl+Shift+Tab`: documento seguinte e anterior.
+* `Ctrl+1` a `Ctrl+9`: ir para um dos nove primeiros documentos.
+* `Delete`, na linha de abas: fechar esse documento.
+* `Enter` ou `Space`: seguir um link, ou abrir uma tabela ou fórmula.
+* `Enter` em uma página digitalizada ou em uma imagem: ler o texto dela com OCR.
+* `Shift+F10`: abrir o menu de contexto.
 
-### Atalhos adicionais de exibição de documento
+## Configurações
 
-* `Delete` / `Numpad Delete` no controle de abas: Fechar a aba do documento selecionado.
-* `Ctrl+1` até `Ctrl+9` (macOS: `Cmd+1` até `Cmd+9`) no texto do documento ou no controle de abas: Ir para os nove primeiros documentos abertos, na ordem em que foram abertos.
-* `Ctrl+Tab` e `Ctrl+Shift+Tab`: Ir para o próximo ou documento aberto anterior, envolvendo em qualquer extremidade.
-* `Enter` ou `Space` no texto do documento: Seguir um link ou abrir uma exibição de tabela ou fórmula no cursor.
-* `Enter` em uma página PDF digitalizada: Reconhecer a página com OCR.
-* `Enter` em uma imagem que não é um link: Mostrar o texto reconhecido na imagem, em uma exibição que `Escape` fecha. A imagem em si é deixada intacta, e o texto do documento não é alterado.
-* `Shift+F10` ou a tecla Menu/Aplicativo no texto do documento: Abrir o menu de contexto. Em uma imagem em um PDF, EPUB, HTML, Markdown, CHM, FB2 ou livro de quadrinhos, também oferece salvar a imagem em um arquivo e, no Windows e no macOS, ler o texto nela, que é como ler uma imagem que também é um link.
+Pressione `Ctrl+,` para abrir as Configurações. No macOS, as alterações são aplicadas conforme você as faz. Nos demais sistemas, elas são aplicadas quando você pressiona OK.
 
-## Atualizações
+### Geral
 
-O Paperback verifica atualizações ao iniciar, a menos que você desative essa opção na aba Geral das Configurações. Se você recusar uma atualização, ele espera 12 horas antes de perguntar novamente ao iniciar. Na mesma aba, você pode alterar esse intervalo para 1 hora ou 1 dia, ou fazer com que ele pergunte na próxima vez que for iniciado. Verificar atualizações, no menu Ajuda, sempre verifica imediatamente.
+* "Restaurar documentos abertos anteriormente ao iniciar" vem ativada por padrão.
+* "Recarregar automaticamente documentos alterados" vem ativada por padrão.
+* "Número de documentos recentes a mostrar" define quantos aparecem no menu Documentos recentes. A opção Mostrar todos, nesse menu, sempre exibe todos eles.
+* "Iniciar maximizado" abre a janela do Paperback em tamanho máximo.
+* "Minimizar para a bandeja do sistema" é para o Windows.
+* "Verificar atualizações ao iniciar", e quanto tempo esperar antes de perguntar de novo, caso você diga não.
+* "Idioma" é o idioma do próprio Paperback.
+* Personalizar atalhos de teclado.
 
-## Scribe para Documentos
+### Leitura
 
-Scribe para Documentos é o serviço online da Pneuma Solutions para tornar documentos acessíveis: ele lê páginas digitalizadas e descreve imagens. No Windows e macOS, o Paperback pode enviar um documento a ele e ler o que volta. Você precisa de uma conta Scribe, e cada conversão usa uma de suas páginas Scribe para cada página do documento.
+* "Mostrar menu Ir compacto" coloca os comandos de títulos, links e assim por diante em submenus. Desative essa opção para ter todos em um único menu longo.
+* "Navegação circular" recomeça da outra extremidade quando não há mais títulos, links e assim por diante.
+* "Mover para o início da linha" coloca o cursor no início de cada linha para a qual você navega com as setas. É para o Windows.
+* "Realçar texto localizado" seleciona o que o Localizar encontra.
+* "Expandir seleção a partir da posição original do cursor" faz cada pressionamento de `F6` começar de onde o cursor estava, e não do que já está selecionado.
+* "Velocidade de leitura (palavras por minuto)" serve para o tempo de leitura em Contagem de palavras.
 
-* **Conectando:** na aba Scribe de Configurações, Conectar abre seu navegador. Conecte-se lá e depois volte ao Paperback. A aba então mostra sua conta e quantas páginas você tem restantes, e Gerenciar Conta abre sua conta no site da Scribe. O Paperback mantém a conexão no Credential Manager no Windows e no Keychain no macOS, e Sair a esquece.
-* **Padrões de conversão:** a aba Scribe também define os padrões de sua conta para novas conversões: o idioma e dialeto, a voz, seu gênero e velocidade de fala, e a tabela braille e células por linha. O site e os aplicativos da Scribe compartilham esses padrões. Eles são salvos quando você escolhe OK.
-* **Serviços > Scribe > Converter documento** converte o documento aberto ou outro que você escolha. Antes de começar, o Paperback informa quantas páginas usará e quantas você tem restantes. Se você não tiver o suficiente, o Scribe converte uma prévia gratuita das primeiras páginas. A conversão é preenchida conforme o Scribe envia as páginas, para que você possa começar a ler antes de terminar. Para um PDF, a barra de status mostra quanto já foi convertido. Uma conversão do documento aberto aparece na aba daquele documento.
-* **Serviços > Scribe > Meus documentos** lista os documentos em sua conta Scribe, para abrir um novamente, salvá-lo em um arquivo ou movê-lo para a lixeira. "Salvar como" salva um livro EPUB, um documento Word, um PDF, uma página web, um arquivo braille, um audiolivro DAISY, um áudio MP3 ou um livro MOBI, e depois oferece para abri-lo. Criar o arquivo pode levar um tempo. Se você cancelar, o Scribe continua, e escolher "Salvar como" novamente retoma de onde parou. O Scribe exclui um documento na lixeira permanentemente após 7 dias.
+### Áudio
 
-O Paperback não mantém cópia de uma conversão: ela permanece em sua conta Scribe. Para manter sua posição e seus marcadores em uma conversão, salve-a como arquivo e leia esse arquivo.
+O capítulo [Audição](#listening) aborda as vozes e o dicionário de fala.
 
-## iOS e Android
+* "Sons de marcadores e notas" escolhe quando eles são reproduzidos.
+* "Sincronizar cursor com a reprodução de áudio" move o cursor junto com a narração.
+* "Valor da busca de áudio" é a distância que `'` e `;` avançam em audiolivros.
+* "Avançar além do fim de um capítulo continua no próximo".
 
-Os aplicativos iOS e Android usam o mesmo mecanismo de leitura do desktop, então abrem os mesmos formatos e memorizam seu lugar da mesma forma. Foram desenvolvidos para serem usados com VoiceOver no iOS e TalkBack no Android.
+### Aparência e documentos
 
-### Abrindo documentos
+Consulte [Alterando a aparência dos livros](#changing-how-books-look), [Alterando como os documentos são lidos](#changing-how-documents-are-read) e [Livros em braille](#braille-books).
 
-* Use o botão Livro Aberto, ou abra um documento do aplicativo Arquivos ou de outro aplicativo e escolha Paperback.
-* Sem nenhum documento aberto, Try a Sample Book abre o livro ilustrado *Alice's Adventures in Wonderland* que acompanha o aplicativo. No iOS, ele é salvo na pasta do Paperback no aplicativo Arquivos, então você pode excluí-lo de lá.
-* No Android, você pode ativar o navegador de arquivos do aplicativo em Configurações. É necessária a permissão de Acesso a Todos os Arquivos e abre arquivos grandes diretamente em vez de copiá-los primeiro.
-* Toque e mantenha pressionado o botão Abrir livro, ou use suas ações de leitor de tela, para importar ou exportar dados de um documento (`.paperback`), os mesmos arquivos que o aplicativo para desktop usa. No iOS, elas também abrem Documentos recentes, e no Android também abrem um documento a partir de um link da web.
+### Scribe
 
-### Leitura e audição
+Consulte [Scribe for Documents](#scribe-for-documents). Esta aba está disponível no Windows e no macOS.
 
-Cada aplicativo tem duas formas de ler um documento. No modo de texto, você lê o texto com seu leitor de tela. No modo de leitura em voz alta, o Paperback lê o texto para você com a voz que você escolhe em Configurações, e continua funcionando em segundo plano e na tela de bloqueio. A chave Ouvir e Ler abaixo das abas alterna entre eles.
+### Avançado
 
-Audiolivros, como DAISY, M4B e livros MP3, reproduzem sua própria gravação.
+* "Canal de Atualizações" pode ser Estável ou Em desenvolvimento. A opção Em desenvolvimento entrega cada alteração assim que eu a faço, incluindo os bugs.
+* "Nível de log" é a quantidade de informações que o Paperback grava no log. Deixe em Depuração, porque é isso que me ajuda a corrigir um problema que você relatar.
 
-No modo de leitura em voz alta, o capítulo em que você está é nomeado no topo da tela, e um controle deslizante Progresso do livro mostra o quanto você avançou no livro. Deslize para cima ou para baixo nele, ou arraste-o, para se mover pelo livro de porcentagem em porcentagem, ou pela gravação em um audiolivro. No Android, Mostrar progresso do capítulo abaixo do controle deslizante mostra o quanto você avançou no capítulo e quantas palavras dele ainda faltam, por exemplo, "Chapter 3, 42%, 1,850 words left" (Capítulo 3, 42%, 1.850 palavras restantes). Em um audiolivro, mostra o tempo, por exemplo, "Chapter 3, 4:10 of 12:00, 7:50 left" (Capítulo 3, 4:10 de 12:00, 7:50 restante). Toque novamente para ocultá-lo.
+## pb, a ferramenta de linha de comando
 
-### A barra de leitura
+O `pb` converte qualquer documento que o Paperback consegue abrir para texto simples, HTML ou Markdown. Ele acompanha o Paperback. No Windows, o instalador pode adicioná-lo ao seu `PATH`. No Linux, o diálogo de configuração faz isso.
 
-A barra na parte inferior da tela tem, da esquerda para a direita:
+Este comando mostra um livro como texto:
 
-* A unidade de navegação, como parágrafo, título, página ou link. Deslize para cima ou para baixo nela para alterá-la.
-* Botões Anterior, Jogar e Próximo. Anterior e Próximo se movem pela unidade de navegação.
-* A velocidade da fala. Deslize para cima ou para baixo nela para alterar a velocidade com que o Paperback lê.
+```
+pb book.epub
+```
 
-Você também pode deslizar para cima ou para baixo no botão Jogar para se mover pela unidade de navegação, sem precisar alcançar os botões Anterior e Próximo. Se isso é tudo que você usa, a configuração Ocultar botões Anterior e Próximo os remove do caminho do seu leitor de tela. A configuração Deslizar para cima avança escolhe em qual direção um deslizamento vai.
+Este comando converte todos os PDFs de uma pasta para Markdown e coloca os resultados em uma pasta chamada `out`:
 
-### Marcadores e anotações
+```
+pb *.pdf --format markdown --output-dir out
+```
 
-O botão de marcador no topo da tela marca seu lugar. Toque nele para marcar o parágrafo em que você está e toque novamente para remover o marcador. Seu leitor de tela diz Selected quando o parágrafo já tem um. Remover um marcador que tem uma nota pede confirmação primeiro.
+Estas são as opções que você provavelmente mais vai querer, e `pb --help` mostra o restante:
 
-* No modo de leitura em voz alta, o marcador vai no início do parágrafo sendo lido, então voltar a ele lê esse parágrafo novamente do começo. No modo de texto, vai no parágrafo em que você está.
-* Em um audiolivro sem texto, como um livro MP3, o marcador mantém o tempo exato, assim como faz no desktop.
-* Pressione longamente o botão de marcador ou use suas ações de leitor de tela para adicionar ou editar uma nota, ou para abrir a lista de Marcadores. Enquanto você escreve uma nota, a leitura pausa e recomeça quando você fecha a nota.
-* No modo de leitura em voz alta, a nota de um parágrafo aparece abaixo dele. Toque na nota para editá-la.
-* No modo de texto, cada parágrafo tem ações de leitor de tela para adicionar ou remover um marcador e para adicionar ou editar uma nota. No iOS, um parágrafo marcado diz Bookmark, ou sua nota, após seu texto, e o rotor de Marcadores se move entre eles.
-* **Marcadores** no menu Mais opções lista cada marcador e nota, com Tudo, Marcadores e Notas para filtrá-los. Abre no que está mais próximo de onde você está. Escolha um para ir até ele. Deslize em um marcador no iOS ou pressione longamente no Android, ou use as ações de leitor de tela, para editar sua nota ou deletá-la.
-* Depois que um documento tem marcadores, Marcador se junta às unidades de navegação na barra de leitura, então anterior e próximo se movem entre eles.
+* `-f` ou `--format`: `text`, `html` ou `markdown`.
+* `-o` ou `--output`: O arquivo a gravar, para um único documento.
+* `--output-dir`: A pasta em que gravar, para vários documentos.
+* `--force`: Substitui os arquivos que já existem.
+* `--files-from`: Converte os documentos listados em um arquivo.
+* `--pages`, `--lines` ou `--percent`: Converte apenas uma parte, como `--pages 5-10,55`.
+* `--ocr-image-pages`: Lê páginas digitalizadas com OCR.
+* `--layout`: Como ler as páginas de PDF: `automatic`, `columns`, `lines` ou `drawn-lines`.
+* `--metadata`: Mostra o título, o autor e assim por diante.
+* `--password`: A senha do documento.
+* `--no-prompt`: Nunca para para pedir uma senha. É para uso em scripts.
+* `--list-formats`: Lista todos os formatos que o `pb` consegue ler.
 
-Marcadores e anotações são os mesmos que o desktop usa, então eles viajam entre eles no arquivo `.paperback` de um documento.
+Você também pode informar links da web. Coloque aspas em um link que tenha `?` ou `&`.
 
-### Mais opções
+## Se algo der errado
 
-O menu Mais opções é onde tudo mais fica, agrupado em Navegar e Este livro. Alguns itens funcionam um pouco diferente em cada aplicativo.
+### Relatando um problema
 
-* **Leitura em voz alta (Android, em Ler):** inicia e pausa a leitura em voz alta sem sair de Ler.
-* **Índice:** os capítulos do livro, aberto no que você está lendo. Escolha um para ir direto a ele. Entradas com capítulos sob elas podem ser expandidas e recolhidas com as ações do leitor de tela.
-* **Marcadores:** seus marcadores e anotações neste documento, descritos acima.
-* **Elements:** uma lista de títulos ou links do documento. Alterne entre os dois com o seletor Type no iOS, ou as abas no Android, e escolha um para ir a ele.
-* **Localizar:** digite o que procurar, ou escolha uma pesquisa anterior do Histórico de pesquisas, e escolha se quer corresponder maiúsculas e minúsculas, corresponder apenas palavras inteiras ou usar uma expressão regular. Localizar Anterior e Localizar Próxima pulam para uma correspondência e dizem onde ela chegou, e Localizar fica aberto para você continuar. No modo de leitura em voz alta, Localizar também aparece como uma unidade de navegação na barra de leitura, para que você possa avançar pelas correspondências de lá também. **Stop reading after search matches** em Configurações em Síntese de Fala está ativada por padrão e para após ler o parágrafo contendo uma correspondência. Desative para continuar lendo a partir da correspondência enquanto os controles anterior e próximo da barra de leitura ainda navegam por Localizar.
-* **Ir para:** pule para uma linha, uma página ou uma porcentagem através do documento. Escolha qual com o seletor Mode.
-* **Documentos recentes** (no iOS, no toque longo do botão Abrir livro; sem nenhum documento aberto, os últimos também ficam na tela principal)**:** todos os documentos que você abriu, cada um marcado como aberto no momento, fechado ou arquivo ausente. Cada um tem duas ações de leitor de tela: Remover o tira da lista, e Localizar permite encontrar um documento cujo arquivo foi movido. Limpar documentos recentes esvazia a lista sem excluir nenhum documento.
-* **Fechar todos** (no iOS, um toque longo ou ação de leitor de tela em qualquer aba, com mais de um documento aberto)**:** fecha todos os documentos abertos.
-* **Reabrir com codificação** (Android, em documentos de texto simples, HTML, Markdown e reStructuredText)**:** lê o documento novamente na codificação de caracteres que você escolher, para um documento cujas letras aparecem erradas, e a memoriza para esse documento.
-* **Informações do Documento:** o título, o autor, o nome do arquivo, quanto você avançou no documento e as contagens de palavras, linhas e caracteres. Para um audiolivro, também mostra quantos arquivos ele tem e, quando o Paperback consegue saber, quanto tempo eles executam no total e em média.
-* **Exportar:** salva o documento como texto simples, HTML ou Markdown.
-* **Temporizador de Dormir:** para a leitura após 5, 10, 15, 30, 45 ou 60 minutos, ou um tempo seu. Abra-o novamente enquanto está em execução para ver quanto tempo falta, ou para cancelá-lo.
-* **Ajuda:** abre este readme.
-* **Configurações:**
-    * **Síntese de Fala:** a voz, a velocidade da fala e o tom, um botão Reproduzir Amostra para ouvi-los, e a pausa entre parágrafos. Android também deixa você escolher o mecanismo de fala. No iOS, é também onde está o dicionário de fala: regras que mudam como as palavras são faladas, para todas as vozes ou apenas algumas.
-* **Legibilidade:** tamanho do texto, espaçamento entre linhas, espaçamento entre parágrafos, alinhamento, texto de alto contraste, uma fonte com serifa e uma Página de papel quente, ativada por padrão. O iOS também tem aparência clara e escura. Os dois aplicativos desenham as imagens de um livro em Ler, onde seu leitor de tela ainda lê suas descrições.
-    * **Comportamento:** se reabre seus documentos quando o app inicia, de qual forma um deslizar no botão de reprodução se move, e se oculta os botões anterior e próximo. Android também tem o navegador de arquivos no app aqui.
+Escolha Relatar um problema no menu Ajuda e conte o que você estava fazendo quando ele aconteceu. O Paperback envia o log, a menos que você desmarque "Incluir o log", e Visualizar mostra tudo o que será enviado. Adicione seu endereço de e-mail se quiser receber uma resposta. Se o Paperback travar, ele oferece a opção de fazer isso na próxima vez que você o iniciar.
 
-### Teclados e headsets
+Você também pode escrever para mim pela [página de suporte](https://paperback.dev/support). Se o problema estiver em um livro específico, envie-o junto, se possível.
 
-Com um teclado, os atalhos do desktop para abrir livros, documentos recentes, Localizar, Ir para, índice, contagem de palavras (no Android), informação do documento, exportar e o temporizador de desligamento funcionam, usando `Cmd` em lugar de `Ctrl` no iOS. O mesmo vale para as teclas de letra única para mover por título, página, link e o resto, e `Space` reproduz e pausa. As teclas de marcador também correspondem às do desktop: `B` e `Shift+B` movem para o próximo marcador e o anterior, `N` e `Shift+N` para a próxima nota e a anterior, `Ctrl+Shift+B` adiciona ou remove um marcador, `Ctrl+Shift+N` adiciona ou edita uma nota, e `Ctrl+B` abre a lista de Marcadores. No iOS, as teclas de letra única só chegam ao Paperback enquanto a Navegação Rápida de letra única do VoiceOver está desativada.
+### JAWS e displays braille
 
-No Android, um botão do headset reproduz e pausa com um pressionamento, avança com dois e volta com três.
+Se você usa o JAWS com um display braille, pode notar que parágrafos longos são cortados quando você avança o painel. O comando que lê o parágrafo atual também é afetado. Este é um bug no tratamento que o JAWS dá ao controle de texto RICHEDIT50W, não algo no próprio Paperback, e que demorou bastante para ter uma correção, dado o entusiasmo da Vispero em responder a problemas com software de código aberto.
+
+A solução alternativa veio do grupo de discussão do JAWS, depois de meses de espera. Edite `paperback.jcf` e defina "Braille Presentation and Panning" como "Always use DOM if available". Ative também "Pan Text by Paragraph", ou seu display permanecerá no mesmo parágrafo.
+
+### O JAWS não fala as mensagens do Paperback
+
+Se o JAWS não disser nada ao pressionar `H` em um documento sem títulos, pressione `Insert+6` com o Paperback aberto para acessar a Central de Configurações. Pesquise por "notification" e marque "Enable accessible notification events". Isso altera a configuração apenas para o Paperback.
+
+### Um arquivo não abre
+
+* Se o Paperback não reconhece o tipo do arquivo, ele pergunta como você deseja abri-lo.
+* Se um documento tem senha, o Paperback pede a senha.
+* O Paperback não consegue abrir livros com DRM, o que inclui a maioria dos livros da Kindle.
+
+### Atualizações
+
+O Paperback verifica atualizações ao iniciar. Se você recusar uma, ele espera 12 horas antes de perguntar novamente. Você pode alterar isso, ou desativar a verificação, na aba Geral das Configurações. Ajuda > Verificar atualizações sempre faz a verificação.
 
 ## Idiomas compatíveis
 
-Paperback é traduzido para muitos idiomas diferentes, com mais sendo adicionados o tempo todo. Uma lista completa segue abaixo.
-
-Para saber como contribuir, leia nosso [Guia de Tradução](translating.md).
+O Paperback está disponível em inglês e nos idiomas abaixo. Se quiser adicionar o seu ou melhorar um deles, leia o [guia de tradução](https://paperback.dev/translations).
 
 * Bósnio
-* Checo
+* Tcheco
 * Holandês
 * Finlandês
 * Francês
@@ -390,7 +695,7 @@ Para saber como contribuir, leia nosso [Guia de Tradução](translating.md).
 * Polonês
 * Português (Brasil)
 * Russo
-* Chinês Simplificado
+* Chinês simplificado
 * Sérvio
 * Espanhol
 * Ucraniano

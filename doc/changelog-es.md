@@ -1,50 +1,138 @@
-<!-- machine-translated from doc/changelog.md (source-hash: dd265af7a6f688a7; sections: c43d03e2,5dfe7042,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
+<!-- machine-translated from doc/changelog.md (source-hash: 1484ef05ce777b06; sections: c43d03e2,e4f1f136,8a420561,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
 
 # Registro de cambios
+
+## Versión 1.4
+
+### Añadido
+
+#### Libros en varias versiones
+* Un EPUB que contiene más de una versión de su texto, como una novela y su traducción, o una Biblia en varias versiones, se abre en la versión de tu idioma. `F8` y `Shift+F8` van a la versión siguiente y a la anterior y te mantienen en el mismo pasaje, y `Ctrl+F8` (`Cmd+F8` en macOS) las muestra todas en una lista. Paperback recuerda la versión que elijas, y tus marcadores y notas pasan a cada una de ellas.
+* En iOS y Android, estos libros se abren en el idioma del teléfono.
+
+#### Android
+* Una nueva apariencia, con los colores propios de Paperback, una cálida Página de papel y la opción de una fuente con serifa para el texto de los libros.
+* Un interruptor Escuchar y Leer bajo las pestañas sustituye los elementos de modo del menú. Escuchar muestra el capítulo y un pasaje más grande, con un control deslizante a lo largo del libro.
+* Leer muestra las imágenes de un libro, con sus descripciones como pies de imagen.
+* Sin ningún libro abierto, Paperback explica qué hace y ofrece Abrir un libro y Probar un libro de muestra.
+
+#### Matemáticas
+* Mostrar matemáticas como, en la pestaña Documentos de Configuración, y en Configuración en iOS y Android, escribe las fórmulas como AsciiMath, palabras sencillas, Braille Nemeth o Braille inglés unificado. La lectura en voz alta siempre las dice con palabras.
+* En iOS y Android, al tocar una fórmula, o la acción mostrar fórmula, se abre por separado.
+
+#### Lectura y selección
+* `F6` selecciona más cada vez que lo presionas: la palabra, la oración, la línea, el párrafo, la página y, por último, todo el documento. `Shift+F6` retrocede un paso y `Ctrl+F6` lee la selección. En macOS y Linux no existe el paso de línea.
+* Herramientas > Exportar selección guarda solo el texto seleccionado, como texto plano, HTML o Markdown.
+* Limitar longitud de línea, en la pestaña Apariencia de Configuración, mantiene las líneas en torno al número de caracteres que elijas. Los lectores de pantalla también leen las líneas más cortas.
+* Usar color de papel, en el ajuste de color de fondo, ofrece una página cálida que combina con el color del texto.
+* Ocultar imágenes y figuras, en la pestaña Documentos de Configuración y en Configuración en iOS y Android, quita del texto las imágenes y sus descripciones.
+* Eliminar líneas vacías de los documentos TXT y RTF, en los mismos lugares, quita todas las líneas vacías. Déjalo desactivado en libros que marcan los párrafos solo con una línea vacía, como los de Project Gutenberg.
+* En Windows y macOS, desactivar "Marcar enlaces en el texto", en la pestaña Documentos de Configuración, evita que los lectores de pantalla digan "enlace" mientras lees. Aun así, puedes ir a los enlaces y seguirlos.
+
+#### Lectura en voz alta
+* En Windows, los sintetizadores SAPI 4, como Microsoft Sam, Mary y Mike, TruVoice e IBM ViaVoice, leen en voz alta. Una vez instalado uno, SAPI 4 es un motor independiente en la pestaña Audio de Configuración. Si un sintetizador antiguo falla, el libro sigue abierto y la lectura continúa.
+* En Windows, las voces SAPI 5 de 32 bits aparecen junto con las demás en SAPI 5. El nombre de cada voz indica si es de 32 bits o de 64 bits, y una casilla de verificación oculta las voces de 32 bits que también tienen una versión de 64 bits.
+
+#### Braille
+* Los libros en braille inglés se abren en el código en que están escritos, EBAE o UEB. Si Paperback se equivoca con alguno, elige su código en Ver > Código braille.
+* La negrita, la cursiva y el subrayado de los libros en braille se muestran y se conservan en las exportaciones a HTML y Markdown.
+
+#### Scribe for Documents
+* La barra de estado muestra qué parte de un PDF se ha convertido.
+* Guardar como, en Mis documentos, guarda un documento convertido como un libro EPUB, un documento de Word, un PDF, una página web, un archivo braille, un libro hablado DAISY, audio MP3 o un libro MOBI.
+
+#### Nuevos formatos
+* Libros de Kurzweil 1000 (`.kes`), con sus marcadores, enlaces y notas. La primera vez, el libro se abre en el punto donde Kurzweil 1000 lo dejó.
+* Archivos de audio individuales FLAC, Ogg, Opus, WAV, AIFF y M4A, con los capítulos en los archivos Opus, Ogg y FLAC.
+* Archivos braille de Duxbury y MicroBraille (`.brl`).
+* Plantillas de Word y OpenDocument, libros `.prc` y `.htmlz` de Calibre.
+
+#### iOS
+* La tabla de contenidos indica a qué altura del libro empieza cada capítulo.
+* Escuchar muestra cuánto has avanzado en el capítulo, debajo del control deslizante.
+
+#### General
+* Una disposición de página que mantiene cada línea separada en el orden propio del PDF, sin buscar columnas, de modo que una tabla cuyas celdas se ajustan en varias líneas conserva cada celda unida. Está en la pestaña Documentos de Configuración y en Ver > Disposición de página, y el antiguo ajuste que mantenía las líneas separadas ahora se traslada a ella. `pb --layout drawn-lines` hace lo mismo.
+* Reabrir con codificación, en el menú Ver y en Más opciones en iOS y Android, establece la codificación de caracteres de un documento de texto, HTML, Markdown o reStructuredText cuyas letras se muestran mal. `pb --encoding` hace lo mismo, y `pb --list-encodings` muestra la lista de codificaciones.
+
+#### pb
+* `--lines` y `--percent` convierten solo una parte de un documento, igual que `--pages`.
+* `--language` elige qué versión de un libro convertir, cuando contiene versiones en varios idiomas.
+
+### Cambios
+* Los documentos se abren en segundo plano, por lo que Paperback ya no se congela con uno grande. Si uno tarda, muestra una ventana con un botón Cancelar. Al iniciar, primero se abre el último documento que leíste.
+* Cambiar una configuración, o que un archivo cambie en el disco, ya no congela Paperback mientras vuelve a leer tus documentos.
+* En macOS, Configuración es una ventana de preferencias nativa. Cada cambio se aplica al hacerlo, y puedes dejar la ventana abierta mientras lees.
+* Los botones de los diálogos indican lo que hacen, como Ir, Abrir, Guardar o Iniciar, en lugar de Aceptar. En macOS, la Tabla de contenidos no tiene botones, y los diálogos que solo tenían un botón Cerrar ya no lo tienen: `Return` lleva a una entrada, y `Escape` cierra.
+* En Windows, los menús muestran cada atajo tal como lo tiene tu distribución de teclado.
+* Un atajo que necesita un documento abierto lo indica cuando no hay ninguno, en lugar de no hacer nada.
+* Los encabezados tienen más espacio por encima, y la vista de lectura tiene márgenes más anchos.
+* Los dibujos de líneas sin fondo se dibujan claros sobre una página oscura, en Windows, macOS e iOS.
+* Varias líneas vacías seguidas en un archivo TXT o RTF se muestran como una sola.
+* Las fórmulas se leen más rápido, y se reconocen más símbolos.
+* Los archivos de texto en una codificación antigua, como Windows-1250 o Windows-1251, se reconocen con más frecuencia cuando están en el idioma en que están configurados Paperback o tu sistema.
+
+### Corregido
+
+#### General
+* Los marcadores, las notas y la posición de lectura se mantienen sobre sus palabras cuando cambia el texto de un documento, por ejemplo al editar el archivo o cuando una opción de configuración modifica cómo se lee.
+* Un documento dañado que antes cerraba Paperback ahora solo falla al abrirse.
+* Paperback ya no sigue en ejecución después de que su ventana se cierre para una actualización mientras hay un diálogo abierto.
+* Los PDF largos con muchas imágenes se abren mucho más rápido.
+
+#### Documentos
+* Los libros de Audible en xHE-AAC, y algunos otros archivos M4B de Audible, se reproducen en lugar de quedarse en silencio.
+* Las listas de tareas de Markdown indican si cada elemento está marcado.
+* La exportación a Markdown escribe listas reales, con su anidación y su numeración.
+* Las palabras cortas de algunos PDF, como los creados con `ps2pdf` de Ghostscript, ya no se pegan entre sí.
+* Funcionan los enlaces de la ayuda de Windows que llevan a un punto intermedio de un tema.
+* Páginas PDF leídas por columnas: un superíndice, como el 2 de O(n²), permanece en su línea en lugar de leerse en una línea aparte, y el número de página situado junto a la última línea de texto se elimina en lugar de leerse en mitad de una frase.
+
+#### macOS
+* VoiceOver ya no hace que Paperback deje de responder en libros con muchos enlaces.
+* Los títulos de la Tabla de contenidos y de Elementos ya no se pueden editar por accidente.
+
+#### iOS y Android
+* La tabla de contenidos muestra los capítulos de un libro de inmediato cuando todos están bajo una sola entrada.
+* iOS: los audiolibros suenan mejor, tanto a velocidad normal como acelerados.
+* iOS: las voces cuyos nombres parecían iguales, como las Classic Voices, muestran sus nombres completos.
 
 ## Versión 1.3
 
 ### Añadido
 
 #### iOS
-* Un interruptor Escuchar y Leer bajo las pestañas sustituye los elementos de modo del menú. Escuchar muestra el capítulo y un pasaje más largo, con un control deslizante a lo largo del libro, y los controles de la barra de lectura parecen botones.
+* Un interruptor Escuchar/Leer bajo las pestañas sustituye a los elementos de modo del menú. Escuchar muestra el capítulo y un pasaje más largo, con un control deslizante a lo largo del libro, y los controles de la barra de lectura parecen botones.
 * Leer dibuja las imágenes de un libro, con sus descripciones como pies de imagen.
-* Los colores propios de Paperback, una cálida Página de papel y una fuente con serifa a elegir para el texto de los libros. En un iPad, las líneas mantienen un ancho cómodo.
+* Los colores propios de Paperback, una Página de papel cálida y una fuente con serifa para el texto del libro. En un iPad, las líneas mantienen un ancho cómodo.
 * Sin ningún libro abierto, Paperback explica qué hace, ofrece Abrir un libro y ofrece Probar un libro de muestra, que abre una edición ilustrada de Alicia en el país de las maravillas.
 
-#### Escaneando
-* Guardar escaneo como también guarda un escaneo como imágenes JPEG o como PDF. Estos conservan solo las imágenes, no el texto reconocido.
-* En Windows, Escanear documento funciona con cámaras de documentos, como PEARL de Freedom Scientific. Cada pulsación de Escanear siguiente página toma una foto, y la imagen se aclara para el OCR.
+#### Escaneo
+* Guardar escaneo como también guarda un escaneo como imágenes JPEG o un PDF. Estos conservan solo las imágenes, no el texto reconocido.
+* En Windows, Escanear documento funciona con cámaras de documentos, como PEARL de Freedom Scientific. Cada vez que se presiona Escanear siguiente página se toma una imagen, y la imagen se aclara para el OCR.
 
-#### Leer en voz alta
-* En Windows, las voces de 32 bits también leen en voz alta. Los sintetizadores SAPI 4, como Microsoft Sam, Mary y Mike, TruVoice e IBM ViaVoice, tienen su propio motor en la pestaña Audio de Configuración una vez instalados, y las voces SAPI 5 de 32 bits aparecen junto con las demás en SAPI 5. El nombre de cada voz SAPI 5 indica si es de 32 o de 64 bits, y una casilla de verificación oculta las voces de 32 bits que también tienen una versión de 64 bits. Si un sintetizador antiguo se bloquea, tu libro sigue abierto y la lectura continúa.
-
-#### Nuevos Formatos
-* Archivos braille japoneses de BES y de los editores que lo escriben (`.bes`, `.bet`), retrotraducidos a kana, con los encabezados que marcó el transcriptor.
+#### Nuevos formatos
+* Archivos braille japonés de BES y de los editores que lo escriben (`.bes`, `.bet`), retrotraducidos a kana, con los encabezados marcados por el transcriptor.
 
 #### General
-* En Windows y macOS, las imágenes se dibujan en el texto, bajo el párrafo al que pertenecen.
-* En macOS, VoiceOver dice "link" en los enlaces de un documento y los enumera en su rotor Enlaces, y hacer clic en un enlace lo sigue, como lo hace `Enter`.
+* En Windows y macOS, las imágenes se dibujan en el texto, debajo del párrafo al que pertenecen.
+* En macOS, VoiceOver dice "enlace" en los enlaces de un documento y los muestra en su rotor Enlaces, y al hacer clic en un enlace se sigue, igual que con `Enter`.
 * Los libros de Kindle comprados en Amazon y los libros EPUB bloqueados por Adobe, Apple o Readium LCP indican que están protegidos por DRM, en lugar de fallar como si estuvieran dañados.
-* Una disposición de página que mantiene cada línea separada en el orden propio del PDF, sin buscar columnas, de modo que una tabla cuyas celdas se ajustan en varias líneas mantiene cada celda unida. Está en la pestaña Documentos de Configuración y en Ver > Disposición de página, y el antiguo ajuste que mantenía las líneas separadas ahora se transfiere a ella. `pb --layout drawn-lines` hace lo mismo.
-* Reabrir con codificación, en el menú Ver y en Más opciones en Android, establece la codificación de caracteres de un documento de texto, HTML, Markdown o reStructuredText cuyas letras salen mal. `pb --encoding` hace lo mismo, y `pb --list-encodings` enumera las codificaciones.
 
 ### Cambiado
-* Los archivos de texto en una codificación antigua, como Windows-1250 o Windows-1251, se reconocen con más frecuencia cuando están en el idioma que tienen configurado Paperback o tu sistema.
 * La vista de lectura tiene un nuevo aspecto predeterminado: ajuste de línea, una fuente más grande, encabezados en negrita, márgenes y un espacio entre párrafos.
-* Después de responder No a una actualización, Paperback espera 12 horas antes de volver a preguntar, en lugar de preguntar en cada inicio. Elige 1 hora, 1 día o el siguiente inicio en la pestaña General de Configuración. Buscar actualizaciones sigue comprobando siempre.
+* Después de que elijas No en una actualización, Paperback espera 12 horas antes de volver a preguntar, en lugar de preguntar en cada inicio. Elige 1 hora, 1 día o el siguiente inicio en la pestaña General de Configuración. Buscar actualizaciones sigue buscando siempre.
 * iOS: Más opciones está agrupado, Documentos recientes está en Abrir libro, Cerrar todo está en las pestañas y Recuento de palabras ya no está en el menú. Información del documento sigue mostrando las palabras.
 * iOS: la velocidad y el tono del habla en Configuración, y la velocidad de la barra de lectura, son cada uno un control ajustable para VoiceOver, y el control deslizante de progreso dice solo su porcentaje.
 * Linux: la instalación hace las mismas preguntas que el instalador de Windows, Paperback aparece en Abrir con para todos los formatos que lee, y los gestores de archivos ahora reconocen los archivos braille, Info, OS/2 y Kindle.
 
 ### Corregido
-* Los libros chinos y japoneses cuentan cada carácter y kana como una palabra, por lo que sus recuentos de palabras y tiempos de lectura ya no son mucho más bajos de lo real.
-* Un zip de partes de audiolibro creado en un Mac ya no enumera los archivos ocultos del Mac como pistas, y se abre mucho más rápido.
+* Los libros en chino y japonés cuentan cada carácter y cada kana como una palabra, por lo que el recuento de palabras y el tiempo de lectura ya no son mucho más bajos de lo real.
+* Un zip de partes de audiolibro creado en un Mac ya no muestra como pistas los archivos ocultos del Mac, y se abre mucho más rápido.
 * iOS: los párrafos largos se leen hasta el final en iOS 27.2, en lugar de saltar al siguiente párrafo.
-* iOS: la pantalla de bloqueo muestra cuánto has avanzado en un audiolibro y cuánto dura.
-* iOS: los libros reabiertos al iniciar aparecen como abiertos en Documentos recientes, cada libro aparece una sola vez, y un libro en la carpeta propia de Paperback se vuelve a encontrar tras una reinstalación.
-* Linux: el espaciado de línea y de párrafo funciona.
-* Páginas PDF leídas por columnas: un superíndice, como el 2 en O(n²), permanece en su línea en lugar de leerse en una línea aparte, y un número de página situado junto a la última línea de texto se elimina en lugar de leerse en mitad de una frase.
+* iOS: la pantalla de bloqueo muestra cuánto se ha avanzado en un audiolibro y cuánto dura.
+* iOS: los libros que se reabren al iniciar aparecen como abiertos en Documentos recientes, cada libro figura una sola vez, y un libro que está en la carpeta propia de Paperback se vuelve a encontrar después de reinstalar.
+* Linux: el espaciado entre líneas y entre párrafos funciona.
 
 ## Versión 1.2
 

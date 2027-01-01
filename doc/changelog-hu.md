@@ -1,50 +1,138 @@
-<!-- machine-translated from doc/changelog.md (source-hash: dd265af7a6f688a7; sections: c43d03e2,5dfe7042,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
+<!-- machine-translated from doc/changelog.md (source-hash: 1484ef05ce777b06; sections: c43d03e2,e4f1f136,8a420561,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
 
 # Változásnapló
 
-## 1.3-as verzió
+## 1.4-es verzió
 
-### Újdonságok
+### Hozzáadva
 
-#### iOS
-* A lapok alatti Felolvasás és Olvasás kapcsoló váltja fel a menü módváltó elemeit. A Felolvasás a fejezet nevét és egy hosszabb szövegrészt mutat, a könyvben csúszkával lehet haladni, az olvasósáv vezérlői pedig gombnak látszanak.
-* Az Olvasás megjeleníti a könyv képeit, képaláírásként a leírásukkal.
-* A Paperback saját színeket, meleg tónusú Papírszerű oldalt és a könyvek szövegéhez választható talpas betűtípust kapott. iPaden a sorok kényelmesen olvasható szélességűek maradnak.
-* Ha nincs megnyitott könyv, a Paperback elmondja, mire használható, és a Könyv megnyitása mellett felkínálja a Mintakönyv kipróbálása gombot is, amely az illusztrált, angol nyelvű Alice Csodaországban című könyvet nyitja meg.
+#### Több verziós könyvek
+* Az az EPUB, amely a szövegének egynél több verzióját tartalmazza, például egy regényt és annak fordítását, vagy egy Bibliát több változatban, az adott nyelvnek megfelelő verzióban nyílik meg. A `F8` és a `Shift+F8` a következő, illetve az előző verzióra ugrik, és ugyanazon a szövegrészen marad, a `Ctrl+F8` (macOS-en `Cmd+F8`) pedig felsorolja az összeset. A Paperback megjegyzi a kiválasztott verziót, a könyvjelzők és a jegyzetek pedig minden verzióba átkerülnek.
+* iOS-en és Androidon ezek a könyvek a telefon nyelvén nyílnak meg.
 
-#### Szkennelés
-* A Szkennelés mentése másként JPEG-képekként és PDF-ként is menti a szkennelést. Ezek csak a képeket őrzik meg, a felismert szöveget nem.
-* Windowson a Dokumentum szkennelése dokumentumkamerákkal, például a Freedom Scientific PEARL készülékével is működik. A Következő oldal szkennelése minden megnyomásakor egy kép készül, amelyet a Paperback a szövegfelismeréshez világosabbá tesz.
+#### Android
+* Új megjelenés a Paperback saját színeivel, meleg Papírszerű oldal nézettel és talpas betűtípus választásával a könyvek szövegéhez.
+* A lapok alatti Felolvasás és Olvasás kapcsoló váltja fel a menü módválasztó elemeit. A felolvasási mód a fejezetet és egy nagyobb szövegrészt mutatja, a könyvön végighaladó csúszkával.
+* A szöveges mód megjeleníti a könyv képeit, a leírásukkal mint képaláírással.
+* Ha nincs megnyitva könyv, a Paperback elmondja, mit tud, és felkínálja a Könyv megnyitása és a Mintakönyv kipróbálása lehetőséget.
+
+#### Matematika
+* A Matematikai képletek megjelenítése beállítás a Beállítások Dokumentumok lapján, valamint az iOS-es és az Androidos Beállításokban a képleteket AsciiMath, egyszerű szöveg, Nemeth-braille vagy Unified English Braille formában jeleníti meg. A felolvasás mindig szavakkal mondja ki őket.
+* iOS-en és Androidon a képletre koppintva, vagy a Képlet megjelenítése művelettel a képlet külön nézetben nyílik meg.
+
+#### Olvasás és kijelölés
+* Az `F6` minden lenyomásra többet jelöl ki: a szót, a mondatot, a sort, a bekezdést, az oldalt, majd az egész dokumentumot. A `Shift+F6` egy lépést visszalép, a `Ctrl+F6` pedig felolvassa a kijelölést. macOS-en és Linuxon nincs sor lépés.
+* Az Eszközök > Kijelölés exportálása csak a kijelölt szöveget menti egyszerű szövegként, HTML-ként vagy Markdownként.
+* A Sorhossz korlátozása a Beállítások Megjelenés lapján a sorokat a megadott karakterszám körül tartja. A képernyőolvasók is a rövidebb sorokat olvassák fel.
+* A Papírszín használata a háttérszín beállításában meleg tónusú oldalt ad, amely illik a szöveg színéhez.
+* A Képek és ábrák elrejtése a Beállítások Dokumentumok lapján, valamint iOS-en és Androidon a Beállításokban eltávolítja a képeket és a leírásaikat a szövegből.
+* Az Üres sorok eltávolítása a TXT- és RTF-dokumentumokból ugyanitt minden üres sort kivesz. Kapcsolja ki azoknál a könyveknél, amelyek a bekezdéseket csak üres sorral jelölik, például a Project Gutenberg könyveinél.
+* Windowson és macOS-en, ha kikapcsolja a „Hivatkozások jelölése a szövegben” beállítást a Beállítások Dokumentumok lapján, a képernyőolvasók olvasás közben nem mondják ki, hogy „hivatkozás”. A hivatkozásokra továbbra is el lehet lépni, és követhetők.
 
 #### Felolvasás
-* Windowson a 32 bites beszédhangok is felolvasnak. A SAPI 4 szintetizátorok, például a Microsoft Sam, a Mary és a Mike, a TruVoice és az IBM ViaVoice a telepítésük után saját motort kapnak a Beállítások Hang lapján, a 32 bites SAPI 5 beszédhangok pedig a többivel együtt szerepelnek a SAPI 5 alatt. Minden SAPI 5 beszédhang neve megmondja, hogy 32 bites vagy 64 bites, és egy jelölőnégyzettel elrejthetők azok a 32 bites beszédhangok, amelyeknek van 64 bites változatuk is. Ha egy régi szintetizátor összeomlik, a könyv nyitva marad, és a felolvasás folytatódik.
+* Windowson a SAPI 4 szintetizátorok, például a Microsoft Sam, a Mary és a Mike, a TruVoice, valamint az IBM ViaVoice felolvasnak. Telepítés után a SAPI 4 önálló motorként jelenik meg a Beállítások Hang lapján. Ha egy régi szintetizátor összeomlik, a könyv nyitva marad, és az olvasás folytatódik.
+* Windowson a 32 bites SAPI 5 beszédhangok a többivel együtt, a SAPI 5 alatt szerepelnek a listában. Az egyes beszédhangok neve jelzi, hogy 32 bites vagy 64 bites, és egy jelölőnégyzettel elrejthetők azok a 32 bites beszédhangok, amelyeknek van 64 bites változatuk is.
+
+#### Braille
+* Az angol braille könyvek abban a kódban nyílnak meg, amelyben íródtak, EBAE vagy UEB kódban. Ha a Paperback rosszul ismer fel egyet, válassza ki a kódját a Nézet > Braille-kód menüpontban.
+* A braille könyvekben a félkövér, a dőlt és az aláhúzott szöveg megjelenik, és megmarad a HTML- és Markdown-exportálás során.
+
+#### Scribe for Documents
+* Az állapotsor megjeleníti, hogy egy PDF-fájl mekkora részét konvertálta a program.
+* A Mentés másként a Saját dokumentumok területén a konvertált dokumentumot EPUB-könyvként, Word-dokumentumként, PDF-fájlként, weboldalként, braille-fájlként, DAISY hangoskönyvként, MP3 hangfájlként vagy MOBI-könyvként menti.
 
 #### Új formátumok
-* Japán braille-fájlok a BES programból és a formátumát író más szerkesztőkből (`.bes`, `.bet`), kanára visszafordítva, az átíró által megjelölt címsorokkal.
+* Kurzweil 1000-könyvek (`.kes`) a könyvjelzőikkel, hivatkozásaikkal és jegyzeteikkel. A könyv az első megnyitáskor ott nyílik meg, ahol a Kurzweil 1000 abbahagyta.
+* Önálló FLAC-, Ogg-, Opus-, WAV-, AIFF- és M4A-hangfájlok, az Opus-, Ogg- és FLAC-fájlokban lévő fejezetekkel.
+* A Duxbury és a MicroBraille braille-fájljai (`.brl`).
+* Word- és OpenDocument-sablonok, `.prc` könyvek és a Calibre `.htmlz` fájljai.
+
+#### iOS
+* A tartalomjegyzék megmutatja, hogy az egyes fejezetek a könyv hányadánál kezdődnek.
+* A Felolvasás nézet a csúszka alatt mutatja, hogy hol tart a fejezetben.
 
 #### Általános
-* Windowson és macOS-en a képek a szövegben jelennek meg, az alatt a bekezdés alatt, amelyhez tartoznak.
-* macOS-en a VoiceOver bemondja, ha a dokumentumban hivatkozáshoz ér, a hivatkozásokat a saját rotorjában is felsorolja, és egy hivatkozásra kattintva a Paperback követi azt, ugyanúgy, mint az `Enter` lenyomásakor.
-* Az Amazonon vásárolt Kindle-könyveknél, valamint az Adobe, az Apple vagy a Readium LCP védelmével zárolt EPUB-könyveknél a Paperback közli, hogy DRM védi őket, és nem úgy jelez hibát, mintha sérültek lennének.
-* Oldalelrendezés, amely minden sort külön tart a PDF saját sorrendjében, hasábokat keresés nélkül, így az a táblázat, amelynek cellái több sorba törnek, minden cellát egyben tart. A Beállítások Dokumentumok lapján és a Nézet > Oldalelrendezés menüben található, és a sorokat külön tartó régi beállítás most erre az elrendezésre vonatkozik át. A `pb --layout drawn-lines` ugyanezt teszi.
-* Az Újranyitás kódolással a Nézet menüben, Androidon pedig a További lehetőségekben egyetlen szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum karakterkódolását állítja be, ha a betűi hibásan jelennek meg. A `pb --encoding` ugyanezt teszi, a `pb --list-encodings` pedig felsorolja a kódolásokat.
+* Olyan oldalelrendezés, amely minden sort külön kezel a PDF saját sorrendjében, hasábok keresése nélkül, így a több sorba törő cellákat tartalmazó táblázatban minden cella egyben marad. A Beállítások Dokumentumok lapján és a Nézet > Oldalelrendezés menüben található, a sorokat különválasztó régi beállítás pedig átkerül ide. A `pb --layout drawn-lines` ugyanezt teszi.
+* Az Újranyitás kódolással a Nézet menüben, iOS-en és Androidon pedig a További lehetőségek között egy olyan szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum karakterkódolását állítja be, amelyben a betűk hibásan jelennek meg. A `pb --encoding` ugyanezt teszi, a `pb --list-encodings` pedig kilistázza a kódolásokat.
+
+#### pb
+* A `--lines` és a `--percent` a dokumentumnak csak egy részét konvertálja, ahogy a `--pages` is.
+* A `--language` azt választja ki, hogy a könyv melyik változatát konvertálja, ha a könyv több nyelvű változatot tartalmaz.
+
+### Módosítva
+* A dokumentumok a háttérben nyílnak meg, így a Paperback nem fagy le egy nagy dokumentum megnyitásakor. Ha egy dokumentum lassan nyílik meg, megjelenik egy ablak Mégse gombbal. Indításkor először az utoljára olvasott dokumentum nyílik meg.
+* Egy beállítás módosítása vagy a lemezen megváltozó fájl már nem fagyasztja le a Paperbacket, miközben újra betölti a dokumentumokat.
+* macOS-en a Beállítások natív beállítási ablak. Minden módosítás azonnal érvénybe lép, és az ablakot olvasás közben is nyitva hagyhatja.
+* A párbeszédpanelek gombjai azt írják, amit csinálnak, például Ugrás, Megnyitás, Mentés vagy Indítás az OK helyett. macOS-en a Tartalomjegyzéken nincsenek gombok, és azokról a párbeszédpanelekről, amelyeknek csak Bezárás gombjuk volt, az is eltűnt: a `Return` az adott elemre ugrik, az `Escape` pedig bezár.
+* Windowson a menük minden billentyűparancsot úgy mutatnak, ahogy az a billentyűzetkiosztáson szerepel.
+* Az a billentyűparancs, amelyhez megnyitott dokumentum kell, jelzi, ha nincs ilyen, ahelyett, hogy nem csinálna semmit.
+* A címsorok fölött nagyobb a térköz, az olvasási nézetben pedig szélesebbek a margók.
+* A háttér nélküli vonalrajzok Windowson, macOS-en és iOS-en világosan jelennek meg a sötét oldalon.
+* A TXT- vagy RTF-fájlokban egymás után szereplő több üres sor egyként jelenik meg.
+* A képletek olvasása gyorsabb, és több szimbólumot ismer fel.
+* A régebbi kódolású szövegfájlok, például a Windows-1250 vagy a Windows-1251 kódolásúak, gyakrabban felismerhetők, ha a Paperback vagy a rendszer nyelvén vannak.
+
+### Javítva
+
+#### Általános
+* A könyvjelzők, jegyzetek és az olvasási pozíció ugyanazokon a szavakon maradnak, ha a dokumentum szövege megváltozik, például a fájl szerkesztésekor, vagy ha egy beállítás módosítja az olvasás módját.
+* Az a sérült dokumentum, amely korábban a Paperback bezárását okozta, most már csak nem nyílik meg.
+* A Paperback már nem marad futva, miután az ablaka frissítés miatt bezárult, miközben egy párbeszédpanel nyitva volt.
+* A sok képet tartalmazó hosszú PDF-ek sokkal gyorsabban megnyílnak.
+
+#### Dokumentumok
+* Az xHE-AAC formátumú Audible-könyvek és néhány más Audible M4B-fájl lejátszható, nem marad néma.
+* A Markdown feladatlistái megadják, hogy az egyes elemek be vannak-e jelölve.
+* A Markdown-exportálás valódi listákat ír, a beágyazásukkal és a számozásukkal együtt.
+* Egyes PDF-fájlokban, például a Ghostscript `ps2pdf` eszközével készítetteknél a rövid szavak már nem folynak össze.
+* A Windows súgóhivatkozásai, amelyek egy témakör közepére mutatnak, működnek.
+* A hasábok szerint olvasott PDF-oldalakon a felső index, például a 2 az O(n²) kifejezésben, a saját sorában marad, és nem külön sorként olvasódik fel, az utolsó szövegsor mellé állított oldalszámot pedig a program kiveszi, így az nem a mondat közepén hangzik el.
+
+#### macOS
+* A VoiceOver használata esetén a Paperback már nem válik válaszképtelenné a sok hivatkozást tartalmazó könyvekben.
+* A Tartalomjegyzék és az Elemek címei már nem szerkeszthetők véletlenül.
+
+#### iOS és Android
+* A tartalomjegyzék azonnal megjeleníti a könyv fejezeteit, ha azok mind egyetlen bejegyzés alatt vannak.
+* iOS: a hangoskönyvek jobban szólnak, normál és gyorsított sebességnél is.
+* iOS: azok a beszédhangok, amelyek neve korábban egyformának tűnt, például a Classic Voices, most a teljes nevükkel jelennek meg.
+
+## 1.3-as verzió
+
+### Hozzáadva
+
+#### iOS
+* A fülek alatti Felolvasás és Olvasás kapcsoló váltja fel a menü módokra vonatkozó elemeit. A Felolvasás mód a fejezetet és egy nagyobb szövegrészt mutatja, egy a könyvben haladó csúszkával, az olvasósáv vezérlői pedig gombokra hasonlítanak.
+* Az Olvasás mód megjeleníti a könyv képeit, a leírásukkal mint képaláírással.
+* A Paperback saját színei, egy meleg Papírszerű oldal és egy talpas betűtípus a könyvek szövegéhez. iPaden a sorok kényelmes szélességűek maradnak.
+* Ha nincs megnyitva könyv, a Paperback elmondja, mire való, felkínálja a Könyv megnyitása lehetőséget, valamint a Mintakönyv kipróbálása lehetőséget, amely megnyitja az angol nyelvű, illusztrált *Alice Csodaországban* című könyvet.
+
+#### Szkennelés
+* A Szkennelés mentése másként a szkennelést JPEG-képként vagy PDF-fájlként is menti. Ezek csak a képeket őrzik meg, a felismert szöveget nem.
+* Windowson a Dokumentum szkennelése működik dokumentumkamerákkal is, például a Freedom Scientific PEARL készülékével. A Következő oldal szkennelése minden egyes megnyomása egy képet készít, és a kép felismerés előtt világosabb lesz.
+
+#### Új formátumok
+* A BES-ből és az azt író szerkesztőkből származó japán braille-fájlok (`.bes`, `.bet`), kanára visszafordítva, az átíró által megjelölt címsorokkal.
+
+#### Általános
+* Windowson és macOS-en a képek a szövegben jelennek meg, az őket tartalmazó bekezdés alatt.
+* macOS-en a VoiceOver a dokumentumban lévő hivatkozásoknál kimondja, hogy „hivatkozás”, és felsorolja őket a Hivatkozások rotorában. A hivatkozásra kattintva követhető, ahogy az `Enter` billentyűvel is.
+* Az Amazonról vásárolt Kindle-könyveknél, valamint az Adobe, az Apple vagy a Readium LCP által zárolt EPUB-könyveknél a program jelzi, hogy a könyvet DRM védi, ahelyett, hogy úgy tenne, mintha a könyv sérült lenne.
 
 ### Módosítások
-* A régebbi kódolású szövegfájlokat, például a Windows-1250 vagy Windows-1251 kódolásúakat a program gyakrabban ismeri fel, ha azon a nyelven vannak, amelyre a Paperback vagy a rendszer be van állítva.
 * Az olvasónézet új alapértelmezett megjelenést kapott: sortörés, nagyobb betűméret, félkövér címsorok, margók és térköz a bekezdések között.
-* Ha nemet mond egy frissítésre, a Paperback 12 órát vár, mielőtt újra rákérdez, és nem minden indításkor kérdez. A Beállítások Általános lapján 1 óra, 1 nap vagy a következő indítás is választható. A Frissítések keresése továbbra is mindig keres.
-* iOS: a További lehetőségek menü csoportokra oszlik, a Legutóbbi dokumentumok a Könyv megnyitása gombhoz, az Összes bezárása a lapokhoz került, a Szavak száma pedig kikerült a menüből. A szavak számát a Dokumentuminformáció továbbra is mutatja.
-* iOS: a VoiceOver számára a Beállításokban a beszédsebesség és a hangmagasság, az olvasósávon pedig a sebesség egy-egy módosítható vezérlő, a haladás csúszkája pedig csak a százalékot mondja.
-* Linux: az első indításkor megjelenő beállítás ugyanazokat kérdezi, mint a Windows-telepítő, a Paperback minden általa olvasott formátumnál megjelenik a Társítás menüben, a fájlkezelők pedig már ismerik a braille-, az Info-, az OS/2- és a Kindle-fájlokat.
+* Ha a frissítésre a Nem lehetőséget választja, a Paperback 12 órát vár, mielőtt újra rákérdez, ahelyett hogy minden indításkor megtenné. A Beállítások Általános lapján 1 órát, 1 napot vagy a következő indítást választhatja. A Frissítések keresése továbbra is mindig keres.
+* iOS: A További lehetőségek csoportosítva van, a Legutóbbi dokumentumok a Könyv megnyitása alatt található, az Összes bezárása a lapoknál van, a Szavak száma pedig eltűnt a menüből. A Dokumentuminformáció továbbra is megjeleníti a szavak számát.
+* iOS: A Beállításokban a beszédsebesség és a hangmagasság, valamint az olvasósáv sebessége VoiceOver számára egy-egy állítható vezérlő, a haladást jelző csúszka pedig csak a százalékos értéket mondja.
+* Linux: a telepítés ugyanazokat a kérdéseket teszi fel, mint a Windows-telepítő, a Paperback minden olvasott formátumnál megjelenik a Megnyitás ezzel menüben, a fájlkezelők pedig már felismerik a braille-, Info-, OS/2- és Kindle-fájlokat.
 
-### Javítások
-* A kínai és a japán könyvekben minden írásjegy és kana egy szónak számít, így a szavak száma és az olvasási idő már nem sokkal kisebb a valósnál.
-* A Macen készített, egy hangoskönyv részeit tartalmazó zip-fájlnál már nem jelennek meg sávként a Mac rejtett fájljai, és a megnyitás is sokkal gyorsabb.
-* iOS: a hosszú bekezdések felolvasása iOS 27.2-n is végigmegy, és nem ugrik a következő bekezdésre.
-* iOS: a zárolási képernyő mutatja, hol tart a hangoskönyvben, és milyen hosszú a felvétel.
-* iOS: az indításkor újra megnyitott könyvek a Legutóbbi dokumentumokban is megnyitottként szerepelnek, minden könyv csak egyszer van a listában, a Paperback saját mappájában lévő könyvet pedig az alkalmazás újratelepítés után is megtalálja.
-* Linux: működik a sorköz és a bekezdésköz.
-* A hasábok szerint olvasott PDF-oldalak: a felső index, például a 2 az O(n²) kifejezésben, a sorában marad, és nem külön sorban hangzik el, a szöveg utolsó sora mellett álló oldalszámot pedig a program kiveszi, és nem olvassa fel mondat közben.
+### Javítva
+* A kínai és japán könyvekben minden karakter és kana egy szónak számít, így a szavak száma és az olvasási idő már nem jön ki jóval kevesebbnek a valósnál.
+* A Macen készített, hangoskönyv-részeket tartalmazó zip-fájl már nem sorolja fel a Mac rejtett fájljait hangsávként, és sokkal gyorsabban megnyílik.
+* iOS: az iOS 27.2-n a hosszú bekezdéseket a program a végéig felolvassa, és nem ugrik a következő bekezdésre.
+* iOS: a zárolt képernyőn látszik, hogy a hangoskönyvben hol tart, és mennyi a teljes hossza.
+* iOS: az indításkor újra megnyitott könyvek megnyitottként jelennek meg a Legutóbbi dokumentumok között, minden könyv csak egyszer szerepel, és a Paperback saját mappájában lévő könyv újratelepítés után is megtalálható.
+* Linux: a sor- és bekezdésköz működik.
 
 ## 1.2-es verzió
 

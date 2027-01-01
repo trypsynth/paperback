@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.3.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 09:17-0700\n"
+"POT-Creation-Date: 2027-01-01 00:46+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -593,6 +593,10 @@ msgstr ""
 msgid "Recent documents cleared."
 msgstr ""
 
+#. TRANSLATORS: Announced when the reader asks for another version of a document that has only one, or only one that can be read
+msgid "No other versions."
+msgstr ""
+
 #. TRANSLATORS: Menu item in the File menu to open a document.
 msgid "&Open..."
 msgstr ""
@@ -655,6 +659,30 @@ msgstr ""
 
 #. TRANSLATORS: Status-bar help text for the View > Reload menu item.
 msgid "Re-read the current document from disk"
+msgstr ""
+
+#. TRANSLATORS: Menu item in the View menu to choose which of the versions a book holds is read, such as translations of the same text
+msgid "&Versions..."
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the View > Versions menu item.
+msgid "Choose which version of this document to read"
+msgstr ""
+
+#. TRANSLATORS: Menu item in the View menu to read on in the next of the versions a book holds, such as translations of the same text
+msgid "&Next Version"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the View > Next Version menu item.
+msgid "Read this place in the next version"
+msgstr ""
+
+#. TRANSLATORS: Menu item in the View menu to read on in the previous of the versions a book holds, such as translations of the same text
+msgid "&Previous Version"
+msgstr ""
+
+#. TRANSLATORS: Status-bar help text for the View > Previous Version menu item.
+msgid "Read this place in the previous version"
 msgstr ""
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
@@ -1784,6 +1812,10 @@ msgstr ""
 msgid "Hide im&ages and figures"
 msgstr ""
 
+#. TRANSLATORS: Option to leave every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+msgid "Remove blank lines from T&XT and RTF documents"
+msgstr ""
+
 #. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
 msgid "Mark li&nks in the text"
 msgstr ""
@@ -2403,6 +2435,18 @@ msgstr ""
 msgid "No Selection"
 msgstr ""
 
+#. TRANSLATORS: Title of the dialog listing the versions a book holds, such as translations of the same text
+msgid "Versions"
+msgstr ""
+
+#. TRANSLATORS: Label for the list of versions a book holds, such as translations of the same text. Those checked are the ones Next Version and Previous Version go through.
+msgid "&Versions of this document:"
+msgstr ""
+
+#. TRANSLATORS: Button in the Versions dialog that continues reading in the selected version
+msgid "&Read"
+msgstr ""
+
 #. TRANSLATORS: Prompt showing estimated reading time. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 msgid "Estimated reading time: {}"
 msgstr ""
@@ -2572,6 +2616,10 @@ msgstr ""
 
 #. TRANSLATORS: Announced by screen readers after a document was re-read from disk, either because the reader asked for it with F5 or because its file changed on disk
 msgid "Document reloaded."
+msgstr ""
+
+#. TRANSLATORS: Announced when the version of a document the reader chose can't be read, and the version they were reading stays
+msgid "That version can't be read."
 msgstr ""
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
@@ -3722,6 +3770,12 @@ msgstr ""
 msgid "Describing images: %s%"
 msgstr ""
 
+#. TRANSLATORS: Shown in the status bar while Scribe converts a document whose number of pages Paperback doesn't know. %d is how many have been converted. Plural form is chosen by that number.
+msgid "Converting: %d page so far"
+msgid_plural "Converting: %d pages so far"
+msgstr[0] ""
+msgstr[1] ""
+
 #. TRANSLATORS: Shown when Scribe finds the reader signed out
 msgid "Sign in to Scribe again, on the Scribe tab of Settings."
 msgstr ""
@@ -3900,6 +3954,18 @@ msgstr ""
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Reopen Last Closed"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Versions..."
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Next Version"
+msgstr ""
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+msgid "Previous Version"
 msgstr ""
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
@@ -6739,11 +6805,19 @@ msgid "Every Line Apart, in the Document's Order"
 msgstr ""
 
 #. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+#: swift
 #: kt
 msgid "Reopen with Encoding"
 msgstr ""
 
 #. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+#: swift
 #: kt
 msgid "Detect Automatically"
+msgstr ""
+
+#. TRANSLATORS: Settings switch that leaves every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+#: kt
+#: swift
+msgid "Remove blank lines from TXT and RTF documents"
 msgstr ""

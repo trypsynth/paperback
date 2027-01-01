@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.8\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:37+0000\n"
+"POT-Creation-Date: 2027-01-01 00:46+0000\n"
 "PO-Revision-Date: 2026-02-28 00:00-0700\n"
 "Last-Translator: Quin Gillespie <trypsynth@gmail.com>\n"
 "Language-Team: Español <es@example.com>\n"
@@ -713,6 +713,11 @@ msgstr "Abrir desde URL"
 msgid "Recent documents cleared."
 msgstr "Documentos recientes borrados."
 
+#. TRANSLATORS: Announced when the reader asks for another version of a document that has only one, or only one that can be read
+#, fuzzy
+msgid "No other versions."
+msgstr "No hay otras versiones."
+
 #. TRANSLATORS: Menu item in the File menu to open a document.
 #, fuzzy
 msgid "&Open..."
@@ -789,6 +794,36 @@ msgstr "&Recargar"
 #, fuzzy
 msgid "Re-read the current document from disk"
 msgstr "Volver a leer el documento actual desde el disco"
+
+#. TRANSLATORS: Menu item in the View menu to choose which of the versions a book holds is read, such as translations of the same text
+#, fuzzy
+msgid "&Versions..."
+msgstr "&Versiones..."
+
+#. TRANSLATORS: Status-bar help text for the View > Versions menu item.
+#, fuzzy
+msgid "Choose which version of this document to read"
+msgstr "Elegir la versión de este documento que se lee"
+
+#. TRANSLATORS: Menu item in the View menu to read on in the next of the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "&Next Version"
+msgstr "Siguiente &versión"
+
+#. TRANSLATORS: Status-bar help text for the View > Next Version menu item.
+#, fuzzy
+msgid "Read this place in the next version"
+msgstr "Leer este punto en la siguiente versión"
+
+#. TRANSLATORS: Menu item in the View menu to read on in the previous of the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "&Previous Version"
+msgstr "&Versión anterior"
+
+#. TRANSLATORS: Status-bar help text for the View > Previous Version menu item.
+#, fuzzy
+msgid "Read this place in the previous version"
+msgstr "Leer este punto en la versión anterior"
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
 #, fuzzy
@@ -2122,6 +2157,11 @@ msgstr "Mostrar &matemáticas como:"
 msgid "Hide im&ages and figures"
 msgstr "Ocultar &imágenes y figuras"
 
+#. TRANSLATORS: Option to leave every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+#, fuzzy
+msgid "Remove blank lines from T&XT and RTF documents"
+msgstr "Eliminar líneas en blanco de documentos T&XT y RTF"
+
 #. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
 #, fuzzy
 msgid "Mark li&nks in the text"
@@ -2878,6 +2918,21 @@ msgstr "Seleccione una sección de la tabla de contenidos."
 msgid "No Selection"
 msgstr "Sin selección"
 
+#. TRANSLATORS: Title of the dialog listing the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "Versions"
+msgstr "Versiones"
+
+#. TRANSLATORS: Label for the list of versions a book holds, such as translations of the same text. Those checked are the ones Next Version and Previous Version go through.
+#, fuzzy
+msgid "&Versions of this document:"
+msgstr "&Versiones de este documento:"
+
+#. TRANSLATORS: Button in the Versions dialog that continues reading in the selected version
+#, fuzzy
+msgid "&Read"
+msgstr "&Leer"
+
 #. TRANSLATORS: Prompt showing estimated reading time. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 #, fuzzy
 msgid "Estimated reading time: {}"
@@ -3083,6 +3138,11 @@ msgstr "La lectura en voz alta aún no está disponible en este sistema."
 #, fuzzy
 msgid "Document reloaded."
 msgstr "Documento recargado."
+
+#. TRANSLATORS: Announced when the version of a document the reader chose can't be read, and the version they were reading stays
+#, fuzzy
+msgid "That version can't be read."
+msgstr "Esa versión no se puede leer."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -4402,6 +4462,13 @@ msgstr "Convirtiendo: %s%"
 msgid "Describing images: %s%"
 msgstr "Describiendo imágenes: %s%"
 
+#. TRANSLATORS: Shown in the status bar while Scribe converts a document whose number of pages Paperback doesn't know. %d is how many have been converted. Plural form is chosen by that number.
+#, fuzzy
+msgid "Converting: %d page so far"
+msgid_plural "Converting: %d pages so far"
+msgstr[0] "Convirtiendo: %d página hasta ahora"
+msgstr[1] "Convirtiendo: %d páginas hasta ahora"
+
 #. TRANSLATORS: Shown when Scribe finds the reader signed out
 #, fuzzy
 msgid "Sign in to Scribe again, on the Scribe tab of Settings."
@@ -4619,6 +4686,21 @@ msgstr "Cerrar todo"
 #, fuzzy
 msgid "Reopen Last Closed"
 msgstr "Reabrir último cerrado"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Versions..."
+msgstr "Versiones..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Next Version"
+msgstr "Siguiente versión"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Previous Version"
+msgstr "Versión anterior"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -5281,15 +5363,15 @@ msgstr "No se pudo convertir el XML de DTBook a texto"
 msgid "ZIP archive does not appear to be a valid DAISY 3 or DAISY 2.02 book"
 msgstr "El archivo ZIP no parece ser un libro DAISY 3 o DAISY 2.02 válido"
 
-#. TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
-#, fuzzy
-msgid "rootfile not found in container.xml"
-msgstr "No se encontró rootfile en container.xml"
-
 #. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 #, fuzzy
 msgid "No readable content found in the ZIP archive"
 msgstr "No se encontró contenido legible en el archivo ZIP"
+
+#. TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
+#, fuzzy
+msgid "rootfile not found in container.xml"
+msgstr "No se encontró rootfile en container.xml"
 
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 #, fuzzy
@@ -5335,6 +5417,16 @@ msgstr "El archivo HTML está vacío: {}"
 #, fuzzy
 msgid "Failed to parse OS/2 help file: {}"
 msgstr "No se pudo analizar el archivo de ayuda de OS/2: {}"
+
+#. TRANSLATORS: State of a ticked item in a document's task list, shown in square brackets before its text, e.g. "[Checked] Buy milk"
+#, fuzzy
+msgid "Checked"
+msgstr "Marcado"
+
+#. TRANSLATORS: State of an unticked item in a document's task list, shown in square brackets before its text, e.g. "[Not checked] Buy milk"
+#, fuzzy
+msgid "Not checked"
+msgstr "No marcado"
 
 #. TRANSLATORS: Error shown when a MOBI file's header is missing Huffman compression parameters
 #, fuzzy
@@ -7932,16 +8024,22 @@ msgid "Every Line Apart, in the Document's Order"
 msgstr "Cada línea separada, en el orden del documento"
 
 #. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
-#: kt
+#: swift kt
 #, fuzzy
 msgid "Reopen with Encoding"
 msgstr "Reabrir con codificación"
 
 #. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
-#: kt
+#: swift kt
 #, fuzzy
 msgid "Detect Automatically"
 msgstr "Detectar automáticamente"
+
+#. TRANSLATORS: Settings switch that leaves every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+#: kt swift
+#, fuzzy
+msgid "Remove blank lines from TXT and RTF documents"
+msgstr "Eliminar líneas en blanco de documentos TXT y RTF"
 
 #, fuzzy
 #~ msgid "No document open."
