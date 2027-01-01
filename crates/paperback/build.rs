@@ -8,6 +8,8 @@ mod installer;
 mod installer_strings;
 #[path = "build/macos.rs"]
 mod macos;
+#[path = "build/manual.rs"]
+mod manual;
 #[path = "build/paths.rs"]
 mod paths;
 #[path = "build/translations.rs"]

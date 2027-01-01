@@ -20,7 +20,7 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, DocumentTab, POSITION_SAVE_INTERVAL_SECS,
 	background::{Parsed, Read, Window, parse_off_ui, when_free},
-	ocr::{joins_recognized_text, restore_recognized},
+	ocr::{is_own_scan, joins_recognized_text, restore_recognized},
 	parse_settings, read_fingerprint, reading_path,
 	reread::Request,
 	title_or_filename,
@@ -38,7 +38,7 @@ use crate::{
 			ParagraphLook, apply_bg_color_to_ctrl, apply_foreground_color_to_ctrl, apply_margins,
 			build_font_from_readability, set_line_length,
 		},
-		reader_input, scan_session,
+		reader_input, scan_row, scan_session,
 		text_render::{load_window_into_ctrl, set_link_marking},
 	},
 	working_copy::WorkingCopy,
@@ -295,9 +295,10 @@ impl DocumentManager {
 		apply_margins(text_ctrl.widget());
 		apply_foreground_color_to_ctrl(text_ctrl.widget(), rf.color);
 		apply_bg_color_to_ctrl(text_ctrl.widget(), config.get_bg_color());
-		let sizer = BoxSizer::builder(Orientation::Vertical).build();
-		sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
-		panel.set_sizer(sizer, true);
+		let scan_row = is_own_scan(&local_path).then(|| {
+			scan_session::build_row(panel, self.frame, self_rc, &self.config, self.live_region_label, &local_path)
+		});
+		scan_row::arrange(panel, text_ctrl.widget(), scan_row);
 		// The notebook sizes the page only once it's added, and text loaded before that is wrapped at the control's tiny default width, then all over again at the real one (#1456).
 		panel.set_size(self.notebook.get_client_size());
 		panel.layout();
@@ -338,6 +339,7 @@ impl DocumentManager {
 			DocumentTab {
 				panel,
 				text_ctrl,
+				scan_row,
 				session,
 				file_path: path.to_path_buf(),
 				working_copy,
@@ -406,14 +408,14 @@ impl DocumentManager {
 			return false;
 		};
 		let path = tab.local_path().to_path_buf();
-		if !store::is_in_progress(&path) || !path.exists() {
-			return self.close_document_without_asking(index, save_state);
-		}
 		let title = super::display_title(tab);
 		// Its pages are still being read into it: closing now would lose them, and the run would have nowhere to put them.
 		if scan_session::is_busy_with(&path) {
 			wx_utils::show_info(&self.notebook, messages::still_reading(), &title);
 			return false;
+		}
+		if !store::is_in_progress(&path) || !path.exists() {
+			return self.close_document_without_asking(index, save_state);
 		}
 		let position = tab.reading_caret();
 		match ask_to_save_scan(&self.notebook, &title) {
@@ -513,6 +515,7 @@ impl DocumentManager {
 		// Before the tab goes, or the worker keeps its own clone of the cancel flag and reads on for a closed document; quiet, since the count would describe a document no longer open.
 		self.stop_ocr_at(index, true);
 		if let Some(tab) = self.tabs.get(index) {
+			scan_session::document_closed(tab.local_path());
 			pictures::forget(tab.text_ctrl);
 		}
 		let _page = self.notebook.get_page(index);

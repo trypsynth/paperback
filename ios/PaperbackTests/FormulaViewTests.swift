@@ -11,7 +11,8 @@ final class FormulaViewTests: XCTestCase {
 		try html.write(to: url, atomically: true, encoding: .utf8)
 		let session = try DocumentSession.newFfi(
 			filePath: url.path, password: "", forcedExtension: "", renderTablesInline: false, pageLayout: .automatic,
-			display: DisplaySettings(hideImages: false, mathForm: .asciiMath, mathLanguage: ""))
+			display: DisplaySettings(hideImages: false, mathForm: .asciiMath, mathLanguage: "", removeBlankLines: false)
+		)
 		let layout = ReadingLayout(session: session)
 		let units = layout.units(start: 0, count: layout.unitCount())
 		var opened: [Int64] = []

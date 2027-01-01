@@ -14,8 +14,7 @@ use cfb::CompoundFile;
 use crate::{
 	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext, ReplaceOutcome, TocItem},
 	parser::{
-		Parser, add_toc_heading_markers, align_toc_to_title_lines,
-		rtf::{drop_blank_lines, rtf_to_buffer},
+		Parser, add_toc_heading_markers, align_toc_to_title_lines, rtf::rtf_to_buffer,
 		util::path::extract_title_from_path,
 	},
 };
@@ -496,7 +495,7 @@ impl Parser for KesParser {
 			let (mut page, lead) = page_text(&mut compound, name);
 			// Kurzweil 1000 counts its places in the page as it has it, blank lines and all, so they are found in that and moved along after.
 			let as_kept = page.content.clone();
-			let squeezed = drop_blank_lines(&mut page);
+			let squeezed = page.drop_blank_lines();
 			buffer.append(&page.content);
 			let page_end = page.end();
 			// A marker the RTF reader left in the whitespace it trimmed off the end would land on the next page.

@@ -106,6 +106,15 @@ pub static COMMANDS: &[Command] = &[
 		behavior: Behavior::Run(file::scan_document),
 	},
 	Command {
+		action: ActionId::ScanMorePages,
+		// TRANSLATORS: Menu item in the File menu to scan more pages into the scanned document that is open
+		label: || t("Scan &More Pages"),
+		// TRANSLATORS: Status-bar help text for the File > Scan More Pages menu item.
+		help: Some(|| t("Add pages to the scanned document")),
+		enable: Enable::HasDocument,
+		behavior: Behavior::Run(file::scan_more_pages),
+	},
+	Command {
 		action: ActionId::SaveScanAs,
 		// TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 		label: || t("Sa&ve Scan As..."),

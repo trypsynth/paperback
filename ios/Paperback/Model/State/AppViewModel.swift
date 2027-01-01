@@ -95,6 +95,15 @@ final class AppViewModel {
 		}
 	}
 
+	/// The same key as desktop's Documents setting, and a display setting like `hideImages`.
+	var removeBlankLines: Bool = false {
+		didSet {
+			guard removeBlankLines != oldValue else { return }
+			configManager.setAppBool(key: "remove_blank_lines", value: removeBlankLines)
+			readAgain(tabs)
+		}
+	}
+
 	var mathForm: MathForm = .asciiMath {
 		didSet {
 			guard mathForm != oldValue else { return }
@@ -134,6 +143,7 @@ final class AppViewModel {
 		highContrastText = configManager.getAppBool(key: "high_contrast_text", defaultValue: false)
 		pageLayout = configManager.getPageLayout()
 		hideImages = configManager.getAppBool(key: "hide_images", defaultValue: false)
+		removeBlankLines = configManager.getAppBool(key: "remove_blank_lines", defaultValue: false)
 		mathForm = configManager.getMathForm()
 
 		reading.context = self
@@ -230,7 +240,8 @@ final class AppViewModel {
 		do {
 			let session = try Self.openSession(
 				path: path, password: password ?? configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings(),
+				pageLayout: configManager.pageLayoutFor(path: path),
+				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings(),
 				version: configManager.chosenRendition(path: path))
 			activeTabId = addTab(url: url, session: session, scopeStarted: scopeStarted)
 			if track {
@@ -253,16 +264,17 @@ final class AppViewModel {
 	nonisolated private static let language = Locale.preferredLanguages.first
 
 	nonisolated private static func openSession(
-		path: String, password: String, pageLayout: PageLayout, display: DisplaySettings, version: String?
+		path: String, password: String, pageLayout: PageLayout, encoding: String?, display: DisplaySettings,
+		version: String?
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			display: display, language: language, rendition: version)
+			encoding: encoding, display: display, language: language, rendition: version)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.
 	var activeDocumentPageLayout: PageLayout?? {
-		_ = pageLayoutRevision
+		_ = ownSettingsRevision
 		guard let path = activeDocPath, configManager.pageLayoutAppliesTo(path: path) else { return nil }
 		return .some(configManager.getDocumentPageLayout(path: path))
 	}
@@ -276,16 +288,31 @@ final class AppViewModel {
 		configManager.setDocumentPageLayout(path: path, layout: layout)
 		configManager.flush()
 		if configManager.pageLayoutFor(path: path) != before { readAgain([tab]) }
-		pageLayoutRevision += 1
+		ownSettingsRevision += 1
 	}
 
-	/// The document's own layout lives only in the core, so the menu showing it is told of a change through this.
-	private(set) var pageLayoutRevision = 0
+	/// Nil when the active document isn't text whose encoding can be chosen; the inner value is the chosen encoding's name, nil to detect it.
+	var activeDocumentEncoding: String?? {
+		_ = ownSettingsRevision
+		guard let tab = activeTab, tab.session?.takesTextEncoding() == true else { return nil }
+		return .some(configManager.getDocumentEncoding(path: tab.url.path(percentEncoded: false)))
+	}
+
+	func setActiveDocumentEncoding(_ encoding: String?) {
+		guard let tab = activeTab, let current = activeDocumentEncoding, encoding != current else { return }
+		configManager.setDocumentEncoding(path: tab.url.path(percentEncoded: false), encoding: encoding)
+		configManager.flush()
+		readAgain([tab])
+		ownSettingsRevision += 1
+	}
+
+	/// The document's own layout and encoding live only in the core, so the menus showing them are told of a change through this.
+	private(set) var ownSettingsRevision = 0
 
 	/// Likewise for the versions stepping passes over.
 	var versionsRevision = 0
 
-	/// Kept so a test can wait for the documents a page layout change reads again.
+	/// Kept so a test can wait for the documents a change of page layout or encoding reads again.
 	@ObservationIgnored private(set) var readAgainTask: Task<Void, Never>?
 
 	/// The tabs a changed setting has read again, until their turn comes.
@@ -303,14 +330,15 @@ final class AppViewModel {
 				let path = tab.url.path(percentEncoded: false)
 				return ReadAgainRequest(
 					id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
-					pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings(),
+					pageLayout: configManager.pageLayoutFor(path: path),
+					encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings(),
 					version: tab.wantedVersion ?? tab.version)
 			}
 			let sessions = await Task.detached {
 				requests.map { request in
 					try? Self.openSession(
 						path: request.path, password: request.password, pageLayout: request.pageLayout,
-						display: request.display, version: request.version)
+						encoding: request.encoding, display: request.display, version: request.version)
 				}
 			}.value
 			await noteClosed()
@@ -319,6 +347,7 @@ final class AppViewModel {
 				guard
 					!configManager.pageLayoutAppliesTo(path: request.path)
 						|| configManager.pageLayoutFor(path: request.path) == request.pageLayout,
+					configManager.getDocumentEncoding(path: request.path) == request.encoding,
 					configManager.displaySettings() == request.display,
 					[tab.wantedVersion, tab.version].contains(request.version)
 				else {
@@ -430,6 +459,7 @@ final class AppViewModel {
 			let pageLayout = configManager.pageLayoutFor(path: url.path(percentEncoded: false))
 			return RestoreRequest(
 				path: path, url: url, password: password, pageLayout: pageLayout,
+				encoding: configManager.getDocumentEncoding(path: url.path(percentEncoded: false)),
 				display: configManager.displaySettings(), version: configManager.chosenRendition(path: path),
 				scopeStarted: url.startAccessingSecurityScopedResource())
 		}
@@ -439,7 +469,8 @@ final class AppViewModel {
 					Result {
 						try Self.openSession(
 							path: request.url.path(percentEncoded: false), password: request.password,
-							pageLayout: request.pageLayout, display: request.display, version: request.version)
+							pageLayout: request.pageLayout, encoding: request.encoding, display: request.display,
+							version: request.version)
 					}
 				}
 			}.value
@@ -931,6 +962,7 @@ private struct RestoreRequest: Sendable {
 	let url: URL
 	let password: String
 	let pageLayout: PageLayout
+	let encoding: String?
 	let display: DisplaySettings
 	let version: String?
 	let scopeStarted: Bool
@@ -941,6 +973,7 @@ private struct ReadAgainRequest: Sendable {
 	let path: String
 	let password: String
 	let pageLayout: PageLayout
+	let encoding: String?
 	let display: DisplaySettings
 	let version: String?
 }

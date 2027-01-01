@@ -62,6 +62,45 @@ fn copy_outside(source: &Path, destination: &Path, scans: &Path) -> anyhow::Resu
 	Ok(())
 }
 
+/// Names a saved scan while pages are added to it, since a crash then can leave it unable to be opened and it isn't in the folder that is looked through at start.
+fn adding_note() -> PathBuf {
+	scans_dir().join("adding.txt")
+}
+
+pub fn start_adding(path: &Path) {
+	if is_in_progress(path) {
+		return;
+	}
+	let noted =
+		fs::create_dir_all(scans_dir()).and_then(|()| fs::write(adding_note(), path.to_string_lossy().as_bytes()));
+	if let Err(error) = noted {
+		tracing::warn!(%error, "could not note which scan is being added to");
+	}
+}
+
+pub fn stop_adding() {
+	let _ = fs::remove_file(adding_note());
+}
+
+/// At start, before anything is opened: repairs a saved scan that Paperback closed in the middle of adding a page to.
+pub fn repair_added_to() {
+	repair_noted(&adding_note());
+}
+
+fn repair_noted(note: &Path) {
+	let Ok(path) = fs::read_to_string(note) else { return };
+	let path = PathBuf::from(path);
+	if path.exists() {
+		let state = recover(&path);
+		tracing::info!(path = %path.display(), ?state, "checked a saved scan that was being added to");
+		// Kept noted, to try again next time.
+		if state == Recovery::Unreadable {
+			return;
+		}
+	}
+	let _ = fs::remove_file(note);
+}
+
 /// A scan in progress found at start that no tab has open.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Unsaved {
@@ -172,6 +211,20 @@ mod tests {
 			archive.append_page(&DynamicImage::new_luma8(width, 2)).unwrap();
 		}
 		archive.path().to_path_buf()
+	}
+
+	#[test]
+	fn a_saved_scan_cut_short_while_pages_were_added_is_repaired_at_the_next_start() {
+		let dir = tempfile::tempdir().unwrap();
+		let saved = scan(dir.path(), "Letters", 3);
+		let length = fs::metadata(&saved).unwrap().len();
+		OpenOptions::new().write(true).open(&saved).unwrap().set_len(length - 40).unwrap();
+		let note = dir.path().join("adding.txt");
+		fs::write(&note, saved.to_string_lossy().as_bytes()).unwrap();
+		repair_noted(&note);
+		assert_eq!(ScanArchive::open(&saved).unwrap().page_count(), 3);
+		assert!(!note.exists());
+		repair_noted(&note);
 	}
 
 	#[test]

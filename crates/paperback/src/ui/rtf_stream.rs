@@ -46,12 +46,15 @@ pub fn stream_rtf_into_ctrl(text_ctrl: TextCtrl, rtf: &str) -> bool {
 	stream.dwError == 0 && cursor.pos == cursor.data.len()
 }
 
-/// The selection is saved and restored around the collapse to the end: a caret left there made the window pump think the reader had reached the loaded end and append on every tick until the whole document loaded.
+/// The selection is saved and restored around the collapse to the end: a caret left there made the window pump think the reader had reached the loaded end and append on every tick until the whole document loaded. Setting it scrolls too, so the view is put back after it.
 pub fn append_rtf_into_ctrl(text_ctrl: TextCtrl, rtf: &str) -> bool {
 	use windows::Win32::{
 		Foundation::{HWND, LPARAM, WPARAM},
 		UI::{
-			Controls::RichEdit::{CHARRANGE, EDITSTREAM, EM_EXGETSEL, EM_EXSETSEL, EM_STREAMIN, SF_RTF, SFF_SELECTION},
+			Controls::{
+				EM_GETFIRSTVISIBLELINE, EM_LINESCROLL,
+				RichEdit::{CHARRANGE, EDITSTREAM, EM_EXGETSEL, EM_EXSETSEL, EM_STREAMIN, SF_RTF, SFF_SELECTION},
+			},
 			WindowsAndMessaging::SendMessageW,
 		},
 	};
@@ -60,6 +63,8 @@ pub fn append_rtf_into_ctrl(text_ctrl: TextCtrl, rtf: &str) -> bool {
 		return false;
 	}
 	let hwnd = HWND(hwnd_ptr);
+	let first_line = || unsafe { SendMessageW(hwnd, EM_GETFIRSTVISIBLELINE, None, None) }.0;
+	let line_before = first_line();
 	let mut previous = CHARRANGE { cpMin: 0, cpMax: 0 };
 	unsafe {
 		SendMessageW(hwnd, EM_EXGETSEL, Some(WPARAM(0)), Some(LPARAM(&raw mut previous as isize)));
@@ -83,6 +88,12 @@ pub fn append_rtf_into_ctrl(text_ctrl: TextCtrl, rtf: &str) -> bool {
 	// Restored even when the stream failed: the caller rebuilds from the caret, so a caret left at the end would decide where the rebuild centres.
 	unsafe {
 		SendMessageW(hwnd, EM_EXSETSEL, Some(WPARAM(0)), Some(LPARAM(&raw const previous as isize)));
+	}
+	let moved = line_before - first_line();
+	if moved != 0 {
+		unsafe {
+			SendMessageW(hwnd, EM_LINESCROLL, Some(WPARAM(0)), Some(LPARAM(moved)));
+		}
 	}
 	stream.dwError == 0 && cursor.pos == cursor.data.len()
 }

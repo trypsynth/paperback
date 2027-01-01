@@ -1,8 +1,12 @@
 use super::*;
 use crate::document::{DocumentBuffer, Marker, TocItem};
 
-const HIDE: DisplaySettings =
-	DisplaySettings { hide_images: true, math_form: MathForm::AsciiMath, math_language: String::new() };
+const HIDE: DisplaySettings = DisplaySettings {
+	hide_images: true,
+	math_form: MathForm::AsciiMath,
+	math_language: String::new(),
+	remove_blank_lines: false,
+};
 
 fn pos(raw: usize) -> DocPos {
 	DocPos::from_raw(raw)

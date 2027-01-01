@@ -1,5 +1,8 @@
 #[cfg(target_os = "windows")]
-use windows::Win32::{Foundation::HWND, UI::Accessibility::NotifyWinEvent};
+use windows::Win32::{
+	Foundation::HWND,
+	UI::{Accessibility::NotifyWinEvent, WindowsAndMessaging::GetForegroundWindow},
+};
 use wxdragon::prelude::*;
 
 use super::{DocumentManager, display_title};
@@ -24,7 +27,24 @@ impl DocumentManager {
 		}
 	}
 
+	/// On the button that goes on with the scan, if the active document is one.
+	pub fn focus_scan_row(&self) {
+		if let Some(row) = self.active_tab().and_then(|tab| tab.scan_row) {
+			// Activating the window restores the focus from before this.
+			#[cfg(target_os = "windows")]
+			self.last_focus_in_scan_row.set(unsafe { GetForegroundWindow() } != HWND(self.frame.get_handle()));
+			row.focus();
+		}
+	}
+
 	pub fn restore_focus(&self) {
+		#[cfg(target_os = "windows")]
+		if self.last_focus_in_scan_row.take()
+			&& let Some(row) = self.active_tab().and_then(|tab| tab.scan_row)
+		{
+			row.focus();
+			return;
+		}
 		if self.last_focus_in_text.get() {
 			if let Some(tab) = self.active_tab() {
 				tab.text_ctrl.set_focus();
@@ -42,6 +62,8 @@ impl DocumentManager {
 		if self.tabs.is_empty() {
 			return;
 		}
+		self.last_focus_in_scan_row
+			.set(self.active_tab().and_then(|tab| tab.scan_row).is_some_and(|row| row.has_focus()));
 		if self.active_tab().is_some_and(|tab| tab.text_ctrl.has_focus()) {
 			self.last_focus_in_text.set(true);
 		} else if self.notebook.has_focus() {
@@ -52,7 +74,10 @@ impl DocumentManager {
 	/// The read-only `RichEdit` emits no focus event on re-activation and `SetFocus` on an already focused window emits nothing; the notebook is skipped because its native control announces its tab and a whole-control event would swallow that.
 	#[cfg(target_os = "windows")]
 	pub fn announce_focus(&self) {
-		if !self.last_focus_in_text.get() {
+		// A button says so itself when it takes the focus.
+		if !self.last_focus_in_text.get()
+			|| self.active_tab().and_then(|tab| tab.scan_row).is_some_and(|row| row.has_focus())
+		{
 			return;
 		}
 		if let Some(tab) = self.active_tab() {

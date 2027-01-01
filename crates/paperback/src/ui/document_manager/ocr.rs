@@ -48,8 +48,7 @@ pub(super) struct OcrJob {
 /// Paragraph joining is for PDFs and Paperback's own scans, whose lines are wrapped prose; other comics' lines are balloons and belong apart.
 pub(super) fn joins_lines(file_path: &Path) -> bool {
 	let extension = file_path.extension();
-	extension.is_some_and(|extension| extension.eq_ignore_ascii_case("pdf"))
-		|| (extension.is_some_and(|extension| extension.eq_ignore_ascii_case("cbz")) && archive::is_scan(file_path))
+	extension.is_some_and(|extension| extension.eq_ignore_ascii_case("pdf")) || is_own_scan(file_path)
 }
 
 /// The renderer hands anything but PDFs and comics to the PDF engine, so "Include text pages" on an EPUB would otherwise start a job it can't open.
@@ -77,7 +76,7 @@ pub(super) fn restore_saved_pages(session: &mut DocumentSession, saved: &Path, j
 /// A scan carries its own text, beside each page's image; anything recognized since (Recognize Current Page, Batch OCR) is in the saved-pages store and read over it.
 pub(super) fn restore_recognized(session: &mut DocumentSession, local_path: &Path, join: bool) {
 	let saved = saved_pages_of(local_path);
-	if is_cbz(local_path) && archive::is_scan(local_path) {
+	if is_own_scan(local_path) {
 		let mut pages: BTreeMap<i32, Vec<RecognizedLine>> = archive::recognized_pages(local_path).into_iter().collect();
 		pages.extend(load_pages(&saved));
 		apply_saved(session, pages.into_iter().collect(), join, local_path);
@@ -86,8 +85,9 @@ pub(super) fn restore_recognized(session: &mut DocumentSession, local_path: &Pat
 	}
 }
 
-fn is_cbz(path: &Path) -> bool {
-	path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("cbz"))
+/// Whether Paperback scanned it, rather than a comic in the same kind of archive.
+pub(super) fn is_own_scan(path: &Path) -> bool {
+	path.extension().is_some_and(|extension| extension.eq_ignore_ascii_case("cbz")) && archive::is_scan(path)
 }
 
 fn apply_saved(session: &mut DocumentSession, saved_pages: Vec<(i32, Vec<RecognizedLine>)>, join: bool, from: &Path) {

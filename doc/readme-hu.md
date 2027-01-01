@@ -1,54 +1,420 @@
-<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback – 1.3-as verzió
 
 ## Bevezetés
 
-A Paperback e-könyvek, dokumentumok és hangoskönyvek olvasóprogramja. Az EPUB-könyvek, PDF-fájlok, Word-fájlok és más dokumentumok egymás mellett, külön lapokon nyílnak meg, és mindegyikben ugyanazokkal a parancsokkal navigálhat, kereshet és helyezhet el könyvjelzőt. Bármelyiket fel is tudja olvasni.
+A Paperback több mint harminc formátumban nyit meg e-könyveket, dokumentumokat és hangoskönyveket. Mindegyik külön lapot kap, és ugyanazokkal a parancsokkal mozoghat, kereshet és tehet könyvjelzőt mindegyikben. A Paperback fel is tud olvasni, és a papírt be tudja szkennelni, majd szöveggé alakítani. Képernyőolvasókkal teljes körűen működik, és ha szemmel olvas, módosíthatja a betűtípust, a színeket és a térközöket.
 
-A Paperback teljes mértékben együttműködik a képernyőolvasókkal, de nem csak vak olvasóknak készült: a betűtípust, a betűméretet, a színeket és a térközöket is saját igény szerint választhatja meg.
+Azért készítettem, mert minden olvasnivalóhoz más alkalmazásra volt szükségem. Az egyetemen a tanáraim PowerPoint- és Word-fájlokat küldtek, a PDF-eim webböngészőben nyíltak meg, a saját könyveim többsége pedig EPUB volt, amihez megint egy másik alkalmazás kellett. Vak vagyok, így ez minden alkalommal egy másik parancskészlet megtanulását is jelentette. Egy nyáron leültem, hogy pár napig egy jobb megoldáson dolgozzam, és ebből lett az az olvasó, amelyre szükségem volt. Ha egy könyv nem nyílik meg benne rendesen, [küldje el nekem](https://paperback.dev/support), és kijavítom.
 
-## Rendszerkövetelmények
+## Első lépések
 
-A Paperback Windows 10 vagy újabb, macOS 15 vagy újabb, valamint a legtöbb Linux-rendszeren fut. iPhone-on és iPaden iOS 17 vagy újabb, Androidon pedig Android 7 vagy újabb szükséges hozzá. A telefonos alkalmazások az App Store-ban és a Google Playen érhetők el.
+### A Paperback telepítése
 
-## Funkciók
+A Paperbacket a [paperback.dev/downloads](https://paperback.dev/downloads) oldalról töltheti le. Ingyenes Windows 10 és újabb, macOS 15 és újabb, valamint a legtöbb Linux rendszeren.
 
-* Az olvasás megkezdéséhez semmi mást nem kell telepíteni.
-* A nagy könyvek is egy pillanat alatt megnyílnak, még régi számítógépen is.
-* Tetszőleges számú dokumentumot tarthat megnyitva lapokon.
-* Minden megnyitott dokumentumban pontosan megjegyzi az olvasási pozíciót.
-* Ha kéri, megjegyzi, mely dokumentumok voltak megnyitva a program bezárásakor, és a következő indításkor újra megnyitja őket.
-* Számos képernyőolvasó böngészési módjához hasonló navigációs funkciókat kínál, amelyekkel gyorsan és egyszerűen mozoghat a dokumentumokban.
-* Sokoldalú keresési párbeszédpanel, többek között keresési előzményekkel és a reguláris kifejezések támogatásával.
-* Teljesen hordozható módon is futtatható, de telepíthető is, ekkor a fájltársítások automatikusan beállnak.
-* Több mint húsz formátumot nyit meg; ezeket a Jelenleg támogatott fájltípusok című rész sorolja fel.
-* A könyvet úgy tördeli, hogy látva is kényelmesen olvasható legyen: a képek a helyükön maradnak, a címsorok körül hely van, választható a papírszínű oldal, a Beállítások > Megjelenés alatt pedig a sorok hossza nagyjából a megadott számú karakterre korlátozható, így a képernyőolvasó is soronként olvassa őket.
-* Bármelyik dokumentumot felolvassa a kiválasztott beszédhangon, tetszőleges sebességgel.
-* Hangoskönyveket is lejátszik, állítható sebességgel és olyan könyvjelzőkkel, amelyek a pontos időpontot jegyzik meg.
-* A szkennelt PDF-oldalakat a Windows és a macOS beépített szövegfelismerésével, Linuxon pedig a Tesseract segítségével teszi olvashatóvá.
-* Papírdokumentumokat szkennel síkágyas vagy lapadagolós szkennerről, minden lépést hangosan bejelent, és a szöveget szövegfelismeréssel olvashatóvá teszi.
-* Könyvjelzők és jegyzetek, hogy megjelölhesse, hol tart, és később visszatérhessen oda.
-* Minden billentyűparancs módosítható.
-* Dokumentumokat közvetlenül http- és https-hivatkozásokról is megnyit, és újra letölti őket, amikor ismét megnyitja őket, vagy megnyomja az `F5` billentyűt; az olvasási pozíció és a könyvjelzők ilyenkor is megmaradnak. A korábban megnyitott dokumentumok visszaállításakor a hivatkozásról megnyitottak közül a legfeljebb 2 MB méretűeket tölti le újra.
-* Része a `pb` parancssori eszköz, amely bármely támogatott dokumentumot HTML-ként, Markdownként vagy egyszerű szöveges formátumba alakít. Egyszerre tetszőleges számú dokumentumot feldolgoz, a `*.pdf` és a hasonló mintákat maga bontja ki, így ugyanaz a parancssor Windowson is működik, és dokumentumonként egy fájlt írhat egy mappába, így több dokumentumot egy időben konvertálhat (`--jobs` beállítja, hány fájlt). A `--files-from` kapcsolóval a dokumentumok listáját fájlból vagy a szabványos bemenetről (stdin) is beolvashatja, és közvetlenül http- és https-hivatkozásokról is konvertálhat dokumentumokat.
-* Windowson és macOS-en a Pneuma Solutions akadálymentesítő szolgáltatásával, a Scribe for Documents segítségével is konvertál dokumentumokat, és az eredményt már érkezés közben olvashatja.
+* Windowson futtassa a telepítőt. A telepítő megkérdezi, hogy a Paperback legyen-e az alapértelmezett alkalmazás az EPUB-könyvekhez és a PDF-ekhez. Ha a Windows figyelmeztet, hogy nem ismeri az alkalmazást, válassza a „További információ”, majd a „Futtatás mindenképpen” lehetőséget.
+* macOS-en nyissa meg a `.dmg` fájlt, és húzza a Paperbacket az Alkalmazások mappába.
+* Linuxon töltse le az AppImage fájlt, tegye futtathatóvá, és indítsa el. Első alkalommal ugyanazokat a kérdéseket teszi fel, mint a Windows-telepítő.
 
-## Képernyőolvasó-kompatibilitás
+Hordozható változat is van, amelyet USB-meghajtón is tarthat. Windowson csomagolja ki a `.zip` fájlt, Linuxon a `.tar.gz` fájlt, és a mappából futtassa a Paperbacket. A beállítások, az olvasási pozíciók és a könyvjelzők is ebben a mappában tárolódnak. Ne tegye a Program Files mappába, mert a Paperback ott nem tud semmit menteni.
 
-A Paperback minden elterjedt képernyőolvasóval jól működik. A JAWS felhasználóinál azonban két ismert probléma van.
+### Az első könyv megnyitása
 
-### A JAWS és a braille-kijelzők
+Nyomja le a `Ctrl+O` billentyűparancsot, válasszon ki egy fájlt, és kezdje el az olvasást a nyílbillentyűkkel vagy a képernyőolvasó folyamatos felolvasási parancsával. Mac gépen a `Cmd` billentyűt használja mindenhol, ahol ez az útmutató a `Ctrl` billentyűt említi, hacsak másként nem jelzi.
 
-Ha a JAWS-t braille-kijelzővel használja, előfordulhat, hogy a hosszú bekezdések csonkák lesznek, amikor a kijelző navigációs gombjaival előre léptet. A hiba a Bekezdés felolvasása parancsot is érinti. Ez a JAWS hibája a RICHEDIT50W szövegvezérlő kezelésében, nem magáé a Paperbacké, és elég sokáig tartott, mire megoldódott – ami nem meglepő, ha figyelembe vesszük, milyen lelkesen szokott reagálni a Vispero a nyílt forráskódú szoftverekkel kapcsolatos hibajelentésekre.
+A Paperback mindig megjegyzi, hol hagyta abba az olvasást, és a következő indításkor újra megnyitja azt, ami nyitva volt. Ha azt szeretné, hogy üresen induljon, kapcsolja ki az „Előzőleg megnyitott dokumentumok visszaállítása indításkor” beállítást a Beállítások Általános lapján.
 
-A megkerülő megoldás, amely hónapokig tartó várakozás után végül a JAWS vitacsoportjában került elő: szerkessze a `paperback.jcf` fájlt, és a „Braille-leképezés és léptetés” beállításnál válassza a „Ha van, mindig a DOM használatával.” lehetőséget. Érdemes a „Szöveg léptetése bekezdésenként” beállítást is bekapcsolni, különben a kijelző az aktív bekezdésen marad, és nem lép tovább. Ha mindkét beállítás érvényben van, a léptetésnek megfelelően kell működnie.
+Tetszőleges számú dokumentumot megnyithat, mindegyiket a saját lapján. A `Ctrl+Tab` billentyűparancs lépked közöttük, a `Ctrl+R` pedig felsorolja az összes dokumentumot, amelyet valaha megnyitott.
 
-### A JAWS és a Paperback üzenetei
+### Az első tíz billentyű, amelyet érdemes megtanulni
 
-A Paperback az olyan üzeneteket, mint a „Nincsenek oldalak.” vagy az „Ehhez a dokumentumhoz nem tartozik hang.”, akadálymentességi értesítésként küldi; ez teszi lehetővé, hogy a képernyőolvasó akkor is kimondja őket, ha éppen mást mond. A JAWS csak akkor reagál ezekre, ha az alkalmazáshoz be van kapcsolva az „Elérhető értesítési események engedélyezése” beállítás, egyes gépeken pedig nincs bekapcsolva.
+A Paperback számos billentyűparancsa egyetlen betű, hasonlóan azokhoz, amelyeket a képernyőolvasó a weboldalakon használ. Ezzel a tíz billentyűvel a legtöbb könyvben eligazodhat, a többi a [Billentyűparancsok](#keyboard-shortcuts) részben található:
 
-Ha a JAWS semmit sem mond, amikor olyan billentyűt nyom meg, amelynek valamit be kellene jelentenie, nyissa meg a Beállítási központot, miközben a Paperback van előtérben (`Insert+6`), keressen rá az „értesítés” szóra, és jelölje be az „Elérhető értesítési események engedélyezése” beállítást. Ez a `paperback.jcf` fájlba írja a beállítást, így csak a Paperbackre vonatkozik.
+* `Ctrl+T` megnyitja a tartalomjegyzéket.
+* `H` a következő címsorra ugrik.
+* `]` a következő szakaszra ugrik, ami a legtöbb e-könyvben a következő fejezet.
+* `K` a következő hivatkozásra ugrik, az `Enter` pedig megnyitja azt.
+* `Alt+Left` (macOS-en `Cmd+[`) visszavisz oda, ahol a hivatkozás követése vagy az ugrás előtt volt.
+* `Ctrl+F` szöveget keres, az `F3` (macOS-en `Cmd+G`) pedig megkeresi a következő találatot.
+* `=` bejelenti, hogy a könyv hányadánál tart.
+* `Ctrl+Shift+B` könyvjelzőt helyez el.
+* `Ctrl+Space` (macOS-en `Control+Space`) felolvassa a könyvet, hangoskönyv esetén pedig lejátssza.
+* `Ctrl+F4` (macOS-en `Cmd+W`) bezárja a könyvet.
+
+A `Shift` billentyűt egy betűvel együtt lenyomva az ellenkező irányba ugorhat. A szakaszoknál ez a `[`.
+
+Ha azt hallja, hogy „Nincsenek címsorok.”, akkor a könyvben nincs címsor. Sok könyvben nincs.
+
+A Paperbackben minden billentyűparancsot módosíthat a Beállítások Általános lapján található Billentyűparancsok testreszabása funkcióval.
+
+## Tájékozódás a programban
+
+### Mozgás betűvel
+
+Ezek a betűk a következő ugyanilyen elemre lépnek, a `Shift` billentyűvel pedig az előzőre:
+
+* `H` a címsorokhoz, illetve `1`–`6` az adott szintű címsorokhoz.
+* `K` a hivatkozásokhoz.
+* `P` az oldalakhoz.
+* `L` a listákhoz, és `I` a lista elemeihez.
+* `T` a táblázatokhoz.
+* `G` a képekhez, és `F` az ábrákhoz.
+* `M` a képletekhez.
+* `S` az elválasztókhoz.
+
+A `]` és a `[` a következő, illetve az előző szakaszra lép. Listában vagy táblázatban a `,` a végén túlra viszi, a `Shift+,` pedig az elejére.
+
+A Paperback az utolsó elemnél megáll. Ha azt szeretné, hogy a dokumentum elejéről kezdje újra, kapcsolja be a „Körkörös navigáció” beállítást a Beállítások Olvasás lapján.
+
+### Hivatkozások, táblázatok és képletek
+
+Az `Enter` követi a hivatkozást, a táblázatot vagy képletet pedig külön ablakban nyitja meg, ahol a képernyőolvasó táblázat- és matematikai parancsai használhatók. A webhivatkozások a böngészőben nyílnak meg.
+
+Az `Alt+Left` (macOS-en `Cmd+[`) visszavisz a hivatkozás követése után, az `Alt+Right` (macOS-en `Cmd+]`) pedig újra előre lép.
+
+### A tartalomjegyzék és az elemlista
+
+A `Ctrl+T` megnyitja a tartalomjegyzéket azon a fejezeten, amelyben éppen jár. A HTML- és Markdown-dokumentumoknak nincs tartalomjegyzékük, ezért a Paperback a címsoraikból készít egyet.
+
+Az `F7` felsorolja a dokumentum összes címsorát, hivatkozását, oldalát, táblázatát vagy listáját. A Megjelenítés: listában választhatja ki, melyiket. Ez a leggyorsabb módja annak, hogy megtaláljon egy hivatkozást, ha csak arra emlékszik, mi állt benne.
+
+### Ugrás oldalra, sorra vagy százalékra
+
+* A `Ctrl+P` oldalra ugrik.
+* A `Ctrl+G` (macOS-en `Cmd+L`) sorra ugrik.
+* A `Ctrl+Shift+G` (macOS-en `Cmd+Shift+L`) százalékra ugrik.
+
+Az oldalszámokat a dokumentum adja meg, ezért sok e-könyvben egyáltalán nincsenek.
+
+### Keresés
+
+A `Ctrl+F` megnyitja a Keresést, az `F3` és a `Shift+F3` (macOS-en a `Cmd+G` és a `Cmd+Shift+G`) pedig a következő és az előző találatra ugrik anélkül, hogy újra meg kellene nyitni. A keresőmezőben a lefelé nyíllal lehet elővenni a korábbi kereséseket.
+
+Az Összes keresése felsorolja az összes találatot tartalmazó sort. Válasszon ki egyet, és nyomja meg az `Enter` billentyűt, hogy odaugorjon.
+
+A keresésnél megkülönböztetheti a kis- és nagybetűket, kereshet csak teljes szavakat, vagy használhat reguláris kifejezést. A Paperback kijelöli, amit talál. Ha azt szeretné, hogy csak a kurzort vigye oda, kapcsolja ki a „Talált szöveg kiemelése” beállítást a Beállítások Olvasás lapján.
+
+### Kijelölés és másolás
+
+Az összes szokásos kijelölő billentyű működik, az `F6` pedig minden megnyomásra egyre többet jelöl ki: először a szót, majd a mondatot, a sort, a bekezdést, az oldalt, végül az egész dokumentumot. A `Shift+F6` egy lépést visszalép, a `Ctrl+F6` pedig felolvassa a kijelölt szöveget.
+
+Hosszabb szövegrész másolásához nyomja meg az `Alt+F9` billentyűparancsot (macOS-en `Cmd+F9`) a szövegrész elején, lépjen a végére, majd nyomja meg az `Alt+F10` billentyűparancsot (macOS-en `Cmd+F10`), így a kettő közötti teljes szöveg a vágólapra kerül.
+
+## Könyvjelzők és jegyzetek
+
+### Könyvjelző beállítása
+
+Nyomja meg a `Ctrl+Shift+B` billentyűparancsot, ha könyvjelzőt szeretne tenni az aktuális helyre. Ha előbb kijelöl egy szövegrészt, a könyvjelző csak arra a szövegrészre vonatkozik. A szöveg nélküli hangoskönyvekben a könyvjelző a pontos időpontot őrzi meg.
+
+Könyvjelző eltávolításához nyomja meg a `B` vagy a `Shift+B` billentyűt, amíg a könyvjelzőre nem kerül, majd nyomja meg újra a `Ctrl+Shift+B` billentyűparancsot. Ha a könyvjelző kijelölt szövegen volt, törölje a könyvjelzők listájából.
+
+### Jegyzet hozzáadása
+
+A `Ctrl+Shift+N` jegyzettel ellátott könyvjelzőt hoz létre. Ha az aktuális helyen már van könyvjelző, a jegyzetet ahhoz adja hozzá, vagy lehetővé teszi a meglévő jegyzet szerkesztését. A `Ctrl+Shift+W` (macOS-en `Control+Shift+W`) a jegyzetet saját ablakban nyitja meg, ami hosszú jegyzeteknél hasznos.
+
+### Visszatérés hozzájuk
+
+A `B` és a `Shift+B` a könyvjelzők között lépked, az `N` és a `Shift+N` pedig a jegyzettel rendelkezők között. A Paperback először a jegyzetet olvassa fel, majd azt a sort, amelyen található.
+
+A `Ctrl+B` felsorolja az összeset, az olvasási pozícióhoz legközelebbivel kezdve. Az `Enter` megnyomásával az adott elemre ugorhat, a `Delete` megnyomásával pedig törölheti. A jegyzeteket innen is szerkesztheti. A `Ctrl+Alt+B` ugyanezt a listát nyitja meg, de csak a jegyzet nélküli könyvjelzőkkel, a `Ctrl+Alt+M` pedig csak a jegyzetekkel.
+
+Hang szólal meg, amikor könyvjelzőre lép, jegyzetnél pedig egy másik. Windowson akkor is megszólalhat, ha a szóban, sorban vagy bekezdésben, ahová lépett, bárhol van könyvjelző. Ezt módosíthatja, vagy kikapcsolhatja a hangokat a Beállítások Hang lapján a „Könyvjelző- és jegyzethangok” beállítással.
+
+### Ideiglenes könyvjelzők
+
+Néha csak meg szeretne nézni valamit anélkül, hogy elveszítené a helyét, és egy igazi könyvjelző túlzásnak tűnik. Nyomja meg a `/` billentyűt egy ideiglenes könyvjelző beállításához, böngésszen el, ameddig csak szeretne, majd nyomja meg a `\` billentyűt, hogy rögtön visszatérjen. Dokumentumonként egy ilyen könyvjelző van, és a Paperback újraindítása után is megmarad.
+
+### Exportálás és importálás
+
+A `Ctrl+Shift+E` egy `.paperback` fájlba menti a könyvjelzőket, a jegyzeteket és az olvasási pozíciót, a `Ctrl+Shift+I` pedig importál egyet. A telefonos alkalmazások ugyanezeket a fájlokat használják. Ha egy könyv mellett van ilyen fájl ugyanazzal a névvel, a Paperback a könyv megnyitásakor felajánlja az importálását. Az importálás lecseréli a könyvben már meglévő könyvjelzőket.
+
+A `Ctrl+Alt+E` szöveges vagy HTML-fájlba menti a könyvjelzőket és a jegyzeteket, hogy el lehessen olvasni vagy el lehessen küldeni valakinek.
+
+## Hallgatás
+
+A Paperback bármilyen dokumentumot fel tud olvasni, és hangoskönyveket is lejátszik. A `Ctrl+Space` (macOS-en `Control+Space`) mindkettőt elindítja és leállítja.
+
+### Felolvasás
+
+Nyomja meg a `Ctrl+Space` billentyűparancsot, és a Paperback elkezdi a felolvasást a kurzortól. Ez Windowson és macOS-en működik, Linuxon egyelőre nem.
+
+A kurzor követi a felolvasást, és ha elmozdítja, a felolvasás onnan folytatódik. Egy mondat közepén is megnyomhatja a `H` billentyűt, vagy használhatja a Keresést, és közben tovább hallgathatja a szöveget.
+
+* A `'` a következő bekezdésre ugrik, a `;` pedig egy bekezdéssel visszalép.
+* A `Ctrl+Shift+.` gyorsabban, a `Ctrl+Shift+,` lassabban olvas.
+* A `Ctrl+'` hangosabbá, a `Ctrl+;` halkabbá teszi a felolvasást.
+
+Windowson a fejhallgatón vagy a billentyűzeten található lejátszás, szünet és ugrás gombok is működnek. A felolvasás leáll, ha másik dokumentumra vált.
+
+### Beszédhang kiválasztása
+
+A beszédhangok a Beállítások Hang lapján, a Felolvasás csoportban találhatók, a beszédsebességgel és a hangmagassággal együtt. A Minta lejátszása segítségével meghallgatható a kiválasztott beszédhang. Az egyes bekezdések után legfeljebb egy másodperces szünetet is be lehet illeszteni.
+
+Windowson a motorok listája is megjelenik:
+
+* Az OneCore az alapértelmezett, és a Windowshoz tartozó beszédhangokat tartalmazza.
+* A SAPI 5 a legtöbb megvásárolt vagy saját maga által telepített beszédhangot tartalmazza, a régi 32 bites beszédhangokat is beleértve. Ha ugyanaz a beszédhang 32 és 64 bites változatban is megvan, a 32 bites elrejthető.
+* A SAPI 4 nagyon régi szintetizátorokat tartalmaz, például a Microsoft Samet. Csak akkor jelenik meg a listában, ha telepítve van.
+
+Ha egy könyvnek saját beszédhangot szeretne adni, nyissa meg a Beállításokat az adott könyvben, válassza ki a beszédhangot, majd jelölje be a „Beszédhang, sebesség és hangmagasság használata csak ennél a könyvnél” jelölőnégyzetet.
+
+### A kiejtési szótár
+
+Ha egy beszédhang újra és újra rosszul ejt ki egy szót, a Beállítások Hang lapján található Kiejtési szótárral javíthatja. Válassza a Hozzáadás lehetőséget, írja be a szót a Minta mezőbe, a kívánt kiejtést pedig a Helyettesítő szöveg mezőbe. A kis- és nagybetűknek egyezniük kell. Ha a helyettesítő szöveget üresen hagyja, a szót a program kihagyja.
+
+Egy szabály vonatkozhat minden beszédhangra vagy csak néhányra. Ha a „Csak teljes szavak” be van jelölve, az „Ann” szabály nem érinti az „Annual” szót.
+
+Reguláris kifejezések is használhatók. Állítsa a „Mire vonatkozik” beállítást „Teljes bekezdés” értékre, majd jelölje be a „Reguláris kifejezés” jelölőnégyzetet. A helyettesítő szövegben a `\1` az első csoport által illesztett szöveget jelenti.
+
+### Hangoskönyvek
+
+A Paperback lejátssza az M4B-, MP3-, FLAC-, Ogg-, Opus-, WAV- és AIFF-fájlokat, a DAISY-könyveket, valamint az MP3- vagy M4B-fájlokat tartalmazó zip-archívumokat. Megjegyzi a pontos időpontot, ahol abbahagyta.
+
+* A `'` és a `;` 10 másodperccel előre-, illetve visszaugrik. A `Shift+'` és a `Shift+;` ezt 5 másodperc és egy óra közötti tetszőleges értékre módosítja.
+* A `Ctrl+Shift+.` és a `Ctrl+Shift+,` a lejátszási sebességet módosítja 0,5x és 4x között. Ez az összes hangoskönyvre érvényes.
+* A `Ctrl+'` és a `Ctrl+;` a hangerőt módosítja 10% és 200% között. Minden könyvnek saját hangereje van.
+* A `Ctrl+J` egy időpontra ugrik, például `1:23:45`. Megadhatja a `+5:00` értéket is, hogy öt percet előreugorjon, vagy a `-5:00` értéket, hogy ugyanennyit visszalépjen. Ez egyes DAISY-könyveknél nem működik, mert nem adják meg a felvételek hosszát.
+* Az `=` bejelenti, hogy hol tart a könyvben, a `Shift+=` pedig azt, hogy hol tart a fejezetben.
+
+Egyes DAISY-könyvek a felvétel mellett a teljes szöveget is tartalmazzák. Ezeknél a kurzor követi a narrációt, és ha egy címsorra ugrik, a felvétel is oda ugrik. Ezt kikapcsolhatja a Beállítások Hang lapján a „Kurzor szinkronizálása a hanglejátszással” beállítással.
+
+Ha az ugrás megáll a fejezet végén, kapcsolja be ugyanezen a lapon a „A fejezet végén túli tekerés a következő fejezetben folytatódik” beállítást.
+
+### Az elalvási időzítő
+
+A `Ctrl+Shift+S` billentyűparanccsal elalvási időzítőt lehet beállítani. Amikor az idő lejár, a Paperback elmenti az olvasási pozíciót, majd bezárul. A megszakításhoz nyomja meg újra a `Ctrl+Shift+S` billentyűparancsot. Az állapotsor mutatja, mennyi idő van hátra.
+
+## Szkennelés és szövegfelismerés
+
+A szövegfelismerés a szöveget ábrázoló képet olvasható szöveggé alakítja. A Paperback a Windowsba és a macOS-be beépített szövegfelismerést használja, amely a rendszerbeállításokban hozzáadott nyelveket ismeri fel. Linuxon telepítse a Tesseractot és a hozzá tartozó nyelvi csomagokat a csomagkezelővel.
+
+### Szkennelt PDF-ek
+
+Egyes PDF-ek csak az oldalaik képeiből állnak. A Paperback mindegyiknél ezt jeleníti meg: „[Csak kép. Szövegfelismeréshez nyomja meg az Entert.]”, és ha ott megnyomja az `Enter` billentyűt, felismeri az adott oldal szövegét.
+
+Az összes oldal felismeréséhez nyomja meg a `Ctrl+Shift+O` billentyűparancsot a Kötegelt szövegfelismeréshez, majd válassza a Felismerés lehetőséget. Helyette oldaltartományt is megadhat. Kihagyja azokat az oldalakat, amelyeken már van szöveg, kivéve ha bejelöli a „Szöveges oldalak is” lehetőséget. A leállításhoz nyomja meg újra a `Ctrl+Shift+O` billentyűparancsot.
+
+Egyes PDF-ekben értelmetlen a szöveg, általában azért, mert valaki más rosszul végezte el a szövegfelismerést. A `Ctrl+Shift+R` újra felismeri az aktuális oldalt, és lecseréli a korábbi szöveget. Képregényeknél is működik.
+
+A Paperback elmenti a felismert szöveget, így a dokumentum következő megnyitásakor is megvan.
+
+### A képeken lévő szöveg
+
+Nyomja meg az `Enter` billentyűt egy képen, hogy felismerje a rajta lévő szöveget. Ha a kép egyben hivatkozás is, az `Enter` követi a hivatkozást, a szövegfelismerés parancsa pedig a helyi menüben (`Shift+F10`) érhető el. Ugyanez a menü a képet fájlba is menti.
+
+### Papír szkennelése
+
+A Fájl > Dokumentum szkennelése a szkennerrel beszkenneli a papírt, és dokumentumként megnyitja. A Paperback felolvassa az egyes lépéseket, a szkenner saját ablaka pedig soha nem nyílik meg.
+
+Itt minden olyan szkennernek működnie kell, amely a rendszer saját szkennelőalkalmazásában működik, a hálózatiakat is beleértve. Linuxon telepítse a `sane-utils` csomagot, hálózati szkennerekhez pedig a `sane-airscan` csomagot.
+
+Első alkalommal a Paperback megkeresi a szkennereket, és listázza őket. Ezután az utoljára használtat használja. A Más szkennerek keresése újra keres. A következőket választhatja ki:
+
+* Forrás: a síkágyas, vagy a lapadagolóban lévő dokumentum minden lapjának egyik vagy mindkét oldala.
+* Szín: szürkeárnyalatos vagy színes. A szövegfelismerés mindkettővel egyformán jól működik, a szürkeárnyalatos fájlok mérete viszont a harmada.
+* Felbontás: a 300 DPI a legjobb szövegfelismeréshez.
+* Üres oldalak kihagyása: ez a lapadagolóhoz való, és alapértelmezés szerint ki van kapcsolva. Az az oldal, amelyen csak halvány aláírás van, üresnek tűnhet.
+
+A Paperback szkennerenként megjegyzi ezeket a beállításokat.
+
+### A síkágyas szkenner használata
+
+Helyezzen egy oldalt lefelé fordítva az üvegre, és válassza a Szkennelés lehetőséget. A Paperback feldolgozza az oldalt, és közli az eredményt, például: „1. oldal: 245 szó.” Helyezze le a következő oldalt, és nyomja meg az `Enter` billentyűt, vagy ha végzett, nyomja meg az `Escape` billentyűt.
+
+Ha egy oldal üresnek tűnik, valószínűleg rossz oldalával van felfelé. Fordítsa meg, és válassza az Újraszkennelés lehetőséget, vagy válassza a Kihagyás lehetőséget, ha ki szeretné hagyni. Ha egy oldalon nagyon kevés a szöveg, vagy a szöveg túlnyúlik a szélén, valószínűleg nem egyenesen került az üvegre, és ilyenkor a Paperback az Újraszkennelést is felajánlja.
+
+### A lapadagoló használata
+
+Töltse be az oldalakat, és válassza a Szkennelés lehetőséget. A dokumentum megnyílik, amint az első oldal beolvasása megtörtént, és a többi oldal szkennelése közben már olvashat. Ha a lapadagoló kiürült, a Paperback bejelenti, hány oldalt szkennelt, és melyekkel volt probléma. Töltsön be további oldalakat, és nyomja meg az `Enter` billentyűt, hogy ugyanahhoz a dokumentumhoz kerüljenek, vagy nyomja meg az `Escape` billentyűt a befejezéshez.
+
+A fejjel lefelé vagy oldalirányban betöltött oldalakat a program a síkágyas szkenneren és a lapadagolóban is a megfelelő irányba fordítja.
+
+Ha az „Üres oldalak kihagyása” be van kapcsolva, a program mindig megtartja a tintát tartalmazó oldalt, akkor is, ha a szövegfelismerés nem tudja elolvasni. A fényképek és a kézírás megmaradnak. Ha a beállítás ki van kapcsolva, az üres oldalak is megmaradnak, és a Paperback bejelenti, melyek voltak ezek.
+
+A szkennelést nem lehet elmenteni vagy bezárni, amíg az utolsó oldalát el nem olvasta a program.
+
+### Szkennelés mentése
+
+A Fájl > Szkennelés mentése másként az oldalakat a bennük lévő szöveggel együtt képregényarchívumként (`.cbz`) menti el. A Paperback bármelyik számítógépen megnyitja a fájlt anélkül, hogy újra szövegfelismerést kellene futtatnia, a többi képregényolvasó pedig megjeleníti az oldalakat.
+
+Menthet PDF-fájlt, illetve minden oldalról JPEG-képet is, hogy kinyomtassa vagy elküldje valakinek. Ezek csak a képeket tartalmazzák, a szöveget nem, ezért a Paperback a szkennelést továbbra is mentetlennek tekinti. Ha csak a szövegre van szüksége, használja a Fájl > Exportálás parancsot.
+
+A Paperback rákérdez, mielőtt bezár egy nem mentett szkennelést. Ha úgy lép ki, hogy egy ilyen még meg van nyitva, vagy ha a Paperback összeomlik, a szkennelés a következő indításkor is megvan.
+
+## Braille-könyvek
+
+A Paperback megnyitja a BRF-, PEF-, eBraille- és BES-fájlokat, valamint a BARD braille-könyveit, és visszaalakítja őket nyomtatott szöveggé. Ezek működnek a felolvasással, a Keresés funkcióval és minden mással, mint bármelyik másik könyv.
+
+Az angol nyelvű BRF-fájlok nem jelzik, hogy EBAE vagy UEB kódolásúak, ezért a Paperback a szövegből következtet rá. Ha téved, válassza ki a helyes kódot a Nézet > Braille-kód menüben. Más nyelvek esetén a Beállítások Dokumentumok lapján, „A BRF- és PEF-könyvek braille-kódja” alatt adhatja meg a kódot. Az eBraille- és a BARD-könyvek megadják, melyik kódot használják.
+
+A japán könyvek kanaként jelennek meg, mert a braille nem rögzíti a kandzsikat.
+
+Ha braille-kijelzőn olvas, kapcsolja be a Dokumentumok lapon a „Braille-könyvek megtartása braille formában, braille-kijelzőn való olvasáshoz” beállítást. Ilyenkor a braille úgy jelenik meg, ahogyan le volt írva.
+
+## A könyvek megjelenésének módosítása
+
+Ezek mind a Beállítások Megjelenés lapján találhatók:
+
+* Betűtípus, a hozzá tartozó mérettel és színnel. A Betűtípus kiválasztása megnyitja a rendszer betűtípusablakát.
+* Háttérszín. A Papírszín használata meleg, törtfehér színt ad, vagy meleg, szinte fekete színt, ha a szöveg világos.
+* Sortörés, amelyet a `Ctrl+Alt+W` billentyűparanccsal is be- és kikapcsolhat.
+* A Sorhossz korlátozása a sorokat a megadott, 20 és 200 közötti karakterszám körül tartja. Bekapcsolt sortörés szükséges hozzá. A képernyőolvasó a rövidebb sorokat is felolvassa.
+* Sor-, bekezdés- és betűköz.
+* Szöveg igazítása.
+
+A `F11` (macOS-en `Control+Cmd+F`) teljes képernyős módot kapcsol be.
+
+## A dokumentumok olvasási módjának módosítása
+
+### Rossz sorrendben felolvasott PDF-ek
+
+A PDF-fájlok a szöveget tetszőleges sorrendben tárolhatják, és némelyikben a második hasáb szövege az első közepére kerül. Nyissa meg a Nézet > Oldalelrendezés menüt, és próbálja ki a következőket:
+
+* Az Automatikus a PDF által megadott sorrendet követi, és a sorokat bekezdésekké fűzi össze. Ez az alapértelmezett.
+* A Hasábok szerint figyelmen kívül hagyja ezt a sorrendet, és a hasábokat a szöveg oldalon belüli helye alapján állapítja meg.
+* A Hasábok szerint, minden sor külön ugyanezt teszi, de nem fűzi össze a sorokat. Versekhez és kódhoz jó választás.
+* A Minden sor külön, a dokumentum sorrendjében a PDF sorrendjét követi, a sorok összefűzése nélkül.
+
+A Paperback megjegyzi a választást az adott dokumentumhoz. Ha az összesnél módosítani szeretné, használja a Beállítások Dokumentumok lapját. Az XPS-fájlok ugyanígy működnek.
+
+A Paperback az minden oldalon ismétlődő élőfejeket és élőlábakat is eltávolítja. Ha ezzel olyasmi is eltűnik, amire szüksége van, kapcsolja ki a „Remove repeated page headers and footers” beállítást a Dokumentumok lapon.
+
+### Szövegfájlok hibás betűkkel
+
+Előfordulhat, hogy egy régi szövegfájl nem jelzi, melyik karakterkódolást használja, és a Paperback néha rosszul találja ki. Válassza ki a megfelelőt a Nézet > Újranyitás kódolással menüpontban, és a Paperback megjegyzi azt az adott fájlhoz. Ez egyszerű szövegnél, HTML-nél, Markdownnál és reStructuredTextnél működik.
+
+### Üres sorok a szövegfájlokban
+
+Ha egy TXT- vagy RTF-fájlban több üres sor követi egymást, a Paperback csak egyet jelenít meg. Ha egyet sem szeretne látni, kapcsolja be az „Üres sorok eltávolítása a TXT- és RTF-dokumentumokból” beállítást a Dokumentumok lapon. Hagyja kikapcsolva azoknál a könyveknél, amelyek sorait rögzített szélességnél törték meg, például a Project Gutenberg könyveinél, ahol az üres sor zárja le a bekezdést.
+
+### Matematikai képletek
+
+A Beállítások Dokumentumok lapján a „Matematikai képletek megjelenítése” beállítás határozza meg, hogyan jelennek meg a képletek a szövegben: AsciiMath (`x^2 + 1/2`), egyszerű szavakkal, Nemeth-braille-ként vagy Unified English Braille-ként. A felolvasás mindig szavakkal mondja fel őket. Ha képleten megnyomja az `Enter` billentyűt, a képlet megnyílik a képernyőolvasó saját matematikai parancsaihoz.
+
+A Paperback a Markdownban a dollárjelek közötti szöveget matematikai képletként olvassa. Ha a fájlokban a dollárjelek árakat jelölnek, kapcsolja ki ezt ugyanezen a lapon.
+
+### Hivatkozások, képek és táblázatok
+
+Ezek szintén a Dokumentumok lapon találhatók:
+
+* A „Hivatkozások megjelölése a szövegben” beállítás teszi lehetővé, hogy a képernyőolvasó kimondja: „hivatkozás”. Windowson és macOS-en alapértelmezés szerint be van kapcsolva.
+* A „Képek és ábrák elrejtése” eltávolítja a képeket és a leírásukat a szövegből. A szkennelt oldalak és a képregények megtartják a sajátjukat.
+* A „Táblázatok megjelenítése a szövegben” a táblázat szövegét a dokumentumban jeleníti meg. Kapcsolja ki, ha inkább minden táblázathoz egy hivatkozást szeretne.
+
+### Több verziós könyvek
+
+Egyes EPUB-könyvek ugyanannak a szövegnek több verzióját is tartalmazzák, például az eredetit és egy fordítást. Az `F8` a következő verzióra ugrik, a `Shift+F8` pedig az előzőre. Ugyanannál a szövegrésznél marad, amelyet olvasott, és a Paperback bejelenti, hogy melyik verzió az.
+
+A `Ctrl+F8` (macOS-en `Cmd+F8`) felsorolja a verziókat. Ha itt egyet megszüntet a jelölését, az `F8` ebben a könyvben átugorja.
+
+A Paperback a könyvet abban a verzióban nyitja meg, amelyet az Ön nyelvéhez jelöltek meg, ennek hiányában az elsőben. Miután kiválasztott egy verziót, a könyvet a továbbiakban abban nyitja meg.
+
+### Módosuló fájlok és a webről származó fájlok
+
+Ha egy megnyitott fájl megváltozik, a Paperback újra beolvassa, és megtartja az olvasási pozíciót. Ezt kikapcsolhatja a Beállítások Általános lapján, és az `F5` billentyűvel saját kezűleg is elvégezheti az újraolvasást.
+
+A `Ctrl+L` (macOS-en `Cmd+Option+O`) megnyit egy dokumentumot webhivatkozásról. Az `F5` újra letölti. A Paperback indításakor újra letölti azokat a megnyitott dokumentumokat, amelyek legfeljebb 2 MB méretűek voltak.
+
+### Az eredeti dokumentum
+
+A `Ctrl+Shift+V` megnyitja az olvasott dokumentumot a Webes nézetben, amely egy kis böngészőablak. Az `Escape` bezárja. A `Ctrl+U` új lapon megnyitja a dokumentum forrását.
+
+## Exportálás
+
+A `Ctrl+E` egyszerű szövegként exportálja a dokumentumot. A Fájl > Exportálás menüben HTML és Markdown is elérhető, ezek megőrzik a címsorokat, a hivatkozásokat és a listákat. Az Eszközök > Kijelölés exportálása csak a kijelölt szöveget exportálja, a három formátum bármelyikében.
+
+Ha sok fájlt szeretne egyszerre konvertálni, használja a [pb](#pb-the-command-line-tool) eszközt.
+
+## Scribe for Documents
+
+A Scribe for Documents a Pneuma Solutions online szolgáltatása dokumentumok akadálymentesítésére. Beolvassa a szkennelt oldalakat, és leírja a képeket. Fiókra van szükség hozzá, és minden konvertált oldal egyet használ fel a Scribe-oldalak közül. A Paperback Windowson és macOS-en működik együtt vele.
+
+### Bejelentkezés
+
+Válassza a Beállítások Scribe lapján a Bejelentkezés lehetőséget, jelentkezzen be a böngészőben, majd térjen vissza a Paperbackhez. A lapon ezután látható, hány oldala maradt még, és itt találhatók a fiók beállításai az új konvertálásokhoz, például a nyelv, a beszédhang és a braille-tábla. Ezek meg vannak osztva a Scribe webhellyel.
+
+### Dokumentum konvertálása
+
+A Szolgáltatások > Scribe > Dokumentum konvertálása a megnyitott dokumentumot konvertálja, vagy egy másikat, amelyet Ön választ ki. A Paperback az indítás előtt megmondja, hány oldalt fog felhasználni. Ha nincs elég, a Scribe ingyenes előnézetet konvertál az első néhány oldalból.
+
+Az olvasást elkezdheti, amíg a többi rész konvertálása folyamatban van. PDF esetén az állapotsor mutatja, mennyi készült el.
+
+### A Scribe-dokumentumok
+
+A Szolgáltatások > Scribe > Saját dokumentumok listázza a fiókban lévő összes elemet. Megnyithat egy dokumentumot, áthelyezheti a kukába, vagy elmentheti EPUB-, Word-, PDF-, HTML-, braille-, DAISY-, MP3- vagy MOBI-fájlként. A fájl létrehozása eltarthat egy ideig. Ha megszakítja a folyamatot, a Scribe tovább dolgozik rajta, és a Mentés másként ismételt kiválasztásakor folytatódik.
+
+A konvertált dokumentum a Scribe-fiókban marad, a Paperback nem tart meg belőle másolatot. Mentse el fájlként, ha meg szeretné őrizni benne az olvasási pozíciót és a könyvjelzőket. A Scribe a kukában lévő dokumentumokat 7 nap után véglegesen törli.
+
+## iPhone, iPad és Android
+
+A Paperback elérhető az App Store-ban iPhone-ra és iPadre (iOS 17 és újabb), valamint a Google Playen Androidra (7 és újabb). Ugyanazokat a formátumokat nyitja meg, mint a számítógépen.
+
+### Könyv megnyitása
+
+Érintse meg a Könyv megnyitása elemet, vagy nyisson meg egy fájlt egy másik alkalmazásból, és válassza a Paperbacket. Ha nincs kéznél könyv, a Mintakönyv kipróbálása egy illusztrált, angol nyelvű *Alice Csodaországban* könyvet nyit meg.
+
+Tartsa hosszan lenyomva a Könyv megnyitása elemet, vagy használja a képernyőolvasó műveleteit a `.paperback` fájlok importálásához és exportálásához. iOS-en a Legutóbbi dokumentumok is itt található, Androidon pedig külön parancs van webhivatkozás megnyitásához.
+
+Androidnak saját fájlböngészője is van, amelyet a Beállításokban kapcsolhat be. Ehhez szükség van a Hozzáférés az összes fájlhoz engedélyre, és a nagy fájlokat előzetes másolás nélkül nyitja meg.
+
+### Felolvasás és Olvasás
+
+A lapok alatti kapcsolónak két állása van. Olvasás módban a szöveget a képernyőolvasóval vagy szemmel olvassa. Felolvasás módban a Paperback felolvassa a szöveget, és a háttérben, illetve lezárt képernyő mellett is tovább szól. A hangoskönyvek Felolvasás módban a saját felvételüket játsszák le.
+
+A Felolvasás nézet megjeleníti az aktuális fejezetet és a Haladás a könyvben csúszkát, amely egyszerre egy százalékot lép a könyvben. Androidon a Show Chapter Progress beállítás azt is megmutatja, hogy hol tart a fejezetben.
+
+### Az olvasósáv
+
+A képernyő alján lévő sáv tartalma:
+
+* Az, hogy mi szerint lépjen, például bekezdés, címsor vagy oldal. A módosításhoz legyintsen rajta felfelé vagy lefelé.
+* Előző, lejátszás és következő.
+* A beszédsebesség. A módosításhoz legyintsen felfelé vagy lefelé.
+
+A lejátszás gombon is legyinthet felfelé vagy lefelé a lépéshez. Ha mindig így használja, kapcsolja be a „Hide previous and next buttons” beállítást a Beállításokban. A „Felfelé legyintés előre léptet” beállítás megadja, hogy a legyintések melyik irányba lépjenek.
+
+### Könyvjelzők és jegyzetek
+
+A felül lévő könyvjelző gomb könyvjelzőt helyez a bekezdésre, vagy eltávolítja a már meglévő könyvjelzőt. A szöveg nélküli hangoskönyvekben a pontos időpontot menti el. Nyomja hosszan, vagy használja a hozzá tartozó képernyőolvasó-műveleteket, ha jegyzetet szeretne írni, vagy meg szeretné nyitni a könyvjelzők listáját.
+
+Az Olvasás nézetben minden bekezdéshez tartoznak képernyőolvasó-műveletek a könyvjelzőhöz és a jegyzethez. iOS-en a VoiceOver rotorjában is megtalálható a Könyvjelzők. A Felolvasás nézetben a bekezdés jegyzete alatta jelenik meg, és a szerkesztéséhez elég megérinteni.
+
+A listában iOS-en legyintsen a könyvjelzőre, Androidon nyomja hosszan, ha szerkeszteni szeretné a jegyzetét, vagy törölni szeretné. A képernyőolvasó-műveletekkel ugyanezt elvégezheti.
+
+Ha egy könyvben már vannak könyvjelzők, az olvasósávon lépkedhet közöttük.
+
+### További lehetőségek
+
+Ez a menü minden mást tartalmaz:
+
+* A Tartalomjegyzék ott nyílik meg, ahol éppen olvas.
+* Az Elemek felsorolja a dokumentum címsorait vagy hivatkozásait.
+* A Keresés ugyanúgy működik, mint a számítógépen. Felolvasási módban a keresés után az olvasósávon a találatok között is lépkedhet. A Paperback a találat felolvasása után leáll, hacsak ki nem kapcsolja a „Felolvasás leállítása a keresési találatok után” beállítást a Beállításokban.
+* Az Ugrás egy sorra, oldalra vagy százalékos pozícióra ugrik.
+* A Legutóbbi dokumentumok felsorolja az összes megnyitott dokumentumot. Ha áthelyezett egy fájlt, a Megkeresés segítségével újra megtalálhatja.
+* A Dokumentuminformáció megjeleníti a címet, a szerzőt, a haladást és a szavak számát.
+* Az Exportálás egyszerű szövegként, HTML-ként vagy Markdownként menti a dokumentumot.
+* Az Elalvási időzítő a kiválasztott idő elteltével leállítja a felolvasást. Nyissa meg újra, hogy lássa, mennyi idő van hátra, vagy hogy lemondja.
+* Az iOS-en elérhető A könyv felolvasási beállításai külön beszédhangot, beszédsebességet vagy hangmagasságot állít be ehhez a könyvhöz.
+* Az Androidon elérhető Újranyitás kódolással kijavítja a hibás betűket tartalmazó szövegfájlokat.
+
+Ha iOS-en az összes dokumentumot be szeretné zárni, nyomja hosszan bármelyik lapot. Androidon az Összes bezárása ebben a menüben található.
+
+### Beállítások telefonon
+
+A beszédhangok, a beszédsebesség, a hangmagasság, a bekezdések közötti szünet és a kiejtési szótár a szövegfelolvasás beállításai között találhatók. Androidon itt a beszédmotort is kiválaszthatja.
+
+Az Olvashatóság a szövegméretet, a térközt, az igazítást, a talpas betűtípust, a nagy kontrasztú szöveget és a Papírszerű oldalt tartalmazza. Ez utóbbi egy meleg tónusú háttér, amely alapértelmezés szerint be van kapcsolva. iOS-en világos vagy sötét megjelenés is beállítható.
+
+Módosíthatja a PDF-ek oldalelrendezését, a matematikai jelölések megjelenését, és azt is, hogy el legyenek-e rejtve a képek. Ezek ugyanúgy működnek, mint [számítógépen](#changing-how-documents-are-read).
+
+### Billentyűzetek és headsetek
+
+Ha billentyűzetet csatlakoztat, a mozgáshoz használt betűk, valamint a könyvjelzők, a Keresés, az Ugrás, a tartalomjegyzék és az elalvási időzítő billentyűparancsai ugyanazok, mint számítógépen. iOS-en a `Cmd` helyett a `Ctrl` billentyűt használja. A `Space` elindítja és szünetelteti a lejátszást. iOS-en a betűk csak akkor működnek, ha a VoiceOver egybetűs gyorsnavigációja ki van kapcsolva.
+
+Androidon a headset gombjának egyszeri megnyomása elindítja vagy szünetelteti a lejátszást, a kétszeri megnyomás előre lép, a háromszori megnyomás pedig vissza.
 
 ## Jelenleg támogatott fájltípusok
 
@@ -88,313 +454,252 @@ A Paperback a következő formátumokat és kiterjesztéseket támogatja:
 * XPS és OpenXPS dokumentumok (`.xps`, `.oxps`)
 * Egyszerű szöveges és naplófájlok (`.txt`, `.log`)
 
-## Dokumentumok szkennelése
-
-A Fájl > Dokumentum szkennelése paranccsal papírt szkennelhet a szkennerével, és a Paperback olyan dokumentumként nyitja meg, amelyet olvashat, kereshet benne és exportálhat. A Paperback a rendszer saját szkennelési támogatását használja: Windowson a Windows Image Acquisition (WIA), macOS-en az Image Capture (Képletöltés), Linuxon a SANE szolgáltatást. Azok a hálózati szkennerek, amelyek a rendszer saját szkennelőalkalmazásával működnek, itt is működnek, külön illesztőprogram nélkül. Szkennerablak soha nem jelenik meg: helyette a Paperback minden lépést bejelent.
-
-### Szkenner kiválasztása
-
-Az első alkalommal a Paperback megkeresi a szkennereket, ami néhány másodpercig tarthat, és felsorolja őket. Ezután a legutóbb használt szkennert használja, így egy szkenneléshez elég egy menüpont és egy Enter. Másik szkenner használatához válassza a Dokumentum szkennelése párbeszédpanelen a Más szkennerek keresése gombot.
-
-A Dokumentum szkennelése párbeszédpanelen a következőket választhatja ki:
-
-* Forrás: Síkágyas (az üveg), Lapadagoló, egyoldalas vagy Lapadagoló, kétoldalas. Csak azok a források jelennek meg, amelyek a szkenneren rendelkezésre állnak.
-* Szín: Szürkeárnyalatos (ez az alapértelmezés) vagy Színes. A szövegfelismerés a szürkeárnyalatos képet ugyanolyan jól olvassa, mint a színeset, a szürkeárnyalatos oldalak pedig harmadakkorák.
-* Felbontás: alapértelmezés szerint 300 DPI, ezen működik legjobban a szövegfelismerés. Nem minden szkenner kínál minden felbontást; ha a szkenner nem tudja a kiválasztottat, a Paperback jelzi.
-* Üres oldalak kihagyása, a lapadagolóhoz. Csak akkor van bekapcsolva, ha bekapcsolja. Lásd lent.
-
-A Paperback ezeket a beállításokat szkennerenként külön megjegyzi.
-
-### Szkennelés síkágyas szkennerrel
-
-Tegye az oldalt az üvegre, írott oldalával lefelé, és válassza a Szkennelés gombot. A Paperback beszkenneli, szövegfelismeréssel elolvassa, megnyitja a dokumentumot, és bejelenti az oldalszámot és a talált szavak számát, például: „1. oldal: 245 szó.” A szóközök nélkül írt nyelveknél, például a kínainál, a japánnál vagy a thainál, ehelyett a karaktereket számolja. Ezután tegye az üvegre a következő oldalt, és a szkenneléshez nyomja le az Enter, a befejezéshez az Escape billentyűt. A befejezés után a dokumentum első oldalára kerül.
-
-### Szkennelés lapadagolóval
-
-Tegye be a lapokat, és válassza a Szkennelés gombot. A Paperback mindet beszkenneli, az első oldalt a szövegfelismerés után bejelenti, utána pedig néhány másodpercenként elmondja, hány oldalnál tart, hogy a beszéd ne maradjon le a lapadagoló mögött. Minden oldal megmarad; amelyiken nincs semmi, arról jelzi, hogy üresnek tűnik, mert lehet, hogy fordítva volt. Amikor a lapadagoló kiürül, bejelenti, hány oldalt szkennelt, majd azt, amit az egyes oldalakon észrevett (elforgatva, üres, nem áll egyenesen). Ha további oldalakat szeretne ugyanabba a dokumentumba szkennelni, tegye be őket, és nyomja le az Enter billentyűt; a befejezéshez nyomja le az Escape billentyűt. Ha az Escape billentyűt akkor nyomja le, amikor a lapadagoló még szkennel, a Paperback a leállítás előtt rákérdez.
-
-A Lapadagoló, kétoldalas forrás minden lap elejét és hátulját beszkenneli, és mindkettőt megtartja.
-
-Ha bejelöli az Üres oldalak kihagyása jelölőnégyzetet, a Paperback kihagyja az üres oldalakat (kétoldalas szkennelésnél a lapok üres oldalát is), így az egyoldalasan nyomtatott kötegből csak a nyomtatott oldalak maradnak meg, kétoldalas szkennelésnél akkor is, ha a köteget bármelyik oldalával felfelé tette be. Egy oldal akkor számít üresnek, ha nincs rajta semmi, vagy csak a vékony papír túloldaláról átütő írás látszik rajta. Az az oldal, amelyen van valami, de a szövegfelismerés nem tudja elolvasni (például fénykép, kézírás, számtáblázat, vagy olyan nyelvű szöveg, amelyre a szövegfelismerés nincs beállítva), megmarad, és a Paperback jelzi, hogy nem talált rajta szöveget. A beállítás alapértelmezés szerint ki van kapcsolva, mert egy csak halvány aláírást tartalmazó oldal is tűnhet üresnek. Ha be van kapcsolva, a végén a Paperback összegzi az eredményt, például: „5 lap, 7 oldal, 3 üres oldal kihagyva.” Ha egymás után több oldalon van valami, de olvasható szöveg nincs, a Paperback figyelmeztet, hogy a szövegfelismerés nyelve talán nem egyezik a dokumentuméval.
-
-A dokumentum az első oldal szövegfelismerése után nyílik meg, a további oldalak pedig a felismerésük után jelennek meg benne, így megnézheti, ami már megvan, miközben a többit szkenneli. Amíg a Szkennelés ablak nyitva van, a dokumentum nagyjából másodpercenként frissül; az ablak bezárása után a még feldolgozás alatt álló oldalak a feldolgozás végén, egyszerre kerülnek bele, így olvasás közben nem változik meg a kurzor alatti szöveg, és a Paperback ekkor bejelenti a végleges oldalszámot. Addig a szkennelés nem menthető és nem zárható be, a kilépés pedig előbb rákérdez, mert az utolsó oldalak elvesznének.
-
-Ha egy oldal nem menthető, például mert megtelt a lemez, a Paperback leállítja a szkennelést, és jelzi ezt; az előtte szkennelt oldalak megmaradnak.
-
-### Ha egy oldallal gond van
-
-A Paperback egyszerű szavakkal szól, ha valami nincs rendben egy oldallal:
-
-* A fejjel lefelé álló vagy 90 fokkal elfordult oldalt automatikusan a helyes állásba forgatja, és röviden jelzi is, például: „3. oldal: fejjel lefelé állt, kijavítva.” Ilyenkor nincs teendője.
-* Az üres oldal általában azt jelenti, hogy fordítva került a szkennerbe. Síkágyas szkennernél a Paperback megáll, és megkérdezi: fordítsa meg az oldalt, és válassza az Újraszkennelés gombot, vagy válassza a Kihagyás gombot, és az oldal kimarad. Lapadagolónál az üres oldal megmarad, és a Paperback bejelenti, hogy üresnek tűnik, kivéve, ha az Üres oldalak kihagyása be van kapcsolva: ekkor kimarad, és a Paperback megszámolja.
-* Ha nagyon kevés a szöveg, vagy a szöveg a kép széléig ér, lehet, hogy az oldal nem áll egyenesen. A Paperback jelzi ezt, de nem áll meg: síkágyas szkennernél a Következő oldal szkennelése mellett megjelenik az Újraszkennelés gomb. Igazítsa meg az oldalt, és válassza az Újraszkennelés gombot, ha a helyére újra szeretné szkennelni, vagy egyszerűen nyomja le az Enter billentyűt, és folytassa a következő oldallal. Lapadagolónál a Paperback megmondja, melyik oldalról van szó.
-
-### A szkennelés mentése
-
-Az új szkennelés félkész munka: a mentéséig a Paperback beállítási mappájának `scans` mappájában marad. Ha meg szeretné tartani, válassza a Fájl > Szkennelés mentése másként parancsot, és adja meg, hová kerüljön. A Paperback az oldalak képeiből képregényarchívumot (`.cbz`) készít, amelyet a Paperback és más képregény-olvasók is megnyitnak. A felismert szöveg az archívumban, az egyes oldalak mellett tárolódik, így újbóli megnyitáskor, akár egy másik számítógépen is, nem fut le újra a szövegfelismerés; a többi képregény-olvasó egyszerűen nem veszi figyelembe. Mentés után a mentett példány lesz megnyitva a Paperbackben.
-
-Szkennelés küldéséhez vagy nyomtatásához válasszon másik fájltípust a Szkennelés mentése másként párbeszédpanelen:
-
-* JPEG-képek (`.jpg`): minden oldalt külön képként ment. Ha csak egy oldal van, az a megadott nevet kapja, több oldalnál pedig a név után az oldal száma áll, például `Receipt 1.jpg` és `Receipt 2.jpg`.
-* PDF-dokumentumok (`.pdf`): az összes oldalt egyetlen fájlban tartja, mindegyiket a papíron mért méretében.
-
-Mindkettő csak az oldalak képét tartalmazza, a Paperback által felismert szöveget nem, ezért a szkennelés nyitva marad, és továbbra is mentetlennek számít. Ha egy nem mentett szkennelés bezárásakor, a Paperback kérdésére választja valamelyiket, a Paperback a fájl mentése után bezárja és törli a szkennelést.
-
-Ha olyan szkennelést zár be, amelyet még nem mentett, a Paperback megkérdezi, hogy menti-e előbb. Ha a Ne mentse gombot választja, a szkennelés törlődik.
-
-A Paperback soha nem töröl olyan szkennelést, amelynek a törlését nem kérte. Ha kilépéskor egy szkennelés még nyitva van, a következő indításkor visszakerül, ha a Paperback úgy van beállítva, hogy újra megnyissa a dokumentumokat. Ha nem így van beállítva, vagy a szkennelés nem nyílt meg újra, a Paperback induláskor bejelenti, hány nem mentett szkennelést talált az előző alkalomról, és felajánlja a megnyitásukat: válassza a Megnyitás, a Törlés (ez megerősítést kér) vagy a Később gombot, ha azt szeretné, hogy legközelebb újra rákérdezzen. Ha a Paperback egy oldal hozzáadása közben váratlanul leállt, a következő indításkor helyreállítja a szkennelést: minden teljes oldal megmarad, és a Paperback ezt jelzi is.
-
-Ha csak a szöveget szeretné menteni, használja a Fájl > Exportálás menü Exportálás egyszerű szövegként vagy Exportálás Markdownként parancsát. Egy oldal újbóli felismeréséhez használja az Aktuális oldal szövegfelismerése parancsot (`Ctrl+Shift+R`).
-
-Linuxon a szkenneléshez SANE szükséges: telepítse a csomagkezelővel a `sane-utils` csomagot, hálózati szkennerekhez pedig a `sane-airscan` csomagot is. Ha a SANE nincs telepítve, a Paperback jelzi.
-
 ## Billentyűparancsok
 
-A Paperback elsősorban billentyűzetes használatra készült. Az alábbiakban a jelenlegi billentyűparancsok olvashatók.
+Mindegyiket módosíthatja a Billentyűparancsok testreszabása párbeszédpanelen, a Beállítások Általános lapján. Mac gépen a `Cmd` helyett a `Ctrl` billentyűt használja, kivéve, ha másik billentyű szerepel.
 
-Az alábbi billentyűparancsok a Windowsra vonatkoznak. Ahol a macOS eltér, a megfelelő billentyűparancs zárójelben szerepel – főleg azért, mert ezen a platformon a Ctrl+G, a Ctrl+W és az Alt+Balra/Jobbra nyíl már más rendszer- vagy alkalmazáskonvenciókhoz tartozik. macOS-en a Ctrl helyett a Cmd billentyűt kell használni ott is, ahol nincs külön macOS-billentyűparancs feltüntetve: a `Ctrl+R` például `Cmd+R`.
+A írásjelek neve az amerikai billentyűzet billentyűit követi. Más kiosztásnál a billentyűzet ugyanazon helyén lévő billentyűt nyomja meg. Magyar billentyűzeten például az `é` feliratú billentyű a `;` billentyűnek felel meg.
 
-Az írásjelekre vonatkozó billentyűparancsok az amerikai billentyűzet billentyűiről kapták a nevüket. Más billentyűzetkiosztás esetén nyomja meg az ugyanazon helyen lévő billentyűt, függetlenül annak feliratától: magyar billentyűzeten az `é` feliratú billentyű `;` szerepét tölti be, az `á` feliratú pedig `'` szerepét, így a `Ctrl+'` a Ctrl billentyűt és az `á` billentyűt jelenti. Windowson és macOS-en a menükben a saját kiosztásának megfelelő billentyűk jelennek meg, Windowson pedig a Billentyűparancsok testreszabása ablakban is.
+Egy billentyűparancs Windowson és Linuxon bármelyik programból működik: a `Ctrl+Alt+P` megjeleníti vagy elrejti a Paperbacket. Módosíthatja a Billentyűparancsok testreszabása Rendszerszintű lapján.
 
-### Fájl menü
+### Fájl
 
 * `Ctrl+O`: Dokumentum megnyitása.
-* `Ctrl+L` (macOS: `Cmd+Option+O`): Dokumentum megnyitása webcímről.
-* A Dokumentum szkennelése és a Szkennelés mentése másként parancsnak nincs saját billentyűparancsa; a Billentyűparancsok testreszabása ablakban adhat nekik egyet.
-* `Ctrl+F4` (macOS: `Cmd+W`): Az aktuális dokumentum bezárása.
-* `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Az összes megnyitott dokumentum bezárása.
-* `Ctrl+Shift+T`: A legutóbb bezárt dokumentum ismételt megnyitása.
-* `Ctrl+R`: Az „Összes dokumentum” párbeszédpanel megjelenítése (a Legutóbbi dokumentumok almenüből).
+* `Ctrl+L` (`Cmd+Option+O` macOS-en): Dokumentum megnyitása webhivatkozásból.
+* `Ctrl+F4` (`Cmd+W` macOS-en): A dokumentum bezárása.
+* `Ctrl+Shift+F4` (`Cmd+Shift+W` macOS-en): Az összes dokumentum bezárása.
+* `Ctrl+Shift+T`: Az utoljára bezárt dokumentum újranyitása.
+* `Ctrl+R`: Az összes megnyitott dokumentum listázása.
 * `Ctrl+Shift+C`: A fájl megjelenítése a mappájában.
-* `Ctrl+Shift+E`: Dokumentumadatok exportálása (`.paperback`).
-* `Ctrl+Alt+E`: Könyvjelzők és jegyzetek exportálása olvasható szöveg- vagy HTML-fájlként.
-* `Ctrl+Shift+I`: Dokumentumadatok importálása (`.paperback`).
-* `Ctrl+E`: Az aktuális dokumentum exportálása egyszerű szövegként.
-* `Ctrl+Q`: Kilépés (Windowson és Linuxon; macOS-en az alkalmazásmenüben található, ott `Cmd+Q`).
+* `Ctrl+E`: Exportálás egyszerű szövegként.
+* `Ctrl+Shift+E`: A könyvjelzők, jegyzetek és az olvasási pozíció exportálása `.paperback` fájlba.
+* `Ctrl+Shift+I`: `.paperback` fájl importálása.
+* `Ctrl+Alt+E`: A könyvjelzők és jegyzetek exportálása szövegként vagy HTML-ként.
+* `Ctrl+Q`: Kilépés.
 
-### Szerkesztés menü
+A Dokumentum szkennelése, a Szkennelés mentése másként, valamint a HTML-ként és Markdownként való exportálás alapértelmezés szerint nem rendelkezik billentyűparanccsal, de megadhat hozzájuk.
 
-* `Ctrl+F`: A Keresés párbeszédpanel megjelenítése.
-* `F3` (macOS: `Cmd+G`): Következő keresése.
-* `Shift+F3` (macOS: `Cmd+Shift+G`): Előző keresése.
-* `Alt+F9` (macOS: `Cmd+F9`): A kijelölés elejének megjelölése, hogy innen addig, ameddig eljut, egyetlen lépésben kimásolhasson mindent.
-* `Alt+F10` (macOS: `Cmd+F10`): Minden szöveg másolása a kijelölés megjelölt elejétől az aktuális pozícióig.
-* `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Visszaugrás a kijelölés megjelölt elejére; a jelölés megmarad.
-* `F6`: A kijelölés fokozatos bővítése szavanként, mondatonként, soronként, bekezdésenként, oldalanként, végül a teljes dokumentumra. macOS-en és Linuxon a sor lépése kimarad, mert ugyanazt a szöveget jelölné ki, mint a bekezdés lépése.
-* `Shift+F6`: A fokozatos kijelölés szűkítése egy szinttel, a korábbi kijelölési határok visszaállításával.
-* `Ctrl+F6` (macOS: `Cmd+F6`): Az aktuálisan kijelölt szöveg felolvasása (ha a kijelölés teljes oldalakból áll, vagy a teljes dokumentum, csak a kijelölt rész bejelentése, például „Oldal kijelölve.”, „2 oldal kijelölve.” vagy „Dokumentum kijelölve.”).
+### Szerkesztés
 
-### Nézet menü
+* `Ctrl+F`: Keresés.
+* `F3` (`Cmd+G` macOS-en): Következő keresése.
+* `Shift+F3` (`Cmd+Shift+G` macOS-en): Előző keresése.
+* `F6`: Kijelölés bővítése: szó, mondat, sor, bekezdés, oldal, végül az egész dokumentum. macOS-en és Linuxon a sor kimarad.
+* `Shift+F6`: Kijelölés szűkítése.
+* `Ctrl+F6`: A kijelölt szöveg felolvasása.
+* `Alt+F9` (`Cmd+F9` macOS-en): A kijelölés elejének megjelölése.
+* `Alt+F10` (`Cmd+F10` macOS-en): Másolás a jelölőtől a kurzorig.
+* `Alt+Shift+F9` (`Cmd+Shift+F9` macOS-en): Visszaugrás a jelölőre.
 
-* `F5`: Az aktuális dokumentum ismételt beolvasása a lemezről, illetve újbóli letöltése, ha hivatkozásról nyitotta meg. Attól függetlenül működik, hogy a Beállításokban be van-e kapcsolva a „Módosult dokumentumok automatikus újratöltése” beállítás.
-* `Ctrl+Alt+W`: Sortörés be- és kikapcsolása.
-* `F11` (macOS: `Control+Cmd+F`, azaz Control+Command+F): Teljes képernyő be- és kikapcsolása.
-* `Ctrl+Shift+V`: Az aktuális tartalom megnyitása webes nézetben.
-* `Ctrl+U`: A dokumentum forrásának megtekintése új lapon.
+### Nézet
 
-Ha egy egyszerű szöveges, HTML-, Markdown- vagy reStructuredText-dokumentum betűi hibásan jelennek meg, válassza ki a dokumentum eredeti karakterkódolását a Nézet > Újranyitás kódolással menüpontban. A Paperback ebben a kódolásban olvassa be újra a dokumentumot, és megjegyzi azt az adott dokumentumhoz. Az Automatikus felismerés visszaadja a kódolás megállapítását a Paperbacknek.
+* `F5`: A dokumentum újratöltése.
+* `F8` / `Shift+F8`: Több verziót tartalmazó könyv következő vagy előző verziója.
+* `Ctrl+F8` (`Cmd+F8` macOS-en): A könyv verzióinak listázása.
+* `Ctrl+Alt+W`: A sortörés be- és kikapcsolása.
+* `F11` (`Control+Cmd+F` macOS-en): Teljes képernyő.
+* `Ctrl+Shift+V`: Megnyitás webes nézetben.
+* `Ctrl+U`: A forrás megtekintése.
 
-### Ugrás menü
+### Ugrás
 
-* `Ctrl+T`: A tartalomjegyzék megjelenítése.
-* `F7`: Az elemlista megjelenítése.
-* `Ctrl+G` (macOS: `Cmd+L`): Ugrás sorra.
-* `Ctrl+Shift+G` (macOS: `Cmd+Shift+L`): Ugrás adott százalékra.
-* `Ctrl+P`: Ugrás oldalra (ha az aktuális dokumentum támogatja).
-* `=`: Az aktuális olvasási százalék és oldal bejelentése, például „15%, 30. oldal”. Az oldalszám nélküli dokumentumoknál az oldal kimarad. A hangoskönyvben az eddigi lejátszási idő és a teljes hossz is megjelenik, például „15%, 1:02:03 / 10:30:00”.
-* `Alt+Left` (macOS: `Cmd+[`): Visszalépés a navigációs előzményekben.
-* `Alt+Right` (macOS: `Cmd+]`): Előrelépés a navigációs előzményekben.
-* `[`: Előző szakasz.
-* `]`: Következő szakasz.
-* `Shift+H`: Előző címsor.
+A `Shift` billentyűt a betűkkel és a számokkal együtt lenyomva az előzőre ugorhat.
+
+* `Ctrl+T`: Tartalomjegyzék.
+* `F7`: Elemlista.
+* `Ctrl+G` (`Cmd+L` macOS-en): Ugrás a sorra.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` macOS-en): Ugrás a százalékra.
+* `Ctrl+P`: Ugrás az oldalra.
+* `=`: A haladás bejelentése a dokumentumban, valamint az oldal vagy az idő.
+* `Alt+Left` (`Cmd+[` macOS-en): Vissza.
+* `Alt+Right` (`Cmd+]` macOS-en): Előre.
+* `[` és `]`: Előző és következő szakasz.
 * `H`: Következő címsor.
-* `Shift+1`-től `Shift+6`-ig: Előző 1–6. szintű címsor.
-* `1`-től `6`-ig: Következő 1–6. szintű címsor.
-* `Shift+P`: Előző oldal.
+* `1` – `6`: Következő címsor az adott szinten.
 * `P`: Következő oldal.
-* `Shift+K`: Előző hivatkozás.
 * `K`: Következő hivatkozás.
-* `Shift+G`: Előző kép.
-* `G`: Következő kép.
-* `Shift+F`: Előző ábra.
-* `F`: Következő ábra.
-* `Shift+T`: Előző táblázat.
-* `T`: Következő táblázat.
-* `Shift+M`: Előző képlet.
-* `M`: Következő képlet.
-* `Shift+S`: Előző elválasztó.
-* `S`: Következő elválasztó.
-* `Shift+L`: Előző lista.
 * `L`: Következő lista.
-* `Shift+I`: Előző listaelem.
 * `I`: Következő listaelem.
-* `Shift+,`: Ugrás az aktuális tároló (lista vagy táblázat) elejére.
-* `,`: Ugrás az aktuális tároló (lista vagy táblázat) vége mögé.
+* `T`: Következő táblázat.
+* `G`: Következő kép.
+* `F`: Következő ábra.
+* `M`: Következő képlet.
+* `S`: Következő elválasztó.
+* `,`: Ugrás a lista vagy a táblázat vége utánra. A `Shift+,` az elejére ugrik.
 
-### Könyvjelzők menü
+### Könyvjelzők
 
-* `Ctrl+Shift+B`: Könyvjelző hozzáadása vagy eltávolítása az aktuális kijelölésnél vagy a kurzornál.
-* `Ctrl+Shift+N`: Könyvjelzőjegyzet hozzáadása vagy szerkesztése az aktuális kijelölésnél vagy a kurzornál.
-* `Shift+B`: Előző könyvjelző.
-* `B`: Következő könyvjelző.
-* `Shift+N`: Előző jegyzet.
-* `N`: Következő jegyzet.
-* `Ctrl+Shift+W` (macOS: `Control+Shift+W`, azaz a fizikai Control billentyű, nem a Cmd): Az aktuális pozíción lévő jegyzet szövegének megtekintése.
-* `Ctrl+B`: Ugrás könyvjelzőre vagy jegyzetre (az összes közül).
-* `Ctrl+Alt+B`: Ugrás könyvjelzőre (csak a könyvjelzők közül).
-* `Ctrl+Alt+M`: Ugrás jegyzetre (csak a jegyzetek közül).
-* `/`: Az ideiglenes könyvjelző beállítása.
+* `Ctrl+Shift+B`: Könyvjelző hozzáadása vagy eltávolítása.
+* `Ctrl+Shift+N`: Jegyzet hozzáadása vagy szerkesztése.
+* `Ctrl+Shift+W` (macOS-en `Control+Shift+W`): A jegyzet olvasása külön ablakban.
+* `B` és `Shift+B`: Következő és előző könyvjelző.
+* `N` és `Shift+N`: Következő és előző jegyzet.
+* `Ctrl+B`: Könyvjelzők és jegyzetek listázása.
+* `Ctrl+Alt+B`: Csak a könyvjelzők listázása.
+* `Ctrl+Alt+M`: Csak a jegyzetek listázása.
+* `/`: Ideiglenes könyvjelző beállítása.
 * `\`: Ugrás az ideiglenes könyvjelzőre.
 
-### Hang menü
+### Hang
 
-* `Ctrl+Space` (macOS: `Control+Space`, azaz a fizikai Control billentyű, mivel a Cmd+Space a Spotlightot nyitja meg): Az audionarráció lejátszása vagy szüneteltetése.
-* `Ctrl+J`: Ugrás a felvétel egy adott helyére. Írja be így: `1:23:45`, `23:45` vagy `45` másodperc, vagy a `+` vagy `-` jellel módosítsa az aktuális pozícióból, például `+5:00`. A párbeszédpanel mutatja, hogy hol tart a felvételben, és a könyv teljes hossza.
-* `Shift+=`: Annak bejelentése, hol tart az aktuális fejezetben, és mennyi van még hátra belőle, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Hangfelvétel nélküli könyvben a fejezeten belüli százalék és a fejezetből hátralévő szavak száma, például „3. fejezet, 42%, 1850 szó van hátra”.
-* `'`: Az audionarráció előretekerése.
-* `;`: Az audionarráció visszatekerése.
-* `Shift+'`: A léptetési időegység növelése.
-* `Shift+;`: A léptetési időegység csökkentése.
-* `Ctrl+Shift+.`: Az audionarráció gyorsítása.
-* `Ctrl+Shift+,`: Az audionarráció lassítása.
-* `Ctrl+'`: Az audionarráció hangosítása.
-* `Ctrl+;`: Az audionarráció halkítása.
+* `Ctrl+Space` (macOS-en `Control+Space`): Lejátszás vagy szüneteltetés.
+* `'` és `;`: Ugrás előre és vissza.
+* `Shift+'` és `Shift+;`: Az ugrás mértékének növelése vagy csökkentése.
+* `Ctrl+Shift+.` és `Ctrl+Shift+,`: Gyorsabb és lassabb lejátszás.
+* `Ctrl+'` és `Ctrl+;`: Hangosabb és halkabb.
+* `Ctrl+J`: Ugrás egy időpontra a hangoskönyvben.
+* `Shift+=`: Bejelenti, hogy hol tart a fejezetben, és mennyi van még hátra.
 
-### Eszközök menü
+### Eszközök és súgó
 
-* `Ctrl+W` (macOS: `Control+W`, azaz a fizikai Control billentyű, nem a Cmd): Az aktuális dokumentum szavainak száma.
-* `Ctrl+I`: A dokumentuminformációk megjelenítése.
-* `Ctrl+Shift+O`: Szkennelt PDF-oldalak egy tartományának szövegfelismerése.
-* `Ctrl+Shift+R`: A kurzornál lévő PDF- vagy képregénylap szövegfelismerése, az esetleges meglévő szöveg helyettesítésével.
-* `Ctrl+Shift+S`: Az elalvási időzítő be- és kikapcsolása.
-* `Ctrl+,`: A Beállítások megnyitása (macOS-en az alkalmazásmenüben).
-
-### Súgó menü
-
-* `Ctrl+F1`: A Paperback névjegyének megjelenítése.
-* `F1`: A súgó megtekintése az alapértelmezett böngészőben.
-* `Shift+F1`: A súgó megtekintése a Paperbackben.
+* `Ctrl+W` (`Control+W` macOS-en): Szószámlálás és olvasási idő, kijelölés esetén a kijelölésre.
+* `Ctrl+I`: Dokumentuminformáció.
+* `Ctrl+Shift+O`: Kötegelt szövegfelismerés.
+* `Ctrl+Shift+R`: Az aktuális oldal szövegfelismerése.
+* `Ctrl+Shift+S`: Az elalvási időzítő beállítása vagy megszakítása.
+* `Ctrl+,`: Beállítások.
+* `F1`: A kézikönyv megnyitása a böngészőben.
+* `Shift+F1`: A kézikönyv megnyitása a Paperbackben.
 * `Ctrl+Shift+U`: Frissítések keresése.
-* `Ctrl+D`: Az adományozási oldal megnyitása az alapértelmezett böngészőben.
+* `Ctrl+D`: Adományozás.
+* `Ctrl+F1`: A Paperback névjegye.
 
-### További billentyűk a dokumentumnézetben
+### Lapok és a dokumentum
 
-* `Delete` / `Numpad Delete` a lapsávon: A kijelölt dokumentumlap bezárása.
-* `Ctrl+1`-től `Ctrl+9`-ig (macOS: `Cmd+1`-től `Cmd+9`-ig) a dokumentum szövegében vagy a lapsávon: Ugrás az első kilenc megnyitott dokumentumra, a megnyitásuk sorrendjében.
-* `Ctrl+Tab` és `Ctrl+Shift+Tab`: Ugrás a következő vagy az előző megnyitott dokumentumra; az utolsó után az első, az első előtt az utolsó következik.
-* `Enter` vagy `Space` a dokumentum szövegében: A kurzornál lévő hivatkozás követése, illetve táblázat- vagy képletnézet megnyitása.
-* `Enter` egy szkennelt PDF-oldalon: Az oldal szövegfelismerése.
-* `Enter` egy olyan képen, amely nem hivatkozás: A képből felismert szöveg megjelenítése egy olyan nézetben, amelyet az `Escape` bezár. A kép maga nem változik, és a dokumentum szövege sem.
-* `Shift+F10` vagy a helyimenü-billentyű a dokumentum szövegében: A helyi menü megnyitása. Ha a kurzor egy PDF-, EPUB-, HTML-, Markdown-, CHM-, FB2-dokumentum vagy képregény képén áll, a kép fájlba menthető, Windowson és macOS-en pedig a képen lévő szöveg is felismerhető. Így olvasható el az olyan kép is, amely egyben hivatkozás.
+* `Ctrl+Tab` és `Ctrl+Shift+Tab`: Következő és előző dokumentum.
+* `Ctrl+1` – `Ctrl+9`: Ugrás az első kilenc dokumentum egyikére.
+* `Delete` a lapok sorában: A dokumentum bezárása.
+* `Enter` vagy `Space`: Hivatkozás követése, illetve táblázat vagy képlet megnyitása.
+* `Enter` szkennelt oldalon vagy képen: A szöveg felismerése.
+* `Shift+F10`: A helyi menü megnyitása.
 
-## Frissítések
+## Beállítások
 
-A Paperback indításkor frissítést keres, hacsak ki nem kapcsolja ezt a Beállítások Általános lapján. Ha nemet mond egy frissítésre, a Paperback 12 óráig indításkor sem kérdez rá újra. Ugyanezen a lapon ezt 1 órára vagy 1 napra módosíthatja, vagy beállíthatja, hogy már a következő indításkor kérdezzen rá. A Súgó menü Frissítések keresése parancsa mindig azonnal keres.
+A Beállítások megnyitásához nyomja meg a `Ctrl+,` billentyűparancsot. macOS-en a módosítások azonnal érvénybe lépnek. Máshol az OK gomb megnyomásakor lépnek érvénybe.
 
-## Scribe for Documents
+### Általános
 
-A Scribe for Documents a Pneuma Solutions online szolgáltatása, amely akadálymentessé teszi a dokumentumokat: felismeri a szkennelt oldalak szövegét, és leírja a képeket. Windowson és macOS-en a Paperback elküldhet neki egy dokumentumot, és megnyitja, amit visszakap. Scribe-fiók szükséges hozzá, és a konvertálás a dokumentum minden oldalához egy Scribe-oldalt használ fel.
+* A „Korábban megnyitott dokumentumok visszaállítása indításkor” kezdetben be van kapcsolva.
+* A „Módosult dokumentumok automatikus újratöltése” kezdetben be van kapcsolva.
+* A „Megjelenítendő legutóbbi dokumentumok száma” azt adja meg, hány dokumentum szerepel a Legutóbbi dokumentumok menüben. A menü Az összes megjelenítése parancsa mindig az összeset megjeleníti.
+* Az „Indítás teljes méretű ablakban” teljes méretben nyitja meg a Paperback ablakát.
+* A „Kis méret a rendszertálcára” Windowson használható.
+* A „Frissítések keresése indításkor”, valamint hogy mennyi ideig várjon a program, mielőtt újra rákérdez, ha nemet mond.
+* A „Nyelv” a Paperback felületének nyelve.
+* Billentyűparancsok testreszabása.
 
-* **Bejelentkezés:** a Beállítások Scribe lapján a Bejelentkezés gomb megnyitja a böngészőt. Jelentkezzen be ott, majd térjen vissza a Paperbackhez. A lap ezután megjeleníti a fiókot és azt, hány oldala maradt, a Fiók kezelése gomb pedig megnyitja a fiókot a Scribe webhelyén. A Paperback a bejelentkezést Windowson a Hitelesítőadat-kezelőben, macOS-en a Kulcskarikában tárolja, a Kijelentkezés pedig törli.
-* **A konvertálás alapértelmezései:** a Scribe lapon a fiók alapértelmezéseit is beállíthatja az új konvertálásokhoz: a nyelvet és a dialektust, a beszédhangot, annak nemét és beszédsebességét, valamint a braille-táblát és a soronkénti cellák számát. Ezek az alapértelmezések közösek a Scribe webhelyével és alkalmazásaival. Az OK gomb megnyomásakor mentődnek.
-* **Szolgáltatások > Scribe > Dokumentum konvertálása:** konvertálja a megnyitott dokumentumot, vagy egy másikat, amelyet kiválaszt. Indítás előtt a Paperback bejelenti, hány oldalt használ fel, és hány marad. Ha nincs elég oldala, a Scribe az első oldalakat konvertálja, ingyenes előnézetként. A dokumentum az oldalak érkezésével együtt telik meg, így már a konvertálás vége előtt elkezdheti olvasni. PDF esetén az állapotsor megjeleníti, mennyi van már konvertálva. A megnyitott dokumentum konvertálása a dokumentum saját lapján jelenik meg.
-* **Szolgáltatások > Scribe > Saját dokumentumok:** felsorolja a Scribe-fiók dokumentumait, így újra megnyithat egyet, fájlba mentheti, vagy áthelyezheti a kukába. A „Mentés másként” EPUB-könyvként, Word-dokumentumként, PDF-fájlként, weboldalként, braille-fájlként, DAISY hangoskönyvként, MP3 hangfájlként vagy MOBI-könyvként menti a dokumentumot, majd felajánlja a megnyitását. A fájl elkészítése eltarthat egy ideig. Ha megszakítja, a Scribe folytatja, és a „Mentés másként” ismételt választásakor onnan folytatódik. A kukába helyezett dokumentumot a Scribe 7 nap múlva véglegesen törli.
+### Olvasás
 
-A Paperback nem tárol másolatot a konvertálásokról: azok a Scribe-fiókban maradnak. Ha meg szeretné őrizni az olvasási pozíciót és a könyvjelzőket, mentse a konvertált dokumentumot fájlként, és azt olvassa.
+* A „Kompakt Ugrás menü megjelenítése” a címsorokra, hivatkozásokra és hasonlókra vonatkozó parancsokat almenükbe teszi. Kapcsolja ki, ha azt szeretné, hogy mind egyetlen hosszú menüben legyen.
+* A „Körkörös navigáció” a másik végétől kezdi újra, ha nincs több címsor, hivatkozás stb.
+* Az „Ugrás a sor elejére” a kurzort minden olyan sor elejére helyezi, amelyre nyílbillentyűvel lép. Windowshoz készült.
+* A „Talált szöveg kiemelése” kijelöli a Keresés által talált szöveget.
+* A „Kijelölés kiterjesztése az eredeti kurzorpozícióból” hatására minden `F6` lenyomásnál a kurzor eredeti helyétől indul a kijelölés, nem a már kijelölt szövegtől.
+* Az „Olvasási sebesség (szó percenként)” a Szavak száma ablakban megjelenő olvasási időhöz tartozik.
 
-## iOS és Android
+### Hang
 
-Az iOS- és az Android-alkalmazás ugyanazt az olvasómotort használja, mint az asztali változat, így ugyanazokat a formátumokat nyitja meg, és ugyanúgy jegyzi meg, hol tart. Úgy készültek, hogy iOS-en a VoiceOverrel, Androidon a TalkBackkel lehessen használni őket.
+A [Felolvasás](#listening) fejezet a beszédhangokat és a kiejtési szótárat mutatja be.
 
-### Dokumentumok megnyitása
+* A „Könyvjelző- és jegyzethangok” beállítás azt választja ki, mikor szólaljanak meg.
+* A „Kurzor szinkronizálása a hanglejátszással” a kurzort az audionarrációval együtt mozgatja.
+* A „Léptetési időegység” azt adja meg, mennyit ugrik a `'` és a `;` a hangoskönyvekben.
+* „A fejezet végén túli léptetés a következő fejezetben folytatódik”.
 
-* Használja a Könyv megnyitása gombot, vagy nyisson meg egy dokumentumot a Fájlok alkalmazásból vagy egy másik alkalmazásból, és válassza a Paperbacket.
-* Ha nincs megnyitott dokumentum, a Mintakönyv kipróbálása megnyitja az alkalmazáshoz mellékelt, illusztrált, angol nyelvű *Alice Csodaországban* című könyvet. iOS-en a Fájlok alkalmazásban, a Paperback mappájában van elmentve, ott törölheti is.
-* Androidon a Beállításokban bekapcsolhatja a beépített fájlböngészőt is. Ehhez a „Hozzáférés az összes fájlhoz” engedély szükséges, cserébe a nagy fájlokat azonnal megnyitja, és nem másolja át őket előbb.
-* Ha hosszan megnyomja a Könyv megnyitása gombot, vagy a képernyőolvasó-műveleteit használja, importálhatja vagy exportálhatja egy dokumentum adatait (`.paperback`); ezek ugyanazok a fájlok, amelyeket az asztali alkalmazás is használ. iOS-en így a Legutóbbi dokumentumok is megnyithatók, Androidon pedig egy dokumentum webhivatkozásból is megnyitható.
+### Megjelenés és dokumentumok
 
-### Olvasás és hallgatás
+Lásd: [A könyvek megjelenésének módosítása](#changing-how-books-look), [A dokumentumok olvasási módjának módosítása](#changing-how-documents-are-read) és [Braille-könyvek](#braille-books).
 
-Mindkét alkalmazásban kétféleképpen olvashat egy dokumentumot. Szöveges módban a képernyőolvasóval olvassa a szöveget. Felolvasási módban a Paperback olvassa fel a szöveget a Beállításokban kiválasztott beszédhangon, és a háttérben, illetve a zárolási képernyőn is folytatja. A lapok alatti Felolvasás és Olvasás kapcsolóval válthat a két mód között.
+### Scribe
 
-A hangoskönyvek, például a DAISY-, M4B- és MP3-könyvek ehelyett a saját hangfelvételüket játsszák le.
+Lásd: [Scribe for Documents](#scribe-for-documents). Ez a lap Windowson és macOS-en érhető el.
 
-Felolvasási módban a képernyő tetején az aktuális fejezet neve látható, a Haladás a könyvben csúszka pedig megmutatja, hol tart a könyvben. Ha felfelé vagy lefelé legyint rajta, vagy húzza, százalékonként lépkedhet a könyvben, hangoskönyvnél pedig a felvételben. Androidon a csúszka alatti „Fejezet haladásának megjelenítése” megmutatja, hol tart a fejezetben, és hány szó van még hátra belőle, például „3. fejezet, 42%, 1850 szó van hátra”. Hangoskönyvben az időt mutatja, például „3. fejezet, 4:10 / 12:00, 7:50 van hátra”. Ha újra rákoppint, elrejti.
+### Speciális
 
-### Az olvasósáv
+* A „Frissítési csatorna” lehet Stabil vagy Fejlesztői. A Fejlesztői csatorna minden változtatást azonnal megad, amint elkészítem, a hibákkal együtt.
+* A „Naplózási szint” azt határozza meg, mennyit ír a Paperback a naplóba. Hagyja Hibakeresés értéken, mert ez segít a jelentett problémák kijavításában.
 
-A képernyő alján lévő sávon balról jobbra a következők találhatók:
+## pb, a parancssori eszköz
 
-* A navigációs egység, például bekezdés, címsor, oldal vagy hivatkozás. A módosításához legyintsen rajta felfelé vagy lefelé.
-* Az előző, a lejátszás és a következő gomb. Az előző és a következő gomb navigációs egységenként léptet.
-* A beszédsebesség. Felfelé vagy lefelé legyintve módosíthatja, milyen gyorsan olvas a Paperback.
+A `pb` a Paperback által megnyitható bármely dokumentumot egyszerű szöveggé, HTML-lé vagy Markdownná konvertálja. A Paperbackkel együtt települ. Windowson a telepítő hozzáadhatja a `PATH` változóhoz. Linuxon ezt a beállítási párbeszédpanel végzi el.
 
-A lejátszás gombon felfelé vagy lefelé legyintve is léptethet navigációs egységenként, anélkül hogy az előző vagy a következő gombhoz kellene nyúlnia. Ha csak ezt használja, az „Előző és következő gomb elrejtése” beállítással ezek a gombok nem lesznek a képernyőolvasó útjában. A „Felfelé legyintés előre léptet” beállítással azt adhatja meg, merre léptessen a legyintés.
+Így jeleníthető meg egy könyv szövegként:
 
-### Könyvjelzők és jegyzetek
+```
+pb book.epub
+```
 
-A képernyő tetején lévő könyvjelző gomb megjelöli, hol tart. Ha rákoppint, könyvjelzőt tesz arra a bekezdésre, amelyen áll, ha pedig újra rákoppint, eltávolítja a könyvjelzőt. Ha a bekezdésen már van könyvjelző, a képernyőolvasó azt mondja: „Kijelölve”. Ha a könyvjelzőhöz jegyzet is tartozik, az eltávolítás előtt a program rákérdez.
+Ez egy mappa minden PDF-fájlját Markdownná konvertálja, és az eredményt az `out` nevű mappába helyezi:
 
-* Felolvasási módban a könyvjelző a felolvasott bekezdés elejére kerül, így ha visszatér hozzá, a program a bekezdést az elejétől olvassa fel újra. Szöveges módban arra a bekezdésre kerül, amelyen áll.
-* Szöveg nélküli hangoskönyvben, például MP3-könyvben a könyvjelző a pontos időpontot őrzi meg, ahogy az asztali verzióban is.
-* Ha hosszan megnyomja a könyvjelző gombot, vagy a képernyőolvasó műveleteit használja, jegyzetet adhat hozzá vagy szerkeszthet, illetve megnyithatja a Könyvjelzők listát. Amíg jegyzetet ír, a felolvasás szünetel, és a jegyzet bezárásakor folytatódik.
-* Felolvasási módban a bekezdés jegyzete a bekezdés alatt jelenik meg. A szerkesztéséhez koppintson a jegyzetre.
-* Szöveges módban minden bekezdéshez tartoznak képernyőolvasó-műveletek: könyvjelző hozzáadása vagy eltávolítása, illetve jegyzet hozzáadása vagy szerkesztése. iOS-en a könyvjelzővel ellátott bekezdés szövege után a VoiceOver azt mondja: „Könyvjelző”, vagy felolvassa a jegyzetet, a Könyvjelzők rotorral pedig ezek között léphet.
-* A További lehetőségek menü **Könyvjelzők** eleme felsorolja az összes könyvjelzőt és jegyzetet, az Összes, a Könyvjelzők és a Jegyzetek szűrővel. A lista az aktuális helyhez legközelebbi elemnél nyílik meg. Válasszon ki egyet, és a program odaugrik. A jegyzet szerkesztéséhez vagy a könyvjelző törléséhez iOS-en legyintsen a könyvjelzőn, Androidon nyomja meg hosszan, vagy használja a képernyőolvasó műveleteit.
-* Ha a dokumentumban már vannak könyvjelzők, a Könyvjelző is megjelenik az olvasósáv navigációs egységei között, így az előző és a következő gomb a könyvjelzők között lép.
+```
+pb *.pdf --format markdown --output-dir out
+```
 
-A könyvjelzők és a jegyzetek ugyanazok, mint az asztali verzióban, ezért a dokumentum `.paperback` fájljával a mobil és az asztali verzió között is átvihetők.
+Ezek a leggyakrabban használt beállítások, a többit a `pb --help` parancs mutatja meg:
 
-### További lehetőségek
+* `-f` vagy `--format`: `text`, `html` vagy `markdown`.
+* `-o` vagy `--output`: A kimeneti fájl egyetlen dokumentum esetén.
+* `--output-dir`: A mappa, ahová a fájlok kerülnek, több dokumentum esetén.
+* `--force`: A már meglévő fájlok felülírása.
+* `--files-from`: A fájlban felsorolt dokumentumok konvertálása.
+* `--pages`, `--lines` vagy `--percent`: Csak egy rész konvertálása, például `--pages 5-10,55`.
+* `--ocr-image-pages`: A szkennelt oldalak felismerése szövegfelismeréssel.
+* `--layout`: A PDF-oldalak olvasási módja: `automatic`, `columns`, `lines` vagy `drawn-lines`.
+* `--metadata`: A cím, a szerző és a többi adat megjelenítése.
+* `--password`: A dokumentum jelszava.
+* `--no-prompt`: Soha nem áll meg jelszót kérni. Szkriptekhez való.
+* `--list-formats`: A `pb` által olvasható összes formátum listázása.
 
-A További lehetőségek menüben található minden más, Navigálás és Ez a könyv csoportokba rendezve. Egyes elemek a két alkalmazásban kissé eltérően működnek.
+Webhivatkozásokat is megadhat. A `?` vagy `&` karaktert tartalmazó hivatkozást tegye idézőjelek közé.
 
-* **Felolvasás (Androidon, szöveges módban):** elindítja és szünetelteti a felolvasást anélkül, hogy kilépne a szöveges módból.
-* **Tartalomjegyzék:** a könyv fejezetei, az éppen olvasottnál megnyitva. Válasszon ki egyet, és közvetlenül odaugrik. Az alfejezeteket tartalmazó bejegyzések a képernyőolvasó műveleteivel kibonthatók és összecsukhatók.
-* **Könyvjelzők:** a dokumentum könyvjelzői és jegyzetei, ahogy fent olvasható.
-* **Elemek:** a dokumentum címsorainak vagy hivatkozásainak listája. iOS-en a Típus választóval, Androidon a lapokkal válthat a kettő között, majd válasszon ki egy elemet, és odaugrik.
-* **Keresés:** írja be, mit keres, vagy válasszon egy korábbi keresést a Keresési előzmények közül, és adja meg, hogy megkülönböztesse-e a kis- és nagybetűket, csak teljes szavakra keressen-e, illetve reguláris kifejezést használjon-e. Az Előző keresése és a Következő keresése a találatra ugrik, és bejelenti, hová került, a Keresés pedig nyitva marad, így folytathatja. Felolvasási módban a Keresés navigációs egységként is megjelenik az olvasósávon, így onnan is végiglépkedhet a találatokon. A Beállításokban a Szövegfelolvasás alatt található **Felolvasás leállítása a keresési találatok után** beállítás alapértelmezés szerint be van kapcsolva, és a találatot tartalmazó bekezdés felolvasása után leállítja a felolvasást. Kapcsolja ki, ha a találattól folytatni szeretné a felolvasást; az olvasósáv előző és következő gombja ekkor is a keresési találatok között navigál.
-* **Ugrás:** ugrás egy sorra, egy oldalra vagy a dokumentum adott százalékára. Hogy melyikre, azt a Mód választóval adhatja meg.
-* **Legutóbbi dokumentumok** (iOS-en a Könyv megnyitása gomb hosszú megnyomásával; ha nincs megnyitott dokumentum, az utolsó néhány a főképernyőn is látható)**:** az összes dokumentum, amelyet valaha megnyitott; mindegyiknél ott áll, hogy „Jelenleg megnyitva”, „Bezárva” vagy „A fájl hiányzik”. Mindegyikhez két képernyőolvasó-művelet tartozik: az Eltávolítás leveszi a listáról, a Megkeresés segítségével pedig megkeresheti azt a dokumentumot, amelynek a fájlja máshová került. A Legutóbbi dokumentumok listájának kiürítése kiüríti a listát, de egyetlen dokumentumot sem töröl.
-* **Összes bezárása** (iOS-en bármelyik lap hosszú megnyomásával vagy képernyőolvasó-műveletével, ha egynél több dokumentum van megnyitva)**:** az összes megnyitott dokumentum bezárása.
-* **Újranyitás kódolással** (Androidon, egyszerű szöveges, HTML-, Markdown- és reStructuredText-dokumentumoknál)**:** a dokumentumot újra beolvassa a kiválasztott karakterkódolással, ha a betűk hibásan jelennek meg, és megjegyzi a beállítást az adott dokumentumhoz.
-* **Dokumentuminformáció:** a cím, a szerző, a fájlnév, az, hogy hol tart a dokumentumban, valamint a szavak, a sorok és a karakterek száma. Hangoskönyvnél azt is mutatja, hány fájlból áll, és ha a Paperback meg tudja állapítani, a fájlok teljes és átlagos lejátszási idejét.
-* **Exportálás:** a dokumentum mentése egyszerű szövegként, HTML-ként vagy Markdownként.
-* **Elalvási időzítő:** 5, 10, 15, 30, 45 vagy 60 perc, illetve egy saját maga által megadott idő elteltével leállítja a felolvasást. Ha futás közben újra megnyitja, láthatja, mennyi idő van hátra, és le is állíthatja.
-* **Súgó:** megnyitja ezt a kézikönyvet.
-* **Beállítások:**
-    * **Szövegfelolvasás:** a beszédhang, a beszédsebesség és a hangmagasság, a meghallgatásukhoz egy Minta lejátszása gomb, valamint a bekezdések közötti szünet. Androidon a beszédmotor is kiválasztható. iOS-en itt található a kiejtési szótár is: szabályok, amelyek megváltoztatják bizonyos szavak kiejtését, akár minden beszédhangnál, akár csak egyeseknél.
-* **Olvashatóság:** szövegméret, sorköz, bekezdésköz, igazítás, nagy kontrasztú szöveg, talpas betűtípus és az alapértelmezés szerint bekapcsolt, meleg tónusú Papírszerű oldal. iOS-en világos és sötét megjelenés is választható. Mindkét alkalmazás megjeleníti a könyv képeit szöveges módban, ahol a képernyőolvasó továbbra is felolvassa a leírásukat.
-    * **Működés:** a dokumentumok újbóli megnyitása az alkalmazás indításakor, a lejátszás gombon végzett legyintés iránya, valamint az előző és a következő gomb elrejtése. Androidon itt kapcsolható be a beépített fájlböngésző is.
+## Ha valami nem működik
 
-### Billentyűzet és headset
+### Probléma jelentése
 
-Billentyűzettel az asztali verzió billentyűparancsai is működnek a könyvek megnyitásához, a legutóbbi dokumentumokhoz, a Kereséshez, az Ugráshoz, a tartalomjegyzékhez, a szavak számához (Androidon), a dokumentuminformációkhoz, az exportáláshoz és az elalvási időzítőhöz; iOS-en a `Ctrl` helyett a `Cmd` billentyűvel. Ugyanígy működnek a címsorok, oldalak, hivatkozások és a többi elem közötti navigáció egybetűs billentyűi is, a `Space` pedig elindítja és szünetelteti a lejátszást. A könyvjelző-billentyűk is megegyeznek az asztali verzióéval: a `B` és a `Shift+B` a következő és az előző könyvjelzőre lép, az `N` és a `Shift+N` a következő és az előző jegyzetre, a `Ctrl+Shift+B` hozzáad vagy eltávolít egy könyvjelzőt, a `Ctrl+Shift+N` hozzáad vagy szerkeszt egy jegyzetet, a `Ctrl+B` pedig megnyitja a Könyvjelzők listát. iOS-en az egybetűs billentyűk csak akkor jutnak el a Paperbackhez, ha a VoiceOver egybillentyűs gyorsnavigációja ki van kapcsolva.
+Válassza a Súgó menü Probléma jelentése parancsát, és írja le, mit csinált, amikor a hiba történt. A Paperback elküldi a naplóját, hacsak ki nem kapcsolja az „A napló csatolása” jelölőnégyzetet, az Előnézet gomb pedig megmutatja az elküldendő adatokat. Adja meg az e-mail-címet, ha választ szeretne kapni. Ha a Paperback összeomlik, a következő indításkor felajánlja a hibajelentést.
 
-Androidon a headset gombjának egyszeri megnyomása elindítja vagy szünetelteti a lejátszást, a kétszeri előre, a háromszori pedig visszaléptet.
+A [támogatási oldalról](https://paperback.dev/support) is írhat nekem. Ha egy adott könyv okozza a problémát, lehetőség szerint küldje el azt is.
+
+### JAWS és a braille-kijelzők
+
+Ha a JAWS-t braille-kijelzővel használja, előfordulhat, hogy a hosszú bekezdések csonkán jelennek meg, amikor előre léptet. A Bekezdés felolvasása parancs is érintett. Ez a hiba a JAWS RICHEDIT50W szövegvezérlő-kezelésében van, nem a Paperbackben, és a javítása elég sokáig váratott magára, tekintve, hogy a Vispero mennyire lelkes a nyílt forráskódú szoftverekkel kapcsolatos hibajelentések megválaszolásában.
+
+A megoldást a JAWS vitacsoportjában találták meg, hónapokig tartó várakozás után. Szerkessze a `paperback.jcf` fájlt, és állítsa a „Braille-leképezés és léptetés” beállítást „Ha van, mindig a DOM használatával.” értékre. Kapcsolja be a „Szöveg léptetése bekezdésenként” beállítást is, különben a kijelző ugyanazon a bekezdésen marad.
+
+### A JAWS nem olvassa fel a Paperback üzeneteit
+
+Ha a JAWS semmit sem mond, amikor egy címsor nélküli dokumentumban megnyomja a `H` billentyűt, nyomja meg az `Insert+6` billentyűkombinációt a megnyitott Paperbackben, így eljut a Beállítási központba. Keressen az „értesítés” szóra, és jelölje be az „Elérhető értesítési események engedélyezése” jelölőnégyzetet. Ez a beállítás csak a Paperbackre vonatkozik.
+
+### A fájl nem nyílik meg
+
+* Ha a Paperback nem ismeri fel a fájl típusát, megkérdezi, hogyan szeretné megnyitni.
+* Ha a dokumentum jelszóval védett, a Paperback elkéri a jelszót.
+* A Paperback nem tudja megnyitni a DRM-mel védett könyveket, köztük a legtöbb Kindle-könyvet.
+
+### Frissítések
+
+A Paperback az indításkor frissítéseket keres. Ha elutasít egy frissítést, 12 óráig nem kérdez rá újra. Ezt módosíthatja vagy kikapcsolhatja a Beállítások Általános lapján. A Súgó > Frissítések keresése parancs mindig keres frissítést.
 
 ## Támogatott nyelvek
 
-A Paperback számos nyelvre le van fordítva, és a sor folyamatosan bővül. Az alábbiakban a teljes lista olvasható.
+A Paperback angol nyelvű, emellett az alábbi nyelveken is elérhető. Ha szeretné hozzáadni a saját nyelvét, vagy javítani valamelyik fordítást, olvassa el a [fordítási útmutatót](https://paperback.dev/translations).
 
-Ha szeretne részt venni a fordításban, olvassa el a [fordítási útmutatót](translating.md).
-
-* Bosnyák
-* Cseh
-* Holland
-* Finn
-* Francia
-* Német
-* Magyar
-* Japán
-* Lengyel
-* Portugál (brazíliai)
-* Orosz
-* Egyszerűsített kínai
-* Szerb
-* Spanyol
-* Ukrán
-* Vietnami
+* bosnyák
+* cseh
+* holland
+* finn
+* francia
+* német
+* magyar
+* japán
+* lengyel
+* portugál (Brazília)
+* orosz
+* egyszerűsített kínai
+* szerb
+* spanyol
+* ukrán
+* vietnami
 
 ## Köszönetnyilvánítás
 ### Fejlesztés

@@ -10,7 +10,9 @@ final class ReadingScreenTests: XCTestCase {
 		try contents.write(to: url, atomically: true, encoding: .utf8)
 		let session = try DocumentSession.newFfi(
 			filePath: url.path(percentEncoded: false), password: "", forcedExtension: "", renderTablesInline: false,
-			pageLayout: .automatic, display: DisplaySettings(hideImages: false, mathForm: .asciiMath, mathLanguage: ""))
+			pageLayout: .automatic,
+			display: DisplaySettings(hideImages: false, mathForm: .asciiMath, mathLanguage: "", removeBlankLines: false)
+		)
 		return BookModel(session: session, layout: ReadingLayout(session: session))
 	}
 

@@ -8,7 +8,7 @@ use std::{
 use rayon::prelude::*;
 
 use crate::{
-	document::{DocLen, DocPos, Document, Edit, Marker, MarkerType},
+	document::{self, DocLen, DocPos, Document, Edit, Marker, MarkerType},
 	math::{self, MathForm},
 };
 
@@ -21,6 +21,8 @@ pub struct DisplaySettings {
 	pub math_form: MathForm,
 	/// The language of formulas shown in words, a tag such as `pt-BR`; empty with any other form, where it would only make equal settings differ.
 	pub math_language: String,
+	/// Plain text and RTF lose every blank line, rather than keeping one where there are several in a row (#1538, #1560). Off by default, since in a text with hard-wrapped lines a blank line is all that ends a paragraph.
+	pub remove_blank_lines: bool,
 }
 
 /// One stretch of the parsed text that the shown text has differently: `parsed_start..parsed_end` is shown as `shown_len` characters from `shown_start`.
@@ -132,7 +134,16 @@ pub fn build(parsed: &Document, settings: &DisplaySettings) -> Option<(Document,
 	let any_hidden = parsed.buffer.markers.iter().any(|marker| is_hidden(marker.mtype, marker.position));
 	let pictures = if any_hidden { picture_edits(parsed, &is_hidden) } else { Vec::new() };
 	let formulas = formula_edits(parsed, settings, &pictures);
-	if !any_hidden && formulas.is_empty() {
+	let mut blank_lines = if parsed.has_loose_blank_lines {
+		parsed.buffer.blank_line_edits(usize::from(!settings.remove_blank_lines))
+	} else {
+		Vec::new()
+	};
+	blank_lines.retain(|blank| {
+		let next = pictures.partition_point(|edit| edit.end <= blank.start);
+		pictures.get(next).is_none_or(|edit| edit.start >= blank.end)
+	});
+	if !any_hidden && formulas.is_empty() && blank_lines.is_empty() {
 		return None;
 	}
 	let mut shown = parsed.clone();
@@ -146,8 +157,10 @@ pub fn build(parsed: &Document, settings: &DisplaySettings) -> Option<(Document,
 		!is_hidden(marker.mtype, marker.position) && !consumed
 	});
 	rewrite_marker_texts(&mut shown.buffer.markers, parsed, &formulas);
+	document::move_past(&mut shown.buffer.markers, &blank_lines);
 	let mut edits = pictures;
 	edits.extend(formulas);
+	edits.extend(blank_lines);
 	edits.sort_by_key(|edit| edit.start);
 	let map = DisplayMap::of_edits(&edits);
 	shown.replace_ranges(edits);

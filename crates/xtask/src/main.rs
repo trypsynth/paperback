@@ -4,6 +4,8 @@ mod android;
 mod app_store;
 mod docs;
 mod ios;
+#[path = "../../paperback/build/manual.rs"]
+mod manual;
 mod pot;
 mod release;
 mod translate;

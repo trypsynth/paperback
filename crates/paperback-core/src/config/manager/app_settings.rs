@@ -143,6 +143,7 @@ impl ConfigManager {
 			hide_images: self.get_app_bool("hide_images", false),
 			math_form,
 			math_language: if math_form == MathForm::Words { patois::locale() } else { String::new() },
+			remove_blank_lines: self.get_app_bool("remove_blank_lines", false),
 		}
 	}
 

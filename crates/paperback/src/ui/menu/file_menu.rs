@@ -51,7 +51,7 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 		item_with_help(menu_ids::EXPORT_TO_MARKDOWN, export_markdown_label, export_markdown_help),
 	];
 	let mut entries = commands::menu_entries(
-		&[ActionId::Open, ActionId::OpenFromUrl, ActionId::ScanDocument, ActionId::SaveScanAs],
+		&[ActionId::Open, ActionId::OpenFromUrl, ActionId::ScanDocument, ActionId::ScanMorePages, ActionId::SaveScanAs],
 		config,
 	);
 	entries.push(submenu(recent_label, recent_help, recent_document_entries(config)));

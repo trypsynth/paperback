@@ -1,54 +1,420 @@
-<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - versie 1.3
 
-## Inleiding
+## Introductie
 
-Paperback is een lezer voor e-books, documenten en audioboeken. EPUB's, PDF's, Word-bestanden en meer open je naast elkaar in tabbladen. In al die documenten gebruik je dezelfde opdrachten om te navigeren, te zoeken en bladwijzers te plaatsen. Paperback kan ze ook allemaal voorlezen.
+Paperback opent ebooks, documenten en audioboeken, in meer dan dertig formaten. Elk formaat krijgt een eigen tabblad, en je navigeert, zoekt en plaatst bladwijzers in al je documenten met dezelfde commando's. Paperback kan ook hardop aan je voorlezen, en papier scannen en omzetten naar tekst. Het werkt volledig met schermlezers, en als je met je ogen leest, kun je het lettertype, de kleuren en de regelafstand aanpassen.
 
-Paperback werkt volledig met schermlezers, maar is niet alleen bedoeld voor blinde lezers: je kiest zelf het lettertype, de grootte, de kleuren en de regelafstand die bij jou passen.
+Ik heb het gemaakt omdat ik voor alles wat ik las een andere app nodig had. Op de universiteit stuurden mijn docenten PowerPoint- en Word-bestanden, mijn pdf's openden in een webbrowser en mijn eigen boeken waren meestal EPUB's, waarvoor ik weer een andere app nodig had. Ik ben blind, dus dat betekende ook elke keer een andere set commando's leren. Op een zomer ging ik een paar dagen zitten om te hacken aan iets beters, en dat groeide uit tot de lezer die ik wilde hebben. Als een boek er niet goed in opent, [stuur het naar mij](https://paperback.dev/support), dan los ik het op.
 
-## Systeemvereisten
+## Aan de slag
 
-Paperback draait op Windows 10 en nieuwer, macOS 15 en nieuwer en de meeste Linux-systemen. Op iPhone en iPad heeft het iOS 17 of nieuwer nodig, op Android versie 7 of nieuwer. De apps staan in de App Store en op Google Play.
+### Paperback installeren
 
-## Functies
+Download Paperback via [paperback.dev/downloads](https://paperback.dev/downloads). Het is gratis op Windows 10 en later, macOS 15 en later en de meeste Linux-systemen.
 
-* Heeft geen andere software nodig om te beginnen met lezen.
-* Opent grote boeken in een oogwenk, zelfs op een oude computer.
-* Houdt zoveel documenten in tabbladen open als je maar wilt.
-* Bewaart je exacte leespositie in elk document dat je opent.
-* Onthoudt desgewenst welke documenten je open had toen je het programma afsloot en heropent ze bij de volgende start.
-* Bevat navigatiefunctionaliteit die lijkt op de bladermodus van veel schermlezers, om snel en eenvoudig door documenten te navigeren.
-* Bevat een robuust zoekvenster, met functies zoals geschiedenis en ondersteuning voor reguliere expressies.
-* Kan volledig portable worden uitgevoerd of worden geïnstalleerd met automatisch ingestelde bestandstoewijzingen.
-* Opent meer dan twintig formaten (zie Momenteel ondersteunde bestandstypen).
-* Zet een boek zo op de pagina dat het prettig is om met het oog te lezen: afbeeldingen op hun plaats, ruimte rond koppen, op wens een papierkleurige pagina en, onder Instellingen > Uiterlijk, regels die beperkt blijven tot ongeveer zoveel tekens als je kiest, die een schermlezer dan ook regel voor regel voorleest.
-* Leest elk document voor met de stem die je kiest, zo snel of langzaam als je wilt.
-* Speelt audioboeken af, met instelbare snelheid en bladwijzers die het exacte tijdstip onthouden.
-* Leest gescande PDF-pagina's met de OCR die in Windows en macOS is ingebouwd, of met Tesseract op Linux.
-* Scant papieren documenten met een flatbedscanner of een scanner met documentinvoer, zegt elke stap hardop en leest ze met OCR.
-* Bladwijzers en notities, zodat je kunt markeren waar je gebleven bent en er later naar terug kunt gaan.
-* Elke toetsenbordsneltoets kan worden aangepast.
-* Opent documenten rechtstreeks via http- en https-links en downloadt ze opnieuw wanneer je ze heropent of op `F5` drukt, met behoud van je leespositie en bladwijzers. Bij het heropenen van de documenten die je open had, downloadt Paperback de documenten van links die 2 MB of kleiner waren opnieuw.
-* Wordt geleverd met `pb`, een terminalprogramma dat elk ondersteund document omzet naar HTML, Markdown of platte tekst. Het accepteert zoveel documenten als je opgeeft, verwerkt jokertekens zoals `*.pdf` zelf zodat dezelfde opdracht ook op Windows werkt, en kan per document één bestand in een map schrijven, waarbij meerdere tegelijk worden omgezet (`--jobs` bepaalt hoeveel). Het kan ook een lijst met documenten uit een bestand of van stdin lezen met `--files-from` en documenten rechtstreeks via http- en https-links omzetten.
-* Converteert op Windows en macOS documenten met Scribe for Documents, de toegankelijkheidsdienst van Pneuma Solutions, en leest het resultaat terwijl het binnenkomt.
+* Voer op Windows het installatieprogramma uit. Je krijgt de vraag of Paperback je standaardapp moet worden voor EPUB-boeken en PDF's. Als Windows waarschuwt dat de app niet wordt herkend, kies je "Meer info" en daarna "Toch uitvoeren".
+* Open op macOS de `.dmg` en sleep Paperback naar je map Programma's.
+* Download op Linux de AppImage, maak het bestand uitvoerbaar en voer het uit. De eerste keer krijg je dezelfde vragen als in het installatieprogramma voor Windows.
 
-## Schermlezercompatibiliteit
+Er is ook een draagbare versie, die je op een USB-stick kunt bewaren. Pak op Windows het `.zip`-bestand uit, of op Linux het `.tar.gz`-bestand, en start Paperback vanuit die map. Je instellingen, leesposities en bladwijzers worden daar allemaal samen met het programma bewaard. Zet de map niet in Program Files, want daar kan Paperback niets opslaan.
 
-Paperback werkt goed met alle belangrijke schermlezers. Er zijn echter twee bekende problemen voor JAWS-gebruikers.
+### Je eerste boek openen
 
-### JAWS en brailleleesregels
+Druk op `Ctrl+O`, kies een bestand en begin met lezen met de pijltjestoetsen of met het voorleescommando van je schermlezer. Gebruik op een Mac `Cmd` overal waar in deze gids `Ctrl` staat, tenzij anders vermeld.
 
-Als je JAWS met een brailleleesregel gebruikt, kan het zijn dat lange alinea's worden afgekapt wanneer je met de navigatietoetsen van je leesregel vooruit scrolt. Het commando om de huidige alinea te lezen heeft er ook last van. Dit is een bug in de manier waarop JAWS omgaat met het tekstbesturingselement RICHEDIT50W, niet iets in Paperback zelf, en een bug waarvoor het behoorlijk lang heeft geduurd voordat er een oplossing boven water kwam, gezien het enthousiasme waarmee Vispero reageert op problemen met opensourcesoftware.
+Paperback onthoudt altijd waar je bent gebleven en heropent bij de volgende start alles wat je open had. Wil je liever met een lege start beginnen, schakel dan "Restore previously opened documents on startup" uit op het tabblad Algemeen van Instellingen.
 
-De workaround, die na maanden wachten uiteindelijk via de JAWS-discussiegroep boven water kwam, is om `paperback.jcf` te bewerken en "Braille Presentation and Panning" op "Always use DOM if available" te zetten. Schakel ook "Pan Text by Paragraph" in, anders blijft je leesregel op de actieve alinea staan in plaats van verder te gaan. Met beide instellingen zou scrollen correct moeten werken.
+Je kunt zoveel documenten openen als je wilt, elk op een eigen tabblad. Met `Ctrl+Tab` schakel je tussen de tabbladen en `Ctrl+R` toont een lijst van alle documenten die je ooit hebt geopend.
 
-### JAWS en de meldingen van Paperback
+### Tien toetsen om als eerste te leren
 
-Paperback meldt dingen als "Geen pagina's." of "Dit document heeft geen audio." via toegankelijkheidsmeldingen. Daardoor kan een schermlezer ze uitspreken, wat hij op dat moment ook aan het zeggen is. JAWS reageert daar alleen op als "Enable accessible notification events" voor de applicatie is ingeschakeld, en op sommige computers is dat niet zo.
+Veel sneltoetsen van Paperback zijn losse letters, net zoals die van je schermlezer op webpagina's. Met deze tien toetsen kom je door de meeste boeken heen. De rest staat onder [Toetsenbordsneltoetsen](#keyboard-shortcuts):
 
-Als JAWS niets zegt wanneer je op een toets drukt die iets zou moeten melden, open dan Settings Center met Paperback op de voorgrond (`Insert+6`), zoek naar "notification" en vink "Enable accessible notification events" aan. Daarmee komt de instelling in `paperback.jcf` te staan, zodat die alleen voor Paperback geldt.
+* `Ctrl+T` opent de inhoudsopgave.
+* `H` gaat naar de volgende kop.
+* `]` gaat naar de volgende sectie, in de meeste ebooks het volgende hoofdstuk.
+* `K` gaat naar de volgende link, en `Enter` volgt die link.
+* `Alt+Left` (`Cmd+[` op macOS) gaat terug naar waar je was voordat je een link volgde of ergens naartoe sprong.
+* `Ctrl+F` zoekt tekst, en `F3` (`Cmd+G` op macOS) zoekt die opnieuw.
+* `=` vertelt je hoe ver je in het boek bent.
+* `Ctrl+Shift+B` plaatst een bladwijzer.
+* `Ctrl+Space` (`Control+Space` op macOS) leest het boek voor, of speelt het af als het een audioboek is.
+* `Ctrl+F4` (`Cmd+W` op macOS) sluit het boek.
+
+Voeg `Shift` toe aan een letter om de andere kant op te gaan. Voor secties is dat `[`.
+
+Als je iets hoort als "Geen koppen.", heeft het boek er geen. Veel boeken hebben ze niet.
+
+Je kunt elke sneltoets in Paperback wijzigen met Toetsenbordsneltoetsen aanpassen, op het tabblad Algemeen van Instellingen.
+
+## Je weg vinden
+
+### Navigeren per letter
+
+Deze letters gaan naar het volgende element van hun soort, en met `Shift` naar het vorige:
+
+* `H` voor koppen, of `1` tot en met `6` voor koppen van dat niveau.
+* `K` voor links.
+* `P` voor pagina's.
+* `L` voor lijsten, en `I` voor items in een lijst.
+* `T` voor tabellen.
+* `G` voor afbeeldingen, en `F` voor figuren.
+* `M` voor formules.
+* `S` voor scheidingen.
+
+`]` en `[` gaan naar de volgende en de vorige sectie. In een lijst of tabel brengt `,` je voorbij het einde ervan, en `Shift+,` naar het begin.
+
+Paperback stopt bij de laatste van elk. Wil je dat het weer bovenaan het document begint, schakel dan "Navigatie laten rondlopen" in op het tabblad Lezen van Instellingen.
+
+### Links, tabellen en formules
+
+`Enter` volgt een link en opent een tabel of formule in een eigen venster, waar de tabel- en wiskundecommando's van je schermlezer werken. Weblinks openen in je browser.
+
+`Alt+Left` (`Cmd+[` op macOS) brengt je terug na het volgen van een link, en met `Alt+Right` (`Cmd+]` op macOS) ga je weer vooruit.
+
+### De inhoudsopgave en de elementenlijst
+
+Met `Ctrl+T` open je de inhoudsopgave, op het hoofdstuk waar je in zit. HTML- en Markdown-documenten hebben er geen, dus Paperback maakt er een op basis van hun koppen.
+
+`F7` toont alle koppen, links, pagina's, tabellen of lijsten in het document. Kies met Beeld welke. Zo vind je het snelst een link als je je alleen nog herinnert wat erin stond.
+
+### Naar een pagina, regel of percentage gaan
+
+* Met `Ctrl+P` ga je naar een pagina.
+* Met `Ctrl+G` (`Cmd+L` op macOS) ga je naar een regel.
+* Met `Ctrl+Shift+G` (`Cmd+Shift+L` op macOS) ga je naar een percentage.
+
+Paginanummers komen uit het document, dus veel ebooks hebben er geen.
+
+### Zoeken
+
+Met `Ctrl+F` open je Zoeken. Met `F3` en `Shift+F3` (`Cmd+G` en `Cmd+Shift+G` op macOS) ga je naar de volgende en vorige overeenkomst zonder Zoeken opnieuw te openen. Druk in het zoekvak op de pijl-omlaag voor je eerdere zoekopdrachten.
+
+Alles zoeken toont elke regel met een overeenkomst. Kies er een en druk op `Enter` om ernaartoe te gaan.
+
+Je kunt hoofdlettergevoelig zoeken, zoeken op hele woorden of een reguliere expressie gebruiken. Paperback selecteert wat hij vindt. Wil je liever dat de cursor alleen naar die plek gaat, schakel dan "Gevonden tekst markeren" uit op het tabblad Lezen van Instellingen.
+
+### Selecteren en kopiëren
+
+Alle gebruikelijke selectietoetsen werken, en met `F6` selecteer je bij elke druk meer: het woord, dan de zin, regel, alinea, pagina en ten slotte het hele document. Met `Shift+F6` ga je een stap terug, en met `Ctrl+F6` lees je voor wat is geselecteerd.
+
+Voor een lange passage druk je op `Alt+F9` (`Cmd+F9` op macOS) waar de passage begint, ga je naar waar ze eindigt, en druk je op `Alt+F10` (`Cmd+F10` op macOS) om alles ertussen te kopiëren.
+
+## Bladwijzers en notities
+
+### Bladwijzer plaatsen
+
+Druk op `Ctrl+Shift+B` om een bladwijzer te plaatsen waar je bent. Als je eerst tekst selecteert, geldt de bladwijzer alleen voor die tekst. In een audioboek zonder tekst slaat hij het exacte tijdstip op.
+
+Om een bladwijzer te verwijderen druk je op `B` of `Shift+B` tot je erop terechtkomt en druk je nogmaals op `Ctrl+Shift+B`. Als de bladwijzer op geselecteerde tekst stond, verwijder je hem uit de lijst met bladwijzers.
+
+### Een notitie toevoegen
+
+`Ctrl+Shift+N` plaatst een bladwijzer met een notitie. Als er op je huidige positie al een bladwijzer staat, voegt het daar een notitie aan toe, of kun je de bestaande notitie bewerken. `Ctrl+Shift+W` (`Control+Shift+W` op macOS) opent de notitie in een eigen venster, wat handig is voor lange notities.
+
+### Ze terugvinden
+
+Met `B` en `Shift+B` ga je door je bladwijzers, en met `N` en `Shift+N` door de bladwijzers met notities. Paperback leest eerst de notitie voor en daarna de regel waarop die staat.
+
+`Ctrl+B` toont een lijst van alle bladwijzers, te beginnen bij de bladwijzer die het dichtst bij je staat. Druk op `Enter` om naar een bladwijzer te springen, of op `Delete` om die te verwijderen. Vanuit deze lijst kun je ook notities bewerken. `Ctrl+Alt+B` opent dezelfde lijst met alleen gewone bladwijzers, en `Ctrl+Alt+M` met alleen notities.
+
+Er klinkt een geluid wanneer je naar een bladwijzer gaat, en een ander geluid bij een notitie. In Windows kan er ook een geluid klinken wanneer er ergens in het woord, de regel of de alinea waar je naartoe gaat een bladwijzer staat. Wijzig dit, of schakel de geluiden uit, met "Bladwijzer- en notitiegeluiden" op het tabblad Audio van Instellingen.
+
+### Tijdelijke bladwijzers
+
+Soms wil je even iets nakijken zonder je plek kwijt te raken, en dan voelt een echte bladwijzer als overkill. Druk op `/` om een tijdelijke bladwijzer te plaatsen, ga zo ver weg als je wilt en druk dan op `\` om meteen terug te keren. Je hebt er één per document, en hij is er nog steeds nadat je Paperback opnieuw hebt gestart.
+
+### Exporteren en importeren
+
+Met `Ctrl+Shift+E` sla je je bladwijzers, notities en leespositie op in een `.paperback`-bestand, en met `Ctrl+Shift+I` importeer je zo'n bestand. De apps voor telefoons gebruiken dezelfde bestanden. Staat er naast een boek een bestand met dezelfde naam, dan biedt Paperback aan dit te importeren wanneer je het boek opent. Importeren vervangt de bladwijzers die je al in dat boek hebt.
+
+Met `Ctrl+Alt+E` sla je je bladwijzers en notities op als tekstbestand of HTML-bestand, zodat je ze zelf kunt lezen of naar iemand kunt sturen.
+
+## Luisteren
+
+Paperback kan elk document aan je voorlezen en speelt ook audioboeken af. Met `Ctrl+Space` (`Control+Space` op macOS) start en stop je beide.
+
+### Hardop voorlezen
+
+Druk op `Ctrl+Space`, en Paperback begint met voorlezen vanaf de cursor. Dit werkt op Windows en macOS, maar nog niet op Linux.
+
+De cursor loopt mee, en als je hem verplaatst, gaat het voorlezen vanaf daar verder. Je kunt midden in een zin op `H` drukken of Zoeken gebruiken en gewoon blijven luisteren.
+
+* `'` springt naar de volgende alinea, en met `;` ga je één alinea terug.
+* Met `Ctrl+Shift+.` lees je sneller voor, en met `Ctrl+Shift+,` langzamer.
+* Met `Ctrl+'` maak je het audiovolume hoger, en met `Ctrl+;` lager.
+
+Op Windows werken ook de knoppen voor afspelen, pauzeren en overslaan op een headset of toetsenbord. Het voorlezen stopt wanneer je naar een ander document overschakelt.
+
+### Een stem kiezen
+
+Stemmen vind je in de groep Voorlezen op het tabblad Audio van Instellingen, samen met snelheid en toonhoogte. Met Voorbeeld afspelen hoor je wat je hebt gekozen. Je kunt ook na elke alinea een pauze van maximaal één seconde toevoegen.
+
+Op Windows is er ook een lijst met engines:
+
+* OneCore is de standaard en bevat de stemmen die bij Windows horen.
+* SAPI 5 bevat de meeste stemmen die je zelf hebt gekocht of geïnstalleerd, ook oude 32-bits stemmen. Als je dezelfde stem zowel in 32-bits als in 64-bits hebt, kun je de 32-bits stem verbergen.
+* SAPI 4 bevat zeer oude synthesizers, zoals Microsoft Sam. Deze staat alleen in de lijst als je hem hebt geïnstalleerd.
+
+Als je een boek een eigen stem wilt geven, open je Instellingen terwijl je in dat boek bent, kies je de stem en vink je "Use this voice, rate and pitch for this book only" aan.
+
+### Het uitspraakwoordenboek
+
+Als een stem steeds een woord verkeerd uitspreekt, kun je dat oplossen met Uitspraakwoordenboek, op het tabblad Audio van Instellingen. Kies Toevoegen, typ het woord bij Patroon en typ bij Vervanging hoe het moet klinken. Hoofdletters moeten overeenkomen. Als je de vervanging leeg laat, wordt het woord overgeslagen.
+
+Een regel kan gelden voor alle stemmen of voor slechts enkele. Als "Alleen hele woorden" is aangevinkt, raakt een regel voor "Ann" het woord "Annual" niet.
+
+Reguliere expressies werken ook. Stel "Geldt voor" in op "Hele alinea's" en vink daarna "Reguliere expressie" aan. In de vervanging is `\1` wat de eerste groep heeft gevonden.
+
+### Audioboeken
+
+Paperback speelt M4B-, MP3-, FLAC-, Ogg-, Opus-, WAV- en AIFF-bestanden af, DAISY-boeken en ZIP-bestanden met MP3- of M4B-bestanden. Paperback onthoudt het exacte tijdstip waarop je bent gestopt.
+
+* Met `'` en `;` spoel je 10 seconden vooruit en terug. Met `Shift+'` en `Shift+;` wijzig je die stap in alles van 5 seconden tot een uur.
+* Met `Ctrl+Shift+.` en `Ctrl+Shift+,` wijzig je de snelheid, van 0,5x tot 4x. Die geldt voor al je audioboeken.
+* Met `Ctrl+'` en `Ctrl+;` wijzig je het volume, van 10% tot 200%. Elk boek heeft een eigen volume.
+* Met `Ctrl+J` ga je naar een tijdstip, zoals `1:23:45`. Je kunt ook `+5:00` typen om vijf minuten vooruit te springen, of `-5:00` om terug te gaan. Dit werkt niet in sommige DAISY-boeken, omdat die niet aangeven hoe lang hun opnames zijn.
+* Met `=` hoor je hoe ver je in het boek bent, en met `Shift+=` hoe ver je in het hoofdstuk bent.
+
+Sommige DAISY-boeken hebben de volledige tekst naast de opname. Daarin volgt de cursor de voorlezing, en als je naar een kop springt, gaat de opname mee. Je kunt het volgende uitschakelen met "Cursor synchroniseren met afspelen van audio" op het tabblad Audio van Instellingen.
+
+Als het spoelen stopt aan het einde van een hoofdstuk, schakel dan op hetzelfde tabblad "Spoelen voorbij het einde van een hoofdstuk gaat door in het volgende" in.
+
+### De slaaptimer
+
+Met `Ctrl+Shift+S` stel je een slaaptimer in. Als de tijd om is, slaat Paperback je positie op en sluit het af. Druk nogmaals op `Ctrl+Shift+S` om de timer te annuleren. De statusbalk toont hoeveel tijd er nog over is.
+
+## Scannen en OCR
+
+OCR zet een afbeelding van tekst om in tekst die je kunt lezen. Paperback gebruikt de OCR die in Windows en macOS is ingebouwd en die de talen leest die je in je systeeminstellingen hebt toegevoegd. Installeer op Linux Tesseract en de bijbehorende taalpakketten via je pakketbeheerder.
+
+### Gescande PDF's
+
+Sommige PDF's zijn alleen afbeeldingen van hun pagina's. Paperback toont op elke pagina "[Image only. Press enter to OCR.]", en als je daar op `Enter` drukt, wordt die pagina gelezen.
+
+Om ze allemaal te lezen druk je op `Ctrl+Shift+O` voor Bulk-OCR en kies je OCR. Je kunt ook een bereik van pagina's opgeven. Pagina's die al tekst hebben worden overgeslagen, tenzij je "Include text pages too" aanvinkt. Om te stoppen druk je nogmaals op `Ctrl+Shift+O`.
+
+Sommige PDF's hebben tekst die onzin is, meestal door slechte OCR van iemand anders. Met `Ctrl+Shift+R` lees je de pagina waarop je staat opnieuw en vervang je wat er stond. Het werkt ook in comicboeken.
+
+Paperback slaat de tekst op die hij herkent, en die is er nog steeds wanneer je het document de volgende keer opent.
+
+### Tekst in afbeeldingen
+
+Druk op `Enter` op een afbeelding om de tekst erin te lezen. Als de afbeelding ook een link is, volgt `Enter` de link en bevat het contextmenu (`Shift+F10`) de opdracht om de tekst te lezen. Via hetzelfde menu sla je de afbeelding op in een bestand.
+
+### Papier scannen
+
+Bestand > Document scannen scant papier met je scanner en opent het als document. Paperback spreekt elke stap uit, en het eigen venster van de scanner wordt nooit geopend.
+
+Elke scanner die werkt in de eigen scanapp van je systeem, zou hier ook moeten werken, ook netwerkscanners. Installeer op Linux `sane-utils`, en `sane-airscan` voor netwerkscanners.
+
+De eerste keer zoekt Paperback naar scanners en toont hij ze in een lijst. Daarna gebruikt hij de scanner die je als laatste hebt gebruikt. Met Andere scanners zoeken zoekt hij opnieuw. Je kunt kiezen:
+
+* Bron: de flatbed, of een of beide zijden van elk vel in de documentinvoer.
+* Kleur: grijswaarden of kleur. OCR leest beide even goed, en bestanden in grijswaarden zijn een derde zo groot.
+* Resolutie: 300 DPI is het beste voor OCR.
+* Lege pagina's overslaan: dit is voor de documentinvoer, en staat standaard uit. Een pagina met alleen een vage handtekening erop kan leeg lijken.
+
+Paperback onthoudt deze instellingen per scanner.
+
+### De flatbed gebruiken
+
+Leg een pagina verkeerd om op de glasplaat en kies Scannen. Paperback leest de pagina en meldt wat er is gevonden, zoals "Pagina 1: 245 woorden." Leg de volgende pagina neer en druk op `Enter`, of druk op `Escape` als je klaar bent.
+
+Als een pagina leeg lijkt, ligt hij waarschijnlijk met de verkeerde kant boven. Draai de pagina om en kies Opnieuw scannen, of kies Overslaan om de pagina weg te laten. Als een pagina heel weinig tekst heeft, of als de tekst over de rand loopt, ligt de pagina waarschijnlijk niet recht. Ook dan biedt Paperback Opnieuw scannen aan.
+
+### Documentinvoer gebruiken
+
+Leg je pagina's in de invoer en kies Scannen. Het document wordt geopend zodra de eerste pagina is gelezen, en je kunt al beginnen met lezen terwijl de rest wordt gescand. Als de invoer leeg is, meldt Paperback hoeveel pagina's hij heeft gescand en bij welke er problemen waren. Leg er meer in en druk op `Enter` om ze aan hetzelfde document toe te voegen, of druk op `Escape` om af te ronden.
+
+Pagina's die ondersteboven of een kwartslag gedraaid lagen, worden goed gedraaid, zowel vanaf de glasplaat als vanuit de documentinvoer.
+
+Als "Lege pagina's overslaan" aan staat, wordt een pagina met inkt erop altijd bewaard, ook als OCR hem niet kan lezen. Foto's en handschrift blijven dus staan. Zonder deze optie worden lege pagina's bewaard en meldt Paperback welke dat waren.
+
+Je kunt een scan pas opslaan of sluiten als de laatste pagina is gelezen.
+
+### Een scan opslaan
+
+Bestand > Scan opslaan als slaat een comicarchief (`.cbz`) van de pagina's op, met de tekst erin. Paperback opent het op elke computer zonder opnieuw OCR uit te voeren, en andere comicprogramma's tonen de pagina's.
+
+Je kunt ook een PDF opslaan, of een JPEG van elke pagina, om af te drukken of naar iemand te sturen. Die bevatten alleen de afbeeldingen en niet de tekst, dus Paperback beschouwt de scan nog steeds als niet opgeslagen. Voor alleen de tekst gebruik je Bestand > Exporteren.
+
+Paperback vraagt het eerst voordat een scan wordt gesloten die je niet hebt opgeslagen. Als je afsluit terwijl er een geopend is, of als Paperback crasht, is de scan er de volgende keer dat je Paperback start nog steeds.
+
+## Brailleboeken
+
+Paperback opent BRF-, PEF-, eBraille- en BES-bestanden en brailleboeken van BARD en vertaalt ze terug naar zwartschrift. Ze werken met spraak, Zoeken en alles wat verder mogelijk is, net als elk ander boek.
+
+Engelse BRF-bestanden geven niet aan of ze in EBAE of UEB zijn, dus Paperback leidt dat af uit de tekst. Als een boek verkeerd wordt herkend, kies je de juiste code via Beeld > Braillecode. Voor andere talen kies je de code onder "Braillecode van BRF- en PEF-boeken" op het tabblad Documenten van Instellingen. eBraille- en BARD-boeken geven zelf aan in welke code ze staan.
+
+Japanse boeken komen terug als kana, omdat braille de kanji niet vastlegt.
+
+Als je op een brailleleesregel leest, schakel dan "Brailleboeken in braille laten, om te lezen op een brailleleesregel" in op het tabblad Documenten. Je krijgt dan de braille zoals die is geschreven.
+
+## Hoe boeken eruitzien wijzigen
+
+Deze staan allemaal op het tabblad Uiterlijk van Instellingen:
+
+* Lettertype, met grootte en kleur. Lettertype kiezen opent het lettertypevenster van je systeem.
+* Achtergrondkleur. Papierkleur gebruiken geeft je een warm gebroken wit, of een warm bijna zwart als je tekst licht is.
+* Automatische terugloop, die je ook in- en uitschakelt met `Ctrl+Alt+W`.
+* Regellengte beperken houdt regels op ongeveer het aantal tekens dat je kiest, van 20 tot 200. Hiervoor moet automatische terugloop aanstaan. Je schermlezer leest ook de kortere regels voor.
+* Regel-, alinea- en letterafstand.
+* Tekstuitlijning.
+
+`F11` (`Control+Cmd+F` op macOS) is volledig scherm.
+
+## Wijzigen hoe documenten worden gelezen
+
+### PDF's die in de verkeerde volgorde worden gelezen
+
+Een PDF kan zijn tekst in elke volgorde opslaan, en sommige zetten de tweede kolom midden in de eerste. Open Beeld > Pagina-indeling en probeer deze opties:
+
+* Automatisch volgt de volgorde van de PDF en voegt regels samen tot alinea's. Dit is de standaardinstelling.
+* Per kolom negeert die volgorde en bepaalt de kolommen aan de hand van waar de tekst op de pagina staat.
+* Per kolom, elke regel apart doet hetzelfde, maar zonder regels samen te voegen. Dit is handig voor poëzie en code.
+* Elke regel apart, in de volgorde van het document volgt de volgorde van de PDF zonder regels samen te voegen.
+
+Paperback onthoudt je keuze voor dat document. Wil je dit voor alle documenten wijzigen, gebruik dan het tabblad Documenten van Instellingen. XPS-bestanden werken op dezelfde manier.
+
+Paperback verwijdert ook kop- en voetteksten die op elke pagina terugkomen. Als daardoor iets verdwijnt wat je wilde houden, schakel je "Herhaalde kop- en voetteksten van pagina's verwijderen" uit op het tabblad Documenten.
+
+### Tekstbestanden vol verkeerde letters
+
+Een oud tekstbestand geeft misschien niet aan welke tekencodering het gebruikt, en Paperback raadt soms verkeerd. Kies de juiste via Beeld > Heropenen met codering, en Paperback onthoudt die voor dat bestand. Dit werkt voor platte tekst, HTML, Markdown en reStructuredText.
+
+### Lege regels in tekstbestanden
+
+Als een TXT- of RTF-bestand meerdere lege regels achter elkaar bevat, toont Paperback er één. Wil je er helemaal geen, schakel dan "Lege regels verwijderen uit TXT- en RTF-documenten" in op het tabblad Documenten. Laat dit uitgeschakeld voor boeken waarvan de regels op een vaste breedte zijn afgebroken, zoals die van Project Gutenberg, waar een lege regel het einde van een alinea markeert.
+
+### Wiskunde
+
+Met "Wiskunde tonen als" op het tabblad Documenten van Instellingen kies je hoe formules in de tekst worden geschreven: AsciiMath (`x^2 + 1/2`), gewone woorden, Nemeth-braille of Unified English Braille. Voorlezen zegt ze altijd in woorden. Met `Enter` op een formule open je die voor de eigen wiskundecommando's van je schermlezer.
+
+Paperback leest tekst tussen dollartekens in Markdown als wiskunde. Als je bestanden dollartekens voor prijzen gebruiken, schakel je dat uit op hetzelfde tabblad.
+
+### Links, afbeeldingen en tabellen
+
+Deze staan ook op het tabblad Documenten:
+
+* "Links in de tekst markeren" zorgt ervoor dat je schermlezer "link" zegt. Deze optie staat standaard aan, op Windows en macOS.
+* "Afbeeldingen en figuren verbergen" haalt afbeeldingen en de beschrijvingen ervan uit de tekst. Gescande pagina's en comics behouden hun afbeeldingen en beschrijvingen.
+* "Tabellen in de tekst weergeven" zet de tekst van een tabel in het document. Schakel deze optie uit om in plaats daarvan een link naar elke tabel te krijgen.
+
+### Boeken met meer dan één versie
+
+Sommige EPUB-boeken bevatten meer dan één versie van dezelfde tekst, zoals het origineel en een vertaling. Met `F8` ga je naar de volgende versie en met `Shift+F8` naar de vorige. Je blijft op de passage die je aan het lezen was, en Paperback meldt welke versie het is.
+
+`Ctrl+F8` (`Cmd+F8` op macOS) toont een lijst van de versies. Schakel daar een versie uit, dan slaat `F8` die in dit boek over.
+
+Paperback opent een boek in de versie die voor jouw taal is gemarkeerd, of anders in de eerste. Zodra je een versie hebt gekozen, opent het het boek in die versie.
+
+### Bestanden die veranderen en bestanden van het web
+
+Als een bestand verandert terwijl je het open hebt, leest Paperback het opnieuw in en blijft je plek behouden. Je kunt dit uitschakelen op het tabblad Algemeen van Instellingen. Met `F5` doe je het zelf.
+
+Met `Ctrl+L` (`Cmd+Option+O` op macOS) open je een document via een weblink. Met `F5` download je het opnieuw. Wanneer Paperback start, downloadt het de documenten die je open had opnieuw, als ze 2 MB of kleiner waren.
+
+### Het originele document
+
+`Ctrl+Shift+V` opent wat je leest in Webweergave, een klein browservenster. `Escape` sluit het. `Ctrl+U` opent de bron van het document in een nieuw tabblad.
+
+## Exporteren
+
+`Ctrl+E` exporteert het document als platte tekst. Via Bestand > Exporteren kun je ook kiezen voor HTML en Markdown, die koppen, links en lijsten behouden. Extra > Selectie exporteren exporteert alleen de tekst die je hebt geselecteerd, in elk van de drie formaten.
+
+Om veel bestanden tegelijk te converteren gebruik je [pb](#pb-the-command-line-tool).
+
+## Scribe for Documents
+
+Scribe for Documents is de onlinedienst van Pneuma Solutions voor het toegankelijk maken van documenten. Hij leest gescande pagina's en beschrijft afbeeldingen. Je hebt een account nodig, en elke pagina die je converteert, gebruikt een van je Scribe-pagina's. Paperback werkt ermee op Windows en macOS.
+
+### Aanmelden
+
+Kies Aanmelden op het tabblad Scribe van Instellingen, meld je aan via je browser en ga terug naar Paperback. Het tabblad toont dan hoeveel pagina's je nog over hebt en bevat de instellingen van je account voor nieuwe conversies, zoals taal, stem en brailletabel. Die worden gedeeld met de Scribe-website.
+
+### Een document converteren
+
+Diensten > Scribe > Document converteren converteert het geopende document, of een ander document dat je kiest. Paperback meldt hoeveel pagina's het gebruikt voordat het begint. Als je er niet genoeg hebt, converteert Scribe een gratis voorbeeld van de eerste paar pagina's.
+
+Je kunt al beginnen met lezen terwijl de rest nog wordt geconverteerd. Bij een PDF toont de statusbalk hoeveel al klaar is.
+
+### Je Scribe-documenten
+
+Onder Diensten > Scribe > Mijn documenten staat alles in je account. Je kunt een document openen, naar de prullenbak verplaatsen of opslaan als EPUB, Word, PDF, HTML, braille, DAISY, MP3 of MOBI. Het maken van het bestand kan even duren. Als je annuleert, blijft Scribe eraan werken, en als je opnieuw Opslaan als kiest, wordt het alsnog opgepakt.
+
+Een conversie blijft in je Scribe-account staan en Paperback bewaart er geen kopie van. Sla de conversie op als bestand als je je plek en bladwijzers erin wilt behouden. Scribe verwijdert documenten in de prullenbak na 7 dagen definitief.
+
+## iPhone, iPad en Android
+
+Paperback staat in de App Store voor iPhone en iPad (iOS 17 en later) en in Google Play voor Android (7 en later). Het opent dezelfde formaten als op een computer.
+
+### Een boek openen
+
+Tik op Boek openen, of open een bestand vanuit een andere app en kies Paperback. Heb je geen boek bij de hand, dan opent Voorbeeldboek proberen een geïllustreerde *Alice's Adventures in Wonderland*.
+
+Houd Boek openen lang ingedrukt, of gebruik de schermlezeracties ervan, om `.paperback`-bestanden te importeren en te exporteren. Recente documenten vind je daar op iOS ook, en Android heeft een opdracht om een weblink te openen.
+
+Android heeft ook een eigen bestandsbrowser, die je kunt inschakelen in Instellingen. Die heeft de toestemming Toegang tot alle bestanden nodig en opent grote bestanden zonder ze eerst te kopiëren.
+
+### Luisteren en lezen
+
+De schakelaar onder de tabbladen heeft twee opties. In Lezen lees je de tekst met je schermlezer of visueel. In Luisteren leest Paperback aan je voor, en gaat dat door op de achtergrond en met vergrendeld scherm. Audioboeken spelen hun eigen opname af in Luisteren.
+
+Luisteren toont het hoofdstuk waarin je zit en een schuifregelaar Voortgang in boek, waarmee je per procent door het boek beweegt. Op Android voegt Voortgang in hoofdstuk tonen toe hoe ver je in het hoofdstuk bent.
+
+### De leesbalk
+
+De balk onderaan het scherm bevat:
+
+* Waarmee je navigeert, zoals alinea, kop of pagina. Veeg erop omhoog of omlaag om dit te wijzigen.
+* Vorige, afspelen en volgende.
+* De spraaksnelheid. Veeg omhoog of omlaag om die te wijzigen.
+
+Je kunt ook omhoog of omlaag vegen op de knop Afspelen om te navigeren. Als je dat steeds doet, schakel dan "Hide previous and next buttons" in bij Instellingen. "Omhoog vegen gaat vooruit" wijzigt welke kant de veegbewegingen op gaan.
+
+### Bladwijzers en notities
+
+De bladwijzerknop bovenaan plaatst een bladwijzer bij je alinea of verwijdert de bladwijzer die er al is. In een luisterboek zonder tekst bewaart hij het exacte tijdstip. Houd de knop ingedrukt, of gebruik de acties van je schermlezer, om een notitie te schrijven of de lijst met bladwijzers te openen.
+
+In Lezen heeft elke alinea acties van de schermlezer voor de bladwijzer en de notitie. Op iOS heeft het rotor van VoiceOver ook Bladwijzers. In Luisteren wordt de notitie van een alinea eronder getoond, en tik je erop om de notitie te bewerken.
+
+Veeg op een bladwijzer in de lijst op iOS, of houd hem lang ingedrukt op Android, om de notitie te bewerken of de bladwijzer te verwijderen. Acties van de schermlezer doen hetzelfde.
+
+Zodra een boek bladwijzers heeft, kun je er op de leesbalk doorheen navigeren.
+
+### Meer opties
+
+Dit menu bevat al het andere:
+
+* Inhoudsopgave opent bij het hoofdstuk dat je leest.
+* Elementen toont de koppen of links van het document.
+* Zoeken werkt zoals op een computer. Na een zoekopdracht in Luisteren kun je ook per overeenkomst door de leesbalk navigeren. Paperback stopt na het voorlezen van een overeenkomst, tenzij je "Stop reading after search matches" uitschakelt in Instellingen.
+* Ga naar springt naar een regel, pagina of percentage.
+* Recente documenten toont alles wat je hebt geopend. Als je een bestand hebt verplaatst, gebruik je Terugvinden om het weer te vinden.
+* Documentinformatie toont de titel, de auteur, je voortgang en woordenaantallen.
+* Exporteren slaat het document op als platte tekst, HTML of Markdown.
+* Slaaptimer stopt het voorlezen na de tijd die je kiest. Open de timer opnieuw om te zien hoeveel tijd er nog over is, of om hem te annuleren.
+* Spraak voor dit boek, op iOS, geeft dit boek een eigen stem, snelheid of toonhoogte.
+* Heropenen met codering, op Android, herstelt tekstbestanden met verkeerde letters.
+
+Om op iOS alle documenten te sluiten, houd je een tab lang ingedrukt. Op Android staat Alles sluiten in dit menu.
+
+### Instellingen op telefoons
+
+Stemmen, spraaksnelheid, toonhoogte, de pauze tussen alinea's en het uitspraakwoordenboek vind je onder tekst-naar-spraak. Op Android kun je daar ook een spraakengine kiezen.
+
+Leesbaarheid bevat de tekstgrootte, de regelafstand, de uitlijning, een schreeflettertype, tekst met hoog contrast en Papierkleuren, een warme achtergrond die standaard aan staat. Op iOS kun je ook kiezen voor licht of donker.
+
+Je kunt ook de pagina-indeling van PDF's wijzigen, hoe wiskunde wordt geschreven en of afbeeldingen worden verborgen. Deze werken zoals [op een computer](#changing-how-documents-are-read).
+
+### Toetsenborden en headsets
+
+Als je een toetsenbord aansluit, zijn de letters om je door het document te bewegen en de sneltoetsen voor bladwijzers, Zoeken, Ga naar, de inhoudsopgave en de slaaptimer hetzelfde als op een computer. Gebruik op iOS `Cmd` in plaats van `Ctrl`. Met `Space` start en pauzeer je het afspelen. Op iOS werken de letters alleen als de Quick Nav met één letter van VoiceOver uitstaat.
+
+Druk op Android één keer op de knop van je headset om af te spelen of te pauzeren, twee keer om vooruit te gaan en drie keer om terug te gaan.
 
 ## Momenteel ondersteunde bestandstypen
 
@@ -88,296 +454,235 @@ Paperback ondersteunt de volgende formaten en extensies:
 * XPS- en OpenXPS-documenten (`.xps`, `.oxps`)
 * Plattetekst- en logbestanden (`.txt`, `.log`)
 
-## Documenten scannen
-
-Bestand > Document scannen scant papier met je scanner en opent het als een document dat je kunt lezen, doorzoeken en exporteren. Paperback gebruikt de eigen scanondersteuning van je systeem: Windows Image Acquisition op Windows, Fotolader op macOS en SANE op Linux. Netwerkscanners die in de eigen scanapp van je systeem werken, kun je hier ook gebruiken, zonder extra stuurprogramma's. Er verschijnt nooit een scannervenster: Paperback zegt in plaats daarvan elke stap hardop.
-
-### Een scanner kiezen
-
-De eerste keer zoekt Paperback naar scanners, wat een paar seconden kan duren, en toont ze in een lijst. Daarna gebruikt het de scanner die je het laatst hebt gebruikt, zodat een scan één menu-item en één druk op Enter is. Om een andere scanner te gebruiken, kies je Andere scanners zoeken in het venster Document scannen.
-
-In het venster Document scannen kies je:
-
-* Bron: Flatbed (de glasplaat), Documentinvoer, één zijde of Documentinvoer, beide zijden. Alleen de bronnen die je scanner heeft, staan in de lijst.
-* Kleur: Grijswaarden, de standaard, of Kleur. OCR leest grijswaarden net zo goed als kleur, en pagina's in grijswaarden zijn een derde zo groot.
-* Resolutie: standaard 300 DPI, waarbij OCR het best werkt. Niet elke scanner biedt elke resolutie; als de jouwe dat niet doet, meldt Paperback dat.
-* Lege pagina's overslaan, voor de documentinvoer. Het staat uit, tenzij je het inschakelt. Zie hieronder.
-
-Paperback onthoudt deze instellingen voor elke scanner apart.
-
-### Scannen vanaf de glasplaat
-
-Leg een pagina met de bedrukte kant naar beneden op de glasplaat en kies Scannen. Paperback scant de pagina, leest hem met OCR, opent het document en meldt het paginanummer en hoeveel woorden het heeft gevonden, bijvoorbeeld "Pagina 1: 245 woorden." Bij talen die zonder spaties tussen woorden worden geschreven, zoals Chinees, Japans of Thais, telt het in plaats daarvan tekens. Leg daarna de volgende pagina op de glasplaat en druk op Enter om hem te scannen, of druk op Escape om af te ronden. Als je klaar bent, kom je in het document terecht, op de eerste pagina.
-
-### Scannen vanuit de documentinvoer
-
-Plaats de pagina's in de documentinvoer en kies Scannen. Paperback scant ze allemaal, meldt de eerste pagina zodra de tekst ervan is gelezen, en zegt daarna om de paar seconden hoeveel pagina's het tot nu toe heeft, zodat de spraak niet achterloopt op de documentinvoer. Elke pagina wordt bewaard; een pagina waar niets op staat, wordt gemeld als mogelijk leeg, omdat hij misschien verkeerd om ligt. Als de documentinvoer leeg is, meldt Paperback hoeveel pagina's het heeft gescand, gevolgd door wat het bij bepaalde pagina's heeft opgemerkt (gedraaid, leeg, niet recht). Om meer pagina's in hetzelfde document te scannen, plaats je ze en druk je op Enter; druk op Escape om af te ronden. Als je op Escape drukt terwijl de documentinvoer nog scant, vraagt Paperback eerst of het de scan moet stoppen.
-
-Documentinvoer, beide zijden, scant de voor- en achterkant van elk vel en bewaart beide.
-
-Als je Lege pagina's overslaan aanvinkt, laat Paperback de lege pagina's of zijden weg. Een stapel die aan één kant bedrukt is, levert dan alleen de bedrukte pagina's op, en bij beide zijden maakt het niet uit hoe je de stapel erin hebt gelegd. Een pagina telt als leeg als er geen inkt op staat, of als de enige inkt doorschijnt van de andere kant van dun papier. Een pagina met inkt die OCR niet kan lezen, zoals een foto, handschrift, een tabel met cijfers of een taal waarvoor OCR niet is ingesteld, wordt bewaard en gemeld met "geen tekst gevonden". De optie staat standaard uit, omdat een pagina met alleen een vage handtekening toch leeg kan lijken. Als de optie aanstaat, vat Paperback aan het eind samen, bijvoorbeeld "5 vellen, 7 pagina's, 3 lege zijden overgeslagen." Als meerdere pagina's achter elkaar inkt bevatten maar geen leesbare tekst, meldt Paperback dat de OCR-taal mogelijk niet overeenkomt met het document.
-
-Het document opent zodra de eerste pagina is gelezen, en latere pagina's verschijnen erin zodra ze gelezen zijn, zodat je kunt bekijken wat er al is terwijl de rest wordt gescand. Zolang het venster Scannen open is, wordt het document ongeveer elke seconde bijgewerkt; nadat je het hebt gesloten, worden de pagina's die nog worden gelezen pas toegevoegd als ze allemaal klaar zijn. Zo verandert de tekst onder je cursor niet terwijl je leest. Paperback meldt dan het uiteindelijke aantal pagina's. Tot dat moment kun je de scan niet opslaan of sluiten, en bij het afsluiten vraagt Paperback eerst om bevestiging, omdat de laatste pagina's anders verloren gaan.
-
-Als een pagina niet kan worden opgeslagen, bijvoorbeeld omdat de schijf vol is, stopt Paperback de scan en meldt dat; de pagina's ervoor zijn veilig.
-
-### Wanneer een pagina aandacht nodig heeft
-
-Paperback vertelt je in duidelijke bewoordingen wanneer er iets met een pagina niet lijkt te kloppen:
-
-* Een pagina die ondersteboven of een kwartslag gedraaid ligt, wordt automatisch rechtop gezet, en Paperback meldt dat kort, bijvoorbeeld "Pagina 3 lag ondersteboven; gecorrigeerd." Je hoeft niets te doen.
-* Een lege pagina ligt meestal verkeerd om. Bij de glasplaat stopt Paperback en vraagt het: draai de pagina om en kies Opnieuw scannen, of kies Overslaan om hem weg te laten. Bij de documentinvoer wordt een lege pagina bewaard en gemeld als mogelijk leeg, tenzij Lege pagina's overslaan aanstaat; dan wordt hij weggelaten en meegeteld.
-* Heel weinig tekst, of tekst die de rand van de scan raakt, kan betekenen dat de pagina niet recht ligt. Paperback meldt dat, maar stopt niet: bij de glasplaat verschijnt een knop Opnieuw scannen naast Volgende pagina scannen. Leg de pagina recht en kies Opnieuw scannen om hem opnieuw te scannen op dezelfde plek in het document, of druk gewoon op Enter om door te gaan naar de volgende pagina. Bij de documentinvoer meldt Paperback om welke pagina het ging.
-
-### Opslaan wat je hebt gescand
-
-Een nieuwe scan is werk in uitvoering en blijft in de map `scans` in de instellingenmap van Paperback tot je hem opslaat. Om hem te bewaren, kies je Bestand > Scan opslaan als en kies je waar hij komt. Hij wordt opgeslagen als comicarchief (`.cbz`) met de afbeeldingen van de pagina's, dat Paperback en andere comiclezers kunnen openen. De tekst die Paperback heeft gelezen, wordt bij elke pagina in het archief bewaard, zodat de OCR bij heropenen, zelfs op een andere computer, niet nog eens hoeft te draaien; andere comiclezers negeren hem gewoon. Na het opslaan heb je in Paperback de opgeslagen kopie open.
-
-Wil je een scan versturen of afdrukken, kies dan een ander bestandstype in Scan opslaan als:
-
-* JPEG-afbeeldingen (`.jpg`) slaat elke pagina op als afbeelding. Eén pagina krijgt de naam die je opgeeft, en bij meerdere pagina's komt het paginanummer erachter, zoals `Bon 1.jpg` en `Bon 2.jpg`.
-* PDF-documenten (`.pdf`) zet alle pagina's samen in één bestand, elk op zijn eigen papierformaat.
-
-Beide bevatten alleen afbeeldingen van de pagina's, niet de tekst die Paperback heeft gelezen. Daarom blijft de scan open en geldt hij nog steeds als niet opgeslagen. Kies je een van deze bestandstypen wanneer Paperback bij het sluiten van een niet-opgeslagen scan vraagt of je hem wilt opslaan, dan sluit Paperback de scan en verwijdert het hem zodra het bestand is opgeslagen.
-
-Wanneer je een scan sluit die je niet hebt opgeslagen, vraagt Paperback of je deze eerst wilt opslaan. Als je Niet opslaan kiest, wordt de scan verwijderd.
-
-Paperback verwijdert een scan alleen als jij daarvoor kiest. Een scan die nog open is als je afsluit, komt de volgende keer terug als Paperback is ingesteld om je documenten te heropenen. Anders, of als hij niet is heropend, meldt Paperback bij het starten hoeveel niet-opgeslagen scans het van de vorige keer heeft gevonden en biedt het aan ze te openen: kies Openen, Verwijderen (waarna je moet bevestigen) of Bewaren voor later om de volgende keer opnieuw te worden gevraagd. Als Paperback onverwacht afsloot terwijl een pagina werd toegevoegd, wordt de scan bij de volgende start hersteld: elke volledige pagina blijft bewaard, en Paperback meldt dat.
-
-Om alleen de tekst op te slaan, gebruik je Bestand > Exporteren naar platte tekst of Exporteren naar Markdown. Om een pagina opnieuw te lezen, gebruik je Huidige pagina herkennen (`Ctrl+Shift+R`).
-
-Op Linux is voor scannen SANE nodig: installeer `sane-utils`, en `sane-airscan` voor netwerkscanners, via je pakketbeheerder. Als SANE niet is geïnstalleerd, meldt Paperback dat.
-
 ## Sneltoetsen
 
-Paperback is ontworpen voor toetsenbordgericht gebruik. Hieronder staan de huidige sneltoetsen.
+Je kunt al deze sneltoetsen wijzigen met Toetsenbordsneltoetsen aanpassen, op het tabblad Algemeen van Instellingen. Gebruik op een Mac `Cmd` in plaats van `Ctrl`, behalve waar een andere toets wordt genoemd.
 
-De sneltoetsen hieronder gelden voor Windows. Waar macOS afwijkt, staat het equivalent tussen haakjes — vooral omdat Ctrl+G, Ctrl+W en Alt+Links/Rechts op dat platform al bezet zijn door andere systeem- of appconventies.
+Leestekens zijn genoemd naar de toetsen op een Amerikaans toetsenbord. Druk op een andere indeling op de toets die op dezelfde plek zit. Op een Hongaars toetsenbord werkt bijvoorbeeld de toets met het opschrift `é` als `;`.
 
-Sneltoetsen met leestekens zijn genoemd naar de toetsen van een Amerikaans toetsenbord. Op een andere toetsenbordindeling druk je op de toets op dezelfde plek, wat er ook op staat: op een Hongaars toetsenbord werkt de toets met `é` als `;` en die met `á` als `'`, dus `Ctrl+'` betekent Ctrl en de `á`-toets. Op Windows en macOS tonen menu's in plaats daarvan de toetsen die je eigen indeling gebruikt, en op Windows doet Toetsenbordsneltoetsen aanpassen dat ook.
+Eén sneltoets werkt vanuit elk programma op Windows en Linux: met `Ctrl+Alt+P` toon of verberg je Paperback. Je kunt deze wijzigen op het tabblad Systeembreed van Toetsenbordsneltoetsen aanpassen.
 
-### Menu Bestand
+### Bestand
 
 * `Ctrl+O`: Een document openen.
-* `Ctrl+L` (macOS: `Cmd+Option+O`): Een document openen via een weblink.
-* Document scannen en Scan opslaan als hebben geen eigen sneltoetsen; je kunt ze een sneltoets geven in Toetsenbordsneltoetsen aanpassen.
-* `Ctrl+F4` (macOS: `Cmd+W`): Het huidige document sluiten.
-* `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Alle geopende documenten sluiten.
+* `Ctrl+L` (`Cmd+Option+O` op macOS): Een document openen via een weblink.
+* `Ctrl+F4` (`Cmd+W` op macOS): Het document sluiten.
+* `Ctrl+Shift+F4` (`Cmd+Shift+W` op macOS): Alle documenten sluiten.
 * `Ctrl+Shift+T`: Het laatst gesloten document heropenen.
-* `Ctrl+R`: Het venster "Alle documenten" tonen (vanuit Recente documenten).
-* `Ctrl+Shift+C`: Bovenliggende map openen.
-* `Ctrl+Shift+E`: Documentgegevens exporteren (`.paperback`).
-* `Ctrl+Alt+E`: Bladwijzers en notities exporteren als een leesbaar tekst- of HTML-bestand.
-* `Ctrl+Shift+I`: Documentgegevens importeren (`.paperback`).
-* `Ctrl+E`: Het huidige document exporteren naar platte tekst.
-* `Ctrl+Q`: Afsluiten (alleen Windows; op macOS staat dit in het appmenu).
+* `Ctrl+R`: Alle documenten tonen die je hebt geopend.
+* `Ctrl+Shift+C`: Het bestand tonen in de map.
+* `Ctrl+E`: Exporteren naar platte tekst.
+* `Ctrl+Shift+E`: Bladwijzers, notities en leespositie exporteren naar een `.paperback`-bestand.
+* `Ctrl+Shift+I`: Een `.paperback`-bestand importeren.
+* `Ctrl+Alt+E`: Bladwijzers en notities exporteren als tekst of HTML.
+* `Ctrl+Q`: Afsluiten.
 
-### Menu Bewerken
+Document scannen, Scan opslaan als en exporteren naar HTML en Markdown hebben geen sneltoetsen totdat je er zelf een aan toewijst.
 
-* `Ctrl+F`: Het zoekvenster tonen.
-* `F3` (macOS: `Cmd+G`): Volgende zoeken.
-* `Shift+F3` (macOS: `Cmd+Shift+G`): Vorige zoeken.
-* `Alt+F9` (macOS: `Cmd+F9`): Het begin van een selectie markeren, zodat alles van hier tot waar je ook uitkomt in één keer kan worden gekopieerd.
-* `Alt+F10` (macOS: `Cmd+F10`): Alles van het gemarkeerde begin van de selectie tot de huidige positie kopiëren.
-* `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Terugspringen naar het gemarkeerde begin van de selectie, waarbij de markering blijft staan.
-* `F6`: De selectie stapsgewijs uitbreiden per woord, zin, regel, alinea, pagina en het hele document. Op macOS en Linux wordt de regelstap overgeslagen, omdat die dezelfde tekst zou selecteren als de alineastap.
-* `Shift+F6`: De stapsgewijze selectie met één niveau verkleinen, waarbij de vorige selectiegrenzen worden hersteld.
-* `Ctrl+F6` (macOS: `Cmd+F6`): De geselecteerde tekst lezen (waarbij alleen wordt gemeld wat is geselecteerd, zoals "Pagina geselecteerd.", "2 pagina's geselecteerd." of "Document geselecteerd.", wanneer de selectie uit hele pagina's of het hele document bestaat).
+### Bewerken
 
-### Menu Beeld
+* `Ctrl+F`: Zoeken.
+* `F3` (`Cmd+G` op macOS): Volgende zoeken.
+* `Shift+F3` (`Cmd+Shift+G` op macOS): Vorige zoeken.
+* `F6`: Selectie uitbreiden: woord, zin, regel, alinea, pagina, daarna het hele document. macOS en Linux slaan de regel over.
+* `Shift+F6`: Selectie verkleinen.
+* `Ctrl+F6`: Selectie voorlezen.
+* `Alt+F9` (`Cmd+F9` op macOS): Begin van selectie markeren.
+* `Alt+F10` (`Cmd+F10` op macOS): Kopiëren van de markering tot de cursor.
+* `Alt+Shift+F9` (`Cmd+Shift+F9` op macOS): Terugspringen naar de markering.
 
-* `F5`: Het huidige document opnieuw van schijf inlezen, of het opnieuw downloaden als het via een link is geopend. Werkt ongeacht of "Gewijzigde documenten automatisch opnieuw laden" in Instellingen is ingeschakeld.
-* `Ctrl+Alt+W`: Automatische terugloop in-/uitschakelen.
-* `F11` (macOS: `Control+Cmd+F`, oftewel Control+Command+F): Volledig scherm in-/uitschakelen.
-* `Ctrl+Shift+V`: De huidige inhoud openen in webweergave.
-* `Ctrl+U`: De documentbron in een nieuw tabblad weergeven.
+### Beeld
 
-Als de letters in een document in platte tekst, HTML, Markdown of reStructuredText verkeerd worden weergegeven, kies je via Beeld > Heropenen met codering de tekencodering waarin het is geschreven. Paperback leest het document opnieuw in die codering en onthoudt die voor dat document. Met Automatisch detecteren laat je Paperback het weer zelf bepalen.
+* `F5`: Document opnieuw laden.
+* `F8` / `Shift+F8`: Volgende of vorige versie van een boek dat er meer dan één heeft.
+* `Ctrl+F8` (`Cmd+F8` op macOS): Versies van het boek weergeven.
+* `Ctrl+Alt+W`: Automatische terugloop in- of uitschakelen.
+* `F11` (`Control+Cmd+F` op macOS): Volledig scherm.
+* `Ctrl+Shift+V`: Openen in webweergave.
+* `Ctrl+U`: Bron weergeven.
 
-### Menu Ga
+### Ga
 
-* `Ctrl+T`: Inhoudsopgave tonen.
-* `F7`: Elementenlijst tonen.
-* `Ctrl+G` (macOS: `Cmd+L`): Ga naar regel.
-* `Ctrl+Shift+G` (macOS: `Cmd+Shift+L`): Ga naar percentage.
-* `Ctrl+P`: Ga naar pagina (indien ondersteund door het huidige document).
-* `=`: Je huidige leespercentage en pagina melden, bijvoorbeeld "15%, pagina 30". Bij documenten zonder paginanummers wordt de pagina weggelaten. In een audioboek volgen daarna hoe ver je bent en hoe lang het duurt, bijvoorbeeld "15%, 1:02:03 van 10:30:00".
-* `Alt+Links` (macOS: `Cmd+[`): Terug in navigatiegeschiedenis.
-* `Alt+Rechts` (macOS: `Cmd+]`): Vooruit in navigatiegeschiedenis.
-* `[`: Vorige sectie.
-* `]`: Volgende sectie.
-* `Shift+H`: Vorige kop.
+Voeg `Shift` toe aan de letters en cijfers om naar het vorige item te gaan.
+
+* `Ctrl+T`: Inhoudsopgave.
+* `F7`: Elementenlijst.
+* `Ctrl+G` (`Cmd+L` op macOS): Ga naar regel.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` op macOS): Ga naar percentage.
+* `Ctrl+P`: Ga naar pagina.
+* `=`: Melden hoe ver je in het document bent, en de pagina of tijd.
+* `Alt+Left` (`Cmd+[` op macOS): Ga terug.
+* `Alt+Right` (`Cmd+]` op macOS): Ga vooruit.
+* `[` en `]`: Vorige en volgende sectie.
 * `H`: Volgende kop.
-* `Shift+1` t/m `Shift+6`: Vorige kop op niveau 1-6.
-* `1` t/m `6`: Volgende kop op niveau 1-6.
-* `Shift+P`: Vorige pagina.
+* `1` tot `6`: Volgende kop op dat niveau.
 * `P`: Volgende pagina.
-* `Shift+K`: Vorige link.
 * `K`: Volgende link.
-* `Shift+G`: Vorige afbeelding.
-* `G`: Volgende afbeelding.
-* `Shift+F`: Vorige figuur.
-* `F`: Volgende figuur.
-* `Shift+T`: Vorige tabel.
-* `T`: Volgende tabel.
-* `Shift+M`: Vorige formule.
-* `M`: Volgende formule.
-* `Shift+S`: Vorige scheiding.
-* `S`: Volgende scheiding.
-* `Shift+L`: Vorige lijst.
 * `L`: Volgende lijst.
-* `Shift+I`: Vorig lijstitem.
 * `I`: Volgend lijstitem.
-* `Shift+,`: Ga naar het begin van de huidige container (lijst of tabel).
-* `,`: Ga voorbij het einde van de huidige container (lijst of tabel).
+* `T`: Volgende tabel.
+* `G`: Volgende afbeelding.
+* `F`: Volgende figuur.
+* `M`: Volgende formule.
+* `S`: Volgende scheiding.
+* `,`: Voorbij het einde van een lijst of tabel gaan. `Shift+,` gaat naar het begin ervan.
 
-### Menu Bladwijzers
+### Bladwijzers
 
-* `Ctrl+Shift+B`: Bladwijzer in-/uitschakelen op de huidige selectie/cursor.
-* `Ctrl+Shift+N`: Bladwijzernotitie toevoegen of bewerken op de huidige selectie/cursor.
-* `Shift+B`: Vorige bladwijzer.
-* `B`: Volgende bladwijzer.
-* `Shift+N`: Vorige notitie.
-* `N`: Volgende notitie.
-* `Ctrl+Shift+W` (macOS: `Control+Shift+W`, oftewel de fysieke Control-toets in plaats van Cmd): De notitietekst op de huidige positie bekijken.
-* `Ctrl+B`: Naar alle bladwijzers en notities springen.
-* `Ctrl+Alt+B`: Alleen naar bladwijzers springen.
-* `Ctrl+Alt+M`: Alleen naar notities springen.
+* `Ctrl+Shift+B`: Een bladwijzer plaatsen of verwijderen.
+* `Ctrl+Shift+N`: Een notitie toevoegen of bewerken.
+* `Ctrl+Shift+W` (`Control+Shift+W` op macOS): De notitie in een eigen venster lezen.
+* `B` en `Shift+B`: Volgende en vorige bladwijzer.
+* `N` en `Shift+N`: Volgende en vorige notitie.
+* `Ctrl+B`: Bladwijzers en notities tonen.
+* `Ctrl+Alt+B`: Alleen bladwijzers tonen.
+* `Ctrl+Alt+M`: Alleen notities tonen.
 * `/`: Je tijdelijke bladwijzer instellen.
-* `\`: Naar je tijdelijke bladwijzer springen.
+* `\`: Ga naar je tijdelijke bladwijzer.
 
-### Menu Audio
+### Audio
 
-* `Ctrl+Spatie` (macOS: `Control+Spatie`, oftewel de fysieke Control-toets, omdat Cmd+Spatie Spotlight opent): Audio afspelen/pauzeren.
-* `Ctrl+J`: Ga naar een tijdstip in de opname. Typ het als `1:23:45`, `23:45` of `45` seconden, of zet er `+` of `-` voor om vanaf je huidige positie te verspringen, bijvoorbeeld `+5:00`. Het venster toont hoe ver je bent en hoe lang het boek duurt.
-* `Shift+=`: Melden hoe ver je in dit hoofdstuk bent en hoeveel er nog over is, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". In een boek zonder opgenomen audio is dat het percentage van het hoofdstuk en het aantal woorden dat nog over is, bijvoorbeeld "Hoofdstuk 3, 42%, 1850 woorden resterend".
-* `'`: Audio vooruitspoelen.
-* `;`: Audio terugspoelen.
-* `Shift+'`: De audiospoelstap vergroten.
-* `Shift+;`: De audiospoelstap verkleinen.
-* `Ctrl+Shift+.`: Audio sneller afspelen.
-* `Ctrl+Shift+,`: Audio langzamer afspelen.
-* `Ctrl+'`: Het audiovolume verhogen.
-* `Ctrl+;`: Het audiovolume verlagen.
+* `Ctrl+Space` (`Control+Space` op macOS): afspelen of pauzeren.
+* `'` en `;`: vooruit- en terugspoelen.
+* `Shift+'` en `Shift+;`: per keer meer of minder spoelen.
+* `Ctrl+Shift+.` en `Ctrl+Shift+,`: sneller en langzamer.
+* `Ctrl+'` en `Ctrl+;`: audiovolume verhogen en verlagen.
+* `Ctrl+J`: ga naar een tijdstip in een audioboek.
+* `Shift+=`: melden hoe ver je in het hoofdstuk bent en hoeveel er nog over is.
 
-### Menu Extra
+### Extra en Help
 
-* `Ctrl+W` (macOS: `Control+W`, oftewel de fysieke Control-toets in plaats van Cmd): Woordenaantal van het huidige document tonen.
-* `Ctrl+I`: Documentinformatie tonen.
-* `Ctrl+Shift+O`: Een reeks gescande PDF-pagina's herkennen met OCR.
-* `Ctrl+Shift+R`: De PDF- of comicpagina waarop de cursor staat herkennen met OCR, waarbij eventuele bestaande tekst wordt vervangen.
-* `Ctrl+Shift+S`: Slaaptimer in-/uitschakelen.
-* `Ctrl+,`: Instellingen openen (macOS: in het appmenu).
-
-### Menu Help
-
-* `Ctrl+F1`: Het venster Over tonen.
-* `F1`: Help bekijken in je standaardbrowser.
-* `Shift+F1`: Help bekijken in Paperback.
+* `Ctrl+W` (`Control+W` op macOS): Woordenaantal en leestijd, voor de selectie als die er is.
+* `Ctrl+I`: Documentinformatie.
+* `Ctrl+Shift+O`: Bulk-OCR.
+* `Ctrl+Shift+R`: Huidige pagina herkennen met OCR.
+* `Ctrl+Shift+S`: Slaaptimer instellen of annuleren.
+* `Ctrl+,`: Instellingen.
+* `F1`: Deze handleiding openen in je browser.
+* `Shift+F1`: Deze handleiding openen in Paperback.
 * `Ctrl+Shift+U`: Controleren op updates.
-* `Ctrl+D`: De donatiepagina openen in je standaardbrowser.
+* `Ctrl+D`: Doneren.
+* `Ctrl+F1`: Over Paperback.
 
-### Aanvullende toetsen voor de documentweergave
+### Tabbladen en het document
 
-* `Delete` / `Numpad Delete` op het tabbladelement: Het geselecteerde documenttabblad sluiten.
-* `Ctrl+1` t/m `Ctrl+9` (macOS: `Cmd+1` t/m `Cmd+9`) in de documenttekst of op het tabbladelement: Ga naar de eerste negen geopende documenten, in de volgorde waarin ze werden geopend.
-* `Ctrl+Tab` en `Ctrl+Shift+Tab`: Ga naar het volgende of vorige geopende document; na het laatste kom je weer bij het eerste en andersom.
-* `Enter` of `Spatie` in de documenttekst: Een link volgen of een tabel- of formuleweergave openen op de cursor.
-* `Enter` op een gescande PDF-pagina: De pagina herkennen met OCR.
-* `Enter` op een afbeelding die geen link is: De in de afbeelding herkende tekst tonen, in een weergave die je met `Escape` sluit. De afbeelding zelf blijft ongewijzigd, en de documenttekst ook.
-* `Shift+F10` of de menu- of applicatietoets in de documenttekst: Het contextmenu openen. Op een afbeelding in een PDF, EPUB, HTML, Markdown, CHM, FB2 of comicarchief kun je daar ook de afbeelding opslaan in een bestand, en op Windows en macOS de tekst erin lezen. Zo lees je een afbeelding die ook een link is.
+* `Ctrl+Tab` en `Ctrl+Shift+Tab`: volgend en vorig document.
+* `Ctrl+1` tot `Ctrl+9`: ga naar een van de eerste negen documenten.
+* `Delete`, op de rij met tabbladen: dat document sluiten.
+* `Enter` of `Space`: een link volgen, of een tabel of formule openen.
+* `Enter` op een gescande pagina of een afbeelding: de tekst ervan lezen met OCR.
+* `Shift+F10`: het contextmenu openen.
 
-## Updates
+## Instellingen
 
-Paperback controleert bij het starten op updates, tenzij je dat uitschakelt op het tabblad Algemeen van Instellingen. Nadat je nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het bij het starten opnieuw vraagt. Op hetzelfde tabblad kun je die wachttijd wijzigen in 1 uur of 1 dag, of kiezen voor de volgende keer dat Paperback start. Met Controleren op updates in het menu Help zoek je altijd meteen naar updates.
+Druk op `Ctrl+,` voor Instellingen. Op macOS worden wijzigingen direct toegepast terwijl je ze aanbrengt. Overal elders worden ze toegepast wanneer je op OK drukt.
 
-## Scribe for Documents
+### Algemeen
 
-Scribe for Documents is de onlinedienst van Pneuma Solutions die documenten toegankelijk maakt: hij leest gescande pagina's en beschrijft afbeeldingen. Op Windows en macOS kan Paperback er een document naartoe sturen en lezen wat terugkomt. Je hebt een Scribe-account nodig, en converteren gebruikt één van je Scribe-pagina's voor elke pagina van het document.
+* "Eerder geopende documenten heropenen bij opstarten" staat standaard aan.
+* "Gewijzigde documenten automatisch opnieuw laden" staat standaard aan.
+* "Aantal recente documenten om te tonen" is het aantal documenten in het menu Recente documenten. Alles tonen, in dat menu, bevat altijd alle documenten.
+* "Gemaximaliseerd starten" opent het venster van Paperback op volledige grootte.
+* "Minimaliseren naar systeemvak" is voor Windows.
+* "Controleren op updates bij opstarten", en hoe lang Paperback wacht voordat hij opnieuw vraagt als je nee zegt.
+* "Taal" is de taal waarin Paperback zelf is.
+* Toetsenbordsneltoetsen aanpassen.
 
-* **Aanmelden:** op het tabblad Scribe van Instellingen opent Aanmelden je browser. Meld je daar aan en kom dan terug naar Paperback. Het tabblad toont dan je account en hoeveel pagina's je nog hebt, en Account beheren opent je account op de Scribe-website. Paperback bewaart de aanmelding in Referentiebeheer op Windows en in de sleutelhanger op macOS, en Afmelden wist ze weer.
-* **Standaardinstellingen voor conversie:** op het tabblad Scribe stel je ook de standaardinstellingen van je account voor nieuwe conversies in: de taal en het dialect, de stem, het stemgeslacht en de spraaksnelheid, en de brailletabel en het aantal cellen per regel. De Scribe-website en -apps delen ze. Ze worden opgeslagen als je OK kiest.
-* **Diensten > Scribe > Document converteren** converteert het geopende document, of een ander document dat je kiest. Voordat het begint, meldt Paperback hoeveel pagina's het gebruikt en hoeveel je er nog hebt. Als je er niet genoeg hebt, converteert Scribe een gratis voorbeeld van de eerste pagina's. De conversie groeit naarmate Scribe de pagina's stuurt, zodat je kunt beginnen met lezen voordat deze klaar is. Bij een PDF toont de statusbalk hoeveel er is geconverteerd. Een conversie van het geopende document verschijnt in het tabblad van dat document.
-* **Diensten > Scribe > Mijn documenten** toont de documenten in je Scribe-account, zodat je er een opnieuw kunt openen, naar een bestand kunt opslaan of naar de prullenbak kunt verplaatsen. "Opslaan als" slaat op als EPUB-boek, Word-document, PDF, webpagina, braillebestand, DAISY-luisterboek, MP3-audio of MOBI-boek, en biedt daarna aan het te openen. Het maken van het bestand kan even duren. Als je annuleert, gaat Scribe door, en als je opnieuw "Opslaan als" kiest, gaat het vanaf daar verder. Scribe verwijdert een document in de prullenbak na 7 dagen permanent.
+### Lezen
 
-Paperback bewaart geen kopie van een conversie: deze blijft in je Scribe-account. Om je plek en bladwijzers in een conversie te behouden, sla je deze op als bestand en lees je dat.
+* "Compact menu Ga tonen" zet de opdrachten voor koppen, links enzovoort in submenu's. Schakel dit uit om ze allemaal in één lang menu te hebben.
+* "Navigatie laten rondlopen" begint weer aan het andere uiteinde wanneer er geen koppen, links enzovoort meer zijn.
+* "Naar begin van regel gaan" zet de cursor aan het begin van elke regel waar je met de pijltjestoetsen naartoe gaat. Dit is voor Windows.
+* "Gevonden tekst markeren" selecteert wat Zoeken vindt.
+* "Selectie uitbreiden vanaf oorspronkelijke cursorpositie" zorgt ervoor dat elke druk op `F6` begint bij waar de cursor stond, en niet bij wat al is geselecteerd.
+* "Leessnelheid (woorden per minuut)" is voor de leestijd in Woordenaantal.
 
-## iOS en Android
+### Audio
 
-De iOS- en Android-apps gebruiken dezelfde leesengine als de desktopversie, dus ze openen dezelfde formaten en onthouden op dezelfde manier waar je gebleven bent. Ze zijn gemaakt om te worden gebruikt met VoiceOver op iOS en TalkBack op Android.
+Het hoofdstuk [Luisteren](#listening) behandelt de stemmen en het uitspraakwoordenboek.
 
-### Documenten openen
+* "Bladwijzer- en notitiegeluiden" bepaalt wanneer ze worden afgespeeld.
+* "Caret synchroniseren met audioweergave" verplaatst de cursor mee met de audio.
+* "Audiospoelstap" is hoe ver `'` en `;` springen in audioboeken.
+* "Spoelen voorbij het einde van een hoofdstuk gaat door in het volgende".
 
-* Gebruik de knop Boek openen, of open een document vanuit de app Bestanden of een andere app en kies Paperback.
-* Als er geen document open is, opent Voorbeeldboek proberen het geïllustreerde *Alice's Adventures in Wonderland* dat met de app wordt meegeleverd. Op iOS wordt het opgeslagen in de map van Paperback in de app Bestanden, dus je kunt het daar verwijderen.
-* Op Android kun je in plaats daarvan in Instellingen de bestandsbrowser in de app inschakelen. Die heeft de toestemming "Toegang tot alle bestanden" nodig en opent grote bestanden meteen, in plaats van ze eerst te kopiëren.
-* Houd de knop Boek openen lang ingedrukt, of gebruik de schermlezeracties ervan, om de documentgegevens (`.paperback`) te importeren of exporteren, dezelfde bestanden die de desktopversie gebruikt. Op iOS openen ze ook Recente documenten, en op Android openen ze ook een document via een weblink.
+### Uiterlijk en documenten
 
-### Lezen en luisteren
+Zie [Het uiterlijk van boeken wijzigen](#changing-how-books-look), [Wijzigen hoe documenten worden gelezen](#changing-how-documents-are-read) en [Brailleboeken](#braille-books).
 
-Elke app heeft twee manieren om een document te lezen. In de tekstmodus lees je de tekst met je schermlezer. In de voorleesmodus leest Paperback de tekst aan je voor met de stem die je in Instellingen kiest, en gaat daarmee door op de achtergrond en vanaf het vergrendelscherm. De schakelaar Luisteren en Lezen onder de tabbladen wisselt tussen beide.
+### Scribe
 
-Audioboeken, zoals DAISY-, M4B- en MP3-boeken, spelen in plaats daarvan hun eigen opname af.
+Zie [Scribe for Documents](#scribe-for-documents). Dit tabblad is beschikbaar op Windows en macOS.
 
-In de voorleesmodus staat bovenaan het scherm de naam van het hoofdstuk waarin je bent, en een schuifregelaar Voortgang in boek toont hoe ver je in het boek bent. Veeg erop omhoog of omlaag, of versleep hem, om per procent door het boek te gaan, of bij een audioboek door de opname. Op Android toont Voortgang in hoofdstuk tonen onder de schuifregelaar hoe ver je in het hoofdstuk bent en hoeveel woorden ervan nog over zijn, bijvoorbeeld "Hoofdstuk 3, 42%, 1.850 woorden resterend". Bij een audioboek geeft het de tijd, bijvoorbeeld "Hoofdstuk 3, 4:10 van 12:00, 7:50 resterend". Tik er nogmaals op om het te verbergen.
+### Geavanceerd
 
-### De leesbalk
+* "Updatekanaal" kan Stabiel of Ontwikkel zijn. Ontwikkel geeft je elke wijziging zodra ik die maak, inclusief bugs.
+* "Logniveau" bepaalt hoeveel Paperback in het logboek schrijft. Laat het op Debug staan, want dat helpt me om een probleem op te lossen dat je meldt.
 
-De balk onderaan het scherm bevat, van links naar rechts:
+## pb, het terminalprogramma
 
-* De navigatie-eenheid, zoals alinea, kop, pagina of link. Veeg erop omhoog of omlaag om die te wijzigen.
-* De knoppen Vorige, Afspelen en Volgende. Vorige en Volgende navigeren per navigatie-eenheid.
-* De spraaksnelheid. Veeg erop omhoog of omlaag om te wijzigen hoe snel Paperback voorleest.
+`pb` converteert elk document dat Paperback kan openen naar platte tekst, HTML of Markdown. Het wordt met Paperback meegeleverd. Op Windows kan het installatieprogramma het aan je `PATH` toevoegen. Op Linux doet het installatiedialoogvenster dat.
 
-Je kunt ook omhoog of omlaag vegen op de afspeelknop om per navigatie-eenheid te navigeren, zonder naar de knoppen Vorige en Volgende te hoeven gaan. Als je alleen dat gebruikt, haalt de instelling Knoppen voor vorige en volgende verbergen ze uit de weg van je schermlezer. De instelling Omhoog vegen gaat vooruit bepaalt welke kant een veeg op gaat.
+Hiermee toon je een boek als tekst:
 
-### Bladwijzers en notities
+```
+pb book.epub
+```
 
-De bladwijzerknop bovenaan het scherm markeert je plaats. Tik erop om een bladwijzer te plaatsen bij de alinea waar je bent, en tik nogmaals om de bladwijzer te verwijderen. Je schermlezer zegt Geselecteerd als de alinea er al een heeft. Als je een bladwijzer met een notitie verwijdert, word je eerst om bevestiging gevraagd.
+Dit converteert elke PDF in een map naar Markdown en zet de resultaten in een map met de naam `out`:
 
-* In de voorleesmodus komt de bladwijzer aan het begin van de alinea die wordt voorgelezen, zodat die alinea weer vanaf het begin wordt voorgelezen als je ernaar terugkeert. In de tekstmodus komt hij op de alinea waar je bent.
-* Bij een audioboek zonder tekst, zoals een MP3-boek, onthoudt de bladwijzer in plaats daarvan het exacte tijdstip, net zoals op de desktopversie.
-* Houd de bladwijzerknop lang ingedrukt, of gebruik de schermlezeracties ervan, om een notitie toe te voegen of te bewerken, of om de lijst Bladwijzers te openen. Terwijl je een notitie schrijft, pauzeert het voorlezen en begint het opnieuw wanneer je de notitie sluit.
-* In de voorleesmodus verschijnt de notitie van een alinea eronder. Tik op de notitie om deze te bewerken.
-* In de tekstmodus heeft elke alinea schermlezeracties om een bladwijzer toe te voegen of te verwijderen en om een notitie toe te voegen of te bewerken. Op iOS zegt een alinea met een bladwijzer na de tekst Bladwijzer, of de notitie ervan, en met het rotoronderdeel Bladwijzers ga je van de ene naar de andere.
-* **Bladwijzers** in het menu Meer opties toont elke bladwijzer en notitie, met Alle, Bladwijzers en Notities om ze te filteren. De lijst opent bij de bladwijzer die het dichtst bij je huidige plaats staat. Kies er een om ernaartoe te gaan. Veeg op iOS over een bladwijzer, houd hem op Android lang ingedrukt, of gebruik de schermlezeracties, om de notitie te bewerken of de bladwijzer te verwijderen.
-* Zodra een document bladwijzers heeft, staat Bladwijzer ook bij de navigatie-eenheden op de leesbalk, zodat je met Vorige en Volgende van bladwijzer naar bladwijzer gaat.
+```
+pb *.pdf --format markdown --output-dir out
+```
 
-Het zijn dezelfde bladwijzers en notities als in de desktopversie, dus je kunt ze tussen beide uitwisselen via het `.paperback`-bestand van een document.
+Dit zijn de opties die je waarschijnlijk het vaakst nodig hebt. De rest vind je met `pb --help`:
 
-### Meer opties
+* `-f` of `--format`: `text`, `html` of `markdown`.
+* `-o` of `--output`: Het bestand om naar te schrijven, voor één document.
+* `--output-dir`: De map om naar te schrijven, voor meerdere documenten.
+* `--force`: Bestanden vervangen die er al zijn.
+* `--files-from`: De documenten converteren die in een bestand staan.
+* `--pages`, `--lines` of `--percent`: Slechts een deel converteren, zoals `--pages 5-10,55`.
+* `--ocr-image-pages`: Gescande pagina's lezen met OCR.
+* `--layout`: Hoe PDF-pagina's worden gelezen: `automatic`, `columns`, `lines` of `drawn-lines`.
+* `--metadata`: De titel, auteur en dergelijke tonen.
+* `--password`: Het wachtwoord van het document.
+* `--no-prompt`: Nooit stoppen om naar een wachtwoord te vragen. Dit is bedoeld voor scripts.
+* `--list-formats`: Alle formaten tonen die `pb` kan lezen.
 
-In het menu Meer opties vind je al het andere, gegroepeerd in Navigeren en Dit boek. Sommige items werken in elke app een beetje anders.
+Je kunt ook weblinks opgeven. Zet aanhalingstekens rond een link met `?` of `&` erin.
 
-* **Voorlezen (Android, in Lezen):** start en pauzeert het voorlezen zonder Lezen te verlaten.
-* **Inhoudsopgave:** de hoofdstukken van het boek, geopend bij het hoofdstuk dat je aan het lezen bent. Kies er een om er direct naartoe te gaan. Items met hoofdstukken eronder kun je uit- en samenvouwen met de acties van je schermlezer.
-* **Bladwijzers:** je bladwijzers en notities in dit document, hierboven beschreven.
-* **Elementen:** een lijst met de koppen of links van het document. Wissel tussen de twee met de keuzelijst Type op iOS of de tabbladen op Android, en kies er dan een om ernaartoe te gaan.
-* **Zoeken:** typ waarnaar je wilt zoeken, of kies een eerdere zoekopdracht uit Zoekgeschiedenis, en kies of je hoofdlettergevoelig wilt zoeken, alleen hele woorden wilt vinden of een reguliere expressie wilt gebruiken. Vorige zoeken en Volgende zoeken springen naar een overeenkomst en zeggen waar je terecht bent gekomen, en Zoeken blijft open zodat je verder kunt. In de voorleesmodus verschijnt Zoeken ook als navigatie-eenheid op de leesbalk, zodat je ook van daaruit door de overeenkomsten kunt gaan. **Voorlezen stoppen na zoekovereenkomsten** in Instellingen onder Tekst-naar-spraak staat standaard aan en stopt na het voorlezen van de alinea met de overeenkomst. Schakel dit uit om vanaf de overeenkomst door te blijven lezen, terwijl Vorige en Volgende op de leesbalk nog steeds per zoekovereenkomst navigeren.
-* **Ga naar:** spring naar een regel, een pagina of een percentage van het document. Kies welke met de keuzelijst Modus.
-* **Recente documenten** (op iOS: houd de knop Boek openen lang ingedrukt; als er geen document open is, staan de laatste paar ook op het hoofdscherm)**:** alle documenten die je hebt geopend, elk gemarkeerd als momenteel open, gesloten of bestand ontbreekt. Elk document heeft twee schermlezeracties: Verwijderen haalt het uit de lijst en Terugvinden laat je een document terugvinden waarvan het bestand is verplaatst. Recente documenten wissen leegt de lijst zonder documenten te verwijderen.
-* **Alles sluiten** (op iOS: houd een tabblad lang ingedrukt of gebruik de schermlezeractie ervan, als er meer dan één document open is)**:** sluit elk geopend document.
-* **Heropenen met codering** (Android, in documenten met platte tekst, HTML, Markdown en reStructuredText)**:** leest het document opnieuw in de tekencodering die je kiest, voor een document waarvan de letters verkeerd worden weergegeven, en onthoudt die keuze voor dat document.
-* **Documentinformatie:** de titel, de auteur, de bestandsnaam, hoe ver je in het document bent, en het aantal woorden, regels en tekens. Bij een audioboek zie je ook hoeveel bestanden het bevat en, als Paperback dat kan bepalen, hoe lang ze in totaal en gemiddeld duren.
-* **Exporteren:** slaat het document op als platte tekst, HTML of Markdown.
-* **Slaaptimer:** stopt het lezen na 5, 10, 15, 30, 45 of 60 minuten, of na een tijd die je zelf opgeeft. Open hem opnieuw terwijl hij loopt om te zien hoeveel tijd er nog over is, of om hem te annuleren.
-* **Help:** opent deze handleiding.
-* **Instellingen:**
-    * **Tekst-naar-spraak:** de stem, spraaksnelheid en toonhoogte, een knop Voorbeeld afspelen om ze te horen, en de pauze tussen alinea's. Op Android kun je hier ook de spraakengine kiezen. Op iOS vind je hier ook het uitspraakwoordenboek: regels die veranderen hoe woorden worden uitgesproken, voor elke stem of alleen voor sommige.
-* **Leesbaarheid:** tekstgrootte, regelafstand, alinea-afstand, uitlijning, tekst met hoog contrast, een schreeflettertype en warme Papierkleuren, die standaard aan staan. iOS heeft ook een licht en donker uiterlijk. Beide apps tonen de afbeeldingen van een boek in Lezen, waar je schermlezer de beschrijvingen ervan nog steeds voorleest.
-    * **Gedrag:** of je documenten opnieuw worden geopend wanneer de app start, welke kant een veeg op de afspeelknop op gaat, en of de knoppen Vorige en Volgende worden verborgen. Op Android staat hier ook de bestandsbrowser in de app.
+## Als er iets misgaat
 
-### Toetsenborden en headsets
+### Een probleem melden
 
-Met een toetsenbord werken alle desktopsneltoetsen voor het openen van boeken, recente documenten, Zoeken, Ga naar, de inhoudsopgave, woordenaantal (op Android), documentinformatie, exporteren en de slaaptimer, met `Cmd` in plaats van `Ctrl` op iOS. Dat geldt ook voor de lettertoetsen om per kop, pagina, link enzovoort te navigeren, en `Spatie` speelt af en pauzeert. De bladwijzertoetsen komen ook overeen met die van de desktopversie: `B` en `Shift+B` gaan naar de volgende en vorige bladwijzer, `N` en `Shift+N` naar de volgende en vorige notitie, `Ctrl+Shift+B` plaatst of verwijdert een bladwijzer, `Ctrl+Shift+N` voegt een notitie toe of bewerkt die, en `Ctrl+B` opent de lijst Bladwijzers. Op iOS bereiken de lettertoetsen Paperback alleen zolang de snelnavigatie met één letter van VoiceOver uit staat.
+Kies Probleem melden in het menu Help en vertel me wat je aan het doen was toen het gebeurde. Het verstuurt het logboek van Paperback, tenzij je "Logboek meesturen" uitvinkt, en Voorbeeld laat je alles zien wat er verstuurd wordt. Voeg je e-mailadres toe als je graag antwoord wilt. Als Paperback crasht, biedt het aan dit te doen de volgende keer dat je het start.
 
-Op Android speelt een headsetknop af en pauzeert met één druk, gaat vooruit met twee en terug met drie.
+Je kunt me ook schrijven via de [ondersteuningspagina](https://paperback.dev/support). Als een bepaald boek het probleem is, stuur het dan mee als je kunt.
+
+### JAWS en brailleleesregels
+
+Als je JAWS gebruikt met een brailleleesregel, kan het gebeuren dat lange alinea's worden afgekapt wanneer je vooruit pant. Ook het commando dat de huidige alinea voorleest, wordt hierdoor beïnvloed. Dit is een bug in de manier waarop JAWS het tekstbesturingselement RICHEDIT50W verwerkt en geen fout in Paperback zelf. Het heeft bovendien flink lang geduurd voordat er een oplossing kwam, gezien Vispero's enthousiasme om op meldingen over opensourcesoftware te reageren.
+
+De oplossing kwam na maanden wachten uit de JAWS-discussiegroep. Bewerk `paperback.jcf` en stel "Braille Presentation and Panning" in op "Always use DOM if available". Schakel ook "Pan Text by Paragraph" in, anders blijft je leesregel op dezelfde alinea staan.
+
+### JAWS meldt de berichten van Paperback niet
+
+Als JAWS niets zegt wanneer je op `H` drukt in een document zonder koppen, druk dan met Paperback geopend op `Insert+6` om Settings Center te openen. Zoek naar "notification" en schakel "Enable accessible notification events" in. Dit wijzigt de instelling alleen voor Paperback.
+
+### Een bestand gaat niet open
+
+* Als Paperback niet weet wat voor soort bestand het is, vraagt het hoe je het wilt openen.
+* Als een document een wachtwoord heeft, vraagt Paperback erom.
+* Paperback kan geen boeken met DRM openen, waaronder de meeste Kindle-boeken.
+
+### Updates
+
+Paperback zoekt naar updates wanneer het start. Als je een update weigert, wacht Paperback 12 uur voordat het opnieuw vraagt. Je kunt dat wijzigen, of uitschakelen, op het tabblad Algemeen van Instellingen. Help > Controleren op updates zoekt altijd naar updates.
 
 ## Ondersteunde talen
 
-Paperback wordt vertaald in veel verschillende talen, en er komen voortdurend talen bij. Hieronder volgt een volledige lijst.
-
-Lees onze [Vertaalgids](translating.md) om te leren hoe je kunt bijdragen.
+Paperback is beschikbaar in het Engels en de onderstaande talen. Wil je jouw taal toevoegen of een taal verbeteren? Lees dan de [vertaalgids](https://paperback.dev/translations).
 
 * Bosnisch
 * Tsjechisch

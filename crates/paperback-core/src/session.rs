@@ -364,7 +364,7 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	// Optional because the iOS app has no choice of encoding yet, and the Android app none of `rendition`. `language` is the reader's, as a language tag.
+	// `language` is the reader's, as a language tag.
 	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None, rendition = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
@@ -492,8 +492,8 @@ impl DocumentSession {
 		context = context.with_parse_settings(settings.clone());
 		let parser_flags = parser::get_parser_flags_for_context(&context);
 		let doc = parser::parse_document(&context).map_err(|e| e.to_string())?;
-		Ok(Self {
-			handle: DocumentHandle::new(doc),
+		let mut session = Self {
+			handle: DocumentHandle::default(),
 			file_path: file_path.to_string(),
 			history: Vec::new(),
 			history_index: 0,
@@ -502,7 +502,10 @@ impl DocumentSession {
 			password: password.to_string(),
 			display: Display::default(),
 			followed: Mutex::default(),
-		})
+		};
+		// Even the default settings can show a document differently from how it was read, as they do several blank lines in a row.
+		session.show(doc);
+		Ok(session)
 	}
 
 	/// Shows the parsed text again under `settings` without reading the file; Back's history moves with it. Positions held elsewhere go through [`Self::to_parsed`] before and [`Self::to_shown`] after.
@@ -580,7 +583,7 @@ impl DocumentSession {
 		self.parsed().renditions.as_ref().and_then(|renditions| renditions.all.get(renditions.usual))
 	}
 
-	/// The document read again from its file in the rendition at `path`, without display settings; `None` when it has none there that can be read.
+	/// The document read again from its file in the rendition at `path`, with default display settings; `None` when it has none there that can be read.
 	#[must_use]
 	pub fn in_rendition(&self, path: &str, forced_extension: &str) -> Option<Self> {
 		self.renditions().iter().find(|rendition| rendition.path == path)?;

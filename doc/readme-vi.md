@@ -1,54 +1,420 @@
-<!-- machine-translated from doc/readme.md (source-hash: ac4ca499d080f25a; sections: dac496c9,18e87931,7468e0be,c866148d,1387e8b7,cc45f088,b8d2b5fb,61da175c,cc050e36,c991651a,c0301694,d3762a01,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - version 1.3
 
 ## Giới thiệu
 
-Paperback là trình đọc dành cho ebooks, tài liệu và sách nói. Sách EPUB, tệp PDF, tệp Word và nhiều định dạng khác mở cạnh nhau trong các tab, và bạn có thể di chuyển, tìm kiếm và đặt dấu trang cho tất cả bằng cùng một bộ lệnh. Paperback cũng có thể đọc to bất kỳ tài liệu nào trong số đó.
+Paperback mở sách điện tử, tài liệu và sách nói, với hơn ba mươi định dạng. Mỗi tài liệu có tab riêng, và bạn di chuyển, tìm kiếm và đặt dấu trang cho tất cả bằng cùng một bộ lệnh. Paperback cũng có thể đọc to cho bạn nghe, đồng thời quét giấy và chuyển thành văn bản. Ứng dụng hoạt động đầy đủ với trình đọc màn hình, và nếu bạn đọc bằng mắt, bạn có thể thay đổi phông chữ, màu sắc và khoảng cách.
 
-Paperback hoạt động đầy đủ với trình đọc màn hình, nhưng không chỉ dành cho người khiếm thị: bạn có thể chọn phông chữ, cỡ chữ, màu sắc và khoảng cách phù hợp với mình.
+Tôi tạo ra nó vì tôi cần một ứng dụng khác nhau cho mỗi thứ tôi đọc. Hồi đại học, các giáo sư gửi tệp PowerPoint và Word, tệp PDF của tôi mở trong trình duyệt web, còn sách của tôi chủ yếu là EPUB, vốn lại cần một ứng dụng khác nữa. Tôi bị mù, nên mỗi lần như vậy lại là một bộ lệnh khác phải học. Một mùa hè nọ, tôi ngồi xuống để thử làm một thứ tốt hơn trong vài ngày, và nó trở thành trình đọc mà tôi mong muốn. Nếu một cuốn sách không mở đúng trong Paperback, hãy [gửi nó cho tôi](https://paperback.dev/support), và tôi sẽ sửa.
 
-## Yêu cầu hệ thống
+## Bắt đầu
 
-Paperback chạy trên Windows 10 trở lên, macOS 15 trở lên và hầu hết các hệ thống Linux. Trên iPhone và iPad, ứng dụng cần iOS 17 trở lên, còn trên Android thì cần Android 7 trở lên. Các ứng dụng di động có sẵn trên App Store và Google Play.
+### Cài đặt Paperback
 
-## Các tính năng
+Tải Paperback từ [paperback.dev/downloads](https://paperback.dev/downloads). Ứng dụng miễn phí trên Windows 10 trở lên, macOS 15 trở lên và hầu hết các hệ thống Linux.
 
-* Không cần cài đặt thêm gì để bắt đầu đọc.
-* Sách lớn mở trong chốc lát, ngay cả trên máy tính cũ.
-* Giữ bao nhiêu tài liệu mở trong các tab tùy ý bạn.
-* Lưu vị trí đọc chính xác của bạn trên mọi tài liệu bạn mở.
-* Tùy chọn nhớ những tài liệu bạn có mở khi đóng chương trình, và khôi phục chúng khi khởi động tiếp theo.
-* Bao gồm chức năng điều hướng tương tự như chế độ duyệt web của nhiều trình đọc màn hình để nhanh chóng và dễ dàng điều hướng qua các tài liệu.
-* Bao gồm hộp thoại tìm kiếm mạnh mẽ, với các tính năng như lịch sử và hỗ trợ biểu thức chính quy.
-* Có thể chạy hoàn toàn di động, hoặc cài đặt với liên kết tệp được thiết lập tự động.
-* Mở hơn hai mươi định dạng, được liệt kê trong phần Các loại tệp được hỗ trợ hiện nay.
-* Trình bày sách để đọc thoải mái bằng mắt: hình ảnh nằm đúng vị trí, có khoảng cách quanh các tiêu đề, trang tùy chọn có màu giấy, và trong Cài đặt > Giao diện, các dòng được giới hạn ở khoảng số ký tự bạn chọn, nên trình đọc màn hình cũng đọc từng dòng như vậy.
-* Đọc to bất kỳ tài liệu nào bằng giọng nói bạn chọn, nhanh hay chậm tùy ý bạn.
-* Phát audiobooks, với tốc độ có thể điều chỉnh và dấu trang nhớ thời gian chính xác.
-* Đọc các trang PDF được quét bằng OCR tích hợp trong Windows và macOS, hoặc với Tesseract trên Linux.
-* Quét các tài liệu giấy từ máy quét giấy phẳng hoặc tự động, đọc từng bước to tiếng, và đọc chúng bằng OCR.
-* Dấu trang và ghi chú, để bạn có thể đánh dấu vị trí của mình và quay lại.
-* Mọi phím tắt bàn phím đều có thể được thay đổi.
-* Mở tài liệu trực tiếp từ liên kết http và https, và tải xuống lại khi bạn mở lại chúng hoặc nhấn `F5`, giữ vị trí đọc và dấu trang của bạn. Khi khôi phục các tài liệu bạn đã mở, nó sẽ tải xuống lại các tài liệu từ liên kết có kích thước 2 MB hoặc nhỏ hơn.
-* Đi kèm với `pb`, một công cụ dòng lệnh chuyển đổi bất kỳ tài liệu được hỗ trợ nào thành HTML, Markdown, hoặc văn bản thuần túy. Nó chấp nhận bao nhiêu tài liệu tuỳ ý bạn cung cấp, mở rộng `*.pdf` và tương tự nên cùng một dòng lệnh hoạt động trên Windows, và có thể ghi một tệp cho mỗi tài liệu vào một thư mục, chuyển đổi nhiều tài liệu cùng một lúc (tùy chọn `--jobs` đặt bao nhiêu). Nó cũng có thể đọc danh sách các tài liệu từ một tệp hoặc từ stdin bằng `--files-from`, và chuyển đổi tài liệu trực tiếp từ liên kết http và https.
-* Chuyển đổi tài liệu bằng Scribe cho Documents, dịch vụ hỗ trợ tiếp cận của Pneuma Solutions, trên Windows và macOS, và đọc kết quả khi nó đến.
+* Trên Windows, hãy chạy trình cài đặt. Trình cài đặt sẽ hỏi bạn có muốn đặt Paperback làm ứng dụng mặc định cho sách EPUB và tệp PDF hay không. Nếu Windows cảnh báo rằng không nhận dạng được ứng dụng, hãy chọn "More info", sau đó chọn "Run anyway".
+* Trên macOS, mở tệp `.dmg` và kéo Paperback vào thư mục Applications của bạn.
+* Trên Linux, tải xuống AppImage, đặt quyền thực thi cho tệp rồi chạy. Lần đầu tiên, ứng dụng sẽ hỏi những câu hỏi giống như trình cài đặt trên Windows.
 
-## Khả năng tương thích với Trình đọc màn hình
+Ngoài ra còn có phiên bản di động, bạn có thể lưu trên ổ USB. Giải nén tệp `.zip` trên Windows, hoặc tệp `.tar.gz` trên Linux, rồi chạy Paperback từ thư mục đó. Cài đặt, vị trí đọc và dấu trang của bạn đều được lưu cùng trong thư mục đó. Đừng đặt phiên bản này trong Program Files, vì Paperback không thể lưu bất cứ thứ gì ở đó.
 
-Bìa mềm hoạt động tốt với tất cả các trình đọc màn hình chính. Tuy nhiên, có hai vấn đề đã biết đối với người dùng JAWS.
+### Mở cuốn sách đầu tiên của bạn
 
-### JAWS và Hiển thị Chữ Nổi
+Nhấn `Ctrl+O`, chọn một tệp, rồi bắt đầu đọc bằng các phím mũi tên hoặc lệnh đọc tất cả của trình đọc màn hình. Trên máy Mac, hãy dùng `Cmd` ở mọi nơi hướng dẫn này ghi `Ctrl`, trừ khi có ghi khác.
 
-Nếu bạn sử dụng JAWS với một hiển thị chữ nổi, bạn có thể thấy rằng các đoạn dài bị cắt ngắn khi di chuyển về phía trước bằng các phím điều hướng của hiển thị. Lệnh đọc các đoạn hiện tại cũng bị ảnh hưởng. Đây là một lỗi trong cách xử lý điều khiển văn bản RICHEDIT50W của JAWS, không phải điều gì trong Bìa mềm, và đây là một lỗi mất khá lâu để tìm ra giải pháp vì sự nhiệt tình của Vispero trong việc phản hồi các vấn đề với phần mềm mã nguồn mở.
+Paperback luôn ghi nhớ vị trí bạn đã dừng lại và mở lại những gì bạn đang mở vào lần khởi động tiếp theo. Nếu bạn muốn ứng dụng khởi động ở trạng thái trống, hãy tắt "Restore previously opened documents on startup" trên tab Chung của Cài đặt.
 
-Cách giải quyết, cuối cùng được phát hiện thông qua nhóm thảo luận JAWS sau nhiều tháng chờ đợi, là chỉnh sửa `paperback.jcf` và đặt "Braille Presentation and Panning" thành "Always use DOM if available". Bạn cũng sẽ muốn bật "Pan Text by Paragraph", nếu không hiển thị của bạn sẽ ở lại các đoạn hoạt động thay vì tiến tới. Với cả hai cài đặt được đặt tại chỗ, di chuyển sẽ hoạt động chính xác.
+Bạn có thể mở bao nhiêu tài liệu tùy ý, mỗi tài liệu nằm trong một tab riêng. `Ctrl+Tab` chuyển qua lại giữa các tab, và `Ctrl+R` liệt kê mọi tài liệu bạn từng mở.
 
-### JAWS và các tin nhắn của Bìa mềm
+### Mười phím nên học đầu tiên
 
-Bìa mềm phát ra các thông báo như "Không có trang nào." hoặc "Tài liệu này không có âm thanh." dưới dạng thông báo khả năng truy cập, đây là điều cho phép trình đọc màn hình phát âm thanh chúng qua bất kỳ điều gì nó đang phát. JAWS chỉ thực hiện những điều đó khi "Enable accessible notification events" được bật cho ứng dụng, và trên một số máy thì không.
+Nhiều phím tắt của Paperback là các chữ cái đơn, giống như những phím mà trình đọc màn hình của bạn dùng trên trang web. Mười phím này sẽ giúp bạn đọc hầu hết các cuốn sách, còn các phím còn lại được liệt kê trong phần [Phím tắt](#keyboard-shortcuts):
 
-Nếu JAWS không nói gì khi bạn nhấn một phím sẽ báo cáo điều gì đó, hãy mở Cài đặt Trung tâm với Bìa mềm ở phía trước (`Insert+6`), tìm kiếm "notification", rồi đánh dấu "Enable accessible notification events". Điều đó ghi cài đặt vào `paperback.jcf`, vì vậy nó chỉ áp dụng cho Bìa mềm.
+* `Ctrl+T` mở mục lục.
+* `H` chuyển đến tiêu đề tiếp theo.
+* `]` chuyển đến phần tiếp theo, trong hầu hết sách EPUB là chương tiếp theo.
+* `K` chuyển đến liên kết tiếp theo, và `Enter` mở liên kết đó.
+* `Alt+Left` (`Cmd+[` trên macOS) quay lại vị trí bạn ở trước khi mở một liên kết hoặc nhảy đến nơi khác.
+* `Ctrl+F` tìm văn bản, và `F3` (`Cmd+G` trên macOS) tìm lại.
+* `=` cho bạn biết bạn đã đọc đến đâu trong cuốn sách.
+* `Ctrl+Shift+B` đặt dấu trang.
+* `Ctrl+Space` (`Control+Space` trên macOS) đọc to cuốn sách, hoặc phát nếu đó là sách nói.
+* `Ctrl+F4` (`Cmd+W` trên macOS) đóng cuốn sách.
+
+Thêm `Shift` vào một chữ cái để đi theo hướng ngược lại. Với các phần, phím đó là `[`.
+
+Nếu bạn nghe thấy một thông báo như "Không có tiêu đề.", nghĩa là cuốn sách không có tiêu đề nào. Nhiều sách như vậy.
+
+Bạn có thể thay đổi mọi phím tắt trong Paperback bằng Tùy chỉnh phím tắt, trên tab Chung của Cài đặt.
+
+## Tìm hướng đi trong Paperback
+
+### Di chuyển theo chữ cái
+
+Các chữ cái này chuyển đến mục tiếp theo cùng loại, và khi kèm `Shift`, chuyển đến mục trước đó:
+
+* `H` cho tiêu đề, hoặc `1` đến `6` cho tiêu đề ở cấp tương ứng.
+* `K` cho liên kết.
+* `P` cho trang.
+* `L` cho danh sách, và `I` cho mục danh sách.
+* `T` cho bảng.
+* `G` cho hình ảnh, và `F` cho hình minh họa.
+* `M` cho công thức.
+* `S` cho dấu phân cách.
+
+`]` và `[` chuyển đến phần tiếp theo và phần trước đó. Trong danh sách hoặc bảng, `,` đưa bạn đến sau phần cuối của nó, và `Shift+,` đưa bạn đến phần đầu.
+
+Paperback dừng ở mục cuối cùng của mỗi loại. Nếu bạn muốn Paperback bắt đầu lại từ đầu tài liệu, hãy bật "Điều hướng xoay vòng" trên tab Đọc của Cài đặt.
+
+### Liên kết, bảng và công thức
+
+`Enter` mở liên kết, đồng thời mở bảng hoặc công thức trong một cửa sổ riêng, nơi các lệnh về bảng và toán của trình đọc màn hình của bạn hoạt động. Liên kết web sẽ mở trong trình duyệt của bạn.
+
+`Alt+Left` (`Cmd+[` trên macOS) đưa bạn quay lại sau khi mở một liên kết, và `Alt+Right` (`Cmd+]` trên macOS) tiến tới lần nữa.
+
+### Mục lục và danh sách phần tử
+
+`Ctrl+T` mở mục lục, tại chương bạn đang đọc. Tài liệu HTML và Markdown không có mục lục, nên Paperback tạo một mục lục từ các tiêu đề của chúng.
+
+`F7` liệt kê tất cả tiêu đề, liên kết, trang, bảng hoặc danh sách trong tài liệu. Chọn loại cần liệt kê bằng Xem. Đây là cách nhanh nhất để tìm một liên kết khi bạn chỉ nhớ nội dung của nó.
+
+### Chuyển đến một trang, dòng hoặc phần trăm
+
+* `Ctrl+P` chuyển đến một trang.
+* `Ctrl+G` (`Cmd+L` trên macOS) chuyển đến một dòng.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` trên macOS) chuyển đến một phần trăm.
+
+Số trang lấy từ tài liệu, vì vậy nhiều sách điện tử không có số trang nào.
+
+### Tìm
+
+`Ctrl+F` mở Tìm, còn `F3` và `Shift+F3` (`Cmd+G` và `Cmd+Shift+G` trên macOS) chuyển đến kết quả khớp tiếp theo và trước đó mà không cần mở lại. Nhấn mũi tên xuống trong hộp tìm kiếm để xem các lần tìm kiếm trước đó của bạn.
+
+Tìm tất cả liệt kê mọi dòng có kết quả khớp. Chọn một dòng và nhấn `Enter` để chuyển đến dòng đó.
+
+Bạn có thể phân biệt chữ hoa/thường, khớp toàn bộ từ hoặc dùng biểu thức chính quy. Paperback sẽ chọn phần tìm thấy. Nếu bạn muốn nó chỉ di chuyển con trỏ đến đó, hãy tắt "Highlight found text" trên tab Đọc của Cài đặt.
+
+### Chọn và sao chép
+
+Tất cả các phím chọn thông thường đều hoạt động, và `F6` chọn thêm một phạm vi mỗi lần bạn nhấn: từ, rồi đến câu, dòng, đoạn văn, trang và toàn bộ tài liệu. `Shift+F6` quay lại một bước, và `Ctrl+F6` đọc phần đang chọn.
+
+Với một đoạn dài, hãy nhấn `Alt+F9` (`Cmd+F9` trên macOS) tại vị trí bắt đầu, di chuyển đến vị trí kết thúc, rồi nhấn `Alt+F10` (`Cmd+F10` trên macOS) để sao chép mọi thứ ở giữa.
+
+## Dấu trang và ghi chú
+
+### Đặt dấu trang
+
+Nhấn `Ctrl+Shift+B` để đặt dấu trang tại vị trí của bạn. Nếu bạn chọn một đoạn văn bản trước, dấu trang chỉ bao phủ đoạn văn bản đó. Trong sách nói không có văn bản, dấu trang sẽ giữ đúng thời điểm.
+
+Để xóa dấu trang, nhấn `B` hoặc `Shift+B` cho đến khi bạn đến đúng dấu trang đó, rồi nhấn `Ctrl+Shift+B` một lần nữa. Nếu dấu trang nằm trên văn bản đã chọn, hãy xóa nó khỏi danh sách dấu trang.
+
+### Thêm ghi chú
+
+`Ctrl+Shift+N` đặt một dấu trang kèm ghi chú. Nếu đã có dấu trang tại vị trí của bạn, phím này sẽ thêm ghi chú vào dấu trang đó, hoặc cho phép bạn chỉnh sửa ghi chú hiện có. `Ctrl+Shift+W` (`Control+Shift+W` trên macOS) mở ghi chú trong cửa sổ riêng, rất tiện cho những ghi chú dài.
+
+### Quay lại các dấu trang
+
+`B` và `Shift+B` di chuyển qua các dấu trang của bạn, còn `N` và `Shift+N` di chuyển qua những dấu trang có ghi chú. Paperback đọc ghi chú trước, rồi đến dòng chứa ghi chú đó.
+
+`Ctrl+B` liệt kê tất cả dấu trang, bắt đầu từ dấu trang gần bạn nhất. Nhấn `Enter` để nhảy đến một dấu trang, hoặc `Delete` để xóa dấu trang đó. Bạn cũng có thể chỉnh sửa ghi chú từ đây. `Ctrl+Alt+B` mở cùng danh sách đó nhưng chỉ có các dấu trang thông thường, và `Ctrl+Alt+M` chỉ có các ghi chú.
+
+Một âm thanh sẽ phát khi bạn di chuyển đến một dấu trang, và một âm thanh khác cho ghi chú. Trên Windows, âm thanh cũng có thể phát bất cứ khi nào có dấu trang ở bất kỳ đâu trong từ, dòng hoặc đoạn văn mà bạn vừa di chuyển đến. Thay đổi điều này, hoặc tắt các âm thanh, bằng tùy chọn "Bookmark and note sounds" trong tab Âm thanh của Cài đặt.
+
+### Dấu trang tạm thời
+
+Đôi khi bạn chỉ muốn đi kiểm tra một điều gì đó mà không làm mất vị trí hiện tại, và một dấu trang thực sự có vẻ quá mức cần thiết. Nhấn `/` để đặt dấu trang tạm thời, cứ di chuyển xa tùy ý, rồi nhấn `\` để quay lại ngay. Mỗi tài liệu có một dấu trang tạm thời, và dấu trang này vẫn còn sau khi bạn khởi động lại Paperback.
+
+### Xuất và nhập
+
+`Ctrl+Shift+E` lưu dấu trang, ghi chú và vị trí đọc của bạn vào một tệp `.paperback`, còn `Ctrl+Shift+I` nhập một tệp như vậy. Các ứng dụng trên điện thoại dùng cùng loại tệp này. Nếu có một tệp `.paperback` cùng tên nằm cạnh sách, Paperback sẽ đề nghị nhập tệp đó khi bạn mở sách. Việc nhập sẽ thay thế các dấu trang bạn đang có trong cuốn sách đó.
+
+`Ctrl+Alt+E` lưu dấu trang và ghi chú của bạn thành một tệp văn bản hoặc HTML để bạn đọc hoặc gửi cho người khác.
+
+## Nghe
+
+Paperback có thể đọc bất kỳ tài liệu nào cho bạn và cũng phát được sách nói. `Ctrl+Space` (`Control+Space` trên macOS) bắt đầu và dừng cả hai.
+
+### Đọc to
+
+Nhấn `Ctrl+Space`, và Paperback sẽ bắt đầu đọc từ vị trí con trỏ. Tính năng này hoạt động trên Windows và macOS, nhưng chưa hoạt động trên Linux.
+
+Con trỏ di chuyển theo phần đang đọc, và nếu bạn di chuyển con trỏ, việc đọc sẽ tiếp tục từ vị trí đó. Bạn có thể nhấn `H` hoặc dùng Tìm ngay giữa một câu rồi tiếp tục lắng nghe.
+
+* `'` nhảy đến đoạn văn tiếp theo, và `;` quay lại một đoạn văn.
+* `Ctrl+Shift+.` đọc nhanh hơn, và `Ctrl+Shift+,` đọc chậm hơn.
+* `Ctrl+'` làm âm lượng to hơn, và `Ctrl+;` làm âm lượng nhỏ hơn.
+
+Trên Windows, các nút phát, tạm dừng và bỏ qua trên tai nghe hoặc bàn phím cũng hoạt động. Việc đọc sẽ dừng khi bạn chuyển sang tài liệu khác.
+
+### Chọn giọng nói
+
+Giọng nói nằm trong nhóm Đọc to trên tab Âm thanh của Cài đặt, cùng với tốc độ và cao độ của chúng. Phát mẫu cho phép bạn nghe thử giọng đã chọn. Bạn cũng có thể thêm khoảng dừng tối đa một giây sau mỗi đoạn văn.
+
+Trên Windows, còn có một danh sách công cụ đọc:
+
+* OneCore là mặc định, và có các giọng nói đi kèm với Windows.
+* SAPI 5 có hầu hết các giọng nói bạn đã mua hoặc tự cài đặt, bao gồm cả các giọng 32-bit cũ. Nếu bạn có cùng một giọng nói ở cả 32-bit và 64-bit, bạn có thể ẩn giọng 32-bit.
+* SAPI 4 có các bộ tổng hợp giọng nói rất cũ, chẳng hạn như Microsoft Sam. Mục này chỉ được liệt kê nếu bạn đã cài đặt nó.
+
+Để gán cho một cuốn sách giọng nói riêng, hãy mở Cài đặt khi bạn đang ở trong cuốn sách đó, chọn giọng nói, rồi chọn "Use this voice, rate and pitch for this book only".
+
+### Từ điển phát âm
+
+Nếu một giọng nói cứ đọc sai một từ, bạn có thể sửa bằng Từ điển phát âm, trên tab Âm thanh của Cài đặt. Chọn Thêm, nhập từ vào ô Mẫu, rồi nhập cách từ đó nên được đọc vào ô Thay thế. Chữ hoa phải khớp. Nếu bạn để trống phần thay thế, từ đó sẽ bị bỏ qua.
+
+Một quy tắc có thể áp dụng cho tất cả giọng nói hoặc chỉ một số giọng nói. Khi đã chọn "Chỉ khớp toàn bộ từ", một quy tắc cho "Ann" sẽ không ảnh hưởng đến "Annual".
+
+Biểu thức chính quy cũng dùng được. Đặt "Áp dụng cho" thành "Toàn bộ đoạn văn", rồi chọn "Biểu thức chính quy". Trong phần thay thế, `\1` là nội dung mà nhóm đầu tiên khớp được.
+
+### Sách nói
+
+Paperback phát các tệp M4B, MP3, FLAC, Ogg, Opus, WAV và AIFF, sách DAISY, cùng các tệp zip chứa tệp MP3 hoặc M4B. Ứng dụng ghi nhớ chính xác thời điểm bạn dừng lại.
+
+* `'` và `;` tua tới và tua lùi 10 giây. `Shift+'` và `Shift+;` thay đổi mức này thành bất kỳ giá trị nào từ 5 giây đến một giờ.
+* `Ctrl+Shift+.` và `Ctrl+Shift+,` thay đổi tốc độ, từ 0.5x đến 4x. Tốc độ này giống nhau cho tất cả sách nói của bạn.
+* `Ctrl+'` và `Ctrl+;` thay đổi âm lượng, từ 10% đến 200%. Mỗi cuốn sách có âm lượng riêng.
+* `Ctrl+J` chuyển đến một thời điểm, chẳng hạn `1:23:45`. Bạn cũng có thể nhập `+5:00` để nhảy tới trước năm phút, hoặc `-5:00` để quay lại. Tính năng này không hoạt động trong một số sách DAISY, vì các sách đó không cho biết độ dài của bản ghi âm.
+* `=` cho bạn biết bạn đã nghe đến đâu trong sách, và `Shift+=` cho biết bạn đã nghe đến đâu trong chương.
+
+Một số sách DAISY có cả toàn văn lẫn bản ghi âm. Trong các sách đó, con trỏ đi theo phần tường thuật âm thanh, và khi nhảy đến một tiêu đề thì bản ghi âm cũng chuyển đến đó. Bạn có thể tắt tính năng này bằng tùy chọn "Sync caret to audio playback" trên tab Âm thanh của Cài đặt.
+
+Nếu việc tua dừng lại ở cuối chương, hãy bật "Seeking past the end of a chapter continues into the next" trên cùng tab đó.
+
+### Hẹn giờ tắt
+
+`Ctrl+Shift+S` đặt hẹn giờ tắt. Khi hết thời gian, Paperback sẽ lưu vị trí của bạn và đóng. Nhấn `Ctrl+Shift+S` lần nữa để hủy. Thanh trạng thái hiển thị thời gian còn lại.
+
+## Quét và OCR
+
+OCR chuyển hình ảnh chứa văn bản thành văn bản mà bạn có thể đọc. Paperback dùng tính năng OCR tích hợp sẵn trong Windows và macOS, tính năng này đọc các ngôn ngữ bạn đã thêm trong cài đặt hệ thống. Trên Linux, hãy cài đặt Tesseract và các gói ngôn ngữ của nó từ trình quản lý gói.
+
+### PDF được quét
+
+Một số tệp PDF chỉ là hình ảnh của các trang. Paperback hiển thị "[Image only. Press enter to OCR.]" trên từng trang như vậy, và nhấn `Enter` tại đó sẽ đọc trang đó.
+
+Để đọc tất cả, hãy nhấn `Ctrl+Shift+O` để mở Batch OCR và chọn OCR. Bạn có thể nhập một phạm vi trang thay thế. Batch OCR bỏ qua các trang đã có văn bản, trừ khi bạn chọn "Include text pages too". Để dừng, hãy nhấn lại `Ctrl+Shift+O`.
+
+Một số tệp PDF có văn bản vô nghĩa, thường do người khác thực hiện OCR kém. `Ctrl+Shift+R` đọc lại trang bạn đang xem và thay thế nội dung trước đó. Phím tắt này cũng hoạt động trong truyện tranh.
+
+Paperback lưu văn bản mà nó nhận dạng được, và văn bản đó vẫn còn khi bạn mở lại tài liệu lần sau.
+
+### Văn bản trong hình ảnh
+
+Nhấn `Enter` trên một hình ảnh để đọc văn bản trong đó. Nếu hình ảnh cũng là một liên kết, `Enter` sẽ mở liên kết, và menu ngữ cảnh (`Shift+F10`) có lệnh để đọc hình ảnh. Cũng trong menu này, bạn có thể lưu hình ảnh vào một tệp.
+
+### Quét giấy
+
+Tệp > Quét tài liệu quét giấy bằng máy quét của bạn và mở bản quét dưới dạng tài liệu. Paperback đọc to từng bước, và cửa sổ riêng của máy quét không bao giờ mở ra.
+
+Bất kỳ máy quét nào hoạt động trong ứng dụng quét riêng của hệ thống bạn đều có thể hoạt động ở đây, kể cả máy quét qua mạng. Trên Linux, hãy cài đặt `sane-utils`, và `sane-airscan` cho máy quét qua mạng.
+
+Lần đầu tiên, Paperback tìm các máy quét và liệt kê chúng. Sau đó, Paperback dùng máy quét mà bạn đã dùng lần trước. Tìm máy quét khác sẽ tìm lại. Bạn có thể chọn:
+
+* Nguồn: mặt kính phẳng, hoặc một hoặc cả hai mặt của mỗi tờ trong khay nạp tài liệu.
+* Màu: thang độ xám hoặc màu. OCR đọc cả hai tốt như nhau, và tệp thang độ xám có kích thước chỉ bằng một phần ba.
+* Độ phân giải: 300 DPI là tốt nhất cho OCR.
+* Bỏ qua trang trống: dùng cho khay nạp tài liệu, và mặc định là tắt. Một trang chỉ có chữ ký mờ trên đó có thể trông như trang trống.
+
+Paperback ghi nhớ các lựa chọn này cho từng máy quét.
+
+### Sử dụng máy quét mặt kính
+
+Đặt một trang úp mặt xuống mặt kính và chọn Quét. Paperback đọc trang đó và cho bạn biết kết quả, chẳng hạn như "Page 1: 245 words." Đặt trang tiếp theo xuống rồi nhấn `Enter`, hoặc nhấn `Escape` khi bạn đã xong.
+
+Nếu một trang trông như trống, có thể nó bị đặt ngược mặt. Hãy lật trang lại rồi chọn Quét lại, hoặc chọn Bỏ qua để không đưa trang đó vào. Nếu một trang có rất ít văn bản, hoặc văn bản bị tràn ra ngoài mép, có thể trang đó bị đặt lệch, và Paperback cũng đề xuất Quét lại cho trường hợp này.
+
+### Sử dụng khay nạp tài liệu
+
+Nạp các trang của bạn và chọn Quét. Tài liệu sẽ mở sau khi trang đầu tiên được đọc xong, và bạn có thể bắt đầu đọc trong khi các trang còn lại đang được quét. Khi khay nạp hết giấy, Paperback sẽ thông báo đã quét bao nhiêu trang và những trang nào có sự cố. Nạp thêm trang và nhấn `Enter` để thêm chúng vào cùng tài liệu, hoặc nhấn `Escape` để kết thúc.
+
+Các trang bị lộn ngược hoặc nằm ngang sẽ được xoay lại đúng chiều, dù quét từ mặt kính phẳng hay từ khay nạp.
+
+Khi bật "Bỏ qua trang trống", trang có mực in luôn được giữ lại, ngay cả khi OCR không đọc được. Ảnh chụp và chữ viết tay vẫn được giữ. Khi không bật tùy chọn này, các trang trống sẽ được giữ lại, và Paperback cho bạn biết đó là những trang nào.
+
+Bạn không thể lưu hoặc đóng bản quét cho đến khi trang cuối cùng được đọc xong.
+
+### Lưu bản quét
+
+Tệp > Lưu bản quét thành lưu một kho lưu trữ truyện tranh (`.cbz`) gồm các trang, kèm theo văn bản bên trong. Paperback mở tệp này trên bất kỳ máy tính nào mà không cần chạy OCR lại, và các trình đọc truyện tranh khác sẽ hiển thị các trang.
+
+Bạn cũng có thể lưu một tệp PDF, hoặc một tệp JPEG cho từng trang, để in hoặc gửi cho người khác. Các tệp này chỉ có hình ảnh mà không có văn bản, nên Paperback vẫn coi bản quét là chưa được lưu. Nếu chỉ cần văn bản, hãy dùng Tệp > Xuất.
+
+Paperback sẽ hỏi trước khi đóng một bản quét mà bạn chưa lưu. Nếu bạn thoát khi đang mở một bản quét, hoặc Paperback bị treo, bản quét vẫn còn đó vào lần tiếp theo bạn khởi động ứng dụng.
+
+## Sách Braille
+
+Paperback mở các tệp BRF, PEF, eBraille và BES, cùng sách Braille từ BARD, rồi chuyển chúng trở lại thành chữ in. Chúng hoạt động với giọng đọc, Tìm và mọi tính năng khác, giống như bất kỳ cuốn sách nào.
+
+Các tệp BRF tiếng Anh không cho biết chúng dùng EBAE hay UEB, nên Paperback tự suy ra từ văn bản. Nếu Paperback nhận sai, hãy chọn mã đúng từ Xem > Mã Braille. Với các ngôn ngữ khác, hãy chọn mã trong mục "Mã Braille của sách BRF và PEF" trên tab Tài liệu của Cài đặt. Sách eBraille và BARD cho biết chúng dùng mã nào.
+
+Sách tiếng Nhật được chuyển về dạng kana, vì Braille không ghi lại chữ kanji.
+
+Nếu bạn đọc bằng màn hình Braille, hãy bật "Giữ sách Braille ở dạng Braille, để đọc trên màn hình Braille" trên tab Tài liệu. Khi đó bạn sẽ nhận được Braille đúng như khi nó được viết.
+
+## Thay đổi giao diện hiển thị của sách
+
+Tất cả các mục này nằm trên tab Giao diện của Cài đặt:
+
+* Phông chữ, cùng với cỡ chữ và màu sắc. Chọn phông chữ sẽ mở cửa sổ phông chữ của hệ thống.
+* Màu nền. Dùng màu giấy cho bạn màu trắng ngà ấm, hoặc màu đen ấm gần như đen nếu văn bản của bạn có màu sáng.
+* Tự động ngắt dòng, mà bạn cũng có thể bật/tắt bằng `Ctrl+Alt+W`.
+* Giới hạn độ dài dòng giữ các dòng ở khoảng số ký tự bạn chọn, từ 20 đến 200. Tùy chọn này cần bật tự động ngắt dòng. Trình đọc màn hình của bạn cũng đọc các dòng ngắn hơn.
+* Khoảng cách dòng, đoạn văn và ký tự.
+* Căn lề văn bản.
+
+`F11` (`Control+Cmd+F` trên macOS) là chế độ toàn màn hình.
+
+## Thay đổi cách đọc tài liệu
+
+### PDF đọc sai thứ tự
+
+Tệp PDF có thể lưu văn bản theo bất kỳ thứ tự nào, và có tệp đặt cột thứ hai vào giữa cột thứ nhất. Hãy mở `Xem > Bố cục trang` và thử các tùy chọn sau:
+
+* Tự động làm theo thứ tự mà tệp PDF cung cấp và nối các dòng thành đoạn văn. Đây là mặc định.
+* Theo cột bỏ qua thứ tự đó và xác định các cột dựa trên vị trí của văn bản trên trang.
+* Theo cột, từng dòng riêng biệt làm tương tự, nhưng không nối các dòng. Tùy chọn này phù hợp với thơ và mã nguồn.
+* Từng dòng riêng biệt, theo thứ tự của tài liệu làm theo thứ tự của tệp PDF mà không nối các dòng.
+
+Paperback ghi nhớ lựa chọn của bạn cho tài liệu đó. Để thay đổi cho tất cả tài liệu, hãy dùng tab Tài liệu trong Cài đặt. Tệp XPS hoạt động theo cách tương tự.
+
+Paperback cũng loại bỏ đầu trang và chân trang lặp lại trên mỗi trang. Nếu việc đó xóa mất nội dung bạn muốn giữ, hãy tắt "Xóa đầu trang và chân trang lặp lại" trên tab Tài liệu.
+
+### Tệp văn bản đầy ký tự sai
+
+Một tệp văn bản cũ có thể không cho biết nó dùng bảng mã ký tự nào, và đôi khi Paperback đoán sai. Hãy chọn bảng mã đúng từ Xem > Mở lại với bảng mã, và Paperback sẽ ghi nhớ lựa chọn đó cho tệp này. Cách này áp dụng cho văn bản thuần túy, HTML, Markdown và reStructuredText.
+
+### Dòng trống trong tệp văn bản
+
+Khi tệp TXT hoặc RTF có nhiều dòng trống liên tiếp, Paperback chỉ hiển thị một dòng. Để loại bỏ hoàn toàn các dòng trống, hãy bật "Remove blank lines from TXT and RTF documents" trên tab Tài liệu. Hãy để tùy chọn này tắt đối với những cuốn sách có dòng bị ngắt theo độ rộng cố định, chẳng hạn như sách của Project Gutenberg, nơi một dòng trống là dấu hiệu kết thúc đoạn văn.
+
+### Toán học
+
+"Hiển thị toán học dưới dạng" trên tab Tài liệu của Cài đặt chọn cách viết công thức trong văn bản: AsciiMath (`x^2 + 1/2`), từ ngữ thuần túy, Braille Nemeth hoặc Unified English Braille. Chức năng Đọc to luôn đọc chúng bằng lời. Nhấn `Enter` trên một công thức sẽ mở công thức đó cho các lệnh toán học riêng của trình đọc màn hình của bạn.
+
+Paperback đọc văn bản nằm giữa các dấu đô la trong Markdown là toán học. Nếu tệp của bạn dùng dấu đô la cho giá tiền, hãy tắt tùy chọn đó trên cùng tab này.
+
+### Liên kết, hình ảnh và bảng
+
+Những tùy chọn này cũng nằm trên tab Tài liệu:
+
+* "Mark links in the text" là tùy chọn giúp trình đọc màn hình của bạn đọc "liên kết". Tùy chọn này được bật sẵn trên Windows và macOS.
+* "Hide images and figures" loại bỏ hình ảnh và phần mô tả của chúng khỏi văn bản. Các trang được quét và truyện tranh vẫn giữ phần mô tả của chúng.
+* "Render tables inline" đưa văn bản của bảng vào tài liệu. Hãy tắt tùy chọn này để thay vào đó có một liên kết đến từng bảng.
+
+### Sách có nhiều hơn một phiên bản
+
+Một số sách EPUB chứa nhiều hơn một phiên bản của cùng một văn bản, chẳng hạn bản gốc và bản dịch. `F8` chuyển đến phiên bản tiếp theo, và `Shift+F8` chuyển đến phiên bản trước. Bạn vẫn ở đúng đoạn đang đọc, và Paperback sẽ thông báo đó là phiên bản nào.
+
+`Ctrl+F8` (`Cmd+F8` trên macOS) liệt kê các phiên bản. Bỏ chọn một phiên bản ở đó, và `F8` sẽ bỏ qua phiên bản đó trong cuốn sách này.
+
+Paperback mở sách ở phiên bản được đánh dấu cho ngôn ngữ của bạn, hoặc nếu không có thì mở phiên bản đầu tiên. Sau khi bạn đã chọn một phiên bản, Paperback sẽ mở sách ở phiên bản đó.
+
+### Các tệp thay đổi và các tệp từ web
+
+Nếu một tệp thay đổi khi bạn đang mở nó, Paperback sẽ đọc lại tệp và giữ nguyên vị trí của bạn. Bạn có thể tắt tính năng này trên tab Chung của Cài đặt, và nhấn `F5` để tự đọc lại.
+
+`Ctrl+L` (`Cmd+Option+O` trên macOS) mở một tài liệu từ một liên kết web. `F5` tải lại tài liệu đó. Khi Paperback khởi động, ứng dụng sẽ tải lại các tài liệu mà bạn đã mở nếu chúng có dung lượng từ 2 MB trở xuống.
+
+### Tài liệu gốc
+
+`Ctrl+Shift+V` mở nội dung bạn đang đọc trong Web View, một cửa sổ trình duyệt nhỏ. `Escape` đóng cửa sổ đó. `Ctrl+U` mở mã nguồn của tài liệu trong một tab mới.
+
+## Xuất
+
+`Ctrl+E` xuất tài liệu dưới dạng văn bản thuần túy. Tệp > Xuất cũng có HTML và Markdown, giữ nguyên tiêu đề, liên kết và danh sách. Công cụ > Xuất vùng chọn chỉ xuất phần văn bản bạn đã chọn, ở bất kỳ định dạng nào trong ba định dạng này.
+
+Để chuyển đổi nhiều tệp cùng lúc, hãy dùng [pb](#pb-the-command-line-tool).
+
+## Scribe for Documents
+
+Scribe for Documents là dịch vụ trực tuyến của Pneuma Solutions giúp làm cho tài liệu trở nên dễ truy cập. Dịch vụ này đọc các trang được quét và mô tả hình ảnh. Bạn cần có một tài khoản, và mỗi trang bạn chuyển đổi sẽ dùng một trong các trang Scribe của bạn. Paperback hoạt động cùng dịch vụ này trên Windows và macOS.
+
+### Đang đăng nhập
+
+Chọn Đăng nhập trên tab Scribe của Cài đặt, đăng nhập bằng trình duyệt của bạn, rồi quay lại Paperback. Sau đó tab này sẽ hiển thị số trang bạn còn lại, cùng các cài đặt tài khoản của bạn cho những lần chuyển đổi mới, chẳng hạn như ngôn ngữ, giọng nói và bảng Braille. Các cài đặt này được chia sẻ với trang web Scribe.
+
+### Chuyển đổi tài liệu
+
+Dịch vụ > Scribe > Chuyển đổi tài liệu sẽ chuyển đổi tài liệu đang mở, hoặc một tài liệu khác mà bạn chọn. Paperback cho bạn biết nó sẽ dùng bao nhiêu trang trước khi bắt đầu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi bản xem trước miễn phí của vài trang đầu tiên.
+
+Bạn có thể bắt đầu đọc trong khi phần còn lại đang được chuyển đổi. Đối với tệp PDF, thanh trạng thái hiển thị mức độ hoàn thành.
+
+### Tài liệu Scribe của bạn
+
+Dịch vụ > Scribe > Tài liệu của tôi liệt kê mọi thứ trong tài khoản của bạn. Bạn có thể mở một tài liệu, chuyển vào Thùng rác, hoặc lưu dưới dạng EPUB, Word, PDF, HTML, Braille, DAISY, MP3 hoặc MOBI. Việc tạo tệp có thể mất một lúc. Nếu bạn hủy, Scribe vẫn tiếp tục xử lý, và khi chọn Lưu thành lần nữa, quá trình sẽ được tiếp tục từ đó.
+
+Một bản chuyển đổi vẫn nằm trong tài khoản Scribe của bạn, và Paperback không giữ bản sao. Lưu thành tệp nếu bạn muốn giữ vị trí đọc và dấu trang trong đó. Scribe xóa vĩnh viễn các tài liệu trong Thùng rác sau 7 ngày.
+
+## iPhone, iPad và Android
+
+Paperback có trên App Store dành cho iPhone và iPad (iOS 17 trở lên) và trên Google Play dành cho Android (7 trở lên). Ứng dụng mở được các định dạng giống như trên máy tính.
+
+### Mở sách
+
+Nhấn Mở sách, hoặc mở một tệp từ ứng dụng khác và chọn Paperback. Nếu bạn chưa có sẵn cuốn sách nào, Try a Sample Book sẽ mở bản có hình minh họa của *Alice's Adventures in Wonderland*.
+
+Nhấn và giữ Mở sách, hoặc dùng các hành động của trình đọc màn hình của nút này, để nhập và xuất tệp `.paperback`. Tài liệu gần đây cũng nằm ở đó trên iOS, còn Android có một lệnh để mở liên kết web.
+
+Android cũng có trình duyệt tệp riêng, bạn có thể bật trong Cài đặt. Trình duyệt này cần quyền Truy cập tất cả tệp và mở các tệp lớn mà không cần sao chép trước.
+
+### Nghe và đọc
+
+Công tắc bên dưới các tab có hai lựa chọn. Trong Đọc, bạn đọc văn bản bằng trình đọc màn hình hoặc bằng mắt. Trong Nghe, Paperback đọc cho bạn nghe, và tiếp tục chạy ở chế độ nền cũng như khi khóa màn hình. Sách nói phát bản ghi âm riêng của chúng trong Nghe.
+
+Nghe hiển thị chương bạn đang đọc và thanh trượt Tiến độ đọc sách, di chuyển trong sách từng phần trăm một. Trên Android, Hiển thị tiến độ chương sẽ thêm mức bạn đã đọc được trong chương.
+
+### Thanh đọc
+
+Thanh ở cuối màn hình có:
+
+* Đơn vị để di chuyển, chẳng hạn như đoạn văn, tiêu đề hoặc trang. Vuốt lên hoặc xuống trên thanh này để thay đổi.
+* Trước, phát và tiếp theo.
+* Tốc độ đọc. Vuốt lên hoặc xuống để thay đổi.
+
+Bạn cũng có thể vuốt lên hoặc xuống trên nút phát để di chuyển. Nếu bạn thường xuyên làm như vậy, hãy bật "Hide previous and next buttons" trong Cài đặt. "Swipe up moves forward" thay đổi hướng của các thao tác vuốt.
+
+### Dấu trang và ghi chú
+
+Nút dấu trang ở phía trên sẽ đặt dấu trang cho đoạn văn của bạn, hoặc xóa dấu trang mà đoạn văn đó đang có. Trong sách nói không có văn bản, nút này giữ lại thời điểm chính xác. Nhấn và giữ nút này, hoặc dùng các hành động của trình đọc màn hình, để viết ghi chú hoặc mở danh sách dấu trang.
+
+Trong Đọc, mỗi đoạn văn đều có các hành động của trình đọc màn hình cho dấu trang và ghi chú của nó. Trên iOS, rotor của VoiceOver cũng có Dấu trang. Trong Nghe, ghi chú của một đoạn văn được hiển thị bên dưới đoạn văn đó, và bạn nhấn vào ghi chú để chỉnh sửa.
+
+Vuốt trên một dấu trang trong danh sách trên iOS, hoặc nhấn và giữ dấu trang đó trên Android, để chỉnh sửa ghi chú hoặc xóa dấu trang. Các hành động của trình đọc màn hình cũng làm được như vậy.
+
+Khi một cuốn sách đã có dấu trang, bạn có thể di chuyển qua các dấu trang đó trên thanh đọc.
+
+### Thêm tùy chọn
+
+Menu này có mọi thứ còn lại:
+
+* Mục lục mở ở chương bạn đang đọc.
+* Thành phần liệt kê các tiêu đề hoặc liên kết của tài liệu.
+* Tìm hoạt động giống như trên máy tính. Sau khi tìm kiếm trong Nghe, bạn cũng có thể di chuyển theo các kết quả khớp trên thanh đọc. Paperback sẽ dừng sau khi đọc một kết quả khớp, trừ khi bạn tắt "Stop reading after search matches" trong Cài đặt.
+* Chuyển đến nhảy đến một dòng, trang hoặc phần trăm.
+* Tài liệu gần đây liệt kê mọi thứ bạn đã mở. Nếu bạn đã di chuyển một tệp, hãy dùng Định vị để tìm lại tệp đó.
+* Thông tin tài liệu có tiêu đề, tác giả, tiến độ đọc của bạn và số từ.
+* Xuất lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.
+* Hẹn giờ tắt dừng đọc sau khoảng thời gian bạn chọn. Mở lại để xem còn bao nhiêu thời gian, hoặc để hủy hẹn giờ.
+* Speech for This Book, trên iOS, cho cuốn sách này giọng nói, tốc độ hoặc cao độ riêng.
+* Reopen with Encoding, trên Android, sửa các tệp văn bản bị sai chữ.
+
+Để đóng mọi tài liệu trên iOS, hãy nhấn và giữ bất kỳ tab nào. Trên Android, Đóng tất cả nằm trong menu này.
+
+### Cài đặt trên điện thoại
+
+Giọng nói, tốc độ đọc, cao độ, khoảng dừng giữa các đoạn văn và từ điển phát âm nằm trong phần chuyển văn bản thành lời nói. Android cũng cho phép chọn công cụ đọc tại đó.
+
+Khả năng đọc gồm cỡ chữ, khoảng cách, căn lề, phông chữ có chân, văn bản tương phản cao và Trang giấy, một nền màu ấm được bật sẵn theo mặc định. iOS cũng có thể được đặt sang chế độ sáng hoặc tối.
+
+Bạn cũng có thể thay đổi bố cục trang của tệp PDF, cách viết công thức toán và việc có ẩn hình ảnh hay không. Các tùy chọn này hoạt động giống như [trên máy tính](#changing-how-documents-are-read).
+
+### Bàn phím và tai nghe
+
+Nếu bạn kết nối bàn phím, các phím chữ để di chuyển và phím tắt cho dấu trang, Tìm, Chuyển đến, mục lục và hẹn giờ tắt đều giống như trên máy tính. Dùng `Cmd` thay cho `Ctrl` trên iOS. `Space` để phát và tạm dừng. Trên iOS, các phím chữ chỉ hoạt động khi tính năng Quick Nav bằng một chữ cái của VoiceOver được tắt.
+
+Trên Android, nhấn nút trên tai nghe của bạn một lần để phát hoặc tạm dừng, hai lần để tiến tới và ba lần để quay lại.
 
 ## Các loại tệp được hỗ trợ hiện tại
 
@@ -88,313 +454,252 @@ Paperback hỗ trợ các định dạng và phần mở rộng sau:
 * Tài liệu XPS và OpenXPS (`.xps`, `.oxps`)
 * Tệp văn bản thường và tệp nhật ký (`.txt`, `.log`)
 
-## Quét tài liệu
+## Phím tắt
 
-Tệp > Quét tài liệu quét giấy bằng máy quét của bạn và mở nó dưới dạng tài liệu mà bạn có thể đọc, tìm kiếm và xuất. Paperback sử dụng hỗ trợ quét riêng của hệ thống: Windows Image Acquisition trên Windows, Image Capture trên macOS, và SANE trên Linux. Máy quét mạng hoạt động với ứng dụng quét riêng của hệ thống của bạn cũng hoạt động ở đây, không cần trình điều khiển bổ sung. Không có cửa sổ máy quét nào xuất hiện: Paperback thông báo bằng giọng nói từng bước thay thế.
+Bạn có thể thay đổi tất cả các phím tắt này bằng Tùy chỉnh phím tắt, trên tab Chung của Cài đặt. Trên máy Mac, hãy dùng `Cmd` thay cho `Ctrl`, trừ khi có phím khác được nêu.
 
-### Chọn máy quét
+Dấu câu được gọi tên theo các phím trên bàn phím US. Với bố cục bàn phím khác, hãy nhấn phím ở cùng vị trí. Ví dụ, trên bàn phím Hungary, phím có nhãn `é` hoạt động như `;`.
 
-Lần đầu tiên, Paperback tìm kiếm các máy quét, quá trình này có thể mất vài giây, và liệt kê chúng. Sau đó nó sử dụng máy quét bạn đã sử dụng lần cuối, vì vậy quét là một mục menu và một lần nhấn Enter. Để sử dụng máy quét khác, hãy chọn Tìm máy quét khác trong hộp thoại Quét tài liệu.
+Có một phím tắt hoạt động từ bất kỳ chương trình nào trên Windows và Linux: `Ctrl+Alt+P` hiển thị hoặc ẩn Paperback. Bạn có thể thay đổi phím tắt này trên tab Toàn hệ thống của Tùy chỉnh phím tắt.
 
-Trong hộp thoại Quét tài liệu bạn chọn:
-
-* Nguồn: Mặt phẳng (kính), Cấp giấy tài liệu, một bên, hoặc Cấp giấy tài liệu, cả hai bên. Chỉ các nguồn mà máy quét của bạn có được liệt kê.
-* Màu: Thang xám, là mặc định, hoặc Màu. OCR đọc thang xám cũng như màu, và các trang thang xám nhỏ hơn một phần ba kích thước.
-* Độ phân giải: 300 DPI theo mặc định, đó là thứ mà OCR hoạt động tốt nhất. Không phải mọi máy quét đều cung cấp mọi độ phân giải; nếu máy của bạn không có, Paperback sẽ thông báo điều đó.
-* Bỏ qua trang trống, dành cho cấp giấy tài liệu. Nó tắt trừ khi bạn bật nó lên. Xem bên dưới.
-
-Paperback ghi nhớ những cài đặt này cho mỗi máy quét riêng biệt.
-
-### Quét từ mặt phẳng
-
-Đặt một trang úp xuống trên kính và chọn Quét. Paperback quét nó, đọc nó bằng OCR, mở tài liệu và cho bạn biết số trang và số từ nó tìm thấy, ví dụ "Trang 1: 245 từ." Đối với các ngôn ngữ được viết mà không có khoảng cách giữa các từ, chẳng hạn như tiếng Trung, tiếng Nhật hoặc tiếng Thái, nó đếm ký tự thay thế. Sau đó đặt trang tiếp theo lên kính và nhấn Enter để quét nó, hoặc nhấn Escape để kết thúc. Khi bạn kết thúc, bạn sẽ được đưa đến tài liệu, ở trang đầu tiên.
-
-### Quét từ khay nạp tài liệu
-
-Nạp các trang và chọn Quét. Paperback quét tất cả các trang, thông báo trang đầu tiên khi văn bản của nó được đọc, rồi cứ vài giây lại cho biết đến lúc đó đã có bao nhiêu trang, để lời nói không bị tụt lại so với khay nạp. Mọi trang đều được giữ lại; trang không có gì trên đó sẽ được ghi chú là có vẻ trống, vì có thể nó bị đặt sai mặt. Khi khay nạp hết giấy, Paperback cho bạn biết đã quét bao nhiêu trang, theo sau là bất kỳ điều gì nó nhận thấy về từng trang cụ thể (bị xoay, trống, không thẳng hàng). Để quét thêm trang vào cùng một tài liệu, hãy nạp chúng và nhấn Enter; nhấn Escape để kết thúc. Nếu bạn nhấn Escape trong khi khay nạp vẫn đang quét, Paperback sẽ hỏi trước khi dừng lại.
-
-Khay nạp tài liệu, cả hai mặt, quét mặt trước và mặt sau của mỗi trang tính và giữ cả hai.
-
-Nếu bạn chọn Bỏ qua trang trống, Paperback sẽ loại bỏ các trang trống hoặc mặt trống, vì vậy một chồng chỉ in một mặt sẽ chỉ còn các trang đã in, và với cả hai mặt thì cũng vậy, bất kể bạn nạp theo chiều nào. Một trang được tính là trống nếu không có mực trên đó, hoặc nếu mực duy nhất của nó là mực thấm qua từ mặt bên kia của giấy mỏng. Một trang có mực mà OCR không thể đọc được, chẳng hạn như ảnh, chữ viết tay, bảng số liệu hoặc ngôn ngữ mà OCR chưa được thiết lập, sẽ được giữ lại và được ghi chú là không tìm thấy văn bản. Tùy chọn này tắt theo mặc định, vì một trang chỉ có chữ ký mờ nhạt vẫn có thể trông như trống. Khi bật, ở cuối Paperback sẽ tóm tắt, ví dụ "5 tờ, 7 trang, 3 mặt trống bị bỏ qua." Nếu nhiều trang liên tiếp có mực nhưng không có văn bản đọc được, Paperback sẽ nhắc rằng ngôn ngữ OCR có thể không khớp với tài liệu.
-
-Tài liệu được mở sau khi trang đầu tiên đã được đọc, và các trang sau sẽ xuất hiện trong đó khi chúng được đọc, để bạn có thể xem những gì có ở đó trong khi những trang còn lại đang được quét. Trong khi cửa sổ Đang quét đang mở, tài liệu sẽ được cập nhật khoảng mỗi giây; sau khi bạn đóng nó, các trang vẫn đang được đọc sẽ được thêm vào sau khi tất cả xong, để văn bản bên dưới con trỏ của bạn không thay đổi khi bạn đọc, và Paperback sẽ cho bạn biết số trang cuối cùng lúc đó. Cho đến thời điểm đó, bạn không thể lưu hoặc đóng bản quét, và thoát yêu cầu xác nhận trước, vì các trang cuối cùng sẽ bị mất.
-
-Nếu không thể lưu một trang, ví dụ vì đĩa đầy, Paperback sẽ dừng quá trình quét và nói rõ; các trang trước đó là an toàn.
-
-### Khi một trang cần chú ý
-
-Paperback cho bạn biết, bằng lời nói đơn giản, khi có điều gì đó về một trang có vẻ sai:
-
-* Một trang bị lật ngược hoặc lệch hướng sẽ được tự động xoay về đúng hướng, và Paperback sẽ thông báo ngắn gọn, ví dụ "Trang 3 bị lật ngược; đã sửa chữa." Bạn không cần làm gì cả.
-* Một trang trống thường là trang được đặt sai mặt. Trên máy quét phẳng, Paperback dừng lại và hỏi: hãy lật trang lại rồi chọn Quét lại, hoặc chọn Bỏ qua để loại trang đó ra. Với khay nạp tài liệu, trang trống được giữ lại và thông báo là có vẻ trống, trừ khi Bỏ qua trang trống đang bật, khi đó trang sẽ bị loại ra và được tính vào số trang bỏ qua.
-* Rất ít văn bản, hoặc văn bản chạm vào cạnh của bản quét, có thể có nghĩa là trang không được xếp hàng đúng. Paperback sẽ thông báo nhưng không dừng lại: trên Mặt phẳng, một nút Quét lại sẽ xuất hiện bên cạnh Trang Tiếp Theo. Căn chỉnh trang và chọn Quét lại để quét lại nó tại vị trí của nó, hoặc chỉ cần nhấn Enter để chuyển sang trang tiếp theo. Từ bộ ăn tài liệu nó sẽ cho bạn biết đó là trang nào.
-
-### Lưu những gì bạn đã quét
-
-Một quá trình quét mới là công việc đang diễn ra, được giữ trong thư mục `scans` ở thư mục cài đặt của Paperback cho đến khi bạn lưu nó. Để giữ nó, chọn Tệp > Lưu quá trình quét As và chọn nơi nó được lưu. Nó được lưu dưới dạng lưu trữ sách truyện tranh (`.cbz`) của các hình ảnh trang, mà Paperback và các ứng dụng đọc sách truyện tranh khác có thể mở. Văn bản mà Paperback đã đọc được lưu trữ bên trong lưu trữ, bên cạnh mỗi trang, do đó mở lại nó, thậm chí trên một máy tính khác, sẽ không chạy OCR lại; các ứng dụng đọc sách truyện tranh khác sẽ bỏ qua nó. Sau khi lưu, bản sao đã lưu là bản đang mở trong Paperback.
-
-Để gửi hoặc in một bản quét, hãy chọn loại tệp khác trong Lưu bản quét thành:
-
-* Hình ảnh JPEG (`.jpg`) lưu mỗi trang dưới dạng một hình ảnh. Một trang được lưu dưới tên bạn đặt, còn nhiều trang thì số thứ tự được thêm vào sau tên, chẳng hạn `Receipt 1.jpg` và `Receipt 2.jpg`.
-* Tài liệu PDF (`.pdf`) giữ tất cả các trang cùng nhau trong một tệp, mỗi trang có kích thước bằng khổ giấy.
-
-Cả hai chỉ chứa hình ảnh của các trang, không chứa văn bản mà Paperback đã đọc, nên bản quét vẫn mở và vẫn được tính là chưa lưu. Nếu bạn lưu theo một trong hai cách này khi được hỏi về việc đóng bản quét chưa lưu, Paperback sẽ đóng bản quét và xóa nó sau khi tệp được lưu.
-
-Khi bạn đóng một quá trình quét mà bạn chưa lưu, Paperback sẽ hỏi bạn có muốn lưu nó trước không. Nếu bạn chọn Không lưu, quá trình quét sẽ bị xóa.
-
-Paperback không bao giờ xóa một quá trình quét mà bạn không chọn xóa. Một quá trình quét vẫn mở khi bạn thoát sẽ quay trở lại lần tiếp theo nếu Paperback được đặt để mở lại tài liệu của bạn. Nếu không, hoặc nếu nó không được mở lại, Paperback sẽ cho bạn biết khi khởi động có bao nhiêu quá trình quét chưa lưu được tìm thấy từ lần trước và cung cấp để mở chúng: chọn Mở, Xóa (sẽ yêu cầu bạn xác nhận), hoặc Giữ để sau để được hỏi lại lần tới. Nếu Paperback đóng bất ngờ khi thêm một trang, quá trình quét sẽ được sửa chữa khi khởi động tiếp theo: mọi trang đã hoàn thành sẽ được giữ lại, và Paperback sẽ cho bạn biết.
-
-Để lưu chỉ văn bản, hãy sử dụng Tệp > Xuất sang Văn bản thuần hoặc Xuất sang Markdown. Để đọc lại một trang, hãy sử dụng Recognize Current Page (`Ctrl+Shift+R`).
-
-Trên Linux, quét cần SANE: cài đặt `sane-utils` và `sane-airscan` cho các máy quét mạng từ trình quản lý gói của bạn. Nếu SANE không được cài đặt, Paperback sẽ cho bạn biết.
-
-## Các phím tắt
-
-Paperback được thiết kế để sử dụng ưu tiên bàn phím. Dưới đây là các phím tắt hiện tại.
-
-Các phím tắt dưới đây dành cho Windows. Nơi macOS khác, phím tương đương được ghi chú trong dấu ngoặc — chủ yếu vì Ctrl+G, Ctrl+W, và Alt+Left/Right đã được tính trên các quy ước hệ thống hoặc ứng dụng khác trên nền tảng đó.
-
-Các phím tắt dấu câu được đặt tên theo các phím của bàn phím US. Trên bố cục khác, nhấn phím ở vị trí tương tự, bất kể nó được ghi nhãn như thế nào: trên bàn phím Hungary, phím được ghi nhãn `é` hoạt động như `;` và phím được ghi nhãn `á` như `'`, vì vậy `Ctrl+'` có nghĩa là Ctrl và phím `á`. Trên Windows và macOS, các menu hiển thị các phím mà bố cục của riêng bạn sử dụng thay thế, và trên Windows, Tùy chỉnh phím tắt cũng vậy.
-
-### Menu Tệp
+### Tệp
 
 * `Ctrl+O`: Mở một tài liệu.
-* `Ctrl+L` (macOS: `Cmd+Option+O`): Mở một tài liệu từ liên kết web.
-* Quét tài liệu và Lưu quá trình quét không có phím tắt riêng; bạn có thể gán một phím tắt cho chúng trong Tùy chỉnh Phím tắt.
-* `Ctrl+F4` (macOS: `Cmd+W`): Đóng tài liệu hiện tại.
-* `Ctrl+Shift+F4` (macOS: `Cmd+Shift+W`): Đóng tất cả các tài liệu đang mở.
-* `Ctrl+Shift+T`: Mở lại tài liệu được đóng lần cuối.
-* `Ctrl+R`: Hiển thị hộp thoại "Tất cả tài liệu" (từ Tài liệu gần đây).
-* `Ctrl+Shift+C`: Mở thư mục chứa.
-* `Ctrl+Shift+E`: Xuất dữ liệu tài liệu (`.paperback`).
-* `Ctrl+Alt+E`: Xuất dấu trang và ghi chú dưới dạng tệp văn bản hoặc HTML có thể đọc được.
-* `Ctrl+Shift+I`: Nhập khẩu dữ liệu tài liệu (`.paperback`).
-* `Ctrl+E`: Xuất tài liệu hiện tại dưới dạng văn bản thuần túy.
-* `Ctrl+Q`: Thoát (chỉ Windows; trên macOS tùy chọn này nằm trong menu ứng dụng).
+* `Ctrl+L` (`Cmd+Option+O` trên macOS): Mở một tài liệu từ liên kết web.
+* `Ctrl+F4` (`Cmd+W` trên macOS): Đóng tài liệu.
+* `Ctrl+Shift+F4` (`Cmd+Shift+W` trên macOS): Đóng tất cả tài liệu.
+* `Ctrl+Shift+T`: Mở lại tài liệu bạn vừa đóng.
+* `Ctrl+R`: Liệt kê mọi tài liệu bạn đã mở.
+* `Ctrl+Shift+C`: Hiển thị tệp trong thư mục của nó.
+* `Ctrl+E`: Xuất sang văn bản thuần túy.
+* `Ctrl+Shift+E`: Xuất dấu trang, ghi chú và vị trí đọc sang tệp `.paperback`.
+* `Ctrl+Shift+I`: Nhập một tệp `.paperback`.
+* `Ctrl+Alt+E`: Xuất dấu trang và ghi chú dưới dạng văn bản hoặc HTML.
+* `Ctrl+Q`: Thoát.
 
-### Menu Chỉnh sửa
+Quét tài liệu, Lưu bản quét thành, cũng như xuất sang HTML và Markdown sẽ không có phím tắt cho đến khi bạn gán phím tắt cho chúng.
 
-* `Ctrl+F`: Hiển thị hộp thoại Tìm.
-* `F3` (macOS: `Cmd+G`): Tìm next.
-* `Shift+F3` (macOS: `Cmd+Shift+G`): Tìm trước đó.
-* `Alt+F9` (macOS: `Cmd+F9`): Đánh dấu điểm bắt đầu của một lựa chọn, để mọi thứ từ đây đến nơi bạn đến có thể được sao chép cùng một lúc.
-* `Alt+F10` (macOS: `Cmd+F10`): Sao chép mọi thứ từ điểm bắt đầu được đánh dấu của lựa chọn đến vị trí hiện tại.
-* `Alt+Shift+F9` (macOS: `Cmd+Shift+F9`): Nhảy lại đến điểm bắt đầu được đánh dấu của lựa chọn, giữ dấu tại chỗ.
-* `F6`: Mở rộng vùng chọn dần dần theo từ, câu, dòng, đoạn văn, trang và toàn bộ tài liệu. Trên macOS và Linux, bước theo dòng bị bỏ qua, vì nó sẽ chọn cùng đoạn văn bản với bước theo đoạn văn.
-* `Shift+F6`: Thu nhỏ vùng chọn tăng dần lại một cấp, khôi phục ranh giới vùng chọn trước đó.
-* `Ctrl+F6` (macOS: `Cmd+F6`): Đọc văn bản đang được chọn (chỉ thông báo phần được chọn, chẳng hạn "Đã chọn trang.", "Đã chọn 2 trang." hoặc "Đã chọn tài liệu.", khi vùng chọn là các trang nguyên vẹn hoặc toàn bộ tài liệu).
+### Chỉnh sửa
 
-### Menu Xem
+* `Ctrl+F`: Tìm.
+* `F3` (`Cmd+G` trên macOS): Tìm tiếp theo.
+* `Shift+F3` (`Cmd+Shift+G` trên macOS): Tìm trước.
+* `F6`: Chọn thêm: từ, câu, dòng, đoạn văn, trang, rồi đến toàn bộ tài liệu. macOS và Linux bỏ qua dòng.
+* `Shift+F6`: Chọn ít hơn.
+* `Ctrl+F6`: Đọc phần đang chọn.
+* `Alt+F9` (`Cmd+F9` trên macOS): Đánh dấu đầu vùng chọn.
+* `Alt+F10` (`Cmd+F10` trên macOS): Sao chép từ điểm đánh dấu đến con trỏ.
+* `Alt+Shift+F9` (`Cmd+Shift+F9` trên macOS): Nhảy về điểm đánh dấu.
 
-* `F5`: Đọc lại tài liệu hiện tại từ ổ đĩa, hoặc tải xuống lại nếu nó được mở từ một liên kết. Hoạt động cho dù "Automatically reload changed documents" có được bật trong Cài đặt hay không.
-* `Ctrl+Alt+W`: Bật/tắt ngắt dòng.
-* `F11` (macOS: `Control+Cmd+F`, tức là Control+Command+F): Bật/tắt toàn màn hình.
-* `Ctrl+Shift+V`: Mở nội dung hiện tại trong Chế độ xem web.
-* `Ctrl+U`: Xem nguồn tài liệu trong một tab mới.
+### Xem
 
-Nếu các chữ cái trong tài liệu văn bản thuần túy, HTML, Markdown hoặc reStructuredText hiển thị sai, hãy chọn bảng mã ký tự mà tài liệu được viết bằng trong Xem > Mở lại với bảng mã. Paperback sẽ đọc lại tài liệu theo bảng mã đó và ghi nhớ bảng mã cho tài liệu đó. Tự động phát hiện sẽ trở lại để Paperback tự xác định.
+* `F5`: Tải lại tài liệu.
+* `F8` / `Shift+F8`: Phiên bản tiếp theo hoặc trước của một cuốn sách có nhiều hơn một phiên bản.
+* `Ctrl+F8` (`Cmd+F8` trên macOS): Liệt kê các phiên bản của cuốn sách.
+* `Ctrl+Alt+W`: Bật hoặc tắt tự động ngắt dòng.
+* `F11` (`Control+Cmd+F` trên macOS): Toàn màn hình.
+* `Ctrl+Shift+V`: Mở trong web view.
+* `Ctrl+U`: Xem mã nguồn.
 
-### Trình đơn Điều hướng
+### Đi
 
-* `Ctrl+T`: Hiển thị mục lục.
-* `F7`: Hiển thị danh sách phần tử.
-* `Ctrl+G` (macOS: `Cmd+L`): Đi tới dòng.
-* `Ctrl+Shift+G` (macOS: `Cmd+Shift+L`): Đi tới phần trăm.
-* `Ctrl+P`: Đi đến trang (khi được hỗ trợ bởi tài liệu hiện tại).
-* `=`: Thông báo phần trăm đọc hiện tại và trang của bạn, ví dụ: "15%, trang 30". Trang bị bỏ qua đối với các tài liệu không có số trang. Trong sách nói, vị trí bạn đang ở và thời lượng toàn bộ sẽ được thông báo sau, ví dụ: "15%, 1:02:03 của 10:30:00".
-* `Alt+Left` (macOS: `Cmd+[`): Quay lại trong lịch sử điều hướng.
-* `Alt+Right` (macOS: `Cmd+]`): Tiến lên trong lịch sử điều hướng.
-* `[`: Phần trước.
-* `]`: Phần tiếp theo.
-* `Shift+H`: Tiêu đề trước.
+Thêm `Shift` vào các phím chữ cái và số để chuyển đến mục trước đó.
+
+* `Ctrl+T`: Mục lục.
+* `F7`: Danh sách phần tử.
+* `Ctrl+G` (`Cmd+L` trên macOS): Chuyển đến một dòng.
+* `Ctrl+Shift+G` (`Cmd+Shift+L` trên macOS): Chuyển đến một tỷ lệ phần trăm.
+* `Ctrl+P`: Chuyển đến một trang.
+* `=`: Thông báo bạn đã đọc đến đâu trong tài liệu, cùng với trang hoặc thời gian.
+* `Alt+Left` (`Cmd+[` trên macOS): Quay lại.
+* `Alt+Right` (`Cmd+]` trên macOS): Tiến tới.
+* `[` và `]`: Phần trước và phần tiếp theo.
 * `H`: Tiêu đề tiếp theo.
-* `Shift+1` đến `Shift+6`: Tiêu đề trước ở mức 1-6.
-* `1` đến `6`: Tiêu đề tiếp theo ở mức 1-6.
-* `Shift+P`: Trang trước.
+* `1` đến `6`: Tiêu đề tiếp theo ở cấp đó.
 * `P`: Trang tiếp theo.
-* `Shift+K`: Liên kết trước.
 * `K`: Liên kết tiếp theo.
-* `Shift+G`: Hình ảnh trước.
-* `G`: Hình ảnh tiếp theo.
-* `Shift+F`: Hình trước.
-* `F`: Hình tiếp theo.
-* `Shift+T`: Bảng trước.
-* `T`: Bảng tiếp theo.
-* `Shift+M`: Công thức trước.
-* `M`: Công thức tiếp theo.
-* `Shift+S`: Dấu phân cách trước.
-* `S`: Dấu phân cách tiếp theo.
-* `Shift+L`: Danh sách trước.
 * `L`: Danh sách tiếp theo.
-* `Shift+I`: Mục danh sách trước.
 * `I`: Mục danh sách tiếp theo.
-* `Shift+,`: Đi tới đầu vùng chứa hiện tại (danh sách hoặc bảng).
-* `,`: Đi quá cuối vùng chứa hiện tại (danh sách hoặc bảng).
+* `T`: Bảng tiếp theo.
+* `G`: Hình ảnh tiếp theo.
+* `F`: Hình minh họa tiếp theo.
+* `M`: Công thức tiếp theo.
+* `S`: Dấu phân cách tiếp theo.
+* `,`: Vượt qua phần cuối của danh sách hoặc bảng. `Shift+,` chuyển đến phần đầu của danh sách hoặc bảng đó.
 
-### Dấu trang menu
+### Dấu trang
 
-* `Ctrl+Shift+B`: Bật/tắt dấu trang tại vị trí lựa chọn/con trỏ hiện tại.
-* `Ctrl+Shift+N`: Thêm hoặc chỉnh sửa ghi chú dấu trang tại vị trí lựa chọn/con trỏ hiện tại.
-* `Shift+B`: Dấu trang trước đó.
-* `B`: Dấu trang tiếp theo.
-* `Shift+N`: Ghi chú trước đó.
-* `N`: Ghi chú tiếp theo.
-* `Ctrl+Shift+W` (macOS: `Control+Shift+W`, tức là phím Control vật lý chứ không phải Cmd): Xem văn bản ghi chú tại vị trí hiện tại.
-* `Ctrl+B`: Nhảy đến tất cả dấu trang và ghi chú.
-* `Ctrl+Alt+B`: Nhảy đến dấu trang chỉ.
-* `Ctrl+Alt+M`: Nhảy đến ghi chú chỉ.
+* `Ctrl+Shift+B`: Thêm hoặc xóa một dấu trang.
+* `Ctrl+Shift+N`: Thêm hoặc chỉnh sửa một ghi chú.
+* `Ctrl+Shift+W` (`Control+Shift+W` trên macOS): Đọc ghi chú trong cửa sổ riêng.
+* `B` và `Shift+B`: Dấu trang tiếp theo và dấu trang trước.
+* `N` và `Shift+N`: Ghi chú tiếp theo và ghi chú trước.
+* `Ctrl+B`: Liệt kê dấu trang và ghi chú.
+* `Ctrl+Alt+B`: Chỉ liệt kê dấu trang.
+* `Ctrl+Alt+M`: Chỉ liệt kê ghi chú.
 * `/`: Đặt dấu trang tạm thời của bạn.
-* `\`: Nhảy đến dấu trang tạm thời của bạn.
+* `\`: Chuyển đến dấu trang tạm thời của bạn.
 
-### Menu Âm Thanh
+### Âm thanh
 
-* `Ctrl+Space` (macOS: `Control+Space`, tức là phím Control vật lý, vì Cmd+Space mở Spotlight): Phát/tạm dừng lời tường thuật âm thanh.
-* `Ctrl+J`: Chuyển đến một thời điểm trong bản ghi âm. Nhập theo dạng `1:23:45`, `23:45` hoặc `45` giây, hoặc đặt `+` hoặc `-` ở phía trước để di chuyển từ vị trí hiện tại, ví dụ `+5:00`. Hộp thoại hiển thị bạn đã nghe đến đâu và sách dài bao lâu.
-* `Shift+=`: Cho biết bạn đã tiến được bao xa trong chương này và còn lại bao nhiêu, ví dụ "Chương 3, 4:10 của 12:00, 7:50 còn lại". Trong một cuốn sách không có âm thanh được ghi âm, phần trăm tiến trong chương và số từ còn lại trong đó, ví dụ "Chương 3, 42%, 1850 từ còn lại".
-* `'`: Tua nhanh lời tường thuật âm thanh.
-* `;`: Tua lùi lời tường thuật âm thanh.
-* `Shift+'`: Tăng mức tua nhanh âm thanh.
-* `Shift+;`: Giảm mức tua nhanh âm thanh.
-* `Ctrl+Shift+.`: Tăng tốc độ lời tường thuật âm thanh.
-* `Ctrl+Shift+,`: Giảm tốc độ lời tường thuật âm thanh.
-* `Ctrl+'`: Tăng âm lượng lời tường thuật âm thanh.
-* `Ctrl+;`: Giảm âm lượng lời tường thuật âm thanh.
+* `Ctrl+Space` (`Control+Space` trên macOS): Phát hoặc tạm dừng.
+* `'` và `;`: Tua tới và tua lùi.
+* `Shift+'` và `Shift+;`: Tua nhiều hơn hoặc ít hơn mỗi lần.
+* `Ctrl+Shift+.` và `Ctrl+Shift+,`: Nhanh hơn và chậm hơn.
+* `Ctrl+'` và `Ctrl+;`: To hơn và nhỏ hơn.
+* `Ctrl+J`: Chuyển đến một thời điểm trong sách nói.
+* `Shift+=`: Thông báo bạn đã nghe được bao nhiêu của chương và còn lại bao nhiêu.
 
-### Công cụ menu
+### Công cụ và Trợ giúp
 
-* `Ctrl+W` (macOS: `Control+W`, tức là phím Control vật lý chứ không phải Cmd): Hiển thị số từ cho tài liệu hiện tại.
-* `Ctrl+I`: Hiển thị thông tin tài liệu.
-* `Ctrl+Shift+O`: Nhận dạng một loạt trang PDF được quét bằng OCR.
-* `Ctrl+Shift+R`: Nhận dạng trang PDF hoặc sách truyện tranh mà con trỏ đang ở trên bằng OCR, thay thế bất kỳ văn bản nào nó đã có.
-* `Ctrl+Shift+S`: Bật tắt bộ hẹn giờ ngủ.
-* `Ctrl+,`: Mở Cài đặt (macOS: trong menu ứng dụng).
-
-### Trợ giúp menu
-
-* `Ctrl+F1`: Hiển thị hộp thoại About.
-* `F1`: Xem trợ giúp trong trình duyệt mặc định của bạn.
-* `Shift+F1`: Xem trợ giúp trong Paperback.
+* `Ctrl+W` (`Control+W` trên macOS): Số từ và thời gian đọc, cho vùng chọn nếu có.
+* `Ctrl+I`: Thông tin tài liệu.
+* `Ctrl+Shift+O`: Batch OCR.
+* `Ctrl+Shift+R`: Nhận dạng trang hiện tại bằng OCR.
+* `Ctrl+Shift+S`: Đặt hoặc hủy hẹn giờ tắt.
+* `Ctrl+,`: Cài đặt.
+* `F1`: Mở hướng dẫn này trong trình duyệt của bạn.
+* `Shift+F1`: Mở hướng dẫn này trong Paperback.
 * `Ctrl+Shift+U`: Kiểm tra cập nhật.
-* `Ctrl+D`: Mở trang quyên góp trong trình duyệt mặc định của bạn.
+* `Ctrl+D`: Quyên góp.
+* `Ctrl+F1`: Giới thiệu về Paperback.
 
-### Additional document-view keys
+### Tab và tài liệu
 
-* `Delete` / `Numpad Delete` trên điều khiển tab: Đóng tab tài liệu được chọn.
-* `Ctrl+1` đến `Ctrl+9` (macOS: `Cmd+1` đến `Cmd+9`) trong văn bản tài liệu hoặc trên điều khiển tab: Điều hướng đến chín tài liệu mở đầu tiên, theo thứ tự chúng được mở.
-* `Ctrl+Tab` và `Ctrl+Shift+Tab`: Điều hướng đến tài liệu mở tiếp theo hoặc trước đó, quấn quanh ở mỗi đầu.
-* `Enter` hoặc `Space` trong văn bản tài liệu: Theo dõi một liên kết hoặc mở một chế độ xem bảng hoặc công thức tại con trỏ.
-* `Enter` trên một trang PDF được quét: Nhận dạng trang bằng OCR.
-* `Enter` trên một hình ảnh không phải là liên kết: Hiển thị văn bản được nhận dạng trong hình ảnh, trong một chế độ xem mà `Escape` đóng. Hình ảnh chính nó được để nguyên, và văn bản của tài liệu không được thay đổi.
-* `Shift+F10` hoặc phím Menu/Application trong văn bản tài liệu: Mở menu ngữ cảnh. Trên một hình ảnh trong PDF, EPUB, HTML, Markdown, CHM, FB2 hoặc sách truyện tranh, menu này cũng có tùy chọn lưu hình ảnh vào một tệp, và trên Windows và macOS có tùy chọn đọc văn bản trong hình ảnh, đây là cách để đọc một hình ảnh cũng là một liên kết.
+* `Ctrl+Tab` và `Ctrl+Shift+Tab`: Tài liệu tiếp theo và tài liệu trước.
+* `Ctrl+1` đến `Ctrl+9`: Chuyển đến một trong chín tài liệu đầu tiên.
+* `Delete`, trên hàng tab: Đóng tài liệu đó.
+* `Enter` hoặc `Space`: Theo liên kết, hoặc mở bảng hay công thức.
+* `Enter` trên trang được quét hoặc hình ảnh: Đọc văn bản của nó bằng OCR.
+* `Shift+F10`: Mở menu ngữ cảnh.
 
-## Cập nhật
+## Cài đặt
 
-Paperback kiểm tra cập nhật khi khởi động, trừ khi bạn tắt tùy chọn đó trên tab Chung của Cài đặt. Nếu bạn từ chối một bản cập nhật, Paperback sẽ đợi 12 giờ rồi mới hỏi lại khi khởi động. Trên cùng tab đó, bạn có thể đổi thành 1 giờ hoặc 1 ngày, hoặc để Paperback hỏi vào lần khởi động tiếp theo. Kiểm tra cập nhật trong menu Trợ giúp luôn kiểm tra ngay lập tức.
+Nhấn `Ctrl+,` để mở Cài đặt. Trên macOS, các thay đổi được áp dụng ngay khi bạn thực hiện. Ở các hệ điều hành khác, các thay đổi được áp dụng khi bạn nhấn OK.
 
-## Scribe for Documents
+### Chung
 
-Scribe for Documents là dịch vụ trực tuyến của Pneuma Solutions để làm cho tài liệu dễ tiếp cận: nó đọc các trang được quét và mô tả hình ảnh. Trên Windows và macOS, Paperback có thể gửi một tài liệu tới nó và đọc những gì được trả về. Bạn cần một tài khoản Scribe, và việc chuyển đổi sử dụng một trong những trang Scribe của bạn cho mỗi trang của tài liệu.
+* "Khôi phục tài liệu đã mở trước đó khi khởi động" được bật ngay từ đầu.
+* "Tự động tải lại tài liệu đã thay đổi" được bật ngay từ đầu.
+* "Số lượng tài liệu gần đây cần hiển thị" là số tài liệu có trong menu Tài liệu gần đây. Hiển thị tất cả, trong menu đó, luôn hiển thị toàn bộ tài liệu.
+* "Khởi động ở chế độ toàn màn hình" mở cửa sổ của Paperback ở kích thước tối đa.
+* "Thu nhỏ xuống khay hệ thống" dành cho Windows.
+* "Kiểm tra cập nhật khi khởi động", và thời gian chờ trước khi hỏi lại nếu bạn chọn không.
+* "Ngôn ngữ" là ngôn ngữ mà chính Paperback sử dụng.
+* Tùy chỉnh phím tắt.
 
-* **Đang đăng nhập:** trên tab Scribe của Cài đặt, Đăng nhập mở trình duyệt của bạn. Đăng nhập ở đó, sau đó quay lại Paperback. Tab sau đó hiển thị tài khoản của bạn và bạn còn lại bao nhiêu trang, và Quản lý tài khoản mở tài khoản của bạn trên trang web Scribe. Paperback giữ lại thông tin đăng nhập trong Credential Manager trên Windows và trong Keychain trên macOS, và Đăng xuất sẽ xóa nó.
-* **Giá trị mặc định chuyển đổi:** tab Scribe cũng đặt giá trị mặc định của tài khoản bạn cho các chuyển đổi mới: ngôn ngữ và phương ngữ, giọng nói, giới tính và tốc độ nói của nó, và bảng braille và số ô trên mỗi dòng. Trang web và ứng dụng Scribe chia sẻ các giá trị mặc định này. Chúng được lưu khi bạn chọn Được rồi.
-* **Dịch vụ > Scribe > Chuyển đổi tài liệu** chuyển đổi tài liệu đang mở, hoặc tài liệu khác mà bạn chọn. Trước khi bắt đầu, Paperback cho biết nó sẽ sử dụng bao nhiêu trang và bạn còn lại bao nhiêu. Nếu bạn không có đủ, Scribe sẽ chuyển đổi một bản xem trước miễn phí của các trang đầu tiên. Bản chuyển đổi được điền dần khi Scribe gửi các trang, vì vậy bạn có thể bắt đầu đọc trước khi hoàn thành. Với tệp PDF, thanh trạng thái hiển thị mức đã chuyển đổi được bao nhiêu. Bản chuyển đổi của tài liệu đang mở sẽ xuất hiện trong tab của tài liệu đó.
-* **Dịch vụ > Scribe > Tài liệu của tôi** liệt kê các tài liệu trong tài khoản Scribe của bạn, để mở lại một tài liệu, lưu nó thành tệp, hoặc di chuyển nó vào thùng rác. "Lưu thành" lưu dưới dạng sách EPUB, tài liệu Word, tệp PDF, trang web, tệp Braille, sách nói DAISY, âm thanh MP3 hoặc sách MOBI, rồi đề nghị mở tệp đó. Việc tạo tệp có thể mất một lúc. Nếu bạn hủy, Scribe vẫn tiếp tục, và khi chọn "Lưu thành" lần nữa, quá trình sẽ được tiếp tục từ chỗ đó. Scribe xóa vĩnh viễn một tài liệu trong thùng rác sau 7 ngày.
+### Đọc
 
-Paperback không giữ bản sao của bản chuyển đổi: nó vẫn ở trong tài khoản Scribe của bạn. Để giữ vị trí đọc và dấu trang trong đó, hãy lưu nó thành tệp và đọc tệp đó.
+* "Hiển thị menu Đi gọn" đặt các lệnh dành cho tiêu đề, liên kết, v.v. vào các menu con. Hãy tắt tùy chọn này để hiển thị tất cả trong một menu dài.
+* "Điều hướng xoay vòng" bắt đầu lại từ đầu kia khi không còn tiêu đề, liên kết, v.v. nào nữa.
+* "Di chuyển đến đầu dòng" đặt con trỏ ở đầu mỗi dòng mà bạn di chuyển đến bằng phím mũi tên. Tùy chọn này dành cho Windows.
+* "Đánh dấu văn bản tìm thấy" chọn nội dung mà Tìm đã tìm thấy.
+* "Mở rộng vùng chọn từ vị trí con trỏ ban đầu" làm cho mỗi lần nhấn `F6` bắt đầu từ vị trí con trỏ đã ở, chứ không phải từ phần đã được chọn.
+* "Tốc độ đọc (số từ mỗi phút)" dùng để tính thời gian đọc trong Số từ.
 
-## iOS và Android
+### Âm thanh
 
-Các ứng dụng iOS và Android sử dụng cùng một công cụ đọc như phiên bản desktop, vì vậy chúng có thể mở các định dạng tương tự và ghi nhớ vị trí của bạn theo cách tương tự. Chúng được xây dựng để sử dụng với VoiceOver trên iOS và TalkBack trên Android.
+Chương [Nghe](#listening) trình bày về các giọng nói và từ điển phát âm.
 
-### Mở tài liệu
+* "Âm thanh dấu trang và ghi chú" chọn thời điểm phát các âm thanh đó.
+* "Đồng bộ con trỏ với phần phát âm thanh" di chuyển con trỏ cùng với phần tường thuật âm thanh.
+* "Mức tua âm thanh" là khoảng cách mà `'` và `;` tua trong sách nói.
+* "Tua qua cuối chương sẽ tiếp tục sang chương tiếp theo".
 
-* Sử dụng nút Open Book, hoặc mở một tài liệu từ ứng dụng Files hoặc ứng dụng khác và chọn Paperback.
-* Khi chưa mở tài liệu nào, Try a Sample Book sẽ mở cuốn *Alice's Adventures in Wonderland* có minh họa đi kèm với ứng dụng. Trên iOS, cuốn sách được lưu trong thư mục của Paperback trong ứng dụng Files, nên bạn có thể xóa nó ở đó.
-* Trên Android, bạn có thể bật trình duyệt tệp trong ứng dụng trong Settings. Nó cần quyền All Files Access và mở các tệp lớn ngay lập tức thay vì sao chép chúng trước.
-* Nhấn giữ nút Open Book, hoặc sử dụng các hành động trình đọc màn hình của nút, để nhập hoặc xuất dữ liệu tài liệu (`.paperback`), các tệp giống như ứng dụng trên máy tính để bàn sử dụng. Trên iOS, chúng cũng mở Tài liệu gần đây, còn trên Android, chúng cũng mở một tài liệu từ liên kết web.
+### Giao diện và Tài liệu
 
-### Đọc và nghe
+Xem [Thay đổi giao diện của sách](#changing-how-books-look), [Thay đổi cách đọc tài liệu](#changing-how-documents-are-read) và [Sách Braille](#braille-books).
 
-Mỗi ứng dụng có hai cách để đọc một tài liệu. Ở chế độ văn bản, bạn đọc văn bản bằng trình đọc màn hình của mình. Ở chế độ Đọc to, Paperback sẽ đọc văn bản cho bạn bằng giọng nói bạn chọn trong Cài đặt, và tiếp tục chạy ở chế độ nền và từ màn hình khóa. Công tắc Nghe và Đọc dưới các tab dùng để chuyển giữa hai chế độ.
+### Scribe
 
-Các sách nói, như DAISY, M4B và sách MP3, sẽ phát bản ghi âm của riêng chúng thay thế.
+Xem [Scribe for Documents](#scribe-for-documents). Tab này có trên Windows và macOS.
 
-Ở chế độ Đọc to, tên chương bạn đang đọc được nêu ở đầu màn hình, và thanh trượt Tiến độ đọc sách cho biết bạn đã đọc được bao xa trong cuốn sách. Vuốt lên hoặc xuống trên đó, hoặc kéo nó, để di chuyển qua cuốn sách từng phần trăm một, hoặc qua bản ghi âm trong sách nói. Trên Android, Show Chapter Progress dưới thanh trượt cho biết bạn đã đọc được bao xa trong chương và còn lại bao nhiêu từ của chương, ví dụ "Chương 3, 42%, 1.850 từ còn lại". Trong một sách nói, nó hiển thị thời gian, ví dụ "Chương 3, 4:10 trên 12:00, 7:50 còn lại". Chạm vào nó lần nữa để ẩn nó.
+### Nâng cao
 
-### Thanh đọc
+* "Kênh cập nhật" có thể là Ổn định hoặc Dev. Dev cung cấp cho bạn mọi thay đổi ngay khi tôi thực hiện, kể cả lỗi.
+* "Mức ghi nhật ký" là mức độ Paperback ghi vào nhật ký của nó. Hãy để ở Gỡ lỗi, vì điều đó giúp tôi sửa sự cố mà bạn báo cáo.
 
-Thanh ở cuối cùng của màn hình có, từ trái sang phải:
+## pb, công cụ dòng lệnh
 
-* Đơn vị điều hướng, chẳng hạn như đoạn, tiêu đề, trang hoặc liên kết. Vuốt lên hoặc xuống để thay đổi nó.
-* Các nút Trước, Chơi và Tiếp theo. Trước và Tiếp theo di chuyển theo đơn vị điều hướng.
-* Tốc độ phát âm. Vuốt lên hoặc xuống để thay đổi tốc độ Paperback đọc.
+`pb` chuyển đổi mọi tài liệu mà Paperback có thể mở sang văn bản thuần túy, HTML hoặc Markdown. Công cụ này đi kèm với Paperback. Trên Windows, trình cài đặt có thể thêm nó vào `PATH` của bạn. Trên Linux, hộp thoại cài đặt sẽ làm việc này.
 
-Bạn cũng có thể vuốt lên hoặc xuống trên nút Chơi để di chuyển theo đơn vị điều hướng, mà không cần đến các nút Trước và Tiếp theo. Nếu đó là tất cả những gì bạn sử dụng, cài đặt Ẩn các nút Trước và Tiếp theo sẽ loại bỏ chúng khỏi màn hình đọc của bạn. Cài đặt Vuốt lên di chuyển về phía trước sẽ chọn hướng mà vuốt sẽ đi.
+Lệnh này hiển thị một cuốn sách dưới dạng văn bản:
 
-### Dấu trang và ghi chú
+```
+pb book.epub
+```
 
-Nút Dấu trang ở đầu màn hình đánh dấu vị trí của bạn. Chạm vào nó để đánh dấu đoạn bạn đang ở, và chạm lại để gỡ bỏ dấu trang. Trình đọc màn hình của bạn sẽ nói Selected khi đoạn đó đã có một dấu trang. Gỡ bỏ dấu trang có ghi chú sẽ hỏi trước.
+Lệnh này chuyển đổi mọi tệp PDF trong một thư mục sang Markdown và đặt kết quả vào thư mục có tên `out`:
 
-* Ở chế độ Đọc to, dấu trang đặt ở đầu đoạn đang được đọc, do đó quay lại sẽ đọc lại đoạn đó từ đầu. Ở chế độ văn bản, nó đặt trên đoạn bạn đang ở.
-* Trong sách âm thanh không có văn bản, như sách MP3, dấu trang giữ lại thời gian chính xác thay vào đó, như nó làm trên máy tính để bàn.
-* Nhấn giữ nút Dấu trang hoặc sử dụng các hành động trình đọc màn hình của nó để thêm hoặc chỉnh sửa ghi chú, hoặc mở danh sách Dấu trang. Khi bạn viết ghi chú, việc đọc sẽ tạm dừng và bắt đầu lại khi bạn đóng ghi chú.
-* Ở chế độ Đọc to, ghi chú của một đoạn hiển thị dưới nó. Chạm vào ghi chú để chỉnh sửa nó.
-* Ở chế độ văn bản, mỗi đoạn có các hành động trình đọc màn hình để thêm hoặc gỡ bỏ dấu trang và để thêm hoặc chỉnh sửa ghi chú. Trên iOS, một đoạn có dấu trang sẽ nói Bookmark hoặc ghi chú của nó sau văn bản của nó, và bộ xoay Dấu trang sẽ di chuyển giữa chúng.
-* **Dấu trang** trong menu Các tùy chọn khác liệt kê tất cả dấu trang và ghi chú, với Tất cả, Dấu trang và Ghi chú để lọc chúng. Nó mở ở cái gần nhất nơi bạn đang ở. Chọn một để đi đến nó. Vuốt trên dấu trang trên iOS hoặc nhấn giữ trên Android, hoặc sử dụng các hành động trình đọc màn hình, để chỉnh sửa ghi chú hoặc xóa nó.
-* Khi một tài liệu có dấu trang, Bookmark tham gia các đơn vị điều hướng trên thanh đọc, do đó trước và tiếp theo di chuyển giữa chúng.
+```
+pb *.pdf --format markdown --output-dir out
+```
 
-Dấu trang và ghi chú là những cái mà máy tính để bàn sử dụng, do đó chúng di chuyển giữa chúng trong tệp `.paperback` của tài liệu.
+Đây là những tùy chọn bạn có khả năng cần nhất, còn `pb --help` hiển thị phần còn lại:
 
-### Các tùy chọn khác
+* `-f` hoặc `--format`: `text`, `html` hoặc `markdown`.
+* `-o` hoặc `--output`: Tệp cần ghi, dùng cho một tài liệu.
+* `--output-dir`: Thư mục cần ghi vào, dùng cho nhiều tài liệu.
+* `--force`: Thay thế các tệp đã có sẵn.
+* `--files-from`: Chuyển đổi các tài liệu được liệt kê trong một tệp.
+* `--pages`, `--lines` hoặc `--percent`: Chỉ chuyển đổi một phần, chẳng hạn `--pages 5-10,55`.
+* `--ocr-image-pages`: Đọc các trang quét bằng OCR.
+* `--layout`: Cách đọc các trang PDF: `automatic`, `columns`, `lines` hoặc `drawn-lines`.
+* `--metadata`: Hiển thị tiêu đề, tác giả, v.v.
+* `--password`: Mật khẩu của tài liệu.
+* `--no-prompt`: Không bao giờ dừng lại để hỏi mật khẩu. Tùy chọn này dành cho các tập lệnh.
+* `--list-formats`: Liệt kê mọi định dạng mà `pb` có thể đọc.
 
-Menu Thêm tùy chọn là nơi chứa mọi thứ khác, được nhóm thành Điều hướng và Cuốn sách này. Một số mục hoạt động hơi khác nhau trên mỗi ứng dụng.
+Bạn cũng có thể đưa liên kết web vào. Hãy đặt dấu ngoặc kép quanh liên kết có chứa `?` hoặc `&`.
 
-* **Đọc to (Android, trong Đọc):** bắt đầu và tạm dừng việc đọc to mà không rời khỏi Đọc.
-* **Mục lục:** các chương của sách, được mở tại chương bạn đang đọc. Chọn một chương để chuyển thẳng đến nó. Các mục có chương con có thể được mở rộng và thu gọn bằng các hành động của trình đọc màn hình.
-* **Dấu trang:** các dấu trang và ghi chú của bạn trong tài liệu này, được mô tả ở trên.
-* **Thành phần:** danh sách các tiêu đề hoặc liên kết của tài liệu. Chuyển đổi giữa hai loại bằng bộ chọn Loại trên iOS hoặc các tab trên Android, sau đó chọn một để chuyển đến nó.
-* **Tìm:** nhập những gì bạn muốn tìm, hoặc chọn một tìm kiếm trước đó từ Lịch sử tìm kiếm, và chọn xem có khớp chữ hoa chữ thường, khớp toàn bộ từ hoặc sử dụng biểu thức chính quy. Tìm từ trước và Tìm từ tiếp theo nhảy đến một kết quả khớp và cho biết nó hạ cánh ở đâu, và Tìm vẫn mở để bạn có thể tiếp tục. Ở chế độ đọc to, Tìm cũng xuất hiện như một đơn vị điều hướng trên thanh đọc, vì vậy bạn có thể bước qua các kết quả khớp từ đó. **Stop reading after search matches** trong Cài đặt dưới Text to Speech được bật theo mặc định và dừng sau khi đọc đoạn chứa một kết quả khớp. Tắt nó để tiếp tục đọc từ kết quả khớp trong khi các điều khiển trước và tiếp theo của thanh đọc vẫn điều hướng bằng Tìm.
-* **Chuyển đến:** nhảy đến một dòng, một trang hoặc một tỷ lệ phần trăm qua tài liệu. Chọn loại nào bằng bộ chọn Chế độ.
-* **Tài liệu gần đây** (trên iOS, khi nhấn giữ nút Open Book; khi chưa mở tài liệu nào, một vài tài liệu gần nhất cũng có trên màn hình chính)**:** mọi tài liệu bạn đã mở, mỗi tài liệu được đánh dấu là hiện đang mở, đã đóng hoặc tệp bị mất. Mỗi tài liệu có hai hành động trình đọc màn hình: Xóa loại bỏ nó khỏi danh sách, và Định vị cho phép bạn tìm một tài liệu có tệp đã được di chuyển. Xóa Tài liệu gần đây làm trống danh sách mà không xóa bất kỳ tài liệu nào.
-* **Đóng tất cả** (trên iOS, nhấn giữ hoặc dùng hành động trình đọc màn hình trên bất kỳ tab nào, khi có nhiều hơn một tài liệu đang mở)**:** đóng mọi tài liệu đang mở.
-* **Reopen with Encoding** (Android, trong tài liệu văn bản thuần túy, HTML, Markdown và reStructuredText)**:** đọc lại tài liệu bằng bảng mã ký tự bạn chọn, dành cho tài liệu có chữ bị hiển thị sai, và ghi nhớ lựa chọn đó cho tài liệu ấy.
-* **Thông tin tài liệu:** tiêu đề, tác giả, tên tệp, mức độ tiến triển của bạn qua tài liệu, và số từ, dòng và ký tự. Đối với một cuốn sách âm thanh, nó cũng hiển thị bao nhiêu tệp nó có và, khi Paperback có thể xác định, chúng chạy bao lâu tính theo tổng thời gian và trung bình.
-* **Xuất:** lưu tài liệu dưới dạng văn bản thuần túy, HTML hoặc Markdown.
-* **Hẹn giờ ngủ:** dừng đọc sau 5, 10, 15, 30, 45 hoặc 60 phút, hoặc một thời gian của riêng bạn. Mở lại nó trong khi nó chạy để xem còn bao lâu nữa hoặc để hủy nó.
-* **Trợ giúp:** mở tệp readme này.
-* **Cài đặt:**
-    * **Text to speech:** giọng nói, tốc độ nói và cao độ, nút Phát Mẫu để nghe chúng, và khoảng tạm dừng giữa các đoạn. Android cũng cho phép bạn chọn công cụ nói. Trên iOS, đây cũng là nơi từ điển nói: các quy tắc thay đổi cách phát âm các từ, cho mọi giọng hoặc chỉ một số giọng.
-* **Khả năng đọc:** kích thước văn bản, khoảng cách dòng, khoảng cách đoạn văn, căn chỉnh, văn bản độ tương phản cao, phông chữ có chân, và Trang giấy màu ấm được bật theo mặc định. iOS cũng có giao diện sáng và tối. Cả hai ứng dụng đều vẽ các hình ảnh của sách trong Đọc, nơi trình đọc màn hình của bạn vẫn đọc phần mô tả của chúng.
-    * **Hành vi:** có hay không mở lại tài liệu của bạn khi ứng dụng khởi động, cách vuốt trên nút phát di chuyển theo hướng nào, và có hay không ẩn các nút trước và tiếp theo. Android cũng có trình duyệt tệp trong ứng dụng ở đây.
+## Nếu có sự cố xảy ra
 
-### Bàn phím và tai nghe
+### Báo cáo sự cố
 
-Trên bàn phím, các phím tắt trên máy tính để mở sách, tài liệu gần đây, Tìm, Chuyển đến, mục lục, số từ (trên Android), thông tin tài liệu, xuất và hẹn giờ tắt đều hoạt động, sử dụng `Cmd` thay cho `Ctrl` trên iOS. Các phím chữ cái đơn để di chuyển theo tiêu đề, trang, liên kết và các mục khác cũng vậy, và `Space` phát và tạm dừng. Các phím dấu trang cũng khớp với máy tính để bàn: `B` và `Shift+B` di chuyển đến dấu trang tiếp theo và trước đó, `N` và `Shift+N` di chuyển đến ghi chú tiếp theo và trước đó, `Ctrl+Shift+B` thêm hoặc gỡ bỏ dấu trang, `Ctrl+Shift+N` thêm hoặc chỉnh sửa ghi chú, và `Ctrl+B` mở danh sách Dấu trang. Trên iOS, các phím chữ cái đơn chỉ tiếp cận Paperback khi tính năng Quick Nav chữ cái đơn của VoiceOver bị tắt.
+Chọn Báo cáo sự cố từ menu Trợ giúp, rồi cho tôi biết bạn đang làm gì khi sự cố xảy ra. Paperback sẽ gửi nhật ký của mình trừ khi bạn bỏ chọn "Bao gồm nhật ký", và Xem trước sẽ hiển thị cho bạn mọi thứ sẽ được gửi đi. Hãy thêm địa chỉ email của bạn nếu bạn muốn nhận phản hồi. Nếu Paperback gặp sự cố và bị đóng đột ngột, ứng dụng sẽ đề nghị thực hiện việc này vào lần khởi động tiếp theo.
 
-Trên Android, nút tai nghe chơi và tạm dừng bằng một lần nhấn, chuyển tiếp với hai lần và quay lại với ba lần.
+Bạn cũng có thể viết thư cho tôi qua [trang hỗ trợ](https://paperback.dev/support). Nếu sự cố nằm ở một cuốn sách cụ thể, hãy gửi kèm cuốn sách đó nếu có thể.
+
+### JAWS và màn hình Braille
+
+Nếu bạn dùng JAWS với màn hình Braille, bạn có thể thấy các đoạn văn dài bị cắt khi cuộn tiến. Lệnh đọc đoạn văn hiện tại cũng bị ảnh hưởng. Đây là lỗi trong cách JAWS xử lý điều khiển văn bản RICHEDIT50W, không phải lỗi của chính Paperback, và phải mất khá lâu mới có bản sửa, do Vispero không mấy hào hứng trong việc phản hồi các vấn đề liên quan đến phần mềm nguồn mở.
+
+Giải pháp khắc phục đến từ nhóm thảo luận JAWS, sau nhiều tháng chờ đợi. Chỉnh sửa `paperback.jcf` và đặt "Braille Presentation and Panning" thành "Always use DOM if available". Đồng thời bật "Pan Text by Paragraph", nếu không màn hình của bạn sẽ vẫn ở nguyên trên cùng một đoạn văn.
+
+### JAWS không đọc các thông báo của Paperback
+
+Nếu JAWS không nói gì khi bạn nhấn `H` trong tài liệu không có tiêu đề, hãy nhấn `Insert+6` khi Paperback đang mở để vào Settings Center. Tìm kiếm "notification" và chọn "Enable accessible notification events". Thay đổi này chỉ áp dụng cho Paperback.
+
+### Tệp không mở được
+
+* Nếu Paperback không nhận biết được loại tệp, ứng dụng sẽ hỏi bạn muốn mở tệp theo cách nào.
+* Nếu tài liệu có mật khẩu, Paperback sẽ yêu cầu nhập mật khẩu.
+* Paperback không thể mở sách có DRM, bao gồm hầu hết sách Kindle.
+
+### Cập nhật
+
+Paperback kiểm tra cập nhật khi khởi động. Nếu bạn từ chối một bản cập nhật, Paperback sẽ đợi 12 giờ trước khi hỏi lại. Bạn có thể thay đổi điều này, hoặc tắt nó, trong tab Chung của Cài đặt. Trợ giúp > Kiểm tra cập nhật luôn luôn kiểm tra.
 
 ## Các ngôn ngữ được hỗ trợ
 
-Paperback được dịch sang nhiều ngôn ngữ khác nhau, và ngày càng có thêm nhiều ngôn ngữ được bổ sung. Danh sách đầy đủ như sau.
+Paperback có tiếng Anh và các ngôn ngữ dưới đây. Nếu bạn muốn thêm ngôn ngữ của mình hoặc cải thiện một ngôn ngữ, hãy đọc [hướng dẫn dịch thuật](https://paperback.dev/translations).
 
-Để tìm hiểu cách đóng góp, vui lòng đọc [Hướng dẫn dịch của chúng tôi](translating.md).
-
-* Bosnian
-* Czech
-* Dutch
-* Finnish
-* French
-* German
-* Hungarian
-* Japanese
-* Polish
-* Portuguese (Brazil)
-* Russian
-* Simplified Chinese
-* Serbian
-* Spanish
-* Ukrainian
-* Vietnamese
+* Tiếng Bosnia
+* Tiếng Séc
+* Tiếng Hà Lan
+* Tiếng Phần Lan
+* Tiếng Pháp
+* Tiếng Đức
+* Tiếng Hungary
+* Tiếng Nhật
+* Tiếng Ba Lan
+* Tiếng Bồ Đào Nha (Brazil)
+* Tiếng Nga
+* Tiếng Trung giản thể
+* Tiếng Serbia
+* Tiếng Tây Ban Nha
+* Tiếng Ukraina
+* Tiếng Việt
 
 ## Lời cảm ơn
 

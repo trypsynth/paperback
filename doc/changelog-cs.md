@@ -1,50 +1,138 @@
-<!-- machine-translated from doc/changelog.md (source-hash: dd265af7a6f688a7; sections: c43d03e2,5dfe7042,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
+<!-- machine-translated from doc/changelog.md (source-hash: 1484ef05ce777b06; sections: c43d03e2,e4f1f136,8a420561,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
 
 # Seznam změn
+
+## Verze 1.4
+
+### Přidáno
+
+#### Knihy ve více verzích
+* EPUB, který obsahuje více verzí textu, například román a jeho překlad nebo Bibli v několika verzích, se otevře ve verzi pro váš jazyk. `F8` a `Shift+F8` přejdou na další a předchozí verzi a zůstanete na stejném místě v textu, `Ctrl+F8` (`Cmd+F8` na macOS) zobrazí seznam všech verzí. Paperback si vámi zvolenou verzi pamatuje a vaše záložky a poznámky se přenášejí do každé z nich.
+* V systémech iOS a Android se tyto knihy otevírají v jazyce vašeho telefonu.
+
+#### Android
+* Nový vzhled ve vlastních barvách aplikace Paperback s teplou barvou Papírová stránka a možností patkového písma pro text knihy.
+* Přepínač Poslech a Čtení pod kartami nahrazuje položky režimů v nabídce. Poslech zobrazí kapitolu a delší úsek textu s posuvníkem napříč knihou.
+* Čtení vykresluje obrázky v knize a jejich popisy zobrazuje jako titulky.
+* Když není otevřená žádná kniha, Paperback vysvětlí, co umí, a nabídne možnosti Otevřít knihu a Vyzkoušet ukázkovou knihu.
+
+#### Matematika
+* Možnost Zobrazit matematiku jako na kartě Dokumenty v Nastavení a v Nastavení na iOS a Androidu zapisuje vzorce jako AsciiMath, prostá slova, Nemethovu braillovu soustavu nebo Unified English Braille. Číst nahlas je vždy vyslovuje slovy.
+* Na iOS a Androidu se po klepnutí na vzorec nebo po použití akce Zobrazit vzorec vzorec otevře samostatně.
+
+#### Čtení a výběr
+* `F6` vybere při každém stisknutí více textu: slovo, větu, řádek, odstavec, stránku a nakonec celý dokument. `Shift+F6` se vrátí o krok zpět a `Ctrl+F6` přečte výběr. V systémech macOS a Linux se krok po řádcích nepoužívá.
+* Nástroje > Exportovat výběr uloží pouze vybraný text jako prostý text, HTML nebo Markdown.
+* Omezit délku řádku na kartě Vzhled v Nastavení udržuje řádky přibližně na zvoleném počtu znaků. Odečítače obrazovky čtou i tyto kratší řádky.
+* Použít barvu papíru v nastavení barvy pozadí vytvoří teplou stránku, která ladí s barvou textu.
+* Skrýt obrázky a ilustrace na kartě Dokumenty v Nastavení a v Nastavení v systémech iOS a Android odstraní z textu obrázky i jejich popisy.
+* Odebrat prázdné řádky z dokumentů TXT a RTF, ve stejných umístěních, odstraní všechny prázdné řádky. U knih, které odstavce oddělují pouze prázdným řádkem, například u knih z Project Gutenberg, tuto možnost nechte vypnutou.
+* V systémech Windows a macOS vypnutí možnosti „Mark links in the text“ na kartě Dokumenty v Nastavení zabrání odečítačům obrazovky, aby při čtení říkaly „odkaz“. K odkazům se můžete stále přesouvat a otevírat je.
+
+#### Číst nahlas
+* Ve Windows čtou nahlas syntetizéry SAPI 4, například Microsoft Sam, Mary a Mike, TruVoice a IBM ViaVoice. Po instalaci se SAPI 4 objeví jako samostatný engine na kartě Zvuk v Nastavení. Pokud starý syntetizér spadne, kniha zůstane otevřená a čtení pokračuje.
+* Ve Windows jsou 32bitové hlasy SAPI 5 uvedeny spolu s ostatními v části SAPI 5. Název každého hlasu říká, zda jde o 32bitový, nebo 64bitový hlas, a zaškrtávací políčko skryje 32bitové hlasy, které mají také 64bitovou verzi.
+
+#### Braille
+* Anglické braillovy knihy se otevírají v kódu, ve kterém jsou napsány, tedy EBAE nebo UEB. Pokud Paperback kód určí špatně, vyberte správný kód v nabídce Zobrazit > Braillský kód.
+* Tučné písmo, kurzíva a podtržení se v braillových knihách zobrazují a zachovají se také při exportu do HTML a Markdown.
+
+#### Scribe pro dokumenty
+* Stavový řádek ukazuje, jak velká část PDF už byla převedena.
+* Příkaz Uložit jako v části Moje dokumenty uloží převedený dokument jako knihu EPUB, dokument Word, PDF, webovou stránku, soubor v Braillově písmu, mluvenou knihu DAISY, zvuk MP3 nebo knihu MOBI.
+
+#### Nové formáty
+* Knihy Kurzweil 1000 (`.kes`) včetně jejich záložek, odkazů a poznámek. Kniha se poprvé otevře na místě, kde skončil Kurzweil 1000.
+* Jednotlivé zvukové soubory FLAC, Ogg, Opus, WAV, AIFF a M4A, včetně kapitol v souborech Opus, Ogg a FLAC.
+* Braillovy soubory z programů Duxbury a MicroBraille (`.brl`).
+* Šablony Wordu a OpenDocument, knihy `.prc` a formát `.htmlz` z Calibre.
+
+#### iOS
+* Obsah říká, jak daleko v knize každá kapitola začíná.
+* Poslech ukazuje, jak daleko v kapitole jste, pod posuvníkem.
+
+#### Obecné
+* Rozvržení stránky, které ponechává každý řádek samostatně v pořadí, v jakém je uveden v samotném PDF, a nehledá sloupce, takže tabulka, jejíž buňky se zalamují do několika řádků, zachová každou buňku pohromadě. Najdete ho na kartě Dokumenty v Nastavení a v nabídce Zobrazit > Rozvržení stránky; původní nastavení, které ponechávalo řádky samostatně, se na něj převede. `pb --layout drawn-lines` dělá totéž.
+* Znovu otevřít s kódováním, v nabídce Zobrazit a v části Další možnosti v iOS a Androidu, nastaví kódování znaků u jednoho textového dokumentu, dokumentu HTML, Markdown nebo reStructuredText, jehož písmena se zobrazují špatně. `pb --encoding` dělá totéž a `pb --list-encodings` vypíše seznam kódování.
+
+#### pb
+* `--lines` a `--percent` převádějí jen část dokumentu, stejně jako `--pages`.
+* `--language` určuje, kterou verzi knihy převést, pokud kniha obsahuje verze v několika jazycích.
+
+### Změněno
+* Dokumenty se otevírají na pozadí, takže Paperback se už při otevírání velkého dokumentu nezasekává. Pomalé otevírání zobrazí okno s tlačítkem Zrušit. Při spuštění se jako první otevře dokument, který jste četli naposledy.
+* Změna nastavení ani změna souboru na disku už Paperback nezasekává, když znovu načítá vaše dokumenty.
+* V systému macOS je Nastavení nativní okno předvoleb. Každá změna se použije hned, jak ji provedete, a okno můžete nechat otevřené, zatímco čtete.
+* Tlačítka v dialogech říkají, co dělají, například Přejít, Otevřít, Uložit nebo Spustit, místo OK. V systému macOS nemá Obsah žádná tlačítka a dialogy, které měly jen tlačítko Zavřít, o něj přišly: `Return` přejde na položku a `Escape` dialog zavře.
+* V systému Windows nabídky zobrazují každou klávesovou zkratku tak, jak ji má vaše rozložení klávesnice.
+* Zkratka, která potřebuje otevřený dokument, to nyní oznámí, pokud žádný otevřený není, místo aby neudělala nic.
+* Nadpisy mají nad sebou více místa a zobrazení pro čtení má širší okraje.
+* Perové kresby bez pozadí se v systémech Windows, macOS a iOS vykreslují světle na tmavé stránce.
+* Několik prázdných řádků za sebou se v souboru TXT nebo RTF zobrazí jako jeden.
+* Vzorce se čtou rychleji a rozpoznává se více symbolů.
+* Textové soubory ve starším kódování, například Windows-1250 nebo Windows-1251, se rozpoznávají častěji, pokud jsou v jazyce, na který je nastaven Paperback nebo váš systém.
+
+### Opraveno
+
+#### Obecné
+* Záložky, poznámky a vaše pozice při čtení zůstanou u svých slov, i když se text dokumentu změní, například když se soubor upraví nebo když nastavení změní způsob, jakým se dokument čte.
+* Poškozený dokument, který dříve způsobil zavření aplikace Paperback, se nyní jen nepodaří otevřít.
+* Paperback už nezůstane spuštěný poté, co se jeho okno zavře kvůli aktualizaci, zatímco je otevřený dialog.
+* Dlouhé soubory PDF s mnoha obrázky se otevírají mnohem rychleji.
+
+#### Dokumenty
+* Audioknihy Audible ve formátu xHE-AAC a některé další soubory Audible M4B se přehrávají, místo aby zůstaly ticho.
+* Úkolové seznamy v Markdownu uvádějí, zda je každá položka zaškrtnutá.
+* Export do Markdownu zapisuje skutečné seznamy včetně jejich vnoření a číslování.
+* Krátká slova v některých souborech PDF, například v těch vytvořených pomocí `ps2pdf` z Ghostscriptu, se už nespojují dohromady.
+* Odkazy nápovědy Windows, které vedou doprostřed tématu, fungují.
+* Stránky PDF čtené po sloupcích: horní index, například 2 v O(n²), zůstává na svém řádku a není čten na samostatném řádku, a číslo stránky umístěné vedle posledního řádku textu se vyjme, takže se nečte uprostřed věty.
+
+#### macOS
+* VoiceOver už nezpůsobuje, že Paperback přestane reagovat v knihách s mnoha odkazy.
+* Názvy v Obsahu a v Seznamu prvků už nelze omylem upravit.
+
+#### iOS a Android
+* Obsah nyní zobrazí kapitoly knihy hned, pokud jsou všechny pod jednou položkou.
+* iOS: audioknihy zní lépe, a to jak běžnou, tak zrychlenou rychlostí.
+* iOS: hlasy, jejichž názvy vypadaly stejně, například Classic Voices, nyní zobrazují své úplné názvy.
 
 ## Verze 1.3
 
 ### Přidáno
 
 #### iOS
-* Přepínač Poslech a Čtení pod kartami nahrazuje položky režimů v nabídce. Poslech zobrazuje kapitolu a delší úryvek s posuvníkem pro pohyb knihou a ovládací prvky lišty čtení vypadají jako tlačítka.
-* Čtení zobrazuje obrázky z knihy s jejich popisy jako titulky.
-* Vlastní barvy Paperbacku, teplá Papírová stránka a možnost výběru patkového fontu pro text knihy. Na iPadu mají řádky příjemnou šířku.
-* Když není otevřená žádná kniha, Paperback vysvětlí, co umí, nabídne Otevřít knihu a nabídne Vyzkoušet ukázkovou knihu, která otevře ilustrovanou knihu Alenka v říši divů.
+* Přepínač Poslech a Čtení pod záložkami nahrazuje položky režimů v nabídce. Poslech zobrazuje kapitolu a větší úsek textu s posuvníkem pro pohyb napříč knihou a ovládací prvky čtecí lišty vypadají jako tlačítka.
+* Čtení vykresluje obrázky v knize a jejich popisy zobrazuje jako titulky.
+* Vlastní barvy Paperbacku, teplá Papírová stránka a možnost patkového písma pro text knihy. Na iPadu mají řádky příjemnou šířku.
+* Když není otevřená žádná kniha, Paperback řekne, co umí, nabídne Otevřít knihu a nabídne Vyzkoušet ukázkovou knihu, která otevře ilustrovanou Alenku v říši divů.
 
 #### Skenování
-* Možnost Uložit sken jako také uloží sken jako obrázky JPEG nebo jako PDF. Zachovají se pouze obrázky, nikoli rozpoznaný text.
-* Ve Windows funguje Skenovat dokument s dokumentovými kamerami, například s přístrojem PEARL od společnosti Freedom Scientific. Každé stisknutí Skenovat následující stranu pořídí jeden snímek, který se pro OCR zesvětlí.
-
-#### Číst nahlas
-* Ve Windows se nahlas čtou i 32bitové hlasy. Syntezátory SAPI 4, například Microsoft Sam, Mary a Mike, TruVoice a IBM ViaVoice, mají po instalaci vlastní engine na kartě Zvuk v Nastavení a 32bitové hlasy SAPI 5 jsou uvedeny spolu s ostatními v části SAPI 5. Název každého hlasu SAPI 5 uvádí, zda jde o 32bitový, nebo 64bitový hlas, a zaškrtávací políčko skryje 32bitové hlasy, které mají i 64bitovou verzi. Pokud starý syntezátor spadne, kniha zůstane otevřená a čtení pokračuje.
+* Uložit sken jako také ukládá sken jako obrázky JPEG nebo jako PDF. Zachovají se pouze obrázky, nikoli rozpoznaný text.
+* Ve Windows funguje Skenovat dokument s dokumentovými kamerami, například s PEARL od společnosti Freedom Scientific. Každé stisknutí Skenovat následující stranu pořídí jeden snímek a ten se pro OCR zesvětlí.
 
 #### Nové formáty
-* Soubory japonského braillu z BES a z editorů, které jej zapisují (`.bes`, `.bet`), zpětně převedené do kany, včetně nadpisů, které přepisovatel označil.
+* Soubory japonského braillu z BES a z editorů, které jej zapisují (`.bes`, `.bet`), zpětně převedené do kany, se záhlavími, která označil přepisovatel.
 
 #### Obecné
-* Ve Windows a macOS se obrázky vykreslují přímo v textu, pod odstavcem, ke kterému patří.
-* V macOS VoiceOver u odkazů v dokumentu říká „odkaz“ a vypisuje je v rotoru Odkazy a kliknutím na odkaz se přejde na jeho cíl, stejně jako klávesou `Enter`.
-* Knihy pro Kindle zakoupené na Amazonu a knihy EPUB zamčené systémem Adobe, Apple nebo Readium LCP nyní hlásí, že jsou chráněné pomocí DRM, místo aby selhaly, jako by byly poškozené.
-* Rozvržení stránky, které ponechává každý řádek zvlášť v původním pořadí PDF, bez hledání sloupců, takže tabulka, jejíž buňky se zalamují na více řádků, zachová každou buňku pohromadě. Najdete je na kartě Dokumenty v Nastavení a v Zobrazit > Rozvržení stránky a staré nastavení, které ponechávalo řádky zvlášť, se na ně nyní převádí. Totéž dělá `pb --layout drawn-lines`.
-* Znovu otevřít s kódováním v nabídce Zobrazit a v Další možnosti v Androidu nastaví kódování znaků jednoho textového dokumentu, dokumentu HTML, Markdown nebo reStructuredText, jehož písmena vycházejí špatně. Totéž dělá `pb --encoding` a `pb --list-encodings` vypíše dostupná kódování.
+* Ve Windows a macOS se obrázky vykreslují v textu pod odstavcem, ke kterému patří.
+* V systému macOS VoiceOver u odkazů v dokumentu hlásí „odkaz“ a vypisuje je ve svém rotoru Odkazy. Kliknutí na odkaz ho otevře stejně jako klávesa `Enter`.
+* Knihy pro Kindle zakoupené na Amazonu a knihy EPUB uzamčené systémem Adobe, Apple nebo Readium LCP nyní hlásí, že jsou chráněné pomocí DRM, místo aby selhaly, jako by byly poškozené.
 
 ### Změněno
-* Textové soubory ve starším kódování, například Windows-1250 nebo Windows-1251, se rozpoznávají častěji, pokud jsou v jazyce, na který je nastaven Paperback nebo váš systém.
-* Zobrazení čtení má nový výchozí vzhled: zalamování řádků, větší font, tučné nadpisy, okraje a mezery mezi odstavci.
-* Poté, co u aktualizace odpovíte Ne, se Paperback znovu zeptá až za 12 hodin, místo aby se ptal při každém spuštění. V záložce Obecné v Nastavení můžete zvolit 1 hodina, 1 den nebo příští spuštění. Vyhledat aktualizace stále kontroluje vždy.
-* iOS: Další možnosti jsou seskupeny, Nedávné dokumenty jsou v Otevřít knihu, Zavřít všechny je v záložkách a Počet slov z nabídky zmizel. Informace o dokumentu stále zobrazují počet slov.
-* iOS: rychlost a výška hlasu řeči v Nastavení i rychlost ve čtecím panelu jsou pro VoiceOver každá jedním nastavitelným ovládacím prvkem a posuvník průběhu hlásí pouze procenta.
-* Linux: instalace klade stejné otázky jako instalátor pro Windows, Paperback se zobrazuje v nabídce Otevřít v aplikaci pro každý formát, který čte, a správci souborů nyní znají soubory braille, Info, OS/2 a Kindle.
+* Zobrazení čtení má nový výchozí vzhled: zalamování řádků, větší písmo, tučné nadpisy, okraje a mezera mezi odstavci.
+* Poté, co u aktualizace zvolíte Ne, Paperback počká 12 hodin, než se zeptá znovu, místo aby se ptal při každém spuštění. Na kartě Obecné v Nastavení si můžete vybrat 1 hodina, 1 den nebo příští spuštění. Vyhledat aktualizace stále kontroluje vždy.
+* iOS: Další možnosti jsou seskupeny, Nedávné dokumenty jsou v Otevřít knihu, Zavřít všechny je v kartách a Počet slov z nabídky zmizel. Informace o dokumentu stále zobrazují počet slov.
+* iOS: rychlost a výška hlasu řeči v Nastavení i rychlost v liště čtení jsou pro VoiceOver každá jedním nastavitelným ovládacím prvkem a posuvník průběhu říká pouze procenta.
+* Linux: instalace klade stejné otázky jako instalační program pro Windows, Paperback se zobrazuje v nabídce Otevřít v programu pro každý formát, který čte, a správci souborů nyní znají soubory braillu, Info, OS/2 a Kindle.
 
 ### Opraveno
-* Čínské a japonské knihy počítají každý znak a každou kanu jako jedno slovo, takže jejich počty slov a doby čtení už nejsou výrazně příliš nízké.
-* Zip s částmi audioknihy vytvořený na Macu už neuvádí skryté soubory Macu jako stopy a otevírá se mnohem rychleji.
+* Čínské a japonské knihy počítají každý znak a kanu jako slovo, takže jejich počty slov a doby čtení už nejsou příliš nízké.
+* Zip s částmi audioknihy vytvořený na Macu už nevypisuje skryté soubory Macu jako stopy a otevře se mnohem rychleji.
 * iOS: dlouhé odstavce se na iOS 27.2 čtou až do konce, místo aby se přeskočilo na další odstavec.
-* iOS: na zamykací obrazovce se zobrazuje, jak daleko v audioknize jste a jak dlouhá je.
+* iOS: zamknutá obrazovka ukazuje, v jaké části audioknihy se nacházíte a jak dlouho trvá.
 * iOS: knihy znovu otevřené při spuštění se v seznamu Nedávné dokumenty zobrazují jako otevřené, každá kniha je uvedena jen jednou a kniha ve vlastní složce Paperbacku se po přeinstalaci znovu najde.
-* Linux: řádkování a mezery mezi odstavci fungují.
-* Stránky PDF čtené podle sloupců: horní index, například 2 v O(n²), zůstane na svém řádku, místo aby se četl na samostatném řádku, a číslo stránky umístěné vedle posledního řádku textu se odstraní, místo aby se četlo uprostřed věty.
+* Linux: funguje řádkování a mezery mezi odstavci.
 
 ## Verze 1.2
 

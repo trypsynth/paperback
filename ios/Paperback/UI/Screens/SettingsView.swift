@@ -319,6 +319,10 @@ struct SettingsView: View {
 				Toggle(
 					t("Hide images and figures"),
 					isOn: Binding(get: { viewModel.hideImages }, set: { viewModel.hideImages = $0 }))
+				// TRANSLATORS: Settings switch that leaves every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+				Toggle(
+					t("Remove blank lines from TXT and RTF documents"),
+					isOn: Binding(get: { viewModel.removeBlankLines }, set: { viewModel.removeBlankLines = $0 }))
 			}
 			TtsSettingsSection(
 				ttsManager: viewModel.reading.ttsManager,

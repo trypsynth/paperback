@@ -28,8 +28,7 @@ fn a_flatbed_page_is_scanned_read_and_opened_as_a_document() {
 	assert!(common::window_appears(app.pid, "Scanning", Duration::from_secs(20)), "no Scanning window: {}", app.logs());
 	let read = notifications.wait_for_prefix("Page 1:", Duration::from_secs(180));
 	assert!(read.contains("word"), "{read}");
-	common::escape();
-	common::wait_for_reader_focus(app.pid);
+	// The window closes by itself once there is a page to read.
 	common::wait_for_title(app.pid, "Scan - Paperback");
 	let text = common::reader_text(app.pid).unwrap_or_default();
 	assert!(!text.contains("[Image only"), "the page's text never arrived: {text}");

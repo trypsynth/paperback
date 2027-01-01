@@ -13,6 +13,7 @@ repository = "https://github.com/trypsynth/paperback"
 anyhow = "1.0.105"
 base64 = "0.23.1"
 bitflags = "2.13.2"
+homeport = "0.1.1"
 image = { version = "0.25.10", default-features = false }
 native-ocr = "0.2.1"
 paperback-core = { path = "crates/paperback-core" }

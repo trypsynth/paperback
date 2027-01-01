@@ -8,22 +8,24 @@ use std::{
 
 use patois::language_name;
 use patois_build::po::PoDocument;
-use shipfitter::docs::{Page, bcp47, convert, markdown_to_html, readmes};
+use shipfitter::docs::{Page, bcp47, markdown_to_html, readmes};
 
-use crate::workspace::{crate_version, project_root};
+use crate::{
+	manual::with_own_anchors,
+	workspace::{crate_version, project_root},
+};
 
 const TITLE: &str = "Paperback Documentation";
 const SITE: &str = "https://paperback.dev";
 
 pub fn write_app_readmes(out_dir: &Path) -> Result<(), Box<dyn Error>> {
 	fs::create_dir_all(out_dir)?;
+	let english = markdown_to_html(&fs::read_to_string(doc_path("readme", "en"))?, &Page::default());
 	for readme in readmes(&project_root().join("doc"))? {
 		let lang = bcp47(&readme.code);
-		convert(
-			&readme.path,
-			&out_dir.join(readme.html_name()),
-			&Page { lang: &lang, title: TITLE, ..Page::default() },
-		)?;
+		let page = Page { lang: &lang, title: TITLE, ..Page::default() };
+		let html = markdown_to_html(&fs::read_to_string(&readme.path)?, &page);
+		fs::write(out_dir.join(readme.html_name()), with_own_anchors(html, &english))?;
 	}
 	Ok(())
 }
@@ -71,12 +73,15 @@ pub fn site_docs() -> Result<(), Box<dyn Error>> {
 	for (stem, title, toc_depth) in [("readme", TITLE, 3), ("changelog", "Paperback Changelog", 2)] {
 		let codes = doc_languages(stem)?;
 		let head = site_head(stem, &codes);
+		let released_markdown = |code: &str| -> Result<String, Box<dyn Error>> {
+			Ok(without_unreleased(&fs::read_to_string(doc_path(stem, code))?, &released))
+		};
+		let english = markdown_to_html(&released_markdown("en")?, &Page::default());
 		for code in &codes {
 			let lang = bcp47(code);
 			let before_body = "<p><a href=\"/\">&larr; paperback.dev</a></p>\n";
 			let page = Page { lang: &lang, title, toc_depth, head: &head, before_body, ..Page::default() };
-			let markdown = without_unreleased(&fs::read_to_string(doc_path(stem, code))?, &released);
-			let html = markdown_to_html(&markdown, &page);
+			let html = with_own_anchors(markdown_to_html(&released_markdown(code)?, &page), &english);
 			// The page template has no place after the document, so the picker goes in before the body closes.
 			let end = html.rfind("</body>").ok_or("the guide page has no </body>")?;
 			let html = format!("{}{}{}", &html[..end], language_picker(stem, &codes, code), &html[end..]);
@@ -182,7 +187,39 @@ fn word_for_language(code: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-	use super::{format_items, without_unreleased};
+	use super::*;
+
+	fn page(markdown: &str) -> String {
+		markdown_to_html(markdown, &Page::default())
+	}
+
+	const ENGLISH: &str = "# Manual\n\nSee [Keys](#keys) and [Books](#books).\n\n## Books\n\n## Keys\n";
+
+	#[test]
+	fn links_in_a_translation_go_to_its_own_headings() {
+		let german =
+			page("# Handbuch\n\nSiehe [Tasten](#keys) und [Bücher](#books).\n\n## Bücher\n\n## Keys & Tasten\n");
+		let linked = with_own_anchors(german, &page(ENGLISH));
+		assert!(linked.contains("<a href=\"#keys--tasten\">Tasten</a> und <a href=\"#bücher\">Bücher</a>"), "{linked}");
+		assert!(linked.contains("<h2 id=\"bücher\">") && linked.contains("<h2 id=\"keys--tasten\">"));
+	}
+
+	#[test]
+	fn a_translation_of_another_version_of_the_manual_is_left_alone() {
+		let older = page("# Handbuch\n\nSiehe [Tasten](#keys).\n\n## Tasten\n");
+		assert_eq!(with_own_anchors(older.clone(), &page(ENGLISH)), older);
+	}
+
+	#[test]
+	fn every_link_within_the_english_manual_has_a_heading_to_go_to() {
+		let html = page(&fs::read_to_string(doc_path("readme", "en")).unwrap());
+		let links: Vec<&str> =
+			html.split("href=\"#").skip(1).filter_map(|rest| Some(rest.split_once('"')?.0)).collect();
+		assert!(!links.is_empty());
+		for link in links {
+			assert!(html.contains(&format!(" id=\"{link}\"")), "no heading for #{link}");
+		}
+	}
 
 	#[test]
 	fn takes_each_formats_name_from_the_manuals_list() {

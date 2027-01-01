@@ -25,6 +25,7 @@ use super::{
 use crate::{
 	ui::{
 		main_window::update_title_from_manager, navigation::announce_for_command, once, readability::readability_style,
+		scan_session,
 	},
 	working_copy::WorkingCopy,
 };
@@ -46,7 +47,7 @@ impl TextHold {
 		Self(())
 	}
 
-	fn any() -> bool {
+	pub(crate) fn any() -> bool {
 		HOLDS.get() > 0
 	}
 }
@@ -187,6 +188,10 @@ impl DocumentManager {
 	/// False when there was no need, as the document was read with the same settings.
 	fn start_read(&mut self, index: usize, request: Request, password: Option<String>) -> bool {
 		let Some(manager) = self.this.upgrade() else { return false };
+		// Pages are being written into it, and the scan reads it again itself, with the settings as they then are.
+		if scan_session::will_read_again(self.tabs[index].local_path()) {
+			return false;
+		}
 		let (saved_password, forced_extension, settings, display) = {
 			// `try_lock` because something up the stack, such as a modal dialog's opener, may hold it; the request then waits for the next one.
 			let Ok(config) = self.config.try_lock() else {

@@ -6,7 +6,10 @@ use wxdragon::prelude::*;
 use super::{
 	DocumentManager, ensure_parser_ready_for_path, links::open_links_then, rebuild_menu_bar, update_title_from_manager,
 };
-use crate::ui::{once, scan_session};
+use crate::{
+	scanning::store,
+	ui::{once, scan_session},
+};
 
 #[derive(Default)]
 struct RestoreState {
@@ -20,6 +23,7 @@ pub(super) fn schedule_restore_documents(
 	config: Rc<Mutex<ConfigManager>>,
 	live_region_label: StaticText,
 ) {
+	store::repair_added_to();
 	let restore = config.lock().unwrap().get_app_bool("restore_previous_documents", true);
 	if !restore {
 		// Nothing is reopened, so scans in progress left from last time are offered once the window is up.
