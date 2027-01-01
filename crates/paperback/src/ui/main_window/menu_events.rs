@@ -304,9 +304,8 @@ pub(super) fn bind_key_source(
 			event.get_raw_key_flags(),
 		);
 		#[cfg(target_os = "windows")]
-		let punctuation = action
-			.and_then(|action| cfg.get_shortcut_chord(action))
-			.is_some_and(|chord| menu::is_punctuation_chord(&chord));
+		let punctuation =
+			action.and_then(|action| cfg.get_shortcut_chord(action)).is_some_and(menu::is_punctuation_chord);
 		drop(cfg);
 		// Ahead of the mark below: nothing follows to read it, and it would be left for the next menu click.
 		let command = action.map(menu_ids::action_to_menu_id);

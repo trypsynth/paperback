@@ -432,7 +432,7 @@ fn main() {
 		expect_command(&received, frame, "h", 0, 4, menu_ids::NEXT_HEADING);
 
 		let mut shortcuts = config.lock().unwrap().get_shortcuts();
-		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new(true, false, true, "/")));
+		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new("/").ctrl().shift()));
 		config.lock().unwrap().set_shortcuts(&shortcuts);
 		expect_command(&received, frame, "?", COMMAND | SHIFT, 44, menu_ids::NEXT_HEADING);
 		assert_eq!(bar.find_item(menu_ids::FIND_NEXT).unwrap().get_label(), "Find Next\tCtrl+G");

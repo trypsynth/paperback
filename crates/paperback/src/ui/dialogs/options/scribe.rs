@@ -15,7 +15,7 @@ use std::{
 use defaults::Defaults;
 use paperback_core::scribe::{AccountInfo, Error, Loopback};
 use patois::{nt, t};
-use wx_utils::tasks::{background, background_blocking, spawn_for};
+use wx_tasks::{background, background_blocking, spawn_for};
 use wxdragon::{
 	prelude::*,
 	utils::{BrowserLaunchFlags, launch_default_browser},

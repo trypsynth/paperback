@@ -248,7 +248,7 @@ fn apply_settings(
 	cfg.flush();
 	tracing::info!("settings saved");
 	#[cfg(any(target_os = "windows", target_os = "linux"))]
-	re_register_hotkey(hotkey_handle, options.general.hotkey.as_ref());
+	re_register_hotkey(hotkey_handle, options.general.hotkey);
 	drop(cfg);
 	let (was, look) = (&old.appearance, &options.appearance);
 	let font_changed = was.readability_font != look.readability_font;
@@ -345,12 +345,12 @@ pub(super) fn handle_customize_shortcuts(
 		{
 			let mut cfg = config.lock().unwrap();
 			cfg.set_shortcuts(&updated.shortcuts);
-			cfg.set_hotkey(updated.window_hotkey.as_ref());
+			cfg.set_hotkey(updated.window_hotkey);
 			cfg.flush();
 		}
 		#[cfg(any(target_os = "windows", target_os = "linux"))]
 		if updated.window_hotkey != initial.window_hotkey {
-			re_register_hotkey(hotkey_handle, updated.window_hotkey.as_ref());
+			re_register_hotkey(hotkey_handle, updated.window_hotkey);
 		}
 		let menu_bar = menu::create_menu_bar(&config.lock().unwrap());
 		frame.set_menu_bar(menu_bar);

@@ -15,10 +15,8 @@ use std::{
 use live_region::{Priority, announce_with_priority};
 use paperback_core::scribe::{Conversion, DocumentSummary, Error, Stage, Update, pages_to_convert, status_page};
 use patois::{nt, t};
-use wx_utils::{
-	show_error,
-	tasks::{background, background_blocking, spawn_for},
-};
+use wx_tasks::{background, background_blocking, spawn_for};
+use wx_utils::show_error;
 use wxdragon::prelude::*;
 
 use super::{

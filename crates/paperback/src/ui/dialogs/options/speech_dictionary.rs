@@ -4,7 +4,7 @@ use std::{cell::RefCell, rc::Rc};
 
 use paperback_core::speech::{MatchType, RuleProblem, RuleScope, SpeechRule, Voice, VoiceFilter};
 use patois::t;
-use wx_utils::{add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding, form::Form, show_error};
+use wx_utils::{Form, add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding, show_error};
 use wxdragon::prelude::*;
 
 use super::audio::language_label;

@@ -10,4 +10,4 @@ pub use settings::{
 	AppSettings, Bookmark, ConfigData, DocumentConfig, DocumentSpeech, FindSettings, NavigationHistory, NavigationUnit,
 	ReadabilityFont, StoredBookmark,
 };
-pub use shortcuts::{ActionId, KeyChord, ShortcutCategory, ShortcutsConfig, default_window_hotkey};
+pub use shortcuts::{ActionId, KeyChord, ShortcutCategory, ShortcutsConfig, default_window_hotkey, held_modifiers};

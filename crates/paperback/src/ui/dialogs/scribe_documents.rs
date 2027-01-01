@@ -5,10 +5,8 @@ use std::{cell::RefCell, rc::Rc};
 use live_region::{Priority, announce_with_priority};
 use paperback_core::scribe::DocumentSummary;
 use patois::{nt, t};
-use wx_utils::{
-	show_error, show_info,
-	tasks::{background, spawn_for},
-};
+use wx_tasks::{background, spawn_for};
+use wx_utils::{show_error, show_info};
 use wxdragon::prelude::*;
 
 use super::{add_ok_cancel_footer, build_ok_cancel_buttons, dialog_padding};

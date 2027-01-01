@@ -1,5 +1,7 @@
+use key_chord::wx;
+
 use super::ConfigManager;
-use crate::config::shortcuts::{ActionId, KeyChord, ShortcutsConfig, default_window_hotkey};
+use crate::config::shortcuts::{ActionId, KeyChord, ShortcutsConfig, default_window_hotkey, held_modifiers};
 
 impl ConfigManager {
 	/// `None` when the reader cleared it.
@@ -7,14 +9,14 @@ impl ConfigManager {
 		if !self.initialized {
 			return Some(default_window_hotkey());
 		}
-		stored_hotkey(&self.data.app.hotkey)
+		self.data.app.hotkey
 	}
 
-	pub fn set_hotkey(&mut self, hotkey: Option<&KeyChord>) {
+	pub fn set_hotkey(&mut self, hotkey: Option<KeyChord>) {
 		if !self.initialized {
 			return;
 		}
-		self.data.app.hotkey = hotkey.cloned().unwrap_or_else(|| KeyChord::new(false, false, false, ""));
+		self.data.app.hotkey = hotkey;
 		self.dirty = true;
 	}
 
@@ -35,35 +37,29 @@ impl ConfigManager {
 	}
 
 	/// The first action, in `ActionId::all()` order, whose chord passes `matches`.
-	pub fn find_shortcut(&self, matches: impl Fn(&KeyChord) -> bool) -> Option<ActionId> {
-		self.shortcut_chords.iter().find(|(_, chord)| matches(chord)).map(|&(action, _)| action)
+	pub fn find_shortcut(&self, matches: impl Fn(KeyChord) -> bool) -> Option<ActionId> {
+		self.shortcut_chords.iter().find(|&&(_, chord)| matches(chord)).map(|&(action, _)| action)
 	}
 
 	pub fn find_shortcut_action(&self, key_code: i32, ctrl: bool, alt: bool, shift: bool) -> Option<ActionId> {
-		self.find_shortcut(|chord| chord.matches(key_code, ctrl, alt, shift))
+		let key = wx::key_from_code(key_code)?;
+		let held = held_modifiers(ctrl, alt, shift);
+		self.find_shortcut(|chord| chord.matches(key, held))
 	}
 
 	pub fn get_shortcut_chord(&self, action: ActionId) -> Option<KeyChord> {
-		self.shortcut_chords.iter().find(|&&(a, _)| a == action).map(|(_, chord)| chord.clone())
+		self.shortcut_chords.iter().find(|&&(a, _)| a == action).map(|&(_, chord)| chord)
 	}
 
 	pub fn get_shortcut_menu_str(&self, action: ActionId) -> String {
-		self.get_shortcut_chord(action).map_or_else(String::new, |chord| chord.to_shortcut_string())
+		self.get_shortcut_chord(action).map_or_else(String::new, |chord| chord.to_string())
 	}
-}
-
-/// Older configs kept the key as one char, so Space was " " and a cleared hotkey was NUL.
-fn stored_hotkey(stored: &KeyChord) -> Option<KeyChord> {
-	let key = match stored.key.as_str() {
-		"" | "\0" => return None,
-		" " => "Space".to_string(),
-		key => KeyChord::normalize_key_name(key),
-	};
-	Some(KeyChord { key, ..stored.clone() })
 }
 
 #[cfg(test)]
 mod tests {
+	use key_chord::Key;
+
 	use super::*;
 	use crate::{
 		config::{AppSettings, settings::ConfigData},
@@ -83,10 +79,10 @@ mod tests {
 				"[hotkey]\nctrl = true\nalt = true\nshift = false\nwin = false\nkey = \"{key}\"\n"
 			))
 			.unwrap();
-			stored_hotkey(&app.hotkey)
+			app.hotkey
 		};
 		assert_eq!(read("P"), Some(default_window_hotkey()));
-		assert_eq!(read(" ").map(|chord| chord.key), Some("Space".to_string()));
+		assert_eq!(read(" ").map(KeyChord::key), Some(Key::SPACE));
 		assert_eq!(read("\\u0000"), None);
 	}
 
@@ -95,35 +91,35 @@ mod tests {
 		let mut config = config();
 		config.set_hotkey(None);
 		assert_eq!(config.get_hotkey(), None);
-		config.set_hotkey(Some(&KeyChord::new(true, false, true, "F5").with_win(true)));
+		config.set_hotkey(Some(KeyChord::new("F5").ctrl().shift().win()));
 		assert_eq!(
-			config.get_hotkey().map(|chord| chord.to_shortcut_string()),
-			Some(KeyChord::new(true, false, true, "F5").with_win(true).to_shortcut_string())
+			config.get_hotkey().map(|chord| chord.to_string()),
+			Some(KeyChord::new("F5").ctrl().shift().win().to_string())
 		);
 		let app: AppSettings = toml::from_str("").unwrap();
-		assert_eq!(stored_hotkey(&app.hotkey), Some(default_window_hotkey()));
+		assert_eq!(app.hotkey, Some(default_window_hotkey()));
+		let cleared = AppSettings { hotkey: None, ..AppSettings::default() };
+		let reloaded: AppSettings = toml::from_str(&toml::to_string(&cleared).unwrap()).unwrap();
+		assert_eq!(reloaded.hotkey, None);
 	}
 
 	#[test]
 	fn a_shortcut_change_reaches_the_keystroke_lookup_and_the_menu() {
 		let mut config = config();
 		let next_heading = ActionId::NextHeading.default_chord().unwrap();
-		assert_eq!(config.find_shortcut(|chord| *chord == next_heading), Some(ActionId::NextHeading));
+		assert_eq!(config.find_shortcut(|chord| chord == next_heading), Some(ActionId::NextHeading));
 		let mut shortcuts = config.get_shortcuts();
-		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new(true, true, false, "K")));
+		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new("K").ctrl().alt()));
 		config.set_shortcuts(&shortcuts);
-		assert_eq!(config.find_shortcut(|chord| *chord == next_heading), None);
+		assert_eq!(config.find_shortcut(|chord| chord == next_heading), None);
 		assert_eq!(config.find_shortcut_action(i32::from(b'K'), true, true, false), Some(ActionId::NextHeading));
-		assert_eq!(
-			config.get_shortcut_menu_str(ActionId::NextHeading),
-			KeyChord::new(true, true, false, "K").to_shortcut_string()
-		);
+		assert_eq!(config.get_shortcut_menu_str(ActionId::NextHeading), KeyChord::new("K").ctrl().alt().to_string());
 	}
 
 	#[test]
 	fn shortcuts_read_from_the_config_file_reach_the_keystroke_lookup() {
 		let mut data = ConfigData::default();
-		data.app.shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new(true, true, false, "K")));
+		data.app.shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new("K").ctrl().alt()));
 		let dir = TempDir::new("shortcuts-from-config-file");
 		let path = dir.write("paperback.toml", toml::to_string_pretty(&data).unwrap());
 		let mut reader = ConfigManager::new();

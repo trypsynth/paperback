@@ -127,7 +127,7 @@ impl MainWindow {
 		#[cfg(target_os = "macos")]
 		macos_audio::watch_default_output();
 		#[cfg(any(target_os = "windows", target_os = "linux"))]
-		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey().as_ref())));
+		let hotkey_handle = Rc::new(RefCell::new(start_hotkey_listener(config.lock().unwrap().get_hotkey())));
 		let timers = Self::bind_menu_events(
 			&frame,
 			&doc_manager,

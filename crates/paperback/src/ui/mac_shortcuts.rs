@@ -6,6 +6,7 @@ use block2::RcBlock;
 use objc2::{MainThreadMarker, rc::Retained, runtime::Sel, sel};
 use objc2_app_kit::{NSApplication, NSButton, NSEvent, NSEventMask, NSEventModifierFlags, NSText, NSView, NSWindow};
 use paperback_core::config::{ActionId, ConfigManager, KeyChord};
+use wx_keymap::key_chord::{Modifiers, wx};
 use wxdragon::prelude::*;
 
 use crate::ui::menu_ids;
@@ -57,10 +58,13 @@ fn event_key(event: &NSEvent) -> Option<(usize, i32)> {
 }
 
 // Plain Ctrl in the config means Command on macOS and RawCtrl means physical Control; test both so VoiceOver's Control+Option commands pass through unless that exact chord was assigned.
-fn chord_matches(chord: &KeyChord, key: i32, modifiers: usize) -> bool {
-	chord.ctrl == (modifiers & COMMAND != 0)
-		&& chord.raw_ctrl == (modifiers & CONTROL != 0)
-		&& chord.matches(key, chord.ctrl || chord.raw_ctrl, modifiers & OPTION != 0, modifiers & SHIFT != 0)
+fn chord_matches(chord: KeyChord, key: i32, modifiers: usize) -> bool {
+	let held = Modifiers::NONE
+		.with(Modifiers::CTRL, modifiers & COMMAND != 0)
+		.with(Modifiers::RAW_CTRL, modifiers & CONTROL != 0)
+		.with(Modifiers::ALT, modifiers & OPTION != 0)
+		.with(Modifiers::SHIFT, modifiers & SHIFT != 0);
+	wx::key_from_code(key).is_some_and(|key| chord.matches(key, held))
 }
 
 pub fn install(
@@ -222,7 +226,11 @@ mod tests {
 	use super::*;
 
 	fn shortcut_action(shortcuts: &ShortcutsConfig, key: i32, modifiers: usize) -> Option<ActionId> {
-		shortcuts.chords().into_iter().find(|(_, chord)| chord_matches(chord, key, modifiers)).map(|(action, _)| action)
+		shortcuts
+			.chords()
+			.into_iter()
+			.find(|&(_, chord)| chord_matches(chord, key, modifiers))
+			.map(|(action, _)| action)
 	}
 
 	#[test]
@@ -254,7 +262,7 @@ mod tests {
 		let mut shortcuts = ShortcutsConfig::default();
 		shortcuts.set_chord(ActionId::NextHeading, None);
 		assert_eq!(shortcut_action(&shortcuts, 'H' as i32, 0), None);
-		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new(true, false, true, "/")));
+		shortcuts.set_chord(ActionId::NextHeading, Some(KeyChord::new("/").ctrl().shift()));
 		assert_eq!(shortcut_action(&shortcuts, '/' as i32, COMMAND | SHIFT), Some(ActionId::NextHeading));
 		assert_eq!(shortcut_action(&shortcuts, '/' as i32, COMMAND), None);
 	}

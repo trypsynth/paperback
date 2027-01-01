@@ -1,8 +1,8 @@
 #[cfg(target_os = "windows")]
 use paperback_core::config::KeyChord;
-use paperback_core::config::{ActionId, ConfigManager, ShortcutCategory};
+use paperback_core::config::{ActionId, ConfigManager, ShortcutCategory, held_modifiers};
 use patois::t;
-use wx_utils::shortcuts;
+use wx_keymap::us_punctuation_at;
 use wxdragon::prelude::*;
 
 use crate::ui::commands::{self, Enable};
@@ -93,9 +93,8 @@ pub const fn is_keyboard_only(action: ActionId) -> bool {
 
 /// Kept out of the accelerator table: wxMSW maps punctuation with `VkKeyScan` once for the layout at build time and drops its modifiers, so on layouts where `;` is Shift+comma (Finnish, German), Ctrl+; ran Ctrl+comma (#1134).
 #[cfg(target_os = "windows")]
-pub fn is_punctuation_chord(chord: &KeyChord) -> bool {
-	let mut chars = chord.key.chars();
-	matches!((chars.next(), chars.next()), (Some(ch), None) if !ch.is_ascii_alphanumeric())
+pub fn is_punctuation_chord(chord: KeyChord) -> bool {
+	chord.key().as_char().is_some_and(|ch| !ch.is_ascii_alphanumeric())
 }
 
 /// The action a key runs: the one bound to what the key reports, or else the one bound to the punctuation the same key types on a US keyboard. On a Hungarian keyboard the `;` shortcuts are on the key labelled `é` (#1251), and GTK reports Shift+, as `<` on any layout (#1250). A key that reports a letter or digit keeps it, so a layout's own letters never become punctuation shortcuts.
@@ -111,8 +110,8 @@ pub fn shortcut_for_key(
 		if u8::try_from(key).is_ok_and(|key| key.is_ascii_alphanumeric()) {
 			return None;
 		}
-		let us = shortcuts::us_punctuation_at(raw_key_flags?)?;
-		config.find_shortcut_action(i32::from(us as u8), ctrl, alt, shift)
+		let us = us_punctuation_at(raw_key_flags?)?;
+		config.find_shortcut(|chord| chord.matches(us, held_modifiers(ctrl, alt, shift)))
 	})
 }
 

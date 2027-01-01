@@ -91,7 +91,7 @@ impl PaperbackApp {
 			(cfg.get_app_bool("check_for_updates_on_startup", true) && !waiting, get_update_channel(&cfg))
 		};
 		// Queued so the main window is up and focused before the question takes the focus.
-		wx_utils::post_to_ui(move || {
+		wx_tasks::post_to_ui(move || {
 			let Some(window) = main_window_from_ptr() else { return };
 			problem_report::offer_after_crash(window.frame());
 			// Only once the question is answered: an update accepted over it couldn't quit the app, whose forced end then counted as another crash (#1344).
@@ -127,7 +127,7 @@ static RETRY_PENDING: AtomicBool = AtomicBool::new(false);
 /// In order, once no modal dialog holds the manager or config: blocking on them from inside its event loop hung the app for good.
 pub fn when_unlocked(action: impl FnOnce(&'static MainWindow) + Send + 'static) {
 	WAITING.lock().unwrap().push_back(Box::new(action));
-	wx_utils::post_to_ui(run_waiting);
+	wx_tasks::post_to_ui(run_waiting);
 }
 
 fn run_waiting() {
@@ -138,7 +138,7 @@ fn run_waiting() {
 				thread::spawn(|| {
 					thread::sleep(Duration::from_millis(250));
 					RETRY_PENDING.store(false, Ordering::SeqCst);
-					wx_utils::post_to_ui(run_waiting);
+					wx_tasks::post_to_ui(run_waiting);
 				});
 			}
 			return;
@@ -187,7 +187,7 @@ pub fn quit_for_update() {
 	// macOS posts live-region announcements on the next run-loop iteration, so the window stays alive briefly without blocking the UI thread.
 	thread::spawn(|| {
 		thread::sleep(Duration::from_secs(2));
-		wx_utils::post_to_ui(|| close_dialogs_then_quit(DIALOG_CLOSE_TRIES));
+		wx_tasks::post_to_ui(|| close_dialogs_then_quit(DIALOG_CLOSE_TRIES));
 	});
 }
 
@@ -200,7 +200,7 @@ fn close_dialogs_then_quit(tries: u32) {
 		tracing::info!("closing a dialog for the update");
 		thread::spawn(move || {
 			thread::sleep(Duration::from_millis(100));
-			wx_utils::post_to_ui(move || close_dialogs_then_quit(tries - 1));
+			wx_tasks::post_to_ui(move || close_dialogs_then_quit(tries - 1));
 		});
 		return;
 	}
@@ -223,6 +223,6 @@ fn end_event_loop() {
 	app.exit_main_loop();
 	thread::spawn(|| {
 		thread::sleep(Duration::from_millis(100));
-		wx_utils::post_to_ui(end_event_loop);
+		wx_tasks::post_to_ui(end_event_loop);
 	});
 }

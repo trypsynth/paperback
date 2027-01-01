@@ -3,10 +3,7 @@ use paperback_core::config::default_window_hotkey;
 use paperback_core::config::{ActionId, KeyChord, ShortcutCategory, ShortcutsConfig};
 #[cfg(any(target_os = "windows", target_os = "linux"))]
 use patois::t;
-use wx_utils::{
-	shortcuts,
-	shortcuts::{ShortcutModel, TabScope},
-};
+use wx_keymap::{ShortcutModel, TabScope};
 use wxdragon::prelude::*;
 
 /// Everything the Keyboard Shortcuts dialog edits: the menu commands, and the window hotkey, which only Windows and Linux register.
@@ -81,7 +78,7 @@ impl ShortcutModel for CategorizedShortcuts {
 		match action {
 			Shortcut::Command(action) => self.0.shortcuts.get_chord(action),
 			#[cfg(any(target_os = "windows", target_os = "linux"))]
-			Shortcut::WindowHotkey => self.0.window_hotkey.clone(),
+			Shortcut::WindowHotkey => self.0.window_hotkey,
 		}
 	}
 
@@ -118,5 +115,5 @@ impl ShortcutModel for CategorizedShortcuts {
 }
 
 pub fn prompt_for_shortcuts(parent: &dyn WxWidget, initial: &Keymap) -> Option<Keymap> {
-	shortcuts::prompt_for_shortcuts(parent, &CategorizedShortcuts(initial.clone())).map(|updated| updated.0)
+	wx_keymap::prompt_for_shortcuts(parent, &CategorizedShortcuts(initial.clone())).map(|updated| updated.0)
 }
