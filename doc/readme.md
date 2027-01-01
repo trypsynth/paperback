@@ -625,7 +625,7 @@ See [Scribe for Documents](#scribe-for-documents). This tab is on Windows and ma
 
 ## pb, the command line tool
 
-`pb` converts any document Paperback can open to plain text, HTML, or Markdown. It comes with Paperback. On Windows, the installer can add it to your `PATH`. On Linux, the setup dialog does it.
+`pb` converts any document Paperback can open to plain text, HTML, Markdown, or braille. It comes with Paperback. On Windows, the installer can add it to your `PATH`. On Linux, the setup dialog does it.
 
 This shows a book as text:
 
@@ -639,9 +639,15 @@ This converts every PDF in a folder to Markdown, and puts the results in a folde
 pb *.pdf --format markdown --output-dir out
 ```
 
+This translates a book to braille, for an embosser or a braille display:
+
+```
+pb book.epub --format brf --output book.brf
+```
+
 These are the options you're most likely to want, and `pb --help` has the rest:
 
-* `-f` or `--format`: `text`, `html`, or `markdown`.
+* `-f` or `--format`: `text`, `html`, `markdown`, or `brf`.
 * `-o` or `--output`: The file to write, for one document.
 * `--output-dir`: The folder to write to, for several.
 * `--force`: Replace files that are already there.
@@ -649,6 +655,8 @@ These are the options you're most likely to want, and `pb --help` has the rest:
 * `--pages`, `--lines`, or `--percent`: Convert only part, such as `--pages 5-10,55`.
 * `--ocr-image-pages`: Read scanned pages with OCR.
 * `--layout`: How to read PDF pages: `automatic`, `columns`, `lines`, or `drawn-lines`.
+* `--braille-table`: The braille table to use, if you don't want Unified English Braille grade 2. `pb --list-braille-tables` lists them.
+* `--cells-per-line` and `--lines-per-page`: The size of a page of braille, which is 40 by 25 unless you change it. `--cells-per-line 0` puts each paragraph on one line, for a braille display that wraps lines itself.
 * `--metadata`: Show the title, author, and so on.
 * `--password`: The document's password.
 * `--no-prompt`: Never stop to ask for a password. This is for scripts.

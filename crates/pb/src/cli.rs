@@ -1,10 +1,13 @@
 use std::path::PathBuf;
 
 use clap::{Parser, ValueEnum};
-use paperback_core::document::PageLayout;
+use paperback_core::{
+	document::PageLayout,
+	export::brf::{DEFAULT_CELLS_PER_LINE, DEFAULT_LINES_PER_PAGE},
+};
 
 #[derive(Parser)]
-#[command(name = "pb", version = env!("PB_DISPLAY_VERSION"), about = "Convert any document to text, HTML, or Markdown")]
+#[command(name = "pb", version = env!("PB_DISPLAY_VERSION"), about = "Convert any document to text, HTML, Markdown, or braille")]
 pub struct Cli {
 	/// Input document files, patterns or http(s) links. `*` and `?` are expanded, so the same command line works on Windows. Quote a link that holds ? or &
 	#[arg(required_unless_present_any = ["list_formats", "list_braille_tables", "list_encodings", "files_from"], num_args = 1..)]
@@ -15,15 +18,21 @@ pub struct Cli {
 	/// List the formats pb can read, and the extensions it knows them by
 	#[arg(long)]
 	pub list_formats: bool,
-	/// List the braille tables Braille Ready Files and PEF books can be read with, for --braille-table
+	/// List the braille tables for --braille-table
 	#[arg(long)]
 	pub list_braille_tables: bool,
-	/// The braille table to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb, used even for a book that names or looks to be in another code (default: en-ueb-g2.ctb, Unified English Braille grade 2, or EBAE for an English book in EBAE)
+	/// The braille table to translate to braille with for --format brf, and to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb, used even for a book that names or looks to be in another code (default: en-ueb-g2.ctb, Unified English Braille grade 2, or EBAE for an English book in EBAE)
 	#[arg(long, value_name = "TABLE")]
 	pub braille_table: Option<String>,
 	/// Keep braille books in braille, as Unicode braille, instead of back-translating them to print. --braille-table still says which braille a BRF is written in
 	#[arg(long)]
 	pub keep_braille: bool,
+	/// How many cells a line of braille holds, for --format brf; 0 puts each paragraph on one line, without pages, for a braille display that wraps lines itself
+	#[arg(long, value_name = "CELLS", default_value_t = DEFAULT_CELLS_PER_LINE)]
+	pub cells_per_line: usize,
+	/// How many lines a page of braille holds, for --format brf; 0 doesn't divide the braille into pages
+	#[arg(long, value_name = "LINES", default_value_t = DEFAULT_LINES_PER_PAGE)]
+	pub lines_per_page: usize,
 	/// List the encodings text files can be read in, for --encoding
 	#[arg(long)]
 	pub list_encodings: bool,
@@ -110,7 +119,7 @@ impl Cli {
 	}
 }
 
-#[derive(Clone, Copy, ValueEnum)]
+#[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum)]
 pub enum Format {
 	#[value(alias = "txt")]
 	Text,
@@ -118,6 +127,8 @@ pub enum Format {
 	Html,
 	#[value(alias = "md")]
 	Markdown,
+	/// Braille in North American Braille ASCII, for an embosser or a braille display
+	Brf,
 }
 
 impl Format {
@@ -127,6 +138,7 @@ impl Format {
 			Self::Text => "txt",
 			Self::Html => "html",
 			Self::Markdown => "md",
+			Self::Brf => "brf",
 		}
 	}
 }
@@ -262,6 +274,14 @@ mod tests {
 	}
 
 	#[test]
+	fn reads_the_size_of_a_braille_page() {
+		let cli = parse(&["pb", "b.epub", "-f", "brf"]);
+		assert_eq!((cli.format, cli.cells_per_line, cli.lines_per_page), (Format::Brf, 40, 25));
+		let cli = parse(&["pb", "b.epub", "-f", "brf", "--cells-per-line", "0", "--lines-per-page", "28"]);
+		assert_eq!((cli.cells_per_line, cli.lines_per_page), (0, 28));
+	}
+
+	#[test]
 	fn reads_the_page_layout() {
 		assert_eq!(parse(&["pb", "b.pdf", "--layout", "columns"]).page_layout(), PageLayout::Columns);
 		assert_eq!(parse(&["pb", "b.pdf", "--no-join-paragraphs"]).page_layout(), PageLayout::DrawnLines);
@@ -370,9 +390,11 @@ mod tests {
 		assert_eq!(Format::Text.extension(), "txt");
 		assert_eq!(Format::Html.extension(), "html");
 		assert_eq!(Format::Markdown.extension(), "md");
-		let mut extensions = [Format::Text, Format::Html, Format::Markdown].map(Format::extension).to_vec();
+		assert_eq!(Format::Brf.extension(), "brf");
+		let mut extensions =
+			[Format::Text, Format::Html, Format::Markdown, Format::Brf].map(Format::extension).to_vec();
 		extensions.sort_unstable();
 		extensions.dedup();
-		assert_eq!(extensions.len(), 3, "two formats would write over each other's names");
+		assert_eq!(extensions.len(), 4, "two formats would write over each other's names");
 	}
 }

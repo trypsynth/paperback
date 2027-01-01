@@ -12,7 +12,10 @@ use anyhow::{Context, Error, Result, bail};
 use clap::Parser;
 use paperback_core::{
 	document::{Document, DocumentHandle, ParserContext},
-	export::{self, ExportFormat},
+	export::{
+		self, ExportFormat,
+		brf::{self, BrfOptions},
+	},
 	parser::{PasswordRequired, braille, parse_document},
 	util::encoding::TextEncoding,
 };
@@ -397,7 +400,8 @@ impl<'a> Converter<'a> {
 			.with_page_layout(cli.page_layout())
 			.with_braille_table(cli.braille_table.as_deref().map_or(braille::DEFAULT_TABLE, braille::chosen_table))
 			.with_braille_table_fixed(cli.braille_table.is_some())
-			.with_keep_braille(cli.keep_braille)
+			// A braille book goes to a BRF in the braille it came in, which translating its print again could only lose.
+			.with_keep_braille(cli.keep_braille || cli.format == Format::Brf)
 			.with_encoding(cli.encoding.as_deref().and_then(TextEncoding::for_name));
 		// Stripping repeated page-edge lines can cost real sentences (see `ParserContext::strip_running_text`), hence `--keep-repeated`.
 		context = context.with_strip_running_text(!cli.keep_repeated);
@@ -449,8 +453,22 @@ impl<'a> Converter<'a> {
 			(false, Format::Text) => doc.buffer.content,
 			(false, Format::Html) => export::render(&DocumentHandle::new(doc), ExportFormat::Html).into_owned(),
 			(false, Format::Markdown) => export::render(&DocumentHandle::new(doc), ExportFormat::Markdown).into_owned(),
+			(false, Format::Brf) => braille(cli, doc, context.braille_table, shown)?,
 		})
 	}
+}
+
+fn braille(cli: &Cli, doc: Document, table: &'static str, shown: &str) -> Result<String> {
+	let options = BrfOptions { table, cells_per_line: cli.cells_per_line, lines_per_page: cli.lines_per_page };
+	let brf = brf::render(&DocumentHandle::new(doc), &options)
+		.with_context(|| format!("{shown} could not be written in braille"))?;
+	if brf.is_wrong_table() {
+		eprintln!(
+			"pb: {shown}: the braille table {table} has no braille for {} of its {} letters; pass --braille-table with one for its language",
+			brf.unknown_letters, brf.letters
+		);
+	}
+	Ok(brf.text)
 }
 
 /// `--force` covers files there before pb started; two documents in one run wanting one name is pb's own naming, so `written` refuses it regardless.

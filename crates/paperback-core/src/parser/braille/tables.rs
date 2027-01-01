@@ -1,8 +1,8 @@
 //! The liblouis tables built into the binary, and the back-translators built from them.
 use anyhow::{Context, Result};
 pub use braille_kit::{BrailleCode, Table as BrailleTable};
-use braille_kit::{Tables, ascii::BrailleAscii};
-use louis::{Direction, Translator};
+use braille_kit::{Tables, ascii::BrailleAscii, cell::is_eight_dot as is_eight_dot_cell};
+use louis::{Direction, TableProvider, Translator};
 
 /// The commonest code in Braille Ready Files, which a reader who has not picked a table most likely has.
 pub const DEFAULT_TABLE: &str = "en-ueb-g2.ctb";
@@ -59,4 +59,45 @@ pub fn back_translator(name: &str) -> Result<(Translator, BrailleAscii)> {
 	let translator = Translator::with_provider(&[name], Direction::Backward, tables)
 		.with_context(|| format!("Braille table '{name}' could not be read"))?;
 	Ok((translator, tables.braille_ascii(name)?))
+}
+
+/// What [`forward_translator`] writes a character its table doesn't know as: all eight dots, which in six-dot braille is a full cell. The full cell itself is a letter in many languages, such as é in French.
+pub(crate) const UNKNOWN_CELL: char = '\u{28ff}';
+
+/// Paperback's tables, with one more that says how to write an unknown character, which liblouis otherwise spells out as a hex code in the middle of the text.
+struct TablesWithUnknownCell;
+
+impl TablesWithUnknownCell {
+	const NAME: &str = "paperback-unknown-cell";
+}
+
+impl TableProvider for TablesWithUnknownCell {
+	fn table(&self, name: &str) -> Option<String> {
+		if name == Self::NAME { Some("undefined 12345678\n".to_string()) } else { TableProvider::table(tables(), name) }
+	}
+}
+
+/// A translator from print to braille for the table `name`.
+///
+/// # Errors
+///
+/// Returns an error if there is no such table, or louis-rs cannot compile it.
+pub(crate) fn forward_translator(name: &str) -> Result<Translator> {
+	Translator::with_provider(&[name, TablesWithUnknownCell::NAME], Direction::Forward, &TablesWithUnknownCell)
+		.with_context(|| format!("Braille table '{name}' could not be read"))
+}
+
+/// Whether the table `name`, which `translator` was built from, is for eight-dot braille, which no Braille Ready File can hold.
+pub(crate) fn is_eight_dot(name: &str, translator: &Translator) -> bool {
+	let metadata = |key| tables().table(name).and_then(|table| table.get(key));
+	let says_eight = metadata("dots") == Some("8");
+	// The metadata alone misleads both ways: many computer braille tables have none, and some literary ones say 8 for the sake of a few signs. A literary table that says nothing can still write foreign letters with eight dots.
+	let is_literary = metadata("type") == Some("literary");
+	if says_eight == is_literary {
+		translator
+			.translate("abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789")
+			.contains(|cell| cell != UNKNOWN_CELL && is_eight_dot_cell(cell))
+	} else {
+		says_eight
+	}
 }

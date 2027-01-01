@@ -21,7 +21,10 @@ use braille_kit::{
 use louis::{Emphasis, TranslationOptions, Translator};
 use rayon::prelude::*;
 
-pub(crate) use self::document::{back_translate_document, keep_braille_document};
+pub(crate) use self::{
+	document::{back_translate_document, keep_braille_document},
+	tables::{UNKNOWN_CELL, forward_translator, is_eight_dot},
+};
 
 /// Whether the book at `path` is read with a braille table a reader can choose for it alone: a Braille Ready File, a PEF book, or a BARD book's package.
 #[must_use]

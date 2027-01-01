@@ -1,4 +1,5 @@
 pub mod annotations;
+pub mod brf;
 pub mod html;
 pub mod markdown;
 
