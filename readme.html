@@ -88,6 +88,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li><a href="#changing-how-documents-are-read">Changing how documents are read</a><ul>
 <li><a href="#pdfs-that-read-out-of-order">PDFs that read out of order</a></li>
 <li><a href="#text-files-full-of-the-wrong-letters">Text files full of the wrong letters</a></li>
+<li><a href="#blank-lines-in-text-files">Blank lines in text files</a></li>
 <li><a href="#math">Math</a></li>
 <li><a href="#links-pictures-and-tables">Links, pictures, and tables</a></li>
 <li><a href="#books-with-more-than-one-version">Books with more than one version</a></li>
@@ -332,6 +333,8 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <p>Paperback also takes out headers and footers that repeat on every page. If that removes something you wanted, turn off “Remove repeated page headers and footers” on the Documents tab.</p>
 <h3 id="text-files-full-of-the-wrong-letters">Text files full of the wrong letters</h3>
 <p>An old text file may not say which character encoding it uses, and Paperback sometimes guesses wrong. Choose the right one from View &gt; Reopen with Encoding, and Paperback remembers it for that file. This works for plain text, HTML, Markdown, and reStructuredText.</p>
+<h3 id="blank-lines-in-text-files">Blank lines in text files</h3>
+<p>Where a TXT or RTF file has several blank lines in a row, Paperback shows one. To have none at all, turn on “Remove blank lines from TXT and RTF documents” on the Documents tab. Leave it off for books whose lines are broken at a fixed width, such as Project Gutenberg’s, where a blank line is what ends a paragraph.</p>
 <h3 id="math">Math</h3>
 <p>“Show math as” on the Documents tab of Settings chooses how formulas are written in the text: AsciiMath (<code>x^2 + 1/2</code>), plain words, Nemeth braille, or Unified English Braille. Read aloud always says them in words. <code>Enter</code> on a formula opens it for your screen reader’s own math commands.</p>
 <p>Paperback reads text between dollar signs in Markdown as math. If your files use dollar signs for prices, turn that off on the same tab.</p>
