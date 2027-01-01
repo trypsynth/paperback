@@ -45,6 +45,7 @@ impl Parser for BopfParser {
 		let mut document = Document::new().with_title(title).with_author(package.author);
 		document.set_buffer(buffer);
 		document.toc_items = toc;
+		document.is_from_braille = true;
 		Ok(document)
 	}
 }

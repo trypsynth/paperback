@@ -59,7 +59,9 @@ impl Parser for EbrailleParser {
 			.context("eBraille container names no package document")?;
 		let read = |rendition: &Rendition| {
 			let context = ParserContext { rendition: Some(rendition.path.clone()), ..context.clone() };
-			Ok::<_, anyhow::Error>(parse_epub(&context)?.with_usual_rendition(Some(&usual.path)))
+			let mut document = parse_epub(&context)?.with_usual_rendition(Some(&usual.path));
+			document.is_from_braille = true;
+			Ok::<_, anyhow::Error>(document)
 		};
 		let print = match chosen {
 			None => print,
@@ -137,7 +139,13 @@ mod book_tests {
 	use zip::{ZipWriter, write::SimpleFileOptions};
 
 	use super::*;
-	use crate::{document::MarkerType, parser::epub::EpubParser, util::test_support::TempDir};
+	use crate::{
+		document::{MarkerType, ParseSettings},
+		export::brf::BrfOptions,
+		parser::epub::EpubParser,
+		session::DocumentSession,
+		util::test_support::TempDir,
+	};
 
 	const PACKAGE: &str = r#"<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Max at the Zoo</dc:title><dc:identifier id="id">zoo</dc:identifier><dc:language>en-US</dc:language><dc:language>en-Brai-US</dc:language><meta property="a11y:brailleSystem">UEB grade2</meta><meta property="a11y:brailleCellType">6</meta></metadata><manifest><item id="nav" href="index.html" media-type="application/xhtml+xml" properties="nav"/><item id="one" href="ebraille/one.html" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="one"/></spine></package>"#;
 	const NAV: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>toc</title></head><body><nav epub:type="toc"><ol><li><a href="ebraille/one.html#zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</a></li></ol></nav><nav epub:type="page-list"><ol><li><a href="ebraille/one.html#page1">⠼⠁</a></li></ol></nav></body></html>"#;
@@ -302,6 +310,24 @@ mod book_tests {
 			let heading =
 				document.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Heading1).expect("a heading");
 			assert_eq!(heading.text, "⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕");
+		}
+	}
+
+	#[test]
+	fn a_book_read_in_print_is_exported_in_its_braille() {
+		let dir = TempDir::new("ebraille-export");
+		let package =
+			PACKAGE.replace("<dc:language>en-Brai-US</dc:language>", "").replace("ebraille/one.html", "one.html");
+		let chapter = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml"><head><title>one</title></head><body><p>In print.</p></body></html>"#;
+		let book = write_book(&dir, "zoo.ebrl", Some((&package, chapter, TEXTUAL)));
+		for rendition in [None, Some("original/package.opf"), Some("package.opf")] {
+			for keep_braille in [false, true] {
+				let settings =
+					ParseSettings { rendition: rendition.map(str::to_owned), keep_braille, ..ParseSettings::default() };
+				let session = DocumentSession::new(&book, "", "", settings).expect("read the book");
+				let brf = session.to_brf("", &BrfOptions::default()).expect("export the book");
+				assert!(brf.text.contains(",MAX 0 A LL MONKEY4"), "{rendition:?}, {keep_braille}: {}", brf.text);
+			}
 		}
 	}
 }

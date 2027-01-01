@@ -172,6 +172,63 @@ pub(super) fn handle_export_to_markdown(frame: &Frame, dm: &Rc<Mutex<DocumentMan
 	);
 }
 
+pub(super) fn handle_export_to_braille(
+	frame: &Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+) {
+	let (path, stem, is_from_braille) = {
+		let Ok(dm_ref) = dm.try_lock() else {
+			return;
+		};
+		let Some(tab) = dm_ref.active_tab() else {
+			return;
+		};
+		(tab.file_path.clone(), export_stem(tab), tab.session.is_from_braille())
+	};
+	let brf = loop {
+		let Some(options) = dialogs::show_export_braille_dialog(frame, config, !is_from_braille) else {
+			return;
+		};
+		let rendered = {
+			let Ok(dm_ref) = dm.try_lock() else {
+				return;
+			};
+			// Another document can have opened in front while the dialog was up.
+			let Some(tab) = dm_ref.find_tab_by_path(&path).and_then(|index| dm_ref.get_tab(index)) else {
+				return;
+			};
+			let forced_extension = config.lock().unwrap().get_document_format(&path.to_string_lossy());
+			let _busy = BusyCursor::new(None);
+			tab.session.to_brf(&forced_extension, &options)
+		};
+		match rendered {
+			Ok(brf) if brf.is_wrong_table() && !dialogs::confirm_wrong_table(frame) => {}
+			Ok(brf) => break brf,
+			Err(error) => {
+				tracing::error!(path = %path.display(), table = options.table, error = format!("{error:#}"), "failed to translate document to braille");
+				show_export_failed(frame);
+				return;
+			}
+		}
+	};
+	let dialog = FileDialog::builder(frame)
+		// TRANSLATORS: Title of the file save dialog when exporting a document to braille
+		.with_message(&t("Export document to braille"))
+		.with_default_file(&format!("{stem}.brf"))
+		// TRANSLATORS: File filter shown in the "Export to braille" save dialog
+		.with_wildcard(&t("Braille Ready Files (*.brf)|*.brf|All files (*.*)|*.*"))
+		.with_style(FileDialogStyle::Save | FileDialogStyle::OverwritePrompt)
+		.build();
+	if dialog.show_modal() == ID_OK
+		&& let Some(path) = dialog.get_path()
+		&& let Err(error) = fs::write(&path, brf.text)
+	{
+		tracing::error!(path = %path, %error, "failed to export document to braille");
+		show_export_failed(frame);
+	}
+}
+
 pub(super) fn handle_export_selection(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>) {
 	// TRANSLATORS: Title of the file save dialog and info dialog when exporting selected text
 	let caption = t("Export selection");
@@ -452,10 +509,7 @@ fn export_document_as(
 	wildcard: &str,
 	dialog_title: &str,
 ) {
-	let default_name =
-		// TRANSLATORS: Fallback file name stem used when the document's path has no file stem
-		tab.local_path().file_stem().map_or_else(|| t("document"), |s| s.to_string_lossy().to_string());
-	let default_file = format!("{default_name}.{extension}");
+	let default_file = format!("{}.{extension}", export_stem(tab));
 	let dialog = FileDialog::builder(frame)
 		.with_message(dialog_title)
 		.with_default_file(&default_file)
@@ -467,13 +521,21 @@ fn export_document_as(
 		&& let Err(e) = tab.session.export_as(&path, format)
 	{
 		tracing::error!(path = %path, error = %e, format = ?format, "failed to export document");
-		let dialog =
-			// TRANSLATORS: Error dialog shown when exporting a document to another format fails
-			MessageDialog::builder(frame, &t("Failed to export document."), &t("Error"))
-				.with_style(MessageDialogStyle::OK | MessageDialogStyle::IconError | MessageDialogStyle::Centre)
-				.build();
-		dialog.show_modal();
+		show_export_failed(frame);
 	}
+}
+
+fn export_stem(tab: &DocumentTab) -> String {
+	// TRANSLATORS: Fallback file name stem used when the document's path has no file stem
+	tab.local_path().file_stem().map_or_else(|| t("document"), |s| s.to_string_lossy().to_string())
+}
+
+fn show_export_failed(frame: &Frame) {
+	// TRANSLATORS: Error dialog shown when exporting a document to another format fails
+	MessageDialog::builder(frame, &t("Failed to export document."), &t("Error"))
+		.with_style(MessageDialogStyle::OK | MessageDialogStyle::IconError | MessageDialogStyle::Centre)
+		.build()
+		.show_modal();
 }
 
 #[cfg(test)]

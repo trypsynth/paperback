@@ -47,6 +47,8 @@ pub struct Document {
 	pub renditions: Option<Renditions>,
 	/// Blank lines are only spacing, as in plain text and RTF, where writers often leave several in a row; the display step thins them out.
 	pub(crate) has_loose_blank_lines: bool,
+	/// The file holds the document in braille, whether it was read as braille or as print.
+	pub(crate) is_from_braille: bool,
 }
 
 impl Document {
@@ -67,6 +69,7 @@ impl Document {
 			notes: Vec::new(),
 			renditions: None,
 			has_loose_blank_lines: false,
+			is_from_braille: false,
 		}
 	}
 

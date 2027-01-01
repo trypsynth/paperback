@@ -329,6 +329,8 @@ If a file changes while you have it open, Paperback reads it again and keeps you
 
 `Ctrl+E` exports the document as plain text. File > Export also has HTML and Markdown, which keep headings, links, and lists. Tools > Export Selection exports only the text you've selected, in any of the three.
 
+File > Export > Export to Braille makes a BRF file, for an embosser or a braille display. Choose the braille code, how many cells fit on a line, and how many lines fit on a page. Next time, Paperback starts from what you chose last. If the code has no braille for many of the document's letters, as when you export a Russian book in an English code, Paperback asks before it exports. Braille books keep the braille they came in, so for those you only choose the page size.
+
 To convert a lot of files at once, use [pb](#pb-the-command-line-tool).
 
 ## Scribe for Documents
@@ -481,7 +483,7 @@ One shortcut works from any program on Windows and Linux: `Ctrl+Alt+P` shows or 
 * `Ctrl+Alt+E`: Export bookmarks and notes as text or HTML.
 * `Ctrl+Q`: Exit.
 
-Scan Document, Save Scan As, and exporting to HTML and Markdown don't have shortcuts until you give them some.
+Scan Document, Save Scan As, and exporting to HTML, Markdown, and braille don't have shortcuts until you give them some.
 
 ### Edit
 

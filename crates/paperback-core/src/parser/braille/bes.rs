@@ -36,6 +36,7 @@ impl Parser for BesParser {
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.toc_items = build_toc_from_buffer(&buffer);
 		document.set_buffer(buffer);
+		document.is_from_braille = true;
 		Ok(document)
 	}
 }

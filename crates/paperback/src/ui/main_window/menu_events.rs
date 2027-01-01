@@ -154,6 +154,9 @@ impl MainWindow {
 				menu_ids::EXPORT_TO_MARKDOWN => {
 					menu_file::handle_export_to_markdown(&frame_copy, &dm);
 				}
+				menu_ids::EXPORT_TO_BRAILLE => {
+					menu_file::handle_export_to_braille(&frame_copy, &dm, &config);
+				}
 				menu_ids::EXPORT_SELECTION => {
 					menu_file::handle_export_selection(&frame_copy, &dm);
 				}

@@ -36,8 +36,8 @@ pub use self::{
 	bes::BesParser,
 	bopf::BopfParser,
 	tables::{
-		BrailleCode, BrailleTable, DEFAULT_TABLE, back_translator, braille_tables, chosen_table, table_for_code,
-		table_name,
+		BrailleCode, BrailleTable, DEFAULT_TABLE, back_translator, braille_tables, chosen_six_dot_table, chosen_table,
+		six_dot_tables, table_for_code, table_name,
 	},
 };
 use crate::{
@@ -78,6 +78,7 @@ impl Parser for BrfParser {
 		tracing::debug!(path = %context.file_path, table = context.braille_table, pages = pages.len(), "parsed BRF file");
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.set_buffer(buffer);
+		document.is_from_braille = true;
 		Ok(document)
 	}
 }
@@ -122,6 +123,7 @@ impl Parser for PefParser {
 			Document::new().with_title(title).with_author(pef.dublin_core("creator").unwrap_or_default().to_owned());
 		document.set_buffer(buffer);
 		document.toc_items = toc;
+		document.is_from_braille = true;
 		Ok(document)
 	}
 }
