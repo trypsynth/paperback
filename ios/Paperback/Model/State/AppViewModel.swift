@@ -230,7 +230,8 @@ final class AppViewModel {
 		do {
 			let session = try Self.openSession(
 				path: path, password: password ?? configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings())
+				pageLayout: configManager.pageLayoutFor(path: path),
+				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings())
 			activeTabId = addTab(url: url, session: session, scopeStarted: scopeStarted)
 			if track {
 				configManager.addRecentDocument(path: path)
@@ -252,16 +253,16 @@ final class AppViewModel {
 	nonisolated private static let language = Locale.preferredLanguages.first
 
 	nonisolated private static func openSession(
-		path: String, password: String, pageLayout: PageLayout, display: DisplaySettings
+		path: String, password: String, pageLayout: PageLayout, encoding: String?, display: DisplaySettings
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			display: display, language: language)
+			encoding: encoding, display: display, language: language)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.
 	var activeDocumentPageLayout: PageLayout?? {
-		_ = pageLayoutRevision
+		_ = ownSettingsRevision
 		guard let path = activeDocPath, configManager.pageLayoutAppliesTo(path: path) else { return nil }
 		return .some(configManager.getDocumentPageLayout(path: path))
 	}
@@ -275,23 +276,39 @@ final class AppViewModel {
 		configManager.setDocumentPageLayout(path: path, layout: layout)
 		configManager.flush()
 		if configManager.pageLayoutFor(path: path) != before { readAgain([tab]) }
-		pageLayoutRevision += 1
+		ownSettingsRevision += 1
 	}
 
-	/// The document's own layout lives only in the core, so the menu showing it is told of a change through this.
-	private(set) var pageLayoutRevision = 0
+	/// Nil when the active document isn't text whose encoding can be chosen; the inner value is the chosen encoding's name, nil to detect it.
+	var activeDocumentEncoding: String?? {
+		_ = ownSettingsRevision
+		guard let tab = activeTab, tab.session?.takesTextEncoding() == true else { return nil }
+		return .some(configManager.getDocumentEncoding(path: tab.url.path(percentEncoded: false)))
+	}
 
-	/// Kept so a test can wait for the documents a page layout change reads again.
+	func setActiveDocumentEncoding(_ encoding: String?) {
+		guard let tab = activeTab, let current = activeDocumentEncoding, encoding != current else { return }
+		configManager.setDocumentEncoding(path: tab.url.path(percentEncoded: false), encoding: encoding)
+		configManager.flush()
+		readAgain([tab])
+		ownSettingsRevision += 1
+	}
+
+	/// The document's own layout and encoding live only in the core, so the menus showing them are told of a change through this.
+	private(set) var ownSettingsRevision = 0
+
+	/// Kept so a test can wait for the documents a change of page layout or encoding reads again.
 	@ObservationIgnored private(set) var readAgainTask: Task<Void, Never>?
 
-	/// Parsed off the main thread, as at launch, since a long PDF takes a while; each waits for the one before, and is dropped if the layout changed again while it parsed.
+	/// Parsed off the main thread, as at launch, since a long PDF takes a while; each waits for the one before, and is dropped if a setting changed again while it parsed.
 	/// `sameText` is for a display setting, which leaves the parsed text alone, so the place carries over exactly.
 	private func readAgain(_ readTabs: [DocumentTab], sameText: Bool = false) {
 		let requests = readTabs.map { tab in
 			let path = tab.url.path(percentEncoded: false)
 			return ReadAgainRequest(
 				id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path), display: configManager.displaySettings())
+				pageLayout: configManager.pageLayoutFor(path: path),
+				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings())
 		}
 		guard !requests.isEmpty else { return }
 		let previous = readAgainTask
@@ -301,11 +318,12 @@ final class AppViewModel {
 				requests.map { request in
 					try? Self.openSession(
 						path: request.path, password: request.password, pageLayout: request.pageLayout,
-						display: request.display)
+						encoding: request.encoding, display: request.display)
 				}
 			}.value
 			for (request, session) in zip(requests, sessions) {
 				guard let session, configManager.pageLayoutFor(path: request.path) == request.pageLayout,
+					configManager.getDocumentEncoding(path: request.path) == request.encoding,
 					configManager.displaySettings() == request.display
 				else {
 					continue
@@ -376,6 +394,7 @@ final class AppViewModel {
 			let pageLayout = configManager.pageLayoutFor(path: url.path(percentEncoded: false))
 			return RestoreRequest(
 				path: path, url: url, password: password, pageLayout: pageLayout,
+				encoding: configManager.getDocumentEncoding(path: url.path(percentEncoded: false)),
 				display: configManager.displaySettings(),
 				scopeStarted: url.startAccessingSecurityScopedResource())
 		}
@@ -385,7 +404,7 @@ final class AppViewModel {
 					Result {
 						try Self.openSession(
 							path: request.url.path(percentEncoded: false), password: request.password,
-							pageLayout: request.pageLayout, display: request.display)
+							pageLayout: request.pageLayout, encoding: request.encoding, display: request.display)
 					}
 				}
 			}.value
@@ -874,6 +893,7 @@ private struct RestoreRequest: Sendable {
 	let url: URL
 	let password: String
 	let pageLayout: PageLayout
+	let encoding: String?
 	let display: DisplaySettings
 	let scopeStarted: Bool
 }
@@ -883,6 +903,7 @@ private struct ReadAgainRequest: Sendable {
 	let path: String
 	let password: String
 	let pageLayout: PageLayout
+	let encoding: String?
 	let display: DisplaySettings
 }
 

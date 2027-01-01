@@ -364,7 +364,7 @@ pub struct LinkListFfi {
 #[cfg(feature = "uniffi")]
 #[uniffi::export]
 impl DocumentSession {
-	// Optional because the iOS app has no choice of encoding yet. `language` is the reader's, as a language tag.
+	// `language` is the reader's, as a language tag.
 	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(

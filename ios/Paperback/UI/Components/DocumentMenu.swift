@@ -121,6 +121,9 @@ struct DocumentMenu: View {
 		if let layout = viewModel.activeDocumentPageLayout {
 			pageLayoutPicker(layout)
 		}
+		if let encoding = viewModel.activeDocumentEncoding {
+			encodingPicker(encoding)
+		}
 		Button {
 			viewModel.navigation.showDocumentInfo = true
 		} label: {
@@ -163,6 +166,20 @@ struct DocumentMenu: View {
 		} label: {
 			// TRANSLATORS: Submenu of the document actions menu choosing how the open PDF or XPS document's pages are put in reading order and paragraphs
 			Label(t("Page Layout"), systemImage: "doc.text")
+		}
+		.pickerStyle(.menu)
+	}
+
+	private func encodingPicker(_ encoding: String?) -> some View {
+		Picker(selection: Binding(get: { encoding }, set: { viewModel.setActiveDocumentEncoding($0) })) {
+			// TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
+			Text(t("Detect Automatically")).tag(String?.none)
+			ForEach(viewModel.configManager.textEncodings(), id: \.name) { choice in
+				Text(choice.label).tag(String?.some(choice.name))
+			}
+		} label: {
+			// TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
+			Label(t("Reopen with Encoding"), systemImage: "character.book.closed")
 		}
 		.pickerStyle(.menu)
 	}
