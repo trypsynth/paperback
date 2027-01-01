@@ -1,5 +1,100 @@
 # Changelog
 
+## Version 1.4
+
+### Added
+
+#### Books in Several Versions
+* An EPUB that holds more than one version of its text, such as a novel and its translation, or a Bible in several, opens in the version for your language. `F8` and `Shift+F8` go to the next and previous version and keep you at the same passage, and `Ctrl+F8` (`Cmd+F8` on macOS) lists them all. Paperback remembers the version you choose, and your bookmarks and notes come along to each one.
+* On iOS and Android, these books open in your phone's language.
+
+#### Android
+* A new look, in Paperback's own colors, with a warm Paper Page and a choice of serif font for book text.
+* A Listen and Read switch under the tabs replaces the mode items in the menu. Listen shows the chapter and a larger passage, with a slider through the book.
+* Read draws a book's pictures, with their descriptions as captions.
+* With no book open, Paperback says what it does, and offers Open a Book and Try a Sample Book.
+
+#### Math
+* Show math as, in the Documents tab of Settings, and in Settings on iOS and Android, writes formulas as AsciiMath, plain words, Nemeth braille, or Unified English Braille. Read aloud always says them in words.
+* On iOS and Android, tapping a formula, or the Show Formula action, opens it on its own.
+
+#### Reading and Selecting
+* `F6` selects more each time you press it: the word, sentence, line, paragraph, page, and then the whole document. `Shift+F6` goes back a step, and `Ctrl+F6` reads the selection. On macOS and Linux there is no line step.
+* Tools > Export Selection saves only the text you've selected, as plain text, HTML, or Markdown.
+* Limit line length, in the Appearance tab of Settings, keeps lines to about the number of characters you choose. Screen readers read the shorter lines too.
+* Use Paper Color, in the background color setting, gives a warm page that suits your text color.
+* Hide images and figures, in the Documents tab of Settings, and in Settings on iOS and Android, takes pictures and their descriptions out of the text.
+* Remove blank lines from TXT and RTF documents, in the same places, takes out every blank line. Leave it off for books that mark paragraphs only with a blank line, such as Project Gutenberg's.
+* On Windows and macOS, turning off "Mark links in the text", in the Documents tab of Settings, stops screen readers saying "link" as you read. You can still move to links and follow them.
+
+#### Read Aloud
+* On Windows, SAPI 4 synthesizers, such as Microsoft Sam, Mary and Mike, TruVoice, and IBM ViaVoice, read aloud. Once one is installed, SAPI 4 is an engine of its own in the Audio tab of Settings. If an old synthesizer crashes, your book stays open and reading goes on.
+* On Windows, 32-bit SAPI 5 voices are listed with the others under SAPI 5. Each voice's name says whether it's 32-bit or 64-bit, and a check box hides the 32-bit voices that also have a 64-bit version.
+
+#### Braille
+* English braille books open in the code they're written in, EBAE or UEB. If Paperback gets one wrong, choose its code in View > Braille Code.
+* Bold, italic, and underlining in braille books are shown, and kept in HTML and Markdown exports.
+
+#### Scribe for Documents
+* The status bar shows how much of a PDF has been converted.
+* Save As, in My Documents, saves a converted document as an EPUB book, a Word document, a PDF, a web page, a braille file, a DAISY talking book, MP3 audio, or a MOBI book.
+
+#### New Formats
+* Kurzweil 1000 books (`.kes`), with their bookmarks, links, and notes. A book opens where Kurzweil 1000 left off the first time.
+* Single FLAC, Ogg, Opus, WAV, AIFF, and M4A audio files, with the chapters in Opus, Ogg, and FLAC files.
+* Braille files from Duxbury and MicroBraille (`.brl`).
+* Word and OpenDocument templates, `.prc` books, and Calibre's `.htmlz`.
+
+#### iOS
+* The table of contents says how far into the book each chapter starts.
+* Listen shows how far through the chapter you are, under the slider.
+
+#### General
+* A page layout that keeps every line apart in the PDF's own order, without looking for columns, so a table whose cells wrap over several lines keeps each cell together. It's in the Documents tab of Settings and in View > Page Layout, and the old setting that kept lines apart now carries over to it. `pb --layout drawn-lines` does the same.
+* Reopen with Encoding, in the View menu, and in More options on iOS and Android, sets the character encoding of one text, HTML, Markdown, or reStructuredText document whose letters come out wrong. `pb --encoding` does the same, and `pb --list-encodings` lists the encodings.
+
+#### pb
+* `--lines` and `--percent` convert only part of a document, as `--pages` does.
+* `--language` chooses which version of a book to convert, for one that holds versions in several languages.
+
+### Changed
+* Documents open in the background, so Paperback no longer freezes on a big one. A slow one shows a window with a Cancel button. At startup, the document you read last opens first.
+* Changing a setting, or a file that changes on disk, no longer freezes Paperback while it reads your documents again.
+* On macOS, Settings is a native preferences window. Each change applies as you make it, and you can leave the window open while you read.
+* Dialog buttons say what they do, such as Go, Open, Save, or Start, instead of OK. On macOS, the Table of Contents has no buttons, and dialogs that only had a Close button have lost it: `Return` goes to an entry, and `Escape` closes.
+* On Windows, menus show each shortcut as your keyboard layout has it.
+* A shortcut that needs an open document says so when there is none, instead of doing nothing.
+* Headings have more space above them, and the reading view has wider margins.
+* Line drawings with no background are drawn light on a dark page, on Windows, macOS, and iOS.
+* Several blank lines in a row in a TXT or RTF file are shown as one.
+* Formulas are read faster, and more symbols are recognized.
+* Text files in an older encoding, such as Windows-1250 or Windows-1251, are recognized more often when they're in the language Paperback or your system is set to.
+
+### Fixed
+
+#### General
+* Bookmarks, notes, and your reading position stay on their words when a document's text changes, such as when the file is edited or a setting changes how it's read.
+* A damaged document that used to close Paperback now only fails to open.
+* Paperback no longer stays running after its window closes for an update while a dialog is open.
+* Long PDFs with many pictures open much faster.
+
+#### Documents
+* Audible books in xHE-AAC, and some other Audible M4B files, play instead of staying silent.
+* Markdown task lists say whether each item is checked.
+* Markdown export writes real lists, with their nesting and numbers.
+* Short words in some PDFs, such as those made with Ghostscript's `ps2pdf`, no longer run together.
+* Windows help links that lead partway through a topic work.
+* PDF pages read by columns: a superscript, such as the 2 in O(n²), stays in its line instead of being read on a line of its own, and a page number set beside the last line of text is taken out instead of being read mid-sentence.
+
+#### macOS
+* VoiceOver no longer makes Paperback stop responding in books with many links.
+* Titles in the Table of Contents and Elements can no longer be edited by accident.
+
+#### iOS and Android
+* The table of contents shows a book's chapters right away when they're all under one entry.
+* iOS: audio books sound better, both at normal speed and sped up.
+* iOS: voices whose names looked the same, such as the Classic Voices, show their full names.
+
 ## Version 1.3
 
 ### Added
@@ -14,9 +109,6 @@
 * Save Scan As also saves a scan as JPEG images or a PDF. These keep the pictures only, not the recognized text.
 * On Windows, Scan Document works with document cameras, such as Freedom Scientific's PEARL. Each press of Scan Next Page takes one picture, and the picture is brightened for OCR.
 
-#### Read Aloud
-* On Windows, 32-bit voices read aloud too. SAPI 4 synthesizers, such as Microsoft Sam, Mary and Mike, TruVoice, and IBM ViaVoice, have an engine of their own in the Audio tab of Settings once one is installed, and 32-bit SAPI 5 voices are listed with the others under SAPI 5. Each SAPI 5 voice's name says whether it's 32-bit or 64-bit, and a check box hides the 32-bit voices that also have a 64-bit version. If an old synthesizer crashes, your book stays open and reading goes on.
-
 #### New Formats
 * Japanese braille files from BES and the editors that write it (`.bes`, `.bet`), back-translated to kana, with the headings the transcriber marked.
 
@@ -24,11 +116,8 @@
 * On Windows and macOS, pictures are drawn in the text, under the paragraph they belong to.
 * On macOS, VoiceOver says "link" on the links in a document and lists them in its Links rotor, and clicking a link follows it, as `Enter` does.
 * Kindle books bought from Amazon, and EPUB books locked by Adobe, Apple, or Readium LCP, say they're protected by DRM instead of failing as if they were broken.
-* A page layout that keeps every line apart in the PDF's own order, without looking for columns, so a table whose cells wrap over several lines keeps each cell together. It's in the Documents tab of Settings and in View > Page Layout, and the old setting that kept lines apart now carries over to it. `pb --layout drawn-lines` does the same.
-* Reopen with Encoding, in the View menu, and in More options on Android, sets the character encoding of one text, HTML, Markdown, or reStructuredText document whose letters come out wrong. `pb --encoding` does the same, and `pb --list-encodings` lists the encodings.
 
 ### Changed
-* Text files in an older encoding, such as Windows-1250 or Windows-1251, are recognized more often when they're in the language Paperback or your system is set to.
 * The reading view has a new default look: word wrap, a larger font, bold headings, margins, and a gap between paragraphs.
 * After you say No to an update, Paperback waits 12 hours before it asks again, instead of asking at every start. Choose 1 hour, 1 day, or the next start in the General tab of Settings. Check for Updates still always checks.
 * iOS: More options is grouped, Recent Documents is in Open Book, Close All is in the tabs, and Word Count is gone from the menu. Document Info still shows the words.
@@ -42,7 +131,6 @@
 * iOS: the lock screen shows how far into an audio book you are and how long it runs.
 * iOS: the books reopened at launch show as open in Recent Documents, each book is listed once, and a book in Paperback's own folder is found again after a reinstall.
 * Linux: line and paragraph spacing work.
-* PDF pages read by columns: a superscript, such as the 2 in O(n²), stays in its line instead of being read on a line of its own, and a page number set beside the last line of text is taken out instead of being read mid-sentence.
 
 ## Version 1.2
 
