@@ -64,11 +64,8 @@ pub fn not_lined_up(cut_off: bool, can_rescan: bool) -> String {
 		t("Only a little text was found, so the page might not be lined up.")
 	};
 	if can_rescan {
-		// TRANSLATORS: Said after a flatbed page that might not be lined up; Rescan is a button and Enter a key, and scanning goes on unless Rescan is chosen
-		format!(
-			"{problem} {}",
-			t("To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page.")
-		)
+		// TRANSLATORS: Said after a flatbed page that might not be lined up; Rescan is a button
+		format!("{problem} {}", t("To scan it again, straighten it and choose Rescan."))
 	} else {
 		problem
 	}
@@ -96,8 +93,8 @@ pub fn all_blank() -> String {
 
 #[must_use]
 pub fn flatbed_prompt() -> String {
-	// TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
-	t("Put the next page on the glass and press Enter to scan it, or press Escape to finish.")
+	// TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Scan Next Page is a button
+	t("Put the next page on the glass and choose Scan Next Page.")
 }
 
 #[must_use]
@@ -133,8 +130,8 @@ pub fn both_sides_finished(sheets: usize, pages: usize, skipped: usize) -> Strin
 }
 
 fn more_prompt() -> String {
-	// TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
-	t("To scan more, load them and press Enter. Press Escape to finish.")
+	// TRANSLATORS: Said after a document feeder scan, saying how to go on; Scan More is a button
+	t("To scan more, load them and choose Scan More.")
 }
 
 #[must_use]
@@ -188,24 +185,18 @@ pub fn sane_missing() -> String {
 	)
 }
 
-#[must_use]
-pub fn finished(pages: usize) -> String {
-	// TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
-	nt("Scanned document, %d page.", "Scanned document, %d pages.", count(pages)).replacen("%d", &pages.to_string(), 1)
-}
-
-/// Said when the Scanning window closes while pages are still being read: the count isn't final yet, so it waits for the end.
-#[must_use]
-pub fn finishing() -> String {
-	// TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
-	t("Finishing the scan. Paperback will say when the document is complete.")
-}
-
 /// Save Scan As or closing the tab while the run still owns the archive.
 #[must_use]
 pub fn still_reading() -> String {
-	// TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-	t("This scan is still being read. Save or close it once Paperback says the document is complete.")
+	// TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being scanned and read; Stop is a button
+	t("This scan isn't finished. Choose Stop, or wait for its last page, and then save or close it.")
+}
+
+/// Scan More Pages in a document that wasn't scanned with Paperback.
+#[must_use]
+pub fn only_for_scans() -> String {
+	// TRANSLATORS: Announced when Scan More Pages is chosen in a document that wasn't scanned with Paperback
+	t("Scan More Pages is for scanned documents.")
 }
 
 /// Save Scan As, once the scan is saved to `files`: several for a scan saved as images, a page in each.

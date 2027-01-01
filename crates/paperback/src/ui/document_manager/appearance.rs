@@ -11,7 +11,7 @@ use crate::{
 			ParagraphLook, apply_letter_spacing_to_ctrl, apply_line_spacing_to_ctrl, apply_margins,
 			apply_paragraph_spacing_to_ctrl, apply_text_alignment_to_ctrl, readability_style,
 		},
-		reader_input,
+		reader_input, scan_row,
 		text_render::style_and_fill,
 	},
 };
@@ -79,9 +79,7 @@ impl DocumentManager {
 			let slice = tab.session.get_window(tab.window.start(), tab.window.end());
 			let text_ctrl =
 				reader_input::build_text_ctrl(tab.panel, word_wrap, self_rc, self.frame, self.from_keyboard.clone());
-			let sizer = BoxSizer::builder(Orientation::Vertical).build();
-			sizer.add(&text_ctrl.widget(), 1, SizerFlag::Expand | SizerFlag::All, 0);
-			tab.panel.set_sizer(sizer, true);
+			scan_row::arrange(tab.panel, text_ctrl.widget(), tab.scan_row);
 			// Before the fill, so the text is wrapped once, at its real width.
 			tab.panel.layout();
 			tab.window = TextWindow::of(&slice);

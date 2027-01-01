@@ -161,7 +161,8 @@ mod tests {
 			| A::ReportProblem => Enable::Always,
 			A::ReopenLastClosed => Enable::HasRecentlyClosed,
 			A::ClearRecentDocuments => Enable::HasRecentDocuments,
-			A::SaveScanAs
+			A::ScanMorePages
+			| A::SaveScanAs
 			| A::Close
 			| A::CloseAll
 			| A::Reload

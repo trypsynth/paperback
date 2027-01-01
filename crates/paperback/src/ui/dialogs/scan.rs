@@ -1,4 +1,4 @@
-//! The two windows of File > Scan document: the settings, and the Scanning window that stays open while pages come in. Neither shows anything of the scanner's own; every step is spoken instead.
+//! The two windows of File > Scan document: the settings, and the Scanning window that stays open until the first page is there to read. Neither shows anything of the scanner's own; every step is spoken instead.
 use std::{
 	cell::RefCell,
 	path::{Path, PathBuf},
@@ -190,7 +190,7 @@ const ID_DONE: i32 = ID_HIGHEST + 8;
 
 impl ScanningWindow {
 	pub fn build(parent: &Frame, feeder: bool) -> Self {
-		// TRANSLATORS: Title of the window that stays open while pages are scanned
+		// TRANSLATORS: Title of the window that stays open until the first page of a scan has been read
 		let dialog = Dialog::builder(parent, &t("Scanning")).build();
 		let padding = dialog_padding(&dialog);
 		let status = StaticText::builder(&dialog).with_label(&messages::scanning()).build();
@@ -236,15 +236,14 @@ impl ScanningWindow {
 
 	/// Only the buttons that mean something now are shown, so Tab never lands on one that would do nothing. Rescan sits beside Scan Next Page for a page that may not be lined up, without taking Enter from it. The focus moves only when the button it was on is hidden, or nothing in the window has it (`force` moves it anyway), since a screen reader announcing a focus change cuts off what it was saying.
 	pub fn show_buttons(&self, state: Buttons, force: bool) {
-		let Buttons { scanning, asking_blank, can_rescan } = state;
 		let focused_before = self.focused_button();
-		self.stop.show(scanning);
-		self.next.show(!scanning && !asking_blank);
-		self.rescan.show(!scanning && (asking_blank || can_rescan));
-		self.skip.show(!scanning && asking_blank);
-		let focus = if scanning {
+		self.stop.show(state.scanning);
+		self.next.show(state.next());
+		self.rescan.show(state.rescan());
+		self.skip.show(state.skip());
+		let focus = if state.scanning {
 			self.stop
-		} else if asking_blank {
+		} else if state.asking_blank {
 			self.rescan
 		} else {
 			self.next
@@ -262,14 +261,28 @@ impl ScanningWindow {
 	}
 }
 
-/// What the Scanning window's buttons are for right now.
-#[derive(Debug, Clone, Copy)]
+/// What the scanning buttons, in the Scanning window and under a scanned document, are for right now.
+#[derive(Debug, Clone, Copy, Default)]
 pub struct Buttons {
 	pub scanning: bool,
 	/// A flatbed page came out blank: Rescan or Skip.
 	pub asking_blank: bool,
 	/// A flatbed page that may not be lined up: Rescan beside Scan Next Page.
 	pub can_rescan: bool,
+}
+
+impl Buttons {
+	pub const fn next(self) -> bool {
+		!self.scanning && !self.asking_blank
+	}
+
+	pub const fn rescan(self) -> bool {
+		!self.scanning && (self.asking_blank || self.can_rescan)
+	}
+
+	pub const fn skip(self) -> bool {
+		!self.scanning && self.asking_blank
+	}
 }
 
 /// What to do with a scan in progress that is being closed.

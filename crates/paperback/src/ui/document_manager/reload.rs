@@ -441,6 +441,42 @@ pub(super) fn install_session(
 	show_new_text_at(tab, restored_pos, new_fingerprint, style);
 }
 
+/// A scan's new pages go on after the text already in the control, so the caret, the selection and a screen reader's place stay as they are. Text that changed earlier, as a rescanned page's does, is put in whole.
+pub(super) fn install_grown(tab: &mut DocumentTab, mut session: DocumentSession, style: &ReadabilityStyle) {
+	let (old, new) = (&tab.session.handle().document().buffer.content, &session.handle().document().buffer.content);
+	if !grows(old, new) || tab.look.get() != ParagraphLook::of(style) {
+		install_session(tab, session, false, style);
+		return;
+	}
+	let to_end = tab.window.end() >= tab.session.document_len().as_pos();
+	let (history, index) = tab.session.get_history();
+	session.set_history(history, index);
+	tab.session = session;
+	tab.disk_fingerprint = read_fingerprint(tab.local_path());
+	// Otherwise the new pages come in as the reader gets near them.
+	if !to_end {
+		return;
+	}
+	let doc_len = tab.session.document_len();
+	loop {
+		let end = tab.window.end();
+		if !DocumentManager::extend_window_forward(tab) {
+			tracing::warn!("a scan's new pages could not be added to the text; putting it in again");
+			let position = tab.reading_caret();
+			show_at(tab, position, style);
+			return;
+		}
+		if tab.window.end() == end || tab.window.end() >= doc_len.as_pos() || !should_use_whole_document(doc_len) {
+			return;
+		}
+	}
+}
+
+/// Whether `new` is `old` with more after it, on a line of its own, since text is only ever added to the control by whole paragraphs.
+fn grows(old: &str, new: &str) -> bool {
+	old.ends_with('\n') && new.len() > old.len() && new.starts_with(old)
+}
+
 fn show_new_text_at(
 	tab: &mut DocumentTab,
 	position: DocPos,
@@ -476,6 +512,14 @@ fn show_at(tab: &mut DocumentTab, restored_pos: DocPos, style: &ReadabilityStyle
 #[cfg(test)]
 mod tests {
 	use super::*;
+
+	#[test]
+	fn only_text_added_after_the_last_line_is_appended() {
+		assert!(grows("One\n", "One\nTwo\n"));
+		assert!(!grows("One\n", "One\n"), "nothing to add");
+		assert!(!grows("One", "One more\n"), "the last line changed");
+		assert!(!grows("One\nTwo\n", "Uno\nTwo\nThree\n"), "an earlier page changed");
+	}
 
 	#[test]
 	fn a_document_is_read_in_the_language_set_for_the_app_or_else_the_systems() {

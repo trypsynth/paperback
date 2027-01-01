@@ -65,6 +65,10 @@ pub fn scan_document(ctx: &Ctx) {
 	scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label);
 }
 
+pub fn scan_more_pages(ctx: &Ctx) {
+	scan_session::scan_more_pages(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label, ctx.from_keyboard);
+}
+
 pub fn save_scan_as(ctx: &Ctx) {
 	scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region_label, ctx.from_keyboard);
 }

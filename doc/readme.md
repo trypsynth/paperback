@@ -219,13 +219,13 @@ Paperback remembers these for each scanner.
 
 ### Using the flatbed
 
-Put a page face down on the glass and choose Scan. Paperback reads it and tells you what it got, such as "Page 1: 245 words." Put the next page down and press `Enter`, or press `Escape` when you're done.
+Put a page face down on the glass and choose Scan. Paperback reads it, opens it as a document, and tells you what it got, such as "Page 1: 245 words." The focus is then on Scan Next Page, under the text. Put the next page down and press `Enter`, or press `Shift+Tab` to read what you have so far.
 
 If a page looks blank, it's probably the wrong side up. Turn it over and choose Rescan, or choose Skip to leave it out. If a page has very little text, or its text runs off the edge, it probably isn't straight, and Paperback offers Rescan for that too.
 
 ### Using the document feeder
 
-Load your pages and choose Scan. The document opens once the first page has been read, and you can start reading while the rest are scanned. When the feeder is empty, Paperback says how many pages it scanned and which ones had problems. Load more and press `Enter` to add them to the same document, or press `Escape` to finish.
+Load your pages and choose Scan. The document opens once the first page has been read, and you can start reading while the rest are scanned. New pages are added at the end and don't move you. When the feeder is empty, Paperback says how many pages it scanned and which ones had problems. To add more, load them, press `Tab` to get to Scan More under the text, and press `Enter`. Stop is in the same place while pages are being scanned.
 
 Pages that were upside down or sideways are turned the right way up, from the flatbed or the feeder.
 
@@ -233,9 +233,15 @@ With "Skip blank pages" on, a page with ink on it is always kept, even when OCR 
 
 You can't save or close a scan until its last page has been read.
 
+### Adding pages later
+
+Any document you scanned with Paperback has a Scan More button under its text, even one you saved and opened again. You can keep a whole pile of mail in one document this way. Pages added to a saved scan are saved as they're scanned.
+
+File > Scan More Pages does the same from anywhere in the document. It has no shortcut until you give it one with Customize Keyboard Shortcuts, on the General tab of Settings.
+
 ### Saving a scan
 
-File > Save Scan As saves a comic book archive (`.cbz`) of the pages, with their text inside. Paperback opens it on any computer without running OCR again, and other comic book readers show the pages.
+File > Save Scan As, or Save under the text, saves a comic book archive (`.cbz`) of the pages, with their text inside. Paperback opens it on any computer without running OCR again, and other comic book readers show the pages.
 
 You can also save a PDF, or a JPEG of each page, to print or send to somebody. Those have only the pictures and not the text, so Paperback still treats the scan as unsaved. For only the text, use File > Export.
 

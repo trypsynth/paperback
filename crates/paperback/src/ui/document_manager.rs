@@ -28,6 +28,7 @@ use crate::{
 		navigation::{announce, selected_range},
 		readability::ParagraphLook,
 		reader_ctrl::ReaderCtrl,
+		scan_row::ScanRow,
 	},
 	working_copy::WorkingCopy,
 };
@@ -54,6 +55,8 @@ pub use window::{CopySource, copy_source};
 pub struct DocumentTab {
 	pub panel: Panel,
 	pub text_ctrl: ReaderCtrl,
+	/// Under the text of a document Paperback scanned.
+	pub scan_row: Option<ScanRow>,
 	pub session: DocumentSession,
 	/// For a document opened from a link, the link itself, since its settings, recent-documents entry and tab are all keyed by this.
 	pub file_path: PathBuf,
@@ -183,6 +186,9 @@ pub struct DocumentManager {
 	last_followed_clip: Cell<Option<(usize, u64)>>,
 	last_audio_seek_position: Cell<Option<i64>>,
 	last_focus_in_text: Cell<bool>,
+	/// On the scanning buttons when the window was last left, where a page is scanned and the window left for another until it's in.
+	#[cfg(target_os = "windows")]
+	last_focus_in_scan_row: Cell<bool>,
 	recently_closed: Vec<PathBuf>,
 	/// Documents being parsed in the background, so asking for one again doesn't parse it twice.
 	opening: Vec<PathBuf>,
@@ -221,6 +227,8 @@ impl DocumentManager {
 			last_followed_clip: Cell::new(None),
 			last_audio_seek_position: Cell::new(None),
 			last_focus_in_text: Cell::new(true),
+			#[cfg(target_os = "windows")]
+			last_focus_in_scan_row: Cell::new(false),
 			recently_closed: Vec::new(),
 			opening: Vec::new(),
 			from_keyboard,

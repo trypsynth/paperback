@@ -2,6 +2,8 @@
 //!
 //! Three threads per run: the scanner's, which hands over pages as they come; an OCR thread, which checks and reads each page in order and adds it to the archive; and the UI thread, which owns the tab and speaks. The OCR thread posts what it did with `when_unlocked`, so results land in order and the UI thread never waits on a scanner, the OCR engine or the disk. Pages travel from the scanner to the OCR thread through a queue a few pages deep: when OCR falls behind, the scanner waits (pagescan makes the driver wait too), so memory stays bounded however long the feeder run. The document opens after the first page; later re-reads are parsed off the UI thread and only installed on it.
 //!
+//! The Scanning window stays until the first page is there to read, so there is always somewhere to stop or try again. From then on the scan is its tab: the session goes on for as long as the tab is open, its buttons are the row under the text ([`ScanRow`]), and pages are added after the text being read. A scan opened from a file gets a session once pages are added to it.
+//!
 //! A run is over only when the OCR thread has finished with every page the scanner handed over. Until then the archive belongs to the run: Save Scan As and closing the tab are refused with a spoken reason, and quitting asks first.
 use std::{
 	cell::RefCell,
@@ -56,10 +58,11 @@ use crate::{
 			Buttons, ScanningWindow, SettingsChoice, UnsavedChoice, ask_about_unsaved_scans, choose_save_path,
 			show_scan_settings_dialog,
 		},
-		document_manager::{DocumentManager, display_title, parse_scan, scan_parse_settings},
+		document_manager::{DocumentManager, TextHold, display_title, parse_scan, scan_parse_settings},
 		main_window::update_title_from_manager,
 		menu,
 		navigation::{announce, announce_for_command},
+		scan_row::{Next, ScanRow},
 	},
 };
 
@@ -79,6 +82,9 @@ const NO_TEXT_STREAK: usize = 3;
 /// A Stop this soon after a run starts is a second Enter pressed too early, not a decision to stop.
 const STOP_GRACE: Duration = Duration::from_secs(1);
 
+/// How long to wait before trying again to change a text that a dialog is listing places in.
+const HELD_RETRY: Duration = Duration::from_millis(250);
+
 /// After Stop or Done, how long the scanner thread has to return before the run is ended without it. pagescan gives up on a driver 30 seconds after a cancel, so this is only for a scan that never returns at all.
 const GIVE_UP_AFTER_CANCEL: Duration = Duration::from_secs(60);
 
@@ -89,6 +95,8 @@ struct Shared {
 	config: Rc<Mutex<ConfigManager>>,
 	label: StaticText,
 	scanner: Arc<dyn Scanner>,
+	/// The open scan the pages are added to, rather than a new document.
+	onto: Option<PathBuf>,
 }
 
 /// What a run's threads share with the UI thread.
@@ -132,7 +140,15 @@ impl Run {
 
 struct Session {
 	shared: Shared,
+	/// Until the document opens.
 	window: Option<ScanningWindow>,
+	/// From when the document opens until its tab is closed.
+	row: Option<ScanRow>,
+	/// The window is about to close on the document, so what there is to say waits for the focus to get there.
+	leaving: bool,
+	unsaid: Vec<String>,
+	/// The tab was closed, so pages still to come don't open it again.
+	closed: bool,
 	scanner_id: String,
 	settings: ScanSettings,
 	mode: Mode,
@@ -164,7 +180,9 @@ struct Session {
 	/// The scanner was looked for under a new ID, which is tried once a session.
 	relocated: bool,
 	opened: bool,
-	/// Pages or text not yet shown in the tab. Re-reading the tab is put off a moment so a run's pages share one re-read, and, once the Scanning window is closed and the reader may be reading, until the run ends.
+	/// How to go on after a flatbed page was said, which once is enough.
+	prompted: bool,
+	/// Pages or text not yet shown in the tab. Re-reading the tab is put off a moment so a run's pages share one re-read.
 	dirty: bool,
 	flush_scheduled: bool,
 	/// A re-read is being parsed off the UI thread.
@@ -226,15 +244,12 @@ enum Refresh {
 	Now,
 	Soon,
 	AlreadyDue,
-	AtEnd,
 }
 
-/// The first page opens the document at once. While the Scanning window is open, re-reading waits a moment so pages arriving together share it. Once it's closed the reader may be reading in the tab, and re-reading the text under the caret would interrupt the screen reader, so it waits for the run to end and happens once.
-fn when_to_refresh(opened: bool, window_open: bool, scheduled: bool) -> Refresh {
+/// The first page opens the document at once. After that, re-reading waits a moment so pages arriving together share it.
+const fn when_to_refresh(opened: bool, scheduled: bool) -> Refresh {
 	if !opened {
 		Refresh::Now
-	} else if !window_open {
-		Refresh::AtEnd
 	} else if scheduled {
 		Refresh::AlreadyDue
 	} else {
@@ -254,13 +269,100 @@ pub fn scan_document(
 	config: &Rc<Mutex<ConfigManager>>,
 	label: StaticText,
 ) {
-	if SESSION.with_borrow(Option::is_some) {
+	if is_running() {
 		announce(label, messages::already_scanning());
 		return;
 	}
-	let shared =
-		Shared { frame, dm: Rc::clone(dm), config: Rc::clone(config), label, scanner: Arc::new(SystemScanner::new()) };
-	let remembered = Remembered::load(&config.lock().unwrap());
+	choose_remembered(Shared {
+		frame,
+		dm: Rc::clone(dm),
+		config: Rc::clone(config),
+		label,
+		scanner: Arc::new(SystemScanner::new()),
+		onto: None,
+	});
+}
+
+/// File > Scan More Pages, in the document being read.
+pub fn scan_more_pages(
+	frame: Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	label: StaticText,
+	from_keyboard: bool,
+) {
+	let active = dm.lock().unwrap().active_tab().map(|tab| (tab.local_path().to_path_buf(), tab.scan_row.is_some()));
+	match active {
+		Some((path, true)) => scan_onto(frame, dm, config, label, &path),
+		Some(_) => announce_for_command(label, from_keyboard, messages::only_for_scans()),
+		None => {}
+	}
+}
+
+/// Goes on with the scan open from `path`: at once with the scanner it's being scanned with, or else once one is chosen.
+fn scan_onto(
+	frame: Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	label: StaticText,
+	path: &Path,
+) {
+	if is_running() {
+		announce(label, messages::already_scanning());
+		return;
+	}
+	if with_session(|session| session.owns(path)) == Some(true) {
+		press_next();
+		return;
+	}
+	choose_remembered(Shared {
+		frame,
+		dm: Rc::clone(dm),
+		config: Rc::clone(config),
+		label,
+		scanner: Arc::new(SystemScanner::new()),
+		onto: Some(path.to_path_buf()),
+	});
+}
+
+/// The row for a scan that is being opened from `path`.
+pub fn build_row(
+	panel: Panel,
+	frame: Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+	label: StaticText,
+	path: &Path,
+) -> ScanRow {
+	let row = ScanRow::build(panel);
+	row.show_buttons(Next::Choose, Buttons::default(), store::is_in_progress(path));
+	let more = {
+		let (dm, config, path) = (Rc::clone(dm), Rc::clone(config), path.to_path_buf());
+		move || scan_onto(frame, &dm, &config, label, &path)
+	};
+	let save = {
+		let dm = Rc::clone(dm);
+		move || save_scan_as(frame, &dm, label, true)
+	};
+	#[cfg(target_os = "macos")]
+	row.press_with_return([
+		(row.next, Box::new(more.clone())),
+		(row.save, Box::new(save.clone())),
+		(row.rescan, Box::new(press_rescan)),
+		(row.skip, Box::new(press_skip)),
+		(row.stop, Box::new(press_stop)),
+	]);
+	row.next.on_click(move |_| more());
+	row.save.on_click(move |_| save());
+	row.rescan.on_click(|_| press_rescan());
+	row.skip.on_click(|_| press_skip());
+	row.stop.on_click(|_| press_stop());
+	row
+}
+
+/// Offers the scanner used last without looking for the others.
+fn choose_remembered(shared: Shared) {
+	let remembered = Remembered::load(&shared.config.lock().unwrap());
 	match remembered.last_scanner() {
 		Some(last) => choose(&shared, &[last], &remembered, true),
 		None => find_scanners(shared),
@@ -325,11 +427,15 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		Source::FeederDuplex => Mode::BothSidesAll,
 		Source::Camera => Mode::Camera,
 	};
-	// TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
-	let mut archive = match ScanArchive::create(&store::scans_dir(), &t("Scan")) {
+	let opened = match &shared.onto {
+		Some(path) => ScanArchive::open(path),
+		// TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
+		None => ScanArchive::create(&store::scans_dir(), &t("Scan")).map_err(anyhow::Error::from),
+	};
+	let mut archive = match opened {
 		Ok(archive) => archive,
 		Err(error) => {
-			tracing::warn!(%error, "could not make the folder for scanned documents");
+			tracing::warn!(%error, "could not open or make the archive to scan into");
 			show_error(
 				&shared.frame,
 				messages::scan_failed(&ScanError { kind: ErrorKind::Other, message: error.to_string() }),
@@ -342,18 +448,27 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 	if settings.source != Source::Camera {
 		archive.set_resolution(settings.dpi);
 	}
-	let window = ScanningWindow::build(&shared.frame, settings.source.is_feeder());
-	bind_buttons(window);
+	let row = shared.onto.as_ref().and_then(|path| shared.dm.lock().unwrap().scan_row(path));
+	// Closed while the scanner was being chosen.
+	if shared.onto.is_some() && row.is_none() {
+		return;
+	}
+	let window = row.is_none().then(|| ScanningWindow::build(&shared.frame, settings.source.is_feeder()));
 	let now = Instant::now();
+	end_session();
 	SESSION.set(Some(Session {
 		shared,
-		window: Some(window),
+		window,
+		row,
+		leaving: false,
+		unsaid: Vec::new(),
+		closed: false,
 		scanner_id: scanner.id.clone(),
 		settings,
 		mode,
 		path: archive.path().to_path_buf(),
+		pages: archive.page_count(),
 		archive: Arc::new(Mutex::new(archive)),
-		pages: 0,
 		run: None,
 		run_started: now,
 		asking_blank: false,
@@ -370,73 +485,103 @@ fn begin(shared: Shared, scanner: &ScannerInfo, settings: ScanSettings, skip_bla
 		told_ocr_problem: false,
 		storage_failed: false,
 		relocated: false,
-		opened: false,
+		opened: row.is_some(),
+		prompted: row.is_some(),
 		dirty: false,
 		flush_scheduled: false,
 		parsing: false,
 	}));
+	let Some(window) = window else {
+		start_run();
+		return;
+	};
+	bind_buttons(window);
 	start_run();
-	window.dialog.show_modal();
+	let code = window.dialog.show_modal();
 	window.dialog.destroy();
-	finish();
+	if code == ID_OK {
+		settle();
+	} else {
+		finish();
+	}
+}
+
+/// The scan that was going on in a tab, if any, leaves it with the buttons of one that isn't being added to.
+fn end_session() {
+	let ended = SESSION.take();
+	if let Some(Session { row: Some(row), path, .. }) = &ended {
+		row.show_buttons(Next::Choose, Buttons::default(), store::is_in_progress(path));
+	}
+}
+
+fn press_rescan() {
+	let go = with_session(|session| {
+		if session.run.is_some() {
+			return false;
+		}
+		if mem::take(&mut session.asking_blank) {
+			// The blank page was a rescan's? Then it's still that page being replaced.
+			return true;
+		}
+		match session.rescan.take() {
+			Some(page) => {
+				session.replacing = Some(page);
+				true
+			}
+			None => false,
+		}
+	});
+	if go == Some(true) {
+		start_run();
+	}
+}
+
+fn press_skip() {
+	with_session(|session| {
+		if !mem::take(&mut session.asking_blank) {
+			return;
+		}
+		// Moving on: a page being replaced stays as it was.
+		session.replacing = None;
+		session.show_buttons();
+		session.say(&messages::flatbed_prompt(), false);
+	});
+}
+
+/// From the menu it can come while a blank page waits for Rescan or Skip, which it then leaves out.
+fn press_next() {
+	let go = with_session(|session| {
+		let go = session.run.is_none();
+		if go {
+			session.asking_blank = false;
+			session.rescan = None;
+			session.replacing = None;
+		}
+		go
+	});
+	if go == Some(true) {
+		start_run();
+	}
+}
+
+fn press_stop() {
+	with_session(|session| {
+		if session.run_started.elapsed() >= STOP_GRACE {
+			session.cancel_run();
+		}
+	});
 }
 
 fn bind_buttons(window: ScanningWindow) {
-	// A hidden button's mnemonic can still reach it, so each acts only when it's shown.
-	window.rescan.on_click(move |_| {
-		let go = with_session(|session| {
-			if session.run.is_some() {
-				return false;
-			}
-			if mem::take(&mut session.asking_blank) {
-				// The blank page was a rescan's? Then it's still that page being replaced.
-				return true;
-			}
-			match session.rescan.take() {
-				Some(page) => {
-					session.replacing = Some(page);
-					true
-				}
-				None => false,
-			}
-		});
-		if go == Some(true) {
-			start_run();
-		}
-	});
-	window.skip.on_click(move |_| {
-		with_session(|session| {
-			if !mem::take(&mut session.asking_blank) {
-				return;
-			}
-			// Moving on: a page being replaced stays as it was.
-			session.replacing = None;
-			session.show_buttons();
-			if let Some(window) = session.window {
-				window.say(&messages::flatbed_prompt());
-			}
-		});
-	});
+	// A hidden button's mnemonic can still reach it, so Next checks here; the others do nothing when they aren't shown.
 	window.next.on_click(move |_| {
-		let go = with_session(|session| {
-			let go = session.run.is_none() && !session.asking_blank;
-			if go {
-				session.rescan = None;
-				session.replacing = None;
-			}
-			go
-		});
-		if go == Some(true) {
-			start_run();
+		if window.next.is_shown() {
+			press_next();
 		}
 	});
-	window.stop.on_click(move |_| {
-		with_session(|session| {
-			if session.run_started.elapsed() >= STOP_GRACE {
-				session.cancel_run();
-			}
-		});
-	});
+	window.rescan.on_click(|_| press_rescan());
+	window.skip.on_click(|_| press_skip());
+	window.stop.on_click(|_| press_stop());
 	// Escape presses Done. A feeder still pulling paper is stopped only once the reader confirms, since Escape is also how a screen reader user backs out of things.
 	window.done.on_click(move |event| {
 		if may_close(window) {
@@ -460,7 +605,11 @@ fn may_close(window: ScanningWindow) -> bool {
 
 /// Whether a scan is running or its Scanning window is open.
 pub fn is_running() -> bool {
-	SESSION.with(|slot| slot.try_borrow().map_or(true, |session| session.is_some()))
+	SESSION.with(|slot| {
+		slot.try_borrow().map_or(true, |session| {
+			session.as_ref().is_some_and(|session| session.run.is_some() || session.window.is_some())
+		})
+	})
 }
 
 /// Before quitting while pages are still being scanned or read: whether to go ahead. The pages already added are kept either way.
@@ -482,8 +631,35 @@ pub fn is_busy() -> bool {
 pub fn is_busy_with(path: &Path) -> bool {
 	SESSION.with(|slot| {
 		slot.try_borrow()
-			.is_ok_and(|session| session.as_ref().is_some_and(|s| s.run.is_some() && store::same_file(&s.path, path)))
+			.is_ok_and(|session| session.as_ref().is_some_and(|session| session.run.is_some() && session.owns(path)))
 	})
+}
+
+/// Whether a scan is being written to or read at `path`, in which case its tab is read again with the next page or at the end, and mustn't be by anything else: a page half written can't be.
+pub fn will_read_again(path: &Path) -> bool {
+	SESSION.with(|slot| {
+		slot.try_borrow_mut().is_ok_and(|mut session| {
+			let Some(session) = session.as_mut().filter(|session| session.row.is_some()) else { return false };
+			let busy = (session.run.is_some() || session.parsing) && session.owns(path);
+			session.dirty |= busy;
+			busy
+		})
+	})
+}
+
+/// The tab of the document at `path` is closing, and with it any scan into it.
+pub fn document_closed(path: &Path) {
+	let over = SESSION.with(|slot| {
+		let Ok(mut slot) = slot.try_borrow_mut() else { return false };
+		let Some(session) = slot.as_mut().filter(|session| session.owns(path)) else { return false };
+		session.row = None;
+		session.closed = true;
+		session.cancel_run();
+		session.is_over()
+	});
+	if over {
+		SESSION.set(None);
+	}
 }
 
 fn with_session<T>(action: impl FnOnce(&mut Session) -> T) -> Option<T> {
@@ -510,9 +686,8 @@ fn start_run() {
 		session.held = None;
 		session.storage_failed = false;
 		session.show_buttons();
-		if let Some(window) = session.window {
-			window.say(&messages::scanning());
-		}
+		session.say(&messages::scanning(), false);
+		store::start_adding(&session.path);
 		Some((
 			Arc::clone(&session.shared.scanner),
 			session.scanner_id.clone(),
@@ -882,9 +1057,13 @@ impl Session {
 		self.settings.source.is_feeder()
 	}
 
-	/// The window is closed, the last run has ended and the tab has its last re-read.
+	/// There's neither a window nor a tab to go on from, the last run has ended and nothing is being read.
 	fn is_over(&self) -> bool {
-		self.window.is_none() && self.run.is_none() && !self.parsing
+		self.window.is_none() && self.row.is_none() && self.run.is_none() && !self.parsing
+	}
+
+	fn owns(&self, path: &Path) -> bool {
+		self.path == path || store::same_file(&self.path, path)
 	}
 
 	fn show_buttons(&self) {
@@ -892,16 +1071,30 @@ impl Session {
 	}
 
 	fn show_buttons_focusing(&self, force: bool) {
+		let buttons = Buttons {
+			scanning: self.run.is_some(),
+			asking_blank: self.asking_blank,
+			can_rescan: self.rescan.is_some(),
+		};
 		if let Some(window) = self.window {
-			window.show_buttons(
-				Buttons {
-					scanning: self.run.is_some(),
-					asking_blank: self.asking_blank,
-					can_rescan: self.rescan.is_some(),
-				},
-				force,
-			);
+			window.show_buttons(buttons, force);
 		}
+		if let Some(row) = self.row {
+			let next = if self.feeder() { Next::Feed } else { Next::Page };
+			row.show_buttons(next, buttons, store::is_in_progress(&self.path));
+		}
+	}
+
+	/// Closes the Scanning window on the document, which [`settle`] then goes on from.
+	fn leave_window(&mut self) {
+		if self.leaving {
+			return;
+		}
+		self.leaving = true;
+		app::when_unlocked(|_| match with_session(|session| session.window.take()).flatten() {
+			Some(window) => window.dialog.end_modal(ID_OK),
+			None => settle(),
+		});
 	}
 
 	fn cancel_run(&self) {
@@ -942,31 +1135,31 @@ impl Session {
 			}
 			Event::StoreFailed { number, reason, earlier } => {
 				self.storage_failed = true;
-				// Said even after Done: pages are being lost.
-				let message = messages::page_not_saved(number, &reason, earlier);
-				match self.window {
-					// First thing said when the run ends, which it does as soon as the scanner stops.
-					Some(_) => self.held = Some(message),
-					None => announce(self.shared.label, &message),
-				}
+				// First thing said when the run ends, which it does as soon as the scanner stops.
+				self.held = Some(messages::page_not_saved(number, &reason, earlier));
 			}
 			Event::Flush => {
 				self.flush_scheduled = false;
-				// Once the window is closed the reader may be reading, so the tab waits for the run to end.
-				if self.dirty && self.window.is_some() {
+				if self.dirty {
 					self.flush();
 				}
+			}
+			// A dialog is listing places in the text as it is.
+			Event::Parsed(parsed) if TextHold::any() => {
+				thread::spawn(move || {
+					thread::sleep(HELD_RETRY);
+					post(Event::Parsed(parsed));
+				});
 			}
 			Event::Parsed(parsed) => {
 				self.parsing = false;
 				match *parsed {
 					Ok(document) => {
-						let dm = Rc::clone(&self.shared.dm);
-						self.keeping_focus(|| dm.lock().unwrap().show_parsed_scan(&self.path, document));
+						self.shared.dm.lock().unwrap().show_parsed_scan(&self.path, document);
 					}
 					Err(error) => tracing::warn!(%error, "could not re-read the scan"),
 				}
-				if self.dirty && (self.window.is_some() || self.run.is_none()) {
+				if self.dirty {
 					self.flush();
 				}
 			}
@@ -981,7 +1174,7 @@ impl Session {
 			Event::Relocated { scanner, summary } => {
 				let cancelled = self.run.as_ref().is_some_and(|run| run.cancelled());
 				match scanner {
-					Some(scanner) if !cancelled && self.window.is_some() => self.scan_with(*scanner),
+					Some(scanner) if !cancelled && self.is_attended() => self.scan_with(*scanner),
 					_ if cancelled => {
 						let error = Some(ScanError { kind: ErrorKind::Cancelled, message: String::new() });
 						self.end_run(ScanSummary { pages: summary.pages, error });
@@ -994,8 +1187,13 @@ impl Session {
 
 	fn end_run(&mut self, summary: ScanSummary) {
 		self.run = None;
+		store::stop_adding();
 		if self.dirty {
 			self.flush();
+		}
+		// Only now for the flatbed, so the focus goes once, to Scan Next Page.
+		if self.opened && self.window.is_some() {
+			self.leave_window();
 		}
 		// The buttons first: the focus moves, and what's said next isn't cut off by it.
 		self.show_buttons();
@@ -1006,12 +1204,12 @@ impl Session {
 	fn may_relocate(&self, summary: &ScanSummary) -> bool {
 		let not_found = summary.error.as_ref().is_some_and(|error| error.kind == ErrorKind::NotFound);
 		let cancelled = self.run.as_ref().is_some_and(|run| run.cancelled());
-		not_found
-			&& !cancelled
-			&& !self.relocated
-			&& self.run_pages == 0
-			&& !self.storage_failed
-			&& self.window.is_some()
+		not_found && !cancelled && !self.relocated && self.run_pages == 0 && !self.storage_failed && self.is_attended()
+	}
+
+	/// Whether there is still somewhere to go on from; not after Done before the first page was there.
+	const fn is_attended(&self) -> bool {
+		self.window.is_some() || self.row.is_some()
 	}
 
 	fn relocate(&mut self, summary: ScanSummary) {
@@ -1049,11 +1247,8 @@ impl Session {
 		app::when_unlocked(|_| start_run());
 	}
 
-	/// A flatbed page is said in full once the run ends; a feeder's first page is said in full, then a count every few seconds, with notes about particular pages kept for the end. After Done nothing is said until the end.
+	/// A flatbed page is said in full once the run ends; a feeder's first page is said in full, then a count every few seconds, with notes about particular pages kept for the end.
 	fn announce_page(&mut self, stored: &Stored) {
-		if self.window.is_none() {
-			return;
-		}
 		self.no_text_streak = if stored.no_text { self.no_text_streak + 1 } else { 0 };
 		let (message, noted) = self.page_message(stored);
 		if !self.feeder() {
@@ -1061,7 +1256,7 @@ impl Session {
 			return;
 		}
 		if self.run_pages == 1 {
-			self.say(&message, true);
+			self.remark(&message);
 			self.last_spoken = Instant::now();
 		} else {
 			if noted {
@@ -1072,7 +1267,7 @@ impl Session {
 				self.say(&messages::ocr_language_hint(), true);
 				self.last_spoken = Instant::now();
 			} else if self.last_spoken.elapsed() >= PROGRESS_EVERY {
-				self.say(&messages::pages_so_far(self.run_pages), true);
+				self.remark(&messages::pages_so_far(self.run_pages));
 				self.last_spoken = Instant::now();
 			}
 		}
@@ -1097,32 +1292,27 @@ impl Session {
 		if let Some(cut_off) = stored.out_of_line {
 			noted = true;
 			// Said without stopping: Enter still scans the next page, and Rescan is there for this one.
-			let can_rescan = !self.feeder() && self.window.is_some();
+			let can_rescan = !self.feeder();
 			message = format!("{message} {}", messages::not_lined_up(cut_off, can_rescan));
 			if can_rescan {
 				self.rescan = Some(number);
 			}
-		} else if !self.feeder() && self.pages == 1 && !stored.replaced {
+		} else if !self.feeder() && !self.prompted {
+			self.prompted = true;
 			message = format!("{message} {}", messages::flatbed_prompt());
 		}
 		(message, noted)
 	}
 
 	fn summarize(&mut self, summary: ScanSummary) {
-		if self.window.is_none() {
-			// After Done: one message, with the final count.
-			let failure = summary
-				.error
-				.filter(|error| error.kind != ErrorKind::Cancelled && !self.storage_failed)
-				.map(|error| messages::scan_failed(&error));
-			let finished = (self.pages > 0).then(|| messages::finished(self.pages));
-			let message = [failure, finished].into_iter().flatten().collect::<Vec<_>>().join(" ");
-			if !message.is_empty() {
+		let held = self.held.take();
+		if !self.is_attended() {
+			// Done was chosen before there was a page, and said so; only a page lost is news.
+			if let Some(message) = held.filter(|_| self.storage_failed) {
 				announce(self.shared.label, message);
 			}
 			return;
 		}
-		let held = self.held.take();
 		if !self.feeder() {
 			let failure = summary
 				.error
@@ -1161,8 +1351,11 @@ impl Session {
 	}
 
 	fn mark_dirty(&mut self) {
+		if self.closed {
+			return;
+		}
 		self.dirty = true;
-		match when_to_refresh(self.opened, self.window.is_some(), self.flush_scheduled) {
+		match when_to_refresh(self.opened, self.flush_scheduled) {
 			Refresh::Now => self.flush(),
 			Refresh::Soon => {
 				self.flush_scheduled = true;
@@ -1176,19 +1369,32 @@ impl Session {
 					self.flush();
 				}
 			}
-			Refresh::AlreadyDue | Refresh::AtEnd => {}
+			Refresh::AlreadyDue => {}
 		}
 	}
 
-	/// In the Scanning window while it's open, else through the main window's announcements. `queue` waits for what's being said, as a feeder's should.
-	fn say(&self, message: &str, queue: bool) {
+	/// In the Scanning window while it's open, else in the row and through the main window's announcements. `queue` waits for what's being said, as a feeder's should.
+	fn say(&mut self, message: &str, queue: bool) {
+		if let Some(row) = self.row {
+			row.set_status(message);
+		}
 		match self.window {
+			_ if self.leaving => self.unsaid.push(message.to_string()),
 			Some(window) if queue => {
 				window.status.set_label(message);
 				live_region::announce_with_priority(window.status, message, Priority::Low);
 			}
 			Some(window) => window.say(message),
+			None if queue => live_region::announce_with_priority(self.shared.label, message, Priority::Low),
 			None => announce(self.shared.label, message),
+		}
+	}
+
+	/// How a feeder is getting on, which isn't said over a document being read: then it's only shown.
+	fn remark(&mut self, message: &str) {
+		match self.row {
+			Some(row) if !self.leaving && !row.has_focus() => row.set_status(message),
+			_ => self.say(message, true),
 		}
 	}
 
@@ -1226,11 +1432,17 @@ impl Session {
 			if shown {
 				self.opened = true;
 				let manager = dm.lock().unwrap();
+				self.row = manager.scan_row(&self.path);
 				update_title_from_manager(&self.shared.frame, &manager);
 				drop(manager);
 				let menu_bar = menu::create_menu_bar(&self.shared.config.lock().unwrap());
 				self.shared.frame.set_menu_bar(menu_bar);
 				menu::update_menu_item_states(&self.shared.frame, true);
+				self.show_buttons();
+				// A flatbed's run is as good as over, and its window goes when it is.
+				if self.feeder() || self.window.is_none() {
+					self.leave_window();
+				}
 			}
 			return;
 		}
@@ -1452,38 +1664,53 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 	}
 }
 
-/// The Scanning window has closed: a scan still running is stopped, and the reader is taken to the document. If pages are still being read, the final count is said when they're done.
-fn finish() {
-	let Some((dm, scanner, label, pages, running, over)) = with_session(|session| {
-		session.window = None;
-		let running = session.run.is_some();
-		if running {
-			session.cancel_run();
-		} else if session.dirty {
-			session.flush();
+/// The document has opened: the reader is taken to it. A feeder goes on by itself, so they can read; on the glass the next page is theirs to scan, so they get the button for it.
+fn settle() {
+	let Some((dm, label, feeder, said)) = with_session(|session| {
+		session.leaving = false;
+		let said = mem::take(&mut session.unsaid).join(" ");
+		if let Some(row) = session.row {
+			row.set_status(&said);
 		}
-		(
-			Rc::clone(&session.shared.dm),
-			Arc::clone(&session.shared.scanner),
-			session.shared.label,
-			session.pages,
-			running,
-			session.is_over(),
-		)
+		(Rc::clone(&session.shared.dm), session.shared.label, session.feeder(), said)
 	}) else {
 		return;
 	};
-	scanner.close();
+	{
+		let dm = dm.lock().unwrap();
+		if feeder {
+			dm.focus_document_text();
+		} else {
+			dm.focus_scan_row();
+		}
+	}
+	if !said.is_empty() {
+		announce(label, said);
+	}
+}
+
+/// The Scanning window was closed before there was a document: a scan still running is stopped. A page already on its way is kept, and opens when it has been read.
+fn finish() {
+	let Some((label, running, opened, over)) = with_session(|session| {
+		session.window = None;
+		session.cancel_run();
+		(session.shared.label, session.run.is_some(), session.opened, session.is_over())
+	}) else {
+		return;
+	};
 	if over {
 		SESSION.set(None);
 	}
-	if pages > 0 {
-		dm.lock().unwrap().focus_document_text();
+	if opened {
+		settle();
+	} else if running {
+		announce(label, messages::stopped());
 	}
-	if running {
-		announce(label, messages::finishing());
-	} else if pages > 0 {
-		announce(label, messages::finished(pages));
+}
+
+impl Drop for Session {
+	fn drop(&mut self) {
+		self.shared.scanner.close();
 	}
 }
 
@@ -1656,11 +1883,10 @@ mod tests {
 	}
 
 	#[test]
-	fn the_tab_is_re_read_once_for_pages_arriving_together_and_not_while_the_reader_reads() {
-		assert_eq!(when_to_refresh(false, true, false), Refresh::Now, "the document opens after the first page");
-		assert_eq!(when_to_refresh(true, true, false), Refresh::Soon);
-		assert_eq!(when_to_refresh(true, true, true), Refresh::AlreadyDue, "a second page shares the pending re-read");
-		assert_eq!(when_to_refresh(true, false, false), Refresh::AtEnd, "after Done, once, when the run ends");
+	fn the_tab_is_re_read_once_for_pages_arriving_together() {
+		assert_eq!(when_to_refresh(false, false), Refresh::Now, "the document opens after the first page");
+		assert_eq!(when_to_refresh(true, false), Refresh::Soon);
+		assert_eq!(when_to_refresh(true, true), Refresh::AlreadyDue, "a second page shares the pending re-read");
 		assert!(flush_delay(200) > flush_delay(1), "a bigger scan waits longer between re-reads");
 		assert!(flush_delay(100_000) <= Duration::from_secs(5));
 	}
