@@ -1,5 +1,6 @@
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, document::DocPos, session::DocumentSession};
 use patois::t;
 use wxdragon::prelude::*;
@@ -14,7 +15,7 @@ pub(super) fn handle_go_to_line(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let _hold = TextHold::new();
 	let (current_line, max_lines) = {
@@ -34,7 +35,7 @@ pub(super) fn handle_go_to_line(
 		drop(dm_guard);
 		(current_line, max_lines)
 	};
-	if let Some(line) = dialogs::show_go_to_line_dialog(frame, current_line, max_lines, live_region_label) {
+	if let Some(line) = dialogs::show_go_to_line_dialog(frame, current_line, max_lines, live_region) {
 		let (message, update) = {
 			let mut dm_guard = dm.lock().unwrap();
 			let (message, update) = {
@@ -51,7 +52,7 @@ pub(super) fn handle_go_to_line(
 			(message, update)
 		};
 		navigation::persist_navigation_history(config, Some(&update));
-		announce(live_region_label, message);
+		announce(live_region, message);
 	}
 }
 
@@ -70,7 +71,7 @@ pub(super) fn handle_go_to_page(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let (current_page, max_page) = {
@@ -82,7 +83,7 @@ pub(super) fn handle_go_to_page(
 			let page_count = tab.session.page_count();
 			if page_count == 0 {
 				// TRANSLATORS: Announced when "Go to Page" is used on a document that has no page numbers
-				announce_for_command(live_region_label, from_keyboard, t("No pages."));
+				announce_for_command(live_region, from_keyboard, t("No pages."));
 				return;
 			}
 			let current_pos = navigation::doc_caret(tab);
@@ -93,7 +94,7 @@ pub(super) fn handle_go_to_page(
 		drop(dm_guard);
 		(current_page, max_page)
 	};
-	if let Some(page) = dialogs::show_go_to_page_dialog(frame, current_page, max_page, live_region_label) {
+	if let Some(page) = dialogs::show_go_to_page_dialog(frame, current_page, max_page, live_region) {
 		let (message, update) = {
 			let mut dm_guard = dm.lock().unwrap();
 			let (message, update) = {
@@ -110,7 +111,7 @@ pub(super) fn handle_go_to_page(
 			(message, update)
 		};
 		navigation::persist_navigation_history(config, Some(&update));
-		announce(live_region_label, message);
+		announce(live_region, message);
 	}
 }
 
@@ -118,7 +119,7 @@ pub(super) fn handle_go_to_percent(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let current_percent = {
 		let mut dm_guard = dm.lock().unwrap();
@@ -132,7 +133,7 @@ pub(super) fn handle_go_to_percent(
 		drop(dm_guard);
 		current_percent
 	};
-	if let Some(percent) = dialogs::show_go_to_percent_dialog(frame, current_percent, live_region_label) {
+	if let Some(percent) = dialogs::show_go_to_percent_dialog(frame, current_percent, live_region) {
 		let (message, update) = {
 			let mut dm_guard = dm.lock().unwrap();
 			let (message, update) = {
@@ -156,7 +157,7 @@ pub(super) fn handle_go_to_percent(
 		};
 		navigation::persist_navigation_history(config, Some(&update));
 		// Raised ~30ms after the dialog closes so it cuts off the focus-return chain, as Find and Go to Line do.
-		announce(live_region_label, message);
+		announce(live_region, message);
 	}
 }
 
@@ -164,7 +165,7 @@ pub(super) fn handle_table_of_contents(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let _hold = TextHold::new();
@@ -180,7 +181,7 @@ pub(super) fn handle_table_of_contents(
 	};
 	if toc_items.is_empty() {
 		// TRANSLATORS: Announced when opening the Table of Contents for a document that has none
-		announce_for_command(live_region_label, from_keyboard, t("No table of contents."));
+		announce_for_command(live_region, from_keyboard, t("No table of contents."));
 		return;
 	}
 	// Shown unlocked, since a held lock stops read aloud, media keys and the update quitting while it's open.
@@ -200,7 +201,7 @@ pub(super) fn handle_table_of_contents(
 		(toc_announcement(&tab.session, offset), update)
 	};
 	navigation::persist_navigation_history(config, Some(&update));
-	announce(live_region_label, message);
+	announce(live_region, message);
 }
 
 /// Never read as a page jump: a section at the top of a page shares the page marker's offset, where a "Page N:" prefix would be redundant.
@@ -218,7 +219,7 @@ pub(super) fn handle_elements_list(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let _hold = TextHold::new();
 	let Some((path, data)) =
@@ -242,7 +243,7 @@ pub(super) fn handle_elements_list(
 		(elements_announcement(&tab.session, offset, kind), update)
 	};
 	navigation::persist_navigation_history(config, Some(&update));
-	announce(live_region_label, message);
+	announce(live_region, message);
 }
 
 /// Only a Pages row reads as page navigation; a heading or link at the top of a page shares the page marker's offset, where a "Page N:" prefix would be redundant.

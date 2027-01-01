@@ -20,7 +20,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use live_region::Priority;
+use live_region::{LiveRegion, Priority};
 use paperback_core::{
 	config::ConfigManager,
 	document::DocPos,
@@ -93,7 +93,7 @@ struct Shared {
 	frame: Frame,
 	dm: Rc<Mutex<DocumentManager>>,
 	config: Rc<Mutex<ConfigManager>>,
-	label: StaticText,
+	live_region: LiveRegion,
 	scanner: Arc<dyn Scanner>,
 	/// The open scan the pages are added to, rather than a new document.
 	onto: Option<PathBuf>,
@@ -267,17 +267,17 @@ pub fn scan_document(
 	frame: Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	label: StaticText,
+	live_region: LiveRegion,
 ) {
 	if is_running() {
-		announce(label, messages::already_scanning());
+		announce(live_region, messages::already_scanning());
 		return;
 	}
 	choose_remembered(Shared {
 		frame,
 		dm: Rc::clone(dm),
 		config: Rc::clone(config),
-		label,
+		live_region,
 		scanner: Arc::new(SystemScanner::new()),
 		onto: None,
 	});
@@ -288,13 +288,13 @@ pub fn scan_more_pages(
 	frame: Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let active = dm.lock().unwrap().active_tab().map(|tab| (tab.local_path().to_path_buf(), tab.scan_row.is_some()));
 	match active {
-		Some((path, true)) => scan_onto(frame, dm, config, label, &path),
-		Some(_) => announce_for_command(label, from_keyboard, messages::only_for_scans()),
+		Some((path, true)) => scan_onto(frame, dm, config, live_region, &path),
+		Some(_) => announce_for_command(live_region, from_keyboard, messages::only_for_scans()),
 		None => {}
 	}
 }
@@ -304,11 +304,11 @@ fn scan_onto(
 	frame: Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	label: StaticText,
+	live_region: LiveRegion,
 	path: &Path,
 ) {
 	if is_running() {
-		announce(label, messages::already_scanning());
+		announce(live_region, messages::already_scanning());
 		return;
 	}
 	if with_session(|session| session.owns(path)) == Some(true) {
@@ -319,7 +319,7 @@ fn scan_onto(
 		frame,
 		dm: Rc::clone(dm),
 		config: Rc::clone(config),
-		label,
+		live_region,
 		scanner: Arc::new(SystemScanner::new()),
 		onto: Some(path.to_path_buf()),
 	});
@@ -331,18 +331,18 @@ pub fn build_row(
 	frame: Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	label: StaticText,
+	live_region: LiveRegion,
 	path: &Path,
 ) -> ScanRow {
 	let row = ScanRow::build(panel);
 	row.show_buttons(Next::Choose, Buttons::default(), store::is_in_progress(path));
 	let more = {
 		let (dm, config, path) = (Rc::clone(dm), Rc::clone(config), path.to_path_buf());
-		move || scan_onto(frame, &dm, &config, label, &path)
+		move || scan_onto(frame, &dm, &config, live_region, &path)
 	};
 	let save = {
 		let dm = Rc::clone(dm);
-		move || save_scan_as(frame, &dm, label, true)
+		move || save_scan_as(frame, &dm, live_region, true)
 	};
 	#[cfg(target_os = "macos")]
 	row.press_with_return([
@@ -1309,7 +1309,7 @@ impl Session {
 		if !self.is_attended() {
 			// Done was chosen before there was a page, and said so; only a page lost is news.
 			if let Some(message) = held.filter(|_| self.storage_failed) {
-				announce(self.shared.label, message);
+				announce(self.shared.live_region, message);
 			}
 			return;
 		}
@@ -1382,11 +1382,13 @@ impl Session {
 			_ if self.leaving => self.unsaid.push(message.to_string()),
 			Some(window) if queue => {
 				window.status.set_label(message);
-				live_region::announce_with_priority(window.status, message, Priority::Low);
+				window.live_region.announce_with_priority(message, Priority::Low);
 			}
 			Some(window) => window.say(message),
-			None if queue => live_region::announce_with_priority(self.shared.label, message, Priority::Low),
-			None => announce(self.shared.label, message),
+			None if queue => {
+				self.shared.live_region.announce_with_priority(message, Priority::Low);
+			}
+			None => announce(self.shared.live_region, message),
 		}
 	}
 
@@ -1470,7 +1472,7 @@ impl Session {
 }
 
 /// File > Save Scan As. A scan in progress is replaced by the saved copy, which then opens where the reader was; a scan saved before is copied.
-pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, label: StaticText, from_keyboard: bool) {
+pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	let Some((source, document_title, position)) = dm.lock().unwrap().active_tab().map(|tab| {
 		(tab.local_path().to_path_buf(), display_title(tab), tab.window.to_doc(tab.text_ctrl.get_insertion_point()))
 	}) else {
@@ -1478,18 +1480,18 @@ pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, label: Static
 	};
 	if !archive::is_scan(&source) {
 		// TRANSLATORS: Announced when Save Scan As is chosen in a document that wasn't scanned with Paperback
-		announce_for_command(label, from_keyboard, t("Save Scan As is for scanned documents."));
+		announce_for_command(live_region, from_keyboard, t("Save Scan As is for scanned documents."));
 		return;
 	}
 	// Pages still on their way would be left behind, and the run would have nowhere to put them.
 	if is_busy_with(&source) {
-		announce_for_command(label, from_keyboard, messages::still_reading());
+		announce_for_command(live_region, from_keyboard, messages::still_reading());
 		return;
 	}
 	let Some((destination, format)) = choose_save_path(&frame, &source, &document_title) else { return };
 	if format != Format::Archive {
 		// The scan itself stays open and unsaved: these hold its pictures, not its text.
-		export_pages(frame, label, source, destination, format, || {});
+		export_pages(frame, live_region, source, destination, format, || {});
 		return;
 	}
 	if let Err(error) = save_to(dm, &source, &destination, position) {
@@ -1497,13 +1499,13 @@ pub fn save_scan_as(frame: Frame, dm: &Rc<Mutex<DocumentManager>>, label: Static
 		return;
 	}
 	update_title_from_manager(&frame, &dm.lock().unwrap());
-	announce(label, messages::saved(&[destination]));
+	announce(live_region, messages::saved(&[destination]));
 }
 
 /// Saves the pages of the scan at `source` as images or a PDF, behind a progress window. `saved` is called once they're all there, and not if the reader cancelled.
 pub(crate) fn export_pages(
 	frame: Frame,
-	label: StaticText,
+	live_region: LiveRegion,
 	source: PathBuf,
 	destination: PathBuf,
 	format: Format,
@@ -1529,7 +1531,7 @@ pub(crate) fn export_pages(
 				if ended == Ended::Completed {
 					saved();
 				}
-				announce(label, messages::saved(&files));
+				announce(live_region, messages::saved(&files));
 			}
 			Ok(None) => {}
 			Err(error) => {
@@ -1639,7 +1641,7 @@ fn ask_about(
 }
 
 /// A scan being reopened with the other documents is repaired first if a crash cut it short; false if it can't be opened (it's kept either way, unless it holds not one complete page).
-pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
+pub(crate) fn prepare_to_reopen(path: &Path, live_region: LiveRegion) -> bool {
 	if !store::is_in_progress(path) {
 		return true;
 	}
@@ -1648,7 +1650,7 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 		Recovery::Repaired => {
 			// TRANSLATORS: Announced at start when a scanned document that was cut short by Paperback closing unexpectedly has been repaired; %s is its title
 			announce(
-				label,
+				live_region,
 				t("%s was cut short when Paperback closed; its complete pages have been recovered.")
 					.replacen("%s", &title, 1),
 			);
@@ -1657,7 +1659,7 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 		Recovery::Intact => true,
 		Recovery::Unreadable => {
 			// TRANSLATORS: Announced at start when a scanned document left open couldn't be opened just now (another program may be using it); %s is its title. It's kept, and offered again next time.
-			announce(label, t("%s could not be opened just now. It has been kept.").replacen("%s", &title, 1));
+			announce(live_region, t("%s could not be opened just now. It has been kept.").replacen("%s", &title, 1));
 			false
 		}
 		Recovery::Empty => false,
@@ -1666,13 +1668,13 @@ pub(crate) fn prepare_to_reopen(path: &Path, label: StaticText) -> bool {
 
 /// The document has opened: the reader is taken to it. A feeder goes on by itself, so they can read; on the glass the next page is theirs to scan, so they get the button for it.
 fn settle() {
-	let Some((dm, label, feeder, said)) = with_session(|session| {
+	let Some((dm, live_region, feeder, said)) = with_session(|session| {
 		session.leaving = false;
 		let said = mem::take(&mut session.unsaid).join(" ");
 		if let Some(row) = session.row {
 			row.set_status(&said);
 		}
-		(Rc::clone(&session.shared.dm), session.shared.label, session.feeder(), said)
+		(Rc::clone(&session.shared.dm), session.shared.live_region, session.feeder(), said)
 	}) else {
 		return;
 	};
@@ -1685,16 +1687,16 @@ fn settle() {
 		}
 	}
 	if !said.is_empty() {
-		announce(label, said);
+		announce(live_region, said);
 	}
 }
 
 /// The Scanning window was closed before there was a document: a scan still running is stopped. A page already on its way is kept, and opens when it has been read.
 fn finish() {
-	let Some((label, running, opened, over)) = with_session(|session| {
+	let Some((live_region, running, opened, over)) = with_session(|session| {
 		session.window = None;
 		session.cancel_run();
-		(session.shared.label, session.run.is_some(), session.opened, session.is_over())
+		(session.shared.live_region, session.run.is_some(), session.opened, session.is_over())
 	}) else {
 		return;
 	};
@@ -1704,7 +1706,7 @@ fn finish() {
 	if opened {
 		settle();
 	} else if running {
-		announce(label, messages::stopped());
+		announce(live_region, messages::stopped());
 	}
 }
 

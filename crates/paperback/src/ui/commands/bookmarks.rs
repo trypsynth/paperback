@@ -4,23 +4,23 @@ use super::Ctx;
 use crate::ui::bookmarks;
 
 pub fn previous_bookmark(ctx: &Ctx) {
-	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region_label, false, false, ctx.from_keyboard);
+	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region, false, false, ctx.from_keyboard);
 }
 
 pub fn next_bookmark(ctx: &Ctx) {
-	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region_label, true, false, ctx.from_keyboard);
+	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region, true, false, ctx.from_keyboard);
 }
 
 pub fn previous_note(ctx: &Ctx) {
-	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region_label, false, true, ctx.from_keyboard);
+	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region, false, true, ctx.from_keyboard);
 }
 
 pub fn next_note(ctx: &Ctx) {
-	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region_label, true, true, ctx.from_keyboard);
+	bookmarks::handle_bookmark_navigation(ctx.dm, ctx.config, ctx.live_region, true, true, ctx.from_keyboard);
 }
 
 pub fn jump_to_all(ctx: &Ctx) {
-	bookmarks::handle_bookmark_dialog(ctx.frame, ctx.dm, ctx.config, ctx.live_region_label, BookmarkFilterType::All);
+	bookmarks::handle_bookmark_dialog(ctx.frame, ctx.dm, ctx.config, ctx.live_region, BookmarkFilterType::All);
 }
 
 pub fn jump_to_bookmarks_only(ctx: &Ctx) {
@@ -28,19 +28,13 @@ pub fn jump_to_bookmarks_only(ctx: &Ctx) {
 		ctx.frame,
 		ctx.dm,
 		ctx.config,
-		ctx.live_region_label,
+		ctx.live_region,
 		BookmarkFilterType::BookmarksOnly,
 	);
 }
 
 pub fn jump_to_notes_only(ctx: &Ctx) {
-	bookmarks::handle_bookmark_dialog(
-		ctx.frame,
-		ctx.dm,
-		ctx.config,
-		ctx.live_region_label,
-		BookmarkFilterType::NotesOnly,
-	);
+	bookmarks::handle_bookmark_dialog(ctx.frame, ctx.dm, ctx.config, ctx.live_region, BookmarkFilterType::NotesOnly);
 }
 
 pub fn view_note_text(ctx: &Ctx) {
@@ -48,11 +42,11 @@ pub fn view_note_text(ctx: &Ctx) {
 }
 
 pub fn toggle(ctx: &Ctx) {
-	bookmarks::handle_toggle_bookmark(ctx.dm, ctx.config, ctx.live_region_label, ctx.from_keyboard);
+	bookmarks::handle_toggle_bookmark(ctx.dm, ctx.config, ctx.live_region, ctx.from_keyboard);
 }
 
 pub fn with_note(ctx: &Ctx) {
-	bookmarks::handle_bookmark_with_note(ctx.frame, ctx.dm, ctx.config, ctx.live_region_label, ctx.from_keyboard);
+	bookmarks::handle_bookmark_with_note(ctx.frame, ctx.dm, ctx.config, ctx.live_region, ctx.from_keyboard);
 }
 
 pub fn set_temporary(ctx: &Ctx) {

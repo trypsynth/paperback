@@ -13,6 +13,7 @@ use std::{
 };
 
 use defaults::Defaults;
+use live_region::LiveRegion;
 use paperback_core::scribe::{AccountInfo, Error, Loopback};
 use patois::{nt, t};
 use wx_tasks::{background, background_blocking, spawn_for};
@@ -31,6 +32,7 @@ const SIGN_IN_TIMEOUT: Duration = Duration::from_mins(10);
 pub(super) struct ScribeTab {
 	panel: Panel,
 	status: StaticText,
+	live_region: LiveRegion,
 	account: Button,
 	manage: Button,
 	defaults: Defaults,
@@ -51,7 +53,6 @@ impl Drop for CancelOnDrop {
 impl ScribeTab {
 	pub(super) fn new(panel: Panel, padding: i32, changed: &Changed) -> Self {
 		let status = StaticText::builder(&panel).build();
-		let _ = live_region::set_live_region(&status);
 		let account = Button::builder(&panel).build();
 		// TRANSLATORS: Button on the Scribe tab of Settings that opens the reader's Scribe account page in the browser
 		let manage = Button::builder(&panel).with_label(&t("&Manage Account...")).build();
@@ -62,7 +63,17 @@ impl ScribeTab {
 		let defaults = Defaults::new(panel, padding, changed);
 		sizer.add(&defaults.form, 0, SizerFlag::Expand, 0);
 		panel.set_sizer(sizer, true);
-		let tab = Self { panel, status, account, manage, defaults, waiting: Rc::default(), changed: changed.clone() };
+		let live_region = LiveRegion::from_label(status);
+		let tab = Self {
+			panel,
+			status,
+			live_region,
+			account,
+			manage,
+			defaults,
+			waiting: Rc::default(),
+			changed: changed.clone(),
+		};
 		if scribe::shared().is_signed_in() {
 			// TRANSLATORS: Shown on the Scribe tab of Settings while loading the account
 			tab.show(true, &t("Checking your Scribe account..."), false);
@@ -97,7 +108,7 @@ impl ScribeTab {
 		self.panel.layout();
 		self.changed.resized();
 		if announce {
-			live_region::announce(self.status, message);
+			self.live_region.announce(message);
 		}
 	}
 

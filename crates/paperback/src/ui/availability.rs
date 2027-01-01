@@ -4,6 +4,7 @@
 
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -79,8 +80,8 @@ pub fn missing_document(dm: &Rc<Mutex<DocumentManager>>) -> Option<Enable> {
 }
 
 /// From the keyboard, so it is spoken at once: no menu is closing for the focus chain to read over it.
-pub fn announce(missing: Enable, live_region_label: StaticText) {
-	announce_for_command(live_region_label, true, message(missing));
+pub fn announce(missing: Enable, live_region: LiveRegion) {
+	announce_for_command(live_region, true, message(missing));
 }
 
 /// Keys that act on the open document without being in the shortcut table: switching tabs (Ctrl or Cmd with a digit, Ctrl+Tab, Ctrl+Page Up and Page Down) and Delete, which closes the tab it is pressed on. `ctrl` is wxWidgets' idea of it, which on macOS is Command.

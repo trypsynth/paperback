@@ -61,7 +61,7 @@ impl DocumentManager {
 		if let Some(time) = navigation::audio_elapsed_ms(tab).and_then(|ms| tab.session.audio_time_announcement(ms)) {
 			message = format!("{message}, {time}");
 		}
-		announce_for_command(self.live_region_label, from_keyboard, message);
+		announce_for_command(self.live_region, from_keyboard, message);
 	}
 
 	pub fn set_temporary_bookmark(&self, from_keyboard: bool) {
@@ -75,7 +75,7 @@ impl DocumentManager {
 		config.flush();
 		drop(config);
 		// TRANSLATORS: Announced after setting a temporary bookmark at the current position
-		announce_for_command(self.live_region_label, from_keyboard, t("Temporary bookmark set."));
+		announce_for_command(self.live_region, from_keyboard, t("Temporary bookmark set."));
 	}
 
 	pub fn jump_to_temporary_bookmark(&mut self, from_keyboard: bool) {
@@ -91,7 +91,7 @@ impl DocumentManager {
 		};
 		let Some((position, audio_ms)) = position else {
 			// TRANSLATORS: Announced when jumping to a temporary bookmark but none has been set
-			announce_for_command(self.live_region_label, from_keyboard, t("No temporary bookmark."));
+			announce_for_command(self.live_region, from_keyboard, t("No temporary bookmark."));
 			return;
 		};
 		let (message, track, update) = {
@@ -114,7 +114,7 @@ impl DocumentManager {
 			};
 			(message, tab.track, update)
 		};
-		announce_for_command(self.live_region_label, from_keyboard, message);
+		announce_for_command(self.live_region, from_keyboard, message);
 		persist_navigation_history(&self.config, track.then_some(&update));
 	}
 }

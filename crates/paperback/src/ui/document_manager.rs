@@ -8,6 +8,7 @@ use std::{
 	time::Instant,
 };
 
+use live_region::LiveRegion;
 use paperback_core::{
 	config::ConfigManager,
 	document::DocPos,
@@ -175,7 +176,7 @@ pub struct DocumentManager {
 	notebook: Notebook,
 	tabs: Vec<DocumentTab>,
 	pub(super) config: Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	/// For work that ends after the call that started it has returned.
 	this: Weak<Mutex<Self>>,
 	last_position_save: Cell<Option<Instant>>,
@@ -210,7 +211,7 @@ impl DocumentManager {
 		frame: Frame,
 		notebook: Notebook,
 		config: Rc<Mutex<ConfigManager>>,
-		live_region_label: StaticText,
+		live_region: LiveRegion,
 		from_keyboard: Rc<Cell<bool>>,
 		this: Weak<Mutex<Self>>,
 	) -> Self {
@@ -219,7 +220,7 @@ impl DocumentManager {
 			notebook,
 			tabs: Vec::new(),
 			config,
-			live_region_label,
+			live_region,
 			this,
 			last_position_save: Cell::new(None),
 			last_sound_position: Cell::new(None),
@@ -340,7 +341,7 @@ impl DocumentManager {
 			}
 		};
 		// TRANSLATORS: Announcement read by screen readers after following an internal link within the document
-		announce(self.live_region_label, t("Navigated to internal link."));
+		announce(self.live_region, t("Navigated to internal link."));
 		persist_navigation_history(&self.config, history_update.as_ref());
 	}
 	pub fn activate_current_table(&self) -> Option<String> {

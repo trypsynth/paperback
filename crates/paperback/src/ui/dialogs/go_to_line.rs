@@ -1,3 +1,4 @@
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -7,7 +8,7 @@ pub fn show_go_to_line_dialog(
 	parent: &Frame,
 	current_line: i32,
 	max_lines: i32,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) -> Option<i32> {
 	let max_lines = max_lines.max(1);
 	// TRANSLATORS: Title of the Go to Line dialog
@@ -28,5 +29,5 @@ pub fn show_go_to_line_dialog(
 		min: 1,
 		max: max_lines,
 	};
-	show_number_dialog(parent, &prompt, live_region_label)
+	show_number_dialog(parent, &prompt, live_region)
 }

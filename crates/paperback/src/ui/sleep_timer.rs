@@ -8,6 +8,7 @@ use std::{
 	time::{SystemTime, UNIX_EPOCH},
 };
 
+use live_region::LiveRegion;
 use paperback_core::config::ConfigManager;
 use patois::{nt, t};
 use wxdragon::prelude::*;
@@ -82,7 +83,7 @@ impl SleepTimer {
 		frame: &Frame,
 		dm: &Rc<Mutex<DocumentManager>>,
 		config: &Rc<Mutex<ConfigManager>>,
-		live_region_label: StaticText,
+		live_region: LiveRegion,
 		from_keyboard: bool,
 	) {
 		if is_running() {
@@ -92,7 +93,7 @@ impl SleepTimer {
 			let dm_ref = dm.lock().unwrap();
 			update_title_from_manager(frame, &dm_ref);
 			// TRANSLATORS: Announced when the user cancels a running sleep timer
-			announce_for_command(live_region_label, from_keyboard, t("Sleep timer cancelled."));
+			announce_for_command(live_region, from_keyboard, t("Sleep timer cancelled."));
 			return;
 		}
 		let initial_duration = config.lock().unwrap().get_app_int("sleep_timer_duration", 30);
@@ -115,7 +116,7 @@ impl SleepTimer {
 				u64::try_from(duration).unwrap_or(0),
 			)
 			.replacen("%d", &duration.to_string(), 1);
-			announce(live_region_label, msg);
+			announce(live_region, msg);
 		}
 	}
 }

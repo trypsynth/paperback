@@ -2,6 +2,7 @@
 use std::cell::RefCell;
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::config::ConfigManager;
 #[cfg(target_os = "macos")]
 use wxdragon::utils;
@@ -20,11 +21,7 @@ use crate::{
 	ui::{navigation::announce, scan_session},
 };
 
-pub(super) fn bind_document_events(
-	frame: Frame,
-	doc_manager: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
-) {
+pub(super) fn bind_document_events(frame: Frame, doc_manager: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion) {
 	let notebook = *doc_manager.lock().unwrap().notebook();
 	let dm = Rc::clone(doc_manager);
 	notebook.on_page_changing(move |event| {
@@ -36,7 +33,7 @@ pub(super) fn bind_document_events(
 			&& let Ok(new_index) = usize::try_from(new_index)
 			&& let Some(tab) = dm_ref.get_tab(new_index)
 		{
-			announce(live_region_label, display_title(tab));
+			announce(live_region, display_title(tab));
 		}
 	});
 	let dm = Rc::clone(doc_manager);
@@ -112,7 +109,7 @@ pub(super) fn bind_document_events(
 			}
 			if key == WXK_DELETE || key == WXK_NUMPAD_DELETE {
 				let mut dm = dm.lock().unwrap();
-				close_active_document_announced(&mut dm, live_region_label);
+				close_active_document_announced(&mut dm, live_region);
 				update_title_from_manager(&frame_copy, &dm);
 				let has_docs = dm.tab_count() > 0;
 				let has_reopen = dm.has_recently_closed();
@@ -207,7 +204,7 @@ pub(super) fn bind_teardown(
 
 /// The Windows tab control handles Ctrl+Tab itself; macOS and GTK don't. On the char hook so it works from the book and tab strip before Tab moves focus.
 #[cfg(not(target_os = "windows"))]
-pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText) {
+pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion) {
 	let dm = Rc::clone(doc_manager);
 	frame.bind_internal(EventType::CHAR_HOOK, move |event| {
 		// wxWidgets reports Command as Control on macOS, so the physical Control key is read directly.
@@ -220,7 +217,7 @@ pub(super) fn bind_tab_cycling(frame: &Frame, doc_manager: &Rc<Mutex<DocumentMan
 		}
 		// Ahead of the lock below, since this key never reaches `menu_events::bind_key_source`: the handler bound last runs first, and this one spends the key.
 		if let Some(missing) = availability::missing_document(&dm) {
-			availability::announce(missing, live_region_label);
+			availability::announce(missing, live_region);
 			event.skip(false);
 			return;
 		}

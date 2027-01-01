@@ -1,5 +1,6 @@
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, document::DocPos, session::NavigationResult};
 use patois::t;
 use wxdragon::prelude::*;
@@ -14,8 +15,7 @@ use crate::{audio_player::AudioPlayer, text_window::CtrlPos};
 mod announce;
 
 pub use announce::{
-	announce, announce_for_command, announce_for_selection_command, announce_text_for_command,
-	announce_waiting_for_command, page_announcement,
+	announce, announce_for_command, announce_for_selection_command, announce_waiting_for_command, page_announcement,
 };
 use announce::{format_nav_found_message, nav_announcements};
 
@@ -153,7 +153,7 @@ fn apply_navigation_result(
 	result: &NavigationResult,
 	target: MarkerNavTarget,
 	next: bool,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) -> bool {
 	let level_filter = match target {
@@ -162,12 +162,12 @@ fn apply_navigation_result(
 	};
 	let ann = nav_announcements(target, level_filter);
 	if result.not_supported {
-		announce_for_command(live_region_label, from_keyboard, &ann.not_supported);
+		announce_for_command(live_region, from_keyboard, &ann.not_supported);
 		return false;
 	}
 	if !result.found {
 		let message = if next { &ann.not_found_next } else { &ann.not_found_prev };
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 		return false;
 	}
 	let mut context_text = match target {
@@ -184,7 +184,7 @@ fn apply_navigation_result(
 		_ => 0,
 	};
 	let message = format_nav_found_message(&ann, &context_text, context_index, result.wrapped, next);
-	announce_for_command(live_region_label, from_keyboard, &message);
+	announce_for_command(live_region, from_keyboard, &message);
 	jump_to_doc_offset(tab, result.offset);
 	true
 }
@@ -192,7 +192,7 @@ fn apply_navigation_result(
 pub fn handle_history_navigation(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	forward: bool,
 	from_keyboard: bool,
 ) {
@@ -220,14 +220,14 @@ pub fn handle_history_navigation(
 		}
 	};
 	drop(dm);
-	announce_for_command(live_region_label, from_keyboard, &message);
+	announce_for_command(live_region, from_keyboard, &message);
 	persist_navigation_history(config, history_update.as_ref());
 }
 
 pub fn handle_marker_navigation(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	target: MarkerNavTarget,
 	next: bool,
 	from_keyboard: bool,
@@ -253,7 +253,7 @@ pub fn handle_marker_navigation(
 			MarkerNavTarget::Figure => tab.session.navigate_figure(current_pos, wrap, next),
 		};
 		let target_offset = result.offset;
-		if apply_navigation_result(tab, &result, target, next, live_region_label, from_keyboard) {
+		if apply_navigation_result(tab, &result, target, next, live_region, from_keyboard) {
 			let update = record_history(tab, current_pos, target_offset);
 			tab.track.then_some(update)
 		} else {
@@ -267,7 +267,7 @@ pub fn handle_marker_navigation(
 pub fn handle_container_navigation(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	to_end: bool,
 	from_keyboard: bool,
 ) {
@@ -280,11 +280,11 @@ pub fn handle_container_navigation(
 		let result = tab.session.navigate_container(current_pos, to_end);
 		if result.not_supported {
 			// TRANSLATORS: Announced when the document has no containers (lists/tables) to navigate
-			announce_for_command(live_region_label, from_keyboard, t("No containers."));
+			announce_for_command(live_region, from_keyboard, t("No containers."));
 			None
 		} else if !result.found {
 			// TRANSLATORS: Announced when the caret is not currently inside a container (list/table)
-			announce_for_command(live_region_label, from_keyboard, t("Not in a container."));
+			announce_for_command(live_region, from_keyboard, t("Not in a container."));
 			None
 		} else {
 			let offset = result.offset;
@@ -295,7 +295,7 @@ pub fn handle_container_navigation(
 			} else {
 				line
 			};
-			announce_for_command(live_region_label, from_keyboard, &message);
+			announce_for_command(live_region, from_keyboard, &message);
 			let update = move_to_offset_and_record_history(tab, offset);
 			tab.track.then_some(update)
 		}

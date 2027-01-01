@@ -325,10 +325,10 @@ impl DocumentManager {
 			Tell::IfSlow if at.elapsed() < TELL_AFTER => {}
 			// Medium so an unrequested reload waits for the current utterance instead of cutting the reader off.
 			Tell::IfSlow | Tell::Politely => {
-				live_region::announce_with_priority(self.live_region_label, &message, Priority::Medium);
+				self.live_region.announce_with_priority(&message, Priority::Medium);
 			}
 			// High, since the reader asked; `announce_for_command` adds the delay that lets it land after a closing menu's chain.
-			Tell::Asked { from_keyboard } => announce_for_command(self.live_region_label, from_keyboard, message),
+			Tell::Asked { from_keyboard } => announce_for_command(self.live_region, from_keyboard, message),
 		}
 	}
 }
@@ -389,7 +389,7 @@ fn finish_read(manager: &Rc<Mutex<DocumentManager>>, started: Started, parsed: P
 			tracing::error!(path = %tab.file_path.display(), %error, "failed to read the document again");
 			if let Some(from_keyboard) = tell_from_keyboard {
 				// TRANSLATORS: Announced when the version of a document the reader chose can't be read, and the version they were reading stays
-				announce_for_command(guard.live_region_label, from_keyboard, t("That version can't be read."));
+				announce_for_command(guard.live_region, from_keyboard, t("That version can't be read."));
 			}
 			if started.password.is_some() {
 				let (frame, message) =

@@ -16,14 +16,14 @@ impl MainWindow {
 				let Ok(mut dm) = self.doc_manager.try_lock() else { return };
 				if let Err(message) = dm.set_media_playing(button == MediaButton::Play) {
 					drop(dm);
-					announce_for_command(self.live_region_label, false, message);
+					announce_for_command(self.live_region, false, message);
 				}
 			}
 			MediaButton::Next | MediaButton::Previous => {
 				audio::handle_seek_audio(
 					&self.doc_manager,
 					&self.config,
-					self.live_region_label,
+					self.live_region,
 					button == MediaButton::Next,
 					false,
 				);

@@ -4,6 +4,7 @@ use std::{
 	sync::Mutex,
 };
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, document::DocumentStats};
 use patois::t;
 use wxdragon::prelude::*;
@@ -61,13 +62,13 @@ pub(super) fn handle_document_info(frame: &Frame, dm: &Rc<Mutex<DocumentManager>
 pub(super) fn handle_batch_ocr(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let (max_page, running) = {
 		let dm_ref = dm.lock().unwrap();
 		let Some(tab) = dm_ref.active_tab() else {
-			announce_for_command(live_region_label, from_keyboard, availability::no_document());
+			announce_for_command(live_region, from_keyboard, availability::no_document());
 			return;
 		};
 		(i32::try_from(tab.session.page_count()).unwrap_or(i32::MAX), dm_ref.batch_ocr_running())

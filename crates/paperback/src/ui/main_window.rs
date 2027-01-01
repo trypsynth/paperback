@@ -8,6 +8,7 @@ use std::{
 	time::SystemTime,
 };
 
+use live_region::LiveRegion;
 use paperback_core::config::ConfigManager;
 use patois::t;
 use ship_shape::ui::bring_to_front_after_update;
@@ -64,7 +65,7 @@ pub struct MainWindow {
 	visibility: Rc<Visibility>,
 	#[cfg(target_os = "windows")]
 	tray: tray::TrayIcon,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	_find_dialog: Rc<Mutex<Option<FindDialogState>>>,
 	#[cfg(any(target_os = "windows", target_os = "linux"))]
 	_hotkey_handle: Rc<RefCell<Option<HotkeyHandle>>>,
@@ -101,9 +102,7 @@ impl MainWindow {
 		menu::update_reopen_state(&frame, false);
 		let panel = Panel::builder(&frame).build();
 		let sizer = BoxSizer::builder(Orientation::Vertical).build();
-		let live_region_label = StaticText::builder(&panel).with_label("").with_size(Size::new(0, 0)).build();
-		live_region_label.show(false);
-		let _ = live_region::set_live_region(&live_region_label);
+		let live_region = LiveRegion::new(&panel);
 		let notebook = Notebook::builder(&panel).with_style(NotebookStyle::Top).build();
 		#[cfg(windows)]
 		notebook.msw_disable_composited();
@@ -116,7 +115,7 @@ impl MainWindow {
 				frame,
 				notebook,
 				Rc::clone(&config),
-				live_region_label,
+				live_region,
 				Rc::clone(&from_keyboard),
 				Weak::clone(this),
 			))
@@ -133,12 +132,12 @@ impl MainWindow {
 			&doc_manager,
 			&config,
 			&find_dialog,
-			live_region_label,
+			live_region,
 			&from_keyboard,
 			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
-		menu_events::bind_key_source(&frame, &config, &doc_manager, live_region_label, Rc::clone(&from_keyboard));
+		menu_events::bind_key_source(&frame, &config, &doc_manager, live_region, Rc::clone(&from_keyboard));
 		#[cfg(target_os = "macos")]
 		{
 			super::mac_shortcuts::keep_editing_keys_for_controls(frame);
@@ -157,14 +156,14 @@ impl MainWindow {
 				},
 				move |id| {
 					super::availability::unavailable(id, &dm_for_unavailable)
-						.map(|missing| super::availability::announce(missing, live_region_label))
+						.map(|missing| super::availability::announce(missing, live_region))
 						.is_some()
 				},
 			);
 		}
 		#[cfg(not(target_os = "windows"))]
-		window_events::bind_tab_cycling(&frame, &doc_manager, live_region_label);
-		window_events::bind_document_events(frame, &doc_manager, live_region_label);
+		window_events::bind_tab_cycling(&frame, &doc_manager, live_region);
+		window_events::bind_document_events(frame, &doc_manager, live_region);
 		let visibility = Rc::new(Visibility::new(frame));
 		#[cfg(target_os = "windows")]
 		let tray = tray::TrayIcon::default();
@@ -180,7 +179,7 @@ impl MainWindow {
 			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			&hotkey_handle,
 		);
-		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config), live_region_label);
+		restore::schedule_restore_documents(frame, Rc::clone(&doc_manager), Rc::clone(&config), live_region);
 		Self {
 			frame,
 			doc_manager,
@@ -188,7 +187,7 @@ impl MainWindow {
 			visibility,
 			#[cfg(target_os = "windows")]
 			tray,
-			live_region_label,
+			live_region,
 			_find_dialog: find_dialog,
 			#[cfg(any(target_os = "windows", target_os = "linux"))]
 			_hotkey_handle: hotkey_handle,
@@ -252,7 +251,7 @@ impl MainWindow {
 	}
 
 	pub(super) fn announce_update_restart(&self) {
-		live_region::announce(self.live_region_label, &t("Installing the update. Paperback will restart."));
+		self.live_region.announce(&t("Installing the update. Paperback will restart."));
 	}
 
 	fn ensure_parser_ready(&self, path: &Path) -> bool {
@@ -261,7 +260,7 @@ impl MainWindow {
 }
 
 /// Announces the next tab itself because `close_document`'s `set_selection` fires `on_page_changing` under the manager lock, which suppresses the usual switch announcement.
-pub(crate) fn close_active_document_announced(dm: &mut DocumentManager, live_region_label: StaticText) {
+pub(crate) fn close_active_document_announced(dm: &mut DocumentManager, live_region: LiveRegion) {
 	let Some(index) = dm.active_tab_index() else {
 		return;
 	};
@@ -270,7 +269,7 @@ pub(crate) fn close_active_document_announced(dm: &mut DocumentManager, live_reg
 	if dm.close_document(index, true)
 		&& let Some(next) = &next
 	{
-		announce(live_region_label, next);
+		announce(live_region, next);
 	}
 }
 
