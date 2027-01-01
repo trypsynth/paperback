@@ -1,11 +1,13 @@
+use std::fs;
+
 use rstest::rstest;
 
 use super::*;
 use crate::{
-	document::Document,
+	document::{Document, ParserContext},
 	parser::{
-		add_converter_markers,
-		braille::table_name,
+		Parser, add_converter_markers,
+		braille::{BrfParser, table_name},
 		convert::html_to_text::{HtmlSourceMode, HtmlToText},
 	},
 };
@@ -169,6 +171,24 @@ fn only_six_dot_tables_write_a_brf(#[case] table: &str, #[case] expected: bool) 
 	let table = table_name(table).expect("the table");
 	let result = render(&from_text("a"), &BrfOptions { table, ..BrfOptions::default() });
 	assert_eq!(result.is_ok(), expected, "{result:?}");
+}
+
+/// Most tables' own braille ASCII is their country's, and the file is in North American.
+#[rstest]
+#[case::german("de-g1.ctb", "der große bär läuft über die straße, und 12 kinder hören schöne lieder.")]
+#[case::russian("ru-litbrl.ctb", "привет, как дела у вас сегодня в 2020 году?")]
+#[case::english("en-ueb-g2.ctb", "The children went together into the city at 5.")]
+fn an_exported_file_reads_back_in_its_language(#[case] table: &str, #[case] text: &str) {
+	let table = table_name(table).expect("the table");
+	let brf = render(&from_text(text), &BrfOptions { table, ..BrfOptions::default() }).expect("braille");
+	let dir = tempfile::tempdir().expect("a folder");
+	let path = dir.path().join("book.brf");
+	fs::write(&path, brf.text).expect("write");
+	let context = ParserContext::new(path.to_string_lossy().into_owned())
+		.with_braille_table(table)
+		.with_braille_table_fixed(true);
+	let read = BrfParser.parse(&context).expect("parse");
+	assert_eq!(read.buffer.content.trim_end(), text);
 }
 
 #[test]
