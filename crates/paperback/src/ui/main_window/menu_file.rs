@@ -5,6 +5,7 @@ use std::{
 	sync::Mutex,
 };
 
+use live_region::LiveRegion;
 use paperback_core::{
 	config::ConfigManager,
 	export::{
@@ -32,7 +33,7 @@ pub(super) fn handle_fallback(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	if (menu_ids::RECENT_DOCUMENT_BASE..=menu_ids::RECENT_DOCUMENT_MAX).contains(&id) {
@@ -55,7 +56,7 @@ pub(super) fn handle_fallback(
 			dm.lock().unwrap().open_file(dm, path);
 		}
 	} else if id == menu_ids::SHOW_ALL_DOCUMENTS {
-		handle_show_all_documents(frame, dm, config, live_region_label, from_keyboard);
+		handle_show_all_documents(frame, dm, config, live_region, from_keyboard);
 	}
 }
 
@@ -63,7 +64,7 @@ fn handle_show_all_documents(
 	frame: &Frame,
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let has_documents = {
@@ -72,7 +73,7 @@ fn handle_show_all_documents(
 	};
 	if !has_documents {
 		// TRANSLATORS: Announced when opening "All Documents" while the recent-documents list is empty
-		announce_for_command(live_region_label, from_keyboard, t("No recent documents."));
+		announce_for_command(live_region, from_keyboard, t("No recent documents."));
 		return;
 	}
 	let open_paths = dm.lock().unwrap().open_paths();

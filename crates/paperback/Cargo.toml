@@ -17,7 +17,7 @@ bitflags = { workspace = true }
 dunce = "1.0.5"
 homeport = { workspace = true }
 image = { workspace = true, features = ["png"] }
-live-region = "0.3.3"
+live-region = "0.4.0"
 logkeeper = "0.1.1"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }

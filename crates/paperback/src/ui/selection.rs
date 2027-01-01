@@ -2,6 +2,7 @@
 
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 #[cfg(target_os = "windows")]
 use paperback_core::document::DocLen;
 use paperback_core::{
@@ -17,7 +18,7 @@ use super::{
 	navigation,
 	text_render::reload_window_around,
 };
-use crate::ui::navigation::{announce_for_command, announce_for_selection_command, announce_text_for_command};
+use crate::ui::navigation::{announce_for_command, announce_for_selection_command};
 
 enum CopyOutcome {
 	NoMark,
@@ -49,7 +50,7 @@ pub fn copy_to_clipboard(text: &str) -> bool {
 	copied
 }
 
-pub fn handle_set_selection_start(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+pub fn handle_set_selection_start(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	{
 		let dm = dm.lock().unwrap();
 		let Some(position) = dm.active_tab().map(navigation::doc_caret) else {
@@ -58,14 +59,10 @@ pub fn handle_set_selection_start(dm: &Rc<Mutex<DocumentManager>>, live_region_l
 		dm.set_selection_mark(Some(position));
 	}
 	// TRANSLATORS: Announced when the reader marks the beginning of a selection to copy from later.
-	announce_for_command(live_region_label, from_keyboard, t("Beginning of selection set."));
+	announce_for_command(live_region, from_keyboard, t("Beginning of selection set."));
 }
 
-pub fn handle_copy_from_selection_start(
-	dm: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
-	from_keyboard: bool,
-) {
+pub fn handle_copy_from_selection_start(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	// The clipboard write stays outside the lock: OLE can pump messages on Windows, and a handler re-locking this non-reentrant mutex would deadlock.
 	let outcome = {
 		let dm = dm.lock().unwrap();
@@ -101,14 +98,14 @@ pub fn handle_copy_from_selection_start(
 			}
 		}
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 /// Leaves the mark in place so the copy and the jump can be used in either order, repeatedly.
 pub fn handle_jump_to_selection_start(
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let (message, history_update) = {
@@ -129,7 +126,7 @@ pub fn handle_jump_to_selection_start(
 			}
 		}
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 	navigation::persist_navigation_history(config, history_update.as_ref());
 }
 
@@ -262,7 +259,7 @@ fn read_selection_message(outcome: ReadSelectionOutcome) -> String {
 pub fn handle_expand_selection(
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let from_cursor = config.lock().unwrap().get_app_bool("expand_selection_from_cursor", false);
@@ -299,13 +296,13 @@ pub fn handle_expand_selection(
 		}
 	};
 	if changed_selection {
-		announce_for_selection_command(live_region_label, from_keyboard, message);
+		announce_for_selection_command(live_region, from_keyboard, message);
 	} else {
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 	}
 }
 
-pub fn handle_reduce_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+pub fn handle_reduce_selection(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	let (message, changed_selection) = {
 		let mut dm = dm.lock().unwrap();
 		let Some(tab) = dm.active_tab_mut() else {
@@ -315,7 +312,7 @@ pub fn handle_reduce_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_labe
 			tab.incremental_selection.borrow_mut().take();
 			drop(dm);
 			// TRANSLATORS: Announced when pressing Reduce Selection with no active incremental selection.
-			announce_for_command(live_region_label, from_keyboard, t("No selection to reduce."));
+			announce_for_command(live_region, from_keyboard, t("No selection to reduce."));
 			return;
 		};
 		match state.reduce() {
@@ -340,9 +337,9 @@ pub fn handle_reduce_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_labe
 		}
 	};
 	if changed_selection {
-		announce_for_selection_command(live_region_label, from_keyboard, message);
+		announce_for_selection_command(live_region, from_keyboard, message);
 	} else {
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 	}
 }
 
@@ -359,7 +356,7 @@ fn classify_selected_range(tab: &DocumentTab, from: DocPos, to: DocPos) -> ReadS
 	}
 }
 
-pub fn handle_read_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+pub fn handle_read_selection(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	let outcome = {
 		let dm = dm.lock().unwrap();
 		let Some(tab) = dm.active_tab() else {
@@ -369,7 +366,7 @@ pub fn handle_read_selection(dm: &Rc<Mutex<DocumentManager>>, live_region_label:
 			tab.active_incremental_selection().map_or_else(|| selected_doc_range(tab), |state| state.current_range());
 		classify_selected_range(tab, from, to)
 	};
-	announce_text_for_command(live_region_label, from_keyboard, &read_selection_message(outcome));
+	announce_for_command(live_region, from_keyboard, read_selection_message(outcome));
 }
 
 #[cfg(test)]

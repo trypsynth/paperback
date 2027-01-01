@@ -1,5 +1,6 @@
 use std::{cell::RefCell, rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, session::FindAllLine};
 use patois::t;
 use wxdragon::prelude::*;
@@ -38,7 +39,7 @@ pub(super) struct FindDialogActionParams {
 	pub(super) config: Rc<Mutex<ConfigManager>>,
 	pub(super) doc_manager: Rc<Mutex<DocumentManager>>,
 	pub(super) find_dialog: Rc<Mutex<Option<FindDialogState>>>,
-	pub(super) live_region_label: StaticText,
+	pub(super) live_region: LiveRegion,
 }
 
 pub(super) fn build_find_dialog_ui(
@@ -187,7 +188,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 		config,
 		doc_manager,
 		find_dialog,
-		live_region_label,
+		live_region,
 	} = params;
 	let frame_for_next = frame;
 	let find_dialog_for_next = Rc::clone(&find_dialog);
@@ -199,7 +200,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 			&doc_manager_for_next,
 			&config_for_next,
 			&find_dialog_for_next,
-			live_region_label,
+			live_region,
 			true,
 			false,
 		);
@@ -214,7 +215,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 			&doc_manager_for_prev,
 			&config_for_prev,
 			&find_dialog_for_prev,
-			live_region_label,
+			live_region,
 			false,
 			false,
 		);
@@ -225,7 +226,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 	let config_for_all = Rc::clone(&config);
 	find_all_btn.on_click(move |_| {
 		if let Some(state) = find_dialog_for_all.lock().unwrap().as_ref() {
-			do_find_all(&frame_for_all, state, &doc_manager_for_all, &config_for_all, live_region_label);
+			do_find_all(&frame_for_all, state, &doc_manager_for_all, &config_for_all, live_region);
 		}
 	});
 	bind_cancel_button(cancel_btn, dialog, &find_dialog, &config);
@@ -239,7 +240,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 			&doc_manager_for_enter,
 			&config_for_enter,
 			&find_dialog_for_enter,
-			live_region_label,
+			live_region,
 			true,
 			false,
 		);
@@ -266,7 +267,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 	let config_for_go = Rc::clone(&config);
 	go_btn.on_click(move |_| {
 		if let Some(state) = find_dialog_for_go.lock().unwrap().as_ref() {
-			handle_result_go(state, &doc_manager_for_go, &config_for_go, live_region_label);
+			handle_result_go(state, &doc_manager_for_go, &config_for_go, live_region);
 		}
 	});
 	let find_dialog_for_list = Rc::clone(&find_dialog);
@@ -274,7 +275,7 @@ pub(super) fn bind_find_dialog_actions(params: FindDialogActionParams) {
 	let config_for_list = Rc::clone(&config);
 	results_list.on_item_activated(move |_| {
 		if let Some(state) = find_dialog_for_list.lock().unwrap().as_ref() {
-			handle_result_go(state, &doc_manager_for_list, &config_for_list, live_region_label);
+			handle_result_go(state, &doc_manager_for_list, &config_for_list, live_region);
 		}
 	});
 }

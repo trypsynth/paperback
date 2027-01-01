@@ -1,5 +1,6 @@
 use std::{cell::RefCell, collections::VecDeque, mem, path::Path, rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, parser::is_remote_url};
 use wxdragon::prelude::*;
 
@@ -21,7 +22,7 @@ pub(super) fn schedule_restore_documents(
 	frame: Frame,
 	doc_manager: Rc<Mutex<DocumentManager>>,
 	config: Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	store::repair_added_to();
 	let restore = config.lock().unwrap().get_app_bool("restore_previous_documents", true);
@@ -66,7 +67,7 @@ pub(super) fn schedule_restore_documents(
 			frame,
 			doc_manager: Rc::clone(&doc_manager),
 			config: Rc::clone(&config),
-			live_region_label,
+			live_region,
 			files: plan.files,
 			queue,
 			select,
@@ -85,7 +86,7 @@ struct Restoring {
 	frame: Frame,
 	doc_manager: Rc<Mutex<DocumentManager>>,
 	config: Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	/// In the order of their tabs.
 	files: Vec<String>,
 	queue: VecDeque<String>,
@@ -110,7 +111,7 @@ fn restore_next(restoring: &Rc<RefCell<Restoring>>) {
 				state.frame,
 				Rc::clone(&state.doc_manager),
 				Rc::clone(&state.config),
-				state.live_region_label,
+				state.live_region,
 				state.select.as_deref() == Some(path_str.as_str()),
 				at,
 			)

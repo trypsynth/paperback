@@ -295,9 +295,8 @@ impl DocumentManager {
 		apply_margins(text_ctrl.widget());
 		apply_foreground_color_to_ctrl(text_ctrl.widget(), rf.color);
 		apply_bg_color_to_ctrl(text_ctrl.widget(), config.get_bg_color());
-		let scan_row = is_own_scan(&local_path).then(|| {
-			scan_session::build_row(panel, self.frame, self_rc, &self.config, self.live_region_label, &local_path)
-		});
+		let scan_row = is_own_scan(&local_path)
+			.then(|| scan_session::build_row(panel, self.frame, self_rc, &self.config, self.live_region, &local_path));
 		scan_row::arrange(panel, text_ctrl.widget(), scan_row);
 		// The notebook sizes the page only once it's added, and text loaded before that is wrapped at the control's tiny default width, then all over again at the real one (#1456).
 		panel.set_size(self.notebook.get_client_size());
@@ -444,7 +443,7 @@ impl DocumentManager {
 	fn export_then_close(&self, path: PathBuf, destination: PathBuf, format: Format) {
 		let (this, frame) = (Weak::clone(&self.this), self.frame);
 		let scan = path.clone();
-		scan_session::export_pages(frame, self.live_region_label, path, destination, format, move || {
+		scan_session::export_pages(frame, self.live_region, path, destination, format, move || {
 			let Some(this) = this.upgrade() else { return };
 			let mut manager = this.lock().unwrap();
 			if let Some(index) = manager.find_tab_by_path(&scan) {

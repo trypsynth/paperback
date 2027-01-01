@@ -12,7 +12,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use live_region::{Priority, announce_with_priority};
+use live_region::{LiveRegion, Priority};
 use paperback_core::scribe::{Conversion, DocumentSummary, Error, Stage, Update, pages_to_convert, status_page};
 use patois::{nt, t};
 use wx_tasks::{background, background_blocking, spawn_for};
@@ -37,7 +37,7 @@ fn title() -> String {
 }
 
 /// Converts the open document, or one the reader chooses when none is open, once they confirm what it costs.
-pub fn convert_with_scribe(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: StaticText) {
+pub fn convert_with_scribe(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion) {
 	if !scribe::shared().is_signed_in() {
 		// TRANSLATORS: Shown by Services > Scribe > Convert Document before the reader has signed in
 		show_error(frame, t("Sign in to Scribe first, on the Scribe tab of Settings."), &title());
@@ -148,7 +148,7 @@ fn choose(frame: Frame, folder: Option<&Path>) -> Option<PathBuf> {
 }
 
 /// Services > Scribe > My Documents: the documents in the reader's account, to open one again, save it to a file or move it to the trash.
-pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: StaticText) {
+pub fn my_documents(frame: &Frame, dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion) {
 	if !scribe::shared().is_signed_in() {
 		show_error(frame, t("Sign in to Scribe first, on the Scribe tab of Settings."), &title());
 		return;
@@ -195,7 +195,7 @@ enum Source {
 async fn start(
 	frame: Frame,
 	dm: Rc<Mutex<DocumentManager>>,
-	live_region: StaticText,
+	live_region: LiveRegion,
 	source: Source,
 	name: String,
 	replacing: Option<PathBuf>,
@@ -264,7 +264,7 @@ pub(super) fn title_of(document: &DocumentSummary) -> String {
 async fn convert(
 	frame: Frame,
 	dm: Rc<Mutex<DocumentManager>>,
-	live_region: StaticText,
+	live_region: LiveRegion,
 	source: Source,
 	output: PathBuf,
 	name: String,
@@ -313,11 +313,8 @@ async fn convert(
 					write_and_reload(&dm, &output, &conversion.html());
 					if reloaded.is_none() {
 						// TRANSLATORS: Announced when the first pages of a document converting with Scribe can be read
-						announce_with_priority(
-							live_region,
-							&t("Ready for reading. More pages are on the way."),
-							Priority::Low,
-						);
+						live_region
+							.announce_with_priority(&t("Ready for reading. More pages are on the way."), Priority::Low);
 					}
 					reloaded = Some(Instant::now());
 				}
@@ -347,7 +344,7 @@ async fn convert(
 				show_activity(&dm, &output, None);
 				write_and_reload(&dm, &output, &conversion.html());
 				// TRANSLATORS: Announced when every page of a document converting with Scribe has arrived. %s is the document's name.
-				announce_with_priority(live_region, &t("%s is ready.").replacen("%s", &name, 1), Priority::Low);
+				live_region.announce_with_priority(&t("%s is ready.").replacen("%s", &name, 1), Priority::Low);
 				return;
 			}
 			Err(error) => return failed(&frame, &dm, &output, &name, &error, conversion.has_pages()),

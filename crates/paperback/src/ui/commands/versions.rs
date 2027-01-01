@@ -61,5 +61,5 @@ fn step(ctx: &Ctx, next: bool) {
 
 fn announce_none(ctx: &Ctx) {
 	// TRANSLATORS: Announced when the reader asks for another version of a document that has only one, or only one that can be read
-	announce_for_command(ctx.live_region_label, ctx.from_keyboard, t("No other versions."));
+	announce_for_command(ctx.live_region, ctx.from_keyboard, t("No other versions."));
 }

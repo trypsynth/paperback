@@ -5,6 +5,7 @@ use std::{
 	rc::Rc,
 };
 
+use live_region::LiveRegion;
 use paperback_core::scan::archive::ScanArchive;
 use patois::t;
 use wxdragon::prelude::*;
@@ -173,6 +174,7 @@ pub struct ScanningWindow {
 	pub dialog: Dialog,
 	/// Read by the screen reader as each step is announced, and there to read again.
 	pub status: StaticText,
+	pub live_region: LiveRegion,
 	/// "Scan Next Page" for the flatbed, "Scan More" for the feeder.
 	pub next: Button,
 	pub rescan: Button,
@@ -224,14 +226,14 @@ impl ScanningWindow {
 		dialog.set_min_size(Size::new(520, 160));
 		dialog.fit();
 		dialog.centre();
-		Self { dialog, status, next, rescan, skip, stop, done }
+		Self { dialog, status, live_region: LiveRegion::from_label(status), next, rescan, skip, stop, done }
 	}
 
 	pub fn say(&self, message: &str) {
 		self.status.set_label(message);
 		self.status.wrap(480);
 		self.dialog.layout();
-		live_region::announce(self.status, message);
+		self.live_region.announce(message);
 	}
 
 	/// Only the buttons that mean something now are shown, so Tab never lands on one that would do nothing. Rescan sits beside Scan Next Page for a page that may not be lined up, without taking Enter from it. The focus moves only when the button it was on is hidden, or nothing in the window has it (`force` moves it anyway), since a screen reader announcing a focus change cuts off what it was saying.

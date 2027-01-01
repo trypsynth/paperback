@@ -1,11 +1,12 @@
 use std::rc::Rc;
 
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
 use super::go_to::{NumberEntry, add_go_cancel_footer};
 
-pub fn show_go_to_percent_dialog(parent: &Frame, current_percent: i32, live_region_label: StaticText) -> Option<i32> {
+pub fn show_go_to_percent_dialog(parent: &Frame, current_percent: i32, live_region: LiveRegion) -> Option<i32> {
 	let current_percent = current_percent.clamp(0, 100);
 	// TRANSLATORS: Title of the Go to Percent dialog
 	let dialog_title = t("Go to Percent");
@@ -39,7 +40,7 @@ pub fn show_go_to_percent_dialog(parent: &Frame, current_percent: i32, live_regi
 	// TRANSLATORS: Announced when the entered percentage is outside the 0 to 100 range
 	let out_of_range = t("Percent out of range.");
 	let entry_for_submit = Rc::clone(&entry);
-	let submit = Rc::new(move || entry_for_submit.submit(dialog, live_region_label, &out_of_range));
+	let submit = Rc::new(move || entry_for_submit.submit(dialog, live_region, &out_of_range));
 	let submit_for_slider = Rc::clone(&submit);
 	percent_slider.bind_internal(EventType::KEY_DOWN, move |event| {
 		let key = event.get_key_code().unwrap_or(0);

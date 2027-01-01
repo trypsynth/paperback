@@ -2,6 +2,7 @@
 
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::config::{ActionId, ConfigManager};
 use patois::t;
 use wxdragon::prelude::*;
@@ -34,7 +35,7 @@ pub struct Ctx<'a> {
 	pub frame: &'a Frame,
 	pub dm: &'a Rc<Mutex<DocumentManager>>,
 	pub config: &'a Rc<Mutex<ConfigManager>>,
-	pub live_region_label: StaticText,
+	pub live_region: LiveRegion,
 	/// A shortcut and a menu click raise the same event, so `menu_events::bind_key_source` tags shortcuts; `false` only ever costs latency, never the message.
 	pub from_keyboard: bool,
 }
@@ -71,7 +72,7 @@ impl Command {
 		match self.behavior {
 			Behavior::Run(handler) => handler(ctx),
 			Behavior::Navigate { target, next } => {
-				handle_marker_navigation(ctx.dm, ctx.config, ctx.live_region_label, target, next, ctx.from_keyboard);
+				handle_marker_navigation(ctx.dm, ctx.config, ctx.live_region, target, next, ctx.from_keyboard);
 			}
 		}
 	}

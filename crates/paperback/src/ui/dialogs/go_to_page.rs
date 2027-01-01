@@ -1,3 +1,4 @@
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -7,7 +8,7 @@ pub fn show_go_to_page_dialog(
 	parent: &Frame,
 	current_page: i32,
 	max_page: i32,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) -> Option<i32> {
 	let max_page = max_page.max(1);
 	// TRANSLATORS: Title of the Go to page dialog
@@ -28,5 +29,5 @@ pub fn show_go_to_page_dialog(
 		min: 1,
 		max: max_page,
 	};
-	show_number_dialog(parent, &prompt, live_region_label)
+	show_number_dialog(parent, &prompt, live_region)
 }

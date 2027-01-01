@@ -23,7 +23,7 @@ enum ImageOcrOutcome {
 
 impl DocumentManager {
 	pub fn read_picture_at_caret(&mut self, from_keyboard: bool) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		// A second Enter is answered rather than queued, since the reader has nothing else to do until the view opens.
 		if self.image_ocr_job.is_some() {
 			// TRANSLATORS: Announced when Enter is pressed on a picture while its text is already being recognized
@@ -92,7 +92,7 @@ fn post_image_ocr_result(id: u64, outcome: ImageOcrOutcome) {
 			if manager.active_tab().is_none_or(|tab| tab.local_path() != path) {
 				return;
 			}
-			(manager.frame, manager.live_region_label, from_keyboard)
+			(manager.frame, manager.live_region, from_keyboard)
 		};
 		match outcome {
 			ImageOcrOutcome::Text(text) => show_image_text_dialog(&frame, &text),

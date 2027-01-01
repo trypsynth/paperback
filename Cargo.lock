@@ -2550,6 +2550,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "live-region"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91d1a2c24e8d9d72702c0f09540777d5da8076159666eedad22b6f827e3cdee8"
+dependencies = [
+ "dispatch2",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "pkg-config",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+ "wxdragon",
+]
+
+[[package]]
 name = "lock_api"
 version = "0.4.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3455,7 +3471,7 @@ dependencies = [
  "dunce",
  "homeport",
  "image",
- "live-region",
+ "live-region 0.4.0",
  "logkeeper",
  "mailbag-wx",
  "native-ocr",
@@ -6908,7 +6924,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "312895b648d77fb63455dfefe00479165b9a3b79fcae76b4f39d7ce434e0d116"
 dependencies = [
  "key-chord",
- "live-region",
+ "live-region 0.3.4",
  "patois",
  "windows 0.101.0",
  "wx-utils 0.6.0",

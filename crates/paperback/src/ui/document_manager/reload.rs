@@ -19,7 +19,7 @@ use super::{
 use crate::{
 	text_window::{TextWindow, should_use_whole_document, target_window_bounds},
 	ui::{
-		navigation::announce_text_for_command,
+		navigation::announce_for_command,
 		readability::{ParagraphLook, ReadabilityStyle, readability_style},
 		text_render::style_and_fill,
 	},
@@ -264,7 +264,7 @@ impl DocumentManager {
 			tab.session.line_text_at(tab.reading_caret())
 		};
 		let message = format!("{}\n{line}", version.label);
-		announce_text_for_command(self.live_region_label, from_keyboard, &message);
+		announce_for_command(self.live_region, from_keyboard, &message);
 	}
 
 	/// Reads a link's document again from a new download. The old one stays if the new one can't be read.
