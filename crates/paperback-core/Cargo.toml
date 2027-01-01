@@ -52,6 +52,8 @@ image = { workspace = true, features = ["jpeg", "png", "gif", "webp", "bmp"] }
 key-chord = { version = "0.2.2", features = ["serde"] }
 libchm = { version = "0.4.0", features = ["encoding_rs"] }
 libhlp = "0.3.1"
+# The config file's store. Where the file goes is up to each app.
+homeport = { workspace = true }
 libinf = "0.1.0"
 # Qt help files are SQLite databases. Bundled, so desktop and mobile builds read them without a system SQLite.
 rusqlite = { version = "0.44.0", default-features = false, features = ["bundled"] }

@@ -15,7 +15,7 @@ anyhow = { workspace = true }
 base64 = { workspace = true }
 bitflags = { workspace = true }
 dunce = "1.0.5"
-homeport = "0.1.0"
+homeport = { workspace = true }
 image = { workspace = true, features = ["png"] }
 live-region = "0.3.3"
 logkeeper = "0.1.1"

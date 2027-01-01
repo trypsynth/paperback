@@ -1862,9 +1862,9 @@ dependencies = [
 
 [[package]]
 name = "homeport"
-version = "0.1.0"
+version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2bf4118cd58fd23a3f2b529027ddf92759d500df2bffbdd5ab610d1f14d0a75a"
+checksum = "e79d175d17b202d8e471133c06a88f8762d4b99a639325f4c54fe716b93f5f71"
 dependencies = [
  "dirs",
 ]
@@ -3514,6 +3514,7 @@ dependencies = [
  "hayro",
  "hayro-interpret",
  "hayro-syntax",
+ "homeport",
  "icu_normalizer",
  "icu_properties",
  "image",

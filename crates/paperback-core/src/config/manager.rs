@@ -1,11 +1,7 @@
-use std::{
-	collections::HashMap,
-	ffi::OsString,
-	fs, io,
-	path::{Path, PathBuf},
-};
+use std::{collections::HashMap, path::PathBuf};
 
 use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
+use homeport::{Loaded, Store};
 use sha1::{Digest, Sha1};
 
 use super::{
@@ -34,7 +30,8 @@ use sidecar::SidecarData;
 
 pub struct ConfigManager {
 	data: ConfigData,
-	config_path: PathBuf,
+	/// None when there's nowhere to save, so settings changed in this run stay in memory.
+	store: Option<Store>,
 	dirty: bool,
 	initialized: bool,
 	// Parsed once per change, as every keystroke looks a chord up here.
@@ -56,7 +53,7 @@ impl ConfigManager {
 	pub fn new() -> Self {
 		Self {
 			data: ConfigData::default(),
-			config_path: PathBuf::new(),
+			store: None,
 			dirty: false,
 			initialized: false,
 			shortcut_chords: super::ShortcutsConfig::default().chords(),
@@ -74,36 +71,23 @@ impl ConfigManager {
 
 	/// False when the file is there but this run won't write it, so its bookmarks and positions survive for the next one.
 	pub fn initialize(&mut self, config_path: PathBuf) -> bool {
-		let parsed = match fs::read_to_string(&config_path) {
-			Ok(s) => Some(toml::from_str::<ConfigData>(&s).map_err(|e| e.to_string())),
-			Err(e) if e.kind() == io::ErrorKind::NotFound => None,
-			Err(e) if e.kind() == io::ErrorKind::InvalidData => Some(Err(e.to_string())),
-			Err(e) => {
-				// Locked by antivirus or a sync client, say: the file may be fine, so it is neither moved aside nor written over with defaults.
-				tracing::warn!(error = %e, path = %config_path.display(), "config could not be read; running on defaults without saving");
-				self.start_without_saving();
+		let store = Store::new(config_path);
+		let (data, needs_save) = match store.load(|text| toml::from_str::<ConfigData>(text)) {
+			Loaded::Loaded(data) => (data, false),
+			Loaded::Missing => (ConfigData::default(), true),
+			// Bookmarks and positions for every book live in this file, so it is kept for recovery rather than written over.
+			Loaded::SetAside { error, path } => {
+				tracing::warn!(%error, aside = %path.display(), "config could not be read; starting from defaults");
+				(ConfigData::default(), true)
+			}
+			// Locked by antivirus or a sync client, say: the file may be fine, so it is neither moved aside nor written over with defaults.
+			Loaded::Unreadable(error) => {
+				tracing::warn!(%error, path = %store.path().display(), "config could not be read; running on defaults without saving");
+				self.start(None, ConfigData::default());
 				return false;
 			}
 		};
-		let (data, needs_save) = match parsed {
-			None => (ConfigData::default(), true),
-			Some(Ok(d)) => (d, false),
-			Some(Err(e)) => {
-				// Bookmarks and positions for every book live in this file, so it is kept for recovery rather than written over.
-				let aside = sibling(&config_path, ".bad");
-				tracing::warn!(error = %e, aside = %aside.display(), "config could not be read; starting from defaults");
-				if let Err(error) = fs::rename(&config_path, &aside) {
-					tracing::warn!(%error, "config could not be moved aside; running on defaults without saving");
-					self.start_without_saving();
-					return false;
-				}
-				(ConfigData::default(), true)
-			}
-		};
-		self.config_path = config_path;
-		self.initialized = true;
-		self.shortcut_chords = data.app.shortcuts.chords();
-		self.data = data;
+		self.start(Some(store), data);
 		if needs_save {
 			self.dirty = true;
 			self.flush();
@@ -111,12 +95,11 @@ impl ConfigManager {
 		true
 	}
 
-	/// With no path `flush` has nowhere to write, so settings changed in this run stay in memory.
-	fn start_without_saving(&mut self) {
-		self.config_path = PathBuf::new();
+	fn start(&mut self, store: Option<Store>, data: ConfigData) {
+		self.store = store;
 		self.initialized = true;
-		self.data = ConfigData::default();
-		self.shortcut_chords = self.data.app.shortcuts.chords();
+		self.shortcut_chords = data.app.shortcuts.chords();
+		self.data = data;
 	}
 
 	pub fn associate_uri_with_local_file(&mut self, uri: &str, local_path: &str) {
@@ -150,15 +133,16 @@ impl ConfigManager {
 	}
 
 	pub fn flush(&mut self) {
-		if !self.initialized || !self.dirty || self.config_path.as_os_str().is_empty() {
+		if !self.initialized || !self.dirty {
 			return;
 		}
+		let Some(store) = &self.store else {
+			return;
+		};
 		let Ok(s) = toml::to_string_pretty(&self.data) else {
 			return;
 		};
-		// A crash mid-write would otherwise leave a truncated file, which the next launch can't parse.
-		let tmp = sibling(&self.config_path, ".tmp");
-		match fs::write(&tmp, s).and_then(|()| fs::rename(&tmp, &self.config_path)) {
+		match store.save(&s) {
 			Ok(()) => self.dirty = false,
 			Err(e) => tracing::warn!(error = %e, "could not save config"),
 		}
@@ -213,15 +197,9 @@ fn path_key(path: &str) -> String {
 	format!("doc_{}", URL_SAFE_NO_PAD.encode(Sha1::digest(path.as_bytes())))
 }
 
-fn sibling(path: &Path, suffix: &str) -> PathBuf {
-	let mut name = OsString::from(path.as_os_str());
-	name.push(suffix);
-	PathBuf::from(name)
-}
-
 #[cfg(test)]
 mod tests {
-	use std::{env, process};
+	use std::{env, fs, process};
 
 	use super::*;
 
@@ -234,9 +212,8 @@ mod tests {
 		fs::write(&path, "not = [valid").unwrap();
 		let mut config = ConfigManager::new();
 		config.initialize(path.clone());
-		assert_eq!(fs::read_to_string(sibling(&path, ".bad")).unwrap(), "not = [valid");
+		assert_eq!(fs::read_to_string(dir.join("paperback.toml.bad")).unwrap(), "not = [valid");
 		assert!(toml::from_str::<ConfigData>(&fs::read_to_string(&path).unwrap()).is_ok());
-		assert!(!sibling(&path, ".tmp").exists());
 		drop(config);
 		let _ = fs::remove_dir_all(&dir);
 	}
@@ -252,8 +229,7 @@ mod tests {
 		config.set_app_bool("word_wrap", false);
 		config.flush();
 		assert!(path.is_dir());
-		assert!(!sibling(&path, ".bad").exists());
-		assert!(!sibling(&path, ".tmp").exists());
+		assert_eq!(fs::read_dir(&dir).unwrap().count(), 1, "nothing was written or moved beside it");
 		drop(config);
 		let _ = fs::remove_dir_all(&dir);
 	}
