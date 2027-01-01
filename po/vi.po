@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 21:37+0000\n"
+"POT-Creation-Date: 2027-01-01 00:46+0000\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -704,6 +704,11 @@ msgstr "Mở từ URL"
 msgid "Recent documents cleared."
 msgstr "Đã xóa tài liệu gần đây."
 
+#. TRANSLATORS: Announced when the reader asks for another version of a document that has only one, or only one that can be read
+#, fuzzy
+msgid "No other versions."
+msgstr "Không có phiên bản khác."
+
 #. TRANSLATORS: Menu item in the File menu to open a document.
 #, fuzzy
 msgid "&Open..."
@@ -783,6 +788,36 @@ msgstr "&Tải lại"
 #, fuzzy
 msgid "Re-read the current document from disk"
 msgstr "Đọc lại tài liệu hiện tại từ ổ đĩa"
+
+#. TRANSLATORS: Menu item in the View menu to choose which of the versions a book holds is read, such as translations of the same text
+#, fuzzy
+msgid "&Versions..."
+msgstr "&Phiên bản..."
+
+#. TRANSLATORS: Status-bar help text for the View > Versions menu item.
+#, fuzzy
+msgid "Choose which version of this document to read"
+msgstr "Chọn phiên bản của tài liệu này để đọc"
+
+#. TRANSLATORS: Menu item in the View menu to read on in the next of the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "&Next Version"
+msgstr "Phiên bản tiếp &theo"
+
+#. TRANSLATORS: Status-bar help text for the View > Next Version menu item.
+#, fuzzy
+msgid "Read this place in the next version"
+msgstr "Đọc vị trí này trong phiên bản tiếp theo"
+
+#. TRANSLATORS: Menu item in the View menu to read on in the previous of the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "&Previous Version"
+msgstr "Phiên bản t&rước"
+
+#. TRANSLATORS: Status-bar help text for the View > Previous Version menu item.
+#, fuzzy
+msgid "Read this place in the previous version"
+msgstr "Đọc vị trí này trong phiên bản trước"
 
 #. TRANSLATORS: Menu item in the File > Recent Documents submenu to empty the recent documents list.
 #, fuzzy
@@ -2141,6 +2176,11 @@ msgstr "Hiển thị công &thức toán dưới dạng:"
 msgid "Hide im&ages and figures"
 msgstr "Ẩn &hình ảnh và hình minh họa"
 
+#. TRANSLATORS: Option to leave every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+#, fuzzy
+msgid "Remove blank lines from T&XT and RTF documents"
+msgstr "Xóa dòng trống khỏi tài liệu T&XT và RTF"
+
 #. TRANSLATORS: Option (Windows and macOS only), on by default, to mark the links in a document's text as links, which makes screen readers say "link" on them while reading. Turning it off reads them as ordinary text; they can still be moved between, listed and followed.
 #, fuzzy
 msgid "Mark li&nks in the text"
@@ -2892,6 +2932,21 @@ msgstr "Vui lòng chọn một phần trong mục lục."
 msgid "No Selection"
 msgstr "Chưa chọn"
 
+#. TRANSLATORS: Title of the dialog listing the versions a book holds, such as translations of the same text
+#, fuzzy
+msgid "Versions"
+msgstr "Phiên bản"
+
+#. TRANSLATORS: Label for the list of versions a book holds, such as translations of the same text. Those checked are the ones Next Version and Previous Version go through.
+#, fuzzy
+msgid "&Versions of this document:"
+msgstr "&Phiên bản của tài liệu này:"
+
+#. TRANSLATORS: Button in the Versions dialog that continues reading in the selected version
+#, fuzzy
+msgid "&Read"
+msgstr "&Đọc"
+
 #. TRANSLATORS: Prompt showing estimated reading time. The {} placeholder is replaced with a formatted duration like "1 hour, 5 minutes".
 #, fuzzy
 msgid "Estimated reading time: {}"
@@ -3093,6 +3148,11 @@ msgstr "Chức năng đọc to chưa khả dụng trên hệ thống này."
 #, fuzzy
 msgid "Document reloaded."
 msgstr "Đã tải lại tài liệu."
+
+#. TRANSLATORS: Announced when the version of a document the reader chose can't be read, and the version they were reading stays
+#, fuzzy
+msgid "That version can't be read."
+msgstr "Không thể đọc phiên bản đó."
 
 #. TRANSLATORS: Announcement read by screen readers after following an internal link within the document
 msgid "Navigated to internal link."
@@ -4473,6 +4533,12 @@ msgstr "Đang chuyển đổi: %s%"
 msgid "Describing images: %s%"
 msgstr "Đang mô tả hình ảnh: %s%"
 
+#. TRANSLATORS: Shown in the status bar while Scribe converts a document whose number of pages Paperback doesn't know. %d is how many have been converted. Plural form is chosen by that number.
+#, fuzzy
+msgid "Converting: %d page so far"
+msgid_plural "Converting: %d pages so far"
+msgstr[0] "Đang chuyển đổi: đã được %d trang"
+
 #. TRANSLATORS: Shown when Scribe finds the reader signed out
 #, fuzzy
 msgid "Sign in to Scribe again, on the Scribe tab of Settings."
@@ -4692,6 +4758,21 @@ msgstr "Đóng tất cả"
 #, fuzzy
 msgid "Reopen Last Closed"
 msgstr "Mở lại tài liệu vừa đóng"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Versions..."
+msgstr "Phiên bản..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Next Version"
+msgstr "Phiên bản tiếp theo"
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Previous Version"
+msgstr "Phiên bản trước"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -5354,15 +5435,15 @@ msgstr "Không thể chuyển đổi DTBook XML thành văn bản"
 msgid "ZIP archive does not appear to be a valid DAISY 3 or DAISY 2.02 book"
 msgstr "Kho lưu trữ ZIP có vẻ không phải là sách DAISY 3 hoặc DAISY 2.02 hợp lệ"
 
-#. TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
-#, fuzzy
-msgid "rootfile not found in container.xml"
-msgstr "Không tìm thấy rootfile trong container.xml"
-
 #. TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
 #, fuzzy
 msgid "No readable content found in the ZIP archive"
 msgstr "Không tìm thấy nội dung có thể đọc trong kho lưu trữ ZIP"
+
+#. TRANSLATORS: Error shown when an EPUB's container.xml is missing its rootfile reference
+#, fuzzy
+msgid "rootfile not found in container.xml"
+msgstr "Không tìm thấy rootfile trong container.xml"
 
 #. TRANSLATORS: Error shown when an EPUB's OPF document has no <package> element
 #, fuzzy
@@ -5408,6 +5489,16 @@ msgstr "Tệp HTML trống: {}"
 #, fuzzy
 msgid "Failed to parse OS/2 help file: {}"
 msgstr "Không thể phân tích tệp trợ giúp OS/2: {}"
+
+#. TRANSLATORS: State of a ticked item in a document's task list, shown in square brackets before its text, e.g. "[Checked] Buy milk"
+#, fuzzy
+msgid "Checked"
+msgstr "Đã chọn"
+
+#. TRANSLATORS: State of an unticked item in a document's task list, shown in square brackets before its text, e.g. "[Not checked] Buy milk"
+#, fuzzy
+msgid "Not checked"
+msgstr "Chưa chọn"
 
 #. TRANSLATORS: Error shown when a MOBI file's header is missing Huffman compression parameters
 #, fuzzy
@@ -8007,16 +8098,22 @@ msgid "Every Line Apart, in the Document's Order"
 msgstr "Từng dòng riêng, theo thứ tự của tài liệu"
 
 #. TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
-#: kt
+#: swift kt
 #, fuzzy
 msgid "Reopen with Encoding"
 msgstr "Mở lại với bảng mã"
 
 #. TRANSLATORS: First choice in the Reopen with Encoding menu: Paperback works out the open text document's character encoding itself
-#: kt
+#: swift kt
 #, fuzzy
 msgid "Detect Automatically"
 msgstr "Tự động phát hiện"
+
+#. TRANSLATORS: Settings switch that leaves every blank line out of plain text and RTF documents. With it off, several blank lines in a row are shown as one. Bookmarks stay where they are either way. TXT and RTF are file formats; don't translate them
+#: kt swift
+#, fuzzy
+msgid "Remove blank lines from TXT and RTF documents"
+msgstr "Xóa dòng trống khỏi tài liệu TXT và RTF"
 
 #, fuzzy
 #~ msgid "No document open."

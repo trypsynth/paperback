@@ -1,50 +1,140 @@
-<!-- machine-translated from doc/changelog.md (source-hash: dd265af7a6f688a7; sections: c43d03e2,5dfe7042,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
+<!-- machine-translated from doc/changelog.md (source-hash: 1484ef05ce777b06; sections: c43d03e2,e4f1f136,8a420561,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
 
 # Nhật ký thay đổi
 
-## Phiên bản 1.3
+## Phiên bản 1.4
 
-### Được thêm
+### Đã thêm
 
-#### iOS
-* Một công tắc Nghe và Đọc dưới các tab thay thế các mục chế độ trong menu. Nghe hiển thị chương và một đoạn trích dài hơn, với một thanh trượt xuyên suốt cuốn sách, và các điều khiển của thanh đọc trông giống như các nút.
-* Đọc vẽ các hình ảnh của một cuốn sách, với phần mô tả của chúng làm chú thích.
-* Màu sắc riêng của Paperback, một Trang giấy ấm áp, và lựa chọn phông chữ có chân cho văn bản sách. Trên iPad, các dòng giữ độ rộng thoải mái.
-* Khi không có sách nào đang mở, Paperback cho biết nó làm được gì, đưa ra Mở sách, và đưa ra Dùng thử sách mẫu, mở cuốn Alice's Adventures in Wonderland có minh họa.
+#### Sách có nhiều phiên bản
+* Một tệp EPUB chứa nhiều hơn một phiên bản của nội dung, chẳng hạn như một cuốn tiểu thuyết và bản dịch của nó, hoặc một cuốn Kinh Thánh với nhiều bản, sẽ mở ở phiên bản dành cho ngôn ngữ của bạn. `F8` và `Shift+F8` chuyển đến phiên bản tiếp theo và phiên bản trước, đồng thời giữ bạn ở cùng một đoạn văn, còn `Ctrl+F8` (`Cmd+F8` trên macOS) liệt kê tất cả các phiên bản. Paperback ghi nhớ phiên bản bạn chọn, và các dấu trang cùng ghi chú của bạn được mang theo sang từng phiên bản.
+* Trên iOS và Android, những cuốn sách này mở bằng ngôn ngữ trên điện thoại của bạn.
 
-#### Quét
-* Lưu bản quét thành cũng lưu một bản quét dưới dạng hình ảnh JPEG hoặc tệp PDF. Các định dạng này chỉ giữ lại hình ảnh, không giữ văn bản đã nhận dạng.
-* Trên Windows, Quét tài liệu hoạt động với camera tài liệu, chẳng hạn như PEARL của Freedom Scientific. Mỗi lần nhấn Quét trang tiếp theo chụp một ảnh, và ảnh được làm sáng lên cho OCR.
+#### Android
+* Giao diện mới với màu sắc riêng của Paperback, có Trang giấy ấm áp và lựa chọn phông chữ serif cho nội dung sách.
+* Công tắc Nghe và Đọc bên dưới các tab thay thế các mục chế độ trong menu. Chế độ Nghe hiển thị chương và một đoạn văn lớn hơn, kèm thanh trượt trong sách.
+* Chế độ Đọc hiển thị hình ảnh của sách, với phần mô tả làm chú thích.
+* Khi chưa mở sách nào, Paperback cho biết nó có thể làm gì, và đưa ra các lựa chọn Mở sách và Thử một cuốn sách mẫu.
+
+#### Toán học
+* Tùy chọn "Show math as", trong tab Tài liệu của Cài đặt, và trong Cài đặt trên iOS và Android, ghi công thức dưới dạng AsciiMath, từ ngữ thuần túy, Braille Nemeth hoặc Unified English Braille. Đọc to luôn đọc chúng bằng lời.
+* Trên iOS và Android, nhấn vào một công thức, hoặc dùng thao tác Hiển thị công thức, sẽ mở công thức đó riêng.
+
+#### Đọc và chọn
+
+* `F6` chọn thêm mỗi lần bạn nhấn: từ, câu, dòng, đoạn văn, trang, rồi toàn bộ tài liệu. `Shift+F6` quay lại một bước, và `Ctrl+F6` đọc vùng chọn. Trên macOS và Linux không có bước chọn dòng.
+* Công cụ > Xuất vùng chọn chỉ lưu phần văn bản bạn đã chọn, dưới dạng văn bản thuần túy, HTML hoặc Markdown.
+* Giới hạn độ dài dòng, trong tab Giao diện của Cài đặt, giữ các dòng ở mức xấp xỉ số ký tự bạn chọn. Trình đọc màn hình cũng đọc các dòng ngắn hơn.
+* Dùng màu giấy, trong cài đặt màu nền, tạo một trang có màu ấm phù hợp với màu chữ của bạn.
+* Ẩn hình ảnh và hình minh họa, trong tab Tài liệu của Cài đặt, và trong Cài đặt trên iOS và Android, loại bỏ hình ảnh cùng phần mô tả của chúng khỏi văn bản.
+* Xóa dòng trống khỏi tài liệu TXT và RTF, ở cùng những nơi đó, loại bỏ mọi dòng trống. Hãy tắt tùy chọn này với những cuốn sách chỉ đánh dấu đoạn văn bằng một dòng trống, chẳng hạn như sách của Project Gutenberg.
+* Trên Windows và macOS, việc tắt "Đánh dấu liên kết trong văn bản", trong tab Tài liệu của Cài đặt, khiến trình đọc màn hình không đọc "liên kết" khi bạn đọc. Bạn vẫn có thể di chuyển đến các liên kết và mở chúng.
 
 #### Đọc to
-* Trên Windows, các giọng 32-bit cũng đọc to được. Các bộ tổng hợp giọng nói SAPI 4, chẳng hạn như Microsoft Sam, Mary và Mike, TruVoice, và IBM ViaVoice, có một công cụ đọc riêng trong tab Âm Thanh của Cài đặt sau khi được cài đặt, và các giọng SAPI 5 32-bit được liệt kê cùng với các giọng khác trong SAPI 5. Tên của mỗi giọng SAPI 5 cho biết đó là giọng 32-bit hay 64-bit, và một hộp kiểm ẩn các giọng 32-bit vốn cũng có phiên bản 64-bit. Nếu một bộ tổng hợp giọng nói cũ gặp sự cố, sách của bạn vẫn mở và việc đọc vẫn tiếp tục.
+* Trên Windows, các bộ tổng hợp giọng nói SAPI 4, chẳng hạn như Microsoft Sam, Mary và Mike, TruVoice và IBM ViaVoice, có thể đọc to. Sau khi cài đặt một bộ như vậy, SAPI 4 sẽ trở thành một công cụ riêng trong tab Âm thanh của Cài đặt. Nếu một bộ tổng hợp giọng nói cũ bị treo, sách của bạn vẫn mở và việc đọc vẫn tiếp tục.
+* Trên Windows, các giọng nói SAPI 5 32-bit được liệt kê cùng với các giọng nói khác trong SAPI 5. Tên của mỗi giọng nói cho biết đó là 32-bit hay 64-bit, và một hộp kiểm sẽ ẩn các giọng nói 32-bit vốn cũng có phiên bản 64-bit.
 
-#### Các định dạng mới
-* Các tệp Braille tiếng Nhật từ BES và các trình soạn thảo ghi ra định dạng này (`.bes`, `.bet`), được dịch ngược sang kana, cùng với các tiêu đề mà người chuyển soạn đã đánh dấu.
+#### Braille
+* Sách Braille tiếng Anh mở bằng mã mà chúng được viết, EBAE hoặc UEB. Nếu Paperback chọn sai, hãy chọn mã của sách trong Xem > Mã Braille.
+* Chữ đậm, chữ nghiêng và gạch chân trong sách Braille được hiển thị, và được giữ lại trong các bản xuất HTML và Markdown.
+
+#### Scribe for Documents
+* Thanh trạng thái hiển thị mức độ đã chuyển đổi của một tệp PDF.
+* Lưu thành, trong Tài liệu của tôi, lưu một tài liệu đã chuyển đổi dưới dạng sách EPUB, tài liệu Word, tệp PDF, trang web, tệp Braille, sách nói DAISY, âm thanh MP3 hoặc sách MOBI.
+
+#### Định dạng mới
+* Sách Kurzweil 1000 (`.kes`), cùng với dấu trang, liên kết và ghi chú của sách. Lần đầu tiên, sách sẽ mở ở vị trí mà Kurzweil 1000 đã dừng lại.
+* Các tệp âm thanh FLAC, Ogg, Opus, WAV, AIFF và M4A đơn lẻ, với các chương trong tệp Opus, Ogg và FLAC.
+* Tệp Braille từ Duxbury và MicroBraille (`.brl`).
+* Mẫu Word và OpenDocument, sách `.prc` và `.htmlz` của Calibre.
+
+#### iOS
+* Mục lục cho biết mỗi chương bắt đầu ở vị trí nào trong sách.
+* Mục Nghe hiển thị bạn đã đọc đến đâu trong chương, ngay bên dưới thanh trượt.
+
+#### Chung
+* Một bố cục trang giữ các dòng tách riêng theo đúng thứ tự trong PDF, không tìm cột, nên một bảng có ô xuống dòng thành nhiều dòng vẫn giữ từng ô liền nhau. Bố cục này nằm trong tab Tài liệu của Cài đặt và trong Xem > Bố cục trang, và cài đặt cũ từng giữ các dòng tách riêng nay được chuyển sang đó. `pb --layout drawn-lines` cũng làm điều tương tự.
+* Mở lại với bảng mã, trong menu Xem, và trong Tùy chọn khác trên iOS và Android, đặt bảng mã ký tự cho một tài liệu văn bản, HTML, Markdown hoặc reStructuredText có chữ hiển thị sai. `pb --encoding` cũng làm điều tương tự, và `pb --list-encodings` liệt kê các bảng mã.
+
+#### pb
+* `--lines` và `--percent` chỉ chuyển đổi một phần của tài liệu, giống như `--pages`.
+* `--language` chọn phiên bản của sách sẽ được chuyển đổi, dành cho sách có nhiều phiên bản bằng các ngôn ngữ khác nhau.
+
+### Đã thay đổi
+* Tài liệu được mở ở chế độ nền, nên Paperback không còn bị treo khi mở tài liệu lớn. Tài liệu mở chậm sẽ hiển thị một cửa sổ có nút Hủy. Khi khởi động, tài liệu bạn đọc gần nhất sẽ được mở trước.
+* Việc thay đổi cài đặt, hoặc một tệp bị thay đổi trên ổ đĩa, không còn làm Paperback bị treo trong lúc ứng dụng đọc lại các tài liệu của bạn.
+* Trên macOS, Cài đặt là một cửa sổ tùy chọn gốc của hệ thống. Mỗi thay đổi được áp dụng ngay khi bạn thực hiện, và bạn có thể để cửa sổ này mở trong lúc đọc.
+* Các nút trong hộp thoại nêu rõ chức năng của chúng, chẳng hạn như Đi, Mở, Lưu hoặc Bắt đầu, thay vì OK. Trên macOS, Mục lục không có nút nào, và các hộp thoại trước đây chỉ có nút Đóng đã không còn nút này: `Return` chuyển đến một mục, và `Escape` đóng hộp thoại.
+* Trên Windows, các menu hiển thị từng phím tắt đúng như bố cục bàn phím của bạn.
+* Một phím tắt cần có tài liệu đang mở sẽ thông báo điều đó khi không có tài liệu nào, thay vì không làm gì.
+* Các tiêu đề có thêm khoảng trống phía trên, và chế độ xem đọc có lề rộng hơn.
+* Các hình vẽ nét không có nền được vẽ màu sáng trên trang tối, trên Windows, macOS và iOS.
+* Nhiều dòng trống liên tiếp trong tệp TXT hoặc RTF được hiển thị thành một dòng.
+* Công thức được đọc nhanh hơn, và nhiều ký hiệu hơn được nhận dạng.
+* Các tệp văn bản dùng bảng mã cũ hơn, chẳng hạn như Windows-1250 hoặc Windows-1251, được nhận dạng thường xuyên hơn khi chúng ở ngôn ngữ mà Paperback hoặc hệ thống của bạn được đặt.
+
+### Đã sửa
+
+#### Chung
+* Dấu trang, ghi chú và vị trí đọc của bạn vẫn giữ nguyên trên đúng các từ khi văn bản của tài liệu thay đổi, chẳng hạn khi tệp được chỉnh sửa hoặc khi một cài đặt làm thay đổi cách đọc tài liệu.
+* Một tài liệu bị hỏng trước đây có thể làm Paperback đóng đột ngột, nay chỉ không mở được.
+* Paperback không còn tiếp tục chạy sau khi cửa sổ của nó đóng để cập nhật trong lúc một hộp thoại đang mở.
+* Các tệp PDF dài có nhiều hình ảnh mở nhanh hơn nhiều.
+
+#### Tài liệu
+* Sách Audible ở định dạng xHE-AAC và một số tệp Audible M4B khác giờ đã phát được thay vì im lặng.
+* Danh sách tác vụ Markdown cho biết từng mục đã được chọn hay chưa.
+* Tính năng xuất Markdown ghi ra danh sách thực sự, cùng với các cấp lồng nhau và số thứ tự.
+* Các từ ngắn trong một số tệp PDF, chẳng hạn như tệp được tạo bằng `ps2pdf` của Ghostscript, không còn dính liền nhau nữa.
+* Các liên kết trợ giúp của Windows dẫn đến giữa chừng một chủ đề đã hoạt động.
+* Các trang PDF đọc theo cột: chỉ số trên, chẳng hạn như số 2 trong O(n²), nằm lại trong dòng của nó thay vì bị đọc ở một dòng riêng, và số trang đặt bên cạnh dòng văn bản cuối cùng được loại bỏ thay vì bị đọc giữa câu.
+
+#### macOS
+* VoiceOver không còn khiến Paperback ngừng phản hồi trong những cuốn sách có nhiều liên kết.
+* Tiêu đề trong Mục lục và Thành phần không còn bị chỉnh sửa nhầm nữa.
+
+#### iOS và Android
+* Mục lục hiển thị ngay các chương của một cuốn sách khi tất cả đều nằm dưới một mục.
+* iOS: sách nói nghe hay hơn, cả ở tốc độ bình thường lẫn khi tăng tốc.
+* iOS: các giọng nói có tên trông giống nhau, chẳng hạn như Classic Voices, hiển thị tên đầy đủ.
+
+## Phiên bản 1.3
+
+### Ngày thêm
+
+#### iOS
+* Một nút chuyển Nghe và Đọc bên dưới các tab thay thế các mục chế độ trong menu. Nghe hiển thị chương và một đoạn dài hơn, cùng thanh trượt xuyên suốt cuốn sách, và các nút điều khiển của thanh đọc trông giống như nút bấm.
+* Đọc hiển thị hình ảnh của sách, kèm phần mô tả làm chú thích.
+* Màu sắc riêng của Paperback, Trang giấy ấm áp, và lựa chọn phông chữ có chân cho văn bản sách. Trên iPad, các dòng giữ được độ rộng thoải mái.
+* Khi chưa mở sách nào, Paperback cho biết nó làm được gì, đề xuất Mở sách, và đề xuất Thử một cuốn sách mẫu, mở ra bản Alice's Adventures in Wonderland có minh họa.
+
+#### Quét
+
+* Lưu bản quét thành cũng lưu bản quét dưới dạng hình ảnh JPEG hoặc tệp PDF. Các định dạng này chỉ giữ lại hình ảnh, không giữ văn bản đã nhận dạng.
+* Trên Windows, Quét tài liệu hoạt động với máy ảnh tài liệu, chẳng hạn như PEARL của Freedom Scientific. Mỗi lần nhấn Quét trang tiếp theo sẽ chụp một bức ảnh, và bức ảnh được làm sáng để OCR.
+
+#### Định dạng mới
+* Các tệp chữ Braille tiếng Nhật từ BES và các trình soạn thảo tạo ra chúng (`.bes`, `.bet`), được dịch ngược sang kana, kèm các tiêu đề mà người chuyển soạn đã đánh dấu.
 
 #### Chung
 * Trên Windows và macOS, hình ảnh được vẽ trong văn bản, bên dưới đoạn văn mà chúng thuộc về.
-* Trên macOS, VoiceOver nói "link" trên các liên kết trong tài liệu và liệt kê chúng trong rotor Liên kết của nó, và nhấp vào một liên kết sẽ đi theo liên kết đó, giống như `Enter`.
-* Sách Kindle mua từ Amazon, và sách EPUB bị khóa bởi Adobe, Apple hoặc Readium LCP, cho biết chúng được bảo vệ bằng DRM thay vì báo lỗi như thể chúng bị hỏng.
-* Một bố cục trang giữ mọi dòng riêng biệt theo đúng thứ tự của PDF, không tìm các cột, để một bảng có các ô ngắt qua nhiều dòng vẫn giữ mỗi ô liền nhau. Bố cục này nằm trong tab Tài liệu của Cài đặt và trong Xem > Bố cục trang, và cài đặt cũ giữ các dòng riêng biệt nay được chuyển sang nó. `pb --layout drawn-lines` làm điều tương tự.
-* Mở lại với bảng mã, trong menu Xem, và trong Tùy chọn khác trên Android, đặt bảng mã ký tự cho một tài liệu văn bản, HTML, Markdown hoặc reStructuredText có chữ hiển thị sai. `pb --encoding` làm điều tương tự, và `pb --list-encodings` liệt kê các bảng mã.
+* Trên macOS, VoiceOver đọc "liên kết" ở các liên kết trong tài liệu và liệt kê chúng trong rotor Liên kết của nó, và nhấp vào một liên kết sẽ đi theo liên kết đó, giống như `Enter`.
+* Sách Kindle mua từ Amazon và sách EPUB bị khóa bởi Adobe, Apple hoặc Readium LCP sẽ báo rằng chúng được bảo vệ bằng DRM thay vì báo lỗi như thể chúng bị hỏng.
 
 ### Đã thay đổi
-* Các tệp văn bản trong bảng mã cũ hơn, chẳng hạn như Windows-1250 hoặc Windows-1251, được nhận dạng thường xuyên hơn khi chúng ở ngôn ngữ mà Paperback hoặc hệ thống của bạn được đặt.
-* Chế độ xem đọc có giao diện mặc định mới: tự động ngắt dòng, phông chữ lớn hơn, tiêu đề in đậm, lề, và khoảng cách giữa các đoạn văn.
-* Sau khi bạn chọn Không cho một bản cập nhật, Paperback chờ 12 giờ trước khi hỏi lại, thay vì hỏi ở mỗi lần khởi động. Chọn 1 giờ, 1 ngày, hoặc lần khởi động tiếp theo trong tab Chung của Cài đặt. Kiểm tra cập nhật vẫn luôn kiểm tra.
+* Chế độ xem khi đọc có giao diện mặc định mới: tự động ngắt dòng, phông chữ lớn hơn, tiêu đề in đậm, lề và khoảng cách giữa các đoạn văn.
+* Sau khi bạn chọn Không cho một bản cập nhật, Paperback chờ 12 giờ rồi mới hỏi lại, thay vì hỏi mỗi lần khởi động. Hãy chọn 1 giờ, 1 ngày hoặc lần khởi động tiếp theo trong tab Chung của Cài đặt. Kiểm tra cập nhật vẫn luôn kiểm tra.
 * iOS: Tùy chọn khác được nhóm lại, Tài liệu gần đây nằm trong Mở sách, Đóng tất cả nằm trong các tab, và Số từ không còn trong menu. Thông tin tài liệu vẫn hiển thị số từ.
-* iOS: tốc độ và cao độ giọng nói trong Cài đặt, cùng tốc độ của thanh đọc, mỗi mục là một điều khiển có thể điều chỉnh đối với VoiceOver, và thanh trượt tiến độ chỉ đọc phần trăm của nó.
-* Linux: phần cài đặt hỏi các câu hỏi giống như trình cài đặt Windows, Paperback hiển thị trong Mở bằng cho mọi định dạng mà nó đọc, và các trình quản lý tệp giờ nhận biết các tệp Braille, Info, OS/2 và Kindle.
+* iOS: tốc độ và cao độ giọng nói trong Cài đặt, cùng với tốc độ của thanh đọc, mỗi mục là một điều khiển có thể điều chỉnh đối với VoiceOver, và thanh trượt tiến trình chỉ đọc phần trăm.
+* Linux: phần thiết lập hỏi các câu hỏi giống như trình cài đặt Windows, Paperback hiển thị trong Mở bằng cho mọi định dạng mà ứng dụng đọc được, và các trình quản lý tệp nay nhận biết các tệp Braille, Info, OS/2 và Kindle.
 
 ### Đã sửa
-* Sách tiếng Trung và tiếng Nhật đếm mỗi ký tự và kana là một từ, vì vậy số từ và thời gian đọc của chúng không còn thấp hơn nhiều so với thực tế.
-* Một tệp zip gồm các phần của sách nói được tạo trên máy Mac không còn liệt kê các tệp ẩn của Mac như các rãnh âm thanh, và mở nhanh hơn nhiều.
-* iOS: các đoạn văn dài được đọc đến cuối trên iOS 27.2, thay vì nhảy sang đoạn tiếp theo.
-* iOS: màn hình khóa hiển thị bạn đã nghe đến đâu trong sách nói và sách chạy bao lâu.
-* iOS: các sách được mở lại khi khởi chạy hiển thị là đang mở trong Tài liệu gần đây, mỗi cuốn sách chỉ được liệt kê một lần, và một cuốn sách trong thư mục riêng của Paperback được tìm thấy lại sau khi cài đặt lại.
-* Linux: khoảng cách dòng và khoảng cách đoạn văn hoạt động.
-* Các trang PDF đọc theo cột: một chỉ số trên, chẳng hạn như số 2 trong O(n²), vẫn nằm trong dòng của nó thay vì được đọc trên một dòng riêng, và số trang đặt cạnh dòng văn bản cuối cùng được loại bỏ thay vì bị đọc giữa câu.
+* Sách tiếng Trung và tiếng Nhật tính mỗi ký tự và mỗi kana là một từ, nên số từ và thời gian đọc không còn thấp hơn thực tế quá nhiều.
+* Tệp zip chứa các phần của sách nói được tạo trên Mac không còn liệt kê các tệp ẩn của Mac như các bản nhạc, và mở nhanh hơn nhiều.
+* iOS: các đoạn văn dài được đọc đến hết trên iOS 27.2, thay vì bỏ qua để chuyển sang đoạn văn tiếp theo.
+* iOS: màn hình khóa hiển thị bạn đang nghe đến đâu trong sách nói và tổng thời lượng của sách.
+* iOS: những cuốn sách được mở lại khi khởi động hiển thị là đang mở trong Tài liệu gần đây, mỗi cuốn sách chỉ được liệt kê một lần, và sách nằm trong thư mục riêng của Paperback được tìm thấy lại sau khi cài đặt lại.
+* Linux: khoảng cách dòng và đoạn văn hoạt động bình thường.
 
 ## Phiên bản 1.2
 

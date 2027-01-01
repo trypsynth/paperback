@@ -1,50 +1,138 @@
-<!-- machine-translated from doc/changelog.md (source-hash: dd265af7a6f688a7; sections: c43d03e2,5dfe7042,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
+<!-- machine-translated from doc/changelog.md (source-hash: 1484ef05ce777b06; sections: c43d03e2,e4f1f136,8a420561,436e75b4,329278e6,f0374440,62e84dea,6bbe9088,19cc14d9,7ad955dc,3543aacf,4b749787,36d411fa,99db8b67,ce69b2d9,f9fbbaaa,80b572d9,2ddd81eb,4045d9a6,b99edfe2,e2f39871,0a55e308,d89c8565); please review and edit as needed -->
 
 # Versiegeschiedenis
+
+## Versie 1.4
+
+### Toegevoegd
+
+#### Boeken in meerdere versies
+* Een EPUB die meer dan één versie van de tekst bevat, zoals een roman en de vertaling ervan, of een bijbel in meerdere vertalingen, opent in de versie voor jouw taal. Met `F8` en `Shift+F8` ga je naar de volgende en vorige versie en blijf je op dezelfde passage. Met `Ctrl+F8` (`Cmd+F8` op macOS) krijg je een lijst van alle versies. Paperback onthoudt de versie die je kiest, en je bladwijzers en notities gaan mee naar elke versie.
+* Op iOS en Android openen deze boeken in de taal van je telefoon.
+
+#### Android
+* Een nieuwe look in de eigen kleuren van Paperback, met een warme Papierkleuren-pagina en een keuze uit een schreeflettertype voor boektekst.
+* Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de modusitems in het menu. Luisteren toont het hoofdstuk en een grotere passage, met een schuifregelaar door het boek.
+* Lezen tekent de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.
+* Als er geen boek open is, vertelt Paperback wat het doet en biedt het Boek openen en Voorbeeldboek proberen aan.
+
+#### Wiskunde
+* Met Wiskunde tonen als, op het tabblad Documenten van Instellingen en in Instellingen op iOS en Android, worden formules weergegeven als AsciiMath, gewone woorden, Nemeth-braille of Unified English Braille. Voorlezen zegt ze altijd in woorden.
+* Op iOS en Android opent tikken op een formule, of de actie Formule tonen, de formule afzonderlijk.
+
+#### Lezen en selecteren
+* `F6` selecteert bij elke druk meer: het woord, de zin, de regel, de alinea, de pagina en daarna het hele document. `Shift+F6` gaat een stap terug en `Ctrl+F6` leest de selectie voor. Op macOS en Linux is er geen regelstap.
+* Extra > Selectie exporteren slaat alleen de tekst op die je hebt geselecteerd, als platte tekst, HTML of Markdown.
+* Regellengte beperken, op het tabblad Uiterlijk van Instellingen, houdt regels op ongeveer het aantal tekens dat je kiest. Schermlezers lezen ook de kortere regels voor.
+* Papierkleur gebruiken, bij de instelling voor de achtergrondkleur, geeft een warme pagina die past bij je tekstkleur.
+* Afbeeldingen en figuren verbergen, op het tabblad Documenten van Instellingen en in Instellingen op iOS en Android, haalt afbeeldingen en hun beschrijvingen uit de tekst.
+* Lege regels uit TXT- en RTF-documenten verwijderen, op dezelfde plekken, haalt elke lege regel weg. Laat dit uit voor boeken die alinea's alleen markeren met een lege regel, zoals die van Project Gutenberg.
+* Op Windows en macOS voorkomt het uitschakelen van "Links in de tekst markeren", op het tabblad Documenten van Instellingen, dat schermlezers "link" zeggen terwijl je leest. Je kunt nog steeds naar links gaan en ze volgen.
+
+#### Voorlezen
+* Op Windows lezen SAPI 4-synthesizers, zoals Microsoft Sam, Mary en Mike, TruVoice en IBM ViaVoice, voor. Zodra er een is geïnstalleerd, is SAPI 4 een eigen engine op het tabblad Audio van Instellingen. Als een oude synthesizer crasht, blijft je boek open en gaat het lezen door.
+* Op Windows staan 32-bits SAPI 5-stemmen samen met de andere onder SAPI 5. In de naam van elke stem staat of hij 32-bits of 64-bits is, en met een selectievakje verberg je de 32-bits stemmen die ook een 64-bits versie hebben.
+
+#### Braille
+* Engelse braillebOeken worden geopend in de code waarin ze zijn geschreven, EBAE of UEB. Als Paperback de code van een boek verkeerd kiest, kies je de juiste code via Beeld > Braillecode.
+* Vet, cursief en onderstreept in braillebOeken worden getoond en blijven behouden in HTML- en Markdown-exports.
+
+#### Scribe for Documents
+* De statusbalk toont hoeveel van een PDF is geconverteerd.
+* Met Opslaan als in Mijn documenten sla je een geconverteerd document op als EPUB-boek, Word-document, PDF, webpagina, braillebestand, DAISY-luisterboek, MP3-audio of MOBI-boek.
+
+#### Nieuwe formaten
+* Kurzweil 1000-boeken (`.kes`), met hun bladwijzers, links en notities. Een boek opent de eerste keer op de plek waar je in Kurzweil 1000 was gebleven.
+* Losse FLAC-, Ogg-, Opus-, WAV-, AIFF- en M4A-audiobestanden, met de hoofdstukken in Opus-, Ogg- en FLAC-bestanden.
+* Braillebestanden van Duxbury en MicroBraille (`.brl`).
+* Word- en OpenDocument-sjablonen, `.prc`-boeken en `.htmlz` van Calibre.
+
+#### iOS
+* De inhoudsopgave geeft aan hoe ver in het boek elk hoofdstuk begint.
+* Luisteren toont onder de schuifregelaar hoe ver je in het hoofdstuk bent.
+
+#### Algemeen
+* Een pagina-indeling die elke regel apart houdt in de eigen volgorde van de PDF, zonder naar kolommen te zoeken, zodat een tabel waarvan de cellen over meerdere regels lopen elke cel bij elkaar houdt. Je vindt deze op het tabblad Documenten van Instellingen en in Beeld > Pagina-indeling, en de oude instelling die regels apart hield, wordt nu naar deze indeling overgenomen. `pb --layout drawn-lines` doet hetzelfde.
+* Heropenen met codering, in het menu Beeld en onder Meer opties op iOS en Android, stelt de tekencodering in van één tekstdocument, HTML-document, Markdown-document of reStructuredText-document waarvan de letters er verkeerd uitkomen. `pb --encoding` doet hetzelfde, en `pb --list-encodings` geeft een lijst van de coderingen.
+
+#### pb
+* Met `--lines` en `--percent` converteer je, net als met `--pages`, slechts een deel van een document.
+* Met `--language` kies je welke versie van een boek je converteert, bij een boek dat versies in meerdere talen bevat.
+
+### Gewijzigd
+* Documenten openen op de achtergrond, dus Paperback loopt niet meer vast bij een groot document. Bij een langzaam document verschijnt een venster met een knop Annuleren. Bij het opstarten opent het document dat je als laatste las als eerste.
+* Als je een instelling wijzigt of een bestand op schijf verandert, loopt Paperback niet meer vast terwijl het je documenten opnieuw inleest.
+* Op macOS is Instellingen een native voorkeurenvenster. Elke wijziging wordt direct toegepast en je kunt het venster open laten terwijl je leest.
+* Dialoogknoppen zeggen wat ze doen, zoals Ga, Openen, Opslaan of Starten, in plaats van OK. Op macOS heeft de Inhoudsopgave geen knoppen en hebben dialogen die alleen een knop Sluiten hadden, die knop niet meer: met `Return` ga je naar een item en met `Escape` sluit je het venster.
+* Op Windows tonen menu's elke sneltoets zoals je toetsenbordindeling die heeft.
+* Een sneltoets die een geopend document nodig heeft, meldt dat als er geen is, in plaats van niets te doen.
+* Koppen hebben meer ruimte erboven en de leesweergave heeft bredere marges.
+* Lijntekeningen zonder achtergrond worden licht getekend op een donkere pagina, op Windows, macOS en iOS.
+* Meerdere lege regels achter elkaar in een TXT- of RTF-bestand worden als één getoond.
+* Formules worden sneller gelezen en er worden meer symbolen herkend.
+* Tekstbestanden in een oudere codering, zoals Windows-1250 of Windows-1251, worden vaker herkend als ze in de taal staan waarop Paperback of je systeem is ingesteld.
+
+### Opgelost
+
+#### Algemeen
+* Bladwijzers, notities en je leespositie blijven bij hun woorden staan wanneer de tekst van een document verandert, bijvoorbeeld wanneer het bestand wordt bewerkt of een instelling wijzigt hoe het wordt gelezen.
+* Een beschadigd document dat Paperback vroeger liet afsluiten, kan nu alleen nog niet worden geopend.
+* Paperback blijft niet meer actief nadat het venster is gesloten voor een update terwijl een dialoogvenster open is.
+* Lange PDF's met veel afbeeldingen openen veel sneller.
+
+#### Documenten
+* Audible-boeken in xHE-AAC en sommige andere Audible M4B-bestanden worden afgespeeld in plaats van stil te blijven.
+* Markdown-takenlijsten geven aan of elk item is aangevinkt.
+* Markdown-export schrijft echte lijsten, met hun nesting en nummers.
+* Korte woorden in sommige PDF's, zoals die zijn gemaakt met `ps2pdf` van Ghostscript, lopen niet langer aan elkaar.
+* Windows-helplinks die ergens midden in een onderwerp uitkomen, werken.
+* PDF-pagina's die per kolom worden gelezen: een superscript, zoals de 2 in O(n²), blijft op zijn regel staan in plaats van op een aparte regel te worden gelezen, en een paginanummer naast de laatste regel tekst wordt verwijderd in plaats van midden in een zin te worden gelezen.
+
+#### macOS
+* VoiceOver zorgt er niet meer voor dat Paperback niet meer reageert in boeken met veel links.
+* Titels in de Inhoudsopgave en Elementen kunnen niet meer per ongeluk worden bewerkt.
+
+#### iOS en Android
+* De inhoudsopgave toont de hoofdstukken van een boek meteen wanneer ze allemaal onder één item staan.
+* iOS: audioboeken klinken beter, zowel op normale snelheid als versneld.
+* iOS: stemmen met namen die er hetzelfde uitzagen, zoals de Classic Voices, tonen hun volledige namen.
 
 ## Versie 1.3
 
 ### Toegevoegd
 
 #### iOS
-* Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de menu-items om van modus te wisselen. Luisteren toont het hoofdstuk en een groter stuk tekst, met een schuifregelaar om door het boek te gaan, en de bedieningselementen van de leesbalk zien eruit als knoppen.
-* Lezen toont de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.
-* De eigen kleuren van Paperback, de schakelaar Papierkleuren voor een warme pagina en het lettertype Serif als optie voor boektekst. Op een iPad worden regels niet te lang.
-* Als er geen boek open is, vertelt Paperback wat het doet en biedt het Boek openen en Voorbeeldboek proberen aan. Dat laatste opent het geïllustreerde boek Alice's Adventures in Wonderland (Engels).
+* Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de modusitems in het menu. Luisteren toont het hoofdstuk en een groter fragment, met een schuifregelaar door het boek, en de bedieningselementen van de leesbalk zien eruit als knoppen.
+* Lezen tekent de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.
+* De eigen kleuren van Paperback, een warme Papierkleuren en een keuze uit een serif-lettertype voor boektekst. Op een iPad behouden regels een prettige breedte.
+* Als er geen boek geopend is, zegt Paperback wat het doet, biedt het Boek openen aan en biedt het Voorbeeldboek proberen aan, dat een geïllustreerde Alice's Adventures in Wonderland opent.
 
 #### Scannen
-* Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Die bevatten alleen de afbeeldingen, niet de herkende tekst.
-* Op Windows werkt Document scannen met documentcamera's, zoals de PEARL van Freedom Scientific. Elke druk op Volgende pagina scannen maakt één foto, die voor OCR lichter wordt gemaakt.
-
-#### Voorlezen
-* Op Windows lezen ook 32-bits stemmen voor. SAPI 4-synthesizers, zoals Microsoft Sam, Mary en Mike, TruVoice en IBM ViaVoice, hebben, zodra er een is geïnstalleerd, een eigen engine op het tabblad Audio van Instellingen, en 32-bits SAPI 5-stemmen staan samen met de andere onder SAPI 5. De naam van elke SAPI 5-stem zegt of hij 32-bits of 64-bits is, en met een selectievakje verberg je de 32-bits stemmen die ook een 64-bits versie hebben. Als een oude synthesizer crasht, blijft je boek open en gaat het voorlezen door.
+* Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Hierbij blijven alleen de afbeeldingen bewaard, niet de herkende tekst.
+* Op Windows werkt Document scannen met documentcamera's, zoals de PEARL van Freedom Scientific. Elke keer dat je op Volgende pagina scannen drukt, wordt er één foto gemaakt, en die foto wordt lichter gemaakt voor OCR.
 
 #### Nieuwe formaten
-* Japanse braillebestanden van BES en andere editors die dit formaat schrijven (`.bes`, `.bet`), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.
+* Japanse braillebestanden van BES en de editors die het schrijven (`.bes`, `.bet`), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.
 
 #### Algemeen
-* Op Windows en macOS worden afbeeldingen in de tekst getoond, onder de alinea waarbij ze horen.
-* Op macOS zegt VoiceOver "link" bij de links in een document en staan ze in het rotoronderdeel Links. Met een klik volg je een link, net als met `Enter`.
-* Bij Kindle-boeken die bij Amazon zijn gekocht en EPUB-boeken die met Adobe, Apple of Readium LCP zijn vergrendeld, meldt Paperback dat ze met DRM beveiligd zijn, in plaats van een foutmelding te geven alsof ze beschadigd zijn.
-* Een pagina-indeling die elke regel apart houdt in de eigen volgorde van de PDF, zonder naar kolommen te zoeken, zodat een tabel waarvan de cellen over meerdere regels lopen elke cel bij elkaar houdt. Die staat op het tabblad Documenten van Instellingen en in Beeld > Pagina-indeling, en de oude instelling die regels apart hield, wordt daarnaar overgenomen. `pb --layout drawn-lines` doet hetzelfde.
-* Heropenen met codering, in het menu Beeld en in Meer opties op Android, stelt de tekencodering in van één tekst-, HTML-, Markdown- of reStructuredText-document waarvan de letters verkeerd uitkomen. `pb --encoding` doet hetzelfde, en `pb --list-encodings` somt de coderingen op.
+* Op Windows en macOS worden afbeeldingen in de tekst getekend, onder de alinea waarbij ze horen.
+* Op macOS zegt VoiceOver "link" bij de links in een document en toont het ze in het rotoronderdeel Links, en met klikken op een link volg je de link, net als met `Enter`.
+* Kindle-boeken die zijn gekocht bij Amazon, en EPUB-boeken die zijn vergrendeld door Adobe, Apple of Readium LCP, melden dat ze met DRM zijn beveiligd in plaats van te mislukken alsof ze kapot zijn.
 
 ### Gewijzigd
-* Tekstbestanden in een oudere codering, zoals Windows-1250 of Windows-1251, worden vaker herkend als ze in de taal zijn waarop Paperback of je systeem is ingesteld.
-* De leesweergave heeft een nieuw standaarduiterlijk: automatische terugloop, een groter lettertype, vette koppen, marges en ruimte tussen alinea's.
-* Nadat je Nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van het bij elke start te vragen. Op het tabblad Algemeen van Instellingen kies je 1 uur, 1 dag of de volgende start. Controleren op updates werkt nog steeds altijd.
-* iOS: het menu Meer opties is in groepen ingedeeld, Recente documenten zit onder Boek openen, Alles sluiten zit bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds het aantal woorden.
-* iOS: spraaksnelheid en toonhoogte in Instellingen, en de snelheid van de leesbalk, zijn voor VoiceOver elk één regelbaar besturingselement, en de voortgangsschuifregelaar meldt alleen zijn percentage.
-* Linux: de installatie stelt dezelfde vragen als het Windows-installatieprogramma, Paperback staat in Openen met bij elk formaat dat het leest, en bestandsbeheerders herkennen nu braille-, Info-, OS/2- en Kindle-bestanden.
+* De leesweergave heeft een nieuw standaardlook: automatische terugloop, een groter lettertype, vetgedrukte koppen, marges en ruimte tussen alinea's.
+* Nadat je Nee zegt tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van bij elke start te vragen. Kies 1 uur, 1 dag of de volgende start op het tabblad Algemeen van Instellingen. Controleren op updates controleert nog steeds altijd.
+* iOS: Meer opties is gegroepeerd, Recente documenten staat in Boek openen, Alles sluiten staat bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds de woorden.
+* iOS: spraaksnelheid en toonhoogte in Instellingen en de snelheid van de leesbalk zijn voor VoiceOver elk één instelbare bediening, en de voortgangsschuifregelaar meldt alleen het percentage.
+* Linux: de installatie stelt dezelfde vragen als het installatieprogramma voor Windows, Paperback staat in Openen met voor elk formaat dat het leest, en bestandsbeheerders kennen nu braille-, Info-, OS/2- en Kindle-bestanden.
 
 ### Opgelost
-* In Chinese en Japanse boeken telt elk teken en elke kana als een woord, zodat het woordenaantal en de leestijden niet langer veel te laag zijn.
-* Een op een Mac gemaakt ZIP-bestand met delen van een audioboek toont de verborgen bestanden van de Mac niet langer als tracks, en opent veel sneller.
-* iOS: op iOS 27.2 worden lange alinea's tot het einde voorgelezen, in plaats van dat Paperback naar de volgende alinea springt.
-* iOS: het vergrendelscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.
-* iOS: boeken die bij het starten worden heropend, staan als geopend in Recente documenten, elk boek staat er maar één keer in, en Paperback vindt een boek in zijn eigen map na een herinstallatie weer terug.
-* Linux: regel- en alinea-afstand werken.
-* PDF-pagina's die per kolom worden gelezen: een superscript, zoals de 2 in O(n²), blijft in zijn regel staan in plaats van op een eigen regel te worden gelezen, en een paginanummer naast de laatste tekstregel wordt eruit gehaald in plaats van midden in een zin te worden gelezen.
+* Chinese en Japanse boeken tellen elk teken en elke kana als een woord, zodat hun woordenaantal en leestijden niet langer veel te laag zijn.
+* Een ZIP-bestand met delen van een audioboek dat op een Mac is gemaakt, toont de verborgen bestanden van de Mac niet langer als tracks en opent veel sneller.
+* iOS: lange alinea's worden op iOS 27.2 tot het einde voorgelezen, in plaats van dat er naar de volgende alinea wordt gesprongen.
+* iOS: het toegangsscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.
+* iOS: de boeken die bij het opstarten opnieuw zijn geopend, staan in Recente documenten als geopend, elk boek staat één keer in de lijst en een boek in de eigen map van Paperback wordt na een herinstallatie weer gevonden.
+* Linux: regelafstand en alinea-afstand werken.
 
 ## Versie 1.2
 
