@@ -93,50 +93,42 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="hinzugefügt">Hinzugefügt</h3>
 <h4 id="ios">iOS</h4>
 <ul>
-<li>Ein Schalter „Hören“ und „Lesen“ unter den Tabs ersetzt die Modus-Einträge im Menü. „Hören“ zeigt das Kapitel und eine größere Passage, mit einem Schieberegler durch das Buch, und die Bedienelemente der Leseleiste sehen aus wie Schaltflächen.</li>
+<li>Ein Umschalter „Hören“ und „Lesen“ unter den Tabs ersetzt die Modus-Einträge im Menü. „Hören“ zeigt das Kapitel und einen größeren Abschnitt, mit einem Schieberegler durch das Buch, und die Bedienelemente der Leseleiste sehen aus wie Schaltflächen.</li>
 <li>„Lesen“ zeigt die Bilder eines Buchs, mit ihren Beschreibungen als Bildunterschriften.</li>
-<li>Eigene Farben von Paperback, eine warme Papierseite und eine Auswahl an Serifenschriften für den Buchtext. Auf einem iPad behalten Zeilen eine angenehme Breite.</li>
-<li>Ist kein Buch geöffnet, sagt Paperback, was es tut, bietet „Buch öffnen“ an und bietet „Beispielbuch ausprobieren“ an, das ein illustriertes Alice im Wunderland öffnet.</li>
+<li>Eigene Farben von Paperback, eine warme Papierseite und eine Auswahl an Serifenschriften für den Buchtext. Auf dem iPad behalten Zeilen eine angenehme Breite.</li>
+<li>Ist kein Buch geöffnet, erklärt Paperback, was es kann, bietet „Buch öffnen“ an und bietet „Beispielbuch ausprobieren“ an, das ein illustriertes „Alice im Wunderland“ öffnet.</li>
 </ul>
 <h4 id="scannen">Scannen</h4>
 <ul>
-<li>Scan speichern unter speichert einen Scan auch als JPEG-Bilder oder als PDF. Diese behalten nur die Bilder, nicht den erkannten Text.</li>
-<li>Unter Windows funktioniert Dokument scannen mit Dokumentenkameras, wie dem PEARL von Freedom Scientific. Jedes Drücken von Nächste Seite scannen nimmt ein Bild auf, und das Bild wird für die Texterkennung aufgehellt.</li>
-</ul>
-<h4 id="vorlesen">Vorlesen</h4>
-<ul>
-<li>Unter Windows werden auch 32-Bit-Stimmen vorgelesen. SAPI-4-Synthesizer, wie Microsoft Sam, Mary und Mike, TruVoice und IBM ViaVoice, haben im Audio-Reiter der Einstellungen eine eigene Engine, sobald einer installiert ist, und 32-Bit-SAPI-5-Stimmen werden mit den anderen unter SAPI 5 aufgelistet. Der Name jeder SAPI-5-Stimme gibt an, ob sie 32-Bit oder 64-Bit ist, und ein Kontrollkästchen blendet die 32-Bit-Stimmen aus, die auch eine 64-Bit-Version haben. Stürzt ein alter Synthesizer ab, bleibt dein Buch geöffnet und das Vorlesen geht weiter.</li>
+<li>„Scan speichern unter“ speichert einen Scan auch als JPEG-Bilder oder als PDF. Dabei bleiben nur die Bilder erhalten, nicht der erkannte Text.</li>
+<li>Unter Windows funktioniert „Dokument scannen“ mit Dokumentenkameras, etwa dem PEARL von Freedom Scientific. Jedes Mal, wenn „Nächste Seite scannen“ gewählt wird, entsteht ein Bild, das für die Texterkennung aufgehellt wird.</li>
 </ul>
 <h4 id="neue-formate">Neue Formate</h4>
 <ul>
-<li>Japanische Braille-Dateien von BES und den Editoren, die sie schreiben (<code>.bes</code>, <code>.bet</code>), zurückübersetzt in Kana, mit den Überschriften, die der Transkribent markiert hat.</li>
+<li>Japanische Brailledateien von BES und den Editoren, die sie schreiben (<code>.bes</code>, <code>.bet</code>), rückübersetzt in Kana, mit den vom Übertragenden markierten Überschriften.</li>
 </ul>
 <h4 id="allgemein">Allgemein</h4>
 <ul>
-<li>Unter Windows und macOS werden Bilder im Text dargestellt, unter dem Absatz, zu dem sie gehören.</li>
-<li>Unter macOS sagt VoiceOver „Link“ bei Links in einem Dokument und listet sie in seinem Rotor „Links“ auf, und das Klicken auf einen Link folgt ihm, wie <code>Enter</code> es tut.</li>
-<li>Bei Kindle-Büchern, die bei Amazon gekauft wurden, und EPUB-Büchern, die durch Adobe, Apple oder Readium LCP gesperrt sind, wird angesagt, dass sie durch DRM geschützt sind, statt als beschädigt zu scheitern.</li>
-<li>Ein Seitenlayout, das jede Zeile in der eigenen Reihenfolge des PDFs getrennt hält, ohne nach Spalten zu suchen, sodass eine Tabelle, deren Zellen sich über mehrere Zeilen umbrechen, jede Zelle zusammenhält. Es befindet sich im Reiter „Dokumente“ der Einstellungen und unter „Ansicht“ &gt; „Seitenlayout“, und die alte Einstellung, die Zeilen auseinander hielt, wird darauf übertragen. <code>pb --layout drawn-lines</code> tut dasselbe.</li>
-<li>Mit Zeichenkodierung erneut öffnen im Menü „Ansicht“ und unter „Weitere Optionen“ auf Android legt die Zeichenkodierung eines Text-, HTML-, Markdown- oder reStructuredText-Dokuments fest, dessen Buchstaben falsch angezeigt werden. <code>pb --encoding</code> tut dasselbe, und <code>pb --list-encodings</code> listet die Kodierungen auf.</li>
+<li>Unter Windows und macOS werden Bilder im Text dargestellt, und zwar unter dem Absatz, zu dem sie gehören.</li>
+<li>Unter macOS sagt VoiceOver bei den Links in einem Dokument „Link“ und listet sie in seinem Rotor „Links“ auf; ein Klick auf einen Link folgt ihm, ebenso wie <code>Enter</code>.</li>
+<li>Bei Kindle-Büchern von Amazon sowie bei EPUB-Büchern, die durch Adobe, Apple oder Readium LCP gesperrt sind, wird gemeldet, dass sie durch DRM geschützt sind, statt dass sie wie defekt fehlschlagen.</li>
 </ul>
 <h3 id="geändert">Geändert</h3>
 <ul>
-<li>Textdateien in einer älteren Kodierung wie Windows-1250 oder Windows-1251 werden häufiger erkannt, wenn sie in der Sprache vorliegen, auf die Paperback oder dein System eingestellt ist.</li>
-<li>Die Leseansicht hat ein neues Standardaussehen: Wortumbruch, eine größere Schrift, fette Überschriften, Ränder und einen Abstand zwischen Absätzen.</li>
-<li>Nachdem du bei einem Update „Nein“ gesagt hast, wartet Paperback 12 Stunden, bevor es erneut fragt, statt bei jedem Start zu fragen. Wähle 1 Stunde, 1 Tag oder den nächsten Start im Reiter „Allgemein“ der Einstellungen. Auf Updates prüfen prüft weiterhin immer.</li>
-<li>iOS: Weitere Optionen ist gruppiert, Zuletzt geöffnete Dokumente befindet sich in Buch öffnen, Alle schließen ist in den Tabs, und Wortanzahl ist aus dem Menü verschwunden. Dokumentinfo zeigt die Wörter weiterhin an.</li>
-<li>iOS: Sprechgeschwindigkeit und Tonhöhe in den Einstellungen sowie die Geschwindigkeit der Leseleiste sind für VoiceOver jeweils ein einstellbares Steuerelement, und der Fortschrittsregler nennt nur seinen Prozentsatz.</li>
-<li>Linux: Das Setup stellt dieselben Fragen wie das Windows-Installationsprogramm, Paperback erscheint in „Öffnen mit“ für jedes Format, das es liest, und Dateimanager kennen jetzt Braille-, Info-, OS/2- und Kindle-Dateien.</li>
+<li>Die Leseansicht hat ein neues Standardaussehen: Zeilenumbruch, größere Schrift, fette Überschriften, Ränder und ein Abstand zwischen den Absätzen.</li>
+<li>Nach einem „Nein“ bei einem Update wartet Paperback 12 Stunden, bevor es erneut fragt, statt bei jedem Start zu fragen. Zur Wahl stehen 1 Stunde, 1 Tag oder der nächste Start, und zwar im Tab „Allgemein“ der Einstellungen. Auf Updates prüfen prüft weiterhin immer.</li>
+<li>iOS: Weitere Optionen ist gruppiert, Zuletzt geöffnete Dokumente befindet sich unter Buch öffnen, Alle schließen ist in den Tabs, und Wortanzahl ist aus dem Menü entfallen. Dokumentinfo zeigt weiterhin die Worte.</li>
+<li>iOS: Sprechgeschwindigkeit und Tonhöhe in den Einstellungen sowie die Geschwindigkeit der Leseleiste sind für VoiceOver jeweils ein einstellbares Steuerelement, und der Fortschrittsregler nennt nur seinen Prozentwert.</li>
+<li>Linux: Die Einrichtung stellt dieselben Fragen wie das Windows-Installationsprogramm, Paperback erscheint in „Öffnen mit“ für jedes Format, das es liest, und Dateimanager kennen jetzt Braille-, Info-, OS/2- und Kindle-Dateien.</li>
 </ul>
 <h3 id="behoben">Behoben</h3>
 <ul>
-<li>Chinesische und japanische Bücher zählen jedes Zeichen und jedes Kana als ein Wort, sodass ihre Wortanzahlen und Lesezeiten nicht mehr viel zu niedrig sind.</li>
-<li>Eine ZIP-Datei mit Hörbuchteilen, die auf einem Mac erstellt wurde, listet die versteckten Dateien des Mac nicht mehr als Titel auf und öffnet sich viel schneller.</li>
+<li>Chinesische und japanische Bücher zählen jedes Schriftzeichen und jedes Kana als ein Wort, sodass Wortanzahl und Lesezeiten nicht mehr viel zu niedrig ausfallen.</li>
+<li>Eine auf einem Mac erstellte ZIP-Datei mit Hörbuchteilen listet die versteckten Dateien des Macs nicht mehr als Titel auf und wird deutlich schneller geöffnet.</li>
 <li>iOS: Lange Absätze werden unter iOS 27.2 bis zum Ende gelesen, statt zum nächsten Absatz zu springen.</li>
-<li>iOS: Der Sperrbildschirm zeigt an, wie weit du in einem Hörbuch bist und wie lange es dauert.</li>
-<li>iOS: Die beim Start erneut geöffneten Bücher werden in Zuletzt geöffnete Dokumente als geöffnet angezeigt, jedes Buch wird nur einmal aufgelistet, und ein Buch im eigenen Ordner von Paperback wird nach einer Neuinstallation wieder gefunden.</li>
+<li>iOS: Der Sperrbildschirm zeigt an, wie weit man in einem Hörbuch ist und wie lange es dauert.</li>
+<li>iOS: Die beim Start erneut geöffneten Bücher erscheinen in „Zuletzt geöffnete Dokumente“ als geöffnet, jedes Buch wird nur einmal aufgeführt, und ein Buch im eigenen Ordner von Paperback wird nach einer Neuinstallation wiedergefunden.</li>
 <li>Linux: Zeilen- und Absatzabstand funktionieren.</li>
-<li>PDF-Seiten, die spaltenweise gelesen werden: Ein Hochgestelltes, wie die 2 in O(n²), bleibt in seiner Zeile, statt in einer eigenen Zeile gelesen zu werden, und eine Seitenzahl neben der letzten Textzeile wird entfernt, statt mitten im Satz gelesen zu werden.</li>
 </ul>
 <h2 id="version-12">Version 1.2</h2>
 <h3 id="hinzugefügt-1">Hinzugefügt</h3>
@@ -145,7 +137,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Menü „Datei“ &gt; Dokument scannen scannt Papier aus einem Flachbettscanner oder Dokumenteneinzug, eine oder beide Seiten, über die Scanunterstützung des Systems, einschließlich Netzwerkscannern. Paperback sagt jeden Schritt an, liest jede Seite mit Texterkennung, sobald sie ankommt, dreht Seiten, die verkehrt herum oder seitwärts eingezogen wurden, und öffnet den Scan als Dokument, das du lesen, durchsuchen und exportieren kannst.</li>
 <li>Erneut scannen ersetzt eine Seite, die schlecht herauskam, leere Seiten können aus doppelseitigen Scans weggelassen werden, und Scan speichern unter bewahrt den Scan mit seinem Text dort auf, wo du es wählst. Ein Scan, der durch einen Absturz unterbrochen wurde, wird bis zu seiner letzten vollständigen Seite wiederhergestellt.</li>
 </ul>
-<h4 id="vorlesen-1">Vorlesen</h4>
+<h4 id="vorlesen">Vorlesen</h4>
 <ul>
 <li>Lies jedes Dokument vor, mit OneCore- oder SAPI-5-Stimmen unter Windows und den Systemstimmen unter macOS. <code>Ctrl+Space</code> startet und stoppt das Vorlesen, die Sprungfunktionstasten überspringen Absätze, und die Geschwindigkeits- und Lautstärketasten funktionieren wie bei Hörbüchern.</li>
 <li>Wähle die Stimme, Geschwindigkeit, Tonhöhe und Absatzpause im Audio-Reiter der Einstellungen, probiere sie mit einer Beispielschaltfläche aus, und gib einem Buch eine eigene Stimme.</li>

@@ -93,50 +93,42 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="toegevoegd">Toegevoegd</h3>
 <h4 id="ios">iOS</h4>
 <ul>
-<li>Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de menu-items om van modus te wisselen. Luisteren toont het hoofdstuk en een groter stuk tekst, met een schuifregelaar om door het boek te gaan, en de bedieningselementen van de leesbalk zien eruit als knoppen.</li>
-<li>Lezen toont de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.</li>
-<li>De eigen kleuren van Paperback, de schakelaar Papierkleuren voor een warme pagina en het lettertype Serif als optie voor boektekst. Op een iPad worden regels niet te lang.</li>
-<li>Als er geen boek open is, vertelt Paperback wat het doet en biedt het Boek openen en Voorbeeldboek proberen aan. Dat laatste opent het geïllustreerde boek Alice’s Adventures in Wonderland (Engels).</li>
+<li>Een schakelaar Luisteren en Lezen onder de tabbladen vervangt de modusitems in het menu. Luisteren toont het hoofdstuk en een groter fragment, met een schuifregelaar door het boek, en de bedieningselementen van de leesbalk zien eruit als knoppen.</li>
+<li>Lezen tekent de afbeeldingen van een boek, met hun beschrijvingen als bijschriften.</li>
+<li>De eigen kleuren van Paperback, een warme Papierkleuren en een keuze uit een serif-lettertype voor boektekst. Op een iPad behouden regels een prettige breedte.</li>
+<li>Als er geen boek geopend is, zegt Paperback wat het doet, biedt het Boek openen aan en biedt het Voorbeeldboek proberen aan, dat een geïllustreerde Alice’s Adventures in Wonderland opent.</li>
 </ul>
 <h4 id="scannen">Scannen</h4>
 <ul>
-<li>Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Die bevatten alleen de afbeeldingen, niet de herkende tekst.</li>
-<li>Op Windows werkt Document scannen met documentcamera’s, zoals de PEARL van Freedom Scientific. Elke druk op Volgende pagina scannen maakt één foto, die voor OCR lichter wordt gemaakt.</li>
-</ul>
-<h4 id="voorlezen">Voorlezen</h4>
-<ul>
-<li>Op Windows lezen ook 32-bits stemmen voor. SAPI 4-synthesizers, zoals Microsoft Sam, Mary en Mike, TruVoice en IBM ViaVoice, hebben, zodra er een is geïnstalleerd, een eigen engine op het tabblad Audio van Instellingen, en 32-bits SAPI 5-stemmen staan samen met de andere onder SAPI 5. De naam van elke SAPI 5-stem zegt of hij 32-bits of 64-bits is, en met een selectievakje verberg je de 32-bits stemmen die ook een 64-bits versie hebben. Als een oude synthesizer crasht, blijft je boek open en gaat het voorlezen door.</li>
+<li>Met Scan opslaan als sla je een scan ook op als JPEG-afbeeldingen of als PDF. Hierbij blijven alleen de afbeeldingen bewaard, niet de herkende tekst.</li>
+<li>Op Windows werkt Document scannen met documentcamera’s, zoals de PEARL van Freedom Scientific. Elke keer dat je op Volgende pagina scannen drukt, wordt er één foto gemaakt, en die foto wordt lichter gemaakt voor OCR.</li>
 </ul>
 <h4 id="nieuwe-formaten">Nieuwe formaten</h4>
 <ul>
-<li>Japanse braillebestanden van BES en andere editors die dit formaat schrijven (<code>.bes</code>, <code>.bet</code>), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.</li>
+<li>Japanse braillebestanden van BES en de editors die het schrijven (<code>.bes</code>, <code>.bet</code>), terugvertaald naar kana, met de koppen die de transcribent heeft gemarkeerd.</li>
 </ul>
 <h4 id="algemeen">Algemeen</h4>
 <ul>
-<li>Op Windows en macOS worden afbeeldingen in de tekst getoond, onder de alinea waarbij ze horen.</li>
-<li>Op macOS zegt VoiceOver “link” bij de links in een document en staan ze in het rotoronderdeel Links. Met een klik volg je een link, net als met <code>Enter</code>.</li>
-<li>Bij Kindle-boeken die bij Amazon zijn gekocht en EPUB-boeken die met Adobe, Apple of Readium LCP zijn vergrendeld, meldt Paperback dat ze met DRM beveiligd zijn, in plaats van een foutmelding te geven alsof ze beschadigd zijn.</li>
-<li>Een pagina-indeling die elke regel apart houdt in de eigen volgorde van de PDF, zonder naar kolommen te zoeken, zodat een tabel waarvan de cellen over meerdere regels lopen elke cel bij elkaar houdt. Die staat op het tabblad Documenten van Instellingen en in Beeld &gt; Pagina-indeling, en de oude instelling die regels apart hield, wordt daarnaar overgenomen. <code>pb --layout drawn-lines</code> doet hetzelfde.</li>
-<li>Heropenen met codering, in het menu Beeld en in Meer opties op Android, stelt de tekencodering in van één tekst-, HTML-, Markdown- of reStructuredText-document waarvan de letters verkeerd uitkomen. <code>pb --encoding</code> doet hetzelfde, en <code>pb --list-encodings</code> somt de coderingen op.</li>
+<li>Op Windows en macOS worden afbeeldingen in de tekst getekend, onder de alinea waarbij ze horen.</li>
+<li>Op macOS zegt VoiceOver “link” bij de links in een document en toont het ze in het rotoronderdeel Links, en met klikken op een link volg je de link, net als met <code>Enter</code>.</li>
+<li>Kindle-boeken die zijn gekocht bij Amazon, en EPUB-boeken die zijn vergrendeld door Adobe, Apple of Readium LCP, melden dat ze met DRM zijn beveiligd in plaats van te mislukken alsof ze kapot zijn.</li>
 </ul>
 <h3 id="gewijzigd">Gewijzigd</h3>
 <ul>
-<li>Tekstbestanden in een oudere codering, zoals Windows-1250 of Windows-1251, worden vaker herkend als ze in de taal zijn waarop Paperback of je systeem is ingesteld.</li>
-<li>De leesweergave heeft een nieuw standaarduiterlijk: automatische terugloop, een groter lettertype, vette koppen, marges en ruimte tussen alinea’s.</li>
-<li>Nadat je Nee hebt gezegd tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van het bij elke start te vragen. Op het tabblad Algemeen van Instellingen kies je 1 uur, 1 dag of de volgende start. Controleren op updates werkt nog steeds altijd.</li>
-<li>iOS: het menu Meer opties is in groepen ingedeeld, Recente documenten zit onder Boek openen, Alles sluiten zit bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds het aantal woorden.</li>
-<li>iOS: spraaksnelheid en toonhoogte in Instellingen, en de snelheid van de leesbalk, zijn voor VoiceOver elk één regelbaar besturingselement, en de voortgangsschuifregelaar meldt alleen zijn percentage.</li>
-<li>Linux: de installatie stelt dezelfde vragen als het Windows-installatieprogramma, Paperback staat in Openen met bij elk formaat dat het leest, en bestandsbeheerders herkennen nu braille-, Info-, OS/2- en Kindle-bestanden.</li>
+<li>De leesweergave heeft een nieuw standaardlook: automatische terugloop, een groter lettertype, vetgedrukte koppen, marges en ruimte tussen alinea’s.</li>
+<li>Nadat je Nee zegt tegen een update, wacht Paperback 12 uur voordat het opnieuw vraagt, in plaats van bij elke start te vragen. Kies 1 uur, 1 dag of de volgende start op het tabblad Algemeen van Instellingen. Controleren op updates controleert nog steeds altijd.</li>
+<li>iOS: Meer opties is gegroepeerd, Recente documenten staat in Boek openen, Alles sluiten staat bij de tabbladen en Woordenaantal is uit het menu verdwenen. Documentinformatie toont nog steeds de woorden.</li>
+<li>iOS: spraaksnelheid en toonhoogte in Instellingen en de snelheid van de leesbalk zijn voor VoiceOver elk één instelbare bediening, en de voortgangsschuifregelaar meldt alleen het percentage.</li>
+<li>Linux: de installatie stelt dezelfde vragen als het installatieprogramma voor Windows, Paperback staat in Openen met voor elk formaat dat het leest, en bestandsbeheerders kennen nu braille-, Info-, OS/2- en Kindle-bestanden.</li>
 </ul>
 <h3 id="opgelost">Opgelost</h3>
 <ul>
-<li>In Chinese en Japanse boeken telt elk teken en elke kana als een woord, zodat het woordenaantal en de leestijden niet langer veel te laag zijn.</li>
-<li>Een op een Mac gemaakt ZIP-bestand met delen van een audioboek toont de verborgen bestanden van de Mac niet langer als tracks, en opent veel sneller.</li>
-<li>iOS: op iOS 27.2 worden lange alinea’s tot het einde voorgelezen, in plaats van dat Paperback naar de volgende alinea springt.</li>
-<li>iOS: het vergrendelscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.</li>
-<li>iOS: boeken die bij het starten worden heropend, staan als geopend in Recente documenten, elk boek staat er maar één keer in, en Paperback vindt een boek in zijn eigen map na een herinstallatie weer terug.</li>
-<li>Linux: regel- en alinea-afstand werken.</li>
-<li>PDF-pagina’s die per kolom worden gelezen: een superscript, zoals de 2 in O(n²), blijft in zijn regel staan in plaats van op een eigen regel te worden gelezen, en een paginanummer naast de laatste tekstregel wordt eruit gehaald in plaats van midden in een zin te worden gelezen.</li>
+<li>Chinese en Japanse boeken tellen elk teken en elke kana als een woord, zodat hun woordenaantal en leestijden niet langer veel te laag zijn.</li>
+<li>Een ZIP-bestand met delen van een audioboek dat op een Mac is gemaakt, toont de verborgen bestanden van de Mac niet langer als tracks en opent veel sneller.</li>
+<li>iOS: lange alinea’s worden op iOS 27.2 tot het einde voorgelezen, in plaats van dat er naar de volgende alinea wordt gesprongen.</li>
+<li>iOS: het toegangsscherm toont hoe ver je in een audioboek bent en hoe lang het duurt.</li>
+<li>iOS: de boeken die bij het opstarten opnieuw zijn geopend, staan in Recente documenten als geopend, elk boek staat één keer in de lijst en een boek in de eigen map van Paperback wordt na een herinstallatie weer gevonden.</li>
+<li>Linux: regelafstand en alinea-afstand werken.</li>
 </ul>
 <h2 id="versie-12">Versie 1.2</h2>
 <h3 id="toegevoegd-1">Toegevoegd</h3>
@@ -145,7 +137,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Bestand &gt; Document scannen scant papier met een flatbedscanner of een scanner met documentinvoer, één zijde of beide zijden, via de eigen scanondersteuning van het systeem, netwerkscanners inbegrepen. Paperback zegt elke stap hardop, leest elke pagina met OCR zodra hij binnenkomt, zet pagina’s die ondersteboven of een kwartslag gedraaid zijn ingevoerd rechtop, en opent de scan als een document dat je kunt lezen, doorzoeken en exporteren.</li>
 <li>Opnieuw scannen vervangt een pagina die slecht is uitgevallen, lege zijden kunnen uit dubbelzijdige scans worden weggelaten, en Scan opslaan als bewaart de scan, met de tekst, waar jij wilt. Een scan die door een crash is afgebroken, wordt hersteld tot en met de laatste volledige pagina.</li>
 </ul>
-<h4 id="voorlezen-1">Voorlezen</h4>
+<h4 id="voorlezen">Voorlezen</h4>
 <ul>
 <li>Elk document voorlezen met OneCore- of SAPI 5-stemmen op Windows en de eigen stemmen van het systeem op macOS. <code>Ctrl+Spatie</code> start en stopt het voorlezen, de spoeltoetsen slaan alinea’s over, en de toetsen voor snelheid en volume werken zoals bij audioboeken.</li>
 <li>Kies de stem, snelheid, toonhoogte en pauze tussen alinea’s op het tabblad Audio van Instellingen, probeer ze met een voorbeeldknop uit, en geef één boek zijn eigen stem.</li>

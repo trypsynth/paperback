@@ -93,50 +93,42 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="adicionado">Adicionado</h3>
 <h4 id="ios">iOS</h4>
 <ul>
-<li>Um seletor Ouvir e Ler sob as abas substitui os itens de modo no menu. Ouvir mostra o capítulo e um trecho maior, com um controle deslizante pelo livro, e os controles da barra de leitura parecem botões.</li>
-<li>Ler desenha as imagens de um livro, com suas descrições como legendas.</li>
-<li>Cores próprias do Paperback, uma Página de papel quente e uma escolha de fonte serifada para o texto dos livros. No iPad, as linhas mantêm uma largura confortável.</li>
+<li>Um seletor Ouvir e Ler sob as abas substitui os itens de modo no menu. Ouvir mostra o capítulo e uma passagem maior, com um controle deslizante ao longo do livro, e os controles da barra de leitura parecem botões.</li>
+<li>Ler exibe as imagens de um livro, com as descrições como legendas.</li>
+<li>Cores próprias do Paperback, uma Página de papel quente e a escolha de uma fonte com serifa para o texto do livro. No iPad, as linhas mantêm uma largura confortável.</li>
 <li>Sem nenhum livro aberto, o Paperback diz o que faz, oferece Abrir um livro e oferece Experimentar um livro de exemplo, que abre uma edição ilustrada de Alice no País das Maravilhas.</li>
 </ul>
 <h4 id="digitalização">Digitalização</h4>
 <ul>
-<li>Salvar digitalização como também salva uma digitalização como imagens JPEG ou um PDF. Estes mantêm apenas as imagens, não o texto reconhecido.</li>
-<li>No Windows, Digitalizar documento funciona com câmeras de documentos, como a PEARL da Freedom Scientific. Cada vez que você pressiona Digitalizar próxima página, uma foto é tirada, e a imagem é clareada para o OCR.</li>
-</ul>
-<h4 id="leitura-em-voz-alta">Leitura em voz alta</h4>
-<ul>
-<li>No Windows, vozes de 32 bits também leem em voz alta. Sintetizadores SAPI 4, como Microsoft Sam, Mary e Mike, TruVoice e IBM ViaVoice, têm um mecanismo próprio na aba Áudio das Configurações depois de instalados, e as vozes SAPI 5 de 32 bits são listadas com as demais em SAPI 5. O nome de cada voz SAPI 5 informa se ela é de 32 ou de 64 bits, e uma caixa de seleção oculta as vozes de 32 bits que também têm uma versão de 64 bits. Se um sintetizador antigo falhar, seu livro continua aberto e a leitura prossegue.</li>
+<li>Salvar digitalização como também salva uma digitalização como imagens JPEG ou um PDF. Eles mantêm apenas as imagens, não o texto reconhecido.</li>
+<li>No Windows, Digitalizar documento funciona com câmeras de documentos, como a PEARL, da Freedom Scientific. Cada vez que você seleciona Digitalizar próxima página, uma foto é tirada, e a imagem é clareada para o OCR.</li>
 </ul>
 <h4 id="novos-formatos">Novos formatos</h4>
 <ul>
-<li>Arquivos braille japoneses do BES e dos editores que o gravam (<code>.bes</code>, <code>.bet</code>), retrotraduzidos para kana, com os títulos marcados pelo transcritor.</li>
+<li>Arquivos braille japonês do BES e dos editores que o geram (<code>.bes</code>, <code>.bet</code>), retrotraduzidos para kana, com os títulos marcados pelo transcritor.</li>
 </ul>
 <h4 id="geral">Geral</h4>
 <ul>
-<li>No Windows e no macOS, as imagens são desenhadas no texto, sob o parágrafo a que pertencem.</li>
-<li>No macOS, o VoiceOver diz “link” nos links de um documento e os lista em seu rotor Links, e selecionar um link o segue, como <code>Enter</code> faz.</li>
-<li>Livros Kindle comprados na Amazon e livros EPUB bloqueados pela Adobe, pela Apple ou pelo Readium LCP informam que são protegidos por DRM, em vez de falhar como se estivessem corrompidos.</li>
-<li>Uma disposição de página que mantém cada linha separada na ordem própria do PDF, sem procurar colunas, para que uma tabela cujas células se estendem por várias linhas mantenha cada célula unida. Está na aba Documentos das Configurações e em Exibição &gt; Layout de página, e a configuração antiga que mantinha as linhas separadas agora é transferida para ela. <code>pb --layout drawn-lines</code> faz o mesmo.</li>
-<li>Reabrir com codificação, no menu Exibição, e em Mais opções no Android, define a codificação de caracteres de um documento de texto, HTML, Markdown ou reStructuredText cujas letras aparecem erradas. <code>pb --encoding</code> faz o mesmo, e <code>pb --list-encodings</code> lista as codificações.</li>
+<li>No Windows e no macOS, as imagens são desenhadas no texto, abaixo do parágrafo a que pertencem.</li>
+<li>No macOS, o VoiceOver diz “link” nos links de um documento e os lista em seu rotor Links, e clicar em um link o segue, como <code>Enter</code> faz.</li>
+<li>Livros Kindle comprados na Amazon e livros EPUB bloqueados pela Adobe, pela Apple ou pelo Readium LCP informam que são protegidos por DRM, em vez de falharem como se estivessem corrompidos.</li>
 </ul>
 <h3 id="alterado">Alterado</h3>
 <ul>
-<li>Arquivos de texto em uma codificação mais antiga, como Windows-1250 ou Windows-1251, são reconhecidos com mais frequência quando estão no idioma em que o Paperback ou seu sistema está configurado.</li>
-<li>A visualização de leitura tem uma nova aparência padrão: quebra automática de linha, fonte maior, títulos em negrito, margens e um espaço entre parágrafos.</li>
-<li>Depois que você diz Não a uma atualização, o Paperback espera 12 horas antes de perguntar novamente, em vez de perguntar a cada inicialização. Escolha 1 hora, 1 dia ou a próxima inicialização na aba Geral das Configurações. Verificar atualizações continua sempre verificando.</li>
-<li>iOS: Mais opções está agrupado, Documentos recentes está em Abrir livro, Fechar todos está nas abas, e Contagem de palavras saiu do menu. Informação do documento continua mostrando as palavras.</li>
-<li>iOS: a velocidade de fala e o tom em Configurações, e a velocidade da barra de leitura, são cada um um controle ajustável para o VoiceOver, e o controle deslizante de progresso diz apenas sua porcentagem.</li>
-<li>Linux: a instalação faz as mesmas perguntas que o instalador do Windows, o Paperback aparece em Abrir com para todos os formatos que lê, e os gerenciadores de arquivos agora reconhecem arquivos braille, Info, OS/2 e Kindle.</li>
+<li>A visualização de leitura tem uma nova aparência padrão: quebra automática de linha, fonte maior, títulos em negrito, margens e espaço entre os parágrafos.</li>
+<li>Depois que você escolhe Não em uma atualização, o Paperback espera 12 horas antes de perguntar novamente, em vez de perguntar a cada inicialização. Escolha 1 hora, 1 dia ou a próxima inicialização na aba Geral das Configurações. Verificar atualizações continua sempre verificando.</li>
+<li>iOS: Mais opções está agrupado, Documentos recentes fica em Abrir livro, Fechar tudo fica nas abas, e Contagem de palavras saiu do menu. Informação do documento continua mostrando as palavras.</li>
+<li>iOS: a velocidade de fala e o tom nas Configurações, e a velocidade da barra de leitura, são cada um um controle ajustável para o VoiceOver, e o controle deslizante de progresso diz apenas a porcentagem.</li>
+<li>Linux: a instalação faz as mesmas perguntas do instalador do Windows, o Paperback aparece em Abrir com para todos os formatos que lê, e os gerenciadores de arquivos agora reconhecem arquivos braille, Info, OS/2 e Kindle.</li>
 </ul>
 <h3 id="corrigido">Corrigido</h3>
 <ul>
-<li>Livros em chinês e japonês contam cada caractere e kana como uma palavra, então suas contagens de palavras e tempos de leitura não ficam mais muito baixos.</li>
-<li>Um zip de partes de audiolivro feito em um Mac não lista mais os arquivos ocultos do Mac como faixas, e abre muito mais rápido.</li>
+<li>Livros em chinês e japonês passam a contar cada caractere e cada kana como uma palavra, então as contagens de palavras e os tempos de leitura não ficam mais muito abaixo do real.</li>
+<li>Um zip com partes de audiolivro criado em um Mac não lista mais os arquivos ocultos do Mac como faixas e abre muito mais rápido.</li>
 <li>iOS: parágrafos longos são lidos até o fim no iOS 27.2, em vez de pular para o próximo parágrafo.</li>
-<li>iOS: a tela de bloqueio mostra quanto você já avançou em um audiolivro e quanto tempo ele dura.</li>
-<li>iOS: os livros reabertos na inicialização aparecem como abertos em Documentos recentes, cada livro é listado uma só vez, e um livro na pasta do próprio Paperback é encontrado novamente após uma reinstalação.</li>
+<li>iOS: a tela de bloqueio mostra o ponto em que você está em um audiolivro e quanto tempo ele dura.</li>
+<li>iOS: os livros reabertos na inicialização aparecem como abertos em Documentos recentes, cada livro é listado apenas uma vez, e um livro na pasta do próprio Paperback é encontrado novamente após uma reinstalação.</li>
 <li>Linux: o espaçamento entre linhas e entre parágrafos funciona.</li>
-<li>Páginas de PDF lidas por colunas: um sobrescrito, como o 2 em O(n²), permanece em sua linha em vez de ser lido em uma linha própria, e um número de página colocado ao lado da última linha de texto é removido em vez de ser lido no meio de uma frase.</li>
 </ul>
 <h2 id="versão-12">Versão 1.2</h2>
 <h3 id="adicionado-1">Adicionado</h3>
@@ -145,7 +137,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Arquivo &gt; Digitalizar documento digitaliza papel de um scanner de mesa ou com alimentador de documentos, um lado ou ambos, por meio do suporte de digitalização do próprio sistema, incluindo scanners de rede. O Paperback anuncia cada etapa em voz alta, lê cada página com OCR conforme ela chega, gira páginas que entraram de cabeça para baixo ou de lado e abre a digitalização como um documento que você pode ler, procurar e exportar.</li>
 <li>Redigitalizar substitui uma página que saiu ruim, páginas em branco podem ser deixadas de fora de digitalizações de dois lados, e Salvar Digitalização Como mantém a digitalização, com seu texto, onde você escolher. Uma digitalização interrompida por uma falha é recuperada até sua última página completa.</li>
 </ul>
-<h4 id="leitura-em-voz-alta-1">Leitura em voz alta</h4>
+<h4 id="leitura-em-voz-alta">Leitura em voz alta</h4>
 <ul>
 <li>Leia qualquer documento em voz alta, com vozes OneCore ou SAPI 5 no Windows e as vozes próprias do sistema no macOS. <code>Ctrl+Space</code> inicia e interrompe a leitura, as teclas de busca pulam parágrafos, e as teclas de velocidade e volume funcionam como fazem para livros de áudio.</li>
 <li>Escolha a voz, taxa, tom e pausa entre parágrafos na aba Áudio das Configurações, teste-as com um botão de amostra e dê a um livro sua própria voz.</li>

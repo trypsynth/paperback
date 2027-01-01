@@ -93,19 +93,15 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <h3 id="ajouté">Ajouté</h3>
 <h4 id="ios">iOS</h4>
 <ul>
-<li>Un commutateur Écouter et Lire sous les onglets remplace les éléments de mode du menu. Écouter affiche le chapitre et un passage plus long, avec un curseur parcourant le livre, et les contrôles de la barre de lecture ressemblent à des boutons.</li>
-<li>Lire affiche les images d’un livre, avec leurs descriptions comme légendes.</li>
-<li>Les couleurs propres à Paperback, une Page papier chaleureuse, et le choix d’une police à empattements pour le texte des livres. Sur un iPad, les lignes gardent une largeur confortable.</li>
-<li>Quand aucun livre n’est ouvert, Paperback explique ce qu’il fait, propose Ouvrir un livre, et propose Essayer un livre d’exemple, qui ouvre une édition illustrée d’Alice au pays des merveilles.</li>
+<li>Un commutateur Écouter et Lire sous les onglets remplace les éléments de mode du menu. Écouter affiche le chapitre et un passage plus long, avec un curseur pour parcourir le livre, et les commandes de la barre de lecture ressemblent à des boutons.</li>
+<li>Lire affiche les images d’un livre, avec leurs descriptions en légendes.</li>
+<li>Les couleurs propres à Paperback, une Page papier chaleureuse et un choix de police à empattements pour le texte des livres. Sur un iPad, les lignes conservent une largeur confortable.</li>
+<li>Lorsqu’aucun livre n’est ouvert, Paperback explique ce qu’il fait, propose Ouvrir un livre, ainsi qu’Essayer un livre d’exemple, qui ouvre une édition illustrée d’Alice au pays des merveilles.</li>
 </ul>
 <h4 id="numérisation">Numérisation</h4>
 <ul>
-<li>Enregistrer la numérisation sous enregistre aussi une numérisation sous forme d’images JPEG ou de PDF. Ceux-ci conservent uniquement les images, pas le texte reconnu.</li>
-<li>Sur Windows, Numériser un document fonctionne avec les caméras de documents, comme le PEARL de Freedom Scientific. Chaque appui sur Numériser la page suivante prend une image, et l’image est éclaircie pour l’OCR.</li>
-</ul>
-<h4 id="lecture-à-voix-haute">Lecture à voix haute</h4>
-<ul>
-<li>Sur Windows, les voix 32 bits lisent aussi à voix haute. Les synthétiseurs SAPI 4, comme Microsoft Sam, Mary et Mike, TruVoice et IBM ViaVoice, ont leur propre moteur dans l’onglet Audio des Paramètres une fois l’un d’eux installé, et les voix SAPI 5 32 bits sont répertoriées avec les autres sous SAPI 5. Le nom de chaque voix SAPI 5 indique si elle est en 32 bits ou en 64 bits, et une case à cocher masque les voix 32 bits qui existent aussi en version 64 bits. Si un ancien synthétiseur plante, votre livre reste ouvert et la lecture continue.</li>
+<li>Enregistrer la numérisation sous enregistre également une numérisation sous forme d’images JPEG ou de PDF. Ceux-ci ne conservent que les images, pas le texte reconnu.</li>
+<li>Sous Windows, Numériser un document fonctionne avec les caméras de documents, comme PEARL de Freedom Scientific. Chaque appui sur Numériser la page suivante prend une photo, et l’image est éclaircie pour l’OCR.</li>
 </ul>
 <h4 id="nouveaux-formats">Nouveaux formats</h4>
 <ul>
@@ -113,30 +109,26 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 </ul>
 <h4 id="général">Général</h4>
 <ul>
-<li>Sur Windows et macOS, les images sont affichées dans le texte, sous le paragraphe auquel elles appartiennent.</li>
-<li>Sur macOS, VoiceOver dit « lien » sur les liens d’un document et les répertorie dans son rotor Liens, et cliquer sur un lien le suit, tout comme <code>Enter</code> le fait.</li>
-<li>Les livres Kindle achetés sur Amazon, et les livres EPUB verrouillés par Adobe, Apple ou Readium LCP, indiquent qu’ils sont protégés par DRM au lieu d’échouer comme s’ils étaient endommagés.</li>
-<li>Une mise en page qui garde chaque ligne séparée dans l’ordre propre au PDF, sans chercher de colonnes, de sorte qu’un tableau dont les cellules s’étendent sur plusieurs lignes garde chaque cellule d’un seul bloc. Elle se trouve dans l’onglet Documents des Paramètres et dans Affichage &gt; Mise en page, et l’ancien paramètre qui gardait les lignes séparées est maintenant reporté sur elle. <code>pb --layout drawn-lines</code> fait la même chose.</li>
-<li>Rouvrir avec un encodage, dans le menu Affichage, et dans Plus d’options sur Android, définit l’encodage des caractères d’un document texte, HTML, Markdown ou reStructuredText dont les lettres s’affichent mal. <code>pb --encoding</code> fait la même chose, et <code>pb --list-encodings</code> liste les encodages.</li>
+<li>Sous Windows et macOS, les images sont dessinées dans le texte, sous le paragraphe auquel elles appartiennent.</li>
+<li>Sous macOS, VoiceOver annonce « lien » sur les liens d’un document et les répertorie dans son rotor Liens, et un clic sur un lien le suit, comme <code>Enter</code>.</li>
+<li>Les livres Kindle achetés sur Amazon et les livres EPUB verrouillés par Adobe, Apple ou Readium LCP indiquent qu’ils sont protégés par DRM au lieu d’échouer comme s’ils étaient défectueux.</li>
 </ul>
 <h3 id="modifié">Modifié</h3>
 <ul>
-<li>Les fichiers texte dans un ancien encodage, comme Windows-1250 ou Windows-1251, sont reconnus plus souvent quand ils sont dans la langue de Paperback ou de votre système.</li>
-<li>La vue de lecture a un nouvel aspect par défaut : retour à la ligne automatique, une police plus grande, des titres en gras, des marges et un espace entre les paragraphes.</li>
-<li>Après que vous avez répondu Non à une mise à jour, Paperback attend 12 heures avant de redemander, au lieu de demander à chaque démarrage. Choisissez 1 heure, 1 jour ou le prochain démarrage dans l’onglet Général des Paramètres. Rechercher des mises à jour vérifie toujours.</li>
+<li>La vue de lecture a un nouvel aspect par défaut : retour à la ligne automatique, police plus grande, titres en gras, marges et espace entre les paragraphes.</li>
+<li>Après avoir répondu Non à une mise à jour, Paperback attend 12 heures avant de redemander, au lieu de demander à chaque démarrage. Choisissez 1 heure, 1 jour ou le prochain démarrage dans l’onglet Général des Paramètres. Rechercher les mises à jour vérifie toujours.</li>
 <li>iOS : Plus d’options est regroupé, Documents récents se trouve dans Ouvrir un livre, Fermer tout se trouve dans les onglets, et Nombre de mots a disparu du menu. Informations sur le document affiche toujours les mots.</li>
-<li>iOS : la vitesse de parole et la hauteur dans Paramètres, ainsi que la vitesse de la barre de lecture, sont chacune un seul contrôle ajustable pour VoiceOver, et le curseur de progression n’indique que son pourcentage.</li>
+<li>iOS : la vitesse de parole et la hauteur dans les Paramètres, ainsi que la vitesse de la barre de lecture, sont chacune un seul contrôle ajustable pour VoiceOver, et le curseur de progression n’indique que son pourcentage.</li>
 <li>Linux : l’installation pose les mêmes questions que le programme d’installation Windows, Paperback apparaît dans Ouvrir avec pour chaque format qu’il lit, et les gestionnaires de fichiers reconnaissent désormais les fichiers braille, Info, OS/2 et Kindle.</li>
 </ul>
 <h3 id="corrigé">Corrigé</h3>
 <ul>
-<li>Les livres chinois et japonais comptent chaque caractère et kana comme un mot, si bien que leurs nombres de mots et leurs temps de lecture ne sont plus beaucoup trop bas.</li>
-<li>Une archive zip de parties de livre audio créée sur un Mac ne répertorie plus les fichiers cachés du Mac comme des pistes, et s’ouvre beaucoup plus vite.</li>
+<li>Les livres chinois et japonais comptent chaque caractère et chaque kana comme un mot, de sorte que leur nombre de mots et leur temps de lecture ne sont plus très largement sous-estimés.</li>
+<li>Un zip de parties de livre audio créé sur un Mac n’énumère plus les fichiers cachés du Mac comme des pistes, et s’ouvre beaucoup plus vite.</li>
 <li>iOS : les longs paragraphes sont lus jusqu’au bout sur iOS 27.2, au lieu de passer au paragraphe suivant.</li>
-<li>iOS : l’écran de verrouillage indique votre progression dans un livre audio et sa durée.</li>
-<li>iOS : les livres rouverts au lancement apparaissent comme ouverts dans Documents récents, chaque livre n’est listé qu’une fois, et un livre dans le dossier propre à Paperback est retrouvé après une réinstallation.</li>
-<li>Linux : l’interligne et l’espacement des paragraphes fonctionnent.</li>
-<li>Pages PDF lues par colonnes : un exposant, comme le 2 dans O(n²), reste dans sa ligne au lieu d’être lu sur une ligne à part, et un numéro de page placé à côté de la dernière ligne de texte est retiré au lieu d’être lu au milieu d’une phrase.</li>
+<li>iOS : l’écran de verrouillage indique la progression dans un livre audio et sa durée totale.</li>
+<li>iOS : les livres rouverts au lancement apparaissent comme ouverts dans Documents récents, chaque livre n’est listé qu’une seule fois, et un livre situé dans le dossier propre à Paperback est de nouveau trouvé après une réinstallation.</li>
+<li>Linux : l’espacement des lignes et des paragraphes fonctionne.</li>
 </ul>
 <h2 id="version-12">Version 1.2</h2>
 <h3 id="ajouté-1">Ajouté</h3>
@@ -145,7 +137,7 @@ th, td { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); pa
 <li>Fichier &gt; Numériser un document numérise du papier à partir d’un scanner à plat ou à chargeur de documents, d’un côté ou des deux, grâce à la prise en charge de la numérisation du système, scanners réseau compris. Paperback énonce chaque étape à voix haute, lit chaque page avec l’OCR à son arrivée, redresse les pages qui sont entrées à l’envers ou de côté, et ouvre la numérisation comme un document que vous pouvez lire, rechercher et exporter.</li>
 <li>Rescanner remplace une page qui est mal venue, les pages vierges peuvent être omises dans les numérisations recto-verso, et Enregistrer la numérisation sous conserve la numérisation, avec son texte, à l’endroit de votre choix. Une numérisation interrompue par un plantage est récupérée jusqu’à sa dernière page complète.</li>
 </ul>
-<h4 id="lecture-à-voix-haute-1">Lecture à voix haute</h4>
+<h4 id="lecture-à-voix-haute">Lecture à voix haute</h4>
 <ul>
 <li>Écoutez n’importe quel document à voix haute, avec les voix OneCore ou SAPI 5 sur Windows et les voix du système sur macOS. <code>Ctrl+Space</code> démarre et arrête la lecture, les touches de navigation sautent les paragraphes, et les touches de vitesse et de volume fonctionnent comme pour les livres audio.</li>
 <li>Choisissez la voix, la vitesse, la hauteur et la pause entre paragraphes dans l’onglet Audio des Paramètres, testez-les avec un bouton d’exemple, et donnez à un livre sa propre voix.</li>
