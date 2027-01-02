@@ -565,6 +565,10 @@ impl DocumentSession {
 	/// Where `positions` in `old`'s text as shown are in this session's, as when a document is read again; `None` for one whose words are gone.
 	#[must_use]
 	pub fn places_from(&self, old: &Self, positions: &[DocPos]) -> Vec<Option<DocPos>> {
+		// Only the display settings differ, so every place has an exact counterpart, even in text that repeats or a picture now hidden.
+		if self.parsed().buffer.content == old.parsed().buffer.content {
+			return positions.iter().map(|position| Some(self.to_shown(old.to_parsed(*position)))).collect();
+		}
 		let (was, now) = (old.handle.document(), self.handle.document());
 		let anchors: Vec<Anchor> = positions.iter().map(|position| Anchor::at(was, *position)).collect();
 		let places: Vec<(DocPos, &Anchor)> = positions.iter().copied().zip(&anchors).collect();
