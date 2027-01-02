@@ -10,6 +10,7 @@ import dev.paperback.android.tts.SpokenNarrator
 import dev.paperback.android.tts.TtsManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -124,6 +125,27 @@ class ReadingController(
 			ttsManager.currentDocumentTitle = "Paperback"
 			ttsManager.currentDocumentAuthor = "Unknown"
 			narration.detach()
+		}
+	}
+
+	/** Goes on at [tab]'s saved position once it is read in another version, whose text and recording are its own. */
+	internal fun changeVersion(tab: DocumentTabState, wasPlaying: Boolean) {
+		ttsManager.stop()
+		ttsManager.currentDocumentTitle = tab.title.ifBlank { tab.fileName }
+		ttsManager.currentDocumentAuthor = tab.author.ifBlank { "Unknown Author" }
+		// A place in the old text, which the new one could happen to share.
+		spokenThroughPosition = null
+		_ttsPosition.value = tab.savedPosition
+		narration.changeVersion(tab)
+		refreshSegmentPreview()
+		if (wasPlaying) {
+			narrator.play()
+		} else if (!settings.textMode.state.value) {
+			scope.launch {
+				// TalkBack hears of the Version control's new name a moment later, and the name belongs before the passage.
+				delay(VERSION_NAME_DELAY_MS)
+				announceNavigationCue(_currentSegmentText.value)
+			}
 		}
 	}
 
@@ -551,6 +573,7 @@ class ReadingController(
 
 	private companion object {
 		const val MAX_PERCENT = 100
+		const val VERSION_NAME_DELAY_MS = 400L
 		const val MAX_STEP_TRIES = 3
 		val WHITESPACE_REGEX = "\\s+".toRegex()
 	}

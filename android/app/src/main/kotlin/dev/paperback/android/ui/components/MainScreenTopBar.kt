@@ -20,6 +20,7 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.IosShare
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.MyLocation
@@ -143,7 +144,8 @@ fun MainScreenTopBar(
 	bookmarkHere: BookmarkFfi? = null,
 	onToggleBookmark: () -> Unit = {},
 	onBookmarkNote: () -> Unit = {},
-	onBookmarksOpen: () -> Unit = {}
+	onBookmarksOpen: () -> Unit = {},
+	onVersionsOpen: () -> Unit = {}
 ) {
 	val success = state as? MainScreenUiState.Success
 	val activeTab = success?.activeTab
@@ -191,7 +193,7 @@ fun MainScreenTopBar(
 							}
 						),
 						MenuGroup(
-							// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+							// TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, versions, info and export
 							t("This Book"),
 							buildList {
 								// Listen has its own play button; Read has none, so reading aloud from the page you're on lives here.
@@ -209,6 +211,10 @@ fun MainScreenTopBar(
 								if (activeTab.takesTextEncoding) {
 									// TRANSLATORS: Menu item / accessibility action opening a list of character encodings, for a text document whose letters come out wrong. Choosing one reads the document again in it
 									add(MenuAction(t("Reopen with Encoding"), Icons.Filled.Translate) { encodingExpanded = true })
+								}
+								if (activeTab.versions.isNotEmpty()) {
+									// TRANSLATORS: Menu item / accessibility action to open the list of a book's versions, such as the translations in a Bible that holds several
+									add(MenuAction(t("Versions"), Icons.Filled.Language, onVersionsOpen))
 								}
 								// TRANSLATORS: Menu item / accessibility action to show metadata (title, author, etc.) about the current document
 								add(MenuAction(t("Document Info"), Icons.Filled.Info, onDocumentInfoOpen))
