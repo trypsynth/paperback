@@ -2,7 +2,7 @@ use std::fs;
 
 use super::*;
 use crate::{
-	document::{ContentBytePos, ParserContext},
+	document::{ContentBytePos, MarkerType, ParserContext},
 	parser::{Parser, daisy::DaisyParser},
 	util::test_support::TempDir,
 };
@@ -484,4 +484,32 @@ fn a_loose_book_cannot_name_a_file_on_another_computer() {
 	);
 	let error = DaisyParser.parse(&ParserContext::new(opf_path)).expect_err("the share is refused");
 	assert!(error.to_string().contains("on another computer"), "{error:#}");
+}
+
+/// The text alone, loose and zipped, and the text with the SMIL file that puts it in order.
+#[test]
+fn pages_keep_the_numbers_of_the_text() {
+	let text = r#"<?xml version="1.0" encoding="UTF-8"?>
+<dtbook><book><bodymatter><p id="p1">Cover.</p><pagenum id="iv" page="front">iv</pagenum><p>Before.</p><pagenum id="one"> 1 </pagenum><p>After.</p></bodymatter></book></dtbook>"#;
+	let package = |spine: &str| {
+		format!(
+			r#"<?xml version="1.0" encoding="UTF-8"?>
+<package><metadata><dc-metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:Title>The Mill</dc:Title></dc-metadata></metadata><manifest><item id="text" href="mill.xml" media-type="application/x-dtbook+xml"/><item id="smil" href="mill.smil" media-type="application/smil"/></manifest>{spine}</package>"#
+		)
+	};
+	let smil = r#"<smil xmlns="http://www.w3.org/2001/SMIL20/"><body><seq id="s"><par id="a"><text src="mill.xml#p1"/></par></seq></body></smil>"#;
+	let dir = TempDir::new("daisy_pages");
+	dir.write("mill.xml", text);
+	let loose = dir.write_str("mill.opf", package(""));
+	let zipped = |name: &str, package: &str| {
+		let files = [("mill.opf", package.as_bytes()), ("mill.xml", text.as_bytes()), ("mill.smil", smil.as_bytes())];
+		dir.write_str(name, write_zip(&files))
+	};
+	let text_alone = zipped("text.zip", &package(""));
+	let in_order = zipped("order.zip", &package(r#"<spine><itemref idref="smil"/></spine>"#));
+	for book in [loose, text_alone, in_order] {
+		let document = DaisyParser.parse(&ParserContext::new(book.clone())).expect("read the book");
+		let pages = document.buffer.markers.iter().filter(|marker| marker.mtype == MarkerType::PageBreak);
+		assert_eq!(pages.map(|marker| marker.reference.as_str()).collect::<Vec<_>>(), ["iv", "1"], "{book}");
+	}
 }

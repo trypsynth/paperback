@@ -7,7 +7,6 @@ use crate::ui::once;
 pub(super) enum NavFoundFormat {
 	TextOnly,
 	TextWithLevel,
-	PageFormat,
 	LinkFormat,
 	ImageFormat,
 }
@@ -63,7 +62,7 @@ pub(super) fn nav_announcements(target: MarkerNavTarget, level_filter: i32) -> N
 			not_found_next: t("No next page."),
 			// TRANSLATORS: Announced when there is no previous page from the current position
 			not_found_prev: t("No previous page."),
-			format: NavFoundFormat::PageFormat,
+			format: NavFoundFormat::TextOnly,
 		},
 		MarkerNavTarget::Link => NavAnnouncements {
 			// TRANSLATORS: Announced when the document has no links to navigate
@@ -144,7 +143,7 @@ pub(super) fn nav_announcements(target: MarkerNavTarget, level_filter: i32) -> N
 pub(super) fn format_nav_found_message(
 	ann: &NavAnnouncements,
 	context_text: &str,
-	context_index: i32,
+	level: i32,
 	wrapped: bool,
 	next: bool,
 ) -> String {
@@ -156,11 +155,7 @@ pub(super) fn format_nav_found_message(
 		NavFoundFormat::TextWithLevel => {
 			// TRANSLATORS: Announcement when landing on a heading; %s is the heading text, %d is the heading level number
 			let template = t("%s Heading level %d");
-			let message = template.replacen("%s", context_text, 1).replacen("%d", &context_index.to_string(), 1);
-			format!("{wrap_prefix}{message}")
-		}
-		NavFoundFormat::PageFormat => {
-			let message = page_announcement(context_index + 1, context_text);
+			let message = template.replacen("%s", context_text, 1).replacen("%d", &level.to_string(), 1);
 			format!("{wrap_prefix}{message}")
 		}
 		NavFoundFormat::LinkFormat => {
@@ -176,14 +171,15 @@ pub(super) fn format_nav_found_message(
 }
 
 /// Shared by page navigation and the Go to page dialog so both read the same.
-pub fn page_announcement(page: i32, content: &str) -> String {
-	let page_text = page.to_string();
-	if content.is_empty() {
-		// TRANSLATORS: Announcement when landing on a page with no extractable text; %d is the page number
-		t("Page %d").replacen("%d", &page_text, 1)
-	} else {
-		// TRANSLATORS: Announcement when landing on a page; %d is the page number, %s is the page text
-		t("Page %d: %s").replacen("%d", &page_text, 1).replacen("%s", content, 1)
+pub fn page_announcement(number: Option<&str>, content: &str) -> String {
+	match (number, content.is_empty()) {
+		// TRANSLATORS: Announcement when landing on a page with no extractable text; %d is the page number, which can be a Roman numeral like xii
+		(Some(number), true) => t("Page %d").replacen("%d", number, 1),
+		// TRANSLATORS: Announcement when landing on a page; %d is the page number, which can be a Roman numeral like xii, and %s is the page text
+		(Some(number), false) => t("Page %d: %s").replacen("%d", number, 1).replacen("%s", content, 1),
+		// TRANSLATORS: Announcement when landing on a page with no number and no extractable text
+		(None, true) => t("Page"),
+		(None, false) => content.to_string(),
 	}
 }
 
@@ -224,4 +220,21 @@ fn announce_after(live_region: LiveRegion, message: impl AsRef<str>, delay_ms: i
 	once::after(&live_region.label(), delay_ms, move || {
 		live_region.announce(&announce);
 	});
+}
+
+#[cfg(test)]
+mod tests {
+	use super::page_announcement;
+
+	#[test]
+	fn a_page_is_announced_by_its_number_and_its_text() {
+		assert_eq!(page_announcement(Some("xii"), "The mill turns."), "Page xii: The mill turns.");
+		assert_eq!(page_announcement(Some("xii"), ""), "Page xii");
+	}
+
+	#[test]
+	fn a_page_without_a_number_is_announced_by_its_text() {
+		assert_eq!(page_announcement(None, "The mill turns."), "The mill turns.");
+		assert_eq!(page_announcement(None, ""), "Page");
+	}
 }

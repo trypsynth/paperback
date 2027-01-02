@@ -22,6 +22,7 @@ mod find_all;
 mod images;
 mod links;
 mod navigation;
+mod page_numbers;
 mod reading_step;
 mod search;
 mod selection;
@@ -29,6 +30,7 @@ mod stats;
 mod window;
 
 pub use find_all::{FindAllLine, FindSpan};
+pub use page_numbers::PageNumbers;
 pub use selection::{ExpandOutcome, IncrementalSelection, LineBoundsFn, ReduceOutcome, SelectionStep, SelectionUnit};
 pub use window::{ParagraphFormat, PicturePlace, WHOLE_DOCUMENT_LEN, WINDOW_LEN, WindowSlice};
 

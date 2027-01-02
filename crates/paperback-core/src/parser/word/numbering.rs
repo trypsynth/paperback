@@ -4,7 +4,10 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 
 use roxmltree::{Document as XmlDocument, Node, NodeType};
 
-use crate::parser::util::xml::find_child_element;
+use crate::{
+	parser::util::xml::find_child_element,
+	util::numerals::{letters, roman},
+};
 
 const LEVELS: usize = 9;
 
@@ -281,46 +284,6 @@ pub(super) fn format_number(value: i32, format: &str) -> String {
 		"upperRoman" => roman(value),
 		_ => value.to_string(),
 	}
-}
-
-/// A, B, ... Z, AA, BB, ...: Word repeats the letter rather than counting on like a column name.
-fn letters(value: i32) -> String {
-	let Ok(n) = u32::try_from(value) else { return value.to_string() };
-	if n == 0 {
-		return value.to_string();
-	}
-	let letter = char::from_u32(u32::from(b'A') + (n - 1) % 26).unwrap_or('A');
-	letter.to_string().repeat(((n - 1) / 26 + 1) as usize)
-}
-
-fn roman(value: i32) -> String {
-	const NUMERALS: [(i32, &str); 13] = [
-		(1000, "M"),
-		(900, "CM"),
-		(500, "D"),
-		(400, "CD"),
-		(100, "C"),
-		(90, "XC"),
-		(50, "L"),
-		(40, "XL"),
-		(10, "X"),
-		(9, "IX"),
-		(5, "V"),
-		(4, "IV"),
-		(1, "I"),
-	];
-	if !(1..4000).contains(&value) {
-		return value.to_string();
-	}
-	let mut rest = value;
-	let mut out = String::new();
-	for (n, numeral) in NUMERALS {
-		while rest >= n {
-			out.push_str(numeral);
-			rest -= n;
-		}
-	}
-	out
 }
 
 #[cfg(test)]

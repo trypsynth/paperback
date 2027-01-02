@@ -2,7 +2,7 @@ use paperback_core::document::DocPos;
 use patois::t;
 use wx_utils::format_duration_ms;
 
-use super::{DocumentManager, DocumentTab};
+use super::DocumentManager;
 use crate::ui::{
 	bookmarks,
 	navigation::{self, announce_for_command, move_to_offset_and_record_history, persist_navigation_history},
@@ -56,8 +56,8 @@ impl DocumentManager {
 		};
 		let position = tab.window.to_doc(tab.text_ctrl.get_insertion_point());
 		let percent = navigation::reading_percent(tab, position);
-		let page = page_at(tab, position);
-		let mut message = position_announcement(percent, page);
+		let page = tab.session.page_number_at(position);
+		let mut message = position_announcement(percent, page.as_deref());
 		if let Some(time) = navigation::audio_elapsed_ms(tab).and_then(|ms| tab.session.audio_time_announcement(ms)) {
 			message = format!("{message}, {time}");
 		}
@@ -119,18 +119,10 @@ impl DocumentManager {
 	}
 }
 
-fn page_at(tab: &DocumentTab, position: DocPos) -> Option<i32> {
-	if tab.session.page_count() == 0 {
-		return None;
-	}
-	// `current_page` answers 0 ahead of the first marker (RTF, DAISY, an EPUB's cover pages), which is no page to say; clamped like Go to Page, though the real fix belongs in `current_page`.
-	Some(tab.session.current_page(position).max(1))
-}
-
-pub(super) fn position_announcement(percent: i32, page: Option<i32>) -> String {
+pub(super) fn position_announcement(percent: i32, page: Option<&str>) -> String {
 	let Some(page) = page else {
 		return format!("{percent}%");
 	};
-	// TRANSLATORS: Announced by the shortcut that reports the reading position. %s is how far through the document the reader is, e.g. "15%"; %d is the page number.
-	t("%s, page %d").replacen("%d", &page.to_string(), 1).replacen("%s", &format!("{percent}%"), 1)
+	// TRANSLATORS: Announced by the shortcut that reports the reading position. %s is how far through the document the reader is, e.g. "15%"; %d is the page number, which can be a Roman numeral like xii.
+	t("%s, page %d").replacen("%d", page, 1).replacen("%s", &format!("{percent}%"), 1)
 }

@@ -1,5 +1,7 @@
 use std::{
-	env, fs,
+	env,
+	fmt::Write as _,
+	fs,
 	ops::Deref,
 	path::{Path, PathBuf},
 	process,
@@ -65,6 +67,48 @@ impl Drop for TempDir {
 	fn drop(&mut self) {
 		let _ = fs::remove_dir_all(&self.path);
 	}
+}
+
+/// A PDF of `objects`, numbered from 1, of which the first is the catalog.
+pub fn pdf(objects: &[String]) -> Vec<u8> {
+	let mut pdf = String::from("%PDF-1.4\n");
+	let mut offsets = Vec::new();
+	for (index, object) in objects.iter().enumerate() {
+		offsets.push(pdf.len());
+		let _ = writeln!(pdf, "{} 0 obj\n{object}\nendobj", index + 1);
+	}
+	let xref = pdf.len();
+	let size = objects.len() + 1;
+	let _ = writeln!(pdf, "xref\n0 {size}\n0000000000 65535 f ");
+	for offset in offsets {
+		let _ = writeln!(pdf, "{offset:010} 00000 n ");
+	}
+	let _ = writeln!(pdf, "trailer\n<< /Size {size} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF");
+	pdf.into_bytes()
+}
+
+/// The page labels of [`numbered_pdf`], of which the sixth page has none.
+pub const PDF_PAGE_LABELS: [&str; 8] = ["i", "ii", "10", "11", "A-1", "", "Index", "A"];
+
+pub fn numbered_pdf() -> Vec<u8> {
+	const FIRST_PAGE: usize = 8;
+	let pages: Vec<usize> = (FIRST_PAGE..FIRST_PAGE + PDF_PAGE_LABELS.len()).collect();
+	let kids = pages.iter().map(|page| format!("{page} 0 R")).collect::<Vec<_>>().join(" ");
+	let content = "BT /F1 12 Tf 72 700 Td (Words) Tj ET";
+	let mut objects = vec![
+		"<< /Type /Catalog /Pages 2 0 R /PageLabels 3 0 R >>".to_string(),
+		format!("<< /Type /Pages /Kids [{kids}] /Count {} >>", pages.len()),
+		"<< /Kids [4 0 R 5 0 R] >>".to_string(),
+		"<< /Limits [0 2] /Nums [0 << /S /r >> 2 << /S /D /St 10 >>] >>".to_string(),
+		"<< /Limits [4 7] /Nums [4 << /S /D /P (A-) >> 5 << >> 6 << /P (Index) >> 7 << /S /A >>] >>".to_string(),
+		"<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>".to_string(),
+		format!("<< /Length {} >>\nstream\n{content}\nendstream", content.len()),
+	];
+	objects.extend(pages.iter().map(|_| {
+		"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 7 0 R /Resources << /Font << /F1 6 0 R >> >> >>"
+			.to_string()
+	}));
+	pdf(&objects)
 }
 
 #[cfg(test)]

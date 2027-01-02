@@ -17,7 +17,7 @@ fn find_all_groups_by_line_and_orders_rows() {
 	assert_eq!(rows[0].text, "alpha beta");
 	assert_eq!(rows[1].text, "gamma beta");
 	assert_eq!(rows[2].text, "delta beta");
-	assert_eq!(rows[0].page, 0);
+	assert_eq!(rows[0].page, None);
 	assert!(rows.iter().all(|row| row.matches.len() == 1));
 }
 
@@ -68,11 +68,11 @@ fn find_all_uses_regex_and_real_spans() {
 }
 
 #[test]
-fn find_all_without_page_markers_reports_page_zero() {
+fn find_all_without_page_markers_reports_no_page() {
 	let session = session_with_content("just beta here\n");
 	let rows = session.find_all_lines("beta", SearchOptions::empty());
 	assert_eq!(rows.len(), 1);
-	assert_eq!(rows[0].page, 0);
+	assert_eq!(rows[0].page, None);
 }
 
 #[test]
@@ -87,8 +87,19 @@ fn find_all_assigns_pages_from_page_break_markers() {
 	);
 	let rows = session.find_all_lines("beta", SearchOptions::empty());
 	assert_eq!(rows.len(), 3);
-	let pages: Vec<i32> = rows.iter().map(|row| row.page).collect();
-	assert_eq!(pages, vec![1, 2, 3]);
+	let pages: Vec<_> = rows.iter().map(|row| row.page.as_deref()).collect();
+	assert_eq!(pages, [Some("1"), Some("2"), Some("3")]);
+}
+
+#[test]
+fn find_all_gives_a_line_the_books_own_page_number() {
+	let page = |position: usize, number: &str| {
+		Marker::new(MarkerType::PageBreak, DocPos::from_raw(position)).with_reference(number.to_string())
+	};
+	let session = session_with_marks("aaa beta\nbbb beta\nccc beta\n", vec![page(9, "xii"), page(18, "1")]);
+	let rows = session.find_all_lines("beta", SearchOptions::empty());
+	let pages: Vec<_> = rows.iter().map(|row| row.page.as_deref()).collect();
+	assert_eq!(pages, [None, Some("xii"), Some("1")]);
 }
 
 #[test]

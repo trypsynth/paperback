@@ -342,12 +342,15 @@ impl Parser for PdfParser {
 				}
 			})
 			.collect();
-		for ((page_index, page), untagged) in pages.into_iter().enumerate().zip(untagged) {
+		let pages = pages.into_iter().enumerate().zip(untagged).zip(document.page_labels());
+		for (((page_index, page), untagged), label) in pages {
 			let marker_position = buffer.end();
 			page_offsets.push(marker_position);
 			id_positions.insert(format!("page_{page_index}"), marker_position);
 			buffer.add_marker(
-				Marker::new(MarkerType::PageBreak, marker_position).with_text(format!("Page {}", page_index + 1)),
+				Marker::new(MarkerType::PageBreak, marker_position)
+					.with_text(format!("Page {}", page_index + 1))
+					.with_reference(label),
 			);
 			let page_start_offset = buffer.end();
 			let mut page_display_text = String::new();
@@ -457,10 +460,14 @@ impl Parser for PdfParser {
 #[cfg(test)]
 mod tests {
 	use super::{
-		Line, PageContent, PageEdges, TaggedPage, is_scanned_with_only_furniture, looks_like_page_number,
+		Line, PageContent, PageEdges, PdfParser, TaggedPage, is_scanned_with_only_furniture, looks_like_page_number,
 		running::detect,
 	};
-	use crate::document::DocumentBuffer;
+	use crate::{
+		document::{DocumentBuffer, MarkerType, ParserContext},
+		parser::Parser,
+		util::test_support::{PDF_PAGE_LABELS, TempDir, numbered_pdf},
+	};
 
 	const BODY: f64 = 10.0;
 
@@ -488,6 +495,18 @@ mod tests {
 	fn running(pages: &[PageContent]) -> super::RunningText {
 		let edges: Vec<PageEdges> = pages.iter().map(|page| PageEdges::of(&page.lines, false)).collect();
 		detect(&edges, BODY)
+	}
+
+	/// The text keeps the page's number in the file.
+	#[test]
+	fn pages_keep_the_documents_own_numbers() {
+		let dir = TempDir::new("pdf-pages");
+		let path = dir.write_str("mill.pdf", numbered_pdf());
+		let document = PdfParser.parse(&ParserContext::new(path)).expect("read the document");
+		let pages: Vec<_> =
+			document.buffer.markers.iter().filter(|marker| marker.mtype == MarkerType::PageBreak).collect();
+		assert_eq!(pages.iter().map(|page| page.reference.as_str()).collect::<Vec<_>>(), PDF_PAGE_LABELS);
+		assert_eq!((pages[0].text.as_str(), pages[7].text.as_str()), ("Page 1", "Page 8"));
 	}
 
 	/// The reported case: a scanned magazine with the same advert stamped on every page.

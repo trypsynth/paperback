@@ -21,6 +21,9 @@ pub(crate) fn keep_braille_document(document: &mut Document) {
 	buffer.markers = mem::take(&mut document.buffer.markers);
 	for marker in &mut buffer.markers {
 		marker.text = marker.text.replace(BLANK, " ");
+		if marker.mtype == MarkerType::PageBreak {
+			marker.reference = marker.reference.replace(BLANK, " ");
+		}
 	}
 	document.set_buffer(buffer);
 }
@@ -58,9 +61,11 @@ pub(crate) fn back_translate_document(document: &mut Document, translator: &Tran
 		marker.prefix_length = moved(start + marker.prefix_length).since(new_start);
 		marker.position = new_start;
 		marker.text = translate_text(translator, &marker.text);
-		// A table's HTML is what the table view, copying a table and HTML export show.
-		if marker.mtype == MarkerType::Table {
-			marker.reference = translate_markup(translator, &marker.reference);
+		match marker.mtype {
+			// A table's HTML is what the table view, copying a table and HTML export show.
+			MarkerType::Table => marker.reference = translate_markup(translator, &marker.reference),
+			MarkerType::PageBreak => marker.reference = translate_text(translator, &marker.reference),
+			_ => {}
 		}
 	}
 	for (print, &start) in translated.iter().zip(&new_starts) {

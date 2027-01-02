@@ -5,7 +5,7 @@
 //! hayro interprets a page's content stream once into a device rather than answering questions one at a time, so a page is read in full when it is loaded.
 //! The text layer is a port of pdfium's own (`core/fpdftext`) rather than a fresh design: Paperback read PDFs with pdfium before this, its heuristics were measured against the characters, inferred spaces, and line breaks pdfium produces, and they only hold if those come out the same.
 use std::{
-	collections::{HashMap, HashSet},
+	collections::{BTreeMap, HashMap, HashSet},
 	error,
 	fmt::{self, Display, Formatter},
 	fs,
@@ -17,6 +17,8 @@ use hayro_syntax::{
 	DecryptionError, LoadPdfError, Pdf, object,
 	object::{Array, Dict, MaybeRef, Name, Object, ObjectIdentifier},
 };
+
+use crate::util::numerals::{letters, roman};
 
 mod bidi;
 mod fonts;
@@ -239,6 +241,18 @@ impl Document {
 		}
 	}
 
+	/// What the document calls each of its pages, empty for a page it gives no label.
+	pub fn page_labels(&self) -> Vec<String> {
+		let mut ranges = BTreeMap::new();
+		if let Some(tree) = self.catalog().and_then(|catalog| catalog.get::<Dict<'_>>(b"PageLabels")) {
+			collect_page_label_ranges(&tree, 0, &mut ranges);
+		}
+		let range_of = |page: usize| ranges.range(..=page).next_back();
+		(0..self.page_count())
+			.map(|page| range_of(page).map(|(first, range)| page_label(range, page - first)).unwrap_or_default())
+			.collect()
+	}
+
 	fn catalog(&self) -> Option<Dict<'_>> {
 		let xref = self.pdf.xref();
 		xref.get::<Dict<'_>>(xref.root_id())
@@ -287,6 +301,45 @@ fn collect_name_tree<'a>(node: &Dict<'a>, depth: u32, out: &mut Vec<(Vec<u8>, Ob
 	}
 }
 
+/// Each range under the index of its first page.
+fn collect_page_label_ranges<'a>(node: &Dict<'a>, depth: u32, out: &mut BTreeMap<usize, Dict<'a>>) {
+	if depth > 32 {
+		return;
+	}
+	if let Some(nums) = node.get::<Array<'a>>(b"Nums") {
+		let mut items = nums.iter::<Object<'a>>();
+		while let (Some(first_page), Some(range)) = (items.next(), items.next()) {
+			if let Ok(first_page) = i32::try_from(first_page)
+				&& let Ok(first_page) = usize::try_from(first_page)
+				&& let Object::Dict(range) = range
+			{
+				out.insert(first_page, range);
+			}
+		}
+	}
+	if let Some(kids) = node.get::<Array<'a>>(b"Kids") {
+		for kid in kids.iter::<Dict<'a>>() {
+			collect_page_label_ranges(&kid, depth + 1, out);
+		}
+	}
+}
+
+/// The label of the page `index` pages into `range`.
+fn page_label(range: &Dict<'_>, index: usize) -> String {
+	let prefix = range.get::<object::String<'_>>(b"P").map(|prefix| decode_text_string(&prefix)).unwrap_or_default();
+	let first = range.get::<i32>(b"St").unwrap_or(1);
+	let value = first.saturating_add(i32::try_from(index).unwrap_or(i32::MAX));
+	let number = match range.get::<Name<'_>>(b"S").as_deref() {
+		Some(b"D") => value.to_string(),
+		Some(b"R") => roman(value),
+		Some(b"r") => roman(value).to_lowercase(),
+		Some(b"A") => letters(value),
+		Some(b"a") => letters(value).to_lowercase(),
+		_ => String::new(),
+	};
+	format!("{prefix}{number}").trim().to_string()
+}
+
 fn decode_text_string(bytes: &[u8]) -> String {
 	if let Some(rest) = bytes.strip_prefix(&[0xFE, 0xFF]) {
 		let units: Vec<u16> = rest.as_chunks::<2>().0.iter().map(|&pair| u16::from_be_bytes(pair)).collect();
@@ -325,6 +378,7 @@ mod tests {
 	use std::fmt::Write as _;
 
 	use super::{Document, decode_text_string};
+	use crate::util::test_support::{PDF_PAGE_LABELS, numbered_pdf, pdf};
 
 	fn pdf_with_content(content: &str) -> Vec<u8> {
 		pdf_with_font(content, &["<< /Type /Font /Subtype /Type1 /BaseFont /Times-Roman >>".to_string()])
@@ -339,20 +393,14 @@ mod tests {
 			format!("<< /Length {} >>\nstream\n{content}\nendstream", content.len()),
 		];
 		objects.extend_from_slice(font);
-		let mut pdf = String::from("%PDF-1.4\n");
-		let mut offsets = Vec::new();
-		for (index, object) in objects.iter().enumerate() {
-			offsets.push(pdf.len());
-			let _ = writeln!(pdf, "{} 0 obj\n{object}\nendobj", index + 1);
-		}
-		let xref = pdf.len();
-		let size = objects.len() + 1;
-		let _ = writeln!(pdf, "xref\n0 {size}\n0000000000 65535 f ");
-		for offset in offsets {
-			let _ = writeln!(pdf, "{offset:010} 00000 n ");
-		}
-		let _ = writeln!(pdf, "trailer\n<< /Size {size} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF");
-		pdf.into_bytes()
+		pdf(&objects)
+	}
+
+	#[test]
+	fn page_labels_follow_the_ranges_of_the_document() {
+		let labels = |pdf: Vec<u8>| Document::from_bytes(pdf, None).unwrap().page_labels();
+		assert_eq!(labels(numbered_pdf()), PDF_PAGE_LABELS);
+		assert_eq!(labels(pdf_with_content("")), [""], "a document without labels");
 	}
 
 	/// Ghostscript's `ps2pdf` left the spaces out of short words on a justified line and spread the letters apart by character spacing instead, and they read joined: "sleepyand stupid", "likeatunnel" (#1505).

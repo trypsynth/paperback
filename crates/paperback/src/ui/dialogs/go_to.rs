@@ -57,25 +57,54 @@ pub(super) struct NumberPrompt<'a> {
 }
 
 pub(super) fn show_number_dialog(parent: &Frame, prompt: &NumberPrompt, live_region: LiveRegion) -> Option<i32> {
-	let dialog = Dialog::builder(parent, prompt.title).build();
+	let NumberPrompt { title, label, current, min, max, .. } = *prompt;
+	let out_of_range = prompt.out_of_range.to_string();
+	show_text_dialog(parent, title, label, &current.to_string(), true, live_region, move |text| {
+		resolve_number(text, current, min, max).ok_or_else(|| out_of_range.clone())
+	})
+}
+
+/// `numbers_only` keeps other keys out of the field. `resolve` gives the destination, or else what to announce while the dialog stays open.
+pub(super) fn show_text_dialog<T: Copy + 'static>(
+	parent: &Frame,
+	title: &str,
+	label: &str,
+	value: &str,
+	numbers_only: bool,
+	live_region: LiveRegion,
+	resolve: impl Fn(&str) -> Result<T, String> + 'static,
+) -> Option<T> {
+	let dialog = Dialog::builder(parent, title).build();
 	let _destroy = super::DestroyOnDrop(dialog);
 	let padding = super::dialog_padding(&dialog);
-	let label = StaticText::builder(&dialog).with_label(prompt.label).build();
-	let entry = Rc::new(NumberEntry::new(dialog, prompt.current, prompt.min, prompt.max));
+	let label = StaticText::builder(&dialog).with_label(label).build();
+	let entry = TextCtrl::builder(&dialog).with_value(value).with_style(TextCtrlStyle::ProcessEnter).build();
+	if numbers_only {
+		restrict_to_number_input(entry);
+	}
 	let entry_sizer = BoxSizer::builder(Orientation::Horizontal).build();
 	entry_sizer.add(&label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, 5);
-	entry_sizer.add(&entry.ctrl, 1, SizerFlag::Expand, 0);
+	entry_sizer.add(&entry, 1, SizerFlag::Expand, 0);
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
 	content_sizer.add_sizer(&entry_sizer, 0, SizerFlag::Expand | SizerFlag::All, padding);
-	let out_of_range = prompt.out_of_range.to_string();
-	let entry_for_submit = Rc::clone(&entry);
-	add_go_cancel_footer(dialog, content_sizer, entry.ctrl, move || {
-		entry_for_submit.submit(dialog, live_region, &out_of_range);
+	let result = Rc::new(Cell::new(None));
+	let result_for_submit = Rc::clone(&result);
+	add_go_cancel_footer(dialog, content_sizer, entry, move || match resolve(&entry.get_value()) {
+		Ok(target) => {
+			result_for_submit.set(Some(target));
+			dialog.end_modal(ID_OK);
+		}
+		Err(message) => {
+			announce(live_region, message);
+			entry.set_focus();
+			entry.select_all();
+		}
 	});
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();
-	entry.focus();
-	if dialog.show_modal() == ID_OK { entry.result() } else { None }
+	entry.set_focus();
+	entry.select_all();
+	if dialog.show_modal() == ID_OK { result.get() } else { None }
 }
 
 /// Go gets a non-stock ID so a click cannot end the modal before `submit` has had a chance to reject the entry.

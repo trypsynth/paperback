@@ -3,13 +3,14 @@ use std::collections::HashMap;
 use anyhow::Result;
 
 use super::{
+	add_page_markers,
 	ncx::{ncx_entries, parse_daisy_ncx},
 	opf::{ManifestItem, OpfPackage, dir_of, is_dtbook_like_item},
 	smil::{parse_smil_audio_pars, parse_smil_pars},
 };
 use crate::{
 	audio::{AudioLocation, AudioTimelineBuilder},
-	document::{DocLen, DocPos, Document, DocumentBuffer, Marker, MarkerType},
+	document::{DocLen, DocPos, Document, DocumentBuffer, Marker},
 	parser::{
 		add_converter_markers,
 		convert::xml_to_text::XmlToText,
@@ -42,10 +43,7 @@ fn convert_dtbook_file(
 	let offset = buffer.end();
 	buffer.append(converter.get_text());
 	add_converter_markers(buffer, &converter, offset);
-	for pb in converter.get_page_breaks() {
-		buffer
-			.add_marker(Marker::new(MarkerType::PageBreak, offset + pb.offset.from_start()).with_text(pb.text.clone()));
-	}
+	add_page_markers(buffer, &converter, offset);
 	for (id, pos) in converter.get_id_positions() {
 		// Bare ids are only unique within their own file, so keep the first file's position and expose a path-qualified key alongside it.
 		let absolute = offset + pos.from_start();
