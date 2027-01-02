@@ -18,7 +18,7 @@ pub fn show_about_dialog(parent: &Frame) {
 		.version(version::display_version())
 		// TRANSLATORS: Description/tagline of the application shown in the About dialog
 		.description(t("An accessible, lightweight, fast ebook and document reader"))
-		.copyright("Copyright (C) 2025-2026 Quin Gillespie")
+		.copyright("Copyright (C) 2025-2027 Quin Gillespie")
 		.website("https://paperback.dev")
 		.licence(licence_text())
 		.add_developer("Quin Gillespie");

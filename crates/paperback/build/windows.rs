@@ -16,7 +16,7 @@ pub fn embed_version_info() {
 	let info = windows::VersionInfo {
 		product_name: "Paperback",
 		company: "Quin Gillespie",
-		copyright: "Copyright © 2025 Quin Gillespie",
+		copyright: "Copyright © 2025-2027 Quin Gillespie",
 		original_filename: "paperback.exe",
 		product_version: Some(&product_version),
 		// Explorer, the taskbar, the Start menu and the installer's file associations (`paperback.exe,0`) all read the icon out of the executable.

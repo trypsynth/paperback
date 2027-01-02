@@ -26,7 +26,7 @@ fn main() {
 		let info = VersionInfo {
 			product_name: "pb",
 			company: "Quin Gillespie",
-			copyright: "Copyright © 2025 Quin Gillespie",
+			copyright: "Copyright © 2025-2027 Quin Gillespie",
 			original_filename: "pb.exe",
 			product_version: Some(&display_version),
 			icon: Some("../paperback/assets/paperback.ico"),
