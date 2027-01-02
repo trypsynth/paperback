@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -25,6 +24,7 @@ import dev.paperback.android.AllDocumentsRoute
 import dev.paperback.android.SettingsRoute
 import dev.paperback.android.t
 import dev.paperback.android.ui.components.DocumentTextView
+import dev.paperback.android.ui.components.Landing
 import dev.paperback.android.ui.components.MainScreenTopBar
 import dev.paperback.android.ui.components.NoDocumentPane
 import dev.paperback.android.ui.components.ReadAloudPane
@@ -70,6 +70,8 @@ fun MainScreen(
 	var selectedExportFormat by remember { mutableStateOf<ExportFormat?>(null) }
 	val goToInitialMode by viewModel.navigation.goToInitialMode.collectAsStateWithLifecycle()
 	var lineIndexToFocus by remember { mutableStateOf<Int?>(null) }
+	val passageToLandOn by viewModel.versions.passageToLandOn.collectAsStateWithLifecycle()
+	var landing by remember { mutableStateOf<Landing?>(null) }
 	val settings = viewModel.settings
 	val useInAppFileBrowser by settings.useInAppFileBrowser.state.collectAsStateWithLifecycle()
 	val swipeUpMovesForward by settings.swipeUpMovesForward.state.collectAsStateWithLifecycle()
@@ -152,14 +154,6 @@ fun MainScreen(
 	var confirmingBookmarkRemoval by remember { mutableStateOf(false) }
 	var lineBookmarkRemoval by remember { mutableStateOf<LineBookmarkRemoval?>(null) }
 	val sleepTimerRemaining by viewModel.reading.sleepTimer.remaining.collectAsStateWithLifecycle()
-
-	val view = LocalView.current
-	LaunchedEffect(Unit) {
-		viewModel.accessibilityAnnouncement.collect { message ->
-			@Suppress("DEPRECATION")
-			view.announceForAccessibility(message)
-		}
-	}
 
 	LaunchedEffect(Unit) {
 		viewModel.reading.sleepTimer.expired.collect {
@@ -357,7 +351,8 @@ fun MainScreen(
 						if (bookmarkHere?.note.isNullOrEmpty()) viewModel.bookmarks.toggle() else confirmingBookmarkRemoval = true
 					},
 					onBookmarkNote = { viewModel.bookmarks.openNoteHere() },
-					onBookmarksOpen = { viewModel.openBookmarks() }
+					onBookmarksOpen = { viewModel.openBookmarks() },
+					onVersionsOpen = { viewModel.openVersions() }
 				)
 			},
 			bottomBar = {
@@ -484,6 +479,15 @@ fun MainScreen(
 									}
 								}
 							}
+							LaunchedEffect(passageToLandOn, docState.session) {
+								val position = passageToLandOn ?: return@LaunchedEffect
+								if (isTextMode) {
+									val index = lineIndexFor(docState.session.lineFromPosition(position))
+									listState.scrollToItem(index)
+									landing = Landing(index)
+								}
+								viewModel.versions.landed()
+							}
 							LaunchedEffect(docState.documentUri, docState.session) {
 								snapshotFlow { listState.firstVisibleItemIndex }
 									.scrollsWorthSaving()
@@ -524,6 +528,9 @@ fun MainScreen(
 									onStepPercent = { viewModel.reading.stepPercent(it) },
 									note = bookmarkHere?.note?.ifEmpty { null },
 									onEditNote = { viewModel.bookmarks.openNoteHere() },
+									version = docState.currentVersion?.label,
+									onStepVersion = { viewModel.versions.step(it) },
+									onOpenVersions = { viewModel.openVersions() },
 									chapterProgress = chapter.takeIf { showsChapterProgress },
 									canShowChapterProgress = canShowChapterProgress,
 									onToggleChapterProgress = { viewModel.reading.toggleChapterProgress() },
@@ -537,6 +544,7 @@ fun MainScreen(
 									readability = readability,
 									lineIndexToFocus = lineIndexToFocus,
 									onLineIndexChange = { lineIndexToFocus = it },
+									landing = landing,
 									activeSearchQuery = activeSearchQuery,
 									activeSearchOptions = activeSearchOptions,
 									onCloseSearch = {

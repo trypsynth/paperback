@@ -173,6 +173,10 @@ fun ReadAloudPane(
 	onStepPercent: (Int) -> Unit,
 	note: String? = null,
 	onEditNote: () -> Unit = {},
+	// Null for a book with only one.
+	version: String? = null,
+	onStepVersion: (forward: Boolean) -> Unit = {},
+	onOpenVersions: () -> Unit = {},
 	chapterProgress: ChapterProgressFfi?,
 	canShowChapterProgress: Boolean,
 	onToggleChapterProgress: () -> Unit,
@@ -214,6 +218,7 @@ fun ReadAloudPane(
 				Text(note, Modifier.padding(12.dp), style = MaterialTheme.typography.bodyMedium, maxLines = 4)
 			}
 		}
+		if (version != null) VersionControl(version, onStepVersion, onOpenVersions)
 		if (progressPercent != null) {
 			BookProgressSlider(progressPercent, audioTime, onSeekPercent, onStepPercent)
 		} else if (audioTime != null) {

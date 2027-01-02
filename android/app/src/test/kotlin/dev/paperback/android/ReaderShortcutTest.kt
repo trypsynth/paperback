@@ -45,6 +45,13 @@ class ReaderShortcutTest {
 	}
 
 	@Test
+	fun `F8 steps through a book's versions and lists them, as on desktop`() {
+		assertEquals(ReaderShortcut.StepVersion(forward = true), plain(KeyEvent.KEYCODE_F8))
+		assertEquals(ReaderShortcut.StepVersion(forward = false), shift(KeyEvent.KEYCODE_F8))
+		assertEquals(ReaderShortcut.OpenVersions, ctrl(KeyEvent.KEYCODE_F8))
+	}
+
+	@Test
 	fun `alt turns opening a file into opening a link, as on desktop`() {
 		assertEquals(ReaderShortcut.OpenBook, ctrl(KeyEvent.KEYCODE_O))
 		assertEquals(ReaderShortcut.OpenFromUrl, ctrlAlt(KeyEvent.KEYCODE_O))

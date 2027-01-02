@@ -15,4 +15,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object BookmarksRoute : NavKey
 
+@Serializable data object VersionsRoute : NavKey
+
 @Serializable data object SpeechDictionaryRoute : NavKey

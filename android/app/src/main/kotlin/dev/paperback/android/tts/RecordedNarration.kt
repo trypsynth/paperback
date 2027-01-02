@@ -3,6 +3,7 @@ package dev.paperback.android.tts
 import android.content.Context
 import dev.paperback.android.saveSoon
 import dev.paperback.android.ui.state.DocumentTabState
+import dev.paperback.android.ui.state.cacheKeyFor
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -64,7 +65,7 @@ class RecordedNarration(context: Context, private val config: ConfigManagerFfi, 
 		if (attachedDocumentUri == tab.documentUri) return
 		detach()
 		if (!tab.hasAudio) return
-		player.attach(tab.session, tab.docKey)
+		player.attach(tab.session, audioCacheKey(tab.docKey, tab.version?.path))
 		attachedDocumentUri = tab.documentUri
 		val savedAudioMs = config.getDocumentAudioTimeFfi(tab.documentUri)
 		if (savedAudioMs >= 0) {
@@ -74,8 +75,14 @@ class RecordedNarration(context: Context, private val config: ConfigManagerFfi, 
 		}
 	}
 
-	fun detach() {
-		persistPosition()
+	/** For the same book in another version, from its reading position: how far the old recording was is a time in the old version, so it isn't saved. */
+	fun changeVersion(tab: DocumentTabState) {
+		detach(savesPosition = false)
+		attach(tab)
+	}
+
+	fun detach(savesPosition: Boolean = true) {
+		if (savesPosition) persistPosition()
 		player.detach()
 		attachedDocumentUri = null
 		onDetached?.invoke()
@@ -108,3 +115,7 @@ class RecordedNarration(context: Context, private val config: ConfigManagerFfi, 
 
 	fun shutdown() = player.shutdown()
 }
+
+/** Extracted recordings are numbered within a version, so two versions of a book mustn't share a cache. */
+internal fun audioCacheKey(docKey: String, version: String?): String =
+	if (version == null) docKey else "${docKey}_${cacheKeyFor(version)}"
