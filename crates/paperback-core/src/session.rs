@@ -16,7 +16,7 @@ use crate::{
 use crate::{document::PageLayout, util::encoding::TextEncoding};
 
 mod audio;
-mod braille;
+pub mod braille;
 mod chapter;
 mod export;
 mod find_all;

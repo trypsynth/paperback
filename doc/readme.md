@@ -412,7 +412,7 @@ This menu has everything else:
 * Go To jumps to a line, page, or percentage.
 * Recent Documents lists everything you've opened. If you've moved a file, use Locate to find it again.
 * Document Info has the title, the author, your progress, and word counts.
-* Export saves the document as plain text, HTML, or Markdown.
+* Export saves the document as plain text, HTML, Markdown, braille, or eBraille. The two braille formats ask the same questions as [on a computer](#exporting), and Search helps you find a braille code in the list.
 * Sleep Timer stops reading after the time you choose. Open it again to see how long is left, or to cancel it.
 * Speech for This Book, on iOS, gives this book its own voice, rate, or pitch.
 * Reopen with Encoding, on Android, fixes text files with the wrong letters.

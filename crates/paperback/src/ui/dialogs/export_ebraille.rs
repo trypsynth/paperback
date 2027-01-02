@@ -2,7 +2,7 @@ use std::{cell::RefCell, rc::Rc, sync::Mutex};
 
 use paperback_core::{
 	config::ConfigManager,
-	export::ebraille::{BookDetails, EbrailleOptions, is_copyright_date},
+	export::ebraille::{BookDetail, BookDetails, EbrailleOptions},
 	parser::braille::{self, BrailleTable},
 };
 use patois::t;
@@ -10,45 +10,22 @@ use wxdragon::prelude::*;
 
 use super::{
 	add_ok_cancel_footer, dialog_padding,
-	export_braille::{add_row, add_table_choice, last_table, remember_table},
+	export_braille::{add_row, add_table_choice},
 };
 
-const PRODUCER_KEY: &str = "export_ebraille_producer";
-
-/// The code the last braille export was in, if an eBraille book can name it.
-fn starting_table(config: &ConfigManager) -> &'static str {
-	let last = last_table(config);
-	if braille::code_for_table(last).is_some() { last } else { braille::DEFAULT_TABLE }
-}
-
-/// The field that stops the details from making a book, and why, or `None` when they are all there.
-fn problem(details: &BookDetails) -> Option<(Field, String)> {
-	if details.title.is_empty() {
+fn message_for(missing: BookDetail) -> String {
+	match missing {
 		// TRANSLATORS: Error shown when exporting to eBraille without a title for the book
-		Some((Field::Title, t("Enter the book's title.")))
-	} else if details.author.is_empty() {
+		BookDetail::Title => t("Enter the book's title."),
 		// TRANSLATORS: Error shown when exporting to eBraille without an author for the book
-		Some((Field::Author, t("Enter the book's author.")))
-	} else if !is_copyright_date(&details.copyright_date) {
+		BookDetail::Author => t("Enter the book's author."),
 		// TRANSLATORS: Error shown when exporting to eBraille without a copyright date, or with one that isn't a year or a full date
-		Some((
-			Field::CopyrightDate,
-			t("Enter the book's copyright date as a year, like 2004, or a date, like 2004-10-31."),
-		))
-	} else if details.producer.is_empty() {
+		BookDetail::CopyrightDate => {
+			t("Enter the book's copyright date as a year, like 2004, or a date, like 2004-10-31.")
+		}
 		// TRANSLATORS: Error shown when exporting to eBraille without saying who is making the braille
-		Some((Field::Producer, t("Enter who is making the braille, such as your name.")))
-	} else {
-		None
+		BookDetail::Producer => t("Enter who is making the braille, such as your name."),
 	}
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Field {
-	Title,
-	Author,
-	CopyrightDate,
-	Producer,
 }
 
 /// Starts from `details`, except for who makes the braille, which is whoever did last. A book in braille whose code is known keeps it, so it isn't `asks_table`.
@@ -60,7 +37,7 @@ pub fn show_export_ebraille_dialog(
 ) -> Option<EbrailleOptions> {
 	let (last_table, last_producer) = {
 		let config = config.lock().unwrap();
-		(starting_table(&config), config.get_app_string(PRODUCER_KEY, ""))
+		(config.last_ebraille_table(), config.last_braille_producer())
 	};
 	// TRANSLATORS: Title of the dialog asking about the book when exporting a document to eBraille, the DAISY Consortium's format for braille books. "eBraille" is its name
 	let title = t("Export to eBraille");
@@ -99,21 +76,21 @@ pub fn show_export_ebraille_dialog(
 	let result = Rc::new(RefCell::new(None));
 	let result_for_export = Rc::clone(&result);
 	export_button.on_click(move |_| {
-		let text = |field: TextCtrl| field.get_value().trim().to_owned();
 		let details = BookDetails {
-			title: text(title_field),
-			author: text(author_field),
-			copyright_date: text(date_field),
-			producer: text(producer_field),
+			title: title_field.get_value(),
+			author: author_field.get_value(),
+			copyright_date: date_field.get_value(),
+			producer: producer_field.get_value(),
 			is_complete: complete.get_value(),
-		};
-		if let Some((field, message)) = problem(&details) {
-			wx_utils::show_error(&dialog, message, &title);
-			let field = match field {
-				Field::Title => title_field,
-				Field::Author => author_field,
-				Field::CopyrightDate => date_field,
-				Field::Producer => producer_field,
+		}
+		.trimmed();
+		if let Some(missing) = details.missing() {
+			wx_utils::show_error(&dialog, message_for(missing), &title);
+			let field = match missing {
+				BookDetail::Title => title_field,
+				BookDetail::Author => author_field,
+				BookDetail::CopyrightDate => date_field,
+				BookDetail::Producer => producer_field,
 			};
 			field.set_focus();
 			field.select_all();
@@ -137,43 +114,7 @@ pub fn show_export_ebraille_dialog(
 		.and_then(|choice| choice.get_selection())
 		.and_then(|index| tables.get(index as usize))
 		.map_or(last_table, |table| table.file_name());
-	let mut config = config.lock().unwrap();
-	if asks_table {
-		remember_table(&mut config, table);
-	}
-	config.set_app_string(PRODUCER_KEY, &details.producer);
-	Some(EbrailleOptions { table, details })
-}
-
-#[cfg(test)]
-mod tests {
-	use super::*;
-
-	#[test]
-	fn the_first_missing_detail_is_the_one_asked_for() {
-		let mut details = BookDetails::default();
-		let field = |details: &BookDetails| problem(details).map(|(field, _)| field);
-		assert_eq!(field(&details), Some(Field::Title));
-		details.title = "Emma".to_owned();
-		assert_eq!(field(&details), Some(Field::Author));
-		details.author = "Jane Austen".to_owned();
-		assert_eq!(field(&details), Some(Field::CopyrightDate));
-		details.copyright_date = "last year".to_owned();
-		assert_eq!(field(&details), Some(Field::CopyrightDate));
-		details.copyright_date = "1815".to_owned();
-		assert_eq!(field(&details), Some(Field::Producer));
-		details.producer = "Quiet Press".to_owned();
-		assert_eq!(field(&details), None);
-	}
-
-	#[test]
-	fn a_code_no_book_can_name_gives_way_to_the_default() {
-		let dir = tempfile::tempdir().unwrap();
-		let mut config = ConfigManager::new();
-		assert!(config.initialize(dir.path().join("Paperback.toml")));
-		remember_table(&mut config, "de-g2.ctb");
-		assert_eq!(starting_table(&config), "de-g2.ctb");
-		remember_table(&mut config, "en-chess.ctb");
-		assert_eq!(starting_table(&config), braille::DEFAULT_TABLE);
-	}
+	let options = EbrailleOptions { table, details };
+	config.lock().unwrap().remember_ebraille_options(&options, asks_table);
+	Some(options)
 }

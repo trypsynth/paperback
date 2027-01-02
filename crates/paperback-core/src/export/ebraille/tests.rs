@@ -259,3 +259,21 @@ fn knows_a_copyright_date() {
 		assert!(!is_copyright_date(date), "{date}");
 	}
 }
+
+#[test]
+fn the_first_missing_detail_is_the_one_asked_for() {
+	let mut details = BookDetails::default();
+	assert_eq!(details.missing(), Some(BookDetail::Title));
+	details.title = "Emma".to_owned();
+	assert_eq!(details.missing(), Some(BookDetail::Author));
+	details.author = "Jane Austen".to_owned();
+	assert_eq!(details.missing(), Some(BookDetail::CopyrightDate));
+	details.copyright_date = "last year".to_owned();
+	assert_eq!(details.missing(), Some(BookDetail::CopyrightDate));
+	details.copyright_date = "1815".to_owned();
+	assert_eq!(details.missing(), Some(BookDetail::Producer));
+	details.producer = "  ".to_owned();
+	assert_eq!(details.trimmed().missing(), Some(BookDetail::Producer));
+	details.producer = "Quiet Press".to_owned();
+	assert_eq!(details.missing(), None);
+}

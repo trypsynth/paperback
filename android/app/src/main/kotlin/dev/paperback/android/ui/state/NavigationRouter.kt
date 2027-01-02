@@ -15,6 +15,7 @@ class NavigationRouter {
 	val elementsRequest = ScreenRequest()
 	val bookmarksRequest = ScreenRequest()
 	val versionsRequest = ScreenRequest()
+	val brailleExportRequest = ScreenRequest()
 
 	val findDialog = DialogState()
 	val exportDocumentDialog = DialogState()

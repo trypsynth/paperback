@@ -32,6 +32,7 @@ const SHORTEST_PART: usize = 2_000;
 const LONGEST_PART: usize = 250_000;
 
 /// What eBraille requires a book to say of itself that a document may not.
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct BookDetails {
 	pub title: String,
@@ -42,6 +43,47 @@ pub struct BookDetails {
 	pub producer: String,
 	/// Whether the braille holds the whole of the original.
 	pub is_complete: bool,
+}
+
+/// One of the [`BookDetails`] a book can't be made without.
+#[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BookDetail {
+	Title,
+	Author,
+	CopyrightDate,
+	Producer,
+}
+
+impl BookDetails {
+	/// As typed, without the spaces around each.
+	#[must_use]
+	pub fn trimmed(&self) -> Self {
+		let trim = |text: &str| text.trim().to_owned();
+		Self {
+			title: trim(&self.title),
+			author: trim(&self.author),
+			copyright_date: trim(&self.copyright_date),
+			producer: trim(&self.producer),
+			is_complete: self.is_complete,
+		}
+	}
+
+	/// The first detail still to be given, or given as something it can't be, or `None` when a book can be made.
+	#[must_use]
+	pub fn missing(&self) -> Option<BookDetail> {
+		if self.title.is_empty() {
+			Some(BookDetail::Title)
+		} else if self.author.is_empty() {
+			Some(BookDetail::Author)
+		} else if !is_copyright_date(&self.copyright_date) {
+			Some(BookDetail::CopyrightDate)
+		} else if self.producer.is_empty() {
+			Some(BookDetail::Producer)
+		} else {
+			None
+		}
+	}
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

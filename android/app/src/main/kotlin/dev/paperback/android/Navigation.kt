@@ -12,6 +12,8 @@ import androidx.navigation3.ui.NavDisplay
 import dev.paperback.android.ui.dialogs.BookmarkNoteDialog
 import dev.paperback.android.ui.screens.AllDocumentsScreen
 import dev.paperback.android.ui.screens.BookmarksScreen
+import dev.paperback.android.ui.screens.BrailleCodesScreen
+import dev.paperback.android.ui.screens.BrailleExportScreen
 import dev.paperback.android.ui.screens.ElementsScreen
 import dev.paperback.android.ui.screens.MainScreen
 import dev.paperback.android.ui.screens.SettingsScreen
@@ -51,6 +53,9 @@ fun MainNavigation() {
 	}
 	OnScreenRequest(viewModel.navigation.versionsRequest) {
 		if (backStack.lastOrNull() != VersionsRoute) backStack.add(VersionsRoute)
+	}
+	OnScreenRequest(viewModel.navigation.brailleExportRequest) {
+		if (backStack.lastOrNull() != BrailleExportRoute) backStack.add(BrailleExportRoute)
 	}
 	NavDisplay(
 		backStack = backStack,
@@ -100,6 +105,19 @@ fun MainNavigation() {
 					VersionsScreen(
 						viewModel = viewModel,
 						onDismiss = { backStack.removeLastOrNull() }
+					)
+				}
+				entry<BrailleExportRoute> {
+					BrailleExportScreen(
+						exporter = viewModel.brailleExporter,
+						onOpenCodes = { backStack.add(BrailleCodesRoute) },
+						onDismiss = { backStack.remove(BrailleExportRoute) }
+					)
+				}
+				entry<BrailleCodesRoute> {
+					BrailleCodesScreen(
+						exporter = viewModel.brailleExporter,
+						onDismiss = { backStack.remove(BrailleCodesRoute) }
 					)
 				}
 				entry<ElementsRoute> {

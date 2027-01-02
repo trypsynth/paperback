@@ -12,6 +12,7 @@ use crate::{display::DisplayMap, document::DocPos};
 
 mod app_settings;
 mod bookmarks;
+mod braille_export;
 mod document_list;
 mod document_state;
 mod documents;
@@ -22,6 +23,7 @@ mod readability;
 mod sidecar;
 mod speech;
 
+pub use braille_export::{CELLS_PER_LINE, LINES_PER_PAGE};
 pub use document_list::{
 	compute_document_hash, document_missing, document_name, filter_document_list, get_sorted_document_list,
 };
