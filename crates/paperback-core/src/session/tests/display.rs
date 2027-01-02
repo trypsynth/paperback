@@ -47,6 +47,26 @@ fn hiding_pictures_takes_them_out_and_showing_them_puts_them_back() {
 }
 
 #[test]
+fn a_place_is_kept_exactly_when_only_the_display_settings_differ() {
+	let line = "the same line\n";
+	let content = format!("{}{PICTURE}\n{}", line.repeat(20), line.repeat(20));
+	let open = || {
+		let mut buffer = DocumentBuffer::with_content(content.clone());
+		let picture = Marker::new(MarkerType::Image, position_in(&content, PICTURE));
+		buffer.add_marker(picture.with_length(DocLen::of(PICTURE)));
+		session_from_buffer(buffer)
+	};
+	let (shown, mut hidden) = (open(), open());
+	hidden.set_display_settings(HIDE);
+	let gone = PICTURE.len() + 1;
+	let (picture, tenth, thirtieth) = (line.len() * 20, line.len() * 9, line.len() * 29 + gone);
+	for (before, after) in [(tenth, tenth), (picture + 3, picture), (thirtieth, thirtieth - gone)] {
+		assert_eq!(hidden.place_from(&shown, before.into()), Some(after.into()));
+	}
+	assert_eq!(shown.place_from(&hidden, (thirtieth - gone).into()), Some(thirtieth.into()));
+}
+
+#[test]
 fn back_keeps_its_places_across_a_toggle() {
 	let mut session = session_with_picture();
 	let after = position_of(&session, "after");

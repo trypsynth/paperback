@@ -22,15 +22,18 @@ import dev.paperback.android.ui.dialogs.GO_TO_PAGE
 import dev.paperback.android.ui.dialogs.GO_TO_PERCENTAGE
 import dev.paperback.android.ui.screens.needsAllFilesAccessPermission
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import uniffi.paperback.ConfigManagerFfi
+import uniffi.paperback.DisplaySettings
 import uniffi.paperback.DocumentSession
 import uniffi.paperback.ExportFormat
 import uniffi.paperback.HeadingTreeFfi
@@ -50,6 +53,14 @@ private const val END_PERCENT = 100
 
 /** Named as on iOS, which bundles the same file. */
 private const val SAMPLE_BOOK = "Alice's Adventures in Wonderland.epub"
+
+/** What decides how a document's text comes out, so one read before any of it changed can be told apart. */
+private data class ReadSettings(
+	val layout: PageLayout,
+	val encoding: String?,
+	val display: DisplaySettings,
+	val version: String?
+)
 
 private fun DocumentSession.textLength(): Long = positionFromPercent(END_PERCENT)
 
@@ -116,6 +127,14 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 	val bookmarks =
 		Bookmarks(config, reading, activeTab = { uiState.value.activeTab }, announcer = ::announceForAccessibility)
 
+	val versions = Versions(
+		config,
+		activeTab = { uiState.value.activeTab },
+		update = ::updateTab,
+		reread = { rereadTabs() },
+		announcer = ::announceForAccessibility
+	)
+
 	fun openBookmarks() {
 		if (uiState.value.activeTab == null) return
 		navigation.bookmarksRequest.request()
@@ -156,6 +175,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			val savedPosition = config.getDocumentPosition(tab.documentUri)
 			reading.updateTtsPosition(savedPosition)
 			reading.refreshSegmentPreview()
+			versions.followImport()
 		}
 		_importPromptPath.value = null
 	}
@@ -433,6 +453,22 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		return tempFile.absolutePath to name
 	}
 
+	private fun readSettingsFor(uri: String, version: String?) =
+		ReadSettings(config.pageLayoutFor(uri), config.getDocumentEncoding(uri), config.displaySettings(), version)
+
+	private fun openSession(path: String, password: String, with: ReadSettings, language: String?) =
+		DocumentSession.newFfi(
+			path,
+			password,
+			"",
+			false,
+			with.layout,
+			with.encoding,
+			with.display,
+			language,
+			with.version
+		)
+
 	// Opening reads a provider's stream, copies it and parses it in Rust, and whichever of them fails, the document just doesn't open.
 	@Suppress("TooGenericExceptionCaught")
 	private suspend fun prepareDocumentTabIO(
@@ -449,11 +485,8 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 			}
 			val docKey = config.getDocKey(uriString)
 			val password = providedPassword ?: config.getDocumentPassword(uriString)
-			val layout = config.pageLayoutFor(uriString)
-			val encoding = config.getDocumentEncoding(uriString)
-			val display = config.displaySettings()
-			val language = Locale.getDefault().toLanguageTag()
-			val session = DocumentSession.newFfi(absolutePath, password, "", false, layout, encoding, display, language)
+			val readSettings = readSettingsFor(uriString, config.chosenRendition(uriString))
+			val session = openSession(absolutePath, password, readSettings, Locale.getDefault().toLanguageTag())
 			// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 			config.setDisplayMap(uriString, session)
 			session.startPosition()?.let { config.seedDocumentPosition(uriString, it) }
@@ -485,7 +518,10 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 				hasPageLayout = config.pageLayoutAppliesTo(absolutePath),
 				ownPageLayout = config.getDocumentPageLayout(uriString),
 				takesTextEncoding = session.takesTextEncoding(),
-				ownEncoding = encoding
+				ownEncoding = readSettings.encoding,
+				versions = session.renditionsFfi(),
+				version = session.renditionFfi(),
+				passedOverVersions = config.passedOverRenditions(uriString)
 			)
 		} catch (e: Exception) {
 			val msg = e.message.orEmpty()
@@ -555,19 +591,19 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 	fun setHideImages(hide: Boolean) {
 		if (hide == settings.hideImages.state.value) return
 		settings.hideImages.set(hide)
-		rereadTabs(currentTabs.toList(), sameText = true)
+		rereadTabs(currentTabs.toList())
 	}
 
 	fun setRemoveBlankLines(remove: Boolean) {
 		if (remove == settings.removeBlankLines.state.value) return
 		settings.removeBlankLines.set(remove)
-		rereadTabs(currentTabs.toList(), sameText = true)
+		rereadTabs(currentTabs.toList())
 	}
 
 	fun setMathForm(form: MathForm) {
 		if (form == settings.mathForm.state.value) return
 		settings.mathForm.set(form)
-		rereadTabs(currentTabs.toList(), sameText = true)
+		rereadTabs(currentTabs.toList())
 	}
 
 	private var language = Translations.language
@@ -576,7 +612,7 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 	fun followLanguage() {
 		if (language == Translations.language) return
 		language = Translations.language
-		if (settings.mathForm.state.value == MathForm.WORDS) rereadTabs(currentTabs.toList(), sameText = true)
+		if (settings.mathForm.state.value == MathForm.WORDS) rereadTabs(currentTabs.toList())
 	}
 
 	fun setDocumentPageLayout(layout: PageLayout?) {
@@ -605,63 +641,125 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		rereadTabs(listOf(updated))
 	}
 
+	/** The tabs a changed setting has read again, by docKey, until their turn comes. */
+	private val tabsDue = mutableSetOf<String>()
+
+	private var rereadJob: Job? = null
+
 	/**
-	 * Read again from the copy already parsed, so each tab stays where it is and keeps its reader's place.
-	 * [sameText] is for a display setting, which leaves the parsed text alone, so the place carries over exactly rather than in proportion.
+	 * Reads [tabs] again, and any tab that wants another version, from the copies already parsed, so each stays where it is and keeps its reader's place.
+	 * Each pass waits for the one before, so of several versions asked for quickly only the last is read.
 	 */
-	private fun rereadTabs(tabs: List<DocumentTabState>, sameText: Boolean = false) {
-		if (tabs.isEmpty()) return
-		viewModelScope.launch(Dispatchers.IO) {
-			for (tab in tabs) {
-				val uri = tab.documentUri
-				val layout = config.pageLayoutFor(uri)
-				val encoding = config.getDocumentEncoding(uri)
-				val display = config.displaySettings()
-				val password = config.getDocumentPassword(uri)
-				// The one it was opened in, so a book in several stays in the same one.
-				val language = tab.session.language()
-				val session = try {
-					DocumentSession.newFfi(tab.localPath, password, "", false, layout, encoding, display, language)
-				} catch (_: Exception) {
-					continue
-				}
-				withContext(Dispatchers.Main) {
-					val index = currentTabs.indexOfFirst { it.docKey == tab.docKey }
-					// Closed meanwhile, or changed again and so read by a later pass.
-					val isStale = config.pageLayoutFor(uri) != layout ||
-						config.getDocumentEncoding(uri) != encoding ||
-						config.displaySettings() != display
-					if (index == -1 || isStale) return@withContext
-					val current = currentTabs[index]
-					val isActive = index == currentActiveIndex
-					val oldPosition = if (isActive) reading.ttsPosition.value else config.getDocumentPosition(uri)
-					val position = if (sameText) {
-						session.toShown(current.session.toParsed(oldPosition))
-					} else {
-						session.placeFrom(current.session, oldPosition)
-							?: positionAfterReread(oldPosition, current.session.textLength(), session.textLength())
-					}
-					// Before the position is saved, so it's saved through the new session's map.
-					config.setDisplayMap(uri, session)
-					currentTabs[index] = current.copy(
-						session = session,
-						title = session.title().ifBlank { current.fileName },
-						author = session.author(),
-						lineCount = session.lineCount(),
-						toc = session.getToc(),
-						initialScrollIndex = lineIndexFor(session.lineFromPosition(position)),
-						savedPosition = position
-					)
-					emitTabsState()
-					if (isActive) {
-						reading.updateTtsPosition(position)
-					} else {
-						config.setDocumentPosition(uri, position)
-						config.saveSoon()
-					}
-				}
+	private fun rereadTabs(tabs: List<DocumentTabState> = emptyList()) {
+		tabsDue += tabs.map { it.docKey }
+		val previous = rereadJob
+		rereadJob = viewModelScope.launch {
+			previous?.join()
+			val due = tabsDue.toSet()
+			tabsDue.clear()
+			for (tab in currentTabs.filter { it.docKey in due || it.wantedVersion != null }) {
+				reread(tab.docKey, isDue = tab.docKey in due)
 			}
 		}
+	}
+
+	private suspend fun reread(docKey: String, isDue: Boolean) {
+		// Looked up again, since reading the tab before this one took a while.
+		val tab = currentTabs.firstOrNull { it.docKey == docKey } ?: return
+		if (!isDue && tab.wantedVersion == null) return
+		val uri = tab.documentUri
+		val readSettings = readSettingsFor(uri, tab.wantedVersion ?: tab.version?.path)
+		val password = config.getDocumentPassword(uri)
+		// The one it was opened in, so a book in several stays in the same one.
+		val language = tab.session.language()
+		val session = withContext(Dispatchers.IO) {
+			try {
+				openSession(tab.localPath, password, readSettings, language)
+			} catch (_: Exception) {
+				null
+			}
+		}
+		// A note is for a position in the text as it was.
+		bookmarks.noteTarget.first { it == null }
+		// Closed meanwhile.
+		val current = currentTabs.firstOrNull { it.docKey == docKey } ?: return
+		if (isStale(current, readSettings)) {
+			// A version asked for meanwhile has a pass of its own coming, but a setting's pass may have been this one.
+			if (isDue) rereadTabs(listOf(current))
+			return
+		}
+		val wanted = current.wantedVersion
+		if (wanted != null && wanted == readSettings.version && session?.renditionFfi()?.path != wanted) {
+			versions.giveUp(docKey, wanted)
+			if (isDue) rereadTabs(listOf(current))
+		} else if (session != null) {
+			replaceSession(current, session)
+		}
+	}
+
+	private fun isStale(tab: DocumentTabState, read: ReadSettings): Boolean {
+		val now = readSettingsFor(tab.documentUri, read.version)
+		// A layout changed in Settings says nothing about a document without pages.
+		return now.copy(layout = if (tab.hasPageLayout) now.layout else read.layout) != read ||
+			(read.version != tab.wantedVersion && read.version != tab.version?.path)
+	}
+
+	private fun replaceSession(old: DocumentTabState, session: DocumentSession) {
+		val uri = old.documentUri
+		val index = currentTabs.indexOfFirst { it.docKey == old.docKey }
+		val isActive = index == currentActiveIndex
+		val wasPlaying = isActive && reading.isPlaying()
+		val oldPosition = if (isActive) reading.ttsPosition.value else config.getDocumentPosition(uri)
+		// Through the old session's map, since the new one takes the place saved along.
+		config.setDocumentPosition(uri, oldPosition)
+		val position = session.placeFrom(old.session, oldPosition)
+			?: positionAfterReread(oldPosition, old.session.textLength(), session.textLength())
+		val version = session.renditionFfi()
+		// Before the position is saved, so it's saved through the new session's map.
+		config.setDisplayMap(uri, session)
+		config.setDocumentPosition(uri, position)
+		val isWanted = version != null && version.path == old.wantedVersion
+		if (isWanted) config.chooseRendition(uri, version.path)
+		config.saveSoon()
+		val tab = old.copy(
+			session = session,
+			title = session.title().ifBlank { old.fileName },
+			author = session.author(),
+			lineCount = session.lineCount(),
+			toc = session.getToc(),
+			initialScrollIndex = lineIndexFor(session.lineFromPosition(position)),
+			savedPosition = position,
+			hasAudio = session.hasAudioFfi(),
+			isAudioOnly = session.isAudioOnlyFfi(),
+			versions = session.renditionsFfi(),
+			version = version,
+			wantedVersion = old.wantedVersion.takeUnless { isWanted },
+			unreadableVersions = if (isWanted) old.unreadableVersions - version.path else old.unreadableVersions
+		)
+		currentTabs[index] = tab
+		emitTabsState()
+		if (!isActive) return
+		if (version?.path != old.version?.path) {
+			reading.changeVersion(tab, wasPlaying)
+			// TalkBack would talk over the book being read aloud.
+			if (!wasPlaying) versions.landOn(position)
+		} else {
+			reading.updateTtsPosition(position)
+		}
+		bookmarks.refresh()
+	}
+
+	private fun updateTab(docKey: String, change: (DocumentTabState) -> DocumentTabState) {
+		val index = currentTabs.indexOfFirst { it.docKey == docKey }
+		if (index == -1) return
+		currentTabs[index] = change(currentTabs[index])
+		emitTabsState()
+	}
+
+	fun openVersions() {
+		// The menu hides the entry, but Ctrl+F8 would otherwise open an empty list.
+		if (versions.isOnlyOne()) return
+		navigation.versionsRequest.request()
 	}
 
 	fun exportCurrentSettings(): Boolean {
@@ -695,6 +793,8 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		if (savedPosition > 0L) {
 			reading.updateTtsPosition(savedPosition)
 		}
+		// Called off the main thread, which the tabs belong to.
+		viewModelScope.launch { versions.followImport() }
 		return true
 	}
 

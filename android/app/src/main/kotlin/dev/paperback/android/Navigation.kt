@@ -1,7 +1,9 @@
 package dev.paperback.android
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
@@ -15,6 +17,7 @@ import dev.paperback.android.ui.screens.MainScreen
 import dev.paperback.android.ui.screens.SettingsScreen
 import dev.paperback.android.ui.screens.SpeechDictionaryScreen
 import dev.paperback.android.ui.screens.TocScreen
+import dev.paperback.android.ui.screens.VersionsScreen
 import dev.paperback.android.ui.state.MainScreenViewModel
 import dev.paperback.android.ui.state.OnScreenRequest
 
@@ -22,6 +25,14 @@ import dev.paperback.android.ui.state.OnScreenRequest
 fun MainNavigation() {
 	val backStack = rememberNavBackStack(Main)
 	val viewModel: MainScreenViewModel = viewModel()
+	val view = LocalView.current
+	// Here rather than in a screen, so what is said while another screen covers the reader is heard too.
+	LaunchedEffect(view) {
+		viewModel.accessibilityAnnouncement.collect { message ->
+			@Suppress("DEPRECATION")
+			view.announceForAccessibility(message)
+		}
+	}
 	// Pushing a route that is already on top would stack a second copy of the same screen.
 	OnScreenRequest(viewModel.navigation.settingsRequest) {
 		if (backStack.lastOrNull() != SettingsRoute) backStack.add(SettingsRoute)
@@ -37,6 +48,9 @@ fun MainNavigation() {
 	}
 	OnScreenRequest(viewModel.navigation.bookmarksRequest) {
 		if (backStack.lastOrNull() != BookmarksRoute) backStack.add(BookmarksRoute)
+	}
+	OnScreenRequest(viewModel.navigation.versionsRequest) {
+		if (backStack.lastOrNull() != VersionsRoute) backStack.add(VersionsRoute)
 	}
 	NavDisplay(
 		backStack = backStack,
@@ -78,6 +92,12 @@ fun MainNavigation() {
 				}
 				entry<BookmarksRoute> {
 					BookmarksScreen(
+						viewModel = viewModel,
+						onDismiss = { backStack.removeLastOrNull() }
+					)
+				}
+				entry<VersionsRoute> {
+					VersionsScreen(
 						viewModel = viewModel,
 						onDismiss = { backStack.removeLastOrNull() }
 					)

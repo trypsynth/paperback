@@ -18,6 +18,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.input.pointer.pointerInput
@@ -65,6 +67,11 @@ private const val CAPTION_SCALE = 0.875f
 /** Bold alone left a chapter title the same size as the prose under it, flattening the book's structure on screen. */
 private val HEADING_SCALES = floatArrayOf(1.6f, 1.45f, 1.3f, 1.18f, 1.08f, 1f)
 
+/** A line TalkBack is moved to, once: a line scrolled away and back is drawn anew, and mustn't take the focus again. */
+class Landing(val lineIndex: Int) {
+	internal var isDone = false
+}
+
 @Composable
 fun DocumentTextView(
 	docState: DocumentTabState,
@@ -75,6 +82,7 @@ fun DocumentTextView(
 	activeSearchQuery: String?,
 	activeSearchOptions: SearchOptionsFfi?,
 	onCloseSearch: () -> Unit,
+	landing: Landing? = null,
 	/** TalkBack actions for the line starting at a position, such as marking it with a bookmark. */
 	lineActions: (Long) -> List<CustomAccessibilityAction> = { emptyList() }
 ) {
@@ -236,6 +244,16 @@ fun DocumentTextView(
 				}
 				if (isTemporaryFocusTarget) {
 					textModifier = textModifier.bringIntoViewRequester(bringIntoViewRequester).focusable()
+				}
+				if (landing?.lineIndex == index) {
+					val focus = remember { FocusRequester() }
+					textModifier = textModifier.focusRequester(focus).focusable()
+					LaunchedEffect(landing) {
+						if (!landing.isDone) {
+							focus.requestFocusOnceSettled()
+							landing.isDone = true
+						}
+					}
 				}
 				val currentOptions = activeSearchOptions
 				val currentQuery = activeSearchQuery

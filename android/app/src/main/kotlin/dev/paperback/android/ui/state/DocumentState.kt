@@ -2,6 +2,7 @@ package dev.paperback.android.ui.state
 
 import uniffi.paperback.DocumentSession
 import uniffi.paperback.PageLayout
+import uniffi.paperback.Rendition
 import uniffi.paperback.TocEntry
 
 data class DocumentTabState(
@@ -25,8 +26,21 @@ data class DocumentTabState(
 	val ownPageLayout: PageLayout? = null,
 	val takesTextEncoding: Boolean = false,
 	/** The name of the encoding chosen for it; null detects it. */
-	val ownEncoding: String? = null
-)
+	val ownEncoding: String? = null,
+	/** Empty for a book with only one. */
+	val versions: List<Rendition> = emptyList(),
+	/** The one being read; null when the book has only one. */
+	val version: Rendition? = null,
+	/** The path of the version asked for, until it has been read. */
+	val wantedVersion: String? = null,
+	/** The paths of those stepping leaves out because the reader turned them off in this book. */
+	val passedOverVersions: List<String> = emptyList(),
+	/** The paths of those that turned out not to be readable, which stepping leaves out too. */
+	val unreadableVersions: List<String> = emptyList()
+) {
+	/** The version asked for, while it is still being read, or else the one being read. */
+	val currentVersion: Rendition? get() = versions.firstOrNull { it.path == wantedVersion } ?: version
+}
 
 data class RecentDocumentItem(
 	val uri: String,

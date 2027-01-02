@@ -57,6 +57,10 @@ sealed interface ReaderShortcut {
 
 	object OpenBookmarks : ReaderShortcut
 
+	object OpenVersions : ReaderShortcut
+
+	data class StepVersion(val forward: Boolean) : ReaderShortcut
+
 	/** Desktop's B and N: every bookmark, or only those with a note. */
 	data class StepBookmark(val forward: Boolean, val notesOnly: Boolean) : ReaderShortcut
 
@@ -73,6 +77,9 @@ fun shortcutFor(
 	altPressed: Boolean = false
 ): ReaderShortcut? {
 	if (keyCode == KeyEvent.KEYCODE_F7) return ReaderShortcut.OpenElements
+	if (keyCode == KeyEvent.KEYCODE_F8) {
+		return if (ctrlPressed) ReaderShortcut.OpenVersions else ReaderShortcut.StepVersion(forward = !shiftPressed)
+	}
 	if (ctrlPressed) return ctrlShortcutFor(keyCode, shiftPressed, altPressed)
 	if (keyCode == KeyEvent.KEYCODE_F3) {
 		return if (shiftPressed) ReaderShortcut.FindPrevious else ReaderShortcut.FindNext

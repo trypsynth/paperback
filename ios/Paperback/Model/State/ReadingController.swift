@@ -222,16 +222,18 @@ final class ReadingController {
 		speakShown(step.text, isAutoAdvance: isAutoAdvance)
 	}
 
-	func announceNavigationCue(_ text: String) {
+	func announceNavigationCue(_ text: String, queued: Bool = false) {
 		let words = text.split(whereSeparator: \.isWhitespace)
-		announce(words.prefix(5).joined(separator: " "))
+		announce(words.prefix(5).joined(separator: " "), queued: queued)
 	}
 
-	func announce(_ text: String) {
+	/// `queued` has VoiceOver finish what it is saying first.
+	func announce(_ text: String, queued: Bool = false) {
 		// Delayed so SwiftUI's layout-changed notification after a button tap doesn't interrupt it.
 		Task { @MainActor in
 			try? await Task.sleep(for: .milliseconds(150))
-			UIAccessibility.post(notification: .announcement, argument: text)
+			let inTurn = NSAttributedString(string: text, attributes: [.accessibilitySpeechQueueAnnouncement: true])
+			UIAccessibility.post(notification: .announcement, argument: queued ? inTurn : text)
 		}
 	}
 
