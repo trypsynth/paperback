@@ -276,6 +276,22 @@ final class VersionTests: XCTestCase {
 		await viewModel.readAgainTask?.value
 	}
 
+	func testASettingChangedWhileAVersionTurnsOutUnreadableStillShows() async throws {
+		try write("EPUB/nl.opf", "broken")
+		XCTAssertTrue(viewModel.openDocument(url: book, track: false))
+		let session = viewModel.activeSession
+		viewModel.stepVersion(forward: true)
+		viewModel.removeBlankLines.toggle()
+		defer { viewModel.removeBlankLines.toggle() }
+		var last: Task<Void, Never>?
+		while let task = viewModel.readAgainTask, task != last {
+			await task.value
+			last = task
+		}
+		XCTAssertEqual(viewModel.currentVersion?.label, "English")
+		XCTAssertFalse(viewModel.activeSession === session, "the book is read again with the setting")
+	}
+
 	func testAVersionNoLongerInTheBookLeavesTheReaderWhereTheyWere() async throws {
 		XCTAssertTrue(viewModel.openDocument(url: book, track: false))
 		try writeContainer(listing: versions.filter { $0.language != "de" })

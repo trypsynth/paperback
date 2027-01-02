@@ -358,6 +358,8 @@ final class AppViewModel {
 					session?.renditionFfi()?.path != wanted
 				{
 					giveUpVersion(wanted, ofTab: request.id)
+					// The setting that had it read again still has to show in the version it stays in.
+					if due.contains(tab.id) { readAgain([tab]) }
 				} else if let session {
 					replaceSession(ofTab: request.id, with: session)
 				}
