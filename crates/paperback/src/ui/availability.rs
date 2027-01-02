@@ -4,6 +4,7 @@
 
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -79,8 +80,8 @@ pub fn missing_document(dm: &Rc<Mutex<DocumentManager>>) -> Option<Enable> {
 }
 
 /// From the keyboard, so it is spoken at once: no menu is closing for the focus chain to read over it.
-pub fn announce(missing: Enable, live_region_label: StaticText) {
-	announce_for_command(live_region_label, true, message(missing));
+pub fn announce(missing: Enable, live_region: LiveRegion) {
+	announce_for_command(live_region, true, message(missing));
 }
 
 /// Keys that act on the open document without being in the shortcut table: switching tabs (Ctrl or Cmd with a digit, Ctrl+Tab, Ctrl+Page Up and Page Down) and Delete, which closes the tab it is pressed on. `ctrl` is wxWidgets' idea of it, which on macOS is Command.
@@ -345,29 +346,19 @@ mod tests {
 		}
 	}
 
-	/// What a reader's own chord runs is what the shortcut table says it runs, whatever the default was.
-	/// `matches` takes either Control or Command for `ctrl`, so chords on the Mac's own Control key, such as Control+Command+F, are left out.
-	fn action_for_chord(shortcuts: &ShortcutsConfig, key: i32, ctrl: bool, alt: bool, shift: bool) -> Option<ActionId> {
-		shortcuts
-			.chords()
-			.into_iter()
-			.find(|(_, chord)| !chord.raw_ctrl && chord.matches(key, ctrl, alt, shift))
-			.map(|(action, _)| action)
-	}
-
 	#[test]
 	fn a_chord_the_reader_binds_is_held_to_the_command_it_runs() {
 		let mut shortcuts = ShortcutsConfig::default();
 		let h = i32::from(b'H');
-		assert_eq!(action_for_chord(&shortcuts, h, true, false, true), None, "Ctrl+Shift+H starts unbound");
-		shortcuts.set_chord(ActionId::WordCount, Some(KeyChord::new(true, false, true, "H")));
-		let bound = action_for_chord(&shortcuts, h, true, false, true).expect("bound now");
+		assert_eq!(shortcuts.find_action(h, true, false, true), None, "Ctrl+Shift+H starts unbound");
+		shortcuts.set_chord(ActionId::WordCount, Some(KeyChord::new("H").ctrl().shift()));
+		let bound = shortcuts.find_action(h, true, false, true).expect("bound now");
 		assert_eq!(bound, ActionId::WordCount);
 		assert_eq!(missing(id(bound), NOTHING), Some(Enable::HasDocument));
 		// A command that needs nothing stays free on a chord that used to belong to one that did.
-		shortcuts.set_chord(ActionId::Options, Some(KeyChord::new(true, false, true, "H")));
+		shortcuts.set_chord(ActionId::Options, Some(KeyChord::new("H").ctrl().shift()));
 		shortcuts.set_chord(ActionId::WordCount, None);
-		let rebound = action_for_chord(&shortcuts, h, true, false, true).expect("bound now");
+		let rebound = shortcuts.find_action(h, true, false, true).expect("bound now");
 		assert_eq!(rebound, ActionId::Options);
 		assert_eq!(missing(id(rebound), NOTHING), None);
 	}
@@ -376,7 +367,7 @@ mod tests {
 	fn an_unbound_command_has_no_shortcut_to_announce() {
 		let mut shortcuts = ShortcutsConfig::default();
 		shortcuts.set_chord(ActionId::Find, None);
-		assert_eq!(action_for_chord(&shortcuts, i32::from(b'F'), true, false, false), None);
+		assert_eq!(shortcuts.find_action(i32::from(b'F'), true, false, false), None);
 	}
 
 	#[rstest]

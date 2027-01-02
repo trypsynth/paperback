@@ -173,7 +173,7 @@ fn create_session(window: HWND) -> WinResult<MediaSession> {
 			return Ok(());
 		};
 		// Raised on a thread of Windows' own, which mustn't touch the player.
-		wx_utils::post_to_ui(move || {
+		wx_tasks::post_to_ui(move || {
 			if let Some(window) = ui::main_window_from_ptr() {
 				window.handle_media_button(button);
 			}

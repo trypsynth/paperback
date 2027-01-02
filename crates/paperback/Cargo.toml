@@ -17,7 +17,7 @@ bitflags = { workspace = true }
 dunce = "1.0.5"
 homeport = { workspace = true }
 image = { workspace = true, features = ["png"] }
-live-region = "0.3.3"
+live-region = "0.4.0"
 logkeeper = "0.1.1"
 mailbag-wx = "0.1.0"
 native-ocr = { workspace = true }
@@ -38,7 +38,9 @@ symphonia = { version = "0.5.5", default-features = false, features = ["isomp4",
 tempfile = { workspace = true }
 toml = { workspace = true }
 tracing = { workspace = true }
-wx-utils = { version = "0.5.3", features = ["global-hotkeys", "shortcuts", "tasks", "tray"] }
+wx-keymap = "0.2.0"
+wx-tasks = { version = "0.1.0", features = ["tokio"] }
+wx-utils = { version = "0.6.0", features = ["tray"] }
 wxdragon = { version = "0.9.25", default-features = false, features = ["webview"] }
 zip = { workspace = true }
 
@@ -66,6 +68,8 @@ x11rb = "0.14.0"
 
 [target.'cfg(windows)'.dependencies]
 paperback-tts32 = { path = "../paperback-tts32" }
+# The window hotkey.
+patchboard = "0.2.0"
 # The Scribe tab compares conversion settings by their JSON.
 serde_json = { workspace = true }
 windows = { workspace = true, features = ["Foundation", "Foundation_Collections", "Media", "Media_Core", "Media_SpeechSynthesis", "Storage_Streams", "Win32_Foundation", "Win32_Globalization", "Win32_Graphics_Gdi", "Win32_Media_Audio", "Win32_Media_MediaFoundation", "Win32_Media_Speech", "Win32_Security", "Win32_Security_Credentials", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_IO", "Win32_System_LibraryLoader", "Win32_System_Ole", "Win32_System_Registry", "Win32_System_Threading", "Win32_System_Variant", "Win32_System_WinRT", "Win32_UI_Accessibility", "Win32_UI_Controls_RichEdit", "Win32_UI_Input", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

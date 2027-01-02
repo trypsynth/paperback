@@ -5,6 +5,7 @@ use std::{
 	sync::Mutex,
 };
 
+use live_region::LiveRegion;
 use paperback_core::{
 	config::{ConfigManager, FindSettings},
 	document::DocPos,
@@ -80,7 +81,7 @@ impl FindDialogState {
 		config: &Rc<Mutex<ConfigManager>>,
 		doc_manager: &Rc<Mutex<DocumentManager>>,
 		find_dialog: &Rc<Mutex<Option<Self>>>,
-		live_region_label: StaticText,
+		live_region: LiveRegion,
 	) -> Self {
 		// TRANSLATORS: Title of the Find dialog
 		let dialog = Dialog::builder(frame, &t("Find")).build();
@@ -113,7 +114,7 @@ impl FindDialogState {
 			config: Rc::clone(config),
 			doc_manager: Rc::clone(doc_manager),
 			find_dialog: Rc::clone(find_dialog),
-			live_region_label,
+			live_region,
 		});
 		let state = Self {
 			dialog,
@@ -283,13 +284,13 @@ pub fn ensure_find_dialog(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
 	find_dialog: &Rc<Mutex<Option<FindDialogState>>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let mut dialog_guard = find_dialog.lock().unwrap();
 	if dialog_guard.is_some() {
 		return;
 	}
-	let state = FindDialogState::new(frame, config, doc_manager, find_dialog, live_region_label);
+	let state = FindDialogState::new(frame, config, doc_manager, find_dialog, live_region);
 	*dialog_guard = Some(state);
 }
 
@@ -298,9 +299,9 @@ pub fn show_find_dialog(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
 	find_dialog: &Rc<Mutex<Option<FindDialogState>>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
-	ensure_find_dialog(frame, doc_manager, config, find_dialog, live_region_label);
+	ensure_find_dialog(frame, doc_manager, config, find_dialog, live_region);
 	let state = {
 		let dialog_state = find_dialog.lock().unwrap();
 		dialog_state.as_ref().cloned()
@@ -334,11 +335,11 @@ pub fn handle_find_action(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
 	find_dialog: &Rc<Mutex<Option<FindDialogState>>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	forward: bool,
 	from_keyboard: bool,
 ) {
-	ensure_find_dialog(frame, doc_manager, config, find_dialog, live_region_label);
+	ensure_find_dialog(frame, doc_manager, config, find_dialog, live_region);
 	let state = {
 		let dialog_state = find_dialog.lock().unwrap();
 		dialog_state.as_ref().cloned()
@@ -348,10 +349,10 @@ pub fn handle_find_action(
 	};
 	state.switch_to_query_view();
 	if !ensure_query(&state, doc_manager) {
-		show_find_dialog(frame, doc_manager, config, find_dialog, live_region_label);
+		show_find_dialog(frame, doc_manager, config, find_dialog, live_region);
 		return;
 	}
-	do_find(forward, &state, doc_manager, config, live_region_label, from_keyboard);
+	do_find(forward, &state, doc_manager, config, live_region, from_keyboard);
 }
 
 fn do_find(
@@ -359,7 +360,7 @@ fn do_find(
 	state: &FindDialogState,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let query = state.find_text();
@@ -394,7 +395,7 @@ fn do_find(
 	if !result.found {
 		drop(dm);
 		// TRANSLATORS: Announced when a search finds no matches in the document
-		announce(live_region_label, t("Not found."));
+		announce(live_region, t("Not found."));
 		state.switch_to_query_view();
 		state.dialog.show(true);
 		state.dialog.raise();
@@ -423,9 +424,9 @@ fn do_find(
 	if !message.trim().is_empty() {
 		// Delayed to cut NVDA's ancestor chain as it starts: High priority maps to UIA ImportantMostRecent, which NVDA handles as cancelSpeech + speak (except during Say All).
 		if dialog_was_shown {
-			announce(live_region_label, message);
+			announce(live_region, message);
 		} else {
-			navigation::announce_for_command(live_region_label, from_keyboard, message);
+			navigation::announce_for_command(live_region, from_keyboard, message);
 		}
 	}
 }

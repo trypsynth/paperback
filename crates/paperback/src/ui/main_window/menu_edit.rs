@@ -1,9 +1,9 @@
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 #[cfg(not(target_os = "macos"))]
 use patois::nt;
 use patois::t;
-use wxdragon::prelude::*;
 
 use super::DocumentManager;
 #[cfg(not(target_os = "macos"))]
@@ -21,14 +21,14 @@ enum CopyOutcome {
 }
 
 /// Announces because a copy otherwise gives no feedback, so one that copied nothing would go unnoticed until the reader pastes.
-pub fn handle_copy(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+pub fn handle_copy(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	// The clipboard write goes through OLE on Windows, which can pump messages, and the document manager's mutex is not reentrant, so the write and the announcement stay outside the lock.
 	let text = dm.lock().unwrap().text_to_copy();
 	let outcome = text.map_or(CopyOutcome::Nothing, |text| {
 		let count = text.chars().count();
 		if copy_to_clipboard(&text) { CopyOutcome::Copied(count) } else { CopyOutcome::Failed }
 	});
-	announce_for_command(live_region_label, from_keyboard, copy_message(outcome));
+	announce_for_command(live_region, from_keyboard, copy_message(outcome));
 }
 
 /// Separate so a test can pin the wording, since a test cannot build a document.
@@ -44,11 +44,11 @@ fn copy_message(outcome: CopyOutcome) -> String {
 
 /// Announces because after a menu click the focus return reads over the screen reader's own selection report; the shortcut waits too, or the message would leave that report hanging on the end.
 #[cfg(not(target_os = "macos"))]
-pub fn handle_select_all(dm: &Rc<Mutex<DocumentManager>>, live_region_label: StaticText, from_keyboard: bool) {
+pub fn handle_select_all(dm: &Rc<Mutex<DocumentManager>>, live_region: LiveRegion, from_keyboard: bool) {
 	let Some(count) = dm.lock().unwrap().select_all_and_count() else {
 		return;
 	};
-	announce_for_selection_command(live_region_label, from_keyboard, selected_message(count));
+	announce_for_selection_command(live_region, from_keyboard, selected_message(count));
 }
 
 /// Separate so a test can pin the wording, since a test cannot build a document.

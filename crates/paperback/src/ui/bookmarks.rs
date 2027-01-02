@@ -2,6 +2,7 @@
 
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{
 	config::{Bookmark, ConfigManager},
 	document::DocPos,
@@ -135,7 +136,7 @@ fn navigate_text_bookmark(
 pub fn handle_bookmark_navigation(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	next: bool,
 	notes_only: bool,
 	from_keyboard: bool,
@@ -154,7 +155,7 @@ pub fn handle_bookmark_navigation(
 	};
 	dm.forget_bookmark_sound_position();
 	drop(dm);
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 	persist_navigation_history(config, history_update.as_ref());
 }
 
@@ -162,7 +163,7 @@ pub fn handle_bookmark_dialog(
 	frame: &Frame,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	filter: BookmarkFilterType,
 ) {
 	let _hold = TextHold::new();
@@ -211,7 +212,7 @@ pub fn handle_bookmark_dialog(
 	};
 	drop(dm);
 	// The modal dialog has already returned focus to the book and its menu closed long ago, so this announces directly.
-	announce(live_region_label, message);
+	announce(live_region, message);
 	persist_navigation_history(config, history_update.as_ref());
 }
 
@@ -225,7 +226,7 @@ fn bookmark_target(doc_manager: &Rc<Mutex<DocumentManager>>) -> Option<(DocPos, 
 pub fn handle_toggle_bookmark(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let Some((start, end, path_str, audio_ms)) = bookmark_target(doc_manager) else {
@@ -250,14 +251,14 @@ pub fn handle_toggle_bookmark(
 	drop(cfg);
 	// TRANSLATORS: Announced after toggling a bookmark at the current selection off/on
 	let message = if existed { t("Bookmark removed.") } else { t("Bookmark added.") };
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 pub fn handle_bookmark_with_note(
 	frame: &Frame,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let _hold = TextHold::new();
@@ -296,7 +297,7 @@ pub fn handle_bookmark_with_note(
 	cfg.flush();
 	drop(cfg);
 	// TRANSLATORS: Announced after saving a bookmark's note text
-	announce_for_command(live_region_label, from_keyboard, t("Bookmark saved."));
+	announce_for_command(live_region, from_keyboard, t("Bookmark saved."));
 }
 
 pub fn handle_view_note_text(

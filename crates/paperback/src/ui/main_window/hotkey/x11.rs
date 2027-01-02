@@ -1,4 +1,4 @@
-//! The window hotkey on Linux, grabbed from the X server, with the same interface as `wx_utils::global_hotkeys` has on Windows.
+//! The window hotkey on Linux, grabbed from the X server, which patchboard does only on Windows.
 //!
 //! Under Wayland nothing is registered: it gives an app no way to take a key from the others, and an X grab there only sees keys while an X window has focus.
 
@@ -9,6 +9,7 @@ use std::{
 };
 
 use paperback_core::config::KeyChord;
+use wx_keymap::key_chord::{Key, Modifiers};
 use x11rb::{
 	COPY_DEPTH_FROM_PARENT,
 	connection::Connection,
@@ -30,7 +31,7 @@ const KEYSYM_NUM_LOCK: u32 = 0xff7f;
 const KEYSYMS_ALT: [u32; 2] = [0xffe9, 0xffea];
 const KEYSYMS_SUPER: [u32; 2] = [0xffeb, 0xffec];
 
-/// Registered hotkeys. Dropping it stops the hotkey thread and gives every chord back.
+/// The registered hotkey. Dropping it stops the hotkey thread and gives the chord back.
 pub struct GlobalHotkeys {
 	connection: Arc<RustConnection>,
 	/// An unmapped window of this connection's own, which a message to stops the hotkey thread.
@@ -38,41 +39,21 @@ pub struct GlobalHotkeys {
 	thread: Option<JoinHandle<()>>,
 }
 
-struct Grabbed<T> {
-	keycode: Keycode,
-	modifiers: u16,
-	value: T,
-}
-
 impl GlobalHotkeys {
-	/// Grabs each chord in `bindings` from the X server, calling `on_hotkey` on the hotkey thread with its value when it's pressed. Returns the handle, or `None` when nothing could be grabbed, and the chords that couldn't be, nearly always because another program holds them.
-	pub fn register<T: Clone + Send + 'static>(
-		bindings: Vec<(KeyChord, T)>,
-		on_hotkey: impl Fn(T) + Send + 'static,
-	) -> (Option<Self>, Vec<KeyChord>) {
+	/// Grabs `hotkey` from the X server, calling `on_press` on the hotkey thread when it's pressed. `None` when it couldn't be grabbed, nearly always because another program holds it.
+	pub fn register(hotkey: KeyChord, on_press: impl Fn() + Send + 'static) -> Option<Self> {
 		if is_wayland() {
 			tracing::info!("Wayland has no global hotkeys");
-			return (None, bindings.into_iter().map(|(chord, _)| chord).collect());
+			return None;
 		}
 		let Ok((connection, screen)) = RustConnection::connect(None) else {
 			tracing::warn!("could not connect to the X server for the window hotkey");
-			return (None, bindings.into_iter().map(|(chord, _)| chord).collect());
+			return None;
 		};
 		let root = connection.setup().roots[screen].root;
-		let (Some(keyboard), Some(wake)) = (Keyboard::read(&connection), create_wake_window(&connection, root)) else {
-			return (None, bindings.into_iter().map(|(chord, _)| chord).collect());
-		};
-		let mut grabbed = Vec::new();
-		let mut failed = Vec::new();
-		for (chord, value) in bindings {
-			match grab(&connection, root, &keyboard, &chord) {
-				Some((keycode, modifiers)) => grabbed.push(Grabbed { keycode, modifiers, value }),
-				None => failed.push(chord),
-			}
-		}
-		if grabbed.is_empty() {
-			return (None, failed);
-		}
+		let keyboard = Keyboard::read(&connection)?;
+		let wake = create_wake_window(&connection, root)?;
+		let (keycode, modifiers) = grab(&connection, root, &keyboard, hotkey)?;
 		let connection = Arc::new(connection);
 		let thread_connection = Arc::clone(&connection);
 		let significant = keyboard.significant_modifiers();
@@ -80,10 +61,8 @@ impl GlobalHotkeys {
 			while let Ok(event) = thread_connection.wait_for_event() {
 				match event {
 					Event::KeyPress(press) => {
-						if let Some(hotkey) = grabbed.iter().find(|hotkey| {
-							hotkey.keycode == press.detail && u16::from(press.state) & significant == hotkey.modifiers
-						}) {
-							on_hotkey(hotkey.value.clone());
+						if press.detail == keycode && u16::from(press.state) & significant == modifiers {
+							on_press();
 						}
 					}
 					Event::ClientMessage(message) if message.window == wake => break,
@@ -94,7 +73,7 @@ impl GlobalHotkeys {
 			let _ = thread_connection.ungrab_key(Grab::ANY, root, ModMask::ANY);
 			let _ = thread_connection.get_input_focus().map(Cookie::reply);
 		});
-		(Some(Self { connection, wake, thread: Some(thread) }), failed)
+		Some(Self { connection, wake, thread: Some(thread) })
 	}
 }
 
@@ -198,20 +177,18 @@ fn create_wake_window(connection: &RustConnection, root: Window) -> Option<Windo
 }
 
 /// Grabs `chord` whatever the state of Caps Lock and Num Lock, which the server counts as modifiers too. Returns the key and modifiers a press of it comes with.
-fn grab(connection: &RustConnection, root: Window, keyboard: &Keyboard, chord: &KeyChord) -> Option<(Keycode, u16)> {
-	let keycode = keyboard.keycode(keysym(&chord.key)?)?;
+fn grab(connection: &RustConnection, root: Window, keyboard: &Keyboard, chord: KeyChord) -> Option<(Keycode, u16)> {
+	let keycode = keyboard.keycode(keysym(chord.key())?)?;
 	let mut modifiers = 0;
-	if chord.ctrl || chord.raw_ctrl {
-		modifiers |= u16::from(ModMask::CONTROL);
-	}
-	if chord.shift {
-		modifiers |= u16::from(ModMask::SHIFT);
-	}
-	if chord.alt {
-		modifiers |= keyboard.alt;
-	}
-	if chord.win {
-		modifiers |= keyboard.super_key;
+	for (wanted, mask) in [
+		(Modifiers::CTRL | Modifiers::RAW_CTRL, u16::from(ModMask::CONTROL)),
+		(Modifiers::SHIFT, u16::from(ModMask::SHIFT)),
+		(Modifiers::ALT, keyboard.alt),
+		(Modifiers::WIN, keyboard.super_key),
+	] {
+		if chord.modifiers().intersects(wanted) {
+			modifiers |= mask;
+		}
 	}
 	let lock = u16::from(ModMask::LOCK);
 	let num_lock = keyboard.num_lock;
@@ -229,36 +206,38 @@ fn grab(connection: &RustConnection, root: Window, keyboard: &Keyboard, chord: &
 	Some((keycode, modifiers))
 }
 
-/// `None` for a key name no keysym stands for.
-fn keysym(name: &str) -> Option<u32> {
-	let named = match name {
-		"Enter" => 0xff0d,
-		"Tab" => 0xff09,
-		"Space" => 0x20,
-		"Backspace" => 0xff08,
-		"Delete" => 0xffff,
-		"Escape" => 0xff1b,
-		"Home" => 0xff50,
-		"End" => 0xff57,
-		"PageUp" => 0xff55,
-		"PageDown" => 0xff56,
-		"Left" => 0xff51,
-		"Up" => 0xff52,
-		"Right" => 0xff53,
-		"Down" => 0xff54,
+/// `None` for a key no keysym stands for.
+fn keysym(key: Key) -> Option<u32> {
+	let named = match key {
+		Key::ENTER => 0xff0d,
+		Key::TAB => 0xff09,
+		Key::SPACE => 0x20,
+		Key::BACKSPACE => 0xff08,
+		Key::DELETE => 0xffff,
+		Key::ESCAPE => 0xff1b,
+		Key::HOME => 0xff50,
+		Key::END => 0xff57,
+		Key::PAGE_UP => 0xff55,
+		Key::PAGE_DOWN => 0xff56,
+		Key::LEFT => 0xff51,
+		Key::UP => 0xff52,
+		Key::RIGHT => 0xff53,
+		Key::DOWN => 0xff54,
 		_ => 0,
 	};
 	if named != 0 {
 		return Some(named);
 	}
-	if let Some(digits) = name.strip_prefix('F')
-		&& let Ok(number) = digits.parse::<u32>()
-		&& (1..=24).contains(&number)
-	{
-		return Some(0xffbe + number - 1);
+	if let Some(number) = key.function_number() {
+		return Some(0xffbe + u32::from(number) - 1);
 	}
-	let mut chars = name.chars();
-	let ch = chars.next().filter(|_| chars.next().is_none())?.to_lowercase().next()?;
+	let ch = key.as_char()?.to_lowercase().next()?;
+	// Always the numpad's, as on Windows: a US keyboard types these with Shift, which the chord doesn't have, on the keys for 8 and =.
+	match ch {
+		'*' => return Some(0xffaa),
+		'+' => return Some(0xffab),
+		_ => {}
+	}
 	// Latin-1 keysyms are the characters' own code points; every other character's is offset into the Unicode range.
 	let code = u32::from(ch);
 	Some(if code < 0x100 { code } else { 0x0100_0000 | code })
@@ -332,13 +311,14 @@ mod tests {
 	use super::keysym;
 
 	#[test]
-	fn a_key_name_becomes_its_keysym() {
-		assert_eq!(keysym("Enter"), Some(0xff0d));
-		assert_eq!(keysym("F1"), Some(0xffbe));
-		assert_eq!(keysym("F24"), Some(0xffd5));
-		assert_eq!(keysym("F25"), None);
-		assert_eq!(keysym("P"), Some(u32::from('p')));
-		assert_eq!(keysym("ж"), Some(0x0100_0000 | u32::from('ж')));
-		assert_eq!(keysym("PrintScreen"), None);
+	fn a_key_becomes_its_keysym() {
+		let keysym_of = |key: &str| keysym(key.parse().unwrap());
+		assert_eq!(keysym_of("Enter"), Some(0xff0d));
+		assert_eq!(keysym_of("F1"), Some(0xffbe));
+		assert_eq!(keysym_of("F24"), Some(0xffd5));
+		assert_eq!(keysym_of("P"), Some(u32::from('p')));
+		assert_eq!(keysym_of("ж"), Some(0x0100_0000 | u32::from('ж')));
+		assert_eq!(keysym_of("*"), Some(0xffaa));
+		assert_eq!(keysym_of("+"), Some(0xffab));
 	}
 }

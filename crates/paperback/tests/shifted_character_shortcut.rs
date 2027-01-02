@@ -11,7 +11,7 @@ use paperback_core::config::{ActionId, KeyChord};
 #[ignore = "drives the real GUI via UI Automation; needs an interactive desktop"]
 fn a_chord_on_a_shifted_character_does_not_take_the_unshifted_key() {
 	let app = common::launch_with("shifted-character-chord", |config| {
-		config.app.shortcuts.set_chord(ActionId::Options, Some(KeyChord::new(true, false, false, ":")));
+		config.app.shortcuts.set_chord(ActionId::Options, Some(KeyChord::new(":").ctrl()));
 		config.app.shortcuts.set_chord(ActionId::DecreaseAudioVolume, None);
 	});
 	common::wait_for_reader_focus(app.pid);

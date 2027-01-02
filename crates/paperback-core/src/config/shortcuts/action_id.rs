@@ -50,43 +50,43 @@ impl ActionId {
 
 // `ctrl` is the command modifier, which KeyChord makes Cmd on macOS; `physical_ctrl` stays Control there.
 fn ctrl(key: &str) -> KeyChord {
-	KeyChord::new(true, false, false, key)
+	KeyChord::new(key).ctrl()
 }
 
 fn ctrl_shift(key: &str) -> KeyChord {
-	KeyChord::new(true, false, true, key)
+	KeyChord::new(key).ctrl().shift()
 }
 
 fn ctrl_alt(key: &str) -> KeyChord {
-	KeyChord::new(true, true, false, key)
+	KeyChord::new(key).ctrl().alt()
 }
 
 fn alt(key: &str) -> KeyChord {
-	KeyChord::new(false, true, false, key)
+	KeyChord::new(key).alt()
 }
 
 fn alt_shift(key: &str) -> KeyChord {
-	KeyChord::new(false, true, true, key)
+	KeyChord::new(key).alt().shift()
 }
 
 fn shift(key: &str) -> KeyChord {
-	KeyChord::new(false, false, true, key)
+	KeyChord::new(key).shift()
 }
 
 fn key(key: &str) -> KeyChord {
-	KeyChord::new(false, false, false, key)
+	KeyChord::new(key)
 }
 
 fn physical_ctrl(key: &str) -> KeyChord {
-	KeyChord::new_raw_ctrl(true, false, false, key)
+	KeyChord::new(key).raw_ctrl()
 }
 
 fn physical_ctrl_shift(key: &str) -> KeyChord {
-	KeyChord::new_raw_ctrl(true, false, true, key)
+	KeyChord::new(key).raw_ctrl().shift()
 }
 
 fn ctrl_physical_ctrl(key: &str) -> KeyChord {
-	KeyChord { raw_ctrl: true, ..KeyChord::new(true, false, false, key) }
+	KeyChord::new(key).ctrl().raw_ctrl()
 }
 
 actions! {

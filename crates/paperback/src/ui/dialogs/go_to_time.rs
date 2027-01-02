@@ -1,5 +1,6 @@
 use std::{cell::Cell, rc::Rc};
 
+use live_region::LiveRegion;
 use paperback_core::audio::clock::{self, TimeEntryError};
 use patois::t;
 use wxdragon::prelude::*;
@@ -8,12 +9,7 @@ use super::go_to::add_go_cancel_footer;
 use crate::ui::navigation::announce;
 
 /// A plain text field, since a time needs the colons and decimal point that the other Go To dialogs' number fields refuse.
-pub fn show_go_to_time_dialog(
-	parent: &Frame,
-	current_ms: u64,
-	total_ms: u64,
-	live_region_label: StaticText,
-) -> Option<u64> {
+pub fn show_go_to_time_dialog(parent: &Frame, current_ms: u64, total_ms: u64, live_region: LiveRegion) -> Option<u64> {
 	// TRANSLATORS: Title of the Go to Time dialog, which jumps to a time typed in, in an audiobook
 	let title = t("Go to Time");
 	let dialog = Dialog::builder(parent, &title).build();
@@ -45,7 +41,7 @@ pub fn show_go_to_time_dialog(
 					// TRANSLATORS: Announced when the time typed in the Go to Time dialog is past the end of the recording, or before its start
 					TimeEntryError::OutOfRange => t("Time out of range."),
 				};
-				announce(live_region_label, message);
+				announce(live_region, message);
 				entry.set_focus();
 				entry.select_all();
 			}

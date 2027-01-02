@@ -2364,9 +2364,9 @@ dependencies = [
 
 [[package]]
 name = "key-chord"
-version = "0.2.2"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6f0b9fc9ea91fa687a6702b248bae651b2781b173c5b9e41b2a719527c9283c0"
+checksum = "329ddee76943422b35ec3e41bee406c84fc318faa956ae72df84ceb68a5af3fa"
 dependencies = [
  "serde",
 ]
@@ -2538,14 +2538,30 @@ checksum = "02b614978e47ce529faee66579f2b2fe19c94aa96d910a6a9a8043b2b02d8175"
 
 [[package]]
 name = "live-region"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b3c726b63a8bc31584b55bd512caf673fe65215420cac2e1fc8d3901ccf5203"
+checksum = "f8eb8a5d2c0abd574dfcd469069c2b04e4fe39f68b9dd87dac3af0193ae057a8"
 dependencies = [
  "objc",
  "pkg-config",
- "windows 0.62.2",
- "windows-core 0.62.2",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
+ "wxdragon",
+]
+
+[[package]]
+name = "live-region"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "91d1a2c24e8d9d72702c0f09540777d5da8076159666eedad22b6f827e3cdee8"
+dependencies = [
+ "dispatch2",
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "pkg-config",
+ "windows 0.101.0",
+ "windows-core 0.101.0",
  "wxdragon",
 ]
 
@@ -2661,7 +2677,7 @@ checksum = "2528056d4722b91a79720977e81587fc7bae8165ef387551604cc9e5297c04f0"
 dependencies = [
  "mailbag",
  "patois",
- "wx-utils",
+ "wx-utils 0.5.5",
  "wxdragon",
 ]
 
@@ -3455,7 +3471,7 @@ dependencies = [
  "dunce",
  "homeport",
  "image",
- "live-region",
+ "live-region 0.4.0",
  "logkeeper",
  "mailbag-wx",
  "native-ocr",
@@ -3471,6 +3487,7 @@ dependencies = [
  "paperback-core",
  "paperback-formats",
  "paperback-tts32",
+ "patchboard",
  "patois",
  "patois-build",
  "rodio",
@@ -3488,7 +3505,9 @@ dependencies = [
  "uiautomation",
  "windows 0.101.0",
  "windows-core 0.101.0",
- "wx-utils",
+ "wx-keymap",
+ "wx-tasks",
+ "wx-utils 0.6.0",
  "wxdragon",
  "x11rb",
  "zip",
@@ -3624,6 +3643,16 @@ name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
+
+[[package]]
+name = "patchboard"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "609fcfdfe5b2ae146992ec6e98c290f11f69e34107dd232ec440c442f28343f5"
+dependencies = [
+ "key-chord",
+ "windows 0.101.0",
+]
 
 [[package]]
 name = "patois"
@@ -4913,7 +4942,7 @@ dependencies = [
 [[package]]
 name = "ship-shape"
 version = "0.6.1"
-source = "git+https://github.com/accessware/ship-shape?rev=24ff80b06f3c828f593dc9810a51c8a5777247b8#24ff80b06f3c828f593dc9810a51c8a5777247b8"
+source = "git+https://github.com/accessware/ship-shape?rev=9cacb60aabf21df2c957e5bafa2dcb2ec1b68d87#9cacb60aabf21df2c957e5bafa2dcb2ec1b68d87"
 dependencies = [
  "homeport",
  "minisign-verify",
@@ -4924,7 +4953,8 @@ dependencies = [
  "tracing",
  "ureq",
  "windows 0.62.2",
- "wx-utils",
+ "wx-tasks",
+ "wx-utils 0.6.0",
  "wxdragon",
 ]
 
@@ -5566,9 +5596,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.55.0"
+version = "1.55.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
+checksum = "a24fcb985fb3225094813ef0a31bf46ac93c9cae3c875f0930cf111b55c347ec"
 dependencies = [
  "bytes",
  "libc",
@@ -6888,20 +6918,58 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
-name = "wx-utils"
-version = "0.5.3"
-source = "git+https://github.com/accessware/wx-utils?rev=8ed47904a854e6891bd6d1e210645ff730fbac13#8ed47904a854e6891bd6d1e210645ff730fbac13"
+name = "wx-keymap"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "312895b648d77fb63455dfefe00479165b9a3b79fcae76b4f39d7ce434e0d116"
+dependencies = [
+ "key-chord",
+ "live-region 0.3.4",
+ "patois",
+ "windows 0.101.0",
+ "wx-utils 0.6.0",
+ "wxdragon",
+]
+
+[[package]]
+name = "wx-tasks"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "266a9091ad73c0537685bf1d021cb423e386591047b67cc1590b4b65b50d05f2"
 dependencies = [
  "async-task",
- "key-chord",
- "live-region",
+ "futures-timer",
+ "tokio",
+ "wxdragon",
+]
+
+[[package]]
+name = "wx-utils"
+version = "0.5.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "eb9b063ffd70404a97b007efcbd7f32624224d88c26061c0cee045f6c2e26206"
+dependencies = [
  "objc2",
  "objc2-app-kit",
  "objc2-foundation",
  "patois",
- "tokio",
+ "tracing",
+ "wxdragon",
+]
+
+[[package]]
+name = "wx-utils"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c8ce088ae369f3eb63a20306591a07e4fdbb7bf460de4d4f77279de25c406aa6"
+dependencies = [
+ "objc2",
+ "objc2-app-kit",
+ "objc2-foundation",
+ "patois",
  "tracing",
  "windows 0.101.0",
+ "wx-tasks",
  "wxdragon",
 ]
 

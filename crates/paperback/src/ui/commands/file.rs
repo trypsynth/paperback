@@ -62,20 +62,20 @@ pub fn open_from_url(ctx: &Ctx) {
 }
 
 pub fn scan_document(ctx: &Ctx) {
-	scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label);
+	scan_session::scan_document(*ctx.frame, ctx.dm, ctx.config, ctx.live_region);
 }
 
 pub fn scan_more_pages(ctx: &Ctx) {
-	scan_session::scan_more_pages(*ctx.frame, ctx.dm, ctx.config, ctx.live_region_label, ctx.from_keyboard);
+	scan_session::scan_more_pages(*ctx.frame, ctx.dm, ctx.config, ctx.live_region, ctx.from_keyboard);
 }
 
 pub fn save_scan_as(ctx: &Ctx) {
-	scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region_label, ctx.from_keyboard);
+	scan_session::save_scan_as(*ctx.frame, ctx.dm, ctx.live_region, ctx.from_keyboard);
 }
 
 pub fn close(ctx: &Ctx) {
 	let mut dm = ctx.dm.lock().unwrap();
-	close_active_document_announced(&mut dm, ctx.live_region_label);
+	close_active_document_announced(&mut dm, ctx.live_region);
 	update_title_from_manager(ctx.frame, &dm);
 	let has_docs = dm.tab_count() > 0;
 	if has_docs {
@@ -144,7 +144,7 @@ pub fn clear_recent_documents(ctx: &Ctx) {
 		let mut cfg = ctx.config.lock().unwrap();
 		if !cfg.has_recent_documents() {
 			// TRANSLATORS: Announced when clearing the Recent Documents list while it is already empty
-			announce_for_command(ctx.live_region_label, ctx.from_keyboard, t("No recent documents."));
+			announce_for_command(ctx.live_region, ctx.from_keyboard, t("No recent documents."));
 			return;
 		}
 		cfg.clear_recent_documents();
@@ -152,7 +152,7 @@ pub fn clear_recent_documents(ctx: &Ctx) {
 	}
 	rebuild_menu_bar(ctx.frame, ctx.dm, ctx.config);
 	// TRANSLATORS: Announced after the Recent Documents list has been emptied
-	announce_for_command(ctx.live_region_label, ctx.from_keyboard, t("Recent documents cleared."));
+	announce_for_command(ctx.live_region, ctx.from_keyboard, t("Recent documents cleared."));
 }
 
 // Forced, so macOS quits rather than hiding the window, and the close handler saves geometry, the active tab and positions.

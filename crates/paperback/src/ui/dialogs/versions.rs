@@ -4,7 +4,7 @@ use std::{cell::Cell, rc::Rc};
 
 use paperback_core::document::Rendition;
 use patois::t;
-use wx_utils::form::Form;
+use wx_utils::Form;
 use wxdragon::prelude::*;
 
 use super::{add_ok_cancel_footer, build_ok_cancel_buttons};

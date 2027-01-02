@@ -1,5 +1,8 @@
 //! The General tab: how the app starts and behaves.
-use std::{cell::RefCell, rc::Rc};
+use std::{
+	cell::{Cell, RefCell},
+	rc::Rc,
+};
 
 use paperback_core::config::{ConfigManager, KeyChord, ShortcutsConfig};
 use patois::{nt, t, wx, wx::populate_language_choice};
@@ -55,7 +58,7 @@ impl GeneralSettings {
 		config.set_app_bool("check_for_updates_on_startup", self.check_for_updates_on_startup);
 		set_update_wait(config, self.update_wait);
 		config.set_app_string("language", &self.language);
-		config.set_hotkey(self.hotkey.as_ref());
+		config.set_hotkey(self.hotkey);
 		config.set_shortcuts(&self.shortcuts);
 	}
 }
@@ -74,7 +77,7 @@ pub(super) struct GeneralTab {
 	current_language: RefCell<String>,
 	/// The setting, empty for the system's language until the reader chooses another than the one shown.
 	language_setting: RefCell<String>,
-	hotkey: Rc<RefCell<Option<KeyChord>>>,
+	hotkey: Rc<Cell<Option<KeyChord>>>,
 	shortcuts: Rc<RefCell<ShortcutsConfig>>,
 }
 
@@ -133,15 +136,14 @@ impl GeneralTab {
 		changed.spin(recent_docs);
 		changed.choice(update_wait);
 		changed.choice(language);
-		let hotkey = Rc::new(RefCell::new(None));
+		let hotkey = Rc::new(Cell::new(None));
 		let shortcuts = Rc::new(RefCell::new(ShortcutsConfig::default()));
 		let (hotkey_state, shortcuts_state, changed) = (Rc::clone(&hotkey), Rc::clone(&shortcuts), changed.clone());
 		shortcuts_button.on_click(move |_| {
-			let initial =
-				Keymap { shortcuts: shortcuts_state.borrow().clone(), window_hotkey: hotkey_state.borrow().clone() };
+			let initial = Keymap { shortcuts: shortcuts_state.borrow().clone(), window_hotkey: hotkey_state.get() };
 			if let Some(updated) = prompt_for_shortcuts(&panel, &initial) {
 				*shortcuts_state.borrow_mut() = updated.shortcuts;
-				*hotkey_state.borrow_mut() = updated.window_hotkey;
+				hotkey_state.set(updated.window_hotkey);
 				changed.now();
 			}
 		});
@@ -181,7 +183,7 @@ impl GeneralTab {
 		}
 		*self.current_language.borrow_mut() = current_language;
 		self.language_setting.borrow_mut().clone_from(&settings.language);
-		self.hotkey.borrow_mut().clone_from(&settings.hotkey);
+		self.hotkey.set(settings.hotkey);
 		self.shortcuts.borrow_mut().clone_from(&settings.shortcuts);
 	}
 
@@ -203,7 +205,7 @@ impl GeneralTab {
 				.and_then(|index| UPDATE_WAITS.get(index as usize).copied())
 				.unwrap_or_default(),
 			language: language.clone(),
-			hotkey: self.hotkey.borrow().clone(),
+			hotkey: self.hotkey.get(),
 			shortcuts: self.shortcuts.borrow().clone(),
 		}
 	}

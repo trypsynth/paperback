@@ -9,11 +9,61 @@ mod action_id;
 
 pub use action_id::ActionId;
 pub use key_chord::KeyChord;
+use key_chord::{Modifiers, wx};
 
 /// The system-wide chord that shows and hides the window.
 #[must_use]
 pub fn default_window_hotkey() -> KeyChord {
-	KeyChord::new(true, true, false, "P")
+	KeyChord::new("P").ctrl().alt()
+}
+
+/// What a wx key event holds. wx reports Command as Ctrl on macOS.
+#[must_use]
+pub fn held_modifiers(ctrl: bool, alt: bool, shift: bool) -> Modifiers {
+	Modifiers::NONE.with(Modifiers::CTRL, ctrl).with(Modifiers::ALT, alt).with(Modifiers::SHIFT, shift)
+}
+
+/// A binding that can't be read is the same as none, since failing on it would lose the rest of the config.
+fn parse_stored(chord: &str) -> Option<KeyChord> {
+	KeyChord::parse_optional(chord).ok().flatten()
+}
+
+/// Stores the hotkey as a chord whose key is empty when the reader has cleared it. Older configs kept the key as one char, so a cleared hotkey was NUL.
+pub(super) mod stored_hotkey {
+	use key_chord::{Key, KeyChord, Modifiers};
+	use serde::{Deserialize, Deserializer, Serialize, Serializer};
+
+	#[expect(clippy::struct_excessive_bools, reason = "the config file has a flag for each modifier")]
+	#[derive(Default, Serialize, Deserialize)]
+	struct Stored {
+		ctrl: bool,
+		#[serde(default)]
+		raw_ctrl: bool,
+		alt: bool,
+		shift: bool,
+		#[serde(default)]
+		win: bool,
+		key: String,
+	}
+
+	#[expect(clippy::ref_option, reason = "serde passes the field by reference")]
+	pub fn serialize<S: Serializer>(hotkey: &Option<KeyChord>, serializer: S) -> Result<S::Ok, S::Error> {
+		match hotkey {
+			Some(chord) => chord.serialize(serializer),
+			None => Stored::default().serialize(serializer),
+		}
+	}
+
+	pub fn deserialize<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<KeyChord>, D::Error> {
+		let stored = Stored::deserialize(deserializer)?;
+		let modifiers = Modifiers::NONE
+			.with(Modifiers::CTRL, stored.ctrl)
+			.with(Modifiers::RAW_CTRL, stored.raw_ctrl)
+			.with(Modifiers::ALT, stored.alt)
+			.with(Modifiers::SHIFT, stored.shift)
+			.with(Modifiers::WIN, stored.win);
+		Ok(stored.key.parse::<Key>().ok().map(|key| KeyChord::from(key).with_modifiers(modifiers)))
+	}
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -82,7 +132,7 @@ impl ShortcutsConfig {
 	pub fn get_chord(&self, action: ActionId) -> Option<KeyChord> {
 		if let Some(entry) = self.bindings.get(&action) {
 			match entry {
-				Some(s) => KeyChord::parse(s),
+				Some(s) => parse_stored(s),
 				None => None,
 			}
 		} else {
@@ -92,7 +142,7 @@ impl ShortcutsConfig {
 
 	fn is_bound_to_another(&self, action: ActionId, chord: &KeyChord) -> bool {
 		self.bindings.iter().any(|(&other, bound)| {
-			other != action && bound.as_deref().and_then(KeyChord::parse).is_some_and(|bound| bound == *chord)
+			other != action && bound.as_deref().and_then(parse_stored).is_some_and(|bound| bound == *chord)
 		})
 	}
 
@@ -102,11 +152,11 @@ impl ShortcutsConfig {
 
 	pub fn get_display_str(&self, action: ActionId) -> String {
 		// TRANSLATORS: Shown in the Customize Keyboard Shortcuts list in place of a key combination when an action has no shortcut assigned
-		self.get_chord(action).map_or_else(|| crate::t("None"), |c| c.to_shortcut_string())
+		self.get_chord(action).map_or_else(|| crate::t("None"), |c| c.to_string())
 	}
 
 	pub fn set_chord(&mut self, action: ActionId, chord: Option<KeyChord>) {
-		self.bindings.insert(action, chord.map(|c| c.to_shortcut_string()));
+		self.bindings.insert(action, chord.map(|c| c.to_string()));
 	}
 
 	pub fn reset_action(&mut self, action: ActionId) {
@@ -124,14 +174,12 @@ impl ShortcutsConfig {
 	}
 
 	pub fn find_action(&self, key_code: i32, ctrl: bool, alt: bool, shift: bool) -> Option<ActionId> {
-		for &action in ActionId::all() {
-			if let Some(chord) = self.get_chord(action)
-				&& chord.matches(key_code, ctrl, alt, shift)
-			{
-				return Some(action);
-			}
-		}
-		None
+		let key = wx::key_from_code(key_code)?;
+		let held = held_modifiers(ctrl, alt, shift);
+		ActionId::all()
+			.iter()
+			.copied()
+			.find(|&action| self.get_chord(action).is_some_and(|chord| chord.matches(key, held)))
 	}
 }
 
@@ -142,11 +190,11 @@ mod tests {
 	#[test]
 	fn a_custom_binding_wins_over_another_actions_default() {
 		let mut config = ShortcutsConfig::default();
-		config.set_chord(ActionId::ToggleWordWrap, KeyChord::parse("F6"));
+		config.set_chord(ActionId::ToggleWordWrap, Some(KeyChord::new("F6")));
 		assert_eq!(config.get_chord(ActionId::ExpandSelection), None);
-		assert_eq!(config.get_chord(ActionId::ToggleWordWrap), KeyChord::parse("F6"));
+		assert_eq!(config.get_chord(ActionId::ToggleWordWrap), Some(KeyChord::new("F6")));
 		config.reset_action(ActionId::ToggleWordWrap);
-		assert_eq!(config.get_chord(ActionId::ExpandSelection), KeyChord::parse("F6"));
+		assert_eq!(config.get_chord(ActionId::ExpandSelection), Some(KeyChord::new("F6")));
 	}
 
 	#[test]
@@ -170,12 +218,24 @@ mod tests {
 	#[test]
 	fn f5_reloads_the_document() {
 		let chord = ActionId::Reload.default_chord().expect("reload ships a default chord");
-		assert_eq!(chord, KeyChord::new(false, false, false, "F5"));
-		assert!(chord.matches(344, false, false, false), "F5 on its own must match");
+		assert_eq!(chord, KeyChord::new("F5"));
+		assert!(
+			chord.matches(wx::key_from_code(344).unwrap(), held_modifiers(false, false, false)),
+			"F5 on its own must match"
+		);
 		assert_eq!(ShortcutsConfig::default().find_action(344, false, false, false), Some(ActionId::Reload));
-		assert!(!chord.matches(344, true, false, false), "must not answer for Ctrl+F5");
-		assert!(!chord.matches(344, false, true, false), "must not answer for Alt+F5");
-		assert!(!chord.matches(344, false, false, true), "must not answer for Shift+F5");
+		assert!(
+			!chord.matches(wx::key_from_code(344).unwrap(), held_modifiers(true, false, false)),
+			"must not answer for Ctrl+F5"
+		);
+		assert!(
+			!chord.matches(wx::key_from_code(344).unwrap(), held_modifiers(false, true, false)),
+			"must not answer for Alt+F5"
+		);
+		assert!(
+			!chord.matches(wx::key_from_code(344).unwrap(), held_modifiers(false, false, true)),
+			"must not answer for Shift+F5"
+		);
 	}
 
 	/// `find_action` returns the first match, so of two actions sharing a default chord the later one could never be reached.
@@ -192,22 +252,7 @@ mod tests {
 						continue;
 					};
 					assert_ne!(
-						(
-							&first_chord.key,
-							first_chord.ctrl,
-							first_chord.raw_ctrl,
-							first_chord.alt,
-							first_chord.shift,
-							first_chord.win
-						),
-						(
-							&second_chord.key,
-							second_chord.ctrl,
-							second_chord.raw_ctrl,
-							second_chord.alt,
-							second_chord.shift,
-							second_chord.win
-						),
+						first_chord, second_chord,
 						"{first:?} and {second:?} ship the same default chord (mac: {mac})"
 					);
 				}
@@ -220,8 +265,8 @@ mod tests {
 		let mut sc = ShortcutsConfig::default();
 		let default_open = sc.get_chord(ActionId::Open);
 		assert!(default_open.is_some());
-		let new_chord = KeyChord::new(true, true, false, "K");
-		sc.set_chord(ActionId::Open, Some(new_chord.clone()));
+		let new_chord = KeyChord::new("K").ctrl().alt();
+		sc.set_chord(ActionId::Open, Some(new_chord));
 		assert_eq!(sc.get_chord(ActionId::Open), Some(new_chord));
 		let matched = sc.find_action(75, true, true, false);
 		assert_eq!(matched, Some(ActionId::Open));
@@ -233,9 +278,7 @@ mod tests {
 	#[test]
 	fn play_pause_audio_uses_physical_control_on_macos() {
 		let chord = ActionId::PlayPauseAudio.default_chord().unwrap();
-		assert!(!chord.ctrl);
-		assert!(chord.raw_ctrl);
-		assert_eq!(chord.key, "Space");
+		assert_eq!(chord, KeyChord::new("Space").raw_ctrl());
 	}
 
 	/// Pinned to the key codes the text control reports (348 and 349 are wxdragon's `WXK_F9` and `WXK_F10`), so a typo fails here rather than shipping a dead shortcut.
@@ -248,15 +291,28 @@ mod tests {
 			(ActionId::JumpToSelectionStart, 348, "F9", true),
 		] {
 			let chord = action.default_chord().expect("every selection command ships a default");
-			assert_eq!(chord, KeyChord::new(false, true, own_shift, key_name), "{action:?} default chord");
-			assert!(chord.matches(key_code, false, true, own_shift), "{action:?} must match its own chord");
+			assert_eq!(
+				chord,
+				KeyChord::new(key_name).with_modifiers(held_modifiers(false, true, own_shift)),
+				"{action:?} default chord"
+			);
 			assert!(
-				!chord.matches(key_code, false, true, !own_shift),
+				chord.matches(wx::key_from_code(key_code).unwrap(), held_modifiers(false, true, own_shift)),
+				"{action:?} must match its own chord"
+			);
+			assert!(
+				!chord.matches(wx::key_from_code(key_code).unwrap(), held_modifiers(false, true, !own_shift)),
 				"{action:?} must not answer for the other Alt form"
 			);
 			// F10 alone is the menu bar and Shift+F10 the context menu.
-			assert!(!chord.matches(key_code, false, false, false), "{action:?} must not match the bare key");
-			assert!(!chord.matches(key_code, false, false, true), "{action:?} must not match Shift+{key_name}");
+			assert!(
+				!chord.matches(wx::key_from_code(key_code).unwrap(), held_modifiers(false, false, false)),
+				"{action:?} must not match the bare key"
+			);
+			assert!(
+				!chord.matches(wx::key_from_code(key_code).unwrap(), held_modifiers(false, false, true)),
+				"{action:?} must not match Shift+{key_name}"
+			);
 		}
 	}
 
@@ -424,7 +480,7 @@ mod tests {
 		assert_eq!(config.find_action(i32::from(b'M'), false, false, false), Some(ActionId::NextFormula));
 		assert_eq!(config.find_action(i32::from(b'M'), false, false, true), Some(ActionId::PreviousFormula));
 		assert_eq!(ActionId::NextFormula.category(), ShortcutCategory::Go);
-		config.set_chord(ActionId::NextFormula, Some(KeyChord::new(true, true, true, "M")));
+		config.set_chord(ActionId::NextFormula, Some(KeyChord::new("M").ctrl().alt().shift()));
 		assert_eq!(config.find_action(i32::from(b'M'), false, false, false), None);
 		assert_eq!(config.find_action(i32::from(b'M'), true, true, true), Some(ActionId::NextFormula));
 		let serialized = toml::to_string(&config).unwrap();

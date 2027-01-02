@@ -10,11 +10,11 @@ use std::{
 
 use paperback_core::scribe::{DocumentSummary, Error, Making, OutputFormat};
 use patois::t;
+use wx_tasks::background;
 use wx_utils::{
 	confirm,
 	progress::{Ended, Progress, run_without_estimate},
 	show_error,
-	tasks::background,
 };
 use wxdragon::prelude::*;
 

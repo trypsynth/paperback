@@ -49,7 +49,7 @@ hayro-syntax = { git = "https://github.com/trypsynth/hayro", branch = "paperback
 icu_normalizer = "2.4.0"
 icu_properties = { version = "2.4.0", features = ["unicode_bidi"] }
 image = { workspace = true, features = ["jpeg", "png", "gif", "webp", "bmp"] }
-key-chord = { version = "0.2.2", features = ["serde"] }
+key-chord = { version = "0.3.0", features = ["serde"] }
 libchm = { version = "0.4.0", features = ["encoding_rs"] }
 libhlp = "0.3.1"
 # The config file's store. Where the file goes is up to each app.

@@ -67,7 +67,7 @@ fn a_long_mixed_run_of_presses_gets_one_announcement_each() {
 #[ignore = "drives the real GUI via UI Automation; needs an interactive desktop"]
 fn a_shortcut_the_reader_bound_says_so_and_an_unbound_one_stays_silent() {
 	let (_app, notifications) = empty_window_with("no-document-custom-chord", |config| {
-		config.app.shortcuts.set_chord(ActionId::WordCount, Some(KeyChord::new(true, false, true, "H")));
+		config.app.shortcuts.set_chord(ActionId::WordCount, Some(KeyChord::new("H").ctrl().shift()));
 	});
 	expect_once(&notifications, || common::press_ctrl_shift('H'), NO_DOCUMENT);
 	common::press_ctrl_shift('J');

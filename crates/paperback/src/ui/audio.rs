@@ -1,5 +1,6 @@
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{
 	audio::{AudioTimeline, clock},
 	config::ConfigManager,
@@ -19,7 +20,7 @@ use crate::{
 
 pub fn handle_toggle_play_pause_audio(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let mut dm = doc_manager.lock().unwrap();
@@ -39,7 +40,7 @@ pub fn handle_toggle_play_pause_audio(
 	let result = dm.toggle_read_aloud();
 	drop(dm);
 	if let Err(message) = result {
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 	}
 }
 
@@ -68,7 +69,7 @@ fn spill_overflow_into_next_source(
 pub fn handle_seek_audio(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	forward: bool,
 	from_keyboard: bool,
 ) {
@@ -96,13 +97,13 @@ pub fn handle_seek_audio(
 			// TRANSLATORS: Announced when trying to seek audio on a document that has none
 			None => t("This document has no audio."),
 		};
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 		return;
 	};
 	let Some(current_ms) = player.resume_point_ms() else {
 		drop(dm);
 		// TRANSLATORS: Announced when trying to seek audio before playback has established a position
-		announce_for_command(live_region_label, from_keyboard, t("Audio hasn't started playing yet."));
+		announce_for_command(live_region, from_keyboard, t("Audio hasn't started playing yet."));
 		return;
 	};
 	let total_ms = player.timeline().total_duration_ms();
@@ -130,7 +131,7 @@ pub fn handle_go_to_time(
 	frame: &Frame,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let times = {
@@ -152,7 +153,7 @@ pub fn handle_go_to_time(
 		Some((false, ..)) => {
 			// TRANSLATORS: Announced by Go to Time in an audiobook whose files don't say how long they run, such as many DAISY books
 			announce_for_command(
-				live_region_label,
+				live_region,
 				from_keyboard,
 				t("This book doesn't say how long its audio runs, so Paperback can't go to a time in it."),
 			);
@@ -160,11 +161,11 @@ pub fn handle_go_to_time(
 		}
 		None => {
 			// TRANSLATORS: Announced when trying to seek audio on a document that has none
-			announce_for_command(live_region_label, from_keyboard, t("This document has no audio."));
+			announce_for_command(live_region, from_keyboard, t("This document has no audio."));
 			return;
 		}
 	};
-	let Some(target_ms) = dialogs::show_go_to_time_dialog(frame, current_ms, total_ms, live_region_label) else {
+	let Some(target_ms) = dialogs::show_go_to_time_dialog(frame, current_ms, total_ms, live_region) else {
 		return;
 	};
 	let mut dm = doc_manager.lock().unwrap();
@@ -183,12 +184,12 @@ pub fn handle_go_to_time(
 	let message = if content.trim().is_empty() { clock::format_ms(target_ms) } else { content.trim().to_string() };
 	drop(dm);
 	navigation::persist_navigation_history(config, Some(&update));
-	announce(live_region_label, message);
+	announce(live_region, message);
 }
 
 pub fn handle_announce_chapter_progress(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
 	let message = {
@@ -201,13 +202,13 @@ pub fn handle_announce_chapter_progress(
 			},
 		)
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 pub fn handle_change_audio_speed(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	increase: bool,
 	from_keyboard: bool,
 ) {
@@ -234,7 +235,7 @@ pub fn handle_change_audio_speed(
 			Err(message) if message.is_empty() => return,
 			Err(message) => message,
 		};
-		announce_for_command(live_region_label, from_keyboard, message);
+		announce_for_command(live_region, from_keyboard, message);
 		return;
 	};
 	drop(dm);
@@ -248,13 +249,13 @@ pub fn handle_change_audio_speed(
 	} else {
 		label
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 /// Volume is per `AudioPlayer` rather than global because recordings differ in how loud they are.
 pub fn handle_change_audio_volume(
 	doc_manager: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	increase: bool,
 	from_keyboard: bool,
 ) {
@@ -269,7 +270,7 @@ pub fn handle_change_audio_volume(
 	drop(dm);
 	let Some((volume, at_limit)) = result else {
 		// TRANSLATORS: Announced when trying to change audio volume on a document that has none
-		announce_for_command(live_region_label, from_keyboard, t("This document has no audio."));
+		announce_for_command(live_region, from_keyboard, t("This document has no audio."));
 		return;
 	};
 	let label = volume_label(volume);
@@ -282,7 +283,7 @@ pub fn handle_change_audio_volume(
 	} else {
 		label
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 /// `label`, marked as the limit when a step couldn't go any further.
@@ -337,7 +338,7 @@ fn seek_amount_label(seconds: i32) -> String {
 
 pub fn handle_change_seek_amount(
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	increase: bool,
 	from_keyboard: bool,
 ) {
@@ -367,7 +368,7 @@ pub fn handle_change_seek_amount(
 	} else {
 		label
 	};
-	announce_for_command(live_region_label, from_keyboard, message);
+	announce_for_command(live_region, from_keyboard, message);
 }
 
 #[cfg(test)]

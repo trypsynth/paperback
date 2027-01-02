@@ -135,7 +135,7 @@ impl DocumentManager {
 	}
 
 	pub fn start_ocr_for_current_page(&mut self) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(offset) = self.image_only_page_at_caret() else {
 			return;
 		};
@@ -153,7 +153,7 @@ impl DocumentManager {
 
 	/// Also for pages that already have text, which may come from an older or worse OCR pass (#814).
 	pub fn recognize_current_page(&mut self, from_keyboard: bool) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(tab) = self.active_tab() else {
 			announce_for_command(label, from_keyboard, availability::no_document());
 			return;
@@ -176,7 +176,7 @@ impl DocumentManager {
 
 	/// A document the renderer can't open keeps the image-only behaviour even with `include_text_pages`, since a completed job that recognized nothing would be worse than saying the range held no image-only pages.
 	pub fn start_batch_ocr(&mut self, start: i32, end: i32, include_text_pages: bool) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(tab) = self.active_tab() else {
 			announce(label, availability::no_document());
 			return;
@@ -207,7 +207,7 @@ impl DocumentManager {
 	}
 
 	fn spawn_ocr(&mut self, pages: Vec<i32>, batch: bool, from_keyboard: bool) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(tab) = self.active_tab() else {
 			return;
 		};
@@ -247,7 +247,7 @@ impl DocumentManager {
 
 	/// The worker only checks the cancel flag between pages, so pages recognized before F5 can still arrive after it and are dropped here.
 	pub(crate) fn apply_ocr_results(&mut self, id: u64, file_path: &Path, results: Vec<PageResult>) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(index) = self.tab_running_job(id) else {
 			tracing::debug!(path = %file_path.display(), job = id, "dropping an ocr flush for a job that is no longer open");
 			return;
@@ -329,11 +329,11 @@ impl DocumentManager {
 		}
 		// TRANSLATORS: Batch OCR progress announcement; the two %d placeholders are the pages done and the total pages
 		let message = t("OCR %d of %d.").replacen("%d", &done.to_string(), 1).replacen("%d", &total.to_string(), 1);
-		announce(self.live_region_label, message);
+		announce(self.live_region, message);
 	}
 
 	pub(crate) fn finish_ocr(&mut self, id: u64, file_path: &Path, canceled: bool) {
-		let label = self.live_region_label;
+		let label = self.live_region;
 		let Some(index) = self.tab_running_job(id) else {
 			tracing::debug!(path = %file_path.display(), job = id, "ocr finished for a job that is no longer open");
 			return;

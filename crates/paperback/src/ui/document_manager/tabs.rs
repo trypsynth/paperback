@@ -23,7 +23,7 @@ impl DocumentManager {
 	pub fn focus_document_text_announced(&self) {
 		self.focus_document_text();
 		if let Some(tab) = self.active_tab() {
-			announce(self.live_region_label, display_title(tab));
+			announce(self.live_region, display_title(tab));
 		}
 	}
 
@@ -105,7 +105,7 @@ impl DocumentManager {
 		};
 		if self.active_tab_index() == Some(index) {
 			// "Already on this tab" and "the shortcut did nothing" are indistinguishable to a screen reader.
-			announce(self.live_region_label, display_title(tab));
+			announce(self.live_region, display_title(tab));
 			return true;
 		}
 		// Through the notebook so the tab strip repaints exactly as for its own Ctrl+Tab.
@@ -113,7 +113,7 @@ impl DocumentManager {
 		self.finish_page_change(true);
 		// From the tab strip the native control announces the selection itself; announcing after the page change, via the delayed live region, lands the title on top of the focus event rather than under it.
 		if !self.notebook.has_focus() {
-			announce(self.live_region_label, display_title(&self.tabs[index]));
+			announce(self.live_region, display_title(&self.tabs[index]));
 		}
 		true
 	}

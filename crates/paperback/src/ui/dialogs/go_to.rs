@@ -1,5 +1,6 @@
 use std::{cell::Cell, rc::Rc};
 
+use live_region::LiveRegion;
 use patois::t;
 use wxdragon::prelude::*;
 
@@ -35,9 +36,9 @@ impl NumberEntry {
 		self.ctrl.select_all();
 	}
 
-	pub fn submit(&self, dialog: Dialog, live_region_label: StaticText, out_of_range: &str) {
+	pub fn submit(&self, dialog: Dialog, live_region: LiveRegion, out_of_range: &str) {
 		let Some(value) = self.resolve() else {
-			announce(live_region_label, out_of_range);
+			announce(live_region, out_of_range);
 			self.focus();
 			return;
 		};
@@ -55,7 +56,7 @@ pub(super) struct NumberPrompt<'a> {
 	pub max: i32,
 }
 
-pub(super) fn show_number_dialog(parent: &Frame, prompt: &NumberPrompt, live_region_label: StaticText) -> Option<i32> {
+pub(super) fn show_number_dialog(parent: &Frame, prompt: &NumberPrompt, live_region: LiveRegion) -> Option<i32> {
 	let dialog = Dialog::builder(parent, prompt.title).build();
 	let _destroy = super::DestroyOnDrop(dialog);
 	let padding = super::dialog_padding(&dialog);
@@ -69,7 +70,7 @@ pub(super) fn show_number_dialog(parent: &Frame, prompt: &NumberPrompt, live_reg
 	let out_of_range = prompt.out_of_range.to_string();
 	let entry_for_submit = Rc::clone(&entry);
 	add_go_cancel_footer(dialog, content_sizer, entry.ctrl, move || {
-		entry_for_submit.submit(dialog, live_region_label, &out_of_range);
+		entry_for_submit.submit(dialog, live_region, &out_of_range);
 	});
 	dialog.set_sizer_and_fit(content_sizer, true);
 	dialog.centre();

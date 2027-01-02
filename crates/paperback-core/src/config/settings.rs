@@ -2,7 +2,7 @@ use std::collections::HashMap;
 
 use serde::{Deserialize, Serialize};
 
-use super::shortcuts::{KeyChord, ShortcutsConfig, default_window_hotkey};
+use super::shortcuts::{KeyChord, ShortcutsConfig, default_window_hotkey, stored_hotkey};
 use crate::{
 	anchor::Anchor,
 	document::{DocLen, DocPos, PageLayout, RenditionPlace},
@@ -179,14 +179,19 @@ pub struct AppSettings {
 	pub paragraph_spacing: i64,
 	#[serde(default)]
 	pub line_spacing: i64,
-	/// An empty key is no hotkey. Read through `ConfigManager::get_hotkey`, since older configs kept one key as a char and wrote a cleared hotkey as NUL.
-	#[serde(default = "default_window_hotkey")]
-	pub hotkey: KeyChord,
+	/// `None` when the reader cleared it.
+	#[serde(default = "default_stored_hotkey", with = "stored_hotkey")]
+	pub hotkey: Option<KeyChord>,
 	#[serde(default)]
 	pub shortcuts: ShortcutsConfig,
 	/// Host-specific settings, kept through a read and write so each front end can store its own fields.
 	#[serde(flatten, default)]
 	pub extra: HashMap<String, toml::Value>,
+}
+
+#[expect(clippy::unnecessary_wraps, reason = "serde's default has to have the field's type")]
+fn default_stored_hotkey() -> Option<KeyChord> {
+	Some(default_window_hotkey())
 }
 
 impl Default for AppSettings {
@@ -218,7 +223,7 @@ impl Default for AppSettings {
 			letter_spacing: 0,
 			paragraph_spacing: 0,
 			line_spacing: 0,
-			hotkey: default_window_hotkey(),
+			hotkey: default_stored_hotkey(),
 			shortcuts: ShortcutsConfig::default(),
 			extra: HashMap::new(),
 		}

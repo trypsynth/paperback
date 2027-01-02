@@ -1,5 +1,6 @@
 use std::{rc::Rc, sync::Mutex};
 
+use live_region::LiveRegion;
 use paperback_core::{config::ConfigManager, reader_core};
 use patois::t;
 use wxdragon::prelude::*;
@@ -18,7 +19,7 @@ pub(super) fn do_find_all(
 	state: &FindDialogState,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let Some(_find_guard) = state.try_begin_find() else {
 		return;
@@ -57,7 +58,7 @@ pub(super) fn do_find_all(
 		(rows, origin)
 	};
 	if rows.is_empty() {
-		announce(live_region_label, t("Not found."));
+		announce(live_region, t("Not found."));
 		state.switch_to_query_view();
 		state.dialog.show(true);
 		state.dialog.raise();
@@ -92,7 +93,7 @@ pub(super) fn handle_result_go(
 	state: &FindDialogState,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 ) {
 	let (start, end, line_text) = {
 		let rows = state.result_rows.borrow();
@@ -127,6 +128,6 @@ pub(super) fn handle_result_go(
 	state.dialog.show(false);
 	state.clear_results();
 	if !line_text.trim().is_empty() {
-		announce(live_region_label, line_text);
+		announce(live_region, line_text);
 	}
 }

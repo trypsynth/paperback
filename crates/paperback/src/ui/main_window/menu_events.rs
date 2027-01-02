@@ -4,6 +4,7 @@ use std::{
 	sync::Mutex,
 };
 
+use live_region::LiveRegion;
 use paperback_core::config::ConfigManager;
 use patois::t;
 use wxdragon::{prelude::*, timer::Timer};
@@ -29,7 +30,7 @@ impl MainWindow {
 		doc_manager: &Rc<Mutex<DocumentManager>>,
 		config: &Rc<Mutex<ConfigManager>>,
 		find_dialog: &Rc<Mutex<Option<FindDialogState>>>,
-		live_region_label: StaticText,
+		live_region: LiveRegion,
 		from_keyboard: &Rc<Cell<bool>>,
 		#[cfg(any(target_os = "windows", target_os = "linux"))] hotkey_handle: &Rc<RefCell<Option<HotkeyHandle>>>,
 	) -> Vec<Rc<Timer<Frame>>> {
@@ -77,24 +78,16 @@ impl MainWindow {
 			let from_keyboard = from_keyboard.replace(false);
 			if commands::dispatch(
 				id,
-				&commands::Ctx { frame: &frame_copy, dm: &dm, config: &config, live_region_label, from_keyboard },
+				&commands::Ctx { frame: &frame_copy, dm: &dm, config: &config, live_region, from_keyboard },
 			) {
 				return;
 			}
 			match id {
 				menu_ids::FIND => {
-					find::show_find_dialog(&frame_copy, &dm, &config, &find_dialog, live_region_label);
+					find::show_find_dialog(&frame_copy, &dm, &config, &find_dialog, live_region);
 				}
 				menu_ids::FIND_NEXT => {
-					find::handle_find_action(
-						&frame_copy,
-						&dm,
-						&config,
-						&find_dialog,
-						live_region_label,
-						true,
-						from_keyboard,
-					);
+					find::handle_find_action(&frame_copy, &dm, &config, &find_dialog, live_region, true, from_keyboard);
 				}
 				menu_ids::FIND_PREVIOUS => {
 					find::handle_find_action(
@@ -102,7 +95,7 @@ impl MainWindow {
 						&dm,
 						&config,
 						&find_dialog,
-						live_region_label,
+						live_region,
 						false,
 						from_keyboard,
 					);
@@ -113,13 +106,13 @@ impl MainWindow {
 					}
 				}
 				menu_ids::GO_TO_LINE => {
-					menu_go::handle_go_to_line(&frame_copy, &dm, &config, live_region_label);
+					menu_go::handle_go_to_line(&frame_copy, &dm, &config, live_region);
 				}
 				menu_ids::GO_TO_PAGE => {
-					menu_go::handle_go_to_page(&frame_copy, &dm, &config, live_region_label, from_keyboard);
+					menu_go::handle_go_to_page(&frame_copy, &dm, &config, live_region, from_keyboard);
 				}
 				menu_ids::GO_TO_PERCENT => {
-					menu_go::handle_go_to_percent(&frame_copy, &dm, &config, live_region_label);
+					menu_go::handle_go_to_percent(&frame_copy, &dm, &config, live_region);
 				}
 				menu_ids::TOGGLE_WORD_WRAP => {
 					let new_state = {
@@ -139,7 +132,7 @@ impl MainWindow {
 					}
 					// TRANSLATORS: Announced when toggling word wrap; the message reflects the new state
 					let msg = if new_state { t("Word wrap on.") } else { t("Word wrap off.") };
-					announce_for_command(live_region_label, from_keyboard, msg);
+					announce_for_command(live_region, from_keyboard, msg);
 					dm.lock().unwrap().restore_focus();
 				}
 				menu_ids::TOGGLE_FULL_SCREEN => {
@@ -150,7 +143,7 @@ impl MainWindow {
 					}
 					// TRANSLATORS: Announced when toggling full screen mode; the message reflects the new state
 					let msg = if new_state { t("Full screen on.") } else { t("Full screen off.") };
-					announce_for_command(live_region_label, from_keyboard, msg);
+					announce_for_command(live_region, from_keyboard, msg);
 				}
 				menu_ids::EXPORT_TO_PLAIN_TEXT => {
 					menu_file::handle_export_to_plain_text(&frame_copy, &dm);
@@ -181,11 +174,11 @@ impl MainWindow {
 				}
 				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::CONVERT_WITH_SCRIBE => {
-					scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region_label);
+					scribe_conversion::convert_with_scribe(&frame_copy, &dm, live_region);
 				}
 				#[cfg(any(target_os = "windows", target_os = "macos"))]
 				menu_ids::MY_SCRIBE_DOCUMENTS => {
-					scribe_conversion::my_documents(&frame_copy, &dm, live_region_label);
+					scribe_conversion::my_documents(&frame_copy, &dm, live_region);
 				}
 				menu_ids::WORD_COUNT => {
 					menu_tools::handle_word_count(&frame_copy, &dm, &config);
@@ -194,10 +187,10 @@ impl MainWindow {
 					menu_tools::handle_document_info(&frame_copy, &dm);
 				}
 				menu_ids::TABLE_OF_CONTENTS => {
-					menu_go::handle_table_of_contents(&frame_copy, &dm, &config, live_region_label, from_keyboard);
+					menu_go::handle_table_of_contents(&frame_copy, &dm, &config, live_region, from_keyboard);
 				}
 				menu_ids::ELEMENTS_LIST => {
-					menu_go::handle_elements_list(&frame_copy, &dm, &config, live_region_label);
+					menu_go::handle_elements_list(&frame_copy, &dm, &config, live_region);
 				}
 				menu_ids::OPEN_IN_WEB_VIEW => {
 					menu_view::handle_open_in_web_view(&frame_copy, &dm);
@@ -229,10 +222,10 @@ impl MainWindow {
 					);
 				}
 				menu_ids::SLEEP_TIMER => {
-					sleep_timer.toggle(&frame_copy, &dm, &config, live_region_label, from_keyboard);
+					sleep_timer.toggle(&frame_copy, &dm, &config, live_region, from_keyboard);
 				}
 				menu_ids::BATCH_OCR => {
-					menu_tools::handle_batch_ocr(&frame_copy, &dm, live_region_label, from_keyboard);
+					menu_tools::handle_batch_ocr(&frame_copy, &dm, live_region, from_keyboard);
 				}
 				menu_ids::RECOGNIZE_CURRENT_PAGE => {
 					dm.lock().unwrap().recognize_current_page(from_keyboard);
@@ -262,14 +255,14 @@ impl MainWindow {
 						return;
 					}
 					event.skip(false);
-					menu_edit::handle_copy(&dm, live_region_label, from_keyboard);
+					menu_edit::handle_copy(&dm, live_region, from_keyboard);
 				}
 				#[cfg(not(target_os = "macos"))]
 				menu_ids::SELECT_ALL => {
-					menu_edit::handle_select_all(&dm, live_region_label, from_keyboard);
+					menu_edit::handle_select_all(&dm, live_region, from_keyboard);
 				}
 				_ => {
-					menu_file::handle_fallback(id, &frame_copy, &dm, &config, live_region_label, from_keyboard);
+					menu_file::handle_fallback(id, &frame_copy, &dm, &config, live_region, from_keyboard);
 				}
 			}
 		});
@@ -285,7 +278,7 @@ pub(super) fn bind_key_source(
 	frame: &Frame,
 	config: &Rc<Mutex<ConfigManager>>,
 	doc_manager: &Rc<Mutex<DocumentManager>>,
-	live_region_label: StaticText,
+	live_region: LiveRegion,
 	from_keyboard: Rc<Cell<bool>>,
 ) {
 	let config = Rc::clone(config);
@@ -304,9 +297,8 @@ pub(super) fn bind_key_source(
 			event.get_raw_key_flags(),
 		);
 		#[cfg(target_os = "windows")]
-		let punctuation = action
-			.and_then(|action| cfg.get_shortcut_chord(action))
-			.is_some_and(|chord| menu::is_punctuation_chord(&chord));
+		let punctuation =
+			action.and_then(|action| cfg.get_shortcut_chord(action)).is_some_and(menu::is_punctuation_chord);
 		drop(cfg);
 		// Ahead of the mark below: nothing follows to read it, and it would be left for the next menu click.
 		let command = action.map(menu_ids::action_to_menu_id);
@@ -325,7 +317,7 @@ pub(super) fn bind_key_source(
 		if let Some(missing) = missing
 			&& !availability::is_typing_in(event.get_event_object())
 		{
-			availability::announce(missing, live_region_label);
+			availability::announce(missing, live_region);
 			event.skip(false);
 			return;
 		}
