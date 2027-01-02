@@ -369,7 +369,7 @@ struct SettingsView: View {
 
 extension View {
 	/// One adjustable element for a screen reader, swiped up or down by `step`, rather than the stepper's separate decrement and increment buttons.
-	fileprivate func adjustableStepper(
+	func adjustableStepper(
 		label: String, value: String, number: Binding<Int>, in range: ClosedRange<Int>, step: Int
 	) -> some View {
 		accessibilityElement(children: .ignore)

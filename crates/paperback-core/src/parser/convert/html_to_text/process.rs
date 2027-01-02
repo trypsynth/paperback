@@ -264,7 +264,9 @@ impl HtmlToText {
 			for _ in 0..self.list_level {
 				self.text.push_str("  ");
 			}
-			if let Some(style) = self.list_style_stack.last_mut() {
+			if self.items_have_marks {
+				// Only the indent goes before them.
+			} else if let Some(style) = self.list_style_stack.last_mut() {
 				if style.ordered {
 					let item_text = format_list_item(style.item_number, &style.list_type);
 					let _ = write!(&mut self.text, "{item_text}. ");

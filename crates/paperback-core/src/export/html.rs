@@ -35,6 +35,18 @@ pub fn render_with_anchor(doc: &DocumentHandle, anchor: Option<DocPos>) -> Strin
 /// Both ends of `range` must sit on a line boundary. A partial range opens with a line saying so, since a slice is otherwise indistinguishable from a book that ends there.
 #[must_use]
 pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<DocPos>) -> String {
+	render_for(doc, range, anchor.as_slice(), false)
+}
+
+/// The role of an empty span where a page starts, whose title is the page's name.
+pub(super) const PAGE_ROLE: &str = "doc-pagebreak";
+
+/// The whole document for another exporter to take its structure from: with an anchor at each of `anchors`, its pages marked, and the numbers and bullets of its lists in the text.
+pub(super) fn render_structure(doc: &DocumentHandle, anchors: &[DocPos]) -> String {
+	render_for(doc, DocPos::ZERO..doc.document().buffer.end(), anchors, true)
+}
+
+fn render_for(doc: &DocumentHandle, range: Range<DocPos>, anchors: &[DocPos], is_structure: bool) -> String {
 	let document = doc.document();
 	let doc_end = document.buffer.end();
 	let range_start = range.start.min(doc_end);
@@ -91,6 +103,8 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 		InlineOpen(String, &'static str),
 		InlineClose(&'static str),
 		Hr,
+		/// Unlike a rule, which ends the paragraph it is in, this can be in the middle of one.
+		Page(&'a str),
 		Replace {
 			until: DocPos,
 			content: String,
@@ -129,7 +143,7 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 	};
 	let mut events: Vec<Ev> = Vec::new();
 	let mut target_offsets = HashSet::new();
-	target_offsets.extend(anchor);
+	target_offsets.extend(anchors);
 	for (span, marker) in document.buffer.markers.iter().enumerate() {
 		let pos = marker.position;
 		let opened = (pos, span);
@@ -265,7 +279,7 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 				let end = effective_end(marker.length);
 				events.push(Ev { pos, opened, kind: Ek::ItemOpen(&marker.reference) });
 				events.push(Ev { pos: end, opened, kind: Ek::BlockClose("</li>") });
-				if !marker.prefix_length.is_zero() {
+				if !marker.prefix_length.is_zero() && !is_structure {
 					// An empty item's bullet loses its trailing space to the line trim, so its prefix can reach past the line.
 					let until = (pos + marker.prefix_length).min(end);
 					events.push(Ev { pos, opened, kind: Ek::SkipPrefix(until) });
@@ -305,6 +319,9 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 				let end = pos + marker.length;
 				events.push(Ev { pos, opened, kind: Ek::Replace { until: end, content: marker.reference.clone() } });
 			}
+			MarkerType::PageBreak if is_structure => {
+				events.push(Ev { pos, opened, kind: Ek::Page(&marker.text) });
+			}
 			MarkerType::PageBreak | MarkerType::Separator => {
 				events.push(Ev { pos, opened, kind: Ek::Hr });
 			}
@@ -323,7 +340,7 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 			Ek::LineBreak => 1,
 			// Ahead of a table, whose skip would drop it, and of a list it may hold.
 			Ek::WrapperOpen(_) => 2,
-			Ek::Hr | Ek::Replace { .. } => 3,
+			Ek::Hr | Ek::Page(_) | Ek::Replace { .. } => 3,
 			Ek::BlockOpen(_) | Ek::ItemOpen(_) => 4,
 			Ek::InlineOpen(..) => 5,
 			Ek::Anchor(_) => 6,
@@ -364,7 +381,7 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 	while !rest.is_empty() {
 		while event_idx < events.len() && events[event_idx].pos <= position {
 			if skip_until.is_some_and(|u| events[event_idx].pos < u)
-				&& !matches!(events[event_idx].kind, Ek::Anchor(_) | Ek::WrapperClose(_))
+				&& !matches!(events[event_idx].kind, Ek::Anchor(_) | Ek::Page(_) | Ek::WrapperClose(_))
 			{
 				event_idx += 1;
 				continue;
@@ -466,6 +483,13 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 					html.push_str("<hr>\n");
 					pending_newlines = 0;
 				}
+				Ek::Page(name) => {
+					if block_depth == 0 && in_para && pending_newlines > 0 {
+						html.push_str("</p>\n");
+						in_para = false;
+					}
+					push_page(&mut html, name);
+				}
 				Ek::Replace { until, content: ref_html } => {
 					if block_depth == 0 && in_para {
 						html.push_str("</p>\n");
@@ -477,7 +501,8 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 					pending_newlines = 0;
 				}
 				Ek::Anchor(offset) => {
-					let _ = write!(html, "<a id=\"pos-{offset}\"></a>");
+					// Not a link, which would end the link it is in.
+					let _ = write!(html, "<span id=\"pos-{offset}\"></span>");
 				}
 			}
 			event_idx += 1;
@@ -541,8 +566,9 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 				}
 				html.push_str("<hr>\n");
 			}
+			Ek::Page(name) => push_page(&mut html, name),
 			Ek::Anchor(offset) => {
-				let _ = write!(html, "<a id=\"pos-{offset}\"></a>");
+				let _ = write!(html, "<span id=\"pos-{offset}\"></span>");
 			}
 			_ => {}
 		}
@@ -553,6 +579,10 @@ pub fn render_range(doc: &DocumentHandle, range: Range<DocPos>, anchor: Option<D
 	}
 	html.push_str("</body>\n</html>\n");
 	html
+}
+
+fn push_page(html: &mut String, name: &str) {
+	let _ = write!(html, "<span role=\"{PAGE_ROLE}\" title=\"{}\"></span>", escape_attr(name));
 }
 
 fn wrapper_tags(name: &str) -> Option<(&'static str, &'static str)> {
@@ -1029,7 +1059,7 @@ def",
 		let doc =
 			simple_doc("alpha\nbeta\ngamma\n", vec![Marker::new(MarkerType::Bold, 0.into()).with_length(5.into())]);
 		let html = render_range(&doc, 6.into()..11.into(), Some(6.into()));
-		assert_eq!(html.matches(r#"<a id=""#).count(), 1, "only the reading position is anchored: {html}");
+		assert_eq!(html.matches(r#"<span id=""#).count(), 1, "only the reading position is anchored: {html}");
 	}
 
 	#[test]

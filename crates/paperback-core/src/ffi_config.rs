@@ -10,7 +10,10 @@ use crate::{
 	math::MathForm,
 	parser::ParserRegistry,
 	reader_core::{AUDIO_BOOKMARK_REACH_MS, audio_bookmark_navigate, bookmark_navigate},
-	session::DocumentSession,
+	session::{
+		DocumentSession,
+		braille::{BrailleExportChoices, BrailleFormat},
+	},
 	speech::{RuleProblem, SpeechRule, Voice, apply_rules},
 	types::{BookmarkFfi, BookmarkStepFfi, TextEncodingFfi},
 	util::encoding::TextEncoding,
@@ -118,6 +121,20 @@ impl ConfigManagerFfi {
 
 	pub fn set_app_int(&self, key: String, value: i32) {
 		self.inner.lock().unwrap().set_app_int(&key, value);
+	}
+
+	pub fn braille_export_choices(&self, format: BrailleFormat, session: Arc<DocumentSession>) -> BrailleExportChoices {
+		self.inner.lock().unwrap().braille_export_choices(format, &session)
+	}
+
+	pub fn remember_braille_export(
+		&self,
+		format: BrailleFormat,
+		choices: BrailleExportChoices,
+		session: Arc<DocumentSession>,
+	) {
+		let asked_for_table = session.asks_for_braille_table(format);
+		self.inner.lock().unwrap().remember_braille_export(format, &choices, asked_for_table);
 	}
 
 	pub fn associate_uri_with_local_file(&self, uri: String, local_path: String) {

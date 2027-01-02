@@ -74,7 +74,7 @@ The UI tests take over the keyboard and focus, so don't use your computer until 
 
 ### Use pb
 
-`pb` converts a document to plain text, HTML, or Markdown. For example:
+`pb` converts a document to plain text, HTML, Markdown, or braille. For example:
 
 ```
 cargo run --release -p pb -- book.epub -f markdown -o book.md

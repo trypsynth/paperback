@@ -3,7 +3,11 @@ use std::{collections::HashMap, path::Path, sync::OnceLock};
 pub use paperback_formats::ParserFlags;
 use serde::{Deserialize, Serialize};
 
-use crate::{audio::AudioTimeline, parser::braille, util::encoding::TextEncoding};
+use crate::{
+	audio::AudioTimeline,
+	parser::braille::{self, code_for_table},
+	util::encoding::TextEncoding,
+};
 
 mod blank_lines;
 mod buffer;
@@ -47,6 +51,32 @@ pub struct Document {
 	pub renditions: Option<Renditions>,
 	/// Blank lines are only spacing, as in plain text and RTF, where writers often leave several in a row; the display step thins them out.
 	pub(crate) has_loose_blank_lines: bool,
+	/// For a file that holds the document in braille, whether it was read as braille or as print.
+	pub(crate) braille_source: Option<BrailleSource>,
+}
+
+/// The braille a file is written in.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub(crate) struct BrailleSource {
+	/// The table it was read with, or would be.
+	pub(crate) table: Option<&'static str>,
+	/// The language, such as `en-Brai-US`, and braille system, such as `UEB grade2`, the file says it is in, as eBraille does.
+	pub(crate) named: Option<(String, String)>,
+}
+
+impl BrailleSource {
+	pub(crate) fn read_with(table: &'static str) -> Self {
+		Self { table: Some(table), named: None }
+	}
+
+	/// The language and braille code, or `None` when the file doesn't name one and its table has none.
+	pub(crate) fn code(&self) -> Option<(String, ebraille::BrailleCode)> {
+		let named = self.named.as_ref().and_then(|(language, system)| Some((language.clone(), system.parse().ok()?)));
+		named.or_else(|| {
+			let code = code_for_table(self.table?)?;
+			Some((code.language.clone(), code.system.parse().ok()?))
+		})
+	}
 }
 
 impl Document {
@@ -67,6 +97,7 @@ impl Document {
 			notes: Vec::new(),
 			renditions: None,
 			has_loose_blank_lines: false,
+			braille_source: None,
 		}
 	}
 

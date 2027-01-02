@@ -8,7 +8,7 @@ use braille_kit::bard::{self, Book};
 
 use super::{Page, back_translate, likeliest_pages, tables, volume_toc};
 use crate::{
-	document::{Document, ParserContext},
+	document::{BrailleSource, Document, ParserContext},
 	parser::{NotThisFormat, Parser, util::path::extract_title_from_path},
 };
 
@@ -45,6 +45,7 @@ impl Parser for BopfParser {
 		let mut document = Document::new().with_title(title).with_author(package.author);
 		document.set_buffer(buffer);
 		document.toc_items = toc;
+		document.braille_source = Some(BrailleSource::read_with(table));
 		Ok(document)
 	}
 }

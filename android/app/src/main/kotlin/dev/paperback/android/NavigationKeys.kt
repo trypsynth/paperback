@@ -17,4 +17,8 @@ import kotlinx.serialization.Serializable
 
 @Serializable data object VersionsRoute : NavKey
 
+@Serializable data object BrailleExportRoute : NavKey
+
+@Serializable data object BrailleCodesRoute : NavKey
+
 @Serializable data object SpeechDictionaryRoute : NavKey

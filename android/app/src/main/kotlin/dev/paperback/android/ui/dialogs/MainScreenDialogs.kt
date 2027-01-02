@@ -68,6 +68,12 @@ fun DocumentToolDialogs(
 					viewModel.navigation.exportDocumentDialog.close()
 					onExportFormatChosen(format, "${docState.fileName.substringBeforeLast(".")}.${format.fileExtension()}")
 				},
+				// An audio-only book has no text to put in braille.
+				offersBraille = !docState.isAudioOnly,
+				onBrailleSelected = { format ->
+					viewModel.navigation.exportDocumentDialog.close()
+					viewModel.brailleExporter.open(format)
+				},
 				onDismiss = { viewModel.navigation.exportDocumentDialog.close() }
 			)
 		} else {

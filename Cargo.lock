@@ -481,8 +481,7 @@ dependencies = [
 [[package]]
 name = "braille-kit"
 version = "0.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d418cdcde6ddd7a20354fb6cff5726dfa72239754f49aa1c1976db4f97a92e9"
+source = "git+https://github.com/accessware/braille-kit?rev=dde13c76604d8cff68774fb09145c50c1d88f861#dde13c76604d8cff68774fb09145c50c1d88f861"
 dependencies = [
  "encoding_rs",
  "louis-rs",
@@ -1265,6 +1264,17 @@ name = "dunce"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813"
+
+[[package]]
+name = "ebraille"
+version = "0.2.0"
+source = "git+https://github.com/accessware/ebraille?rev=3d32e956a529233cb5801bc3f17e03eb37438931#3d32e956a529233cb5801bc3f17e03eb37438931"
+dependencies = [
+ "encoding_rs",
+ "roxmltree",
+ "thiserror 2.0.27",
+ "zip",
+]
 
 [[package]]
 name = "ecb"
@@ -3525,6 +3535,7 @@ dependencies = [
  "cfb",
  "chardetng",
  "crc32fast",
+ "ebraille",
  "ego-tree",
  "encoding_rs",
  "flate2",

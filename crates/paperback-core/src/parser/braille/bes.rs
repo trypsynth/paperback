@@ -10,7 +10,7 @@ use momors_braille::{BackTransUnknownCharPolicy, BrailleBackTranslator};
 
 use super::{Print, as_braille, print_buffer};
 use crate::{
-	document::{Document, ParserContext},
+	document::{BrailleSource, Document, ParserContext},
 	parser::{
 		Parser,
 		util::{path::extract_title_from_path, toc::build_toc_from_buffer},
@@ -36,6 +36,9 @@ impl Parser for BesParser {
 		let mut document = Document::new().with_title(extract_title_from_path(&context.file_path));
 		document.toc_items = build_toc_from_buffer(&buffer);
 		document.set_buffer(buffer);
+		// eBraille's registry has no name yet for Japanese kana braille, and liblouis no table.
+		let named = Some(("ja-Brai".to_owned(), "Japanese no-grade".to_owned()));
+		document.braille_source = Some(BrailleSource { table: None, named });
 		Ok(document)
 	}
 }

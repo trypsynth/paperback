@@ -3,6 +3,7 @@ use crate::document::{Document, DocumentBuffer, Marker};
 
 mod accessors;
 mod audio;
+mod braille;
 mod chapter;
 mod display;
 mod find_all;

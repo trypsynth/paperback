@@ -51,6 +51,20 @@ struct ExportDocumentSheet: View {
 						Label(format.menuLabel, systemImage: format.systemImage)
 					}
 				}
+				if viewModel.canExportBraille {
+					NavigationLink {
+						BrailleExportView(format: .brf).environment(viewModel)
+					} label: {
+						// TRANSLATORS: Export format option to save the document as a Braille Ready File, for an embosser or a braille display
+						Label(t("Braille (.brf)"), systemImage: "circle.grid.2x2")
+					}
+					NavigationLink {
+						BrailleExportView(format: .ebraille).environment(viewModel)
+					} label: {
+						// TRANSLATORS: Export format option to save the document as an eBraille book, the DAISY Consortium's format for braille books. "eBraille" is its name
+						Label(t("eBraille (.ebrl)"), systemImage: "book.closed")
+					}
+				}
 			} header: {
 				// TRANSLATORS: Instruction text above the list of export format options
 				Text(t("Select a format to export the current document:"))

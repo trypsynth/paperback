@@ -257,6 +257,8 @@ mod tests {
 			| A::ExportToPlainText
 			| A::ExportToHtml
 			| A::ExportToMarkdown
+			| A::ExportToBraille
+			| A::ExportToEbraille
 			| A::ExportSelection => Enable::HasDocument,
 		}
 	}

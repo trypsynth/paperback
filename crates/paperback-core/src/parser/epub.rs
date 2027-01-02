@@ -39,7 +39,7 @@ use renditions::Mapping;
 #[cfg(test)]
 pub(crate) use renditions::fixture;
 pub(crate) use renditions::{Container, parse_container, read_container};
-use spine::convert_spine_items;
+use spine::{PageOptions, convert_spine_items};
 use toc::build_epub_toc;
 
 pub struct EpubParser;
@@ -102,7 +102,7 @@ pub(crate) fn parse_html_zip(context: &ParserContext) -> Result<Document> {
 		&manifest,
 		&pages,
 		&HashMap::new(),
-		context.render_tables_inline,
+		PageOptions { render_tables_inline: context.render_tables_inline, items_have_marks: false },
 	);
 	if conversion.sections.is_empty() {
 		// TRANSLATORS: Error shown when a ZIP file contains no readable Word document content
@@ -173,7 +173,10 @@ fn parse_rendition<R: Read + Seek>(
 		&manifest,
 		&spine,
 		&mapping.pages,
-		context.render_tables_inline,
+		PageOptions {
+			render_tables_inline: context.render_tables_inline,
+			items_have_marks: unpacked::is_braille_package(&opf_content),
+		},
 	);
 	if conversion.sections.is_empty() {
 		let reason = if conversion.conversion_errors.is_empty() {

@@ -353,6 +353,8 @@ mod tests {
 				ActionId::ExportToPlainText,
 				ActionId::ExportToHtml,
 				ActionId::ExportToMarkdown,
+				ActionId::ExportToBraille,
+				ActionId::ExportToEbraille,
 			]
 		);
 	}

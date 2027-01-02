@@ -116,6 +116,14 @@ impl ConverterOutput for SectionContent {
 	}
 }
 
+/// How a book's pages become text.
+#[derive(Debug, Clone, Copy, Default)]
+pub(super) struct PageOptions {
+	pub(super) render_tables_inline: bool,
+	/// Whether the book writes the numbers and bullets of its lists in their text, as eBraille does.
+	pub(super) items_have_marks: bool,
+}
+
 pub(super) struct SectionMeta {
 	pub(super) path: String,
 	pub(super) start: DocPos,
@@ -136,7 +144,7 @@ pub(super) fn convert_spine_items(
 	manifest: &HashMap<String, ManifestItem>,
 	spine: &[String],
 	edited: &HashMap<String, String>,
-	render_tables_inline: bool,
+	options: PageOptions,
 ) -> SpineConversionResult {
 	let open_archive = || {
 		File::open(file_path).map_err(|err| err.to_string()).map(|file| {
@@ -165,7 +173,7 @@ pub(super) fn convert_spine_items(
 				Ok(archive) => content_images(archive, &item.path, &data, &repeated),
 				Err(_) => HashSet::new(),
 			};
-			Ok((item, convert_section(&data, render_tables_inline, content_images)))
+			Ok((item, convert_section(&data, options, content_images)))
 		})
 		.collect();
 	// The original index is kept because the "Section N" label reflects spine position even across skipped items.
@@ -329,9 +337,10 @@ fn picture_path(section_path: &str, source: &str) -> String {
 	split_href(&resolve_href(section_path, source)).0
 }
 
-fn convert_section(content: &str, render_tables_inline: bool, content_images: HashSet<String>) -> SectionContent {
-	let mut xml_converter =
-		XmlToText::with_render_tables_inline(render_tables_inline).with_content_images(content_images.clone());
+fn convert_section(content: &str, options: PageOptions, content_images: HashSet<String>) -> SectionContent {
+	let mut xml_converter = XmlToText::with_render_tables_inline(options.render_tables_inline)
+		.with_content_images(content_images.clone())
+		.with_marked_items(options.items_have_marks);
 	let xml_error = match xml_converter.try_convert(content) {
 		Ok(()) => None,
 		Err(error) => Some(error.to_string()),
@@ -364,8 +373,9 @@ fn convert_section(content: &str, render_tables_inline: bool, content_images: Ha
 			xml_error: None,
 		};
 	}
-	let mut html_converter =
-		HtmlToText::with_render_tables_inline(render_tables_inline).with_content_images(content_images);
+	let mut html_converter = HtmlToText::with_render_tables_inline(options.render_tables_inline)
+		.with_content_images(content_images)
+		.with_marked_items(options.items_have_marks);
 	html_converter.convert(content, HtmlSourceMode::NativeHtml);
 	let text = html_converter.take_text();
 	let has_image_markup = is_image_only(content, &text);
@@ -406,20 +416,24 @@ mod tests {
 	use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};
 
 	use super::{
-		ManifestItem, content_has_image_markup, content_images, convert_section, is_binary_image, repeated_pictures,
+		ManifestItem, PageOptions, content_has_image_markup, content_images, convert_section, is_binary_image,
+		repeated_pictures,
 	};
 
 	#[test]
 	fn a_section_that_is_not_well_formed_xml_is_read_as_html_and_says_why() {
-		let section =
-			convert_section("<html><body><p>Before <img src='a.jpg'> after</p></body></html>", false, HashSet::new());
+		let section = convert_section(
+			"<html><body><p>Before <img src='a.jpg'> after</p></body></html>",
+			PageOptions::default(),
+			HashSet::new(),
+		);
 		assert!(section.text.contains("Before"), "{:?}", section.text);
 		assert!(section.xml_error.is_some());
 	}
 
 	#[test]
 	fn a_well_formed_section_records_no_xml_error() {
-		let section = convert_section("<html><body><p>Fine</p></body></html>", false, HashSet::new());
+		let section = convert_section("<html><body><p>Fine</p></body></html>", PageOptions::default(), HashSet::new());
 		assert_eq!(section.xml_error, None);
 	}
 
@@ -443,7 +457,7 @@ mod tests {
 		let section = r#"<html xmlns="http://www.w3.org/1999/xhtml"><body><p>A letter from the publisher.</p><p><img alt="" src="images/letter.png"/></p><p><img alt="" src="images/rule.png"/></p></body></html>"#;
 		let measured = content_images(&mut archive, "OEBPS/back.xhtml", section, &HashSet::new());
 		assert_eq!(measured, HashSet::from(["images/letter.png".to_string()]));
-		let converted = convert_section(section, false, measured);
+		let converted = convert_section(section, PageOptions::default(), measured);
 		assert_eq!(converted.text.matches("[Image]").count(), 1, "{:?}", converted.text);
 		assert_eq!(converted.images.len(), 1);
 		assert_eq!(converted.images[0].source, "images/letter.png");

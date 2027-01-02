@@ -63,6 +63,8 @@ pub struct HtmlToText {
 	render_tables_inline: bool,
 	/// The sources of the pictures with an empty `alt` that the format measured as content, see [`image_text::is_decorative`]. Given per document, not parse state, so it survives `clear()`.
 	content_images: HashSet<String>,
+	/// Given per document too.
+	items_have_marks: bool,
 }
 
 impl HtmlToText {
@@ -80,6 +82,13 @@ impl HtmlToText {
 	#[must_use]
 	pub fn with_content_images(mut self, sources: HashSet<String>) -> Self {
 		self.content_images = sources;
+		self
+	}
+
+	/// Adds no numbers or bullets to lists whose items have them in their text, as eBraille's do.
+	#[must_use]
+	pub const fn with_marked_items(mut self, items_have_marks: bool) -> Self {
+		self.items_have_marks = items_have_marks;
 		self
 	}
 

@@ -135,6 +135,14 @@ class MainScreenViewModel(application: Application) : AndroidViewModel(applicati
 		announcer = ::announceForAccessibility
 	)
 
+	val brailleExporter = BrailleExporter(
+		config,
+		viewModelScope,
+		activeTab = { uiState.value.activeTab },
+		show = { navigation.brailleExportRequest.request() },
+		announcer = ::announceForAccessibility
+	)
+
 	fun openBookmarks() {
 		if (uiState.value.activeTab == null) return
 		navigation.bookmarksRequest.request()

@@ -329,6 +329,10 @@ If a file changes while you have it open, Paperback reads it again and keeps you
 
 `Ctrl+E` exports the document as plain text. File > Export also has HTML and Markdown, which keep headings, links, and lists. Tools > Export Selection exports only the text you've selected, in any of the three.
 
+File > Export > Export to Braille makes a BRF file, for an embosser or a braille display. Choose the braille code, how many cells fit on a line, and how many lines fit on a page. Next time, Paperback starts from what you chose last. If the code has no braille for many of the document's letters, as when you export a Russian book in an English code, Paperback asks before it exports. Braille books keep the braille they came in, so for those you only choose the page size.
+
+File > Export > Export to eBraille makes an eBraille book, which also has the document's headings, links, tables, and page numbers, and leaves the page size to whatever you read it on. An eBraille book has to say what it is, so you're asked for its title, its author, its copyright year, and who is making the braille. Paperback fills in what the document says, and remembers who made the last one. If you're exporting only part of a book, uncheck "This is the whole book". If the braille book you're exporting already says which code it's in, you aren't asked for one.
+
 To convert a lot of files at once, use [pb](#pb-the-command-line-tool).
 
 ## Scribe for Documents
@@ -408,7 +412,7 @@ This menu has everything else:
 * Go To jumps to a line, page, or percentage.
 * Recent Documents lists everything you've opened. If you've moved a file, use Locate to find it again.
 * Document Info has the title, the author, your progress, and word counts.
-* Export saves the document as plain text, HTML, or Markdown.
+* Export saves the document as plain text, HTML, Markdown, braille, or eBraille. The two braille formats ask the same questions as [on a computer](#exporting), and Search helps you find a braille code in the list.
 * Sleep Timer stops reading after the time you choose. Open it again to see how long is left, or to cancel it.
 * Speech for This Book, on iOS, gives this book its own voice, rate, or pitch.
 * Reopen with Encoding, on Android, fixes text files with the wrong letters.
@@ -490,7 +494,7 @@ One shortcut works from any program on Windows and Linux: `Ctrl+Alt+P` shows or 
 * `Ctrl+Alt+E`: Export bookmarks and notes as text or HTML.
 * `Ctrl+Q`: Exit.
 
-Scan Document, Save Scan As, and exporting to HTML and Markdown don't have shortcuts until you give them some.
+Scan Document, Save Scan As, and exporting to HTML, Markdown, braille, and eBraille don't have shortcuts until you give them some.
 
 ### Edit
 
@@ -634,7 +638,7 @@ See [Scribe for Documents](#scribe-for-documents). This tab is on Windows and ma
 
 ## pb, the command line tool
 
-`pb` converts any document Paperback can open to plain text, HTML, or Markdown. It comes with Paperback. On Windows, the installer can add it to your `PATH`. On Linux, the setup dialog does it.
+`pb` converts any document Paperback can open to plain text, HTML, Markdown, or braille. It comes with Paperback. On Windows, the installer can add it to your `PATH`. On Linux, the setup dialog does it.
 
 This shows a book as text:
 
@@ -648,9 +652,21 @@ This converts every PDF in a folder to Markdown, and puts the results in a folde
 pb *.pdf --format markdown --output-dir out
 ```
 
+This translates a book to braille, for an embosser or a braille display:
+
+```
+pb book.epub --format brf --output book.brf
+```
+
+This makes an eBraille book, which has headings, links, and page numbers as well as the braille. It has to say who made the braille and when the book was copyrighted:
+
+```
+pb book.epub --format ebraille --producer "Your Name" --copyright-date 2004 --output book.ebrl
+```
+
 These are the options you're most likely to want, and `pb --help` has the rest:
 
-* `-f` or `--format`: `text`, `html`, or `markdown`.
+* `-f` or `--format`: `text`, `html`, `markdown`, `brf`, or `ebraille`.
 * `-o` or `--output`: The file to write, for one document.
 * `--output-dir`: The folder to write to, for several.
 * `--force`: Replace files that are already there.
@@ -658,6 +674,10 @@ These are the options you're most likely to want, and `pb --help` has the rest:
 * `--pages`, `--lines`, or `--percent`: Convert only part, such as `--pages 5-10,55`.
 * `--ocr-image-pages`: Read scanned pages with OCR.
 * `--layout`: How to read PDF pages: `automatic`, `columns`, `lines`, or `drawn-lines`.
+* `--braille-table`: The braille table to use, if you don't want Unified English Braille grade 2. `pb --list-braille-tables` lists them.
+* `--cells-per-line` and `--lines-per-page`: The size of a page of braille, which is 40 by 25 unless you change it. `--cells-per-line 0` puts each paragraph on one line, for a braille display that wraps lines itself.
+* `--title` and `--author`: What an eBraille book is called and who wrote it, if the document doesn't say or has it wrong.
+* `--incomplete`: Say that an eBraille book holds only part of the original.
 * `--metadata`: Show the title, author, and so on.
 * `--password`: The document's password.
 * `--no-prompt`: Never stop to ask for a password. This is for scripts.

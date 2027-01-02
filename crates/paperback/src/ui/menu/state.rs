@@ -25,6 +25,8 @@ const DOCUMENT_DEPENDENT_IDS: &[i32] = &[
 	menu_ids::EXPORT_TO_PLAIN_TEXT,
 	menu_ids::EXPORT_TO_HTML,
 	menu_ids::EXPORT_TO_MARKDOWN,
+	menu_ids::EXPORT_TO_BRAILLE,
+	menu_ids::EXPORT_TO_EBRAILLE,
 	menu_ids::EXPORT_NOTES_AND_BOOKMARKS,
 	menu_ids::BATCH_OCR,
 	menu_ids::RECOGNIZE_CURRENT_PAGE,
