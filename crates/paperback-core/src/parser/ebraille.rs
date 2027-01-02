@@ -12,7 +12,7 @@ use roxmltree::{Document as XmlDocument, Node, ParsingOptions};
 use zip::ZipArchive;
 
 use crate::{
-	document::{Document, ParserContext, Rendition},
+	document::{BrailleSource, Document, ParserContext, Rendition},
 	parser::{
 		NotThisFormat, Parser,
 		braille::{self, BrailleCode, back_translate_document, keep_braille_document, table_for_code},
@@ -53,14 +53,27 @@ impl Parser for EbrailleParser {
 		});
 		let chosen = renditions.iter().find(|rendition| Some(&rendition.path) == context.rendition.as_ref());
 		let print = print.filter(|_| !context.keep_braille);
-		let usual = print
-			.or_else(|| renditions.iter().find(|rendition| has_mode(rendition, "tactile")))
-			.or_else(|| renditions.first())
-			.context("eBraille container names no package document")?;
+		let tactile = renditions.iter().find(|rendition| has_mode(rendition, "tactile")).or_else(|| renditions.first());
+		let usual = print.or(tactile).context("eBraille container names no package document")?;
+		// A print rendition names no braille code, so the code is the braille's beside it.
+		let mut code = (String::new(), String::new(), None);
+		for rendition in chosen.into_iter().chain(tactile) {
+			code = braille_code(&read_zip_entry_by_name(&mut archive, &rendition.path)?);
+			if !code.0.is_empty() {
+				break;
+			}
+		}
+		let (language, system, cells) = code;
+		let table = table_for_code(BrailleCode { language: &language, system: &system, cells })
+			.unwrap_or(context.braille_table);
+		let source = BrailleSource {
+			table: Some(table),
+			named: (!language.is_empty()).then(|| (language.clone(), system.clone())),
+		};
 		let read = |rendition: &Rendition| {
 			let context = ParserContext { rendition: Some(rendition.path.clone()), ..context.clone() };
 			let mut document = parse_epub(&context)?.with_usual_rendition(Some(&usual.path));
-			document.is_from_braille = true;
+			document.braille_source = Some(source.clone());
 			Ok::<_, anyhow::Error>(document)
 		};
 		let print = match chosen {
@@ -84,10 +97,6 @@ impl Parser for EbrailleParser {
 			keep_braille_document(&mut document);
 			return Ok(document);
 		}
-		let package = read_zip_entry_by_name(&mut archive, &braille_rendition.path)?;
-		let (language, system, cells) = braille_code(&package);
-		let table = table_for_code(BrailleCode { language: &language, system: &system, cells })
-			.unwrap_or(context.braille_table);
 		tracing::debug!(path = %context.file_path, language, system, table, "back-translating ebraille");
 		let mut document = read(braille_rendition)?;
 		let (translator, _) = braille::back_translator(table)?;
@@ -149,7 +158,7 @@ mod book_tests {
 
 	const PACKAGE: &str = r#"<?xml version="1.0" encoding="utf-8"?><package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>Max at the Zoo</dc:title><dc:identifier id="id">zoo</dc:identifier><dc:language>en-US</dc:language><dc:language>en-Brai-US</dc:language><meta property="a11y:brailleSystem">UEB grade2</meta><meta property="a11y:brailleCellType">6</meta></metadata><manifest><item id="nav" href="index.html" media-type="application/xhtml+xml" properties="nav"/><item id="one" href="ebraille/one.html" media-type="application/xhtml+xml"/></manifest><spine><itemref idref="one"/></spine></package>"#;
 	const NAV: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>toc</title></head><body><nav epub:type="toc"><ol><li><a href="ebraille/one.html#zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</a></li></ol></nav><nav epub:type="page-list"><ol><li><a href="ebraille/one.html#page1">⠼⠁</a></li></ol></nav></body></html>"#;
-	const CHAPTER: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>one</title></head><body><span role="doc-pagebreak" epub:type="pagebreak" id="page1" aria-label="⠼⠁"></span><h1 id="zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</h1><p>⠠⠍⠁⠭ ⠴ ⠁ ⠇⠇ ⠍⠕⠝⠅⠑⠽⠲</p><table><tr><th>⠠⠍⠁⠭</th><td>⠈⠯</td></tr></table></body></html>"#;
+	const CHAPTER: &str = r#"<?xml version="1.0" encoding="utf-8"?><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>one</title></head><body><span role="doc-pagebreak" epub:type="pagebreak" id="page1" aria-label="⠼⠁"></span><h1 id="zoo">⠠⠍⠁⠭ ⠁⠞ ⠮ ⠠⠵⠕⠕</h1><p>⠠⠍⠁⠭ ⠴ ⠁ ⠇⠇ ⠍⠕⠝⠅⠑⠽⠲</p><ol><li>⠼⠁⠲ ⠠⠍⠁⠭</li></ol><table><tr><th>⠠⠍⠁⠭</th><td>⠈⠯</td></tr></table></body></html>"#;
 
 	const TEXTUAL: &str = r#"rend:accessMode="textual""#;
 	const TACTILE: &str = r#"rend:accessMode="tactile""#;
@@ -201,6 +210,7 @@ mod book_tests {
 			EbrailleParser.parse(&ParserContext::new(write_book(&dir, "zoo.ebrl", None))).expect("read the book");
 		assert!(document.buffer.content.contains("Max at the Zoo"), "{}", document.buffer.content);
 		assert!(document.buffer.content.contains("Max was a little monkey."), "{}", document.buffer.content);
+		assert!(document.buffer.content.lines().any(|line| line.trim() == "1. Max"), "{}", document.buffer.content);
 		assert_eq!(document.toc_items[0].name, "Max at the Zoo");
 		let heading =
 			document.buffer.markers.iter().find(|marker| marker.mtype == MarkerType::Heading1).expect("a heading");

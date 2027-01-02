@@ -89,7 +89,7 @@ fn a_rule_stays_in_one_piece(#[case] rule: &str, #[case] expected: &str) {
 #[case::no_letters("12 \u{2603}", false)]
 fn a_table_for_another_script_is_noticed(#[case] text: &str, #[case] expected: bool) {
 	let brf = render(&from_text(text), &BrfOptions::default()).expect("braille");
-	assert_eq!(brf.is_wrong_table(), expected, "{brf:?}");
+	assert_eq!(brf.coverage.is_wrong_table(), expected, "{brf:?}");
 }
 
 #[test]
@@ -144,7 +144,7 @@ fn every_character_comes_out_as_something_readable(#[case] text: &str, #[case] e
 fn a_letter_written_as_the_full_cell_is_a_known_one() {
 	let options = BrfOptions { table: "fr-bfu-comp6.utb", ..BrfOptions::default() };
 	let brf = render(&from_text("\u{e9}t\u{e9} \u{2603}"), &options).expect("braille");
-	assert_eq!((brf.text.as_str(), brf.unknown_letters), ("  =T= =\r\n\x0c", 0));
+	assert_eq!((brf.text.as_str(), brf.coverage.unknown_letters), ("  =T= =\r\n\x0c", 0));
 }
 
 #[test]

@@ -354,6 +354,7 @@ mod tests {
 				ActionId::ExportToHtml,
 				ActionId::ExportToMarkdown,
 				ActionId::ExportToBraille,
+				ActionId::ExportToEbraille,
 			]
 		);
 	}

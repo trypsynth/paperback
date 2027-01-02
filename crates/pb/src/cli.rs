@@ -3,7 +3,10 @@ use std::path::PathBuf;
 use clap::{Parser, ValueEnum};
 use paperback_core::{
 	document::PageLayout,
-	export::brf::{DEFAULT_CELLS_PER_LINE, DEFAULT_LINES_PER_PAGE},
+	export::{
+		brf::{DEFAULT_CELLS_PER_LINE, DEFAULT_LINES_PER_PAGE},
+		ebraille::is_copyright_date,
+	},
 };
 
 #[derive(Parser)]
@@ -21,7 +24,7 @@ pub struct Cli {
 	/// List the braille tables for --braille-table
 	#[arg(long)]
 	pub list_braille_tables: bool,
-	/// The braille table to translate to braille with for --format brf, and to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb, used even for a book that names or looks to be in another code (default: en-ueb-g2.ctb, Unified English Braille grade 2, or EBAE for an English book in EBAE)
+	/// The braille table to translate to braille with for --format brf or ebraille, and to back-translate Braille Ready Files and PEF books with, such as en-us-g2.ctb, used even for a book that names or looks to be in another code (default: en-ueb-g2.ctb, Unified English Braille grade 2, or EBAE for an English book in EBAE)
 	#[arg(long, value_name = "TABLE")]
 	pub braille_table: Option<String>,
 	/// Keep braille books in braille, as Unicode braille, instead of back-translating them to print. --braille-table still says which braille a BRF is written in
@@ -33,6 +36,21 @@ pub struct Cli {
 	/// How many lines a page of braille holds, for --format brf; 0 doesn't divide the braille into pages
 	#[arg(long, value_name = "LINES", default_value_t = DEFAULT_LINES_PER_PAGE)]
 	pub lines_per_page: usize,
+	/// The book's title, for --format ebraille, instead of the document's own
+	#[arg(long)]
+	pub title: Option<String>,
+	/// The book's author, for --format ebraille, instead of the document's own. Needed for a document that doesn't name one
+	#[arg(long)]
+	pub author: Option<String>,
+	/// The copyright date of the book being put into braille, for --format ebraille, which has to have it: a year such as 2004, or 2004-10 or 2004-10-31
+	#[arg(long, value_name = "DATE", required_if_eq("format", "ebraille"), value_parser = copyright_date)]
+	pub copyright_date: Option<String>,
+	/// The person or organization making the braille, for --format ebraille, which has to have it
+	#[arg(long, value_name = "NAME", required_if_eq("format", "ebraille"))]
+	pub producer: Option<String>,
+	/// Say in the book that it isn't the whole of the original, for --format ebraille
+	#[arg(long)]
+	pub incomplete: bool,
 	/// List the encodings text files can be read in, for --encoding
 	#[arg(long)]
 	pub list_encodings: bool,
@@ -98,6 +116,10 @@ pub struct Cli {
 	pub jobs: usize,
 }
 
+fn copyright_date(text: &str) -> Result<String, &'static str> {
+	if is_copyright_date(text) { Ok(text.to_owned()) } else { Err("write it as 2004, 2004-10 or 2004-10-31") }
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, ValueEnum)]
 pub enum Layout {
 	Automatic,
@@ -129,6 +151,9 @@ pub enum Format {
 	Markdown,
 	/// Braille in North American Braille ASCII, for an embosser or a braille display
 	Brf,
+	/// An eBraille publication (.ebrl), which a braille display or reading app lays out itself
+	#[value(alias = "ebrl")]
+	Ebraille,
 }
 
 impl Format {
@@ -139,6 +164,7 @@ impl Format {
 			Self::Html => "html",
 			Self::Markdown => "md",
 			Self::Brf => "brf",
+			Self::Ebraille => "ebrl",
 		}
 	}
 }
@@ -277,6 +303,11 @@ mod tests {
 	fn reads_the_size_of_a_braille_page() {
 		let cli = parse(&["pb", "b.epub", "-f", "brf"]);
 		assert_eq!((cli.format, cli.cells_per_line, cli.lines_per_page), (Format::Brf, 40, 25));
+		let ebraille = ["pb", "b.epub", "-f", "ebraille", "--producer", "Quiet Press"];
+		assert!(Cli::try_parse_from(ebraille).is_err(), "it has no copyright date");
+		let dated = |date: &str| Cli::try_parse_from(ebraille.into_iter().chain(["--copyright-date", date]));
+		assert_eq!(dated("2004-10").map(|cli| cli.copyright_date).ok(), Some(Some("2004-10".to_owned())));
+		assert!(dated("October 2004").is_err());
 		let cli = parse(&["pb", "b.epub", "-f", "brf", "--cells-per-line", "0", "--lines-per-page", "28"]);
 		assert_eq!((cli.cells_per_line, cli.lines_per_page), (0, 28));
 	}
@@ -391,10 +422,12 @@ mod tests {
 		assert_eq!(Format::Html.extension(), "html");
 		assert_eq!(Format::Markdown.extension(), "md");
 		assert_eq!(Format::Brf.extension(), "brf");
-		let mut extensions =
-			[Format::Text, Format::Html, Format::Markdown, Format::Brf].map(Format::extension).to_vec();
+		assert_eq!(Format::Ebraille.extension(), "ebrl");
+		let mut extensions = [Format::Text, Format::Html, Format::Markdown, Format::Brf, Format::Ebraille]
+			.map(Format::extension)
+			.to_vec();
 		extensions.sort_unstable();
 		extensions.dedup();
-		assert_eq!(extensions.len(), 4, "two formats would write over each other's names");
+		assert_eq!(extensions.len(), 5, "two formats would write over each other's names");
 	}
 }

@@ -331,6 +331,8 @@ If a file changes while you have it open, Paperback reads it again and keeps you
 
 File > Export > Export to Braille makes a BRF file, for an embosser or a braille display. Choose the braille code, how many cells fit on a line, and how many lines fit on a page. Next time, Paperback starts from what you chose last. If the code has no braille for many of the document's letters, as when you export a Russian book in an English code, Paperback asks before it exports. Braille books keep the braille they came in, so for those you only choose the page size.
 
+File > Export > Export to eBraille makes an eBraille book, which also has the document's headings, links, tables, and page numbers, and leaves the page size to whatever you read it on. An eBraille book has to say what it is, so you're asked for its title, its author, its copyright year, and who is making the braille. Paperback fills in what the document says, and remembers who made the last one. If you're exporting only part of a book, uncheck "This is the whole book". If the braille book you're exporting already says which code it's in, you aren't asked for one.
+
 To convert a lot of files at once, use [pb](#pb-the-command-line-tool).
 
 ## Scribe for Documents
@@ -483,7 +485,7 @@ One shortcut works from any program on Windows and Linux: `Ctrl+Alt+P` shows or 
 * `Ctrl+Alt+E`: Export bookmarks and notes as text or HTML.
 * `Ctrl+Q`: Exit.
 
-Scan Document, Save Scan As, and exporting to HTML, Markdown, and braille don't have shortcuts until you give them some.
+Scan Document, Save Scan As, and exporting to HTML, Markdown, braille, and eBraille don't have shortcuts until you give them some.
 
 ### Edit
 
@@ -647,9 +649,15 @@ This translates a book to braille, for an embosser or a braille display:
 pb book.epub --format brf --output book.brf
 ```
 
+This makes an eBraille book, which has headings, links, and page numbers as well as the braille. It has to say who made the braille and when the book was copyrighted:
+
+```
+pb book.epub --format ebraille --producer "Your Name" --copyright-date 2004 --output book.ebrl
+```
+
 These are the options you're most likely to want, and `pb --help` has the rest:
 
-* `-f` or `--format`: `text`, `html`, `markdown`, or `brf`.
+* `-f` or `--format`: `text`, `html`, `markdown`, `brf`, or `ebraille`.
 * `-o` or `--output`: The file to write, for one document.
 * `--output-dir`: The folder to write to, for several.
 * `--force`: Replace files that are already there.
@@ -659,6 +667,8 @@ These are the options you're most likely to want, and `pb --help` has the rest:
 * `--layout`: How to read PDF pages: `automatic`, `columns`, `lines`, or `drawn-lines`.
 * `--braille-table`: The braille table to use, if you don't want Unified English Braille grade 2. `pb --list-braille-tables` lists them.
 * `--cells-per-line` and `--lines-per-page`: The size of a page of braille, which is 40 by 25 unless you change it. `--cells-per-line 0` puts each paragraph on one line, for a braille display that wraps lines itself.
+* `--title` and `--author`: What an eBraille book is called and who wrote it, if the document doesn't say or has it wrong.
+* `--incomplete`: Say that an eBraille book holds only part of the original.
 * `--metadata`: Show the title, author, and so on.
 * `--password`: The document's password.
 * `--no-prompt`: Never stop to ask for a password. This is for scripts.

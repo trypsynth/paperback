@@ -2,7 +2,7 @@
 mod not_six_dot;
 
 use anyhow::{Context, Result};
-pub use braille_kit::{BrailleCode, Table as BrailleTable};
+pub use braille_kit::{BrailleCode, Table as BrailleTable, TableCode};
 use braille_kit::{Tables, ascii::BrailleAscii, cell::is_eight_dot as is_eight_dot_cell};
 use louis::{Direction, TableProvider, Translator};
 
@@ -24,6 +24,17 @@ pub fn braille_tables() -> &'static [BrailleTable] {
 /// Those of [`braille_tables`] a Braille Ready File can be written with.
 pub fn six_dot_tables() -> impl Iterator<Item = &'static BrailleTable> {
 	braille_tables().iter().filter(|table| !NOT_SIX_DOT.contains(&table.file_name()))
+}
+
+/// Those of [`six_dot_tables`] an eBraille book can name the code of.
+pub fn ebraille_tables() -> impl Iterator<Item = &'static BrailleTable> {
+	six_dot_tables().filter(|table| code_for_table(table.file_name()).is_some())
+}
+
+/// The braille code the table `name` writes, as eBraille names it, or `None` for one that isn't for books, such as chess.
+#[must_use]
+pub fn code_for_table(name: &str) -> Option<&'static TableCode> {
+	tables().code_for_table(name)
 }
 
 /// [`chosen_table`] for writing a Braille Ready File: the default, too, when the table picked can't write one.

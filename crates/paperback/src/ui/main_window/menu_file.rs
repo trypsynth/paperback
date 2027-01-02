@@ -9,8 +9,9 @@ use live_region::LiveRegion;
 use paperback_core::{
 	config::ConfigManager,
 	export::{
-		ExportFormat,
+		Coverage, ExportFormat,
 		annotations::{AnnotationFormat, render_annotations},
+		ebraille::BookDetails,
 		render,
 	},
 	parser::is_remote_url,
@@ -177,17 +178,94 @@ pub(super) fn handle_export_to_braille(
 	dm: &Rc<Mutex<DocumentManager>>,
 	config: &Rc<Mutex<ConfigManager>>,
 ) {
-	let (path, stem, is_from_braille) = {
-		let Ok(dm_ref) = dm.try_lock() else {
-			return;
-		};
-		let Some(tab) = dm_ref.active_tab() else {
-			return;
-		};
-		(tab.file_path.clone(), export_stem(tab), tab.session.is_from_braille())
+	let Some(is_from_braille) = with_active_tab(dm, |tab| tab.session.is_from_braille()) else {
+		return;
 	};
-	let brf = loop {
-		let Some(options) = dialogs::show_export_braille_dialog(frame, config, !is_from_braille) else {
+	let target = BrailleFile {
+		// TRANSLATORS: Title of the dialogs for exporting a document to braille
+		name: t("Export to Braille"),
+		// TRANSLATORS: Title of the file save dialog when exporting a document to braille
+		message: t("Export document to braille"),
+		// TRANSLATORS: File filter shown in the "Export to braille" save dialog
+		wildcard: t("Braille Ready Files (*.brf)|*.brf|All files (*.*)|*.*"),
+		extension: "brf",
+	};
+	export_in_braille(
+		frame,
+		dm,
+		config,
+		&target,
+		|| dialogs::show_export_braille_dialog(frame, config, !is_from_braille),
+		|tab, extension, options| {
+			tab.session.to_brf(extension, options).map(|brf| (brf.text.into_bytes(), brf.coverage))
+		},
+	);
+}
+
+pub(super) fn handle_export_to_ebraille(
+	frame: &Frame,
+	dm: &Rc<Mutex<DocumentManager>>,
+	config: &Rc<Mutex<ConfigManager>>,
+) {
+	let Some((asks_table, mut details)) = with_active_tab(dm, |tab| {
+		let (title, author) = (tab.session.title(), tab.session.author());
+		(!tab.session.has_braille_code(), BookDetails { title, author, is_complete: true, ..BookDetails::default() })
+	}) else {
+		return;
+	};
+	let target = BrailleFile {
+		// TRANSLATORS: Title of the dialogs for exporting a document to eBraille
+		name: t("Export to eBraille"),
+		// TRANSLATORS: Title of the file save dialog when exporting a document to eBraille
+		message: t("Export document to eBraille"),
+		// TRANSLATORS: File filter shown in the "Export to eBraille" save dialog
+		wildcard: t("eBraille books (*.ebrl)|*.ebrl|All files (*.*)|*.*"),
+		extension: "ebrl",
+	};
+	export_in_braille(
+		frame,
+		dm,
+		config,
+		&target,
+		|| {
+			let options = dialogs::show_export_ebraille_dialog(frame, config, asks_table, &details)?;
+			// What was typed is still there when the reader goes back to choose another code.
+			details.clone_from(&options.details);
+			Some(options)
+		},
+		|tab, extension, options| {
+			tab.session.to_ebraille(extension, options).map(|ebraille| (ebraille.bytes, ebraille.coverage))
+		},
+	);
+}
+
+fn with_active_tab<T>(dm: &Mutex<DocumentManager>, read: impl FnOnce(&DocumentTab) -> T) -> Option<T> {
+	let dm = dm.try_lock().ok()?;
+	dm.active_tab().map(read)
+}
+
+/// A kind of braille file, in the words of the dialogs for saving one.
+struct BrailleFile {
+	name: String,
+	message: String,
+	wildcard: String,
+	extension: &'static str,
+}
+
+/// Asks how with `ask`, until the reader cancels or is content with the code, and saves what `render` makes of the document.
+fn export_in_braille<O>(
+	frame: &Frame,
+	dm: &Mutex<DocumentManager>,
+	config: &Mutex<ConfigManager>,
+	target: &BrailleFile,
+	mut ask: impl FnMut() -> Option<O>,
+	render: impl Fn(&DocumentTab, &str, &O) -> anyhow::Result<(Vec<u8>, Coverage)>,
+) {
+	let Some((path, stem)) = with_active_tab(dm, |tab| (tab.file_path.clone(), export_stem(tab))) else {
+		return;
+	};
+	let bytes = loop {
+		let Some(options) = ask() else {
 			return;
 		};
 		let rendered = {
@@ -200,29 +278,27 @@ pub(super) fn handle_export_to_braille(
 			};
 			let forced_extension = config.lock().unwrap().get_document_format(&path.to_string_lossy());
 			let _busy = BusyCursor::new(None);
-			tab.session.to_brf(&forced_extension, &options)
+			render(tab, &forced_extension, &options)
 		};
 		match rendered {
-			Ok(brf) if brf.is_wrong_table() && !dialogs::confirm_wrong_table(frame) => {}
-			Ok(brf) => break brf,
+			Ok((_, coverage)) if coverage.is_wrong_table() && !dialogs::confirm_wrong_table(frame, &target.name) => {}
+			Ok((bytes, _)) => break bytes,
 			Err(error) => {
-				tracing::error!(path = %path.display(), table = options.table, error = format!("{error:#}"), "failed to translate document to braille");
+				tracing::error!(path = %path.display(), format = target.extension, error = format!("{error:#}"), "failed to translate document to braille");
 				show_export_failed(frame);
 				return;
 			}
 		}
 	};
 	let dialog = FileDialog::builder(frame)
-		// TRANSLATORS: Title of the file save dialog when exporting a document to braille
-		.with_message(&t("Export document to braille"))
-		.with_default_file(&format!("{stem}.brf"))
-		// TRANSLATORS: File filter shown in the "Export to braille" save dialog
-		.with_wildcard(&t("Braille Ready Files (*.brf)|*.brf|All files (*.*)|*.*"))
+		.with_message(&target.message)
+		.with_default_file(&format!("{stem}.{}", target.extension))
+		.with_wildcard(&target.wildcard)
 		.with_style(FileDialogStyle::Save | FileDialogStyle::OverwritePrompt)
 		.build();
 	if dialog.show_modal() == ID_OK
 		&& let Some(path) = dialog.get_path()
-		&& let Err(error) = fs::write(&path, brf.text)
+		&& let Err(error) = fs::write(&path, bytes)
 	{
 		tracing::error!(path = %path, %error, "failed to export document to braille");
 		show_export_failed(frame);

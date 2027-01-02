@@ -4,14 +4,17 @@ use braille_kit::cell::is_cell;
 use super::DocumentSession;
 use crate::{
 	document::ParseSettings,
-	export::brf::{self, Brf, BrfOptions},
+	export::{
+		brf::{self, Brf, BrfOptions},
+		ebraille::{self, Ebraille, EbrailleOptions},
+	},
 };
 
 impl DocumentSession {
 	/// Whether the file holds the document in braille, which [`Self::to_brf`] keeps, so that its table goes unused.
 	#[must_use]
 	pub fn is_from_braille(&self) -> bool {
-		self.parsed().is_from_braille
+		self.parsed().braille_source.is_some()
 	}
 
 	/// The document as a Braille Ready File. A braille book is read again in its own braille, which translating its print back could only make worse.
@@ -24,6 +27,24 @@ impl DocumentSession {
 			return brf::render(&self.handle, options);
 		}
 		brf::render(&self.in_braille(forced_extension)?.handle, options)
+	}
+
+	/// Whether the file holds the document in braille whose code is known, which [`Self::to_ebraille`] keeps, so that its table goes unused.
+	#[must_use]
+	pub fn has_braille_code(&self) -> bool {
+		self.parsed().braille_source.as_ref().is_some_and(|source| source.code().is_some())
+	}
+
+	/// The document as an eBraille publication. A braille book is read again in its own braille, as for [`Self::to_brf`].
+	///
+	/// # Errors
+	///
+	/// Returns an error if a braille book can't be read again, or [`ebraille::render`] can't write the publication.
+	pub fn to_ebraille(&self, forced_extension: &str, options: &EbrailleOptions) -> Result<Ebraille> {
+		if !self.is_from_braille() || self.shows_braille() {
+			return ebraille::render(&self.handle, options);
+		}
+		ebraille::render(&self.in_braille(forced_extension)?.handle, options)
 	}
 
 	fn shows_braille(&self) -> bool {

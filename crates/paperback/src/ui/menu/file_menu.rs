@@ -32,6 +32,10 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 	let export_braille_label = format_menu_label(&t("Export to &Braille..."), ActionId::ExportToBraille, config);
 	// TRANSLATORS: Status-bar help text for the Export to Braille menu item.
 	let export_braille_help = t("Export document as a braille file to emboss or read on a braille display");
+	// TRANSLATORS: Menu item in the File > Export submenu to export the document as an eBraille book. "eBraille" is the format's name.
+	let export_ebraille_label = format_menu_label(&t("Export to &eBraille..."), ActionId::ExportToEbraille, config);
+	// TRANSLATORS: Status-bar help text for the Export to eBraille menu item.
+	let export_ebraille_help = t("Export document as a braille book with headings, links, and pages");
 	// TRANSLATORS: Menu item in the File menu to import bookmarks and reading position from a file.
 	let import_label = format_menu_label(&t("&Import Document Data..."), ActionId::ImportDocumentData, config);
 	// TRANSLATORS: Status-bar help text for the Import Document Data menu item.
@@ -54,6 +58,7 @@ pub fn entries(config: &ConfigManager) -> Vec<MenuEntry> {
 		item_with_help(menu_ids::EXPORT_TO_HTML, export_html_label, export_html_help),
 		item_with_help(menu_ids::EXPORT_TO_MARKDOWN, export_markdown_label, export_markdown_help),
 		item_with_help(menu_ids::EXPORT_TO_BRAILLE, export_braille_label, export_braille_help),
+		item_with_help(menu_ids::EXPORT_TO_EBRAILLE, export_ebraille_label, export_ebraille_help),
 	];
 	let mut entries = commands::menu_entries(
 		&[ActionId::Open, ActionId::OpenFromUrl, ActionId::ScanDocument, ActionId::ScanMorePages, ActionId::SaveScanAs],

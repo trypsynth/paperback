@@ -22,7 +22,7 @@ fn a_braille_book_is_exported_in_its_own_braille() {
 			assert!(session.is_from_braille());
 			let brf = session.to_brf(forced_extension, &BrfOptions::default()).unwrap();
 			assert_eq!(brf.text.lines().next(), Some(SPELLED_OUT), "{name}, keeping braille: {keep_braille}");
-			assert!(!brf.is_wrong_table());
+			assert!(!brf.coverage.is_wrong_table());
 		}
 	}
 }

@@ -8,7 +8,7 @@ use icu_properties::{
 	CodePointMapData, CodePointSetData,
 	props::{DefaultIgnorableCodePoint, GeneralCategory, GeneralCategoryGroup},
 };
-use louis::{Emphasis, EmphasisSpan, TranslationOptions, Translator};
+use louis::{Emphasis, EmphasisSpan, TranslationOptions, TranslationResult, Translator};
 
 use crate::{
 	document::{Marker, MarkerType},
@@ -18,12 +18,36 @@ use crate::{
 /// Dots 1 to 6, for a character there is no braille for.
 const FULL_CELL: char = '\u{283f}';
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub(super) enum Spacing {
 	/// Runs of spaces are one, as braille has a single space after a sentence.
+	#[default]
 	Collapsed,
 	/// Every space is kept, and a tab is two, which is what sets a table's cells apart.
 	Kept,
+}
+
+/// How much of a document's text its table has braille for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Coverage {
+	/// How many letters the document has, and how many the table had no braille for and wrote as full cells.
+	pub letters: usize,
+	pub unknown_letters: usize,
+}
+
+impl Coverage {
+	/// Whether the table is for another script than the document's, so that much of the braille is only full cells. A few foreign words in a book aren't that.
+	#[must_use]
+	pub const fn is_wrong_table(&self) -> bool {
+		self.unknown_letters * 10 > self.letters
+	}
+}
+
+/// Text in braille, with a space for each blank cell.
+pub(super) struct Braille {
+	pub(super) cells: Vec<char>,
+	/// Where the cells of each character of the text begin, with one place more for its end. An indicator, as of italics, goes with the character it is before.
+	pub(super) places: Vec<usize>,
 }
 
 pub(super) struct Transcriber {
@@ -66,7 +90,7 @@ impl Transcriber {
 	pub(super) fn new(table: &str, content: &str) -> Result<Self> {
 		let translator = forward_translator(table)?;
 		if is_eight_dot(table, &translator) {
-			bail!("The braille table '{table}' is for eight-dot braille, and a BRF file holds only six-dot");
+			bail!("The braille table '{table}' is for eight-dot braille, and only six-dot braille can be exported");
 		}
 		let composed = ComposingNormalizerBorrowed::new_nfc().normalize(content);
 		let characters: HashSet<char> = content.chars().chain(composed.chars()).collect();
@@ -91,17 +115,36 @@ impl Transcriber {
 		Ok(Self { translator, stand_ins, unknown_letters })
 	}
 
-	pub(super) fn is_unknown_letter(&self, character: char) -> bool {
-		self.unknown_letters.contains(&character)
+	pub(super) fn coverage(&self, content: &str) -> Coverage {
+		let letters = content.chars().filter(|character| character.is_alphabetic()).count();
+		let unknown_letters = content.chars().filter(|character| self.unknown_letters.contains(character)).count();
+		Coverage { letters, unknown_letters }
 	}
 
 	/// `text` in braille, a blank cell for each space. Text that is braille already, as a braille book's is, stays as it is.
 	pub(super) fn transcribe(&self, text: &str, spacing: Spacing, emphasis: &[Marker]) -> String {
-		if text.contains(is_cell) && !text.contains(char::is_alphanumeric) {
+		if is_braille(text) {
 			let braille = text.chars().map(|character| if character.is_whitespace() { BLANK } else { character });
-			return six_dot(braille);
+			return six_dot(braille).collect();
 		}
 		let (prepared, places) = self.prepare(text, spacing);
+		six_dot(self.translate(&prepared, &places, emphasis).output().chars()).collect()
+	}
+
+	/// [`Self::transcribe`] for markup, which says what each part of the braille is. Text that is braille already keeps its dots 7 and 8.
+	pub(super) fn transcribe_in_parts(&self, text: &str, spacing: Spacing, emphasis: &[Marker]) -> Braille {
+		if is_braille(text) {
+			return spaced(text, spacing);
+		}
+		let (prepared, places) = self.prepare(text, spacing);
+		let translated = self.translate(&prepared, &places, emphasis);
+		let cells = six_dot(translated.output().chars()).map(|cell| if cell == BLANK { ' ' } else { cell }).collect();
+		let input = translated.input_positions();
+		let places = places.iter().map(|&place| input.partition_point(|&from| from < place)).collect();
+		Braille { cells, places }
+	}
+
+	fn translate(&self, prepared: &str, places: &[usize], emphasis: &[Marker]) -> TranslationResult {
 		let emphasis: Emphasis = emphasis
 			.iter()
 			.filter_map(|marker| {
@@ -110,8 +153,7 @@ impl Transcriber {
 				Some(EmphasisSpan::new(emphasis_class(marker.mtype)?, place(from)..place(from + marker.length.get())))
 			})
 			.collect();
-		let options = TranslationOptions::default().with_emphasis(emphasis);
-		six_dot(self.translator.translate_with_options(&prepared, &options).output().chars())
+		self.translator.translate_with_options(prepared, &TranslationOptions::default().with_emphasis(emphasis))
 	}
 
 	/// The text to translate, and where in it each character of `text` went, with one place more for its end.
@@ -185,12 +227,38 @@ fn written_as(translator: &Translator, character: char) -> Written {
 }
 
 /// The cells a Braille Ready File can hold: dots 7 and 8 are dropped, and anything that isn't braille, which a table can let through, is an unknown character.
-fn six_dot(braille: impl Iterator<Item = char>) -> String {
-	braille
-		.map(|cell| match cell {
-			' ' => BLANK,
-			cell if is_cell(cell) => char::from_u32(u32::from(cell) & !0xc0).unwrap_or(FULL_CELL),
+fn six_dot(braille: impl Iterator<Item = char>) -> impl Iterator<Item = char> {
+	braille.map(|cell| match cell {
+		' ' => BLANK,
+		cell if is_cell(cell) => char::from_u32(u32::from(cell) & !0xc0).unwrap_or(FULL_CELL),
+		_ => FULL_CELL,
+	})
+}
+
+/// Whether text is braille already, as a braille book's is.
+fn is_braille(text: &str) -> bool {
+	text.contains(is_cell) && !text.contains(char::is_alphanumeric)
+}
+
+/// Braille as it is, with its spaces as `spacing` has them, and a full cell for anything among it that isn't braille.
+fn spaced(text: &str, spacing: Spacing) -> Braille {
+	let mut cells: Vec<char> = Vec::with_capacity(text.len() / BLANK.len_utf8());
+	let mut places = Vec::with_capacity(cells.capacity() + 1);
+	for character in text.trim_end().chars() {
+		places.push(cells.len());
+		if is_line_break_hint(character) {
+			continue;
+		}
+		let cell = match character {
+			BLANK => ' ',
+			space if space.is_whitespace() => ' ',
+			cell if is_cell(cell) => cell,
 			_ => FULL_CELL,
-		})
-		.collect()
+		};
+		if cell != ' ' || spacing == Spacing::Kept || cells.last().is_some_and(|&last| last != ' ') {
+			cells.push(cell);
+		}
+	}
+	places.push(cells.len());
+	Braille { cells, places }
 }

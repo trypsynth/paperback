@@ -1,10 +1,13 @@
 pub mod annotations;
 pub mod brf;
+pub mod ebraille;
 pub mod html;
 pub mod markdown;
+mod transcriber;
 
 use std::borrow::Cow;
 
+pub use self::transcriber::Coverage;
 use crate::document::{DocLen, DocPos, DocumentHandle, Marker};
 
 #[cfg_attr(feature = "uniffi", derive(uniffi::Enum))]

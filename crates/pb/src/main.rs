@@ -13,8 +13,9 @@ use clap::Parser;
 use paperback_core::{
 	document::{Document, DocumentHandle, ParserContext},
 	export::{
-		self, ExportFormat,
+		self, Coverage, ExportFormat,
 		brf::{self, BrfOptions},
+		ebraille::{self, BookDetails, EbrailleOptions},
 	},
 	parser::{PasswordRequired, braille, parse_document},
 	util::encoding::TextEncoding,
@@ -54,7 +55,7 @@ fn main() -> Result<()> {
 	let cli = Cli::parse();
 	init_logging(cli.verbose);
 	if cli.list_formats {
-		return write_stdout(&formats::listing());
+		return write_stdout(formats::listing().as_bytes());
 	}
 	if cli.list_braille_tables {
 		let mut listing = String::new();
@@ -64,7 +65,7 @@ fn main() -> Result<()> {
 			listing.push_str(table.display_name());
 			listing.push('\n');
 		}
-		return write_stdout(&listing);
+		return write_stdout(listing.as_bytes());
 	}
 	if cli.list_encodings {
 		let mut listing = String::new();
@@ -74,7 +75,7 @@ fn main() -> Result<()> {
 			listing.push_str(&encoding.label());
 			listing.push('\n');
 		}
-		return write_stdout(&listing);
+		return write_stdout(listing.as_bytes());
 	}
 	if let Some(name) = cli.encoding.as_deref()
 		&& TextEncoding::for_name(name).is_none()
@@ -391,7 +392,7 @@ impl<'a> Converter<'a> {
 		self.cli.password.as_ref().or(self.remembered.as_ref())
 	}
 
-	fn convert(&mut self, input: &Path, shown: &str, selection: Option<&Selection>) -> Result<String> {
+	fn convert(&mut self, input: &Path, shown: &str, selection: Option<&Selection>) -> Result<Vec<u8>> {
 		let cli = self.cli;
 		input::check(input)?;
 		let file_path = input.to_string_lossy().into_owned();
@@ -401,7 +402,7 @@ impl<'a> Converter<'a> {
 			.with_braille_table(cli.braille_table.as_deref().map_or(braille::DEFAULT_TABLE, braille::chosen_table))
 			.with_braille_table_fixed(cli.braille_table.is_some())
 			// A braille book goes to a BRF in the braille it came in, which translating its print again could only lose.
-			.with_keep_braille(cli.keep_braille || cli.format == Format::Brf)
+			.with_keep_braille(cli.keep_braille || matches!(cli.format, Format::Brf | Format::Ebraille))
 			.with_encoding(cli.encoding.as_deref().and_then(TextEncoding::for_name));
 		// Stripping repeated page-edge lines can cost real sentences (see `ParserContext::strip_running_text`), hence `--keep-repeated`.
 		context = context.with_strip_running_text(!cli.keep_repeated);
@@ -448,27 +449,51 @@ impl<'a> Converter<'a> {
 			)?;
 		}
 		ocr::reword_placeholders(&mut doc, ocr.image_pages);
-		Ok(match (cli.metadata, cli.format) {
+		let text = match (cli.metadata, cli.format) {
 			(true, _) => metadata(&doc),
 			(false, Format::Text) => doc.buffer.content,
 			(false, Format::Html) => export::render(&DocumentHandle::new(doc), ExportFormat::Html).into_owned(),
 			(false, Format::Markdown) => export::render(&DocumentHandle::new(doc), ExportFormat::Markdown).into_owned(),
-			(false, Format::Brf) => braille(cli, doc, context.braille_table, shown)?,
-		})
+			(false, Format::Brf) => brf(cli, doc, context.braille_table, shown)?,
+			(false, Format::Ebraille) => return ebraille(cli, doc, context.braille_table, shown),
+		};
+		Ok(text.into_bytes())
 	}
 }
 
-fn braille(cli: &Cli, doc: Document, table: &'static str, shown: &str) -> Result<String> {
+fn brf(cli: &Cli, doc: Document, table: &'static str, shown: &str) -> Result<String> {
 	let options = BrfOptions { table, cells_per_line: cli.cells_per_line, lines_per_page: cli.lines_per_page };
 	let brf = brf::render(&DocumentHandle::new(doc), &options)
 		.with_context(|| format!("{shown} could not be written in braille"))?;
-	if brf.is_wrong_table() {
+	warn_of_wrong_table(brf.coverage, table, shown);
+	Ok(brf.text)
+}
+
+fn ebraille(cli: &Cli, doc: Document, table: &'static str, shown: &str) -> Result<Vec<u8>> {
+	let author = cli.author.as_ref().unwrap_or(&doc.author).clone();
+	if author.trim().is_empty() {
+		bail!("{shown} doesn't name its author, which an eBraille book has to; pass --author");
+	}
+	let details = BookDetails {
+		title: cli.title.as_ref().unwrap_or(&doc.title).clone(),
+		author,
+		copyright_date: cli.copyright_date.clone().unwrap_or_default(),
+		producer: cli.producer.clone().unwrap_or_default(),
+		is_complete: !cli.incomplete,
+	};
+	let ebraille = ebraille::render(&DocumentHandle::new(doc), &EbrailleOptions { table, details })
+		.with_context(|| format!("{shown} could not be written as eBraille"))?;
+	warn_of_wrong_table(ebraille.coverage, table, shown);
+	Ok(ebraille.bytes)
+}
+
+fn warn_of_wrong_table(coverage: Coverage, table: &str, shown: &str) {
+	if coverage.is_wrong_table() {
 		eprintln!(
 			"pb: {shown}: the braille table {table} has no braille for {} of its {} letters; pass --braille-table with one for its language",
-			brf.unknown_letters, brf.letters
+			coverage.unknown_letters, coverage.letters
 		);
 	}
-	Ok(brf.text)
 }
 
 /// `--force` covers files there before pb started; two documents in one run wanting one name is pb's own naming, so `written` refuses it regardless.
@@ -478,7 +503,7 @@ fn write_converted(
 	input: &Path,
 	shown: &str,
 	selection: Option<&Selection>,
-	converted: &str,
+	converted: &[u8],
 	written: &mut HashMap<PathBuf, String>,
 ) -> Result<()> {
 	let path = match destination {
@@ -529,21 +554,21 @@ fn output_name(stem: &str, format: Format, selection: Option<&Selection>) -> Pat
 }
 
 /// Markdown files get a BOM so editors like `EdSharp` detect the encoding; stdout is left alone, since there the reader is a pipe.
-fn write_file(path: &Path, text: &str, markdown: bool) -> Result<()> {
+fn write_file(path: &Path, converted: &[u8], markdown: bool) -> Result<()> {
 	let written = if markdown {
 		let mut bytes = vec![0xEF_u8, 0xBB, 0xBF];
-		bytes.extend_from_slice(text.as_bytes());
+		bytes.extend_from_slice(converted);
 		fs::write(path, bytes)
 	} else {
-		fs::write(path, text)
+		fs::write(path, converted)
 	};
 	written.with_context(|| format!("failed to write {}", path.display()))
 }
 
 /// `pb book.pdf | head` closes the pipe early, and `print!` would panic on that as if pb crashed.
-fn write_stdout(text: &str) -> Result<()> {
+fn write_stdout(converted: &[u8]) -> Result<()> {
 	let mut out = io::stdout().lock();
-	match out.write_all(text.as_bytes()).and_then(|()| out.flush()) {
+	match out.write_all(converted).and_then(|()| out.flush()) {
 		Err(e) if is_closed_pipe(&e) => Ok(()),
 		result => result.context("failed to write to stdout"),
 	}
@@ -726,7 +751,7 @@ mod tests {
 				&input,
 				"book.epub",
 				None,
-				"new text",
+				b"new text",
 				&mut written,
 			)
 		};
@@ -754,9 +779,9 @@ mod tests {
 			.expect("parse");
 		let destination = destination(&cli, 1).expect("destination");
 		let mut written = HashMap::new();
-		write_converted(&cli, &destination, &first, "a/book.txt", None, "the first book", &mut written)
+		write_converted(&cli, &destination, &first, "a/book.txt", None, b"the first book", &mut written)
 			.expect("the first book");
-		let error = write_converted(&cli, &destination, &second, "b/book.txt", None, "the second book", &mut written)
+		let error = write_converted(&cli, &destination, &second, "b/book.txt", None, b"the second book", &mut written)
 			.expect_err("--force must not let the second book overwrite the first");
 		assert!(error.to_string().contains("both writing"), "{error}");
 		assert_eq!(fs::read_to_string(out.join("book.txt")).expect("read"), "the first book");
@@ -771,7 +796,7 @@ mod tests {
 			.expect("parse");
 		let destination = destination(&cli, 1).expect("destination");
 		let mut written = HashMap::new();
-		write_converted(&cli, &destination, &input, "book.md", None, "converted", &mut written)
+		write_converted(&cli, &destination, &input, "book.md", None, b"converted", &mut written)
 			.expect_err("a document must not be replaced by its own conversion");
 		assert_eq!(fs::read_to_string(&input).expect("read"), "the book");
 	}
@@ -787,7 +812,7 @@ mod tests {
 			cli::Cli::try_parse_from(["pb", "book.md", "--output-dir", out, "-f", "md", "--force"]).expect("parse");
 		let destination = destination(&cli, 1).expect("destination");
 		let mut written = HashMap::new();
-		write_converted(&cli, &destination, &input, "book.md", None, "converted", &mut written)
+		write_converted(&cli, &destination, &input, "book.md", None, b"converted", &mut written)
 			.expect_err("--force must not let a document be replaced by its own conversion");
 		assert_eq!(fs::read_to_string(dir.join("book.md")).expect("read"), "the book");
 	}
@@ -801,7 +826,7 @@ mod tests {
 		let cli = cli::Cli::try_parse_from(["pb", "book.epub", "-o", fresh.to_str().unwrap()]).expect("parse");
 		let destination = destination(&cli, 1).expect("destination");
 		let mut written = HashMap::new();
-		write_converted(&cli, &destination, &input, "book.epub", None, "new text", &mut written)
+		write_converted(&cli, &destination, &input, "book.epub", None, b"new text", &mut written)
 			.expect("writing to a path that is free");
 		assert_eq!(fs::read_to_string(&fresh).expect("read"), "new text");
 	}
@@ -893,10 +918,10 @@ mod tests {
 		fs::create_dir_all(&out).expect("mkdir");
 		let destination = destination(&cli, 2).expect("destination");
 		let mut written = HashMap::new();
-		write_converted(&cli, &destination, &one, "https://example.org/download?id=1", None, "one", &mut written)
+		write_converted(&cli, &destination, &one, "https://example.org/download?id=1", None, b"one", &mut written)
 			.expect("the first link");
 		let error =
-			write_converted(&cli, &destination, &two, "https://example.org/download?id=2", None, "two", &mut written)
+			write_converted(&cli, &destination, &two, "https://example.org/download?id=2", None, b"two", &mut written)
 				.expect_err("two links, one name")
 				.to_string();
 		assert!(error.contains("download?id=1") && error.contains("download?id=2"), "{error}");

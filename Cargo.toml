@@ -166,9 +166,11 @@ opt-level = 3
 
 # ship-shape until a release uses wx-utils 0.6 and logs the update (#1344).
 # wxDragon until a release has PreferencesEditor and BitmapBundle::from_system_symbol, for the Mac's Settings window (#1517).
-# braille-kit until a release reads North American braille ASCII in any language, as the BRF export writes it (#1322).
+# braille-kit until a release reads North American braille ASCII in any language and names the code of a table, as the braille exports need (#1322).
+# ebraille until a release writes books without headings (#1322).
 [patch.crates-io]
-braille-kit = { git = "https://github.com/accessware/braille-kit", rev = "177210adc2178ae702d170831a7a3c90cb191945" }
+braille-kit = { git = "https://github.com/accessware/braille-kit", rev = "dde13c76604d8cff68774fb09145c50c1d88f861" }
+ebraille = { git = "https://github.com/accessware/ebraille", rev = "3d32e956a529233cb5801bc3f17e03eb37438931" }
 ship-shape = { git = "https://github.com/accessware/ship-shape", rev = "9cacb60aabf21df2c957e5bafa2dcb2ec1b68d87" }
 wxdragon = { git = "https://github.com/AllenDang/wxDragon", rev = "724672cb628b0e469f7d4483a437b504adbb9683" }
 wxdragon-sys = { git = "https://github.com/AllenDang/wxDragon", rev = "724672cb628b0e469f7d4483a437b504adbb9683" }

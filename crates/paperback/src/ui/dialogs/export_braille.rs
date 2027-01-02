@@ -18,22 +18,31 @@ const LINES_KEY: &str = "export_braille_lines_per_page";
 const CELLS_PER_LINE: (i32, i32) = (10, 100);
 const LINES_PER_PAGE: (i32, i32) = (5, 100);
 
-/// The choices last made here, or before there are any, the table braille books are read with and letter-size paper.
-fn last_options(config: &ConfigManager) -> BrfOptions {
+/// The table of the last export, or before there is one, the table braille books are read with.
+pub(super) fn last_table(config: &ConfigManager) -> &'static str {
 	let reading_table = config.get_app_string("braille_table", braille::DEFAULT_TABLE);
+	braille::chosen_six_dot_table(&config.get_app_string(TABLE_KEY, &reading_table))
+}
+
+pub(super) fn remember_table(config: &mut ConfigManager, table: &str) {
+	config.set_app_string(TABLE_KEY, table);
+}
+
+/// The choices last made here, or before there are any, letter-size paper.
+fn last_options(config: &ConfigManager) -> BrfOptions {
 	let size = |key, default: usize, (least, most): (i32, i32)| {
 		let default = i32::try_from(default).unwrap_or(most);
 		usize::try_from(config.get_app_int(key, default).clamp(least, most)).unwrap_or_default()
 	};
 	BrfOptions {
-		table: braille::chosen_six_dot_table(&config.get_app_string(TABLE_KEY, &reading_table)),
+		table: last_table(config),
 		cells_per_line: size(CELLS_KEY, DEFAULT_CELLS_PER_LINE, CELLS_PER_LINE),
 		lines_per_page: size(LINES_KEY, DEFAULT_LINES_PER_PAGE, LINES_PER_PAGE),
 	}
 }
 
 fn remember(config: &mut ConfigManager, options: &BrfOptions) {
-	config.set_app_string(TABLE_KEY, options.table);
+	remember_table(config, options.table);
 	config.set_app_int(CELLS_KEY, i32::try_from(options.cells_per_line).unwrap_or(CELLS_PER_LINE.1));
 	config.set_app_int(LINES_KEY, i32::try_from(options.lines_per_page).unwrap_or(LINES_PER_PAGE.1));
 }
@@ -51,20 +60,7 @@ pub fn show_export_braille_dialog(
 	let padding = dialog_padding(&dialog);
 	let content_sizer = BoxSizer::builder(Orientation::Vertical).build();
 	let tables: Vec<&BrailleTable> = braille::six_dot_tables().collect();
-	let table_choice = asks_table.then(|| {
-		// TRANSLATORS: Label for the dropdown choosing the braille code, such as Unified English Braille, that a document is exported in
-		let label = StaticText::builder(&dialog).with_label(&t("&Braille code:")).build();
-		let choice = Choice::builder(&dialog).build();
-		choice.freeze();
-		for table in &tables {
-			choice.append(&table.label());
-		}
-		choice.thaw();
-		let selected = tables.iter().position(|table| table.file_name() == last.table).unwrap_or_default();
-		choice.set_selection(u32::try_from(selected).unwrap_or_default());
-		add_row(content_sizer, label, &choice, padding);
-		choice
-	});
+	let table_choice = asks_table.then(|| add_table_choice(dialog, content_sizer, &tables, last.table));
 	let spin = |label: &str, (least, most): (i32, i32), value: usize| {
 		let label = StaticText::builder(&dialog).with_label(label).build();
 		let control = SpinCtrl::builder(&dialog)
@@ -108,7 +104,22 @@ pub fn show_export_braille_dialog(
 	Some(options)
 }
 
-fn add_row(sizer: BoxSizer, label: StaticText, control: &impl WxWidget, padding: i32) {
+pub(super) fn add_table_choice(dialog: Dialog, sizer: BoxSizer, tables: &[&BrailleTable], selected: &str) -> Choice {
+	// TRANSLATORS: Label for the dropdown choosing the braille code, such as Unified English Braille, that a document is exported in
+	let label = StaticText::builder(&dialog).with_label(&t("&Braille code:")).build();
+	let choice = Choice::builder(&dialog).build();
+	choice.freeze();
+	for table in tables {
+		choice.append(&table.label());
+	}
+	choice.thaw();
+	let selected = tables.iter().position(|table| table.file_name() == selected).unwrap_or_default();
+	choice.set_selection(u32::try_from(selected).unwrap_or_default());
+	add_row(sizer, label, &choice, dialog_padding(&dialog));
+	choice
+}
+
+pub(super) fn add_row(sizer: BoxSizer, label: StaticText, control: &impl WxWidget, padding: i32) {
 	let row = BoxSizer::builder(Orientation::Horizontal).build();
 	row.add(&label, 0, SizerFlag::AlignCenterVertical | SizerFlag::Right, 5);
 	row.add(control, 1, SizerFlag::Expand, 0);
@@ -116,12 +127,12 @@ fn add_row(sizer: BoxSizer, label: StaticText, control: &impl WxWidget, padding:
 }
 
 /// Whether to export with a table that has no braille for much of the document.
-pub fn confirm_wrong_table(parent: &Frame) -> bool {
+pub fn confirm_wrong_table(parent: &Frame, title: &str) -> bool {
 	// TRANSLATORS: Question asked when the braille code chosen for exporting a document has no braille for many of its letters, as when an English code is chosen for a Russian book. No goes back to choose another code.
 	let message = t(
 		"This braille code has no braille for many of the letters in this document, so they would be exported as full cells. It may be for another language. Export anyway?",
 	);
-	let dialog = MessageDialog::builder(parent, &message, &t("Export to Braille"))
+	let dialog = MessageDialog::builder(parent, &message, title)
 		.with_style(
 			MessageDialogStyle::YesNo
 				| MessageDialogStyle::NoDefault

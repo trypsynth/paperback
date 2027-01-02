@@ -1,14 +1,11 @@
 //! A document as a Braille Ready File: translated with a liblouis table, and set out on an embosser's pages the way BANA's Braille Formats does, with headings centered, paragraphs indented, and lists and tables running over further in.
 mod pages;
-mod transcriber;
 
 use anyhow::Result;
 use rayon::prelude::*;
 
-use self::{
-	pages::{Block, Setting},
-	transcriber::{Spacing, Transcriber},
-};
+use self::pages::{Block, Setting};
+use super::transcriber::{self, Coverage, Spacing, Transcriber};
 use crate::{
 	document::{DocLen, DocPos, DocumentBuffer, DocumentHandle, Marker, MarkerType, is_heading_marker},
 	parser::{braille::DEFAULT_TABLE, convert::block_spans::LINE_BREAK},
@@ -37,17 +34,7 @@ impl Default for BrfOptions {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Brf {
 	pub text: String,
-	/// How many of the document's letters there are, and how many the table had no braille for and wrote as full cells.
-	pub letters: usize,
-	pub unknown_letters: usize,
-}
-
-impl Brf {
-	/// Whether the table is for another script than the document's, so that much of the braille is only full cells. A few foreign words in a book aren't that.
-	#[must_use]
-	pub const fn is_wrong_table(&self) -> bool {
-		self.unknown_letters * 10 > self.letters
-	}
+	pub coverage: Coverage,
 }
 
 /// The document in North American Braille ASCII, whatever the table's language, since embossers and braille displays expect it.
@@ -62,9 +49,8 @@ pub fn render(doc: &DocumentHandle, options: &BrfOptions) -> Result<Brf> {
 		.into_par_iter()
 		.map(|line| Block { cells: transcriber.transcribe(line.text, line.spacing, &line.emphasis), ..line.block })
 		.collect();
-	let letters = buffer.content.chars().filter(|character| character.is_alphabetic()).count();
-	let unknown_letters = buffer.content.chars().filter(|&character| transcriber.is_unknown_letter(character)).count();
-	Ok(Brf { text: pages::write(&blocks, options.cells_per_line, options.lines_per_page), letters, unknown_letters })
+	let text = pages::write(&blocks, options.cells_per_line, options.lines_per_page);
+	Ok(Brf { text, coverage: transcriber.coverage(&buffer.content) })
 }
 
 /// A line of the document's text, and how braille sets it out.
@@ -141,7 +127,7 @@ fn list_depths(buffer: &DocumentBuffer) -> Vec<(DocPos, usize)> {
 }
 
 /// A line drawn across the page with characters, as plain text does, which takes as many cells as the writer's screen had columns.
-fn is_rule(text: &str) -> bool {
+pub(super) fn is_rule(text: &str) -> bool {
 	const SHORTEST: usize = 6;
 	let text = text.trim();
 	text.chars().next().is_some_and(|first| {
