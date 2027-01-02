@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback – Version 1.3
 
@@ -221,13 +221,13 @@ Paperback merkt sich diese Einstellungen für jeden Scanner.
 
 ### Den Flachbettscanner verwenden
 
-Eine Seite mit der bedruckten Seite nach unten auf das Glas legen und „Scannen“ wählen. Paperback liest sie ein und meldet, was erkannt wurde, etwa „Seite 1: 245 Worte.“ Die nächste Seite auflegen und `Enter` drücken, oder `Escape` drücken, wenn du fertig bist.
+Eine Seite mit der bedruckten Seite nach unten auf das Glas legen und „Scannen“ wählen. Paperback liest sie ein, öffnet sie als Dokument und meldet, was erkannt wurde, etwa „Seite 1: 245 Worte.“ Der Fokus liegt danach auf „Nächste Seite scannen“ unter dem Text. Die nächste Seite auflegen und `Enter` drücken, oder `Shift+Tab` drücken, um das bisher Gelesene zu lesen.
 
 Wirkt eine Seite leer, liegt sie wahrscheinlich falsch herum. Die Seite umdrehen und „Erneut scannen“ wählen, oder „Überspringen“ wählen, um sie auszulassen. Hat eine Seite nur sehr wenig Text oder läuft der Text über den Rand, liegt sie wahrscheinlich nicht gerade, und Paperback bietet auch dafür „Erneut scannen“ an.
 
 ### Den Dokumenteneinzug verwenden
 
-Pages einlegen und „Scannen“ wählen. Das Dokument wird geöffnet, sobald die erste Seite gelesen wurde, und das Lesen kann beginnen, während die übrigen Seiten noch gescannt werden. Ist der Einzug leer, nennt Paperback, wie viele Seiten gescannt wurden und bei welchen es Probleme gab. Weitere Seiten einlegen und `Enter` drücken, um sie zum selben Dokument hinzuzufügen, oder `Escape` drücken, um den Vorgang zu beenden.
+Die Seiten einlegen und „Scannen“ wählen. Das Dokument wird geöffnet, sobald die erste Seite gelesen wurde, und das Lesen kann beginnen, während die übrigen Seiten noch gescannt werden. Neue Seiten werden am Ende angefügt und verschieben die Leseposition nicht. Ist der Einzug leer, nennt Paperback, wie viele Seiten gescannt wurden und bei welchen es Probleme gab. Um weitere Seiten hinzuzufügen, diese einlegen, mit `Tab` unter dem Text zu „Mehr scannen“ wechseln und `Enter` drücken. „Stopp“ befindet sich an derselben Stelle, solange Seiten gescannt werden.
 
 Seiten, die auf dem Kopf standen oder seitlich eingelegt waren, werden richtig herum gedreht, sowohl vom Flachbettscanner als auch vom Einzug.
 
@@ -235,9 +235,15 @@ Ist „Leere Seiten überspringen“ auf „An“ gestellt, bleibt eine Seite mi
 
 Ein Scan kann erst gespeichert oder geschlossen werden, wenn die letzte Seite gelesen wurde.
 
+### Seiten später hinzufügen
+
+Jedes Dokument, das mit Paperback gescannt wurde, hat unter seinem Text eine Schaltfläche „Mehr scannen“, auch wenn es gespeichert und erneut geöffnet wurde. So lässt sich ein ganzer Stapel Post in einem Dokument aufbewahren. Seiten, die zu einem gespeicherten Scan hinzugefügt werden, werden beim Scannen gespeichert.
+
+Datei > Weitere Seiten scannen bewirkt dasselbe von jeder Stelle im Dokument aus. Dafür gibt es keine Tastenkombination, bis du über „Tastenkombinationen anpassen“ auf dem Tab „Allgemein“ der „Einstellungen“ eine festlegst.
+
 ### Einen Scan speichern
 
-Über Datei > Scan speichern unter wird ein Comic-Archiv (`.cbz`) der Seiten samt Text gespeichert. Paperback öffnet es auf jedem Computer, ohne die Texterkennung erneut auszuführen, und andere Comic-Reader zeigen die Seiten an.
+Über Datei > Scan speichern unter oder „Speichern“ unter dem Text wird ein Comic-Archiv (`.cbz`) der Seiten samt Text gespeichert. Paperback öffnet es auf jedem Computer, ohne die Texterkennung erneut auszuführen, und andere Comic-Reader zeigen die Seiten an.
 
 Außerdem lässt sich ein PDF oder ein JPEG jeder Seite speichern, zum Drucken oder Weitergeben. Diese enthalten nur die Bilder und keinen Text, daher behandelt Paperback den Scan weiterhin als nicht gespeichert. Für den reinen Text dient Datei > Exportieren.
 
@@ -385,11 +391,20 @@ Auf einem Lesezeichen in der Liste unter iOS wischen oder es unter Android lang 
 
 Sobald ein Buch Lesezeichen enthält, lässt sich in der Leseleiste von Lesezeichen zu Lesezeichen navigieren.
 
+### Versionen eines Buches
+
+Bei einem Buch mit mehreren Versionen kann zwischen den Versionen gewechselt werden. Die gerade gelesene Textstelle bleibt dabei erhalten.
+
+* Um aus einer Liste zu wählen, unter „Weitere Optionen“ den Eintrag „Versionen“ auswählen. Dort auf „Bearbeiten“ tippen, um eine Version auszuschalten. Flicks und Wischgesten überspringen sie dann in diesem Buch, sie lässt sich aber weiterhin aus der Liste wählen.
+* Unter „Hören“ steht die Version direkt über dem Schieberegler „Buchfortschritt“. Durch Hoch- oder Runterwischen darauf wird sie geändert, durch doppeltes Tippen öffnet sich die Liste.
+* Unter „Lesen“ auf iOS mit drei Fingern nach links flicken für die nächste Version und nach rechts für die vorherige. VoiceOver sagt an, welche Version es ist.
+
 ### Weitere Optionen
 
 Dieses Menü enthält alles Übrige:
 
 * Inhaltsverzeichnis öffnet sich am gerade gelesenen Kapitel.
+* Versionen listet die Versionen eines Buches mit mehreren Versionen auf.
 * Elemente listet die Überschriften oder Links des Dokuments auf.
 * Suchen funktioniert wie auf einem Computer. Nach einer Suche in Hören kann auch in der Leseleiste von Treffer zu Treffer gewechselt werden. Paperback hält nach dem Lesen eines Treffers an, es sei denn, „Nach Suchtreffern Lesen stoppen“ wird in den Einstellungen ausgeschaltet.
 * Gehe zu springt zu einer Zeile, einer Seite oder einem Prozentwert.
@@ -412,7 +427,7 @@ Ebenfalls änderbar sind das Seitenlayout von PDFs, die Schreibweise von Formeln
 
 ### Tastaturen und Headsets
 
-Wird eine Tastatur angeschlossen, entsprechen die Buchstaben zum Navigieren und die Tastenkombinationen für Lesezeichen, Suchen, Gehe zu, Inhaltsverzeichnis und Einschlaftimer denen auf einem Computer. Unter iOS wird `Cmd` anstelle von `Ctrl` verwendet. Mit `Space` wird abgespielt und pausiert. Unter iOS funktionieren die Buchstaben nur, wenn die Einzelbuchstaben-Schnellnavigation (Quick Nav) von VoiceOver ausgeschaltet ist.
+Wird eine Tastatur angeschlossen, entsprechen die Buchstaben zum Navigieren und die Tastenkombinationen für Lesezeichen, Suchen, Gehe zu, Inhaltsverzeichnis und Einschlaftimer denen auf einem Computer. Unter iOS wird `Cmd` anstelle von `Ctrl` verwendet. Mit `Space` wird abgespielt und pausiert. `F8` und `Shift+F8` wechseln zur nächsten und zur vorherigen Version eines Buches, und unter Android listet `Ctrl+F8` die Versionen auf. Unter iOS funktionieren die Buchstaben nur, wenn die Einzelbuchstaben-Schnellnavigation (Quick Nav) von VoiceOver ausgeschaltet ist.
 
 Unter Android wird die Taste am Headset einmal gedrückt, um abzuspielen oder zu pausieren, zweimal, um vorwärts zu springen, und dreimal, um zurückzuspringen.
 

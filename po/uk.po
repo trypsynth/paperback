@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:46+0000\n"
+"POT-Creation-Date: 2027-01-02 05:13+0000\n"
 "PO-Revision-Date: 2026-12-30 16:22+0200\n"
 "Last-Translator: Ivan Shtefuriak <ip0877@gmail.com>\n"
 "Language-Team: \n"
@@ -267,8 +267,10 @@ msgstr "Частина тексту торкається краю, отже ст
 msgid "Only a little text was found, so the page might not be lined up."
 msgstr "Знайдено лише трохи тексту, отже сторінка може лежати нерівно."
 
-msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "Щоб відсканувати її ще раз, вирівняйте сторінку та виберіть «Пересканувати». Інакше натисніть Enter, щоб перейти до наступної сторінки."
+#. TRANSLATORS: Said after a flatbed page that might not be lined up; Rescan is a button
+#, fuzzy
+msgid "To scan it again, straighten it and choose Rescan."
+msgstr "Щоб відсканувати її ще раз, вирівняйте її та виберіть «Сканувати знову»."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
@@ -282,9 +284,10 @@ msgstr "Вона виглядає порожньою; можливо, її по�
 msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
 msgstr "Усі сторінки виявилися порожніми. Можливо, їх покладено не тим боком. Переверніть стос і відскануйте ще раз."
 
-#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
-msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "Покладіть наступну сторінку на скло та натисніть Enter, щоб відсканувати її, або натисніть Escape, щоб завершити."
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Scan Next Page is a button
+#, fuzzy
+msgid "Put the next page on the glass and choose Scan Next Page."
+msgstr "Покладіть наступну сторінку на скло та виберіть «Сканувати наступну сторінку»."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 msgid "Scanned %d page."
@@ -324,9 +327,10 @@ msgstr[2] "Пропущено %d порожніх боків"
 msgid "{}, {}, {}."
 msgstr "{}, {}, {}."
 
-#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
-msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr "Щоб відсканувати ще, завантажте їх і натисніть Enter. Натисніть Escape, щоб завершити."
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Scan More is a button
+#, fuzzy
+msgid "To scan more, load them and choose Scan More."
+msgstr "Щоб сканувати далі, завантажте їх і виберіть «Сканувати ще»."
 
 #. TRANSLATORS: Said when a scan starts
 msgid "Scanning."
@@ -354,20 +358,15 @@ msgstr "Сканування зупинено: %s"
 msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
 msgstr "Для сканування потрібен SANE. Установіть пакет sane-utils, а для мережевих сканерів — також sane-airscan через менеджер пакетів."
 
-#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
-msgid "Scanned document, %d page."
-msgid_plural "Scanned document, %d pages."
-msgstr[0] "Відсканований документ, %d сторінка."
-msgstr[1] "Відсканований документ, %d сторінки."
-msgstr[2] "Відсканований документ, %d сторінок."
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being scanned and read; Stop is a button
+#, fuzzy
+msgid "This scan isn't finished. Choose Stop, or wait for its last page, and then save or close it."
+msgstr "Сканування не завершено. Виберіть «Зупинити» або дочекайтеся останньої сторінки, а потім збережіть чи закрийте його."
 
-#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
-msgid "Finishing the scan. Paperback will say when the document is complete."
-msgstr "Завершення сканування. Paperback повідомить, коли документ буде готовий."
-
-#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "Цей скан ще обробляється. Збережіть або закрийте його, щойно Paperback повідомить, що документ готовий."
+#. TRANSLATORS: Announced when Scan More Pages is chosen in a document that wasn't scanned with Paperback
+#, fuzzy
+msgid "Scan More Pages is for scanned documents."
+msgstr "Функція «Сканувати ще сторінки» призначена для відсканованих документів."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
 msgid "Saved as %s."
@@ -637,6 +636,16 @@ msgstr "&Сканувати документ..."
 #. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
 msgid "Scan pages from a scanner and read them"
 msgstr "Сканувати сторінки зі сканера та прочитати їх"
+
+#. TRANSLATORS: Menu item in the File menu to scan more pages into the scanned document that is open
+#, fuzzy
+msgid "Scan &More Pages"
+msgstr "Сканувати &ще сторінки"
+
+#. TRANSLATORS: Status-bar help text for the File > Scan More Pages menu item.
+#, fuzzy
+msgid "Add pages to the scanned document"
+msgstr "Додати сторінки до відсканованого документа"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 msgid "Sa&ve Scan As..."
@@ -2136,6 +2145,8 @@ msgstr "&Вилучити"
 #. TRANSLATORS: Label for the confirmation button
 #. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
 #. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
 msgid "OK"
 msgstr "Гаразд"
 
@@ -2295,7 +2306,7 @@ msgstr "&Знайти інші сканери..."
 msgid "&Scan"
 msgstr "&Сканувати"
 
-#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#. TRANSLATORS: Title of the window that stays open until the first page of a scan has been read
 msgid "Scanning"
 msgstr "Сканування"
 
@@ -3701,6 +3712,11 @@ msgstr "Перейти до &відсотка"
 msgid "Go to percent"
 msgstr "Перейти до відсотка"
 
+#. TRANSLATORS: Button under a scanned document that opens the scanner's settings to add pages to it
+#, fuzzy
+msgid "Scan More..."
+msgstr "Сканувати ще..."
+
 #. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 msgid "Scan"
 msgstr "Scan"
@@ -3997,6 +4013,11 @@ msgstr "Відкрити з посилання..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Scan Document..."
 msgstr "Сканувати документ..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Scan More Pages"
+msgstr "Сканувати ще сторінки"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Save Scan As..."
@@ -5149,27 +5170,6 @@ msgstr "Сервер оновлень повернув HTTP-помилку %s."
 msgid "Could not reach the update server. Check your internet connection and try again."
 msgstr "Не вдалося встановити з’єднання з сервером оновлень. Перевірте підключення до інтернету та спробуйте ще раз."
 
-#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
-msgid "%d hour"
-msgid_plural "%d hours"
-msgstr[0] "%d година"
-msgstr[1] "%d години"
-msgstr[2] "%d годин"
-
-#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
-msgid "%d minute"
-msgid_plural "%d minutes"
-msgstr[0] "%d хвилина"
-msgstr[1] "%d хвилини"
-msgstr[2] "%d хвилин"
-
-#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
-msgid "%d second"
-msgid_plural "%d seconds"
-msgstr[0] "%d секунда"
-msgstr[1] "%d секунди"
-msgstr[2] "%d секунд"
-
 #. TRANSLATORS: Title of the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 msgid "Set Shortcut for {}"
 msgstr "Комбінація клавіш: {}"
@@ -5227,6 +5227,34 @@ msgstr "&Очистити"
 msgid "Customize Keyboard Shortcuts"
 msgstr "Налаштування комбінацій клавіш"
 
+#. TRANSLATORS: Shown when a system-wide shortcut has no Ctrl, Alt, or Win modifier.
+msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
+msgstr "Системна комбінація клавіш має містити Ctrl, Alt або Win, інакше вона перехоплюватиме цю клавішу з усіх інших програм."
+
+#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
+msgid "Shortcut Not Allowed"
+msgstr "Недозволена комбінація"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
+msgid "Reset all shortcuts to their default values?"
+msgstr "Скинути всі комбінації клавіш до стандартних значень?"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
+msgid "Reset all shortcuts in this tab to their default values?"
+msgstr "Скинути всі комбінації клавіш на цій вкладці до стандартних значень?"
+
+#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
+msgid "Reset Shortcuts"
+msgstr "Скидання комбінацій клавіш"
+
+#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
+msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
+msgstr "«{}» вже призначено для «{}». Перепризначити для «{}»?"
+
+#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
+msgid "Shortcut Conflict"
+msgstr "Конфлікт комбінацій клавіш"
+
 #. TRANSLATORS: Label above the list of shortcuts for a tab in the Keyboard Shortcuts dialog.
 msgid "&Shortcuts:"
 msgstr "&Комбінації клавіш:"
@@ -5247,36 +5275,30 @@ msgstr "Скинути до &початкового налаштування"
 msgid "Reset &All to Defaults"
 msgstr "Скинути &усі до початкових налаштувань"
 
-msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
-msgstr "Системна комбінація клавіш має містити Ctrl, Alt або Win, інакше вона перехоплюватиме цю клавішу з усіх інших програм."
-
-#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
-msgid "Shortcut Not Allowed"
-msgstr "Недозволена комбінація"
-
-#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
-msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
-msgstr "«{}» вже призначено для «{}». Перепризначити для «{}»?"
-
-#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
-msgid "Shortcut Conflict"
-msgstr "Конфлікт комбінацій клавіш"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
-msgid "Reset all shortcuts to their default values?"
-msgstr "Скинути всі комбінації клавіш до стандартних значень?"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
-msgid "Reset all shortcuts in this tab to their default values?"
-msgstr "Скинути всі комбінації клавіш на цій вкладці до стандартних значень?"
-
-#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
-msgid "Reset Shortcuts"
-msgstr "Скидання комбінацій клавіш"
-
 #. TRANSLATORS: A shortcut in the Customize Keyboard Shortcuts list whose key is not on the keyboard layout in use, so it cannot be pressed. The {} placeholder is replaced with the shortcut, for example "Ctrl+;".
 msgid "{} (not on this keyboard layout)"
 msgstr "{} (немає в цій розкладці клавіатури)"
+
+#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d година"
+msgstr[1] "%d години"
+msgstr[2] "%d годин"
+
+#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d хвилина"
+msgstr[1] "%d хвилини"
+msgstr[2] "%d хвилин"
+
+#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d секунда"
+msgstr[1] "%d секунди"
+msgstr[2] "%d секунд"
 
 msgid "&Show/Hide"
 msgstr "&Показати/Приховати"
@@ -5634,7 +5656,7 @@ msgid "Minutes"
 msgstr "Хвилин"
 
 #. TRANSLATORS: Button that dismisses the keyboard after typing a custom sleep timer duration
-#: swift
+#: kt swift
 msgid "Done"
 msgstr "Готово"
 
@@ -6647,7 +6669,7 @@ msgstr "Скористайтеся кнопкою «Додати правило�
 msgid "Navigate"
 msgstr "Навігація"
 
-#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, versions, info and export
 #: kt swift
 msgid "This Book"
 msgstr "Ця книга"
@@ -6757,6 +6779,39 @@ msgstr "Визначити автоматично"
 #, fuzzy
 msgid "Remove blank lines from TXT and RTF documents"
 msgstr "Видаляти порожні рядки в документах TXT і RTF"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's control showing, and changing, which version of the book is read, such as which translation in a Bible that holds several
+#: kt swift
+#, fuzzy
+msgid "Version"
+msgstr "Версія"
+
+#. TRANSLATORS: TalkBack action on the Listen screen's version control, which opens the list of the book's versions
+#: kt
+#, fuzzy
+msgid "Select version"
+msgstr "Вибрати версію"
+
+#~ msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+#~ msgstr "Щоб відсканувати її ще раз, вирівняйте сторінку та виберіть «Пересканувати». Інакше натисніть Enter, щоб перейти до наступної сторінки."
+
+#~ msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+#~ msgstr "Покладіть наступну сторінку на скло та натисніть Enter, щоб відсканувати її, або натисніть Escape, щоб завершити."
+
+#~ msgid "To scan more, load them and press Enter. Press Escape to finish."
+#~ msgstr "Щоб відсканувати ще, завантажте їх і натисніть Enter. Натисніть Escape, щоб завершити."
+
+#~ msgid "Scanned document, %d page."
+#~ msgid_plural "Scanned document, %d pages."
+#~ msgstr[0] "Відсканований документ, %d сторінка."
+#~ msgstr[1] "Відсканований документ, %d сторінки."
+#~ msgstr[2] "Відсканований документ, %d сторінок."
+
+#~ msgid "Finishing the scan. Paperback will say when the document is complete."
+#~ msgstr "Завершення сканування. Paperback повідомить, коли документ буде готовий."
+
+#~ msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+#~ msgstr "Цей скан ще обробляється. Збережіть або закрийте його, щойно Paperback повідомить, що документ готовий."
 
 #~ msgid "No document open."
 #~ msgstr "Немає відкритого документа."

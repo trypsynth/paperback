@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - version 1.3
 
@@ -221,13 +221,13 @@ Paperback retient ces choix pour chaque scanner.
 
 ### Utilisation du scanner à plat
 
-Posez une page face vers le bas sur la vitre et choisissez Numériser. Paperback la lit et vous indique ce qu'il a obtenu, par exemple « Page 1: 245 words. » Posez la page suivante et appuyez sur `Enter`, ou appuyez sur `Escape` lorsque vous avez terminé.
+Posez une page face vers le bas sur la vitre et choisissez Numériser. Paperback la lit, l'ouvre comme un document et vous indique ce qu'il a obtenu, par exemple « Page 1: 245 words. » Le focus se place ensuite sur Numériser la page suivante, sous le texte. Posez la page suivante et appuyez sur `Enter`, ou appuyez sur `Shift+Tab` pour lire ce que vous avez obtenu jusqu'ici.
 
 Si une page semble vide, elle est probablement placée du mauvais côté. Retournez-la et choisissez Renumériser, ou choisissez Ignorer pour l'omettre. Si une page contient très peu de texte, ou si son texte dépasse du bord, elle n'est probablement pas droite, et Paperback propose aussi Renumériser dans ce cas.
 
 ### Utiliser le chargeur de documents
 
-Chargez vos pages et choisissez Numériser. Le document s'ouvre dès que la première page a été lue, et vous pouvez commencer à lire pendant que les autres sont numérisées. Lorsque le chargeur est vide, Paperback indique combien de pages il a numérisées et lesquelles ont posé problème. Chargez-en d'autres et appuyez sur `Enter` pour les ajouter au même document, ou appuyez sur `Escape` pour terminer.
+Chargez vos pages et choisissez Numériser. Le document s'ouvre dès que la première page a été lue, et vous pouvez commencer à lire pendant que les autres sont numérisées. Les nouvelles pages sont ajoutées à la fin et ne vous déplacent pas. Lorsque le chargeur est vide, Paperback indique combien de pages il a numérisées et lesquelles ont posé problème. Pour en ajouter d'autres, chargez-les, appuyez sur `Tab` pour accéder à Numériser plus sous le texte, puis appuyez sur `Enter`. Arrêter se trouve au même endroit pendant la numérisation des pages.
 
 Les pages qui étaient à l'envers ou de côté sont remises à l'endroit, qu'elles proviennent de la vitre ou du chargeur.
 
@@ -235,9 +235,15 @@ Lorsque « Ignorer les pages vides » est activée, une page comportant de l'enc
 
 Vous ne pouvez pas enregistrer ni fermer une numérisation tant que sa dernière page n'a pas été lue.
 
+### Ajouter des pages plus tard
+
+Tout document que vous avez numérisé avec Paperback comporte un bouton Numériser plus sous son texte, même s'il a été enregistré puis rouvert. Vous pouvez ainsi garder tout un tas de courrier dans un seul document. Les pages ajoutées à une numérisation enregistrée sont enregistrées au fur et à mesure de leur numérisation.
+
+Fichier > Numériser d'autres pages fait la même chose depuis n'importe quel endroit du document. Cette commande n'a pas de raccourci tant que vous ne lui en attribuez pas un avec Personnaliser les raccourcis clavier, dans l'onglet Général des Paramètres.
+
 ### Enregistrer une numérisation
 
-Fichier > Enregistrer la numérisation sous enregistre une archive de bande dessinée (`.cbz`) des pages, avec leur texte à l'intérieur. Paperback l'ouvre sur n'importe quel ordinateur sans relancer l'OCR, et les autres lecteurs de bandes dessinées affichent les pages.
+Fichier > Enregistrer la numérisation sous, ou Enregistrer sous le texte, enregistre une archive de bande dessinée (`.cbz`) des pages, avec leur texte à l'intérieur. Paperback l'ouvre sur n'importe quel ordinateur sans relancer l'OCR, et les autres lecteurs de bandes dessinées affichent les pages.
 
 Vous pouvez aussi enregistrer un PDF, ou un JPEG de chaque page, pour l'imprimer ou l'envoyer à quelqu'un. Ceux-ci ne contiennent que les images et non le texte, donc Paperback considère toujours la numérisation comme non enregistrée. Pour le texte seul, utilisez Fichier > Exporter.
 
@@ -385,11 +391,20 @@ Balayez un signet de la liste sur iOS, ou appuyez longuement dessus sur Android,
 
 Dès qu'un livre contient des signets, vous pouvez vous déplacer de signet en signet sur la barre de lecture.
 
+### Versions d'un livre
+
+Vous pouvez passer d'une version à l'autre d'un livre qui en compte plusieurs. Vous restez au passage que vous étiez en train de lire.
+
+* Pour choisir dans une liste, sélectionnez Versions dans Plus d'options. Appuyez-y sur Modifier pour désactiver une version. Les gestes de balayage la sautent alors dans ce livre, mais vous pouvez toujours la choisir dans la liste.
+* Dans Écouter, la version se trouve juste au-dessus du curseur Progression du livre. Balayez vers le haut ou vers le bas dessus pour la changer, ou appuyez deux fois dessus pour afficher la liste.
+* Dans Lire sur iOS, faites un balayage rapide vers la gauche avec trois doigts pour la version suivante, et vers la droite pour la version précédente. VoiceOver indique de quelle version il s'agit.
+
 ### Plus d'options
 
 Ce menu contient tout le reste :
 
 * Table des matières s'ouvre au chapitre que vous lisez.
+* Versions répertorie les versions d'un livre qui en compte plusieurs.
 * Éléments répertorie les titres ou les liens du document.
 * Rechercher fonctionne comme sur un ordinateur. Après une recherche dans Écouter, vous pouvez aussi vous déplacer d'occurrence en occurrence sur la barre de lecture. Paperback s'arrête après la lecture d'une occurrence, sauf si vous désactivez « Stop reading after search matches » dans Paramètres.
 * Aller à permet de sauter à une ligne, à une page ou à un pourcentage.
@@ -412,7 +427,7 @@ Vous pouvez également modifier la mise en page des PDF, la façon dont les form
 
 ### Claviers et casques
 
-Si vous connectez un clavier, les lettres de déplacement et les raccourcis pour les signets, Rechercher, Aller à, la table des matières et la minuterie de veille sont les mêmes que sur un ordinateur. Utilisez `Cmd` à la place de `Ctrl` sur iOS. `Space` lance la lecture et la met en pause. Sur iOS, les lettres ne fonctionnent que si la navigation rapide par lettre unique de VoiceOver est désactivée.
+Si vous connectez un clavier, les lettres de déplacement et les raccourcis pour les signets, Rechercher, Aller à, la table des matières et la minuterie de veille sont les mêmes que sur un ordinateur. Utilisez `Cmd` à la place de `Ctrl` sur iOS. `Space` lance la lecture et la met en pause. `F8` et `Shift+F8` permettent d'aller à la version suivante et à la version précédente d'un livre, et sur Android `Ctrl+F8` répertorie les versions. Sur iOS, les lettres ne fonctionnent que si la navigation rapide par lettre unique de VoiceOver est désactivée.
 
 Sur Android, appuyez une fois sur le bouton de votre casque pour lancer la lecture ou la mettre en pause, deux fois pour avancer et trois fois pour revenir en arrière.
 

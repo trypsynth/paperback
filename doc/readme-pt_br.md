@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - versão 1.3
 
@@ -221,13 +221,13 @@ O Paperback se lembra dessas opções para cada scanner.
 
 ### Usando o scanner de mesa
 
-Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback lê a página e informa o que obteve, como "Página 1: 245 palavras." Coloque a próxima página e pressione `Enter`, ou pressione `Escape` quando terminar.
+Coloque uma página com a face para baixo no vidro e escolha Digitalizar. O Paperback lê a página, abre-a como um documento e informa o que obteve, como "Página 1: 245 palavras." O foco fica então em Digitalizar próxima página, abaixo do texto. Coloque a próxima página e pressione `Enter`, ou pressione `Shift+Tab` para ler o que você já tem até agora.
 
 Se uma página parecer vazia, provavelmente está virada para o lado errado. Vire-a e escolha Digitalizar novamente, ou escolha Ignorar para deixá-la de fora. Se uma página tiver muito pouco texto, ou se o texto ultrapassar a borda, provavelmente ela não está reta, e o Paperback também oferece Digitalizar novamente nesse caso.
 
 ### Usando o alimentador de documentos
 
-Coloque suas páginas e escolha Digitalizar. O documento é aberto assim que a primeira página é lida, e você pode começar a ler enquanto as demais são digitalizadas. Quando o alimentador estiver vazio, o Paperback informa quantas páginas digitalizou e quais tiveram problemas. Coloque mais páginas e pressione `Enter` para adicioná-las ao mesmo documento, ou pressione `Escape` para concluir.
+Coloque suas páginas e escolha Digitalizar. O documento é aberto assim que a primeira página é lida, e você pode começar a ler enquanto as demais são digitalizadas. As novas páginas são adicionadas ao final e não mudam sua posição. Quando o alimentador estiver vazio, o Paperback informa quantas páginas digitalizou e quais tiveram problemas. Para adicionar mais, coloque-as, pressione `Tab` para chegar a Digitalizar mais, abaixo do texto, e pressione `Enter`. Parar fica no mesmo lugar enquanto as páginas estão sendo digitalizadas.
 
 As páginas que estavam de cabeça para baixo ou de lado são giradas para a posição correta, tanto no scanner de mesa quanto no alimentador.
 
@@ -235,9 +235,15 @@ Com "Ignorar páginas em branco" ativada, uma página com tinta é sempre mantid
 
 Não é possível salvar nem fechar uma digitalização até que a última página seja lida.
 
+### Adicionando páginas depois
+
+Qualquer documento que você digitalizou com o Paperback tem um botão Digitalizar mais abaixo do texto, mesmo um que você salvou e abriu novamente. Assim, você pode manter uma pilha inteira de correspondência em um único documento. As páginas adicionadas a uma digitalização salva são salvas à medida que são digitalizadas.
+
+Arquivo > Digitalizar mais páginas faz o mesmo de qualquer ponto do documento. Ele não tem atalho até que você defina um em Personalizar atalhos de teclado, na aba Geral das Configurações.
+
 ### Salvando uma digitalização
 
-Arquivo > Salvar digitalização como salva um arquivo de quadrinhos (`.cbz`) com as páginas e o texto delas. O Paperback o abre em qualquer computador sem executar o OCR novamente, e outros leitores de quadrinhos exibem as páginas.
+Arquivo > Salvar digitalização como, ou Salvar abaixo do texto, salva um arquivo de quadrinhos (`.cbz`) com as páginas e o texto delas. O Paperback o abre em qualquer computador sem executar o OCR novamente, e outros leitores de quadrinhos exibem as páginas.
 
 Você também pode salvar um PDF, ou um JPEG de cada página, para imprimir ou enviar a alguém. Esses formatos têm apenas as imagens, sem o texto, então o Paperback ainda trata a digitalização como não salva. Para obter apenas o texto, use Arquivo > Exportar.
 
@@ -385,11 +391,20 @@ Deslize sobre um marcador na lista no iOS, ou mantenha-o pressionado no Android,
 
 Quando um livro tem marcadores, você pode se mover por eles na barra de leitura.
 
+### Versões de um livro
+
+Você pode alternar entre as versões de um livro que tenha mais de uma. Você continua na passagem que estava lendo.
+
+* Para escolher em uma lista, selecione Versões em Mais opções. Toque em Editar ali para desativar uma versão. Os toques rápidos e deslizes então a ignoram neste livro, mas você ainda pode escolhê-la na lista.
+* Em Ouvir, a versão fica logo acima do controle deslizante Progresso do livro. Deslize para cima ou para baixo sobre ela para alterá-la, ou toque duas vezes nela para ver a lista.
+* Em Ler no iOS, faça um gesto rápido para a esquerda com três dedos para a próxima versão e para a direita para a versão anterior. O VoiceOver diz qual é a versão.
+
 ### Mais opções
 
 Este menu tem todo o resto:
 
 * Índice abre no capítulo que você está lendo.
+* Versões lista as versões de um livro que tenha mais de uma.
 * Elementos lista os títulos ou os links do documento.
 * Localizar funciona como em um computador. Depois de uma pesquisa em Ouvir, você também pode se mover pelas correspondências na barra de leitura. O Paperback para após ler uma correspondência, a menos que você desative "Parar a leitura após correspondências da pesquisa" em Configurações.
 * Ir para vai para uma linha, página ou porcentagem.
@@ -412,7 +427,7 @@ Você também pode alterar o layout de página dos PDFs, a forma como a matemát
 
 ### Teclados e fones de ouvido
 
-Se você conectar um teclado, as letras para navegação e os atalhos para marcadores, Localizar, Ir para, o índice e o temporizador de desligamento são os mesmos de um computador. Use `Cmd` no lugar de `Ctrl` no iOS. `Space` reproduz e pausa. No iOS, as letras só funcionam com a Navegação Rápida de uma única letra do VoiceOver desativada.
+Se você conectar um teclado, as letras para navegação e os atalhos para marcadores, Localizar, Ir para, o índice e o temporizador de desligamento são os mesmos de um computador. Use `Cmd` no lugar de `Ctrl` no iOS. `Space` reproduz e pausa. `F8` e `Shift+F8` vão para a próxima versão e a versão anterior de um livro e, no Android, `Ctrl+F8` lista as versões. No iOS, as letras só funcionam com a Navegação Rápida de uma única letra do VoiceOver desativada.
 
 No Android, pressione o botão do fone de ouvido uma vez para reproduzir ou pausar, duas vezes para avançar e três vezes para voltar.
 

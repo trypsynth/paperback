@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - versie 1.3
 
@@ -221,13 +221,13 @@ Paperback onthoudt deze instellingen per scanner.
 
 ### De flatbed gebruiken
 
-Leg een pagina verkeerd om op de glasplaat en kies Scannen. Paperback leest de pagina en meldt wat er is gevonden, zoals "Pagina 1: 245 woorden." Leg de volgende pagina neer en druk op `Enter`, of druk op `Escape` als je klaar bent.
+Leg een pagina verkeerd om op de glasplaat en kies Scannen. Paperback leest de pagina, opent hem als document en meldt wat er is gevonden, zoals "Pagina 1: 245 woorden." De focus staat dan op Volgende pagina scannen, onder de tekst. Leg de volgende pagina neer en druk op `Enter`, of druk op `Shift+Tab` om te lezen wat je tot nu toe hebt.
 
 Als een pagina leeg lijkt, ligt hij waarschijnlijk met de verkeerde kant boven. Draai de pagina om en kies Opnieuw scannen, of kies Overslaan om de pagina weg te laten. Als een pagina heel weinig tekst heeft, of als de tekst over de rand loopt, ligt de pagina waarschijnlijk niet recht. Ook dan biedt Paperback Opnieuw scannen aan.
 
 ### Documentinvoer gebruiken
 
-Leg je pagina's in de invoer en kies Scannen. Het document wordt geopend zodra de eerste pagina is gelezen, en je kunt al beginnen met lezen terwijl de rest wordt gescand. Als de invoer leeg is, meldt Paperback hoeveel pagina's hij heeft gescand en bij welke er problemen waren. Leg er meer in en druk op `Enter` om ze aan hetzelfde document toe te voegen, of druk op `Escape` om af te ronden.
+Leg je pagina's in de invoer en kies Scannen. Het document wordt geopend zodra de eerste pagina is gelezen, en je kunt al beginnen met lezen terwijl de rest wordt gescand. Nieuwe pagina's worden aan het eind toegevoegd en verplaatsen je niet. Als de invoer leeg is, meldt Paperback hoeveel pagina's hij heeft gescand en bij welke er problemen waren. Om er meer toe te voegen, leg je ze in de invoer, druk je op `Tab` om onder de tekst bij Meer scannen te komen en druk je op `Enter`. Stoppen staat op dezelfde plek terwijl pagina's worden gescand.
 
 Pagina's die ondersteboven of een kwartslag gedraaid lagen, worden goed gedraaid, zowel vanaf de glasplaat als vanuit de documentinvoer.
 
@@ -235,9 +235,15 @@ Als "Lege pagina's overslaan" aan staat, wordt een pagina met inkt erop altijd b
 
 Je kunt een scan pas opslaan of sluiten als de laatste pagina is gelezen.
 
+### Later pagina's toevoegen
+
+Elk document dat je met Paperback hebt gescand, heeft onder de tekst een knop Meer scannen, ook als je het hebt opgeslagen en opnieuw hebt geopend. Zo kun je een hele stapel post in één document bewaren. Pagina's die aan een opgeslagen scan worden toegevoegd, worden opgeslagen terwijl ze worden gescand.
+
+Bestand > Meer pagina's scannen doet hetzelfde vanaf elke plek in het document. Het heeft geen sneltoets totdat je er een aan geeft met Toetsenbordsneltoetsen aanpassen, op het tabblad Algemeen van Instellingen.
+
 ### Een scan opslaan
 
-Bestand > Scan opslaan als slaat een comicarchief (`.cbz`) van de pagina's op, met de tekst erin. Paperback opent het op elke computer zonder opnieuw OCR uit te voeren, en andere comicprogramma's tonen de pagina's.
+Bestand > Scan opslaan als, of Opslaan onder de tekst, slaat een comicarchief (`.cbz`) van de pagina's op, met de tekst erin. Paperback opent het op elke computer zonder opnieuw OCR uit te voeren, en andere comicprogramma's tonen de pagina's.
 
 Je kunt ook een PDF opslaan, of een JPEG van elke pagina, om af te drukken of naar iemand te sturen. Die bevatten alleen de afbeeldingen en niet de tekst, dus Paperback beschouwt de scan nog steeds als niet opgeslagen. Voor alleen de tekst gebruik je Bestand > Exporteren.
 
@@ -385,11 +391,20 @@ Veeg op een bladwijzer in de lijst op iOS, of houd hem lang ingedrukt op Android
 
 Zodra een boek bladwijzers heeft, kun je er op de leesbalk doorheen navigeren.
 
+### Versies van een boek
+
+Je kunt wisselen tussen de versies van een boek dat er meer dan één heeft. Je blijft bij de passage die je aan het lezen was.
+
+* Om uit een lijst te kiezen, kies je Versies in Meer opties. Tik daar op Bewerken om een versie uit te schakelen. Met flicks en veegbewegingen sla je die versie dan over in dit boek, maar je kunt hem nog steeds uit de lijst kiezen.
+* In Luisteren staat de versie net boven de schuifregelaar Voortgang in boek. Veeg erop omhoog of omlaag om de versie te wijzigen, of tik er twee keer op voor de lijst.
+* In Lezen op iOS flick je met drie vingers naar links voor de volgende versie en naar rechts voor de vorige. VoiceOver zegt welke versie het is.
+
 ### Meer opties
 
 Dit menu bevat al het andere:
 
 * Inhoudsopgave opent bij het hoofdstuk dat je leest.
+* Versies toont de versies van een boek dat er meer dan één heeft.
 * Elementen toont de koppen of links van het document.
 * Zoeken werkt zoals op een computer. Na een zoekopdracht in Luisteren kun je ook per overeenkomst door de leesbalk navigeren. Paperback stopt na het voorlezen van een overeenkomst, tenzij je "Stop reading after search matches" uitschakelt in Instellingen.
 * Ga naar springt naar een regel, pagina of percentage.
@@ -412,7 +427,7 @@ Je kunt ook de pagina-indeling van PDF's wijzigen, hoe wiskunde wordt geschreven
 
 ### Toetsenborden en headsets
 
-Als je een toetsenbord aansluit, zijn de letters om je door het document te bewegen en de sneltoetsen voor bladwijzers, Zoeken, Ga naar, de inhoudsopgave en de slaaptimer hetzelfde als op een computer. Gebruik op iOS `Cmd` in plaats van `Ctrl`. Met `Space` start en pauzeer je het afspelen. Op iOS werken de letters alleen als de Quick Nav met één letter van VoiceOver uitstaat.
+Als je een toetsenbord aansluit, zijn de letters om je door het document te bewegen en de sneltoetsen voor bladwijzers, Zoeken, Ga naar, de inhoudsopgave en de slaaptimer hetzelfde als op een computer. Gebruik op iOS `Cmd` in plaats van `Ctrl`. Met `Space` start en pauzeer je het afspelen. Met `F8` en `Shift+F8` ga je naar de volgende en de vorige versie van een boek, en op Android toont `Ctrl+F8` de lijst met versies. Op iOS werken de letters alleen als de Quick Nav met één letter van VoiceOver uitstaat.
 
 Druk op Android één keer op de knop van je headset om af te spelen of te pauzeren, twee keer om vooruit te gaan en drie keer om terug te gaan.
 

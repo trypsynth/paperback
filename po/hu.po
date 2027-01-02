@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 1.0.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:46+0000\n"
+"POT-Creation-Date: 2027-01-02 05:13+0000\n"
 "PO-Revision-Date: 2026-10-21 12:00+0200\n"
 "Last-Translator: Torma Zsolt <torma.zsolt@gmail.com>\n"
 "Language-Team: Torma Zsolt <torma.zsolt@gmail.com>\n"
@@ -265,8 +265,10 @@ msgstr "A szöveg egy része a kép széléig ér, ezért lehet, hogy az oldal n
 msgid "Only a little text was found, so the page might not be lined up."
 msgstr "Kevés szöveg található rajta, ezért lehet, hogy az oldal nem áll egyenesen."
 
-msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "Az újraszkenneléshez igazítsa meg az oldalt, és válassza az Újraszkennelés gombot. Ha nem, a következő oldalhoz nyomja le az Enter billentyűt."
+#. TRANSLATORS: Said after a flatbed page that might not be lined up; Rescan is a button
+#, fuzzy
+msgid "To scan it again, straighten it and choose Rescan."
+msgstr "Ha újra szeretné szkennelni, igazítsa egyenesbe, és válassza az Újraszkennelés lehetőséget."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 msgid "Page %d looks blank. If it is the wrong side up, turn it over and choose Rescan. Otherwise choose Skip to leave it out."
@@ -280,9 +282,10 @@ msgstr "Üresnek tűnik; lehet, hogy fordítva volt a lapadagolóban."
 msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
 msgstr "Minden oldal üres volt. Lehet, hogy a lapok fordítva vannak a lapadagolóban. Fordítsa meg a köteget, és szkennelje újra."
 
-#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
-msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "Tegye az üvegre a következő oldalt, és a szkenneléshez nyomja le az Enter, a befejezéshez az Escape billentyűt."
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Scan Next Page is a button
+#, fuzzy
+msgid "Put the next page on the glass and choose Scan Next Page."
+msgstr "Tegye a következő oldalt az üvegre, és válassza a Következő oldal szkennelése lehetőséget."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 msgid "Scanned %d page."
@@ -317,9 +320,10 @@ msgstr[1] "%d üres oldal kihagyva"
 msgid "{}, {}, {}."
 msgstr "{}, {}, {}."
 
-#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
-msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr "További oldalak szkenneléséhez tegye be őket, és nyomja le az Enter billentyűt. A befejezéshez nyomja le az Escape billentyűt."
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Scan More is a button
+#, fuzzy
+msgid "To scan more, load them and choose Scan More."
+msgstr "Ha további oldalakat szeretne szkennelni, töltse be őket, és válassza a További oldalak szkennelése lehetőséget."
 
 #. TRANSLATORS: Said when a scan starts
 msgid "Scanning."
@@ -347,19 +351,15 @@ msgstr "A szkennelés leállt: %s"
 msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
 msgstr "A szkenneléshez SANE szükséges. Telepítse a csomagkezelővel a sane-utils csomagot, hálózati szkennerekhez pedig a sane-airscan csomagot."
 
-#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
-msgid "Scanned document, %d page."
-msgid_plural "Scanned document, %d pages."
-msgstr[0] "Szkennelt dokumentum, %d oldal."
-msgstr[1] "Szkennelt dokumentum, %d oldal."
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being scanned and read; Stop is a button
+#, fuzzy
+msgid "This scan isn't finished. Choose Stop, or wait for its last page, and then save or close it."
+msgstr "A szkennelés még nem fejeződött be. Válassza a Leállítás lehetőséget, vagy várja meg az utolsó oldalt, majd mentse vagy zárja be."
 
-#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
-msgid "Finishing the scan. Paperback will say when the document is complete."
-msgstr "A szkennelés befejeződik. A Paperback bejelenti, amikor a dokumentum elkészült."
-
-#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "A szkennelt oldalak szövegfelismerése még tart. Akkor mentse vagy zárja be, amikor a Paperback bejelenti, hogy a dokumentum elkészült."
+#. TRANSLATORS: Announced when Scan More Pages is chosen in a document that wasn't scanned with Paperback
+#, fuzzy
+msgid "Scan More Pages is for scanned documents."
+msgstr "A további oldalak szkennelése szkennelt dokumentumokhoz használható."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
 msgid "Saved as %s."
@@ -627,6 +627,16 @@ msgstr "Dokumentum &szkennelése..."
 #. TRANSLATORS: Status-bar help text for the File > Scan Document menu item.
 msgid "Scan pages from a scanner and read them"
 msgstr "Oldalak szkennelése és elolvasása"
+
+#. TRANSLATORS: Menu item in the File menu to scan more pages into the scanned document that is open
+#, fuzzy
+msgid "Scan &More Pages"
+msgstr "&További oldalak szkennelése"
+
+#. TRANSLATORS: Status-bar help text for the File > Scan More Pages menu item.
+#, fuzzy
+msgid "Add pages to the scanned document"
+msgstr "Oldalak hozzáadása a szkennelt dokumentumhoz"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 msgid "Sa&ve Scan As..."
@@ -2142,6 +2152,8 @@ msgstr "&Törlés"
 #. TRANSLATORS: Label for the confirmation button
 #. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
 #. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
 msgid "OK"
 msgstr "OK"
 
@@ -2301,7 +2313,7 @@ msgstr "&Más szkennerek keresése..."
 msgid "&Scan"
 msgstr "&Szkennelés"
 
-#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#. TRANSLATORS: Title of the window that stays open until the first page of a scan has been read
 msgid "Scanning"
 msgstr "Szkennelés"
 
@@ -3720,6 +3732,11 @@ msgstr "Ugrás adott s&zázalékra"
 msgid "Go to percent"
 msgstr "Ugrás adott százalékra"
 
+#. TRANSLATORS: Button under a scanned document that opens the scanner's settings to add pages to it
+#, fuzzy
+msgid "Scan More..."
+msgstr "További oldalak szkennelése..."
+
 #. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 msgid "Scan"
 msgstr "Szkennelés"
@@ -4032,6 +4049,11 @@ msgstr "Megnyitás webcímről..."
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Scan Document..."
 msgstr "Dokumentum szkennelése..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Scan More Pages"
+msgstr "További oldalak szkennelése"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 msgid "Save Scan As..."
@@ -5208,24 +5230,6 @@ msgstr "A frissítési kiszolgáló HTTP-hibával válaszolt (%s)."
 msgid "Could not reach the update server. Check your internet connection and try again."
 msgstr "Nem sikerült elérni a frissítési kiszolgálót. Ellenőrizze az internetkapcsolatot, és próbálja újra."
 
-#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
-msgid "%d hour"
-msgid_plural "%d hours"
-msgstr[0] "%d óra"
-msgstr[1] "%d óra"
-
-#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
-msgid "%d minute"
-msgid_plural "%d minutes"
-msgstr[0] "%d perc"
-msgstr[1] "%d perc"
-
-#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
-msgid "%d second"
-msgid_plural "%d seconds"
-msgstr[0] "%d másodperc"
-msgstr[1] "%d másodperc"
-
 #. TRANSLATORS: Title of the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 msgid "Set Shortcut for {}"
 msgstr "Billentyűparancs beállítása: {}"
@@ -5283,6 +5287,34 @@ msgstr "&Törlés"
 msgid "Customize Keyboard Shortcuts"
 msgstr "Billentyűparancsok testreszabása"
 
+#. TRANSLATORS: Shown when a system-wide shortcut has no Ctrl, Alt, or Win modifier.
+msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
+msgstr "A rendszerszintű billentyűparancsnak tartalmaznia kell a Ctrl, az Alt vagy a Win billentyűt, különben minden más programtól elvenné az adott billentyűt."
+
+#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
+msgid "Shortcut Not Allowed"
+msgstr "A billentyűparancs nem engedélyezett"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
+msgid "Reset all shortcuts to their default values?"
+msgstr "Visszaállítja az összes billentyűparancsot az alapértelmezett értékre?"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
+msgid "Reset all shortcuts in this tab to their default values?"
+msgstr "Visszaállítja ezen a lapon az összes billentyűparancsot az alapértelmezett értékre?"
+
+#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
+msgid "Reset Shortcuts"
+msgstr "Billentyűparancsok visszaállítása"
+
+#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
+msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
+msgstr "A(z) „{}” billentyűparancs már ehhez tartozik: „{}”. Átrendeli ehhez: „{}”?"
+
+#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
+msgid "Shortcut Conflict"
+msgstr "Billentyűparancs-ütközés"
+
 #. TRANSLATORS: Label above the list of shortcuts for a tab in the Keyboard Shortcuts dialog.
 msgid "&Shortcuts:"
 msgstr "&Billentyűparancsok:"
@@ -5303,36 +5335,27 @@ msgstr "&Alapértelmezés visszaállítása"
 msgid "Reset &All to Defaults"
 msgstr "Az ö&sszes visszaállítása alapértelmezettre"
 
-msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
-msgstr "A rendszerszintű billentyűparancsnak tartalmaznia kell a Ctrl, az Alt vagy a Win billentyűt, különben minden más programtól elvenné az adott billentyűt."
-
-#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
-msgid "Shortcut Not Allowed"
-msgstr "A billentyűparancs nem engedélyezett"
-
-#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
-msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
-msgstr "A(z) „{}” billentyűparancs már ehhez tartozik: „{}”. Átrendeli ehhez: „{}”?"
-
-#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
-msgid "Shortcut Conflict"
-msgstr "Billentyűparancs-ütközés"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
-msgid "Reset all shortcuts to their default values?"
-msgstr "Visszaállítja az összes billentyűparancsot az alapértelmezett értékre?"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
-msgid "Reset all shortcuts in this tab to their default values?"
-msgstr "Visszaállítja ezen a lapon az összes billentyűparancsot az alapértelmezett értékre?"
-
-#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
-msgid "Reset Shortcuts"
-msgstr "Billentyűparancsok visszaállítása"
-
 #. TRANSLATORS: A shortcut in the Customize Keyboard Shortcuts list whose key is not on the keyboard layout in use, so it cannot be pressed. The {} placeholder is replaced with the shortcut, for example "Ctrl+;".
 msgid "{} (not on this keyboard layout)"
 msgstr "{} (ezen a billentyűzetkiosztáson nem érhető el)"
+
+#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d óra"
+msgstr[1] "%d óra"
+
+#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d perc"
+msgstr[1] "%d perc"
+
+#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d másodperc"
+msgstr[1] "%d másodperc"
 
 msgid "&Show/Hide"
 msgstr "&Megjelenítés/elrejtés"
@@ -5690,7 +5713,7 @@ msgid "Minutes"
 msgstr "Perc"
 
 #. TRANSLATORS: Button that dismisses the keyboard after typing a custom sleep timer duration
-#: swift
+#: kt swift
 msgid "Done"
 msgstr "Kész"
 
@@ -6703,7 +6726,7 @@ msgstr "A Szabály hozzáadása gombbal megadhatja, hogyan hangozzon el egy szó
 msgid "Navigate"
 msgstr "Navigálás"
 
-#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, versions, info and export
 #: kt swift
 msgid "This Book"
 msgstr "Ez a könyv"
@@ -6822,6 +6845,38 @@ msgstr "Automatikus felismerés"
 #, fuzzy
 msgid "Remove blank lines from TXT and RTF documents"
 msgstr "Üres sorok eltávolítása a TXT- és RTF-dokumentumokból"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's control showing, and changing, which version of the book is read, such as which translation in a Bible that holds several
+#: kt swift
+#, fuzzy
+msgid "Version"
+msgstr "Verzió"
+
+#. TRANSLATORS: TalkBack action on the Listen screen's version control, which opens the list of the book's versions
+#: kt
+#, fuzzy
+msgid "Select version"
+msgstr "Verzió kiválasztása"
+
+#~ msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+#~ msgstr "Az újraszkenneléshez igazítsa meg az oldalt, és válassza az Újraszkennelés gombot. Ha nem, a következő oldalhoz nyomja le az Enter billentyűt."
+
+#~ msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+#~ msgstr "Tegye az üvegre a következő oldalt, és a szkenneléshez nyomja le az Enter, a befejezéshez az Escape billentyűt."
+
+#~ msgid "To scan more, load them and press Enter. Press Escape to finish."
+#~ msgstr "További oldalak szkenneléséhez tegye be őket, és nyomja le az Enter billentyűt. A befejezéshez nyomja le az Escape billentyűt."
+
+#~ msgid "Scanned document, %d page."
+#~ msgid_plural "Scanned document, %d pages."
+#~ msgstr[0] "Szkennelt dokumentum, %d oldal."
+#~ msgstr[1] "Szkennelt dokumentum, %d oldal."
+
+#~ msgid "Finishing the scan. Paperback will say when the document is complete."
+#~ msgstr "A szkennelés befejeződik. A Paperback bejelenti, amikor a dokumentum elkészült."
+
+#~ msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+#~ msgstr "A szkennelt oldalak szövegfelismerése még tart. Akkor mentse vagy zárja be, amikor a Paperback bejelenti, hogy a dokumentum elkészült."
 
 #~ msgid "No document open."
 #~ msgstr "Nincs megnyitott dokumentum."

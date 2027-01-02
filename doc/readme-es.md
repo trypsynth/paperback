@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - versión 1.3
 
@@ -221,13 +221,13 @@ Paperback recuerda estas opciones para cada escáner.
 
 ### Uso del cristal
 
-Coloca una página boca abajo sobre el cristal y elige Escanear. Paperback la lee y te dice lo que obtuvo, por ejemplo "Página 1: 245 palabras." Coloca la siguiente página y presiona `Enter`, o presiona `Escape` cuando termines.
+Coloca una página boca abajo sobre el cristal y elige Escanear. Paperback la lee, la abre como documento y te dice lo que obtuvo, por ejemplo "Página 1: 245 palabras." El foco queda entonces en Escanear siguiente página, debajo del texto. Coloca la siguiente página y presiona `Enter`, o presiona `Shift+Tab` para leer lo que llevas hasta ahora.
 
 Si una página parece vacía, probablemente esté al revés. Dale la vuelta y elige Volver a escanear, o elige Omitir para dejarla fuera. Si una página tiene muy poco texto, o el texto se sale del borde, probablemente no está recta, y Paperback ofrece también Volver a escanear en ese caso.
 
 ### Usar el alimentador de documentos
 
-Carga las páginas y elige Escanear. El documento se abre en cuanto se lee la primera página, y puedes empezar a leer mientras se escanean las demás. Cuando el alimentador se vacía, Paperback indica cuántas páginas escaneó y cuáles tuvieron problemas. Carga más y presiona `Enter` para añadirlas al mismo documento, o presiona `Escape` para terminar.
+Carga las páginas y elige Escanear. El documento se abre en cuanto se lee la primera página, y puedes empezar a leer mientras se escanean las demás. Las páginas nuevas se añaden al final y no te mueven de donde estás. Cuando el alimentador se vacía, Paperback indica cuántas páginas escaneó y cuáles tuvieron problemas. Para añadir más, cárgalas, presiona `Tab` para llegar a Escanear más debajo del texto y presiona `Enter`. Detener está en el mismo lugar mientras se escanean páginas.
 
 Las páginas que estaban al revés o de lado se giran a la posición correcta, tanto desde el cristal como desde el alimentador.
 
@@ -235,9 +235,15 @@ Con "Omitir páginas en blanco" activada, una página con tinta se conserva siem
 
 No se puede guardar ni cerrar un escaneo hasta que se haya leído su última página.
 
+### Añadir páginas después
+
+Todo documento que hayas escaneado con Paperback tiene un botón Escanear más debajo de su texto, incluso uno que hayas guardado y vuelto a abrir. Así puedes mantener un montón de correo en un solo documento. Las páginas añadidas a un escaneo guardado se guardan a medida que se escanean.
+
+Archivo > Escanear más páginas hace lo mismo desde cualquier punto del documento. No tiene atajo hasta que le asignes uno con Personalizar atajos de teclado, en la pestaña General de Configuración.
+
 ### Guardar un escaneo
 
-Archivo > Guardar escaneo como guarda un archivo de cómic (`.cbz`) con las páginas y su texto incluido. Paperback lo abre en cualquier equipo sin volver a ejecutar OCR, y otros lectores de cómics muestran las páginas.
+Archivo > Guardar escaneo como, o Guardar debajo del texto, guarda un archivo de cómic (`.cbz`) con las páginas y su texto incluido. Paperback lo abre en cualquier equipo sin volver a ejecutar OCR, y otros lectores de cómics muestran las páginas.
 
 También puedes guardar un PDF, o un JPEG de cada página, para imprimirlo o enviarlo a alguien. Estos solo contienen las imágenes y no el texto, por lo que Paperback sigue tratando el escaneo como no guardado. Para obtener solo el texto, usa Archivo > Exportar.
 
@@ -385,11 +391,20 @@ Desliza sobre un marcador de la lista en iOS, o mantenlo pulsado en Android, par
 
 Cuando un libro tiene marcadores, puedes moverte por ellos en la barra de lectura.
 
+### Versiones de un libro
+
+Puedes cambiar entre las versiones de un libro que tiene más de una. Te quedas en el pasaje que estabas leyendo.
+
+* Para elegir de una lista, elige Versiones en Más opciones. Toca Editar ahí para desactivar una versión. Los gestos de deslizar rápido y deslizar la omiten en este libro, pero aún puedes elegirla en la lista.
+* En Escuchar, la versión está justo encima del control deslizante de Progreso del libro. Desliza hacia arriba o hacia abajo sobre ella para cambiarla, o pulsa dos veces para ver la lista.
+* En Leer en iOS, desliza rápido hacia la izquierda con tres dedos para la versión siguiente, y hacia la derecha para la anterior. VoiceOver indica qué versión es.
+
 ### Más opciones
 
 Este menú tiene todo lo demás:
 
 * Tabla de contenidos se abre en el capítulo que estás leyendo.
+* Versiones muestra las versiones de un libro que tiene más de una.
 * Elementos muestra los encabezados o los enlaces del documento.
 * Buscar funciona igual que en un equipo. Después de una búsqueda en Escuchar, también puedes moverte por las coincidencias en la barra de lectura. Paperback se detiene después de leer una coincidencia, a menos que desactives "Detener la lectura después de las coincidencias de búsqueda" en Configuración.
 * Ir a salta a una línea, una página o un porcentaje.
@@ -412,7 +427,7 @@ También puedes cambiar la disposición de página de los PDF, cómo se escriben
 
 ### Teclados y auriculares
 
-Si conectas un teclado, las letras para moverte por el documento y los atajos de marcadores, Buscar, Ir a, la tabla de contenidos y el temporizador de suspensión son los mismos que en un equipo de escritorio. En iOS, usa `Cmd` en lugar de `Ctrl`. `Space` reproduce y pausa. En iOS, las letras solo funcionan con la navegación rápida de una sola letra de VoiceOver desactivada.
+Si conectas un teclado, las letras para moverte por el documento y los atajos de marcadores, Buscar, Ir a, la tabla de contenidos y el temporizador de suspensión son los mismos que en un equipo de escritorio. En iOS, usa `Cmd` en lugar de `Ctrl`. `Space` reproduce y pausa. `F8` y `Shift+F8` van a la versión siguiente y anterior de un libro, y en Android `Ctrl+F8` muestra la lista de versiones. En iOS, las letras solo funcionan con la navegación rápida de una sola letra de VoiceOver desactivada.
 
 En Android, presiona una vez el botón de los auriculares para reproducir o pausar, dos veces para avanzar y tres veces para retroceder.
 
