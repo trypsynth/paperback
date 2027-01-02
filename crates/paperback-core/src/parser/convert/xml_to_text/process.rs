@@ -361,7 +361,9 @@ impl XmlToText {
 		let mut number = None;
 		let indent = usize::try_from(self.list_level).unwrap_or(0) * 2;
 		self.text.push_str(&" ".repeat(indent));
-		let bullet = if let Some(style) = self.list_style_stack.last_mut() {
+		let bullet = if self.items_have_marks {
+			String::new()
+		} else if let Some(style) = self.list_style_stack.last_mut() {
 			if style.ordered {
 				let item_text = format_list_item(style.item_number, &style.list_type);
 				number = Some(style.item_number);
