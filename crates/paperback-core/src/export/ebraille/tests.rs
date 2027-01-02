@@ -244,6 +244,12 @@ fn refuses_a_book_without_what_ebraille_requires() {
 }
 
 #[test]
+fn refuses_a_document_without_text() {
+	let error = render(&DocumentHandle::new(paged("", &[])), &options()).unwrap_err();
+	assert!(error.to_string().contains("no text"), "{error:#}");
+}
+
+#[test]
 fn knows_a_copyright_date() {
 	for date in ["2004", "2004-10", "2004-02-29", "2000-02-29"] {
 		assert!(is_copyright_date(date), "{date}");

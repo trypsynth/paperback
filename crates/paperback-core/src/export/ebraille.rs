@@ -7,7 +7,7 @@ use std::{
 	time::SystemTime,
 };
 
-use anyhow::{Context, Result, anyhow};
+use anyhow::{Context, Result, anyhow, bail};
 use braille_kit::cell::is_eight_dot;
 use ebraille::{
 	BrailleCode, CellType, Document as BrailleDocument, Element, Metadata, Navigation, NavigationItem, Node,
@@ -89,7 +89,7 @@ pub fn is_copyright_date(text: &str) -> bool {
 ///
 /// # Errors
 ///
-/// Returns an error if the table can't be read, writes eight-dot braille, or has no name as a braille code, or if the details leave out something eBraille requires.
+/// Returns an error if the table can't be read, writes eight-dot braille, or has no name as a braille code, if the document has no text, or if the details leave out something eBraille requires.
 pub fn render(doc: &DocumentHandle, options: &EbrailleOptions) -> Result<Ebraille> {
 	let document = doc.document();
 	let own = document.braille_source.as_ref();
@@ -106,6 +106,9 @@ pub fn render(doc: &DocumentHandle, options: &EbrailleOptions) -> Result<Ebraill
 	let coverage = transcriber.coverage(&document.buffer.content);
 	let anchors: Vec<DocPos> = toc.iter().map(|item| item.offset).collect();
 	let structure = structure::read(&html::render_structure(doc, &anchors));
+	if structure.blocks.is_empty() {
+		bail!("The document has no text to put in braille");
+	}
 	let book = Book::new(&structure, &transcriber, &toc);
 	let metadata = metadata(&options.details, &language, code);
 	let has_print_pages = own.is_none() && has_pages(&document.buffer);
