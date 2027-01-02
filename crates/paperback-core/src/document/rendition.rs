@@ -20,6 +20,7 @@ use crate::{
 const NEAR: DocLen = DocLen::from_raw(1000);
 
 /// One of the versions of a document its file holds.
+#[cfg_attr(feature = "uniffi", derive(uniffi::Record))]
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Rendition {
 	/// The package document in the file, which tells the renditions apart.

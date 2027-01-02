@@ -91,7 +91,7 @@ final class AppViewModel {
 		didSet {
 			guard hideImages != oldValue else { return }
 			configManager.setAppBool(key: "hide_images", value: hideImages)
-			readAgain(tabs, sameText: true)
+			readAgain(tabs)
 		}
 	}
 
@@ -100,7 +100,7 @@ final class AppViewModel {
 		didSet {
 			guard removeBlankLines != oldValue else { return }
 			configManager.setAppBool(key: "remove_blank_lines", value: removeBlankLines)
-			readAgain(tabs, sameText: true)
+			readAgain(tabs)
 		}
 	}
 
@@ -108,7 +108,7 @@ final class AppViewModel {
 		didSet {
 			guard mathForm != oldValue else { return }
 			configManager.setMathForm(form: mathForm)
-			readAgain(tabs, sameText: true)
+			readAgain(tabs)
 		}
 	}
 
@@ -241,7 +241,8 @@ final class AppViewModel {
 			let session = try Self.openSession(
 				path: path, password: password ?? configManager.getDocumentPassword(path: path),
 				pageLayout: configManager.pageLayoutFor(path: path),
-				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings())
+				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings(),
+				version: configManager.chosenRendition(path: path))
 			activeTabId = addTab(url: url, session: session, scopeStarted: scopeStarted)
 			if track {
 				configManager.addRecentDocument(path: path)
@@ -263,11 +264,12 @@ final class AppViewModel {
 	nonisolated private static let language = Locale.preferredLanguages.first
 
 	nonisolated private static func openSession(
-		path: String, password: String, pageLayout: PageLayout, encoding: String?, display: DisplaySettings
+		path: String, password: String, pageLayout: PageLayout, encoding: String?, display: DisplaySettings,
+		version: String?
 	) throws -> DocumentSession {
 		try DocumentSession.newFfi(
 			filePath: path, password: password, forcedExtension: "", renderTablesInline: false, pageLayout: pageLayout,
-			encoding: encoding, display: display, language: language)
+			encoding: encoding, display: display, language: language, rendition: version)
 	}
 
 	/// Nil when the active document isn't laid out as pages, and so has no page layout to choose.
@@ -307,70 +309,123 @@ final class AppViewModel {
 	/// The document's own layout and encoding live only in the core, so the menus showing them are told of a change through this.
 	private(set) var ownSettingsRevision = 0
 
+	/// Likewise for the versions stepping passes over.
+	var versionsRevision = 0
+
 	/// Kept so a test can wait for the documents a change of page layout or encoding reads again.
 	@ObservationIgnored private(set) var readAgainTask: Task<Void, Never>?
 
-	/// Parsed off the main thread, as at launch, since a long PDF takes a while; each waits for the one before, and is dropped if a setting changed again while it parsed.
-	/// `sameText` is for a display setting, which leaves the parsed text alone, so the place carries over exactly.
-	private func readAgain(_ readTabs: [DocumentTab], sameText: Bool = false) {
-		let requests = readTabs.map { tab in
-			let path = tab.url.path(percentEncoded: false)
-			return ReadAgainRequest(
-				id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
-				pageLayout: configManager.pageLayoutFor(path: path),
-				encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings())
-		}
-		guard !requests.isEmpty else { return }
+	/// The tabs a changed setting has read again, until their turn comes.
+	@ObservationIgnored private var tabsDue: Set<UUID> = []
+
+	/// Reads `readTabs` again, and any tab that wants another version. Parsed off the main thread, as at launch, since a long PDF takes a while; each read waits for the one before, and is dropped if the settings or the version wanted changed again while it parsed.
+	func readAgain(_ readTabs: [DocumentTab] = []) {
+		tabsDue.formUnion(readTabs.map(\.id))
 		let previous = readAgainTask
 		readAgainTask = Task {
 			await previous?.value
+			let due = tabsDue
+			tabsDue = []
+			let requests = tabs.filter { due.contains($0.id) || $0.wantedVersion != nil }.map { tab in
+				let path = tab.url.path(percentEncoded: false)
+				return ReadAgainRequest(
+					id: tab.id, path: path, password: configManager.getDocumentPassword(path: path),
+					pageLayout: configManager.pageLayoutFor(path: path),
+					encoding: configManager.getDocumentEncoding(path: path), display: configManager.displaySettings(),
+					version: tab.wantedVersion ?? tab.version)
+			}
 			let sessions = await Task.detached {
 				requests.map { request in
 					try? Self.openSession(
 						path: request.path, password: request.password, pageLayout: request.pageLayout,
-						encoding: request.encoding, display: request.display)
+						encoding: request.encoding, display: request.display, version: request.version)
 				}
 			}.value
+			await noteClosed()
 			for (request, session) in zip(requests, sessions) {
-				guard let session, configManager.pageLayoutFor(path: request.path) == request.pageLayout,
+				guard let tab = tabs.first(where: { $0.id == request.id }) else { continue }
+				guard
+					!configManager.pageLayoutAppliesTo(path: request.path)
+						|| configManager.pageLayoutFor(path: request.path) == request.pageLayout,
 					configManager.getDocumentEncoding(path: request.path) == request.encoding,
-					configManager.displaySettings() == request.display
+					configManager.displaySettings() == request.display,
+					[tab.wantedVersion, tab.version].contains(request.version)
 				else {
+					if due.contains(tab.id) { readAgain([tab]) }
 					continue
 				}
-				replaceSession(ofTab: request.id, with: session, sameText: sameText)
+				if let wanted = tab.wantedVersion, wanted == request.version,
+					session?.renditionFfi()?.path != wanted
+				{
+					giveUpVersion(wanted, ofTab: request.id)
+				} else if let session {
+					replaceSession(ofTab: request.id, with: session)
+				}
 			}
 		}
 	}
 
-	private func replaceSession(ofTab id: UUID, with session: DocumentSession, sameText: Bool) {
+	/// Waits while a note is being written, which is for a position in the text as it was.
+	private func noteClosed() async {
+		while navigation.bookmarkNote != nil {
+			await withCheckedContinuation { (changed: CheckedContinuation<Void, Never>) in
+				withObservationTracking {
+					_ = navigation.bookmarkNote
+				} onChange: {
+					changed.resume()
+				}
+			}
+		}
+	}
+
+	private func replaceSession(ofTab id: UUID, with session: DocumentSession) {
 		guard let index = tabs.firstIndex(where: { $0.id == id }), let old = tabs[index].session else { return }
+		var tab = tabs[index]
 		let isActive = id == activeTabId
-		let oldPosition = isActive ? reading.ttsPosition : tabs[index].currentPosition
-		let position =
-			sameText
-			? session.toShown(parsed: old.toParsed(shown: oldPosition))
-			: session.placeFrom(old: old, position: oldPosition)
-				?? positionAfterReadingAgain(oldPosition, from: old, to: session)
+		let wasPlaying = reading.isPlayingNow
+		let version = session.renditionFfi()?.path
+		let isOtherVersion = version != tab.version
+		let isWantedVersion = version != nil && version == tab.wantedVersion
+		let oldPosition = isActive ? reading.ttsPosition : tab.currentPosition
+		let path = tab.url.path(percentEncoded: false)
+		// Through the old session's map; the new one takes it along.
+		configManager.setDocumentPosition(path: path, position: oldPosition)
+		tab.currentPosition =
+			session.placeFrom(old: old, position: oldPosition)
+			?? positionAfterReadingAgain(oldPosition, from: old, to: session)
+		tab.session = session
+		tab.title = Self.title(of: session, at: tab.url)
+		if isWantedVersion {
+			tab.wantedVersion = nil
+			tab.unreadableVersions.removeAll { $0 == version }
+		}
+		// Before the new session is in place, since how far the recording was is saved with the old one.
+		if isActive, isOtherVersion { reading.narration?.detach() }
 		bookModels[id] = nil
-		tabs[index].session = session
-		tabs[index].currentPosition = position
-		let path = tabs[index].url.path(percentEncoded: false)
+		tabs[index] = tab
 		// Before the position is saved, so it's saved through the new session's map.
 		configManager.setDisplayMap(path: path, session: session)
-		configManager.setDocumentPosition(path: path, position: position)
+		configManager.setDocumentPosition(path: path, position: tab.currentPosition)
+		if isWantedVersion, let version { chooseVersion(version, forBookAt: path) }
 		guard isActive else { return }
 		// What is queued to be spoken is the old reading's text, so reading aloud starts again from the same place in the new one.
-		let wasSpeaking = reading.ttsManager.isSpeaking
 		reading.ttsManager.stop()
-		reading.loadSegment(for: tabs[index])
-		if wasSpeaking { reading.playCurrentSegment() }
+		reading.loadSegment(for: tab)
+		reading.bookmarksChanged()
+		if wasPlaying {
+			if !reading.isPlayingNow { reading.togglePlayPause() }
+		} else if isOtherVersion, !reading.showsText {
+			reading.announceNavigationCue(reading.currentSegmentText, queued: true)
+		}
+	}
+
+	private static func title(of session: DocumentSession, at url: URL) -> String {
+		session.title().isEmpty ? url.deletingPathExtension().lastPathComponent : session.title()
 	}
 
 	private func addTab(url: URL, session: DocumentSession, scopeStarted: Bool) -> UUID {
 		let path = url.path(percentEncoded: false)
-		let title = session.title().isEmpty ? url.deletingPathExtension().lastPathComponent : session.title()
-		var tab = DocumentTab(title: title, url: url, session: session)
+		var tab = DocumentTab(title: Self.title(of: session, at: url), url: url, session: session)
 		// Before any position is read, since the config keeps them in the text as parsed, with any hidden images still in it.
 		configManager.setDisplayMap(path: path, session: session)
 		if let start = session.startPosition() {
@@ -405,7 +460,7 @@ final class AppViewModel {
 			return RestoreRequest(
 				path: path, url: url, password: password, pageLayout: pageLayout,
 				encoding: configManager.getDocumentEncoding(path: url.path(percentEncoded: false)),
-				display: configManager.displaySettings(),
+				display: configManager.displaySettings(), version: configManager.chosenRendition(path: path),
 				scopeStarted: url.startAccessingSecurityScopedResource())
 		}
 		restoreTask = Task {
@@ -414,7 +469,8 @@ final class AppViewModel {
 					Result {
 						try Self.openSession(
 							path: request.url.path(percentEncoded: false), password: request.password,
-							pageLayout: request.pageLayout, encoding: request.encoding, display: request.display)
+							pageLayout: request.pageLayout, encoding: request.encoding, display: request.display,
+							version: request.version)
 					}
 				}
 			}.value
@@ -537,6 +593,9 @@ final class AppViewModel {
 		}
 		if activeTabId == tab.id {
 			reading.goToPosition(savedPos)
+		}
+		if let version = configManager.chosenRendition(path: path), versions.contains(where: { $0.path == version }) {
+			readVersion(version)
 		}
 		return true
 	}
@@ -905,6 +964,7 @@ private struct RestoreRequest: Sendable {
 	let pageLayout: PageLayout
 	let encoding: String?
 	let display: DisplaySettings
+	let version: String?
 	let scopeStarted: Bool
 }
 
@@ -915,6 +975,7 @@ private struct ReadAgainRequest: Sendable {
 	let pageLayout: PageLayout
 	let encoding: String?
 	let display: DisplaySettings
+	let version: String?
 }
 
 /// Kept on the same page and as far into it, since a page holds the same words whatever its layout, though not in the same order or lines.

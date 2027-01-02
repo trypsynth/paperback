@@ -389,11 +389,20 @@ Swipe on a bookmark in the list on iOS, or long-press it on Android, to edit its
 
 Once a book has bookmarks, you can move by them on the reading bar.
 
+### Versions of a book
+
+On iOS, you can switch between the versions of a book that has more than one. You stay at the passage you were reading.
+
+* In Read, flick left with three fingers for the next version, and right for the previous one. VoiceOver says which version it is.
+* In Listen, the version is just above the Book progress slider. Swipe up or down on it to change it.
+* To choose from a list, double-tap the version, or pick Versions in More Options. Tap Edit there to turn a version off. Flicks and swipes then pass over it in this book, but you can still choose it from the list.
+
 ### More Options
 
 This menu has everything else:
 
 * Table of Contents opens at the chapter you're reading.
+* Versions, on iOS, lists the versions of a book that has more than one.
 * Elements lists the document's headings or links.
 * Find works as it does on a computer. After a search in Listen, you can also move by matches on the reading bar. Paperback stops after reading a match, unless you turn off "Stop reading after search matches" in Settings.
 * Go To jumps to a line, page, or percentage.
@@ -416,7 +425,7 @@ You can also change the page layout of PDFs, how math is written, and whether to
 
 ### Keyboards and headsets
 
-If you connect a keyboard, the letters for moving around and the shortcuts for bookmarks, Find, Go To, the table of contents, and the sleep timer are the same as on a computer. Use `Cmd` in place of `Ctrl` on iOS. `Space` plays and pauses. On iOS, the letters only work with VoiceOver's single-letter Quick Nav off.
+If you connect a keyboard, the letters for moving around and the shortcuts for bookmarks, Find, Go To, the table of contents, and the sleep timer are the same as on a computer. Use `Cmd` in place of `Ctrl` on iOS. `Space` plays and pauses. On iOS, `F8` and `Shift+F8` go to the next and previous version of a book, and the letters only work with VoiceOver's single-letter Quick Nav off.
 
 On Android, press the button on your headset once to play or pause, twice to go forward, and three times to go back.
 

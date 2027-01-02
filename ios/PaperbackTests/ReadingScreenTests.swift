@@ -155,6 +155,22 @@ final class ReadingScreenTests: XCTestCase {
 		XCTAssertFalse(controller.bookView.accessibilityScroll(.down))
 	}
 
+	func testAThreeFingerFlickSidewaysStepsBetweenVersions() throws {
+		let controller = reader(try model(threePages, as: "rtf"))
+		XCTAssertFalse(controller.bookView.accessibilityScroll(.left), "a book with one version")
+		var steps: [Bool] = []
+		controller.bookView.onVersionStep = { forward in
+			steps.append(forward)
+			return true
+		}
+		XCTAssertTrue(controller.bookView.accessibilityScroll(.left))
+		XCTAssertTrue(controller.bookView.accessibilityScroll(.right))
+		XCTAssertEqual(steps, [true, false])
+		XCTAssertTrue(controller.bookView.accessibilityScroll(.up))
+		XCTAssertEqual(page(controller), "page 2")
+		XCTAssertEqual(steps.count, 2)
+	}
+
 	func testAPageStartingInsideAParagraphIsTurnedToAndPast() throws {
 		let book = try model(#"{\rtf1\ansi One\page two\par Three\par\page Four\par}"#, as: "rtf")
 		let controller = reader(book)

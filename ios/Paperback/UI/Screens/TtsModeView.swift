@@ -28,6 +28,7 @@ struct TtsModeView: View {
 			if let note = viewModel.reading.bookmarkHere?.note, !note.isEmpty {
 				noteCard(note)
 			}
+			VersionControl()
 			// A recording moves on between the clip changes the view is told about, so its share is read again every second while it plays.
 			TimelineView(.periodic(from: .now, by: 1)) { _ in
 				let reading = viewModel.reading

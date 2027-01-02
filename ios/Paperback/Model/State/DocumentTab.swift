@@ -7,6 +7,10 @@ struct DocumentTab: Identifiable, Equatable {
 	var currentPosition: Int64 = 0
 	var session: DocumentSession?
 	var securityScopeURL: URL? = nil
+	/// The version asked for, by its path in the book, until it has been read.
+	var wantedVersion: String? = nil
+	/// The versions that turned out not to be readable.
+	var unreadableVersions: [String] = []
 
 	init(title: String, url: URL, session: DocumentSession? = nil) {
 		self.id = UUID()
@@ -15,8 +19,12 @@ struct DocumentTab: Identifiable, Equatable {
 		self.session = session
 	}
 
+	/// The version the book is read in, by its path in the book; nil when it has only one.
+	var version: String? { session?.renditionFfi()?.path }
+
+	/// The same tab, with its book not read again in between.
 	static func == (lhs: DocumentTab, rhs: DocumentTab) -> Bool {
-		lhs.id == rhs.id
+		lhs.id == rhs.id && lhs.session === rhs.session
 	}
 }
 

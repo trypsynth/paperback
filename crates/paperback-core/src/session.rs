@@ -6,7 +6,7 @@ use crate::{
 	display::{self, DisplayMap, DisplaySettings},
 	document::{
 		self, DocLen, DocPos, Document, DocumentHandle, Edit, MarkerType, ParseSettings, ParserContext, ParserFlags,
-		Rendition, RenditionPlace, ReplaceOutcome, Stretch,
+		Rendition, RenditionPlace, ReplaceOutcome, Stretch, rendition_beside,
 	},
 	parser,
 	reader_core::record_history_position,
@@ -365,7 +365,7 @@ pub struct LinkListFfi {
 #[uniffi::export]
 impl DocumentSession {
 	// `language` is the reader's, as a language tag.
-	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None))]
+	#[uniffi::constructor(name = "new_ffi", default(encoding = None, language = None, rendition = None))]
 	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
 	pub fn new_ffi(
 		file_path: String,
@@ -376,12 +376,14 @@ impl DocumentSession {
 		encoding: Option<String>,
 		display: DisplaySettings,
 		language: Option<String>,
+		rendition: Option<String>,
 	) -> Result<Self, DocumentError> {
 		// The mobile front ends have reader-facing switches only for these, so they take the other defaults.
 		let settings = ParseSettings {
 			render_tables_inline,
 			page_layout,
 			encoding: encoding.as_deref().and_then(TextEncoding::for_name),
+			rendition,
 			rendition_language: language,
 			..ParseSettings::default()
 		};
@@ -418,6 +420,28 @@ impl DocumentSession {
 	#[must_use]
 	pub fn language(&self) -> Option<String> {
 		self.parse_settings.rendition_language.clone()
+	}
+
+	/// The renditions the document can be read in; none when it has only this one.
+	#[must_use]
+	pub fn renditions_ffi(&self) -> Vec<Rendition> {
+		self.renditions().to_vec()
+	}
+
+	/// The one of [`Self::renditions_ffi`] this is.
+	#[must_use]
+	pub fn rendition_ffi(&self) -> Option<Rendition> {
+		self.parsed().rendition().cloned()
+	}
+
+	/// The rendition after or before the one at `from` that isn't at one of `skipped`, going round at the ends.
+	#[must_use]
+	#[expect(clippy::needless_pass_by_value, reason = "UniFFI hands strings over by value")]
+	pub fn rendition_beside(&self, from: String, skipped: Vec<String>, forward: bool) -> Option<Rendition> {
+		let all = self.renditions();
+		let current = all.iter().position(|rendition| rendition.path == from)?;
+		let skipped: Vec<bool> = all.iter().map(|rendition| skipped.contains(&rendition.path)).collect();
+		rendition_beside(current, &skipped, forward).map(|index| all[index].clone())
 	}
 
 	#[must_use]

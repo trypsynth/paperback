@@ -40,6 +40,26 @@ fn a_rendition_that_cannot_be_read_gives_way_to_the_one_that_suits() {
 }
 
 #[rstest]
+#[case::on(ENGLISH, &[], true, Some(DUTCH))]
+#[case::back_round_the_start(ENGLISH, &[], false, Some(GERMAN))]
+#[case::past_one(ENGLISH, &[DUTCH], true, Some(GERMAN))]
+#[case::from_one_that_is_still_being_read(DUTCH, &[], true, Some(GERMAN))]
+#[case::none_left(ENGLISH, &[DUTCH, GERMAN], true, None)]
+#[case::from_one_there_is_not("EPUB/gone.opf", &[], true, None)]
+fn the_apps_step_from_one_rendition_to_another(
+	english: DocumentSession,
+	#[case] from: &str,
+	#[case] skipped: &[&str],
+	#[case] forward: bool,
+	#[case] expected: Option<&str>,
+) {
+	assert_eq!(english.rendition_ffi().as_ref(), english.renditions_ffi().first());
+	let skipped = skipped.iter().map(ToString::to_string).collect();
+	let beside = english.rendition_beside(from.to_string(), skipped, forward);
+	assert_eq!(beside.map(|rendition| rendition.path).as_deref(), expected);
+}
+
+#[rstest]
 fn a_caret_that_does_not_move_comes_back_where_it_was(english: DocumentSession) {
 	let caret = on(&english, "falls");
 	let mut dutch = open(DUTCH);

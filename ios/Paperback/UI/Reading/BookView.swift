@@ -49,6 +49,8 @@ final class BookView: UIScrollView {
 	var onShowFormula: ((Int64) -> Void)?
 	/// A three-finger flick, forward or back, reporting whether there was a page to go to.
 	var onPageScroll: ((Bool) -> Bool)?
+	/// A three-finger flick sideways, forward or back, reporting whether there was another version to go to.
+	var onVersionStep: ((Bool) -> Bool)?
 	/// The units holding a bookmark, in order, for the Bookmarks rotor.
 	var bookmarkUnits: (() -> [Int])?
 	/// What VoiceOver says after a unit's text when it is bookmarked, and the bookmark actions it offers.
@@ -599,11 +601,14 @@ final class BookView: UIScrollView {
 		}
 	}
 
-	/// Three-finger flicks move by page. Read All's own page turns are left alone, since the page already follows focus.
+	/// Three-finger flicks move by page, and sideways between a book's versions. Read All's own page turns are left alone, since the page already follows focus.
 	override func accessibilityScroll(_ direction: UIAccessibilityScrollDirection) -> Bool {
-		switch direction {
+		let isRightToLeft = effectiveUserInterfaceLayoutDirection == .rightToLeft
+		return switch direction {
 		case .up: onPageScroll?(true) ?? false
 		case .down: onPageScroll?(false) ?? false
+		case .left: onVersionStep?(!isRightToLeft) ?? false
+		case .right: onVersionStep?(isRightToLeft) ?? false
 		default: false
 		}
 	}

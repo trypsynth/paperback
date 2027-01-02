@@ -51,6 +51,8 @@ extension MagicTapWindow {
 			cmd(UIKeyCommand.f3, [], #selector(kbFindNext), t("Find Next")),
 			cmd(UIKeyCommand.f3, .shift, #selector(kbFindPrev), t("Find Previous")),
 			cmd(UIKeyCommand.f7, [], #selector(kbElements), t("Elements List...")),
+			cmd(UIKeyCommand.f8, [], #selector(kbNextVersion), t("Next Version")),
+			cmd(UIKeyCommand.f8, .shift, #selector(kbPrevVersion), t("Previous Version")),
 			cmd("o", .command, #selector(kbOpenBook), t("Open...")),
 			cmd("o", [.command, .alternate], #selector(kbOpenFromURL), t("Open from URL...")),
 			cmd("r", .command, #selector(kbRecents), t("Show All Recent Documents...")),
@@ -117,6 +119,8 @@ extension MagicTapWindow {
 	@objc private func kbFindNext() { onMain { $0.reading.findNext() } }
 	@objc private func kbFindPrev() { onMain { $0.reading.findPrev() } }
 	@objc private func kbElements() { onMain { $0.navigation.showElements = true } }
+	@objc private func kbNextVersion() { onMain { $0.stepVersionAloud(forward: true) } }
+	@objc private func kbPrevVersion() { onMain { $0.stepVersionAloud(forward: false) } }
 
 	@objc private func kbOpenBook() { onMain { $0.navigation.showFilePicker = true } }
 	@objc private func kbOpenFromURL() { onMain { $0.navigation.showOpenFromURL = true } }
