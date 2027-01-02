@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - version 1.3
 
@@ -221,13 +221,13 @@ Paperback ghi nhớ các lựa chọn này cho từng máy quét.
 
 ### Sử dụng máy quét mặt kính
 
-Đặt một trang úp mặt xuống mặt kính và chọn Quét. Paperback đọc trang đó và cho bạn biết kết quả, chẳng hạn như "Page 1: 245 words." Đặt trang tiếp theo xuống rồi nhấn `Enter`, hoặc nhấn `Escape` khi bạn đã xong.
+Đặt một trang úp mặt xuống mặt kính và chọn Quét. Paperback đọc trang đó, mở bản quét dưới dạng tài liệu và cho bạn biết kết quả, chẳng hạn như "Page 1: 245 words." Sau đó tiêu điểm nằm ở Quét trang tiếp theo, bên dưới văn bản. Đặt trang tiếp theo xuống rồi nhấn `Enter`, hoặc nhấn `Shift+Tab` để đọc những gì bạn đã quét được cho đến lúc này.
 
 Nếu một trang trông như trống, có thể nó bị đặt ngược mặt. Hãy lật trang lại rồi chọn Quét lại, hoặc chọn Bỏ qua để không đưa trang đó vào. Nếu một trang có rất ít văn bản, hoặc văn bản bị tràn ra ngoài mép, có thể trang đó bị đặt lệch, và Paperback cũng đề xuất Quét lại cho trường hợp này.
 
 ### Sử dụng khay nạp tài liệu
 
-Nạp các trang của bạn và chọn Quét. Tài liệu sẽ mở sau khi trang đầu tiên được đọc xong, và bạn có thể bắt đầu đọc trong khi các trang còn lại đang được quét. Khi khay nạp hết giấy, Paperback sẽ thông báo đã quét bao nhiêu trang và những trang nào có sự cố. Nạp thêm trang và nhấn `Enter` để thêm chúng vào cùng tài liệu, hoặc nhấn `Escape` để kết thúc.
+Nạp các trang của bạn và chọn Quét. Tài liệu sẽ mở sau khi trang đầu tiên được đọc xong, và bạn có thể bắt đầu đọc trong khi các trang còn lại đang được quét. Các trang mới được thêm vào cuối và không làm bạn bị chuyển vị trí. Khi khay nạp hết giấy, Paperback sẽ thông báo đã quét bao nhiêu trang và những trang nào có sự cố. Để thêm trang, hãy nạp chúng, nhấn `Tab` để đến Quét thêm bên dưới văn bản, rồi nhấn `Enter`. Dừng nằm ở cùng vị trí đó trong khi các trang đang được quét.
 
 Các trang bị lộn ngược hoặc nằm ngang sẽ được xoay lại đúng chiều, dù quét từ mặt kính phẳng hay từ khay nạp.
 
@@ -235,9 +235,15 @@ Khi bật "Bỏ qua trang trống", trang có mực in luôn được giữ lạ
 
 Bạn không thể lưu hoặc đóng bản quét cho đến khi trang cuối cùng được đọc xong.
 
+### Thêm trang sau
+
+Bất kỳ tài liệu nào bạn đã quét bằng Paperback đều có nút Quét thêm bên dưới văn bản, kể cả tài liệu bạn đã lưu và mở lại. Bằng cách này, bạn có thể giữ cả một chồng thư trong một tài liệu. Các trang được thêm vào một bản quét đã lưu sẽ được lưu ngay khi được quét.
+
+Tệp > Quét thêm trang thực hiện điều tương tự từ bất kỳ vị trí nào trong tài liệu. Lệnh này không có phím tắt cho đến khi bạn gán một phím bằng Tùy chỉnh phím tắt, trên tab Chung của Cài đặt.
+
 ### Lưu bản quét
 
-Tệp > Lưu bản quét thành lưu một kho lưu trữ truyện tranh (`.cbz`) gồm các trang, kèm theo văn bản bên trong. Paperback mở tệp này trên bất kỳ máy tính nào mà không cần chạy OCR lại, và các trình đọc truyện tranh khác sẽ hiển thị các trang.
+Tệp > Lưu bản quét thành, hoặc Lưu bên dưới văn bản, lưu một kho lưu trữ truyện tranh (`.cbz`) gồm các trang, kèm theo văn bản bên trong. Paperback mở tệp này trên bất kỳ máy tính nào mà không cần chạy OCR lại, và các trình đọc truyện tranh khác sẽ hiển thị các trang.
 
 Bạn cũng có thể lưu một tệp PDF, hoặc một tệp JPEG cho từng trang, để in hoặc gửi cho người khác. Các tệp này chỉ có hình ảnh mà không có văn bản, nên Paperback vẫn coi bản quét là chưa được lưu. Nếu chỉ cần văn bản, hãy dùng Tệp > Xuất.
 
@@ -385,11 +391,20 @@ Vuốt trên một dấu trang trong danh sách trên iOS, hoặc nhấn và gi�
 
 Khi một cuốn sách đã có dấu trang, bạn có thể di chuyển qua các dấu trang đó trên thanh đọc.
 
+### Các phiên bản của một cuốn sách
+
+Bạn có thể chuyển đổi giữa các phiên bản của một cuốn sách có nhiều hơn một phiên bản. Bạn vẫn ở đúng đoạn mà bạn đang đọc.
+
+* Để chọn từ danh sách, hãy chọn Phiên bản trong Thêm tùy chọn. Nhấn Chỉnh sửa tại đó để tắt một phiên bản. Khi đó các thao tác lướt và vuốt sẽ bỏ qua phiên bản này trong cuốn sách này, nhưng bạn vẫn có thể chọn nó từ danh sách.
+* Trong Nghe, phiên bản nằm ngay phía trên thanh trượt Tiến độ đọc sách. Vuốt lên hoặc xuống trên phiên bản để thay đổi, hoặc nhấn đúp vào đó để mở danh sách.
+* Trong Đọc trên iOS, lướt sang trái bằng ba ngón tay để chuyển đến phiên bản tiếp theo, và sang phải để chuyển đến phiên bản trước. VoiceOver cho biết đó là phiên bản nào.
+
 ### Thêm tùy chọn
 
 Menu này có mọi thứ còn lại:
 
 * Mục lục mở ở chương bạn đang đọc.
+* Phiên bản liệt kê các phiên bản của một cuốn sách có nhiều hơn một phiên bản.
 * Thành phần liệt kê các tiêu đề hoặc liên kết của tài liệu.
 * Tìm hoạt động giống như trên máy tính. Sau khi tìm kiếm trong Nghe, bạn cũng có thể di chuyển theo các kết quả khớp trên thanh đọc. Paperback sẽ dừng sau khi đọc một kết quả khớp, trừ khi bạn tắt "Stop reading after search matches" trong Cài đặt.
 * Chuyển đến nhảy đến một dòng, trang hoặc phần trăm.
@@ -412,7 +427,7 @@ Bạn cũng có thể thay đổi bố cục trang của tệp PDF, cách viết
 
 ### Bàn phím và tai nghe
 
-Nếu bạn kết nối bàn phím, các phím chữ để di chuyển và phím tắt cho dấu trang, Tìm, Chuyển đến, mục lục và hẹn giờ tắt đều giống như trên máy tính. Dùng `Cmd` thay cho `Ctrl` trên iOS. `Space` để phát và tạm dừng. Trên iOS, các phím chữ chỉ hoạt động khi tính năng Quick Nav bằng một chữ cái của VoiceOver được tắt.
+Nếu bạn kết nối bàn phím, các phím chữ để di chuyển và phím tắt cho dấu trang, Tìm, Chuyển đến, mục lục và hẹn giờ tắt đều giống như trên máy tính. Dùng `Cmd` thay cho `Ctrl` trên iOS. `Space` để phát và tạm dừng. `F8` và `Shift+F8` chuyển đến phiên bản tiếp theo và phiên bản trước của một cuốn sách, và trên Android `Ctrl+F8` liệt kê các phiên bản. Trên iOS, các phím chữ chỉ hoạt động khi tính năng Quick Nav bằng một chữ cái của VoiceOver được tắt.
 
 Trên Android, nhấn nút trên tai nghe của bạn một lần để phát hoặc tạm dừng, hai lần để tiến tới và ba lần để quay lại.
 

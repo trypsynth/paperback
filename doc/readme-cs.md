@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback - verze 1.3
 
@@ -221,13 +221,13 @@ Paperback si tato nastavení pamatuje pro každý skener zvlášť.
 
 ### Použití ploché desky
 
-Položte stránku lícem dolů na sklo a zvolte Skenovat. Paperback ji přečte a oznámí, co získal, například „Stránka 1: 245 slov.“ Položte další stránku a stiskněte `Enter`, nebo po dokončení stiskněte `Escape`.
+Položte stránku lícem dolů na sklo a zvolte Skenovat. Paperback ji přečte, otevře jako dokument a oznámí, co získal, například „Stránka 1: 245 slov.“ Fokus se poté přesune na Skenovat následující stranu pod textem. Položte další stránku a stiskněte `Enter`, nebo stisknutím `Shift+Tab` si přečtěte, co už máte naskenováno.
 
 Pokud stránka vypadá prázdně, je pravděpodobně otočená špatnou stranou nahoru. Otočte ji a zvolte Skenovat znovu, nebo zvolte Přeskočit, pokud ji chcete vynechat. Pokud má stránka velmi málo textu nebo text přesahuje okraj, pravděpodobně není položená rovně a Paperback i v takovém případě nabídne Skenovat znovu.
 
 ### Použití podavače dokumentů
 
-Vložte stránky a zvolte Skenovat. Dokument se otevře, jakmile je přečtena první stránka, a můžete začít číst, zatímco se skenují ostatní. Když je podavač prázdný, Paperback oznámí, kolik stránek naskenoval a u kterých se vyskytly problémy. Vložte další a stisknutím `Enter` je přidejte do stejného dokumentu, nebo stisknutím `Escape` skenování dokončete.
+Vložte stránky a zvolte Skenovat. Dokument se otevře, jakmile je přečtena první stránka, a můžete začít číst, zatímco se skenují ostatní. Nové stránky se přidávají na konec a nepřesouvají vás jinam. Když je podavač prázdný, Paperback oznámí, kolik stránek naskenoval a u kterých se vyskytly problémy. Chcete-li přidat další, vložte je, stisknutím `Tab` přejděte na Skenovat další pod textem a stiskněte `Enter`. Zastavit je na stejném místě, zatímco se stránky skenují.
 
 Stránky, které byly vzhůru nohama nebo na šířku, se otočí správným směrem, a to jak z plochého skeneru, tak z podavače.
 
@@ -235,9 +235,15 @@ Když je zapnuto „Přeskakovat prázdné stránky“, stránka s inkoustem se 
 
 Sken nelze uložit ani zavřít, dokud není přečtena jeho poslední stránka.
 
+### Přidání stránek později
+
+Každý dokument, který jste naskenovali pomocí Paperback, má pod textem tlačítko Skenovat další, i když jste ho uložili a znovu otevřeli. Tímto způsobem můžete mít celou hromadu pošty v jednom dokumentu. Stránky přidané do uloženého skenu se ukládají, jakmile se naskenují.
+
+Soubor > Skenovat další stránky dělá totéž odkudkoli v dokumentu. Nemá žádnou zkratku, dokud mu ji nepřiřadíte pomocí Nastavit klávesové zkratky na kartě Obecné v Nastavení.
+
 ### Uložení skenu
 
-Příkaz Soubor > Uložit sken jako uloží archiv komiksu (`.cbz`) se stránkami, včetně jejich textu. Paperback ho otevře na libovolném počítači bez nutnosti znovu spouštět OCR a ostatní čtečky komiksů zobrazí stránky.
+Soubor > Uložit sken jako, nebo Uložit pod textem, uloží archiv komiksu (`.cbz`) se stránkami, včetně jejich textu. Paperback ho otevře na libovolném počítači bez nutnosti znovu spouštět OCR a ostatní čtečky komiksů zobrazí stránky.
 
 Můžete také uložit PDF nebo JPEG z každé stránky, abyste je mohli vytisknout nebo někomu poslat. Tyto soubory obsahují pouze obrázky a nikoli text, takže Paperback sken stále považuje za neuložený. Chcete-li získat pouze text, použijte Soubor > Exportovat.
 
@@ -385,11 +391,20 @@ Přejetím po záložce v seznamu v iOS, nebo jejím dlouhým stisknutím v Andr
 
 Jakmile kniha obsahuje záložky, můžete se mezi nimi pohybovat na liště čtení.
 
+### Verze knihy
+
+Můžete přepínat mezi verzemi knihy, která jich má více. Zůstanete na místě, které jste četli.
+
+* Chcete-li vybírat ze seznamu, zvolte v nabídce Další možnosti položku Verze. Klepnutím na Upravit tam verzi vypnete. Švihnutí a přejetí ji pak v této knize přeskočí, ale stále ji můžete vybrat ze seznamu.
+* V režimu Poslech je verze těsně nad posuvníkem Průběh knihy. Přejetím nahoru nebo dolů po ní ji změníte, nebo dvojitým klepnutím otevřete seznam.
+* V režimu Číst v systému iOS švihněte třemi prsty doleva pro další verzi a doprava pro předchozí. VoiceOver oznámí, o kterou verzi jde.
+
 ### Další možnosti
 
 Tato nabídka obsahuje všechno ostatní:
 
 * Obsah se otevře u kapitoly, kterou právě čtete.
+* Verze zobrazí seznam verzí knihy, která jich má více.
 * Seznam prvků zobrazí nadpisy nebo odkazy dokumentu.
 * Najít funguje stejně jako v počítači. Po vyhledávání v části Poslech se také můžete pohybovat po shodách na liště čtení. Paperback se po přečtení shody zastaví, pokud v části Nastavení nevypnete možnost „Stop reading after search matches“.
 * Přejít na přeskočí na řádek, stránku nebo procento.
@@ -412,7 +427,7 @@ Můžete také změnit rozvržení stránek u souborů PDF, způsob zápisu mate
 
 ### Klávesnice a sluchátka s mikrofonem
 
-Pokud připojíte klávesnici, písmena pro pohyb v dokumentu a zkratky pro záložky, Najít, Přejít na, obsah a časovač spánku jsou stejné jako na počítači. Na iOS místo `Cmd` používejte `Ctrl`. `Space` spouští přehrávání a pozastavuje ho. Na iOS fungují jednotlivá písmena jen tehdy, když je vypnutá jednopísmenná Rychlá navigace VoiceOveru.
+Pokud připojíte klávesnici, písmena pro pohyb v dokumentu a zkratky pro záložky, Najít, Přejít na, obsah a časovač spánku jsou stejné jako na počítači. Na iOS místo `Cmd` používejte `Ctrl`. `Space` spouští přehrávání a pozastavuje ho. `F8` a `Shift+F8` přejdou na další a předchozí verzi knihy a v systému Android `Ctrl+F8` zobrazí seznam verzí. Na iOS fungují jednotlivá písmena jen tehdy, když je vypnutá jednopísmenná Rychlá navigace VoiceOveru.
 
 Na Androidu stiskněte tlačítko na sluchátkách jednou pro přehrání nebo pozastavení, dvakrát pro přechod vpřed a třikrát pro přechod zpět.
 

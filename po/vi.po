@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: paperback 0.6.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:46+0000\n"
+"POT-Creation-Date: 2027-01-02 05:13+0000\n"
 "PO-Revision-Date: 2026-01-25 15:00+0700\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -317,9 +317,10 @@ msgstr "Một số văn bản chạm vào mép, nên trang có thể chưa đư�
 msgid "Only a little text was found, so the page might not be lined up."
 msgstr "Chỉ tìm thấy một ít văn bản, nên trang có thể chưa được căn thẳng."
 
+#. TRANSLATORS: Said after a flatbed page that might not be lined up; Rescan is a button
 #, fuzzy
-msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
-msgstr "Để quét lại, hãy căn thẳng trang rồi chọn Quét lại. Nếu không, nhấn Enter để chuyển sang trang tiếp theo."
+msgid "To scan it again, straighten it and choose Rescan."
+msgstr "Để quét lại, hãy chỉnh thẳng trang rồi chọn Quét lại."
 
 #. TRANSLATORS: Said when a page scanned from the flatbed has nothing on it; %d is the page number it would have been
 #, fuzzy
@@ -336,10 +337,10 @@ msgstr "Trang này có vẻ trống; có thể đã đặt sai mặt."
 msgid "Every page was blank. The pages might be the wrong side up. Turn the stack over and scan again."
 msgstr "Tất cả các trang đều trống. Có thể các trang đã được đặt sai mặt. Hãy lật xấp giấy lại và quét lại."
 
-#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Enter and Escape are keys
+#. TRANSLATORS: Said after a flatbed page is scanned, saying how to go on; Scan Next Page is a button
 #, fuzzy
-msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
-msgstr "Đặt trang tiếp theo lên kính và nhấn Enter để quét, hoặc nhấn Escape để kết thúc."
+msgid "Put the next page on the glass and choose Scan Next Page."
+msgstr "Đặt trang tiếp theo lên mặt kính và chọn Quét trang tiếp theo."
 
 #. TRANSLATORS: Said when a document feeder scan ends; %d is the number of pages added
 #, fuzzy
@@ -375,10 +376,10 @@ msgstr[0] "Đã bỏ qua %d mặt trống"
 msgid "{}, {}, {}."
 msgstr "{}, {}, {}."
 
-#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Enter and Escape are keys
+#. TRANSLATORS: Said after a document feeder scan, saying how to go on; Scan More is a button
 #, fuzzy
-msgid "To scan more, load them and press Enter. Press Escape to finish."
-msgstr "Để quét thêm, hãy nạp giấy và nhấn Enter. Nhấn Escape để kết thúc."
+msgid "To scan more, load them and choose Scan More."
+msgstr "Để quét thêm, hãy nạp các trang vào và chọn Quét thêm."
 
 #. TRANSLATORS: Said when a scan starts
 #, fuzzy
@@ -413,21 +414,15 @@ msgstr "Quá trình quét đã dừng: %s"
 msgid "Scanning needs SANE. Install the sane-utils package, and sane-airscan for network scanners, from your package manager."
 msgstr "Quét cần SANE. Hãy cài đặt gói sane-utils, và sane-airscan cho máy quét mạng, từ trình quản lý gói của bạn."
 
-#. TRANSLATORS: Said when the Scanning window closes; %d is the number of pages in the scanned document
+#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being scanned and read; Stop is a button
 #, fuzzy
-msgid "Scanned document, %d page."
-msgid_plural "Scanned document, %d pages."
-msgstr[0] "Tài liệu đã quét, %d trang."
+msgid "This scan isn't finished. Choose Stop, or wait for its last page, and then save or close it."
+msgstr "Quá trình quét này chưa hoàn tất. Chọn Dừng hoặc chờ trang cuối cùng, sau đó lưu hoặc đóng."
 
-#. TRANSLATORS: Said when the Scanning window is closed while scanned pages are still being read; Paperback speaks again when the document is complete
+#. TRANSLATORS: Announced when Scan More Pages is chosen in a document that wasn't scanned with Paperback
 #, fuzzy
-msgid "Finishing the scan. Paperback will say when the document is complete."
-msgstr "Đang hoàn tất quá trình quét. Paperback sẽ thông báo khi tài liệu hoàn tất."
-
-#. TRANSLATORS: Said when Save Scan As or closing the tab is chosen while the pages of a scan are still being read
-#, fuzzy
-msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
-msgstr "Bản quét này vẫn đang được đọc. Hãy lưu hoặc đóng sau khi Paperback thông báo tài liệu đã hoàn tất."
+msgid "Scan More Pages is for scanned documents."
+msgstr "Quét thêm trang chỉ dùng cho tài liệu đã quét."
 
 #. TRANSLATORS: Announced after a scanned document is saved; %s is the file name it was saved as
 #, fuzzy
@@ -738,6 +733,16 @@ msgstr "&Quét tài liệu..."
 #, fuzzy
 msgid "Scan pages from a scanner and read them"
 msgstr "Quét các trang từ máy quét và đọc chúng"
+
+#. TRANSLATORS: Menu item in the File menu to scan more pages into the scanned document that is open
+#, fuzzy
+msgid "Scan &More Pages"
+msgstr "Quét thêm &trang"
+
+#. TRANSLATORS: Status-bar help text for the File > Scan More Pages menu item.
+#, fuzzy
+msgid "Add pages to the scanned document"
+msgstr "Thêm trang vào tài liệu đã quét"
 
 #. TRANSLATORS: Menu item in the File menu to save a scanned document somewhere to keep it
 #, fuzzy
@@ -2531,6 +2536,8 @@ msgstr "&Xóa"
 #. TRANSLATORS: Label for the confirmation button
 #. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
 #. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
+#. TRANSLATORS: OK button in the Set Shortcut dialog that accepts the captured key combination.
+#. TRANSLATORS: OK button that saves the customized shortcuts in the Keyboard Shortcuts dialog.
 #, fuzzy
 msgid "OK"
 msgstr "OK"
@@ -2729,7 +2736,7 @@ msgstr "Tìm máy quét &khác..."
 msgid "&Scan"
 msgstr "&Quét"
 
-#. TRANSLATORS: Title of the window that stays open while pages are scanned
+#. TRANSLATORS: Title of the window that stays open until the first page of a scan has been read
 #, fuzzy
 msgid "Scanning"
 msgstr "Đang quét"
@@ -4392,6 +4399,11 @@ msgstr "Chuyển đến &phần trăm"
 msgid "Go to percent"
 msgstr "Chuyển đến phần trăm"
 
+#. TRANSLATORS: Button under a scanned document that opens the scanner's settings to add pages to it
+#, fuzzy
+msgid "Scan More..."
+msgstr "Quét thêm..."
+
 #. TRANSLATORS: The name a new scanned document is saved under, before a number when there are several
 #, fuzzy
 msgid "Scan"
@@ -4743,6 +4755,11 @@ msgstr "Mở từ URL..."
 #, fuzzy
 msgid "Scan Document..."
 msgstr "Quét tài liệu..."
+
+#. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
+#, fuzzy
+msgid "Scan More Pages"
+msgstr "Quét thêm trang"
 
 #. TRANSLATORS: Name of this keyboard-shortcut action, shown in the Customize Keyboard Shortcuts dialog (its list of assignable actions, and the "Set Shortcut for {}" / conflict-reassignment prompts).
 #, fuzzy
@@ -6185,24 +6202,6 @@ msgstr "Máy chủ cập nhật trả về lỗi HTTP %s."
 msgid "Could not reach the update server. Check your internet connection and try again."
 msgstr "Không thể kết nối đến máy chủ cập nhật. Hãy kiểm tra kết nối internet của bạn và thử lại."
 
-#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
-#, fuzzy
-msgid "%d hour"
-msgid_plural "%d hours"
-msgstr[0] "%d giờ"
-
-#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
-#, fuzzy
-msgid "%d minute"
-msgid_plural "%d minutes"
-msgstr[0] "%d phút"
-
-#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
-#, fuzzy
-msgid "%d second"
-msgid_plural "%d seconds"
-msgstr[0] "%d giây"
-
 #. TRANSLATORS: Title of the Set Shortcut dialog. The {} placeholder is replaced with the action's display name.
 #, fuzzy
 msgid "Set Shortcut for {}"
@@ -6275,6 +6274,41 @@ msgstr "&Xóa"
 msgid "Customize Keyboard Shortcuts"
 msgstr "Tùy chỉnh phím tắt"
 
+#. TRANSLATORS: Shown when a system-wide shortcut has no Ctrl, Alt, or Win modifier.
+#, fuzzy
+msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
+msgstr "Phím tắt toàn hệ thống cần có Ctrl, Alt hoặc Win, nếu không nó sẽ chiếm phím đó của mọi chương trình khác."
+
+#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
+#, fuzzy
+msgid "Shortcut Not Allowed"
+msgstr "Phím tắt không được phép"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
+#, fuzzy
+msgid "Reset all shortcuts to their default values?"
+msgstr "Đặt lại tất cả phím tắt về giá trị mặc định?"
+
+#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
+#, fuzzy
+msgid "Reset all shortcuts in this tab to their default values?"
+msgstr "Đặt lại tất cả phím tắt trong tab này về giá trị mặc định?"
+
+#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
+#, fuzzy
+msgid "Reset Shortcuts"
+msgstr "Đặt lại phím tắt"
+
+#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
+#, fuzzy
+msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
+msgstr "“{}” đã được gán cho “{}”. Gán lại cho “{}”?"
+
+#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
+#, fuzzy
+msgid "Shortcut Conflict"
+msgstr "Xung đột phím tắt"
+
 #. TRANSLATORS: Label above the list of shortcuts for a tab in the Keyboard Shortcuts dialog.
 #, fuzzy
 msgid "&Shortcuts:"
@@ -6300,44 +6334,28 @@ msgstr "Đặt lại &mặc định"
 msgid "Reset &All to Defaults"
 msgstr "Đặt lại t&ất cả về mặc định"
 
-#, fuzzy
-msgid "A system-wide shortcut needs Ctrl, Alt, or Win, or it would take that key from every other program."
-msgstr "Phím tắt toàn hệ thống cần có Ctrl, Alt hoặc Win, nếu không nó sẽ chiếm phím đó của mọi chương trình khác."
-
-#. TRANSLATORS: Title of the dialog refusing a shortcut that can't be used.
-#, fuzzy
-msgid "Shortcut Not Allowed"
-msgstr "Phím tắt không được phép"
-
-#. TRANSLATORS: the three {} are, in order: the key chord, the action it's currently assigned to, and the action being (re)assigned to it
-#, fuzzy
-msgid "'{}' is already assigned to '{}'. Reassign it to '{}'?"
-msgstr "“{}” đã được gán cho “{}”. Gán lại cho “{}”?"
-
-#. TRANSLATORS: Title of the dialog warning that a shortcut is already taken
-#, fuzzy
-msgid "Shortcut Conflict"
-msgstr "Xung đột phím tắt"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting keyboard shortcuts that span more than one tab to their defaults.
-#, fuzzy
-msgid "Reset all shortcuts to their default values?"
-msgstr "Đặt lại tất cả phím tắt về giá trị mặc định?"
-
-#. TRANSLATORS: Confirmation prompt shown when resetting the current tab's keyboard shortcuts to their defaults.
-#, fuzzy
-msgid "Reset all shortcuts in this tab to their default values?"
-msgstr "Đặt lại tất cả phím tắt trong tab này về giá trị mặc định?"
-
-#. TRANSLATORS: Title of the confirmation dialog for resetting keyboard shortcuts to their defaults.
-#, fuzzy
-msgid "Reset Shortcuts"
-msgstr "Đặt lại phím tắt"
-
 #. TRANSLATORS: A shortcut in the Customize Keyboard Shortcuts list whose key is not on the keyboard layout in use, so it cannot be pressed. The {} placeholder is replaced with the shortcut, for example "Ctrl+;".
 #, fuzzy
 msgid "{} (not on this keyboard layout)"
 msgstr "{} (không có trên bố cục bàn phím này)"
+
+#. TRANSLATORS: Duration segment for hours (for example, "1 hour" or "5 hours"). The %d placeholder is replaced with the count.
+#, fuzzy
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d giờ"
+
+#. TRANSLATORS: Duration segment for minutes (for example, "1 minute" or "5 minutes"). The %d placeholder is replaced with the count.
+#, fuzzy
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d phút"
+
+#. TRANSLATORS: Duration segment for seconds (for example, "1 second" or "5 seconds"). The %d placeholder is replaced with the count.
+#, fuzzy
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d giây"
 
 #, fuzzy
 msgid "&Show/Hide"
@@ -6768,7 +6786,7 @@ msgid "Minutes"
 msgstr "Phút"
 
 #. TRANSLATORS: Button that dismisses the keyboard after typing a custom sleep timer duration
-#: swift
+#: kt swift
 #, fuzzy
 msgid "Done"
 msgstr "Xong"
@@ -7983,7 +8001,7 @@ msgstr "Dùng Thêm quy tắc để thay đổi cách đọc to một từ hoặ
 msgid "Navigate"
 msgstr "Điều hướng"
 
-#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, info and export
+#. TRANSLATORS: Heading over the document actions menu's group of things about the open book: its speech, the sleep timer, page layout, versions, info and export
 #: kt swift
 #, fuzzy
 msgid "This Book"
@@ -8114,6 +8132,43 @@ msgstr "Tự động phát hiện"
 #, fuzzy
 msgid "Remove blank lines from TXT and RTF documents"
 msgstr "Xóa dòng trống khỏi tài liệu TXT và RTF"
+
+#. TRANSLATORS: VoiceOver label for the Listen screen's control showing, and changing, which version of the book is read, such as which translation in a Bible that holds several
+#: kt swift
+#, fuzzy
+msgid "Version"
+msgstr "Phiên bản"
+
+#. TRANSLATORS: TalkBack action on the Listen screen's version control, which opens the list of the book's versions
+#: kt
+#, fuzzy
+msgid "Select version"
+msgstr "chọn phiên bản"
+
+#, fuzzy
+#~ msgid "To scan it again, straighten it and choose Rescan. Otherwise press Enter to go on to the next page."
+#~ msgstr "Để quét lại, hãy căn thẳng trang rồi chọn Quét lại. Nếu không, nhấn Enter để chuyển sang trang tiếp theo."
+
+#, fuzzy
+#~ msgid "Put the next page on the glass and press Enter to scan it, or press Escape to finish."
+#~ msgstr "Đặt trang tiếp theo lên kính và nhấn Enter để quét, hoặc nhấn Escape để kết thúc."
+
+#, fuzzy
+#~ msgid "To scan more, load them and press Enter. Press Escape to finish."
+#~ msgstr "Để quét thêm, hãy nạp giấy và nhấn Enter. Nhấn Escape để kết thúc."
+
+#, fuzzy
+#~ msgid "Scanned document, %d page."
+#~ msgid_plural "Scanned document, %d pages."
+#~ msgstr[0] "Tài liệu đã quét, %d trang."
+
+#, fuzzy
+#~ msgid "Finishing the scan. Paperback will say when the document is complete."
+#~ msgstr "Đang hoàn tất quá trình quét. Paperback sẽ thông báo khi tài liệu hoàn tất."
+
+#, fuzzy
+#~ msgid "This scan is still being read. Save or close it once Paperback says the document is complete."
+#~ msgstr "Bản quét này vẫn đang được đọc. Hãy lưu hoặc đóng sau khi Paperback thông báo tài liệu đã hoàn tất."
 
 #, fuzzy
 #~ msgid "No document open."

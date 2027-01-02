@@ -1,4 +1,4 @@
-<!-- machine-translated from doc/readme.md (source-hash: 7af37ddde8695c9d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,a8828468,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,3ac2232e,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
+<!-- machine-translated from doc/readme.md (source-hash: d86cceecefa7505d; sections: dac496c9,e2725f20,105e592c,0866bac8,7e568c6e,022141e0,b7f93f8c,899c0816,b17aa0a9,0136544f,2671102b,7e5b8f6f,6c77e381,cc45f088,9e2ee66c,19306b0d,173d3ab6,2d4a0ff2,8de6fa85,e9860ee8,32398ebd); please review and edit as needed -->
 
 # Paperback – 1.3-as verzió
 
@@ -221,13 +221,13 @@ A Paperback szkennerenként megjegyzi ezeket a beállításokat.
 
 ### A síkágyas szkenner használata
 
-Helyezzen egy oldalt lefelé fordítva az üvegre, és válassza a Szkennelés lehetőséget. A Paperback feldolgozza az oldalt, és közli az eredményt, például: „1. oldal: 245 szó.” Helyezze le a következő oldalt, és nyomja meg az `Enter` billentyűt, vagy ha végzett, nyomja meg az `Escape` billentyűt.
+Helyezzen egy oldalt lefelé fordítva az üvegre, és válassza a Szkennelés lehetőséget. A Paperback feldolgozza az oldalt, dokumentumként megnyitja, és közli az eredményt, például: „1. oldal: 245 szó.” A fókusz ezután a szöveg alatti Következő oldal szkennelése gombra kerül. Helyezze le a következő oldalt, és nyomja meg az `Enter` billentyűt, vagy nyomja meg a `Shift+Tab` billentyűparancsot, hogy elolvassa az eddigi szöveget.
 
 Ha egy oldal üresnek tűnik, valószínűleg rossz oldalával van felfelé. Fordítsa meg, és válassza az Újraszkennelés lehetőséget, vagy válassza a Kihagyás lehetőséget, ha ki szeretné hagyni. Ha egy oldalon nagyon kevés a szöveg, vagy a szöveg túlnyúlik a szélén, valószínűleg nem egyenesen került az üvegre, és ilyenkor a Paperback az Újraszkennelést is felajánlja.
 
 ### A lapadagoló használata
 
-Töltse be az oldalakat, és válassza a Szkennelés lehetőséget. A dokumentum megnyílik, amint az első oldal beolvasása megtörtént, és a többi oldal szkennelése közben már olvashat. Ha a lapadagoló kiürült, a Paperback bejelenti, hány oldalt szkennelt, és melyekkel volt probléma. Töltsön be további oldalakat, és nyomja meg az `Enter` billentyűt, hogy ugyanahhoz a dokumentumhoz kerüljenek, vagy nyomja meg az `Escape` billentyűt a befejezéshez.
+Töltse be az oldalakat, és válassza a Szkennelés lehetőséget. A dokumentum megnyílik, amint az első oldal szövegét felismerte a program, és a többi oldal szkennelése közben már olvashat. Az új oldalak a végére kerülnek, és nem mozdítják el az olvasási pozíciót. Ha a lapadagoló kiürült, a Paperback bejelenti, hány oldalt szkennelt, és melyekkel volt probléma. További oldalak hozzáadásához töltse be őket, a `Tab` billentyűvel lépjen a szöveg alatti További oldalak szkennelése gombra, és nyomja meg az `Enter` billentyűt. A Leállítás ugyanott található, amíg az oldalak szkennelése tart.
 
 A fejjel lefelé vagy oldalirányban betöltött oldalakat a program a síkágyas szkenneren és a lapadagolóban is a megfelelő irányba fordítja.
 
@@ -235,9 +235,15 @@ Ha az „Üres oldalak kihagyása” be van kapcsolva, a program mindig megtartj
 
 A szkennelést nem lehet elmenteni vagy bezárni, amíg az utolsó oldalát el nem olvasta a program.
 
+### Oldalak hozzáadása később
+
+Minden dokumentumnak, amelyet a Paperbackkel szkennelt, van egy További oldalak szkennelése gombja a szövege alatt, akkor is, ha elmentette, majd újra megnyitotta. Így egy egész halom levelet egyetlen dokumentumban tarthat. A mentett szkennelésekhez hozzáadott oldalak szkennelés közben elmentődnek.
+
+A Fájl > További oldalak szkennelése ugyanezt teszi a dokumentum bármelyik pontjáról. Nincs hozzá billentyűparancs, amíg nem rendel hozzá egyet a Billentyűparancsok testreszabása segítségével a Beállítások Általános lapján.
+
 ### Szkennelés mentése
 
-A Fájl > Szkennelés mentése másként az oldalakat a bennük lévő szöveggel együtt képregényarchívumként (`.cbz`) menti el. A Paperback bármelyik számítógépen megnyitja a fájlt anélkül, hogy újra szövegfelismerést kellene futtatnia, a többi képregényolvasó pedig megjeleníti az oldalakat.
+A Fájl > Szkennelés mentése másként, illetve a szöveg alatti Mentés az oldalakat a bennük lévő szöveggel együtt képregényarchívumként (`.cbz`) menti el. A Paperback bármelyik számítógépen megnyitja a fájlt anélkül, hogy újra szövegfelismerést kellene futtatnia, a többi képregényolvasó pedig megjeleníti az oldalakat.
 
 Menthet PDF-fájlt, illetve minden oldalról JPEG-képet is, hogy kinyomtassa vagy elküldje valakinek. Ezek csak a képeket tartalmazzák, a szöveget nem, ezért a Paperback a szkennelést továbbra is mentetlennek tekinti. Ha csak a szövegre van szüksége, használja a Fájl > Exportálás parancsot.
 
@@ -385,11 +391,20 @@ A listában iOS-en legyintsen a könyvjelzőre, Androidon nyomja hosszan, ha sze
 
 Ha egy könyvben már vannak könyvjelzők, az olvasósávon lépkedhet közöttük.
 
+### A könyv verziói
+
+Ha egy könyvnek több verziója is van, válthat közöttük. Ugyanannál a szövegrésznél marad, amelyet olvasott.
+
+* Ha listából szeretne választani, válassza a További lehetőségek menü Verziók elemét. Ott az Edit megérintésével kikapcsolhat egy verziót. A gyors legyintések és a legyintések ezután átlépik ezt a verziót ebben a könyvben, de a listából továbbra is kiválaszthatja.
+* Felolvasás módban a verzió közvetlenül a Haladás a könyvben csúszka felett található. A módosításhoz legyintsen rajta felfelé vagy lefelé, a listához pedig koppintson rá duplán.
+* Olvasás módban iOS-en a következő verzióhoz legyintsen balra három ujjal, az előzőhöz pedig jobbra. A VoiceOver bemondja, hogy melyik verzióról van szó.
+
 ### További lehetőségek
 
 Ez a menü minden mást tartalmaz:
 
 * A Tartalomjegyzék ott nyílik meg, ahol éppen olvas.
+* A Verziók felsorolja a több verzióval rendelkező könyv verzióit.
 * Az Elemek felsorolja a dokumentum címsorait vagy hivatkozásait.
 * A Keresés ugyanúgy működik, mint a számítógépen. Felolvasási módban a keresés után az olvasósávon a találatok között is lépkedhet. A Paperback a találat felolvasása után leáll, hacsak ki nem kapcsolja a „Felolvasás leállítása a keresési találatok után” beállítást a Beállításokban.
 * Az Ugrás egy sorra, oldalra vagy százalékos pozícióra ugrik.
@@ -412,7 +427,7 @@ Módosíthatja a PDF-ek oldalelrendezését, a matematikai jelölések megjelen�
 
 ### Billentyűzetek és headsetek
 
-Ha billentyűzetet csatlakoztat, a mozgáshoz használt betűk, valamint a könyvjelzők, a Keresés, az Ugrás, a tartalomjegyzék és az elalvási időzítő billentyűparancsai ugyanazok, mint számítógépen. iOS-en a `Cmd` helyett a `Ctrl` billentyűt használja. A `Space` elindítja és szünetelteti a lejátszást. iOS-en a betűk csak akkor működnek, ha a VoiceOver egybetűs gyorsnavigációja ki van kapcsolva.
+Ha billentyűzetet csatlakoztat, a mozgáshoz használt betűk, valamint a könyvjelzők, a Keresés, az Ugrás, a tartalomjegyzék és az elalvási időzítő billentyűparancsai ugyanazok, mint számítógépen. iOS-en a `Cmd` helyett a `Ctrl` billentyűt használja. A `Space` elindítja és szünetelteti a lejátszást. Az `F8` és a `Shift+F8` a könyv következő, illetve előző verziójára lép, Androidon pedig a `Ctrl+F8` felsorolja a verziókat. iOS-en a betűk csak akkor működnek, ha a VoiceOver egybetűs gyorsnavigációja ki van kapcsolva.
 
 Androidon a headset gombjának egyszeri megnyomása elindítja vagy szünetelteti a lejátszást, a kétszeri megnyomás előre lép, a háromszori megnyomás pedig vissza.
 
