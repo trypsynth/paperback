@@ -3,7 +3,8 @@ use std::{
 	io::{Read, Seek},
 };
 
-use roxmltree::{Document as XmlDocument, NodeType, ParsingOptions};
+use braille_kit::cell::is_cell;
+use roxmltree::{Document as XmlDocument, Node, NodeType, ParsingOptions};
 use zip::ZipArchive;
 
 use super::{
@@ -69,18 +70,22 @@ fn build_pages_from_nav_document<R: Read + Seek>(
 		})
 	});
 	let nav_node = nav_node?;
+	let page = |node: Node| {
+		let mut item = parse_nav_item(node, nav_path, sections, id_positions)?;
+		if item.name.chars().any(is_cell)
+			&& let Some(number) = print_number(node)
+		{
+			item.name = number;
+		}
+		Some(item)
+	};
 	let mut items = Vec::new();
 	for child in nav_node.children() {
-		if child.node_type() != NodeType::Element {
-			continue;
-		}
 		match child.tag_name().name() {
-			"ol" | "ul" => items.extend(parse_nav_list(child, nav_path, sections, id_positions)),
-			"li" => {
-				if let Some(item) = parse_nav_item(child, nav_path, sections, id_positions) {
-					items.push(item);
-				}
+			"ol" | "ul" => {
+				items.extend(child.children().filter(|node| node.tag_name().name() == "li").filter_map(page));
 			}
+			"li" => items.extend(page(child)),
 			_ => {}
 		}
 	}
@@ -88,6 +93,13 @@ fn build_pages_from_nav_document<R: Read + Seek>(
 		items = parse_nav_list(nav_node, nav_path, sections, id_positions);
 	}
 	if items.is_empty() { None } else { Some(items) }
+}
+
+/// The number that an eBraille page list gives in `title` beside the one in braille.
+fn print_number(item: Node) -> Option<String> {
+	let mut links = item.descendants().filter(|node| node.tag_name().name() == "a");
+	let number = links.find_map(|link| link.attribute("title"))?.trim();
+	(!number.is_empty()).then(|| number.to_string())
 }
 
 fn build_pages_from_ncx<R: Read + Seek>(
@@ -112,4 +124,46 @@ fn build_pages_from_ncx<R: Read + Seek>(
 		}
 	}
 	if items.is_empty() { None } else { Some(items) }
+}
+
+#[cfg(test)]
+mod tests {
+	use crate::{
+		document::{MarkerType, ParserContext},
+		parser::{
+			Parser,
+			epub::{EpubParser, fixture},
+		},
+		util::test_support::TempDir,
+	};
+
+	const CONTAINER: &str = r#"<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="EPUB/mill.opf" media-type="application/oebps-package+xml"/></rootfiles></container>"#;
+	const PACKAGE: &str = r#"<package version="3.0" xmlns="http://www.idpf.org/2007/opf"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>The Mill</dc:title></metadata><manifest><item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/><item id="ncx" href="mill.ncx" media-type="application/x-dtbncx+xml"/><item id="one" href="one.xhtml" media-type="application/xhtml+xml"/></manifest><spine toc="ncx"><itemref idref="one"/></spine></package>"#;
+	const CHAPTER: &str = r#"<html xmlns="http://www.w3.org/1999/xhtml"><head><title>-</title></head><body><p>Cover.</p><p id="p10">The mill turns.</p><p id="p12">The miller sings.</p></body></html>"#;
+	const NAV: &str = r#"<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>-</title></head><body><nav epub:type="page-list"><ol><li><a href="one.xhtml#p10">10</a></li><li><a href="one.xhtml#p12"> 12 </a></li></ol></nav></body></html>"#;
+	const NAV_WITHOUT_PAGES: &str =
+		r#"<html xmlns="http://www.w3.org/1999/xhtml"><head><title>-</title></head><body><p>-</p></body></html>"#;
+	const NCX: &str = r#"<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/"><pageList><pageTarget><navLabel><text>10</text></navLabel><content src="one.xhtml#p10"/></pageTarget><pageTarget><navLabel><text>
+12</text></navLabel><content src="one.xhtml#p12"/></pageTarget></pageList></ncx>"#;
+
+	fn numbers(nav: &str) -> Vec<String> {
+		let dir = TempDir::new("epub-pages");
+		let files = [
+			("META-INF/container.xml", CONTAINER),
+			("EPUB/mill.opf", PACKAGE),
+			("EPUB/nav.xhtml", nav),
+			("EPUB/mill.ncx", NCX),
+			("EPUB/one.xhtml", CHAPTER),
+		];
+		let book = fixture::write(&dir, &files.map(|(name, content)| (name, content.to_string())));
+		let document = EpubParser.parse(&ParserContext::new(book)).expect("read the book");
+		let pages = document.buffer.markers.iter().filter(|marker| marker.mtype == MarkerType::PageBreak);
+		pages.map(|marker| marker.reference.clone()).collect()
+	}
+
+	#[test]
+	fn pages_keep_the_numbers_of_the_page_list() {
+		assert_eq!(numbers(NAV), ["10", "12"]);
+		assert_eq!(numbers(NAV_WITHOUT_PAGES), ["10", "12"], "from the NCX");
+	}
 }

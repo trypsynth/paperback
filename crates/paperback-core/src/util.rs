@@ -1,5 +1,6 @@
 pub mod encoding;
 pub mod html;
+pub mod numerals;
 pub mod package;
 pub mod rar;
 pub mod sqlite;

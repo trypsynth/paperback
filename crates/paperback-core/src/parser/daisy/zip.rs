@@ -11,6 +11,7 @@ use anyhow::{Context, Result};
 use zip::ZipArchive;
 
 use super::{
+	add_page_markers,
 	daisy2::{build_daisy2_document, build_daisy2_text_only_document},
 	ncx::{parse_daisy_ncx, parse_daisy2_ncc_metadata},
 	opf::{find_single_dtbook_href, parse_opf_package},
@@ -19,7 +20,7 @@ use super::{
 };
 use crate::{
 	audio::AudioLocation,
-	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext},
+	document::{DocPos, Document, DocumentBuffer, MarkerType, ParserContext},
 	parser::{
 		PasswordRequired, add_converter_markers,
 		convert::xml_to_text::XmlToText,
@@ -231,9 +232,7 @@ fn dtbook_document<R: Read + Seek>(
 	let buffer = if converter.convert(&xml_content) {
 		let mut converted_buffer = DocumentBuffer::with_content(converter.take_text());
 		add_converter_markers(&mut converted_buffer, &converter, DocPos::ZERO);
-		for pb in converter.get_page_breaks() {
-			converted_buffer.add_marker(Marker::new(MarkerType::PageBreak, pb.offset).with_text(pb.text.clone()));
-		}
+		add_page_markers(&mut converted_buffer, &converter, DocPos::ZERO);
 		converted_buffer
 	} else {
 		// TRANSLATORS: Error shown when a DAISY book's DTBook XML fails to convert to plain text

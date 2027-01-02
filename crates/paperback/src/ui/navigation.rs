@@ -172,18 +172,16 @@ fn apply_navigation_result(
 	}
 	let mut context_text = match target {
 		// PDF page markers carry a made-up "Page N" label, which would read the number twice beside the formatter's own.
-		MarkerNavTarget::Page => tab.session.first_content_line_after(result.offset),
+		MarkerNavTarget::Page => page_announcement(
+			tab.session.page_number_at(result.offset).as_deref(),
+			&tab.session.first_content_line_after(result.offset),
+		),
 		_ => result.marker_text.clone(),
 	};
-	if context_text.is_empty() && !matches!(target, MarkerNavTarget::Page) {
+	if context_text.is_empty() {
 		context_text = tab.session.get_line_text(result.offset);
 	}
-	let context_index = match target {
-		MarkerNavTarget::Heading(_) => result.marker_level,
-		MarkerNavTarget::Page | MarkerNavTarget::Image | MarkerNavTarget::Figure => result.marker_index,
-		_ => 0,
-	};
-	let message = format_nav_found_message(&ann, &context_text, context_index, result.wrapped, next);
+	let message = format_nav_found_message(&ann, &context_text, result.marker_level, result.wrapped, next);
 	announce_for_command(live_region, from_keyboard, &message);
 	jump_to_doc_offset(tab, result.offset);
 	true

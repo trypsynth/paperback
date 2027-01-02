@@ -1,6 +1,6 @@
 use super::DocumentSession;
 use crate::{
-	document::{DocLen, DocPos, MarkerType},
+	document::{DocLen, DocPos},
 	reader_core,
 	reader_core::SearchOptions,
 };
@@ -14,8 +14,8 @@ pub struct FindSpan {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FindAllLine {
 	pub text: String,
-	/// `0` when the document has no page markers.
-	pub page: i32,
+	/// `None` where the text has no page number.
+	pub page: Option<String>,
 	pub matches: Vec<FindSpan>,
 }
 
@@ -28,13 +28,9 @@ impl DocumentSession {
 			return Vec::new();
 		}
 		let newlines = buffer.newline_positions();
+		let page_numbers = self.page_numbers();
 		// Collected once, so each line's page is a binary search rather than a walk over every marker.
-		let pagebreak_offsets: Vec<DocPos> = buffer
-			.markers
-			.iter()
-			.filter(|marker| marker.mtype == MarkerType::PageBreak)
-			.map(|marker| marker.position)
-			.collect();
+		let page_offsets = self.page_offsets();
 		let mut rows: Vec<FindAllLine> = Vec::new();
 		let mut open_line_start: Option<DocPos> = None;
 		for (start, end) in matches {
@@ -46,12 +42,8 @@ impl DocumentSession {
 				if text.is_empty() {
 					continue;
 				}
-				// A line before the first page break still belongs to page 1.
-				let page = if pagebreak_offsets.is_empty() {
-					0
-				} else {
-					i32::try_from(pagebreak_offsets.partition_point(|&offset| offset <= start)).unwrap_or(1).max(1)
-				};
+				let page = page_offsets.partition_point(|&offset| offset <= start);
+				let page = page_numbers.get(i32::try_from(page).unwrap_or(0)).map(str::to_string);
 				rows.push(FindAllLine { text, page, matches: Vec::new() });
 				open_line_start = Some(line_start);
 			}

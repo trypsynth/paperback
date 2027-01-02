@@ -7,8 +7,8 @@ use std::{
 use anyhow::Result;
 
 use crate::{
-	document::{Document, ParserContext},
-	parser::Parser,
+	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext},
+	parser::{Parser, convert::xml_to_text::XmlToText},
 };
 
 mod daisy2;
@@ -51,6 +51,17 @@ impl Parser for DaisyParser {
 			tracing::debug!(path = %path.display(), "taking loose files parse path");
 			loose::parse(context, path)
 		}
+	}
+}
+
+/// A page's text is its number.
+fn add_page_markers(buffer: &mut DocumentBuffer, converter: &XmlToText, offset: DocPos) {
+	for page in converter.get_page_breaks() {
+		buffer.add_marker(
+			Marker::new(MarkerType::PageBreak, offset + page.offset.from_start())
+				.with_text(page.text.clone())
+				.with_reference(page.text.clone()),
+		);
 	}
 }
 

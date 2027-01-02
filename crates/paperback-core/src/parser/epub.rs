@@ -215,7 +215,10 @@ fn parse_rendition<R: Read + Seek>(
 	let toc_count = toc_items.len();
 	let page_count = page_items.len();
 	for page in page_items {
-		conversion.buffer.add_marker(Marker::new(MarkerType::PageBreak, page.offset).with_text(page.name));
+		let number = page.name.trim().to_string();
+		conversion
+			.buffer
+			.add_marker(Marker::new(MarkerType::PageBreak, page.offset).with_text(page.name).with_reference(number));
 	}
 	let manifest_items: HashMap<String, String> =
 		manifest.values().map(|item| (item.id.clone(), item.path.clone())).collect();

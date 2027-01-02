@@ -4,11 +4,10 @@ use paperback_core::{
 	document::{DocPos, MarkerType},
 	session::DocumentSession,
 };
-use patois::t;
 use wxdragon::prelude::*;
 
 use super::{FLAT_POPULATE_DELAY_MS, VIEW_LINKS, VIEW_LISTS, VIEW_PAGES, VIEW_TABLES};
-use crate::ui::once;
+use crate::ui::{navigation, once};
 
 struct PageEntry {
 	offset: DocPos,
@@ -16,28 +15,14 @@ struct PageEntry {
 }
 
 fn page_entries(session: &DocumentSession) -> Vec<PageEntry> {
-	session
-		.page_offsets()
-		.iter()
-		.enumerate()
-		.map(|(index, &offset)| {
-			let page = i32::try_from(index).unwrap_or(0) + 1;
+	let numbers = session.page_numbers();
+	(1..)
+		.zip(session.page_offsets())
+		.map(|(page, offset)| {
 			let content = session.first_content_line_after(offset);
-			PageEntry { offset, label: page_label(page, &content) }
+			PageEntry { offset, label: navigation::page_announcement(numbers.get(page), content.trim()) }
 		})
 		.collect()
-}
-
-fn page_label(page: i32, content: &str) -> String {
-	let content = content.trim();
-	let page_text = page.to_string();
-	if content.is_empty() {
-		// TRANSLATORS: A page in the Elements list with no readable first line; %d is the page number
-		t("Page %d").replacen("%d", &page_text, 1)
-	} else {
-		// TRANSLATORS: A page in the Elements list; %d is the page number, %s is the page's first line of text
-		t("Page %d: %s").replacen("%d", &page_text, 1).replacen("%s", content, 1)
-	}
 }
 
 struct FlatView {

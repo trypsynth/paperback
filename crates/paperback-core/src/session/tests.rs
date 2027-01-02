@@ -11,6 +11,7 @@ mod images;
 mod links;
 mod navigation;
 mod ocr;
+mod page_numbers;
 mod reading_step;
 mod renditions;
 mod webview;

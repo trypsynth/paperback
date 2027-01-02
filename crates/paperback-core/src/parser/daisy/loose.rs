@@ -3,6 +3,7 @@ use std::{collections::HashMap, fs, path::Path};
 use anyhow::{Context, Result};
 
 use super::{
+	add_page_markers,
 	daisy2::{build_daisy2_document, build_daisy2_text_only_document},
 	ncx::{parse_daisy_ncx, parse_daisy2_ncc_metadata},
 	opf::{find_single_dtbook_href, parse_opf_package},
@@ -10,7 +11,7 @@ use super::{
 };
 use crate::{
 	audio::AudioLocation,
-	document::{DocPos, Document, DocumentBuffer, Marker, MarkerType, ParserContext},
+	document::{DocPos, Document, DocumentBuffer, ParserContext},
 	parser::{
 		add_converter_markers,
 		convert::xml_to_text::XmlToText,
@@ -60,9 +61,7 @@ pub(super) fn parse(context: &ParserContext, path: &Path) -> Result<Document> {
 		if converter.convert(&xml_content) {
 			let mut buffer = DocumentBuffer::with_content(converter.take_text());
 			add_converter_markers(&mut buffer, &converter, DocPos::ZERO);
-			for pb in converter.get_page_breaks() {
-				buffer.add_marker(Marker::new(MarkerType::PageBreak, pb.offset).with_text(pb.text.clone()));
-			}
+			add_page_markers(&mut buffer, &converter, DocPos::ZERO);
 			let mut toc_items = None;
 			let mut ncx_found = false;
 			if let Ok(entries) = fs::read_dir(base_dir) {

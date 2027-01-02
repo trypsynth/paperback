@@ -74,27 +74,26 @@ pub(super) fn handle_go_to_page(
 	live_region: LiveRegion,
 	from_keyboard: bool,
 ) {
-	let (current_page, max_page) = {
+	let (current_page, numbers) = {
 		let mut dm_guard = dm.lock().unwrap();
-		let (current_page, max_page) = {
+		let (current_page, numbers) = {
 			let Some(tab) = dm_guard.active_tab_mut() else {
 				return;
 			};
-			let page_count = tab.session.page_count();
-			if page_count == 0 {
+			let numbers = tab.session.page_numbers();
+			if numbers.count() == 0 {
 				// TRANSLATORS: Announced when "Go to Page" is used on a document that has no page numbers
 				announce_for_command(live_region, from_keyboard, t("No pages."));
 				return;
 			}
 			let current_pos = navigation::doc_caret(tab);
 			let current_page = tab.session.current_page(current_pos);
-			let max_page = i32::try_from(page_count.max(1)).unwrap_or(i32::MAX);
-			(current_page, max_page)
+			(current_page, numbers)
 		};
 		drop(dm_guard);
-		(current_page, max_page)
+		(current_page, numbers)
 	};
-	if let Some(page) = dialogs::show_go_to_page_dialog(frame, current_page, max_page, live_region) {
+	if let Some(page) = dialogs::show_go_to_page_dialog(frame, current_page, &numbers, live_region) {
 		let (message, update) = {
 			let mut dm_guard = dm.lock().unwrap();
 			let (message, update) = {
@@ -103,7 +102,7 @@ pub(super) fn handle_go_to_page(
 				};
 				let target_pos = tab.session.page_position(page).unwrap_or_default();
 				let content = tab.session.first_content_line_after(target_pos);
-				let message = navigation::page_announcement(page, &content);
+				let message = navigation::page_announcement(numbers.get(page), &content);
 				let update = navigation::move_to_offset_and_record_history(tab, target_pos);
 				(message, update)
 			};
@@ -249,10 +248,10 @@ pub(super) fn handle_elements_list(
 /// Only a Pages row reads as page navigation; a heading or link at the top of a page shares the page marker's offset, where a "Page N:" prefix would be redundant.
 fn elements_announcement(session: &DocumentSession, offset: DocPos, kind: dialogs::ElementsKind) -> String {
 	if kind == dialogs::ElementsKind::Page {
-		let page_count = i32::try_from(session.page_count()).unwrap_or(0);
-		if let Some(page) = (1..=page_count).find(|&page| session.page_position(page) == Some(offset)) {
+		let numbers = session.page_numbers();
+		if let Some((page, _)) = (1..).zip(session.page_offsets()).find(|&(_, start)| start == offset) {
 			let content = session.first_content_line_after(offset);
-			return navigation::page_announcement(page, &content);
+			return navigation::page_announcement(numbers.get(page), &content);
 		}
 	}
 	let content = session.get_line_text(offset).trim().to_string();

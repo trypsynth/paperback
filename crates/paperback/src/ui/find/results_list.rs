@@ -13,7 +13,7 @@ pub(super) type ResultsList = DataViewListCtrl;
 pub(super) type ResultsList = ListCtrl;
 
 fn result_row_label(row: &FindAllLine) -> String {
-	if row.page > 0 { navigation::page_announcement(row.page, &row.text) } else { row.text.clone() }
+	navigation::page_announcement(row.page.as_deref(), &row.text)
 }
 
 /// Used as both minimum and maximum so `fit()` never sizes the dialog to a 40,000-row list's item count.

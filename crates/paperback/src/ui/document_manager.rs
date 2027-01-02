@@ -489,13 +489,13 @@ mod tests {
 
 	#[test]
 	fn announcement_with_a_page_names_both() {
-		assert_eq!(position_announcement(15, Some(30)), "15%, page 30");
+		assert_eq!(position_announcement(15, Some("xii")), "15%, page xii");
 	}
 
 	/// The `%` rides in on the `%s` argument because `t()` does no printf-style unescaping, so a `%%` msgid would be heard doubled.
 	#[test]
 	fn announcement_keeps_the_percentage_sign_intact() {
-		assert!(position_announcement(7, Some(412)).starts_with("7%,"));
+		assert!(position_announcement(7, Some("412")).starts_with("7%,"));
 	}
 
 	#[test]
